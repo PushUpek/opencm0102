@@ -1,0 +1,13 @@
+# Original game files must never be committed.
+/game/
+
+# Local Ghidra projects and locks; keep reproducible scripts in research/.
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# Local OS files and build output.
+.DS_Store
+/build/
+/bin/
