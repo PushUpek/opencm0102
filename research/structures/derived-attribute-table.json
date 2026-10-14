@@ -1,0 +1,388 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "status": "numerical port and dispatcher verified by isolated execution; gameplay names unresolved",
+  "verification_report": "research/experiments/derived-attributes-result.json",
+  "result_store": "truncate toward zero to int64, then store low 16 bits; no saturation",
+  "table_address": "0x006F05E8",
+  "loop_address": "0x006F0426",
+  "entries": [
+    {
+      "index": 0,
+      "object_offset": "0x11a",
+      "category": 0,
+      "formula": "trunc(10*(penalty+25)+2.5*old)"
+    },
+    {
+      "index": 1,
+      "object_offset": "0x11c",
+      "category": 0,
+      "formula": "trunc(10*(penalty+25)+2.5*old)"
+    },
+    {
+      "index": 2,
+      "object_offset": "0x11e",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 3,
+      "object_offset": "0x120",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 4,
+      "object_offset": "0x122",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 5,
+      "object_offset": "0x124",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 6,
+      "object_offset": "0x126",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 7,
+      "object_offset": "0x128",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 8,
+      "object_offset": "0x12a",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 9,
+      "object_offset": "0x12c",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 10,
+      "object_offset": "0x12e",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 11,
+      "object_offset": "0x130",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 12,
+      "object_offset": "0x132",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 13,
+      "object_offset": "0x134",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 14,
+      "object_offset": "0x136",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 15,
+      "object_offset": "0x138",
+      "category": 4,
+      "formula": "trunc(2.25*old+2.5*penalty+75)"
+    },
+    {
+      "index": 16,
+      "object_offset": "0x13a",
+      "category": 4,
+      "formula": "trunc(2.25*old+2.5*penalty+75)"
+    },
+    {
+      "index": 17,
+      "object_offset": "0x13c",
+      "category": 4,
+      "formula": "trunc(2.25*old+2.5*penalty+75)"
+    },
+    {
+      "index": 18,
+      "object_offset": "0x13e",
+      "category": 4,
+      "formula": "trunc(2.25*old+2.5*penalty+75)"
+    },
+    {
+      "index": 19,
+      "object_offset": "0x140",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 20,
+      "object_offset": "0x142",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 21,
+      "object_offset": "0x144",
+      "category": 6,
+      "formula": "trunc(3.5*old)"
+    },
+    {
+      "index": 22,
+      "object_offset": "0x146",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 23,
+      "object_offset": "0x148",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 24,
+      "object_offset": "0x14a",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 25,
+      "object_offset": "0x14c",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 26,
+      "object_offset": "0x14e",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 27,
+      "object_offset": "0x150",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 28,
+      "object_offset": "0x152",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 29,
+      "object_offset": "0x154",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 30,
+      "object_offset": "0x156",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 31,
+      "object_offset": "0x158",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 32,
+      "object_offset": "0x15a",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 33,
+      "object_offset": "0x15c",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 34,
+      "object_offset": "0x15e",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 35,
+      "object_offset": "0x160",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 36,
+      "object_offset": "0x162",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 37,
+      "object_offset": "0x164",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 38,
+      "object_offset": "0x166",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 39,
+      "object_offset": "0x168",
+      "category": 7,
+      "formula": "trunc(7*(penalty+30)+0.775*old)"
+    },
+    {
+      "index": 40,
+      "object_offset": "0x16a",
+      "category": 7,
+      "formula": "trunc(7*(penalty+30)+0.775*old)"
+    },
+    {
+      "index": 41,
+      "object_offset": "0x16c",
+      "category": 0,
+      "formula": "trunc(10*(penalty+25)+2.5*old)"
+    },
+    {
+      "index": 42,
+      "object_offset": "0x16e",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 43,
+      "object_offset": "0x170",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 44,
+      "object_offset": "0x172",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 45,
+      "object_offset": "0x174",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 46,
+      "object_offset": "0x176",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 47,
+      "object_offset": "0x178",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 48,
+      "object_offset": "0x17a",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 49,
+      "object_offset": "0x17c",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 50,
+      "object_offset": "0x17e",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 51,
+      "object_offset": "0x180",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 52,
+      "object_offset": "0x182",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 53,
+      "object_offset": "0x184",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 54,
+      "object_offset": "0x186",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 55,
+      "object_offset": "0x188",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 56,
+      "object_offset": "0x18a",
+      "category": 5,
+      "formula": "trunc(1.8*old+50)"
+    },
+    {
+      "index": 57,
+      "object_offset": "0x18c",
+      "category": 2,
+      "formula": "trunc(3*penalty+418+0.13*old)"
+    },
+    {
+      "index": 58,
+      "object_offset": "0x18e",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    },
+    {
+      "index": 59,
+      "object_offset": "0x190",
+      "category": 6,
+      "formula": "trunc(3.5*old)"
+    },
+    {
+      "index": 60,
+      "object_offset": "0x192",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 61,
+      "object_offset": "0x194",
+      "category": 3,
+      "formula": "trunc(2.1*old+2.5*penalty+75)"
+    },
+    {
+      "index": 62,
+      "object_offset": "0x196",
+      "category": 1,
+      "formula": "trunc(5*(penalty+45)+0.5*old)"
+    }
+  ]
+}

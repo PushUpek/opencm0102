@@ -1,0 +1,30 @@
+{
+  "sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    {
+      "address": "0x0054DB50",
+      "name": "cm_db_read_clubs",
+      "comment": "Static analysis 2026-10-14: dispatches club format 1 to 0x0054DC90; format 2 reads count records of 0x245 bytes. Normalizes word +0x80 from zero to one. SHA256 0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86."
+    },
+    {
+      "address": "0x0054E630",
+      "name": "cm_db_read_staff_v2",
+      "comment": "Static: accepts index format 2; reads count records of 0x6E bytes. See research/functions/database-readers.md."
+    },
+    {
+      "address": "0x0054E780",
+      "name": "cm_db_read_staff_v1",
+      "comment": "Static: accepts index format 1; reads count records of 0x9D bytes. Main loader converts these into 0x6E staff records and separate 0x34 history records."
+    },
+    {
+      "address": "0x0054E880",
+      "name": "cm_db_read_nonplayers",
+      "comment": "Static: table type 9; format 2 reads 0x44-byte records, format 1 delegates to 0x0054E9A0. Nonplayer interpretation follows loader diagnostics and requires further field mapping."
+    },
+    {
+      "address": "0x0054F030",
+      "name": "cm_db_read_players",
+      "comment": "Static: table type 10; format 2 reads 0x46-byte records, format 1 delegates to 0x0054F150. Player interpretation follows loader diagnostics; field names not yet established."
+    }
+  ]
+}

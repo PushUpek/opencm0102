@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "method": "original isolated x86 branches and 63-word dispatcher under CrossOver",
+  "original_interval": [
+    "0x006F0426",
+    "0x006F05B7"
+  ],
+  "interval_end_is_exclusive": true,
+  "game_entrypoint_executed": false,
+  "original_file_modified": false,
+  "in_memory_changes": [
+    "rebase 12 floating constant operands",
+    "rebase dispatch operands and 8 jump-table targets",
+    "RET at 0x006F05B7"
+  ],
+  "domain": {
+    "precisions": [
+      24,
+      53,
+      64
+    ],
+    "control_words": [
+      "0x007f",
+      "0x027f",
+      "0x037f"
+    ],
+    "penalties": [
+      -32768,
+      -32767,
+      -1000,
+      -255,
+      -128,
+      -127,
+      -100,
+      -80,
+      -60,
+      -40,
+      -20,
+      -1,
+      0,
+      1,
+      20,
+      255,
+      32767
+    ],
+    "categories": {
+      "count": 8,
+      "old_value_range": [
+        -32768,
+        32767
+      ],
+      "comparisons": 26738688
+    },
+    "dispatcher": {
+      "fields": 63,
+      "seeds": 256,
+      "input_definition": "int16 low bits of seed*257+index*911",
+      "comparisons": 822528
+    }
+  },
+  "comparisons": 27561216,
+  "mismatches": 0,
+  "oracle_sha256": "2e5e4a306907b80500e0fe6c80044a893bba8e1ce3a97bc7fbe7644d33a48dd7",
+  "sources_sha256": {
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/derived.c": "0eb26a03b7b120e3cf18e06a7379dea50d462cb1a546ccee2c459301fb183e04",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_derived.py": "b5c1b7cb7e0101ad93e092cac8dcb328cc97ec213c2a405a9baf717554b4d82e",
+    "tools/check_derived/main.odin": "c5f6cdd99f505ecdb7f1916e96b5e084774699da6c26cd4426455aaec33bfa15",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/penalty/derived.odin": "dabc9883312361f9f310ed8ba1e32b2451b573928c703fe900c7c30cda3fa939"
+  },
+  "compiler": "16.2.0",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "comparison_output": [
+    "categories precision=24 comparisons=8912896 mismatches=0",
+    "categories precision=53 comparisons=8912896 mismatches=0",
+    "categories precision=64 comparisons=8912896 mismatches=0",
+    "dispatcher precision=24 comparisons=274176 mismatches=0",
+    "dispatcher precision=53 comparisons=274176 mismatches=0",
+    "dispatcher precision=64 comparisons=274176 mismatches=0"
+  ],
+  "limitations": [
+    "17 penalty values, not all combinations of two int16 inputs",
+    "synthetic contexts, not a live match",
+    "preceding field computation and following 0x006F44A0 excluded",
+    "gameplay names of the 63 output fields not established"
+  ]
+}

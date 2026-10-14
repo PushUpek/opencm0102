@@ -1,0 +1,40 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    {
+      "address": "0x005B5D10",
+      "name": "cm_tactic_load_file",
+      "comment": "Static: loads file header, 250-byte settings area, first masks at object+0x12D, markers+0x143, second masks+0x14E, and grids+0x164. Then reclassifies slots through 0x005B3560. See research/structures/tactic-layout.md."
+    },
+    {
+      "address": "0x005B3560",
+      "name": "cm_tactic_set_grid_point_and_reclassify",
+      "comment": "Original execution verified on 40 local PCTs and 440 second-mask mutations. Writes one grid point, ranks reference positions across both states, updates masks+0x12D/+0x14E. Not yet ported to Odin."
+    },
+    {
+      "address": "0x005B3C70",
+      "name": "cm_tactic_get_grid_point",
+      "comment": "Returns packed int16 x/y at object+0x164+((slot*2+state)*12+cell_x*4+cell_y)*4. Bounds: slot0..10, state0..1, cell_x0..2, cell_y0..3."
+    },
+    {
+      "address": "0x005B59A0",
+      "name": "cm_tactic_update_formation_summary",
+      "comment": "Aggregates position-to-bit values for first masks into object+0x187B, then normalizes several formation signatures. Does not change the first mask array."
+    },
+    {
+      "address": "0x005B5A60",
+      "name": "cm_tactic_position_to_formation_bit",
+      "comment": "Converts selected canonical 16-bit position masks to formation-summary bits. Contains byte-dispatch table at 0x005B5C4C and pointer table at 0x005B5C2C."
+    },
+    {
+      "address": "0x005B73A0",
+      "name": "cm_tactic_split_position_mask",
+      "comment": "Extracts prioritized role and side from position mask; GK defaults to centre. Invalid role or absent side reaches diagnostics. Names/bit meaning derived from player-field analysis."
+    },
+    {
+      "address": "0x005B7E60",
+      "name": "cm_tactic_get_reference_point",
+      "comment": "Builds reference x/y for a position mask, state and ball cell. Used by grid-point setter while ranking closest positional templates."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "penalty_scaling": [
+    {
+      "address": "006ef5af",
+      "bytes": "d986ed000000",
+      "instruction": "FLD float ptr [ESI + 0xed]",
+      "comment": null
+    },
+    {
+      "address": "006ef5b5",
+      "bytes": "0fbf4e37",
+      "instruction": "MOVSX ECX,word ptr [ESI + 0x37]",
+      "comment": null
+    },
+    {
+      "address": "006ef5b9",
+      "bytes": "dc0d38d79600",
+      "instruction": "FMUL double ptr [0x0096d738]",
+      "comment": null
+    },
+    {
+      "address": "006ef5bf",
+      "bytes": "894c241c",
+      "instruction": "MOV dword ptr [ESP + 0x1c],ECX",
+      "comment": null
+    },
+    {
+      "address": "006ef5c3",
+      "bytes": "dc2d30d79600",
+      "instruction": "FSUBR double ptr [0x0096d730]",
+      "comment": null
+    },
+    {
+      "address": "006ef5c9",
+      "bytes": "db44241c",
+      "instruction": "FILD dword ptr [ESP + 0x1c]",
+      "comment": null
+    },
+    {
+      "address": "006ef5cd",
+      "bytes": "dec9",
+      "instruction": "FMULP",
+      "comment": null
+    },
+    {
+      "address": "006ef5cf",
+      "bytes": "e86c602500",
+      "instruction": "CALL 0x00945640",
+      "comment": null
+    },
+    {
+      "address": "006ef5d4",
+      "bytes": "66894637",
+      "instruction": "MOV word ptr [ESI + 0x37],AX",
+      "comment": null
+    }
+  ],
+  "versatility_assignment": [
+    {
+      "address": "006edffb",
+      "bytes": "0fbe4742",
+      "instruction": "MOVSX EAX,byte ptr [EDI + 0x42]",
+      "comment": null
+    },
+    {
+      "address": "006edfff",
+      "bytes": "89442434",
+      "instruction": "MOV dword ptr [ESP + 0x34],EAX",
+      "comment": null
+    },
+    {
+      "address": "006ee003",
+      "bytes": "db442434",
+      "instruction": "FILD dword ptr [ESP + 0x34]",
+      "comment": null
+    },
+    {
+      "address": "006ee007",
+      "bytes": "d99eed000000",
+      "instruction": "FSTP float ptr [ESI + 0xed]",
+      "comment": null
+    }
+  ],
+  "constants": {
+    "address": "0x0096D730",
+    "hex": "dd2406819543f13fd34d62105839a43f",
+    "float64_values": [
+      1.079,
+      0.0395
+    ]
+  }
+}

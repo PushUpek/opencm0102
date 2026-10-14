@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "method": "isolated original x86 fragment and original conversion helper under CrossOver",
+  "game_entrypoint_executed": false,
+  "original_file_modified": false,
+  "in_memory_changes": [
+    "rebase two absolute constant addresses",
+    "RET at original VA 0x006EF5D8"
+  ],
+  "domain": {
+    "penalty": [
+      -32768,
+      32767
+    ],
+    "integer_versatility": [
+      1,
+      20
+    ],
+    "x87_control_words": [
+      "0x007f",
+      "0x027f",
+      "0x037f"
+    ],
+    "arithmetic_rounding": "nearest even; conversion truncates toward zero"
+  },
+  "cases": 3932160,
+  "mismatches": 0,
+  "oracle_sha256": "d9e8031f76dae78d1bf74b6968842ca6645fcf9a62ecdfaccf5c1d2ea9cf994d",
+  "sources_sha256": {
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/check_penalty/main.odin": "635308c14ce8a4ea9d0a54d19109b3ab6e3563c788d18037ceed6bd9d5329e6f",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e"
+  },
+  "compiler": "16.2.0",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "comparison_output": [
+    "precision=24 cases=1310720 mismatches=0",
+    "precision=53 cases=1310720 mismatches=0",
+    "precision=64 cases=1310720 mismatches=0"
+  ],
+  "limitations": [
+    "actual in-game x87 control word not captured",
+    "full positional-penalty calculation not tested",
+    "noninteger versatility and other rounding modes not supported"
+  ]
+}

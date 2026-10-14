@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-15",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "source_url": "https://github.com/agevak/CM0102/blob/4e18ac82878b9d2b3c03cddf53c9e9f6b888e605/Patches/InMatchAttributes/InMatchAttributesRaw.src",
+  "source_blob_sha": "d20a22e5c228c7f14e9ed1b5d48ca073d13ef033",
+  "method": "Compare each declared old-byte block against the local PE at its virtual address; no patches applied",
+  "blocks": [
+    {
+      "label": "Anticipation. Calls 005442F0.",
+      "address": "0x54366f",
+      "compared_bytes": 209,
+      "status": "matched"
+    },
+    {
+      "label": "Crossing. Calls 005442F0.",
+      "address": "0x543722",
+      "compared_bytes": 49,
+      "status": "matched"
+    },
+    {
+      "label": "Decisions. Calls 005442F0.",
+      "address": "0x5435c8",
+      "compared_bytes": 57,
+      "status": "matched"
+    },
+    {
+      "label": "Dribbling. Calls 005442F0.",
+      "address": "0x543776",
+      "compared_bytes": 70,
+      "status": "matched"
+    },
+    {
+      "label": "Finishing. Calls 005442F0.",
+      "address": "0x54396c",
+      "compared_bytes": 75,
+      "status": "matched"
+    },
+    {
+      "label": "Handling. Calls 005442F0.",
+      "address": "0x5437ca",
+      "compared_bytes": 177,
+      "status": "matched"
+    },
+    {
+      "label": "Heading. Calls 005442F0.",
+      "address": "0x543814",
+      "compared_bytes": 55,
+      "status": "matched"
+    },
+    {
+      "label": "Long shots. Calls 005442F0.",
+      "address": "0x5439d6",
+      "compared_bytes": 53,
+      "status": "matched"
+    },
+    {
+      "label": "Marking. Calls 005442F0.",
+      "address": "0x543847",
+      "compared_bytes": 72,
+      "status": "matched"
+    },
+    {
+      "label": "Movement. Calls 005442F0.",
+      "address": "0x543891",
+      "compared_bytes": 81,
+      "status": "matched"
+    },
+    {
+      "label": "One on ones. Calls 005442F0.",
+      "address": "0xde70a1",
+      "compared_bytes": 59,
+      "status": "not mapped in original"
+    },
+    {
+      "label": "Passing. Calls 005442F0.",
+      "address": "0x5438e5",
+      "compared_bytes": 58,
+      "status": "matched"
+    },
+    {
+      "label": "Penalties. Calls 005442F0.",
+      "address": "0xde70f9",
+      "compared_bytes": 50,
+      "status": "not mapped in original"
+    },
+    {
+      "label": "Positioning. Calls 005442F0.",
+      "address": "0x543904",
+      "compared_bytes": 80,
+      "status": "matched"
+    },
+    {
+      "label": "Reflexes. Calls 005442F0.",
+      "address": "0x543923",
+      "compared_bytes": 95,
+      "status": "matched"
+    },
+    {
+      "label": "Tackling. Calls 005442F0.",
+      "address": "0x5439ae",
+      "compared_bytes": 54,
+      "status": "matched"
+    },
+    {
+      "label": "Vision. Calls 005442F0.",
+      "address": "0x5436db",
+      "compared_bytes": 105,
+      "status": "matched"
+    },
+    {
+      "label": "Movement. Calls 005442F0.",
+      "address": "0x8b48b6",
+      "compared_bytes": 104,
+      "status": "matched"
+    },
+    {
+      "label": "Tackling. Calls 005442F0.",
+      "address": "0x8b47f0",
+      "compared_bytes": 70,
+      "status": "matched"
+    },
+    {
+      "label": "Passing. Calls 005442F0.",
+      "address": "0x8b4839",
+      "compared_bytes": 100,
+      "status": "matched"
+    },
+    {
+      "label": "Positioning. Calls 005442F0.",
+      "address": "0x8b47b0",
+      "compared_bytes": 198,
+      "status": "different"
+    },
+    {
+      "label": "[out] eax - display value.",
+      "address": "0x5442f0",
+      "compared_bytes": 565,
+      "status": "matched"
+    },
+    {
+      "label": "Second piece of main function.",
+      "address": "0x54367d",
+      "compared_bytes": 195,
+      "status": "matched"
+    },
+    {
+      "label": "Color decider function.",
+      "address": "0x9660dc",
+      "compared_bytes": 68,
+      "status": "different"
+    },
+    {
+      "label": "Caller 1.",
+      "address": "0x87afa3",
+      "compared_bytes": 5,
+      "status": "different"
+    },
+    {
+      "label": "Caller 2. Players.",
+      "address": "0x87abf1",
+      "compared_bytes": 5,
+      "status": "different"
+    }
+  ],
+  "limitations": [
+    "Some entries require another patch and cannot be expected to match the original image.",
+    "Matching old bytes validates a code location, not the numerical behavior of replacement code."
+  ]
+}

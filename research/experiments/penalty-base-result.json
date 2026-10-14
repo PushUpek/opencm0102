@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "stage": "base",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": [
+    "0x006EECBE",
+    "0x006EF1B5"
+  ],
+  "interval_end_is_exclusive": true,
+  "method": "original isolated x86 instructions and original helpers under CrossOver",
+  "game_entrypoint_executed": false,
+  "original_file_modified": false,
+  "in_memory_changes": [
+    "rebase absolute constant operands",
+    "insert RET after interval"
+  ],
+  "domain": {
+    "first_mask": [
+      0,
+      8191
+    ],
+    "attribute_profiles": 16,
+    "profile_definition": "profile 0: all 0; profile 1: all 20; otherwise byte j=(profile*7+j*11+profile*j*3)%21, j=0..11",
+    "attribute_offsets": [
+      "0x0f",
+      "0x1a"
+    ],
+    "second_masks": [
+      "0x0000",
+      "0x0808",
+      "0x0804",
+      "0x0810",
+      "0x0840",
+      "0x0088",
+      "0x0082",
+      "0x0101"
+    ],
+    "tactical_flag": [
+      false,
+      true
+    ],
+    "update_state": [
+      false
+    ],
+    "versatility": "not used",
+    "team_counter": "not used",
+    "side": "profile%2",
+    "slot": "profile%11",
+    "x87_control_words": [
+      "0x007f",
+      "0x027f",
+      "0x037f"
+    ]
+  },
+  "cases": 6291456,
+  "mismatches": 0,
+  "compared_outputs": [
+    "int16 penalty"
+  ],
+  "oracle_sha256": "1e056fb365d51a8ef03a31ea4846916e6fdac7d47c1856e93bc0edf995491529",
+  "sources_sha256": {
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/base.c": "bb6b02f8cdf6c6768c1ed32292fdb3124f68ebf728116fee06fd9e439f151603",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_extended.py": "6fd9bb1fcbff452e4e622d803806ccb4e91efbdccc2398da0fcaba55f1c6a1b8",
+    "tools/check_base_penalty/main.odin": "3636c621bb6ad087334acc5d06630b01e562cfdf17614380ee47614babd4f3f1",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/penalty/base.odin": "aaead419a30c610033c82d83ab7d0eb2da9f4e180fc83003d68e9f307a76eb8d"
+  },
+  "compiler": "16.2.0",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "comparison_output": [
+    "precision=24 cases=2097152 mismatches=0",
+    "precision=53 cases=2097152 mismatches=0",
+    "precision=64 cases=2097152 mismatches=0"
+  ],
+  "limitations": [
+    "synthetic contexts; no live match trace",
+    "actual in-game x87 control word unknown",
+    "not all combinations of twelve attributes or second masks tested",
+    "initial attribute refresh and downstream derived attributes excluded"
+  ]
+}
