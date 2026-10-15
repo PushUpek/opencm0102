@@ -1,0 +1,28 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 393216,
+  "mismatches": 0,
+  "original_interval": "0x006ECF74..0x006ECFAD",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_heading.odin": "11f65e442c6af94cce23fff28e9a06f4c7881005b59177cf0b01158363e388e0",
+    "src/sim/penalty/working_power.odin": "948bd51ed8a9bb41f7f01376d19735718b1cd0439f3d2b3229f26fe9311877bd",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_heading_power/main.odin": "6d953eda8e1d7f0196399477a240405b057f3204f782d9501b29c8760282a573",
+    "tools/penalty_oracle/heading_power.c": "8fc279e6ecb4ae98f29e5991cb8d146ec860eabc7ea4b8de54e7da0ffabb3860",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_heading_power.py": "34eb44f74211c4da8543deebca366248d0c2b29db5436a10644855b445988527",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "d3cc36dcf39020d4d1f67228595441935ac9058ffbc19ede349732885cd7ca16",
+  "limitations": [
+    "Bounded Q96 approximation, final binary32 checked; internal 80-bit intermediates not compared",
+    "Finite input corpus; exponent is original binary64 1.2, threshold 18",
+    "No live match"
+  ]
+}

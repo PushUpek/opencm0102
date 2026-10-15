@@ -1,0 +1,28 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 5767168,
+  "mismatches": 0,
+  "original_functions": [
+    "0x005B8DC0",
+    "0x006D5B20",
+    "0x005B2AE0"
+  ],
+  "corpus": "All u16 masks in each slot and each half, both selected sides; opposite team alternates between rejecting and accepting masks",
+  "sources_sha256": {
+    "src/legacy/tactics/predicate.odin": "3318e152ef8c0185bc1dbb782be58e47bd4b6178035ead5521e2e57c9f4b5be2",
+    "src/legacy/tactics/pct.odin": "6b672d4da56bb87519e624134d1aeab748cc3db3fbd75d428203dc25bf8d72b6",
+    "src/legacy/match/opponent_predicate.odin": "640a1749ecf3b1948bff4a1b25502636c85852f151263cd9556adac393368c57",
+    "src/legacy/match/positions.odin": "89fc5bc4c84d95352f2a7886ac9429bfed115a963019092b35d455a2e399a5ae",
+    "tools/check_tactic_predicate/main.odin": "a0c1f19f19cadef6c264f01dc2ff33511ff5e13f5aad3a59e52a981a582ce8b6",
+    "tools/penalty_oracle/tactic_predicate.c": "159608c125282acbb73859928e3fea472b41b11e825d09e3eebcf885683b84a2",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_tactic_predicate.py": "393bf7f2289ecd2ec570d97015a7a726348ee0eb187110fbe5a31371f731b9e8",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "0980e12323aa844cfb1f3eb2c196b31ce7a2e9e016ab80e4823d41a6695ab3a3",
+  "limitations": [
+    "Stable valid tactic records only",
+    "Single variable mask; finite corpus does not exhaust all 22-mask combinations",
+    "No live match"
+  ]
+}

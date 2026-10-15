@@ -1,0 +1,38 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 43008,
+  "mismatches": 0,
+  "original_fragment": "0x006ECBCA..0x006ECC06",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "skills": "All signed bytes",
+  "common": [
+    -32768,
+    -1,
+    0,
+    150,
+    151,
+    32766,
+    32767
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_8d.odin": "c092a2c6a3762b2d173a790bee4d870baa8718e2f6ac10508edf2c88e3147729",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "tools/check_working_8d_base/main.odin": "8acc2693944d263e6724500fea586bdca0564565daf0a121595beeb0183b5cec",
+    "tools/penalty_oracle/working_8d_base.c": "027c4e8bb810e9fe611b62896089332213d814e8f8fa66a6684868e2cf8c24d2",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_8d_base.py": "9a492f984d0be31ed81126c507f119b454bfd0d2c0c593a8cb3473e465cd35b4",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "b1a2b8a15103b1f6c6e8ef3456e0bcdb8db2e1295a0e92efc3a040e87b270bc1",
+  "limitations": [
+    "Base only; club and mask corrections excluded",
+    "Finite input corpus, no live match",
+    "Common, modifier and skill supplied; later opponent-mask and nonlinear corrections excluded"
+  ]
+}

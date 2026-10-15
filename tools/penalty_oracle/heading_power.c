@@ -1,0 +1,35 @@
+#define main scaling_main
+#include "main.c"
+#undef main
+static uint32_t evaluate(void *entry,unsigned char *object,int high,unsigned short cw) {
+ unsigned short before,after;
+ __asm__ volatile("fnstcw %0":"=m"(before));__asm__ volatile("fldcw %0"::"m"(cw));
+ __asm__ volatile("pushl %%ebp\n\txorl %%ebp,%%ebp\n\tsubl $96,%%esp\n\tcall *%%edi\n\taddl $96,%%esp\n\tpopl %%ebp"
+ :"+b"(high),"+D"(entry):"S"(object):"eax","ecx","edx","memory","cc","st","st(1)");
+ __asm__ volatile("fnstcw %0":"=m"(after));__asm__ volatile("fldcw %0"::"m"(before));if(after!=cw)die("cw changed");uint32_t result;memcpy(&result,object+0xa9,4);return result;
+}
+static uint32_t input_bits(unsigned i) {
+ unsigned j=i&16383;
+ switch(i>>14) {
+ case 0:return 0x41900000+j;
+ case 1:return 0x42000000-8192+j;
+ case 2:return 0x47800000-16383+j;
+ default:return 0x41900000+(uint32_t)(((uint64_t)j*1664525+1013904223)%0x5f00001);
+ }
+}
+int main(int argc,char **argv) {
+ if(argc!=3)die("usage");unsigned char *image=map_image(argv[1]);
+ const uint32_t sites[]={0x6ecf7a,0x6ecf91,0x6ecf97,0x6ecfa2};
+ for(unsigned i=0;i<sizeof(sites)/sizeof(*sites);i++){uint32_t a;memcpy(&a,image+sites[i]-0x400000+2,4);if(a<0x967000||a>0x96e000)die("constant");a=(uint32_t)image+a-0x400000;memcpy(image+sites[i]-0x400000+2,&a,4);}
+ const uint32_t globals[]={0x94606f,0x94608c,0x94607c,0x946099};
+ for(unsigned i=0;i<sizeof(globals)/sizeof(*globals);i++){uint32_t a;memcpy(&a,image+globals[i]-0x400000,4);if(a!=0xde2f84&&a!=0xad6c28)die("pow global");a=(uint32_t)image+a-0x400000;memcpy(image+globals[i]-0x400000,&a,4);}
+ uint32_t runtime_mode;memcpy(&runtime_mode,image+0x9e2f84,4);if(runtime_mode!=0)die("unsupported CRT runtime mode");
+ image[0x2ecfae]=0xc3;FlushInstructionCache(GetCurrentProcess(),image,0x700000);
+ const unsigned short modes[]={0x007f,0x027f,0x037f};unsigned char object[512]={0};
+ FILE *out=fopen(argv[2],"wb");if(!out)die("open");
+ for(int mode=0;mode<3;mode++)for(unsigned i=0;i<65536;i++)for(int high=0;high<2;high++) {
+  uint32_t bits=input_bits(i);memcpy(object+0xa9,&bits,4);uint32_t value=evaluate(image+0x2ecf74,object,high,modes[mode]);
+  if(fwrite(&value,4,1,out)!=1)die("write");
+ }
+ if(fclose(out))die("close");fprintf(stderr,"completed heading power\n");return 0;
+}

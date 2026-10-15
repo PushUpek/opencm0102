@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-15T11:34:18.887923+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragments": [
+    "0x006ECD32..0x006ECDC9"
+  ],
+  "comparisons": 294912,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_float.odin": "a4232f758c66bf7548fdd4e3a41941700e0bf05682e7c9cc841629fe8a4f03a5",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_working_95/main.odin": "9a66b20d8a886721a07cd0563edfa5f9e5a36f0f35f5227316871c1078b5bd1a",
+    "tools/penalty_oracle/working_95.c": "c7d1dbad73aac8590a3befefc8015545e9b81490fa7b6aa92f86cc200c064fa8",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_95.py": "64357df937acb2ca140fd67a0638cbf77d3e2686a0e17e5fa74dcb24876df2b6",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "30c698bea1ff8ae84a8c9c43b7dc7ac48f4ec3ef924e676d5bcf9de5d6423b23",
+  "limitations": [
+    "Finite modifier zero or magnitude in [2^-32,65536]; no subnormals/NaN/Inf",
+    "Original full +0x95 fragment and mask readers execute; upstream generator external",
+    "All signed skills with selected common/modifier patterns; all u16 masks sampled; valid/missing match and invalid slots; sides 0/1",
+    "No live match"
+  ]
+}

@@ -1,0 +1,644 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function_start": "0x006EC010",
+  "function_end": "0x006EECA9",
+  "instruction_count": 3139,
+  "method": "Unique offsets of original FST/FSTP float ptr [ESI+offset] in the entire Ghidra function body; ESI is the match player object.",
+  "continuous_verified_checkpoint": "0x006EE238",
+  "float_fields": 34,
+  "continuous_creation_verified": 34,
+  "continuous_creation_remaining": 0,
+  "note": "Creation/prefix validation is not full-function validation: later cross-field and contextual modifications are not yet ported.",
+  "fields": [
+    {
+      "offset": "0x71",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edb9f",
+      "store_addresses": [
+        "0x006edb9f",
+        "0x006edbce"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x75",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edc37",
+      "store_addresses": [
+        "0x006edc37",
+        "0x006ee829",
+        "0x006ee916"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee829",
+        "0x006ee916"
+      ]
+    },
+    {
+      "offset": "0x79",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edc22",
+      "store_addresses": [
+        "0x006edc22"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x7d",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecada",
+      "store_addresses": [
+        "0x006ecada",
+        "0x006ecb66",
+        "0x006ecbb5",
+        "0x006ecbc7",
+        "0x006ee15b",
+        "0x006ee270",
+        "0x006ee3f8"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee270",
+        "0x006ee3f8"
+      ]
+    },
+    {
+      "offset": "0x81",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edc52",
+      "store_addresses": [
+        "0x006edc52"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x85",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edc70",
+      "store_addresses": [
+        "0x006edc70"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x89",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edc8e",
+      "store_addresses": [
+        "0x006edc8e"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x8d",
+      "type": "float32",
+      "label": "Crossing",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecc01",
+      "store_addresses": [
+        "0x006ecc01",
+        "0x006ecc97",
+        "0x006eccea"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0x91",
+      "type": "float32",
+      "label": "Decisions",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecd19",
+      "store_addresses": [
+        "0x006ecd19",
+        "0x006ee14c",
+        "0x006ee356",
+        "0x006ee588",
+        "0x006ee5cf",
+        "0x006ee699",
+        "0x006ee6e0"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee356",
+        "0x006ee588",
+        "0x006ee5cf",
+        "0x006ee699",
+        "0x006ee6e0"
+      ]
+    },
+    {
+      "offset": "0x95",
+      "type": "float32",
+      "label": "Dribbling",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecd71",
+      "store_addresses": [
+        "0x006ecd71",
+        "0x006ecdab",
+        "0x006ee13a",
+        "0x006ee2b5",
+        "0x006ee344",
+        "0x006ee431",
+        "0x006ee576",
+        "0x006ee605",
+        "0x006ee687",
+        "0x006ee716"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee2b5",
+        "0x006ee344",
+        "0x006ee431",
+        "0x006ee576",
+        "0x006ee605",
+        "0x006ee687",
+        "0x006ee716"
+      ]
+    },
+    {
+      "offset": "0x99",
+      "type": "float32",
+      "label": "Finishing",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ece01",
+      "store_addresses": [
+        "0x006ece01",
+        "0x006ece62",
+        "0x006ecea4",
+        "0x006ecef1",
+        "0x006ee443"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee443"
+      ]
+    },
+    {
+      "offset": "0x9d",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edcdb",
+      "store_addresses": [
+        "0x006edcdb",
+        "0x006ee083",
+        "0x006ee116",
+        "0x006ee2a3",
+        "0x006ee320",
+        "0x006ee41f",
+        "0x006ee552",
+        "0x006ee5e1",
+        "0x006ee663",
+        "0x006ee6f2"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee2a3",
+        "0x006ee320",
+        "0x006ee41f",
+        "0x006ee552",
+        "0x006ee5e1",
+        "0x006ee663",
+        "0x006ee6f2"
+      ]
+    },
+    {
+      "offset": "0xa1",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edcfb",
+      "store_addresses": [
+        "0x006edcfb"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xa5",
+      "type": "float32",
+      "label": "Handling",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecf26",
+      "store_addresses": [
+        "0x006ecf26"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xa9",
+      "type": "float32",
+      "label": "Heading",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecf5b",
+      "store_addresses": [
+        "0x006ecf5b",
+        "0x006ecfa8",
+        "0x006ee17c"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xad",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edd19",
+      "store_addresses": [
+        "0x006edd19",
+        "0x006ee16a"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xb1",
+      "type": "float32",
+      "label": "LongShots",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ecfca",
+      "store_addresses": [
+        "0x006ecfca"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xb5",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed00d",
+      "store_addresses": [
+        "0x006ed00d",
+        "0x006ed081"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xb9",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed310",
+      "store_addresses": [
+        "0x006ed310",
+        "0x006ed3b4",
+        "0x006ed3cc",
+        "0x006ee0a7",
+        "0x006ee1c4"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xbd",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed40e",
+      "store_addresses": [
+        "0x006ed40e"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xc1",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edddb",
+      "store_addresses": [
+        "0x006edddb",
+        "0x006ede0d",
+        "0x006ee2c7",
+        "0x006ee368",
+        "0x006ee455",
+        "0x006ee617",
+        "0x006ee728"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee2c7",
+        "0x006ee368",
+        "0x006ee455",
+        "0x006ee617",
+        "0x006ee728"
+      ]
+    },
+    {
+      "offset": "0xc5",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed441",
+      "store_addresses": [
+        "0x006ed441",
+        "0x006ed4ea",
+        "0x006ed524",
+        "0x006ee1a0"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xc9",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed553",
+      "store_addresses": [
+        "0x006ed553"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xcd",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed7f5",
+      "store_addresses": [
+        "0x006ed7f5",
+        "0x006ed899",
+        "0x006ed8bc",
+        "0x006ed921",
+        "0x006ee18e"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xd1",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed98d",
+      "store_addresses": [
+        "0x006ed98d"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xd5",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edf0d",
+      "store_addresses": [
+        "0x006edf0d",
+        "0x006edf4c",
+        "0x006edf9e"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xd9",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ede32",
+      "store_addresses": [
+        "0x006ede32"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xdd",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed9c0",
+      "store_addresses": [
+        "0x006ed9c0",
+        "0x006ee1b2"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xe1",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edfb0",
+      "store_addresses": [
+        "0x006edfb0",
+        "0x006eea70",
+        "0x006eebd4",
+        "0x006eec3c",
+        "0x006eec9a"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006eea70",
+        "0x006eebd4",
+        "0x006eec3c",
+        "0x006eec9a"
+      ]
+    },
+    {
+      "offset": "0xe5",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edff5",
+      "store_addresses": [
+        "0x006edff5"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xe9",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ed9ef",
+      "store_addresses": [
+        "0x006ed9ef"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xed",
+      "type": "float32",
+      "label": "Versatility",
+      "label_provenance": "community label; byte-to-float flow verified; not independently verified in GUI",
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ee007",
+      "store_addresses": [
+        "0x006ee007"
+      ],
+      "later_direct_stores_after_checkpoint": []
+    },
+    {
+      "offset": "0xf1",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006edad3",
+      "store_addresses": [
+        "0x006edad3",
+        "0x006edb22",
+        "0x006ee095",
+        "0x006ee128",
+        "0x006ee291",
+        "0x006ee332",
+        "0x006ee40d",
+        "0x006ee564",
+        "0x006ee5f3",
+        "0x006ee675",
+        "0x006ee704"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee291",
+        "0x006ee332",
+        "0x006ee40d",
+        "0x006ee564",
+        "0x006ee5f3",
+        "0x006ee675",
+        "0x006ee704"
+      ]
+    },
+    {
+      "offset": "0xf5",
+      "type": "float32",
+      "label": null,
+      "label_provenance": null,
+      "creation_verified_in_continuous_prefix": true,
+      "standalone_port_verified": true,
+      "first_store": "0x006ee071",
+      "store_addresses": [
+        "0x006ee071",
+        "0x006ee231",
+        "0x006ee27f",
+        "0x006ee30e",
+        "0x006ee3e9",
+        "0x006ee491",
+        "0x006ee4c6",
+        "0x006ee4fd",
+        "0x006ee540",
+        "0x006ee5bd",
+        "0x006ee651",
+        "0x006ee6ce",
+        "0x006ee785",
+        "0x006ee806",
+        "0x006ee872",
+        "0x006ee8f3",
+        "0x006ee9ad",
+        "0x006eea00",
+        "0x006eea5e",
+        "0x006eeb17",
+        "0x006eebc2"
+      ],
+      "later_direct_stores_after_checkpoint": [
+        "0x006ee27f",
+        "0x006ee30e",
+        "0x006ee3e9",
+        "0x006ee491",
+        "0x006ee4c6",
+        "0x006ee4fd",
+        "0x006ee540",
+        "0x006ee5bd",
+        "0x006ee651",
+        "0x006ee6ce",
+        "0x006ee785",
+        "0x006ee806",
+        "0x006ee872",
+        "0x006ee8f3",
+        "0x006ee9ad",
+        "0x006eea00",
+        "0x006eea5e",
+        "0x006eeb17",
+        "0x006eebc2"
+      ],
+      "unconditional_creation_store": "0x006ee231",
+      "pre_creation_conditional_store": "0x006ee071",
+      "creation_note": "The earlier conditional country multiplier is overwritten by unconditional calculation at 006EE231."
+    }
+  ],
+  "additional_layers": {
+    "common": {
+      "offset": "0x3b",
+      "type": "int16",
+      "status": "verified earlier prefix; auxiliary value, not included in 34 float fields"
+    },
+    "derived": {
+      "count": 63,
+      "type": "int16",
+      "offsets": "0x11a..0x196 step 2",
+      "map": "research/structures/derived-attribute-table.json",
+      "status": "Final dispatcher/formulas verified; upstream construction and full integration not yet verified."
+    }
+  },
+  "verified_shared_correction_blocks": [
+    "0x006EE00D..0x006EE0AC",
+    "0x006EE0AD..0x006EE1C9"
+  ],
+  "next_unverified_interval": "0x006EE239..0x006EECA9"
+}

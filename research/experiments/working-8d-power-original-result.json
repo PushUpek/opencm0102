@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-15T11:19:44.527872+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006ECCB6..0x006ECCEF",
+  "method": "Original x86 nonlinear fragment including actual 0x00945FF0 and CRT helpers",
+  "odin_port_validated": false,
+  "original_executions": 393216,
+  "passthrough_checks": 196608,
+  "precision_index": [
+    24,
+    53,
+    64
+  ],
+  "precision_output_differences": {
+    "0/1": 3071,
+    "0/2": 3071,
+    "1/2": 0
+  },
+  "samples": [
+    {
+      "input_bits": "0x41800000",
+      "outputs_bits": [
+        "0x41800000",
+        "0x41800000",
+        "0x41800000"
+      ]
+    },
+    {
+      "input_bits": "0x41800001",
+      "outputs_bits": [
+        "0x41800000",
+        "0x41800000",
+        "0x41800000"
+      ]
+    },
+    {
+      "input_bits": "0x41802000",
+      "outputs_bits": [
+        "0x41800b50",
+        "0x41800b50",
+        "0x41800b50"
+      ]
+    },
+    {
+      "input_bits": "0x41803fff",
+      "outputs_bits": [
+        "0x41801ae8",
+        "0x41801ae8",
+        "0x41801ae8"
+      ]
+    },
+    {
+      "input_bits": "0x41ffe000",
+      "outputs_bits": [
+        "0x423fd802",
+        "0x423fd801",
+        "0x423fd801"
+      ]
+    },
+    {
+      "input_bits": "0x42000000",
+      "outputs_bits": [
+        "0x42400000",
+        "0x42400000",
+        "0x42400000"
+      ]
+    },
+    {
+      "input_bits": "0x477fc001",
+      "outputs_bits": [
+        "0x497f9d05",
+        "0x497f9d05",
+        "0x497f9d05"
+      ]
+    },
+    {
+      "input_bits": "0x47800000",
+      "outputs_bits": [
+        "0x497fed00",
+        "0x497fed00",
+        "0x497fed00"
+      ]
+    },
+    {
+      "input_bits": "0x41eef355",
+      "outputs_bits": [
+        "0x422b0e38",
+        "0x422b0e38",
+        "0x422b0e38"
+      ]
+    },
+    {
+      "input_bits": "0x4758cc3a",
+      "outputs_bits": [
+        "0x494fe717",
+        "0x494fe717",
+        "0x494fe717"
+      ]
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/working_8d_power.c": "1776ed0f09ec951862c7c8646767b19cd2f815f430aae670fc787070ed3f54cd",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_8d_power_original.py": "588128457e79a97c527cfdc85385b096dc0b9fb32b160ea2ec678314a516cda3",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "9479997e130f5eb87d91655f394745f138fbb925eaad6a2fcbdd2d2ccaf9ebba",
+  "limitations": [
+    "This captures a reference corpus only; no claimed Odin equivalence",
+    "Positive finite input corpus in [16,65536], high flags 0/1, masked exceptions, nearest-even",
+    "CRT runtime mode 0; exceptional pow paths excluded",
+    "No live match"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-15T11:27:55.608257+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006ECCB6..0x006ECCEF",
+  "original_extended_executions": 6082650,
+  "comparisons": 6475866,
+  "mismatches": 0,
+  "baseline_comparisons": 393216,
+  "extended_comparisons": 6082650,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "method": "Original x86 with real CRT pow helpers; final binary32 bit patterns vs deterministic Q96 Odin model",
+  "corpus": [
+    "Baseline 65536 float32 inputs",
+    "12 exponent bands with 65536 samples each",
+    "2049 neighboring floats around 16+k^4 for k=1..15",
+    "131072 independently mixed input bit patterns",
+    "Both high flags 0/1 in each precision"
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_power.odin": "948bd51ed8a9bb41f7f01376d19735718b1cd0439f3d2b3229f26fe9311877bd",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_working_8d_power/main.odin": "d94a3c3be5f7bed3749180d9302a229939abf7826f4d839401cec148b95276e2",
+    "tools/penalty_oracle/working_8d_power_extended.c": "4bcb60da433009261d9f5b99062127294abd162152a378d61c34003785b3d5b6",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_8d_power.py": "d5b81e7c802ea592eac927b153d6a542f410733b6d2bd281cf7ca41acfc65eaf",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "baseline_output_sha256": "9479997e130f5eb87d91655f394745f138fbb925eaad6a2fcbdd2d2ccaf9ebba",
+  "output_sha256": "69550d6d2336eefd92a47f3b6ba7a13790c647a4f397e9e16fbf557ad48633e4",
+  "limitations": [
+    "Bounded finite float32 input [0,65536], nearest-even, masked exceptions, CRT mode 0",
+    "Q96 approximates the transcendental results before explicit 64-bit-significand rounding; internal 80-bit intermediates not compared",
+    "Finite corpus does not exhaust all supported float32 inputs or prove every hardware implementation of FYL2X/F2XM1",
+    "No general pow or NaN/Inf/negative-base handling; no live match"
+  ]
+}

@@ -2,7 +2,81 @@
 
 Aktualizacja: 2026-10-15. Lista jest aktualizowana podczas pracy w tym czacie.
 
-## Pierwsza seria
+## Aktualny zakres odświeżania — licznik i pełna lista pól
+
+**Tworzenie roboczych float32 w ciągłym przebiegu: 34/34 sprawdzone, 0/34 pozostało.**
+Obecna granica walidacji: `0x006EC010..0x006EE238`. Cała funkcja kończy się
+pod `0x006EECA9`. Dwa pierwsze bloki wspólnych korekt są sprawdzone;
+pozostałe korekty od `0x006EE239` wymagają dalszej pracy.
+Zaznaczenie poniżej oznacza sprawdzone **tworzenie pola w tym prefixie**,
+nie gotową całą funkcję ani końcowe zachowanie pola po wszystkich korektach.
+
+| Warstwa | Ile pól | Co jest sprawdzone | Co pozostaje |
+| --- | ---: | --- | --- |
+| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie wszystkich 34 oraz dwa pierwsze bloki korekt | Dalsze korekty od `0x006EE239` i pełna integracja |
+| Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Końcowy dispatcher i wzory dla wszystkich 63 | Tworzenie wejść/kombinacji i pełne połączenie z karą |
+| Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie w dotychczasowym prefixie | Pełna integracja całej funkcji |
+
+**34 + 63 to dwie warstwy wartości, a nie 97 niezależnych atrybutów profilu.**
+Potwierdzenie liczby 34: wszystkie 3139 instrukcji funkcji zostały przejrzane
+pod kątem unikalnych docelowych offsetów `FST/FSTP float ptr [ESI+offset]`.
+Adresy zapisów i status każdego pola: [pełny spis](structures/working-attribute-inventory.json).
+Mapa 63 dalszych pól: [dispatcher int16](structures/derived-attribute-table.json).
+
+### Checklist: tworzenie 34 roboczych float32
+
+Nazwy w nawiasach pochodzą ze sprawdzonej mapy społeczności; nie wszystkie
+zostały niezależnie potwierdzone w GUI. Nienazwanym polom nie przypisujemy
+zgadywanych etykiet. Lista jest uporządkowana według offsetu, nie kolejności kodu.
+
+- [x] `0x71` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x75` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x79` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x7d` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x81` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x85` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x89` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x8d` (Crossing) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x91` (Decisions) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x95` (Dribbling) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x99` (Finishing) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0x9d` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xa1` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xa5` (Handling) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xa9` (Heading) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xad` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xb1` (LongShots) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xb5` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xb9` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xbd` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xc1` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xc5` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xc9` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xcd` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xd1` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xd5` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xd9` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xdd` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xe1` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xe5` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xe9` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xed` (Versatility) — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xf1` — tworzenie sprawdzone w ciągłym przebiegu.
+- [x] `0xf5` — tworzenie sprawdzone w ciągłym przebiegu.
+
+### Pozostałe bramki poza powyższą checklistą
+
+- [ ] Pozostałe wspólne/kontekstowe korekty floatów: `0x006EE239..0x006EECA9` — **następny krok**.
+- [ ] Tworzenie wejść 63 pól int16 i połączenie z gotowym dispatcherem.
+- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
+- [ ] Pełne odświeżanie połączone z karą pozycyjną.
+- [ ] Walidacja GUI edytora.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+Poniżej znajduje się **chronologiczny dziennik** wcześniejszych etapów.
+Starsze listy TODO opisują stan z chwili wpisu; aktualny zakres i licznik są powyżej.
+
+## Historia — pierwsza seria
 
 - [x] Połączyć się z Ghidrą i potwierdzić badany program oraz SHA-256.
 - [x] Sporządzić manifest plików i rozpoznać deklarowaną wersję EXE (3.9.68; modyfikacje nadal do sprawdzenia).
@@ -403,3 +477,239 @@ Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
 - [ ] Cała funkcja odświeżania 0x006EC010 i pełna integracja z karą.
 - [ ] Walidacja GUI edytora — ostatnio timeout gry.
 - [ ] Rzeczywisty mecz: wejścia, x87 i kolejność losowań PRNG.
+
+2026-10-15: kolejna seria trzech etapów +0x8D:
+1. [x] Baza 0x006ECBCA..0x006ECC06: 43 008 porównań bitowych,
+   zero różnic dla x87 24/53/64.
+2. [x] Pełny skaner taktyki 0x005B8DC0 z getterem i wybór przeciwnej
+   drużyny w 0x006D5B20: 5 767 168 porównań, zero różnic.
+3. [x] Ciągły początek 0x006EC010..0x006ECCB5, do korekty masek
+   i dolnego ograniczenia +0x8D: 98 304 scenariusze / 1 081 344 porównania,
+   zero różnic. Nieliniowy krok od 0x006ECCB6 nadal NIE jest portowany.
+   20 550 rekordów tego korpusu wymaga dalszego nieliniowego kroku.
+Szczegóły: [baza i maski +0x8D](functions/working-8d-masks.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po bazie i maskach +0x8D
+
+- [x] Początek 0x006EC010..0x006ECCB5 w sprawdzanych domenach.
+- [ ] Nieliniowy finał +0x8D od 0x006ECCB6, w tym oryginalny helper
+  potęgowania 0x00945FF0 (następny etap); potem pozostałe pola i int16.
+- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
+- [ ] Cała funkcja odświeżania i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+2026-10-15: przygotowano dodatkową zależność nieliniowego finału +0x8D:
+- [x] Referencyjny oracle pełnego oryginału 0x006ECCB6..0x006ECCEF,
+  z rzeczywistym helperem potęgowania: 393 216 wykonań. Potwierdzono
+  196 608 ścieżek bez zmiany dla high=0 i zachowanie control word.
+- Dla 65 536 wejść z high=1 tryb 24-bitowy różni się od 53/64 w 3071
+  wynikach float32. W tym korpusie tryby 53 i 64 mają te same wyniki.
+- [ ] Port nieliniowego kroku nadal otwarty: FYL2X/F2XM1 i pośrednie
+  zaokrąglenia nie zostały zastąpione niezweryfikowanym hostowym pow.
+Opis i granice: [oryginalny helper potęgowania](functions/working-8d-power.md).
+Licznik do kolejnego przypomnienia TODO: 1 z 3 nowych etapów
+(ukończona referencja oryginału, nie ukończony port).
+
+2026-10-15: zamknięto serię nieliniowego finału +0x8D w opisanej domenie:
+1. [x] Referencja oryginalnego pow przygotowana wcześniej (393 216 wykonań).
+2. [x] Deterministyczny port Q96 z jawnymi zaokrągleniami x87 24/53/64:
+   6 475 866 porównań końcowego float32, zero różnic. Bez hostowego log/pow.
+   Przybliżenie transcendentalne nie jest dowodem zgodności wewnętrznych
+   80-bitowych wyników ani wszystkich wejść/sprzętów.
+3. [x] Ciągły 0x006EC010..0x006ECCEF, razem z rzeczywistym CRT pow:
+   98 304 scenariusze / 1 081 344 porównania, zero różnic.
+   20 550 rekordów korpusu przechodzi przez nieliniowy krok.
+Szczegóły i granice: [finał +0x8D](functions/working-8d-power.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po nieliniowym finale +0x8D
+
+- [x] Ciągły początek 0x006EC010..0x006ECCEF, końcowe +0x7D i +0x8D
+  w sprawdzanych domenach, z oryginalnymi helperami w oracle.
+- [ ] Przedłużenie ciągłego odświeżania od 0x006ECCF0 przez Decisions
+  (+0x91; wcześniejszy samodzielny port istnieje), kolejne pola i int16.
+- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
+- [ ] Cała funkcja odświeżania i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+2026-10-15: zakończona seria trzech etapów Decisions / +0x95:
+1. [x] Rozszerzony kontrakt modyfikatora float32 dla Decisions i Handling,
+   bez zmiany starego API 2^-16: 1 769 472 porównania obu oryginalnych
+   fragmentów, zero różnic, x87 24/53/64.
+2. [x] Całe +0x95 (0x006ECD32..0x006ECDC9), w tym skalowanie modyfikatora
+   przez binary64(0.35), maska i dolne ograniczenie: 294 912 porównań,
+   zero różnic.
+3. [x] Ciągły 0x006EC010..0x006ECDC9: 98 304 scenariusze /
+   1 277 952 porównania, zero różnic. Wprowadzona maska 0x8AC uruchamia
+   nową korektę w 24 576 przypadkach; porównano wszystkie wcześniejsze pola.
+Szczegóły: [Decisions i +0x95](functions/working-decisions-95.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po Decisions i +0x95
+
+- [x] Ciągły początek do 0x006ECDC9: wcześniejsze generatory, +0x7D,
+  +0x8D, Decisions +0x91 i całe +0x95 w sprawdzanych domenach.
+- [ ] Pole +0x99 od 0x006ECDCA, ciągła integracja Handling i pozostałe
+  pola robocze oraz kombinacje int16.
+- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
+- [ ] Cała funkcja odświeżania i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+2026-10-15: zamknięto serię trzech etapów +0x99:
+1. [x] Baza i uporządkowane maski 0x006ECDCA..0x006ECEA9:
+   294 912 porównań, zero różnic (x87 24/53/64).
+2. [x] Cały finał +0x99 z rzeczywistą klasyfikacją object+0xF9 i CRT pow:
+   2 359 296 porównań, zero różnic. W 129 933 grupach przełączenie
+   klasyfikatora pomija rzeczywiście zmieniające wynik potęgowanie.
+3. [x] Ciągły 0x006EC010..0x006ECEF6: 98 304 scenariusze /
+   1 376 256 porównań, zero różnic; porównano wszystkie 14 wyników.
+Szczegóły: [pełne +0x99](functions/working-99.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po pełnym +0x99
+
+- [x] Ciągły początek do 0x006ECEF6, razem z końcowymi +0x7D/+0x8D,
+  Decisions, +0x95 i pełnym +0x99 w sprawdzanych domenach.
+- [ ] Ciągła integracja Handling od 0x006ECEF7 (uwaga: nadpisuje dawny
+  kontekstowy local+0x1C przez common binary64), potem +0xA9 i dalsze
+  pola robocze oraz kombinacje int16.
+- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
+- [ ] Cała funkcja odświeżania i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+2026-10-15: Handling (+0xA5) połączony z ciągłym 0x006EC010..0x006ECF3E:
+98 304 scenariusze / 1 474 560 porównań, zero różnic. Diagnostyczny trampoline
+zachowuje dawny kontekst local+0x1C przed jego nadpisaniem; wykonuje następnie
+przeniesione oryginalne FSTP/MOV bez zmiany rejestrów, flag ani stosu x87.
+Aktualna checklista: 6/34, następne Heading +0xA9.
+Licznik do kolejnego przypomnienia TODO: 1 z 3 ukończonych pól.
+
+2026-10-15: Heading (+0xA9) połączony do 0x006ECFAD:
+393 216 osobnych porównań finału nieliniowego (próg 18, binary64 1.2)
+oraz 98 304 scenariusze / 1 572 864 porównania ciągłego przebiegu,
+zero różnic. Model Q96 zachowuje ograniczenia opisane przy +0x8D.
+Aktualna checklista: 7/34, następne LongShots +0xB1.
+Licznik do kolejnego przypomnienia TODO: 2 z 3 ukończonych pól.
+
+2026-10-15: LongShots (+0xB1) połączony do 0x006ECFE2:
+98 304 scenariusze / 1 671 168 porównań, zero różnic. Arytmetyka używa
+sprawdzonego working_attribute_float z rzeczywistym wspólnym modyfikatorem.
+Aktualna checklista: 8/34, następne +0xB5. Zakończono trzy pola:
+Handling +0xA5, Heading +0xA9, LongShots +0xB1.
+Licznik do kolejnego przypomnienia TODO: 0 z 3 ukończonych pól.
+
+2026-10-15: +0xB5 połączone do 0x006ED086:
+491 520 porównań oryginalnej krzywej oraz 98 304 scenariusze /
+1 769 472 porównania ciągłego przebiegu, zero różnic. Zachowano poszerzony
+binary32(2.2) = 2.200000047683716, pierwszy wynik binary32 i opcjonalną
+potęgę binary64(1.2) ponad progiem 16. Zakres drugiego kroku rozszerzono
+w osobnym helperze, bez zmiany wcześniej zweryfikowanego API Heading.
+Aktualna checklista: 9/34, następne +0xB9.
+Licznik do kolejnego przypomnienia TODO: 1 z 3 ukończonych pól.
+
+2026-10-15: +0xB9 połączone do 0x006ED3E4:
+98 304 scenariusze / 1 867 776 porównań, zero różnic. Nowy skaner
+0x005B8960 i wybór własnej taktyki: 5 767 168 osobnych porównań, zero różnic.
+Korpus poszerzono o maskę 0x898 i przesunięcie zależne od wariantu, by objąć
+obie ścieżki player+0x12 oraz wszystkie gałęzie skalowania pozycyjnego.
+Odrzucono próbę z błędnym odczytaniem ESP+0x24 przy dwóch wypchniętych
+argumentach: rzeczywistym celem zapisu jest local+0x1C. Stary local24
+jest tylko zachowywany i dopuszcza małe skończone reszty dla p=64.
+Nowa diagnostyka zachowuje wszystkie pięć prefixowych lokalnych wartości
+przed Handling; oryginalne FSTP/MOV nadal wykonują się po przechwyceniu.
+Aktualna checklista: 10/34, następne +0xBD.
+Licznik do kolejnego przypomnienia TODO: 2 z 3 ukończonych pól.
+
+2026-10-15: +0xBD połączone do 0x006ED426: 98 304 scenariusze /
+1 966 080 porównań, zero różnic. W oryginale wspólna wartość pozostaje
+na stosie x87 do następnego pola; jedynie syntetyczny koniec testu ją usuwa.
+Checklista 11/34. Zamknięto trójkę B5, B9, BD; przypomniano TODO.
+
+2026-10-15: +0xC5 połączone do 0x006ED529: 98 304 scenariusze /
+2 064 384 porównania, zero różnic. Uwzględniono binary64 1.0125 dla
+maski taktyki przeciwnika, klamrowanie rozszerzonego wyniku i próg 18
+z wykładnikiem 1.25. Checklista 12/34; licznik przypomnienia 1/3.
+
+2026-10-15: +0xC9 połączone do 0x006ED56B: 98 304 scenariusze /
+2 162 688 porównań, zero różnic. Modyfikator *0.5 zapisany jako binary64,
+FST binary32 i porównanie zera przed zdjęciem rozszerzonego wyniku x87.
+Checklista 13/34; licznik przypomnienia 2/3. Następne +0xCD.
+
+2026-10-15: +0xCD połączone do 0x006ED926: 98 304 scenariusze /
+2 260 992 porównania, zero różnic. Uwzględniono zależność od local18 z B9,
+reputację, dystans pozycyjny i wpływ menedżera. Oryginalna ścieżka CRT dla
+ujemnej podstawy wykonuje się po relokacji danych NaN/status/errno w prywatnym
+obrazie testowym; instrukcje obsługi błędu nie są zastąpione atrapą.
+Checklista 14/34; zamknięto C5, C9, CD i przypomniano TODO.
+
+2026-10-15: +0xD1, +0xDD, +0xE9 sprawdzone kolejno w ciągłym przebiegu:
+- D1: 98 304 scenariusze / 2 359 296 porównań, zero różnic.
+- DD: 98 304 scenariusze / 2 457 600 porównań, zero różnic.
+- E9: 98 304 scenariusze / 2 555 904 porównania, zero różnic.
+Korpus rozszerzono o wieki 37,38,39,40 dla granic mnożników D1.
+D1 używa .8 powyżej39 i .9 powyżej37; DD odejmuje zapisany binary64
+modyfikator*.67; E9 zużywa wspólne ze stosu x87 bez odejmowania modyfikatora.
+Granica 0x006EDA07, checklista 17/34, następne F1 od 0x006EDA08.
+Zamknięto trójkę D1, DD, E9; licznik przypomnienia 0/3.
+Szczegóły i ograniczenia: [B9–E9](functions/refresh-b9-through-e9.md).
+
+2026-10-15: +0xF1 połączone do 0x006EDB27: 98 304 scenariusze /
+2 654 208 porównań bez różnic. Korpus obejmuje ability79/80/124/125.
+Gałąź skill43>10 i ability>=125 zachowuje local28 z D1; własna taktyka
+mnoży rozszerzony wynik bez pośredniego FST. Próg17, wykładnik binary64(1.2).
+Checklista18/34; licznik przypomnienia1/3.
+
+2026-10-15: +0x71 połączone do 0x006EDBD0: 98 304 scenariusze /
+2 752 512 porównań bez różnic. Uwzględniono tryby meczu0/1/8/32,
+sumę player44+player3D zawijaną do i8, ograniczenia player1B,
+stałą binary64(2/3), poszerzone binary32(.2), próg12 i potęgę1.25.
+Checklista19/34; licznik przypomnienia2/3; następne79.
+
+2026-10-15: +0x79, +0x75, +0x81, +0x85, +0x89, +0x9D i +0xA1
+kolejno zweryfikowane w ciągłym przebiegu: po 98 304 scenariusze, odpowiednio
+2 850 816 / 2 949 120 / 3 047 424 / 3 145 728 / 3 244 032 /
+3 342 336 / 3 440 640 porównań, wszystkie bez różnic.
+79 stosuje mnożnik wieku przed *.5 bez pośredniego FST; 75 nie dodaje .2.
+81/85/89 dodają poszerzone binary32(.2). 9D zachowuje pierwotną precyzję
+mnożenia wieku i odejmuje modifier*binary32(.1); A1 używa stałej
+binary64 o bitach3FE2492492492492. Checklist26/34, następneAD.
+Przypomnienia TODO wykonane przy20/34 i23/34, przy26/34 zamknięto89/9D/A1.
+
+2026-10-15: +0xAD i +0xC1 sprawdzone: po98 304 scenariusze,
+3 538 944 i3 637 248 porównań, zero różnic. AD używa oryginalnej
+stałej binary32 bits3D088889; C1 zachowuje porządek signed porównań
+sumy i8 oraz oryginalne granice zapisów/potęgowania. Checklista28/34.
+Szczegóły dalszego odcinka: [F1–F5](functions/refresh-f1-through-f5.md).
+
+2026-10-15: +0xD9 i +0xD5 sprawdzone w ciągłym przebiegu:
+po98 304 scenariusze, 3 735 552 i3 833 856 porównań bez różnic.
+D9 korzysta z tego samego player3D co suma dla71/C1; D5 sprawdza
+rzeczywistą tożsamość wskaźników rozgrywek i kategorie4/5/8/9/12/-1.
+Checklista30/34, następneE1; trójkaAD/C1/D9 zamknięta i przypomniano TODO.
+Kompilację przyspieszono po rozpoznaniu rekurencyjnej analizy wyrównania
+zagnieżdżonych wyników: nowe wewnętrzne snapshoty odF1 mają struct #packed.
+Nie są strukturami pamięci gry ani zewnętrznym ABI. Wszystkie dotknięte
+porównania odF1 doD5 ponowiono, zero różnic i aktualne odciski źródeł.
+
+2026-10-15: E1/E5/ED sprawdzone: po98 304 scenariusze,
+3 932 160 / 4 030 464 / 4 128 768 porównań bez różnic.
+E1 iED konwertują signed bajty bez dodatkowych mnożników; E5 zachowuje
+osobne limity trybów1/8/32, w tym wyjątek20->19 dla trybu1.
+Checklista33/34, następneF5. Zamknięto trójkęD5/E1/E5 i przypomniano TODO.
+
+2026-10-15: F5 sprawdzone do0x006EE238: 98 304 scenariusze /
+5 308 416 porównań, zero różnic; powtórzono po finalnym ograniczeniu
+zakresu local24. Obejmuje wszystkie34 tworzone pola oraz ponowne porównanie
+11 wartości po dwóch blokach wspólnych korekt. Korpus F5 dodaje wszystkie
+granice wieku i parzyste/nieparzyste sumy i8. Liczniki gałęzi i odciski
+źródeł są wrefresh-through-f5-result.json. F5 jest bezwarunkowo tworzone
+dopiero przy006EE231; wcześniejszy warunkowy zapis006EE071 zostaje nadpisany.
+API skończone wyklucza staff5B=-20/-21 (mianownik0) oraz niezerowy
+abs(local24)<2^-64. Nie oznacza to gotowej funkcji ani walidacji meczu.
+**Checklista tworzenia pól zamknięta:34/34.** Następny etap:
+0x006EE239..0x006EECA9, następnie63 int16, aliasy i pełna integracja/GUI/mecz.
