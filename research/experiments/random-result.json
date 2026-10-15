@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-14T22:56:24.777104+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "counts": {
+    "sequences": 219312,
+    "draws": 3800031,
+    "state_snapshots": 4019343,
+    "observed_wraps": 57
+  },
+  "groups": {
+    "all_nonzero_16bit_seeds": 65535,
+    "all_table_indices": 153000,
+    "random_32bit_seeds_and_bounds": 768,
+    "long_streams": 9
+  },
+  "mismatches": 0,
+  "control_words": [
+    "0x007f",
+    "0x027f",
+    "0x037f"
+  ],
+  "original_functions": [
+    "0x0090CFC0",
+    "0x0090D0A0",
+    "0x009469FA",
+    "0x00946A04"
+  ],
+  "table": {
+    "va": "0x00AA2454",
+    "last_va": "0x00AD4130",
+    "count": 51000,
+    "sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "sources_sha256": {
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/check_random/main.odin": "a034100a289753a87ee387758a5f1dd17f7aa1b61af8ef30d313f573e4862373",
+    "tools/penalty_oracle/random.c": "f294e03b13b76e56fc5a5a125ac74ac8ffbaf97cf999c5bd24b16eed36d975db",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_random.py": "a515ce0c402ca8dfe467d75f7ec2d2aa56c683a1260447fb476cb8241bce2f0f",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "bundle_sha256": "a7926a1612a3d24f8f2e6456fe2e792d3c125a37c1250f93a917592b0c607e8f",
+  "output_sha256": "a751e93ba5368202a9bfe6703d4a8bafa6d3eb414e9fa34d90d6ab4cf0740cf1",
+  "harness_changes": [
+    "Rebase enumerated absolute data operands in private memory",
+    "Skip seed diagnostic sprintf call at 0x0090D0C8; algorithm and stack cleanup unchanged",
+    "Seed-zero clock path excluded; deterministic seed_explicit accepts already-resolved seed values"
+  ],
+  "limitations": [
+    "No live match trace or call-order verification",
+    "Immutable table extracted locally from target; original table bytes not tracked",
+    "Actual in-game x87 control word remains unobserved",
+    "Other direct CRT seed/rand calls can alter state outside the bounded stream"
+  ]
+}

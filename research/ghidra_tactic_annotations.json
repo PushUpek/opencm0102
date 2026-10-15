@@ -9,7 +9,7 @@
     {
       "address": "0x005B3560",
       "name": "cm_tactic_set_grid_point_and_reclassify",
-      "comment": "Original execution verified on 40 local PCTs and 440 second-mask mutations. Writes one grid point, ranks reference positions across both states, updates masks+0x12D/+0x14E. Not yet ported to Odin."
+      "comment": "Odin port src/legacy/tactics/classify.odin compared against original x86: 6363 normalizations (both masks, markers, formation summary) and 5320 successive point edits (also all grids), zero differences. Candidate minima/current-first override; other-state exact/same-side/first/average fallback. GK averaging scans raw side bits and retains prior tie index if side is absent. Clears T+0x187F (omitted from Partial_Tactic). See research/functions/tactic-classifier.md."
     },
     {
       "address": "0x005B3C70",

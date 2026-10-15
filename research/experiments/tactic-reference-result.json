@@ -1,0 +1,26 @@
+{
+  "tested_at": "2026-10-14T22:39:15.770635+00:00",
+  "original_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x005B7E60",
+  "masks": "all valid masks in 0..8191, including combinations and bit 0x1000",
+  "states": [
+    0,
+    1
+  ],
+  "cells": 12,
+  "comparisons": 192048,
+  "mismatches": 0,
+  "output_sha256": "c6fc63c4b4b5acc8712be9f69bf441970fcab432bffd770730209d035efdb934",
+  "sources": {
+    "src/legacy/tactics/reference.odin": "713b456f0d36fa21f82f065f35578773d42ba81a640120a5c8518abc77cdff29",
+    "tools/check_tactic_reference/main.odin": "f220c12965f89b5fd1b008582b81626c917cace04b602c442c1efce7350b5f45",
+    "tools/penalty_oracle/reference.c": "25637840935fc43267a7c21e18201c824f01e4aa272565c54ad4834d0b639ce9",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_reference.py": "57be38630244011144ebd9731143581c5fbaf6d17ef6061c355ee14a85a421af",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "limitations": [
+    "Isolated original functions; no game entrypoint",
+    "Grid classifier, tie-breaking and UI state labels remain separate work"
+  ]
+}

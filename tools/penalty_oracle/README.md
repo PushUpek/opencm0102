@@ -39,3 +39,50 @@ python3 tools/penalty_oracle/run_tactics.py
 ```
 
 Uruchamia oryginalne przeliczanie siatek na wszystkich lokalnych PCT oraz kopiach z jedną zmienioną drugą maską. Testuje 40 bazowych i 440 zmienionych wejść. Porównuje odtworzone maski z bazowymi oraz surowy czytnik Odin z odczytem Python. To nie port samej normalizacji do Odin. Wynik każdej normalizacji ma 59 bajtów: pierwsze 11 uint16, drugie 11 uint16, 11 znaczników i uint32 podsumowania formacji. Raport: `research/experiments/tactics-normalization-result.json`.
+
+Reference-point port: `python3 tools/penalty_oracle/run_reference.py` compares
+192,048 points from original `0x005B7E60` with Odin, covering all valid masks
+below 8192, both states and all 12 cells. Report:
+`research/experiments/tactic-reference-result.json`. Classifier validation is covered by the following experiments; UI labels for
+the states remain unconfirmed.
+
+
+Grid classifier: `python3 tools/penalty_oracle/run_classifier.py` compares both
+mask arrays, all markers and the formation summary on 6,363 deterministic cases.
+It covers all four second-mask selection branches, including the original GK
+side fallback during averaging. Report: `research/experiments/tactic-classifier-result.json`.
+
+Point editing: `python3 tools/penalty_oracle/run_tactic_actions.py` compares
+5,320 edits in 101 sequences. After every edit it checks the same fields plus
+all 1,056 grid bytes. It exercises both states, all slots/cells and corner points,
+then deterministic sequences of random edits. The original harness also asserts
+that runtime field T+0x187F is cleared (this field is absent from Partial_Tactic).
+Report: `research/experiments/tactic-actions-result.json`.
+
+These are isolated-function comparisons. Full-game UI state labels and complete
+PCT/TCT loader compatibility remain unverified. See `research/functions/tactic-classifier.md`.
+
+Random stream: `python3 tools/penalty_oracle/run_random.py` compares 3,800,031
+draws and 4,019,343 complete state/result snapshots across three x87 precision
+modes. Includes every table index, all nonzero 16-bit seeds, signed boundary
+bounds, overflow-sensitive large bounds and long streams with wrapping.
+The immutable table is extracted locally from the verified EXE into ignored
+`build/random-table.bin`. The original seed diagnostic formatting call is skipped;
+seed-zero clock access is excluded. Call-order compatibility with a live match
+is separate work. See `research/functions/random-stream.md` and
+`research/experiments/random-result.json`.
+
+Editor wrapper: `python3 tools/penalty_oracle/run_tactic_editor.py` compares
+6,600 edits/gated edits in 2,641 sequences against original 0x008A9E90. Checks
+current and backed-up supported tactic fields, return value, undo and change
+flags (2,242 bytes per operation). The original wrapper maps With Ball mode 2
+to grid state 1 and Without Ball mode 3 to state 0; Overview/locked edits are
+blocked. UI labels are mapped statically in 0x00899EA0. This is not a live GUI
+interaction test. See `research/functions/tactic-editor.md`.
+
+
+Visibility helpers: `python3 tools/penalty_oracle/run_tactic_visibility.py`
+compares 638,000 helper results on 2,320 tactics. Includes every signed marker
+byte, multi-way duplicates and duplicate points in both grids. The first other
+matching slot is decisive. Actual 3x4 cells only; original wider bounds are
+outside the port's domain. See `research/experiments/tactic-visibility-result.json`.

@@ -1,0 +1,25 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    {
+      "address": "0x009469FA",
+      "name": "cm_crt_lcg_seed",
+      "comment": "Writes CRT state at 0x00AD6C30. Direct callers can change this independently of the table stream. Verified by isolated PRNG experiment."
+    },
+    {
+      "address": "0x00946A04",
+      "name": "cm_crt_lcg_next",
+      "comment": "32-bit state = state*214013+2531011; returns (state>>16)&32767. Called during stream seeding/wrap and directly elsewhere."
+    },
+    {
+      "address": "0x0090D0A0",
+      "name": "cm_random_seed",
+      "comment": "Initializes table stream: explicit nonzero seed, or clock-derived value for zero; two CRT draws set table index and bias. Diagnostic formatting omitted only in isolated harness. See random-result.json."
+    },
+    {
+      "address": "0x0090CFC0",
+      "name": "cm_random_bounded",
+      "comment": "Table-based bounded PRNG. State: CRT 0xAD6C30, bias 0xDE1F5C, cursor 0xDE1F60, last pointer 0xDE2798. Zero bound consumes no state. Small signed modulo / large recursive x87 path. Odin: 3800031 draws and 4019343 state snapshots, zero differences across PC24/53/64. See research/functions/random-stream.md."
+    }
+  ]
+}

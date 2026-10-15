@@ -2,7 +2,7 @@
 
 EXE SHA-256 `0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86`.
 
-Potwierdzono drogę od lokalnych plików PCT do dwóch tablic używanych przy karze pozycyjnej. Częściowy czytnik Odin działa na wszystkich 40 plikach. Przeliczanie masek wykonuje na razie oryginalny kod x86; nie jest jeszcze portem Odin.
+Potwierdzono drogę od lokalnych plików PCT do dwóch tablic używanych przy karze pozycyjnej. Częściowy czytnik Odin działa na wszystkich 40 plikach. Przeliczanie masek jest już przeniesione do Odin i porównane z oryginalnym x86; szczegóły oraz ograniczenia opisano w [klasyfikatorze](../functions/tactic-classifier.md).
 
 ## Układ wspólnego prefiksu
 
@@ -82,3 +82,5 @@ python3 tools/penalty_oracle/run_tactics.py
 ```
 
 Czytnik: `src/legacy/tactics/pct.odin`. Duże pakiety kopii i pliki wykonywalne pozostają w ignorowanym build/. Nazwy i komentarze siedmiu funkcji dodano w Ghidrze oraz zapisano w `research/ghidra_tactic_annotations.json`.
+
+Port i rozszerzone porównania z 2026-10-15: [opis klasyfikatora](../functions/tactic-classifier.md). W szczególności gałąź uśredniania z GK nie używa zwykłego domyślnego centrum ze `split_position`.

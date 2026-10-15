@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-15T06:32:34.497272+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragment": [
+    "0x008A1312",
+    "0x008A133B"
+  ],
+  "cases": 24576,
+  "bytes_compared_per_case": 2234,
+  "mismatches": 0,
+  "availability_values": [
+    0,
+    1,
+    2,
+    2147483647,
+    2147483648,
+    4294967295
+  ],
+  "changed_values": [
+    0,
+    1
+  ],
+  "backup_changed_values": [
+    0,
+    1
+  ],
+  "sources_sha256": {
+    "src/legacy/tactics/undo.odin": "2da781f5fb6f2844657354b2b6dc2a47198abdca052b9e1b4b5cae4814501283",
+    "src/legacy/tactics/editor.odin": "431e7787728b2a9207033e86b67b8f3cc92f7a23197c9d6eb4a66b7cc559f99b",
+    "src/legacy/tactics/pct.odin": "6b672d4da56bb87519e624134d1aeab748cc3db3fbd75d428203dc25bf8d72b6",
+    "tools/check_tactic_undo/main.odin": "b487dfde162e335c5d39d79e21f611f160a7f9be5f716c022c0e38e0aee78113",
+    "tools/penalty_oracle/tactic_undo.c": "0e2c5a13beb5d3d1fa9efb2168a657278177fe3034986b18877c13548ec3d424",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_tactic_undo.py": "454f34a7d375f1b075cf4a2b84c588ae84f520e346fda0683e901a5464f54613",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "bundle_sha256": "cdabb9c2678872c0f976e23d5edbf6dd436cfc808066c52256a5405a54794764",
+  "output_sha256": "2b66a777fddecf5a9b6c8c79dc938f4f6eb3da72b0cf4c9f696b78c5f544cb90",
+  "comparison": "24576 undo cases; zero mismatches",
+  "limitations": [
+    "Isolated 42 original bytes copied without algorithm changes into a register-preserving wrapper",
+    "No UI dispatch or common handler tail executed",
+    "Compares partial tactic fields and backup, not all 0x3C1F copied bytes",
+    "Independent arbitrary byte payloads; no full-game edit/undo sequence",
+    "Original Undo executed twice per case; second invocation checked against all UI buffer bytes"
+  ]
+}

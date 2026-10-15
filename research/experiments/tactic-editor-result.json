@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-15T06:31:12.702965+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "wrapper": "0x008A9E90",
+  "counts": {
+    "sequences": 2641,
+    "actions": 6600,
+    "accepted": 2200,
+    "blocked": 4400
+  },
+  "mismatches": 0,
+  "bytes_compared_per_action": 2242,
+  "labels_static_evidence": {
+    "render_function": "0x00899EA0",
+    "overview_mode": 1,
+    "with_ball": {
+      "string_va": "0x00A8BE00",
+      "mode": 2,
+      "grid_state": 1
+    },
+    "without_ball": {
+      "string_va": "0x00A8BDF0",
+      "mode": 3,
+      "grid_state": 0
+    }
+  },
+  "sources_sha256": {
+    "src/legacy/tactics/editor.odin": "431e7787728b2a9207033e86b67b8f3cc92f7a23197c9d6eb4a66b7cc559f99b",
+    "src/legacy/tactics/classify.odin": "02cc0857ed607056fbbcc307eed30e205b3c0c9ba37e5a2dff0ecda55913b4e9",
+    "src/legacy/tactics/reference.odin": "713b456f0d36fa21f82f065f35578773d42ba81a640120a5c8518abc77cdff29",
+    "src/legacy/tactics/pct.odin": "6b672d4da56bb87519e624134d1aeab748cc3db3fbd75d428203dc25bf8d72b6",
+    "tools/check_tactic_editor/main.odin": "89c8313aca811c21f59f90600c80aff5b0f3ffc2eb4c910872850abf98d4a6fb",
+    "tools/penalty_oracle/tactic_editor.c": "2e8b095b95da502a0ca7bc93de116e63671268619c65b2becb2d2f5079b17d9f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_tactic_editor.py": "10dc3fe69d7932374f4f53e9665104814692e346f416e774087b147226f12b53",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "bundle_sha256": "248a465a0f790d47177d5c3280a4848d708052395524cd8e549e13cdcf04cbcf",
+  "output_sha256": "a4a81f24861185ae58e2dd73331300488dcf28db35a44f2a9d4e9816e4f99946",
+  "original_tactics_sha256": {
+    "game/Data/343_default.pct": "c6317a37dbd21b483d199837a927b95d8ae2d6f321f031a426dfad9b583421df",
+    "game/Data/343_defensive.pct": "de8a5d8bc5a8b1f49c6c9e4a5ddc1673d7778451e44fc245d7a0249f7c9a1432",
+    "game/Data/352_attacking_default.pct": "ed4f90e2442792044a5064d1b4b04b41093bb28a3fe2dd739de5086cd73df8dc",
+    "game/Data/352_default.pct": "fb10462f1c2dc747d8ba0566489d9111357359f576abb86d340240021c7e0d28",
+    "game/Data/352_defensive_default.pct": "5774b1c3032f0e8963614883486e5aa13efc9f8208d3ed6c27fb3e088e204213",
+    "game/Data/352_v1.pct": "aeba9e2fc8af4a9e2bd71376117ddefe9e2a8896e494081b913f8100c60f31c5",
+    "game/Data/352_v2.pct": "710ff235b117f7a0a12625d91ed335c562215cbcf9ccd29532ed4014a890c923",
+    "game/Data/41212_default.pct": "0e87e1019e23618ef57e469d61d0bb7674abd3d7c2d1c18d4482a90ce4532210",
+    "game/Data/4132.pct": "713828b3d23f815bee2278c7a05edbace0a54ec315b93778f0d004676ea5d50b",
+    "game/Data/424_default.pct": "0ccc0e32ecd26c7d670b1fb385d09ec4e5eb7f79cfbc927dcf9ff708b0285acd",
+    "game/Data/424_v1.pct": "4546b965fd5c876fc5b8c3deb659cd760b6982a9513809dfe2ee1e834d4bd5d0",
+    "game/Data/4312_v1.pct": "6dc200cb87d7329a35af5773027bcd95a486bca252d598740504044f8fae5b17",
+    "game/Data/433_default.pct": "d77dcf1f9fa390c8cb49e4a73642391f37668d04551381663232864b17176d35",
+    "game/Data/442_attacking_default.pct": "3a9d42d5c42171bbffd56d006da6097f63a8b7c6bfd312e423c3b0b741179b23",
+    "game/Data/442_default.pct": "0ce5ad3166f43bcd3f195ad48dbd4b11226f727003c1e8335eae84ecf0c6380d",
+    "game/Data/442_defensive_default.pct": "895073a00420ea7fadadb849597533b6f661fa50ba07a784b72645bae1e49973",
+    "game/Data/442_diamond_default.pct": "ed48c09533c1ff4cac15eb439f05d104889a1cbdfe69f92eec57846b9459ada4",
+    "game/Data/442_push.pct": "982dbacc0de8c9a7d798afb8fdbd2ea5da58f7073932c40c12ccf171c9a842de",
+    "game/Data/442_v1.pct": "93cdd5f8ac76bbbd374d54d9a46d737aa5caa223cb1dfc9d28ad07ea21d396e1",
+    "game/Data/442_v10.pct": "9809a476526be63a07a919591624c8da9b1a266c3a1457560524bc7e247520ed",
+    "game/Data/442_v4.pct": "1f95fa809326bfe30ea0e4b7dad697ec2a2eb1f617341877d85dc763ff1cd0d9",
+    "game/Data/442_v8.pct": "49a53f1b7732ba13c934d3e7df0584e4fcfdf90ac9c421cbb3b65779870f35b4",
+    "game/Data/442_wide.pct": "8d19bf7d2a6e8f4eeeb21545ba653e259f51a4a11aa36eeffd5376c63e0abbdb",
+    "game/Data/451_default.pct": "465b9f5784cf0eff4475f10315d675deb9b910507e411be9975bca849f36e434",
+    "game/Data/451_defensive.pct": "96f7c1f139f555cf467e0bc764516abde165757c3a5ad11206bd5acab04853ea",
+    "game/Data/451_norway.pct": "28a49b2df2beb624f11a4e310ff2cd54d7d26fddb3fbb5ec308a5af8c75eb895",
+    "game/Data/532_attacking_default.pct": "0802e02dd43caf281b1da04ffdd896b6c16ffd970fde6228ed442bb1fc08d5cf",
+    "game/Data/532_default.pct": "6c80536d32bb880f0a0adc4db3d26c2d5f833bae34536fc81eb6ee9fe612dd64",
+    "game/Data/532_defensive_default.pct": "874350c093530b6d2f49da6184e8d56859c8c787ecbe73e42946fef9fc7cded6",
+    "game/Data/532_v1.pct": "3ff956b1b25c3738cbea654ef21c720ce9f65a3bb8370ed44cc1a7197a18f564",
+    "game/Data/532_v2.pct": "6667856829ecf252ab7ffa760c09807eb07864190ce853263d16975e3681cfb9",
+    "game/Data/532_v3.pct": "f0d13a22ef55cad4bef2d54434158014f5bd45901cc1210994b03450caca82c0",
+    "game/Data/532_v4.pct": "5096b86959a4c71a61e73f572a7104aad7e51e65140f68f85d9778d7355563b0",
+    "game/Data/532_v5.pct": "4c453b1dd9f20f638bb6fd2b0cfc295111948de67a71ae165f9a1c912a3c45eb",
+    "game/Data/532_v6.pct": "32d366e888ca4d971345e0ba625e8993b9fa99698a2129b8562bd531b93996f4",
+    "game/Data/532_v7.pct": "86177bbb5704a0cdce274862553bbf1b63beaaf32f502545118f5a6c583d9f8b",
+    "game/Data/532_v9.pct": "d180cf823b9b98d69dcf8c9497e79e30992bda3d6f9cf2d42accc126509eb50e",
+    "game/Data/defensive_counter.pct": "a195f4b01c96fbc564f70f779055eaa85e334806d12bdc56262103f526ee6008",
+    "game/Data/sweeper_default.pct": "7db6311bf073b0386cb198cab14a93b2420475bef93e146db4eeb17b7659fe63",
+    "game/Data/sweeper_v1.pct": "46e8ec44c0ed9ce99c8b454af668d00faba0b13a18d29d24a55f54441e7c1178"
+  },
+  "limitations": [
+    "Original wrapper and helpers executed in isolation, no UI screen or clicks",
+    "Labels mapped statically from tab render code and dispatch",
+    "Partial backup compares supported tactic fields, not all 0x3C1F UI backup bytes",
+    "Valid points/cells/slots and modes 1,2,3 only; invalid-input diagnostic path excluded",
+    "No confirmation yet of overview circle/arrow geometry or full match behaviour"
+  ]
+}

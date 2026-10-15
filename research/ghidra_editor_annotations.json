@@ -1,0 +1,35 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    {
+      "address": "0x0068D370",
+      "name": "cm_winmain_single_instance_and_cwd",
+      "comment": "Creates single-instance mutex; on ERROR_ALREADY_EXISTS shows Already Running. Reads installation Location registry value and changes CWD. --workdir alone does not isolate game data. See research/experiments/runtime-isolation.md."
+    },
+    {
+      "address": "0x00899EA0",
+      "name": "cm_tactic_editor_render_main",
+      "comment": "Static label mapping: U+0x2727 modes 1 Overview, 2 With Ball (string A8BE00, xref 89C66D), 3 Without Ball (A8BDF0, xref 89C70B). Overview reads first/second masks and draws displacement line/arrow plus first-mask player marker. Live GUI editing remains unconfirmed."
+    },
+    {
+      "address": "0x008A9E90",
+      "name": "cm_tactic_editor_set_point",
+      "comment": "Editor callback for valid slot. Blocks U+E40 nonzero or mode U+2727 == 1. Copies 0x3C1F bytes U+E44 -> U+4A63; sets Undo flag U+C4DE; calls grid classifier with state=(mode==2), selected cell U+2729; sets U+4A5F. Odin comparison: 6600 edits/gated edits, zero differences for supported fields. With Ball mode2 -> state1; Without Ball mode3 -> state0. See tactic-editor-result.json."
+    },
+    {
+      "address": "0x005B2AE0",
+      "name": "cm_tactic_get_position_mask",
+      "comment": "Valid slot 0..10. Selector zero returns first mask at T+12D; nonzero returns second at T+14E. Used by editor Overview for marker and arrow drawing."
+    },
+    {
+      "address": "0x005B3460",
+      "name": "cm_tactic_overview_slot_visibility",
+      "comment": "Compares first mask with FIRST other matching slot. No match -> visible, flag0. Other marker (signed char) lower than target -> visible, flag1; else hidden, flag0. Not a maximum over all overlapping markers. Odin tested with all marker byte values and overlap corpus."
+    },
+    {
+      "address": "0x005B4EE0",
+      "name": "cm_tactic_grid_slot_visibility",
+      "comment": "Compares selected grid point with FIRST other identical point. No match -> visible, flag0; first match with larger slot index -> visible, flag1; smaller -> hidden. Original validates cell_x<9, cell_y<12 despite actual 3x4 layout. Odin deliberately restricts actual cells; combined visibility comparisons: 638000, zero differences."
+    }
+  ]
+}

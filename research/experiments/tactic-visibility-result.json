@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-15T05:26:57.925343+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "tactics": 2320,
+  "function_comparisons": 638000,
+  "mismatches": 0,
+  "overview_function": "0x005B3460",
+  "grid_function": "0x005B4EE0",
+  "marker_values": "all 256 byte values, interpreted as signed char by original",
+  "grid_domain": "both states and actual 3x4 cells only",
+  "sources_sha256": {
+    "src/legacy/tactics/visibility.odin": "5d5e982fce89cfa8dc0cf34e2221d4ec0c28ce974b08eba2421fed8b8ee3ec89",
+    "src/legacy/tactics/pct.odin": "6b672d4da56bb87519e624134d1aeab748cc3db3fbd75d428203dc25bf8d72b6",
+    "tools/check_tactic_visibility/main.odin": "91b3a2fda0b8190672e6dacb50b2bc2da1936c81d4568ea6507e6ca36ecb52fe",
+    "tools/penalty_oracle/tactic_visibility.c": "4bb7d920aca810e95c2a80b26c6c74cfa4a7b56889922a5870bdb7a83a768770",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_tactic_visibility.py": "fb757dcaf84dce130932617e907f0ed0b936735d59bd6b81bfe13044e8519643",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "bundle_sha256": "992f76052e7d19834f4ba3e710f22b460b767297f80ed3557b80c88000f49fb6",
+  "output_sha256": "3d56969bf7c144d9812452559c50f7f25bffd2571beacf85fc9d2a8453f02dc9",
+  "limitations": [
+    "Isolated original helpers; no live rendering verification",
+    "Original 0x005B4EE0 accepts wider bounds than actual 3x4 layout; wider inputs deliberately excluded",
+    "Finite overlap corpus, not every arrangement of eleven points/markers"
+  ]
+}
