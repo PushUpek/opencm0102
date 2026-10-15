@@ -1,0 +1,22 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 1184,
+  "mismatches": 0,
+  "original_call": "0x00600A50(club,0,1,NULL,0)",
+  "sources_sha256": {
+    "src/legacy/match/human_control.odin": "4edebb02e85e60982f4e77fe88302b376fc5ee45c4aac925774340e7de7c1a40",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "tools/check_human_control/main.odin": "d84bb7c4b44ad73a29f6f507868eecf2530dcaffc513825221e5a1a3555ba3d2",
+    "tools/penalty_oracle/human_control.c": "eb35b1e49793c198c32e19e264593af90dd2376f69419b4818e1c96cfef8c747",
+    "tools/penalty_oracle/human_control_fixture.h": "ba26a709cac5f5b7131faa4acdac0993a78b5cf53801293113af0094debd9dda",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_human_control.py": "e9c1c11722ff2b6a26ae93f9bb30cfb2e59c33d0c9728a96a2632a6efc9d4ed3",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "63204a13dd6c892c58d00625c5d0a10d41086e4f676a1d8fd2f83ce2a2ff5f2b",
+  "limitations": [
+    "Valid non-null clubs, valid session indices, fixed arguments only",
+    "Parent traversal and diagnostics excluded; unsupported traversal rejected",
+    "No live match"
+  ]
+}

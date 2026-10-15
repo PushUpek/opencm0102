@@ -322,3 +322,84 @@ Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
 - [ ] Pełna integracja i porównanie 0x006EC010.
 - [ ] Walidacja edycji taktyki w GUI (ostatnio timeout gry).
 - [ ] Dane meczu, rzeczywisty x87 i kolejność PRNG.
+
+2026-10-15: kolejna seria trzech etapów zakończona:
+1. [x] Selekcja źródła 0x00897590 i mapowanie wiersza:
+   67 200 scenariuszy / 134 400 porównań, zero różnic.
+2. [x] Rzeczywisty wybór osadzonego zawodnika oraz lokale +0x24/+0x28:
+   98 304 scenariusze / 491 520 porównań, zero różnic.
+3. [x] Cały początek od wejścia 0x006EC010 do 0x006ECA83:
+   98 304 scenariusze / 786 432 porównania, zero różnic. Porównano
+   selekcję, helper źródłowy, pięć floatów i finał +0x3B; oryginał
+   wykonał własny prolog i wszystkie helpery wewnątrz tego zakresu.
+Opis, raporty i ograniczenia: [selekcja źródła](functions/source-selection.md).
+Pierwszą próbę wrappera z pominiętą inicjalizacją lokalnego pola odrzucono;
+końcowy raport pochodzi z wykonania od rzeczywistego wejścia funkcji.
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po połączeniu początku odświeżania
+
+- [x] Selekcja źródła dla sprawdzonych ścieżek bez rodziców/ogólnych aliasów.
+- [x] Początek 0x006EC010..0x006ECA83: generator, lokale i +0x3B.
+- [x] Wcześniejsze porty schowka, masek/kary oraz Decisions/Handling.
+- [ ] Pozostałe robocze atrybuty i tworzenie kombinacji int16.
+- [ ] Ogólne aliasy klubu 0x00540A50 i przechodzenie po rodzicach
+  w 0x00600A50, wykraczające poza obsługiwane ścieżki selekcji.
+- [ ] Cała funkcja odświeżania 0x006EC010 i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność losowań PRNG.
+
+2026-10-15: kolejny etap atrybutów roboczych:
+1. [x] Baza +0x7D, 0x006ECA84..0x006ECADC: signed wiek >36,
+   modyfikator zapisany w binary64, wynik binary32. 215 040 porównań,
+   zero różnic dla x87 24/53/64. Dalsze korekty pola nadal otwarte.
+   Szczegóły: [baza +0x7D](functions/working-base.md).
+Licznik do kolejnego przypomnienia TODO: 1 z 3 nowych etapów.
+Następny zakres: korekty klubu i masek +0x7D od 0x006ECADD.
+
+2026-10-15: zakończono dwa następne etapy serii atrybutów roboczych:
+2. [x] Cały helper 0x00544410 z oryginalną konwersją 0x00945640:
+   1 376 256 porównań, zero różnic dla x87 24/53/64.
+3. [x] Korekty i skala +0x7D, 0x006ECB0C..0x006ECBC9, z rzeczywistym
+   helperem i czytnikami masek: 319 488 porównań bitowych, zero różnic.
+   Wynik resolvera sterowania klubem jest wejściem; wywołanie resolvera
+   w 0x006ECADD..0x006ECB0B i ciągłe połączenie z bazą nadal otwarte.
+Szczegóły: [helper i finał +0x7D](functions/working-finish.md).
+Próba z przepełnieniem signed i128 podczas kwadratu mantysy 64-bitowej
+została odrzucona; oba raporty końcowe wykonano po poprawce ws_square.
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po serii pola +0x7D
+
+- [x] Selekcja źródła w sprawdzonych ścieżkach i początek do 0x006ECA83.
+- [x] Baza +0x7D oraz helper managera i numeryczny finał tego pola.
+- [ ] Resolver sterowania klubem przed finałem +0x7D i ciągłe połączenie
+  z początkiem funkcji. Następnie pozostałe pola od +0x8D i kombinacje int16.
+- [ ] Ogólne aliasy klubu 0x00540A50 i pozostałe ścieżki rodziców 0x00600A50.
+- [ ] Cała funkcja odświeżania 0x006EC010 i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
+
+2026-10-15: zakończona seria trzech etapów integracji +0x7D:
+1. [x] Resolver 0x00600A50(club,0,1,NULL,0), w obsługiwanych ścieżkach
+   bez rodziców, z rzeczywistymi stanami sesji: 1184 porównania, zero różnic.
+2. [x] Ciągły zakres 0x006ECA84..0x006ECBC9, oryginalny resolver,
+   helper managera i maski: 196 608 scenariuszy / 393 216 porównań,
+   zero różnic. Porównana także oryginalna lokalna flaga common>150.
+3. [x] Cały początek 0x006EC010..0x006ECBC9: 98 304 scenariusze /
+   983 040 porównań, zero różnic. Obejmuje selekcję do przemapowanych
+   wierszy dla managerów, lokale, common, +0x7D i flagę high.
+Szczegóły i ograniczenia: [ciągły początek do +0x7D](functions/refresh-through-7d.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po pełnym połączeniu +0x7D
+
+- [x] Początek 0x006EC010..0x006ECBC9, w tym +0x7D i resolver w
+  obsługiwanych ścieżkach; wcześniejsze schowki, maski i kara bez zmian.
+- [ ] Pozostałe atrybuty robocze od +0x8D (następny zakres 0x006ECBCA)
+  i późniejsze kombinacje int16.
+- [ ] Ogólne aliasy 0x00540A50, przechodzenie po rodzicach i pozostałe
+  warianty 0x00600A50. Nie oznaczamy całego resolvera jako gotowego.
+- [ ] Cała funkcja odświeżania 0x006EC010 i pełna integracja z karą.
+- [ ] Walidacja GUI edytora — ostatnio timeout gry.
+- [ ] Rzeczywisty mecz: wejścia, x87 i kolejność losowań PRNG.

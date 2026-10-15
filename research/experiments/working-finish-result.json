@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-15T08:33:25.377417+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 319488,
+  "mismatches": 0,
+  "original_fragment": "0x006ECB0C..0x006ECBC9 with original 0x00544410, 0x00945640 and 0x006C38C0",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_finish.odin": "b76eb8eb6f2cb18c62121eccab4d2bc84d4b1010b7ba9833a57089c175de436d",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "tools/check_working_finish/main.odin": "129c00222050fd0f81d26c9d6a2d6ff2c038ffbce2619109197245f69c279bca",
+    "tools/penalty_oracle/working_finish.c": "93bb27aefc19e4b215921443d3118a34e477eaf74e2c97f6628cee1c92aba3fa",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_finish.py": "689461375309618fffd1cb4b19d1b68c6e65840e7c0a317ed9292d86aaff5188",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "e8da41ab4f75c526b9abb1e1828e0ddf9aa02992540ebc938b7f99a2567423bc",
+  "limitations": [
+    "Human-control resolver output supplied at fragment entry; resolver and club traversal excluded",
+    "All 65536 mask values sampled; 16 base/manager profiles, 10 pointer/slot/human paths, all signed staff bytes in profile corpus",
+    "Mask reads use stable snapshots; no concurrent mutation or live match"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 215040,
+  "mismatches": 0,
+  "original_fragment": "0x006ECA84..0x006ECADC",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "skills": "All signed bytes",
+  "ages": [
+    -128,
+    0,
+    36,
+    37,
+    127
+  ],
+  "common": [
+    -32768,
+    -1,
+    0,
+    150,
+    151,
+    32766,
+    32767
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_base.odin": "31f03e350103776512319afefa2f29ced185361b44aed07b7c3ac095d9a65b77",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_working_base/main.odin": "09ffab2ee9ae5f7ed0b09a4b1f70858f54ca495c19ba5cfd15c39ed0de05306d",
+    "tools/penalty_oracle/working_base.c": "fe91f2a51ccbe49504ff691220c3c0ea63f4e92d09dfac9984975932c5ceb3b1",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working_base.py": "54a899cc53ec22e52230bf340c5d121c9c99ae3aef4704b561990fe4d2628f4f",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3"
+  },
+  "output_sha256": "4399e0f345c505824b41e67eeb8d1eca64ce564c4f15041898b49532c65f2a48",
+  "limitations": [
+    "Base only; club and mask corrections excluded",
+    "Finite input corpus, no live match",
+    "High flag tested against signed threshold; original scratch flag not captured"
+  ]
+}

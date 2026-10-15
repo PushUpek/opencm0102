@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-15T08:14:57.665289+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_functions": [
+    "0x00897590",
+    "0x008982B0",
+    "0x00600A50 (managed/no-parent paths)",
+    "0x005409B0",
+    "0x0053B900"
+  ],
+  "cases": 67200,
+  "comparisons": 134400,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "research/experiments/source-selector-static.json": "837f268fe3584524144b9a6a55e4156b64c93aff5f4fafc606d4ca94e23209e6",
+    "tools/check_source_selector/main.odin": "44bdf6647d6f080f0e33818174021c78993c069d297e0a8b2ff1d0a89056ea55",
+    "tools/penalty_oracle/source_selector.c": "c5b16cf386347bfb97a66b951f6fa4546bd70d59883441d98b52b6c63cf7f27f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_source_selector.py": "246a969af882bbcd8d01527e38a14bd2df2dd0e838525e101de0b0dcada863e0",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "2d162cbcb7c26b10e02f0319039a21dbe7bb949234d9047ee601ced660809426",
+  "limitations": [
+    "Valid non-null club and in-range staff records",
+    "Parent-club chain traversal remains unsupported",
+    "Invalid mapped rows triggering original diagnostic UI not tested",
+    "Finite profiles; no live game state"
+  ]
+}

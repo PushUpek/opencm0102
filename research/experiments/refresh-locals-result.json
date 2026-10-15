@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-15T08:18:29.660771+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EC0C0..0x006EC349",
+  "cases": 98304,
+  "comparisons": 491520,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/refresh_locals.odin": "cf5609492e0dd74168ef2b55207613dd69f3bc9ec0e3c9212e2d16ec578ac59d",
+    "src/sim/penalty/refresh_source.odin": "ec4e36b4c87c0e455649fc6a2f599b313b585f7585dc8232622afec24f09863c",
+    "src/sim/penalty/refresh_earlier.odin": "a040105f5079413916d1c4f85c2067597692eb11f9628ffdcbd26bb64622436f",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_modifier.odin": "d140ad93d0d1da74f2ab83d3971276f257fb80346b6bd993f5ba2c50febd7891",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/legacy/date/difference.odin": "2e787709bbe8599f3b4063586f61de426795ec8006e6c65d4d323c178d695b87",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "research/experiments/source-selector-static.json": "837f268fe3584524144b9a6a55e4156b64c93aff5f4fafc606d4ca94e23209e6",
+    "tools/check_refresh_locals/main.odin": "83cebf4a3a3aca516d448533a17b2bf58262e61a911944d1f91d5369b245fc93",
+    "tools/penalty_oracle/refresh_locals.c": "8e03bce172da5dd45b31164378b4b9bde2ef314c615a29246aaa5104f278231d",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_locals.py": "6ba2554e79cc12fbdb7f410383337c1e9e1265aa442ae3602c19eb718c38b7e3",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "c4f007637d060bdad508ce60b6208c99f1c7e5150a84f0b27485da8c1cbb99fe",
+  "limitations": [
+    "Valid non-null source records; club parent traversal and general aliases excluded",
+    "First selection called before interval; second selection executes inside interval",
+    "Finite profiles; not entire refresh or live match",
+    "Source slots 11..19 produce zero mask through original reader"
+  ]
+}
