@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-15T07:16:30.529209+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragments": [
+    "0x006EC647..0x006EC699 / 0x006EC78C",
+    "0x006EC890..0x006EC8C3",
+    "0x006EC9C6..0x006ECA83"
+  ],
+  "comparisons": 22020096,
+  "initial_comparisons": 6291456,
+  "adjust_comparisons": 3145728,
+  "finish_comparisons": 12582912,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "comparison": "Exact int16 including low-word wraps",
+  "sources_sha256": {
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_float.odin": "48e692b60e96cad2ffe49ecb33afc1e161ebacf50d7d4e1416dc16b3bcb8a6ee",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_refresh_common/main.odin": "88b2dc71cb9fa8d14ab154a29eade1e6ba8b55307aa5412ee334f6d6ee7715c6",
+    "tools/penalty_oracle/refresh_common.c": "cbe96fa05a1127887ba932f1b9f194c78b444dbd42fdd45a3e5b6686426f1e9d",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_common.py": "ebd912e3593f2d82a92f45bf5040a31b919ba73ded027dc7b680e2822c788743",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "6896aed125002878ac59933f0a4db548ac65c1269af54e7f74518e2bfbc5e276",
+  "limitations": [
+    "Three closed arithmetic stages, not the whole interval or full refresh",
+    "Intervening helper calls and modifier updates are not executed",
+    "Initial floats are supplied; finite context profiles",
+    "All int16 primary inputs exhausted, not all input combinations",
+    "Initial API float domain: zero or 2^-32<=abs(value)<=65536",
+    "No live match"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-15T07:03:32.489950+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragments": [
+    "0x006ECCF0..0x006ECD31",
+    "0x006ECEF7..0x006ECF3E"
+  ],
+  "comparisons": 18874368,
+  "mismatches": 0,
+  "comparison": "Exact binary32 bit patterns",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "common_field": "All int16 values",
+  "skills": [
+    0,
+    1,
+    10,
+    20,
+    -128,
+    127
+  ],
+  "modifiers": [
+    0,
+    1.52587890625e-05,
+    -1.52587890625e-05,
+    0.125,
+    5.5,
+    20,
+    65536,
+    -65536
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working.odin": "ac3ac94b91bae74412707d5daeabe12e2e14a4ea98abb7f60c270dac08d0a09c",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_working/main.odin": "9bee26a34c9ec737f21903ef1f0574797271fc743f665cb56b424a256c795a57",
+    "tools/penalty_oracle/working.c": "b2ac5b2046d5d73bb8131b4d5d5812ffed7703626ab5fc373aa0ee7f40f30fb9",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_working.py": "412f8407cb1dc2edc9aef82e7d881622cbf801192b74c80dd04d7f88ce30521c",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "f3c79b854825a82ad74c0ecedd8cdda68d4a9c4e87d557ac9819f547e9de856c",
+  "limitations": [
+    "Partial refresh: only Decisions and Handling fragments",
+    "Modifier is an input, earlier calculation not ported",
+    "API restricts modifier to finite multiples of 2^-16 with absolute value <=65536",
+    "Corpus does not exhaust all supported skills or modifiers",
+    "No live match capture, GUI or later int16 fields"
+  ]
+}

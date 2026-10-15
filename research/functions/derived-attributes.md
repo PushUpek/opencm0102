@@ -64,3 +64,48 @@ Są to powiązania źródło→wartość robocza; część wartości ma dodatkow
 - Prześledzić tworzenie pól int16 z roboczych float i oznaczyć pola będące kombinacjami.
 - Sprawdzić zapis i odczyt obu masek w kodzie taktyki oraz ich związek z pozycją bazową i strzałką.
 - Przechwycić control word x87 oraz rzeczywisty obiekt zawodnika podczas meczu.
+
+## Pierwszy port roboczych float: Decisions i Handling
+
+2026-10-15: `src/sim/penalty/working.odin`, procedura `working_attribute`.
+Oryginalne przedziały: 0x006ECCF0..0x006ECD31 (player+0x24 → obiekt+0x91)
+i 0x006ECEF7..0x006ECF3E (player+0x2A → obiekt+0xA5).
+Nazwy pochodzą z wcześniej sprawdzonej mapy społeczności; port zachowuje
+wspólny wzór i nie nadaje zgadywanej nazwy polu int16 obiekt+0x3B.
+
+Dla tych dwóch fragmentów operacje są następujące:
+
+1. Sign-extend bajt umiejętności, podwój go i dodaj signed int16 z +0x3B.
+2. Odejmij float32 wcześniejszego modyfikatora z lokalnego stosu +0x14.
+3. Pomnóż przez binary64 pod 0x00967880: bity 0x3FB999999999999A,
+   czyli 3602879701896397 / 2^55 (przybliżenie 0.1).
+4. Zapisz float32. Porównaj jeszcze niezapisany wynik x87 z zerem;
+   jeśli ujemny, zastąp zapis zerem.
+
+Oryginalna kolejność zaokrągleń jest zachowana: precyzja x87 przy
+odejmowaniu i mnożeniu, następnie osobne zaokrąglenie zapisu float32.
+Port oblicza dyadyczne liczniki w int128, korzystając z `round_dyadic`.
+API jawnie ogranicza modyfikator do skończonych wielokrotności 2^-16
+w przedziale [-65536,65536]; pozostałe wartości odrzuca. To częściowy
+zakres liczbowy, nie twierdzenie o pełnej domenie oryginału.
+
+`python3 tools/penalty_oracle/run_working.py`
+
+[Raport](../experiments/working-attributes-result.json): 18 874 368
+porównań, zero różnic w bitach float32. Obejmuje wszystkie wartości
+int16 wspólnego pola, sześć signed bajtów umiejętności (0,1,10,20,-128,127),
+osiem modyfikatorów (0, ±2^-16, 0.125, 5.5, 20, ±65536), oba fragmenty
+oraz precyzje x87 24/53/64, nearest-even. Nie wyczerpuje wszystkich
+umiejętności i obsługiwanych modyfikatorów.
+
+Oracle mapuje oryginalne EXE, relokuje cztery operandy stałych i zastępuje
+kontynuacje fragmentów instrukcją RET. Wrapper przekazuje ESI obiektu,
+EBP=0 oraz lokalny modyfikator. Pierwszą próbę odrzucono: wrapper miał
+błędny offset uwzględniający adres powrotu CALL. Po poprawieniu przekazania
+stosu wykonano pełny korpus od nowa; raport dotyczy wyłącznie udanej próby.
+Pliki game/ nie były zmieniane.
+
+Nadal otwarte: wcześniejsze obliczenie +0x3B i modyfikatora, pozostałe
+robocze pola float, ich przejście do kombinacji int16 i ślad pełnego meczu.
+Te dwa fragmenty występują przed wywołaniem kary pozycyjnej; same jej
+nie zawierają. Nie potwierdzają całej funkcji odświeżania 0x006EC010.

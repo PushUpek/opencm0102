@@ -5,6 +5,9 @@ Editor_Mode :: enum u8 { Overview=1, With_Ball=2, Without_Ball=3 }
 Partial_Editor :: struct {
 	tactic,backup: Partial_Tactic,
 	mode: Editor_Mode,
+	clipboard_kind: u8,
+	clipboard_cell: Cell_Buffer,
+	clipboard_grid: Grid_Buffer,
 	locked,changed,has_undo,backup_changed: bool,
 }
 

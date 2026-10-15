@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-15T07:52:23.379483+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "0x006EBD70",
+  "cases": 86016,
+  "comparisons": 172032,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/refresh_source.odin": "ec4e36b4c87c0e455649fc6a2f599b313b585f7585dc8232622afec24f09863c",
+    "src/sim/penalty/refresh_modifier.odin": "d140ad93d0d1da74f2ab83d3971276f257fb80346b6bd993f5ba2c50febd7891",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/legacy/date/difference.odin": "2e787709bbe8599f3b4063586f61de426795ec8006e6c65d4d323c178d695b87",
+    "src/sim/penalty/refresh_float.odin": "48e692b60e96cad2ffe49ecb33afc1e161ebacf50d7d4e1416dc16b3bcb8a6ee",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_refresh_source/main.odin": "e7ce4ca349bd6ad6ad0b4364055be6c7835c214eca518de83b01323aa9a9f5b4",
+    "tools/penalty_oracle/refresh_source.c": "68b95385ebb032aaf3b139e91fd045ba499bf2c6944f874898f8eb457a5b3741",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_source.py": "8f8c67c6b5a3a5843dc84924fd8d174970f7d812fc4c5fbf70210f9eb522870a",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "8b15dceb9e7fd5eaa61a8ea4cee7383015529362ec33b5a047fb32c5634a6503",
+  "limitations": [
+    "Original full helper exercised on finite synthetic valid records",
+    "General club aliases remain unported; no-alias path only",
+    "Date static initialization flag pre-set to skip CRT registration",
+    "Only low signed return byte and link adjustment compared",
+    "No live match"
+  ]
+}

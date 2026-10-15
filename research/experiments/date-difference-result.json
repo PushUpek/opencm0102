@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-15T07:50:22.068133+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "0x0054CDB0",
+  "comparisons": 3014656,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/date/difference.odin": "2e787709bbe8599f3b4063586f61de426795ec8006e6c65d4d323c178d695b87",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_date_difference/main.odin": "0a8ea8e4c3a0ce54158f5b365ef3c3dc7a02b502d8adbbf77d08b7fdcddc9cd5",
+    "tools/penalty_oracle/date_difference.c": "2edeac665544ca04b14257732e2183805e5bea2d64a69ece8029991cd57fd39b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_date_difference.py": "b4702fadb11570ac01fbcde23917ddeef5027e127c58412c5327f38fdfbb66ac",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "02e3cb4a11d3c3b7a9dcf3847627d5527af374fd09408353a9c7f8fc22d3a016",
+  "limitations": [
+    "Raw signed day and unsigned year fields; no civil-date interpretation",
+    "Finite year boundaries and adjacent-year pairs, full first-day int16",
+    "CRT registration skipped with initialized static flag; original date loops execute",
+    "Port returns difference, not scratch static state",
+    "No live match"
+  ]
+}

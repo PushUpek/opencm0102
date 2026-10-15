@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-15T07:57:51.946760+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragment": "0x006EC4CD..0x006EC646",
+  "comparisons": 221184,
+  "mismatches": 0,
+  "comparison": "Exact binary32 bits",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "counter": "All signed byte values",
+  "profiles": 16,
+  "paths": 6,
+  "masks": [
+    0,
+    1,
+    257
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_refresh_float/main.odin": "2fb5ced6f93479551ea5089f685770f5067d7ba20996af39432b5c70c5f0f66c",
+    "tools/penalty_oracle/refresh_float.c": "c6743e8a458fb6c484c7bf6cda836df535279efa0b9fd30543e48e6ca46405e6",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_float.py": "d1c23b04bb61e6072edf57375cc3e9b2448f7d1e0c41884973d2b45ab1c6ecb3",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "c2886d6222af6e8fa1f6777e1fba24aefb2d738683ca77f916c9f47e5811cabd",
+  "limitations": [
+    "Earlier local +0x18 is supplied, not generated",
+    "Not the final local +0x14 modifier or full +0x3B calculation",
+    "API limits earlier value to zero or finite 2^-32<=absolute value<=65536",
+    "Finite context profiles, not exhaustive combinations",
+    "Valid context pointers, sides and slots; no live match"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-15T07:06:44.262706+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_fragment": "0x006EC3F0..0x006EC4CC",
+  "comparisons": 8388608,
+  "mismatches": 0,
+  "comparison": "Exact signed byte after original wrap and clamp",
+  "axes": [
+    "all int16 object+0x33",
+    "all int16 object+0x31"
+  ],
+  "profiles": 16,
+  "contexts": [
+    "null match",
+    "mask 0",
+    "mask 1",
+    "mask 0x101"
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/refresh_adjustment.odin": "a54015938faf3e655550c685bf4c0732cce02e85a7de195c6a2d04fc27130f8d",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_refresh_adjustment/main.odin": "6a1f25538b6615e0851a1841f06648089d8b299cc60ffb355e4e20c0c071084f",
+    "tools/penalty_oracle/refresh_adjustment.c": "62fec092711a9ed9ed9efb4f67094f30b0208536f19fbe35babfb9e7240cb521",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_adjustment.py": "3112218f474cd3573260a206f3a3f385d1770686519e0257e9c52ab982c3d6a8",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "1170bf0294b4be507f3474d8e78224e053f6a11eac5b64c4564b8a206fbd2294",
+  "limitations": [
+    "Only integer adjustment preceding common field/modifier creation",
+    "No full refresh or match capture",
+    "Both int16 axes exhausted independently, not all pairs",
+    "Finite staff-byte profiles, not all triples",
+    "Valid sides and slots; original getter used"
+  ]
+}

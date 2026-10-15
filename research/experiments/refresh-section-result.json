@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-15T07:42:14.221923+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EC647..0x006ECA83",
+  "original_helpers": [
+    "0x0053CE90",
+    "0x004CF5F0",
+    "0x00540A50 (no alias branch)",
+    "0x00945640",
+    "0x0053B900",
+    "0x006C38C0"
+  ],
+  "cases": 1179648,
+  "comparisons": 3538944,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "fields_compared": [
+    "common int16",
+    "modifier binary32 bits",
+    "helper signed byte"
+  ],
+  "profiles": 16,
+  "paths": 8,
+  "late_configurations": 12,
+  "packed_byte_values": 256,
+  "sources_sha256": {
+    "src/sim/penalty/refresh_section.odin": "fccdf663606297e568097d9badc801d6d3ee78584dbdd392f70a7242ee1899c5",
+    "src/sim/penalty/refresh_modifier.odin": "d140ad93d0d1da74f2ab83d3971276f257fb80346b6bd993f5ba2c50febd7891",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_float.odin": "48e692b60e96cad2ffe49ecb33afc1e161ebacf50d7d4e1416dc16b3bcb8a6ee",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_refresh_section/main.odin": "80713a8e68708387f78b7cad61d03f475dcc50a57ea2e87b2d68d28bb333afe6",
+    "tools/penalty_oracle/refresh_section.c": "7ac9470d4006911042280a749a623f8894f32e3a22a65e194e75436e1f4ed401",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_refresh_section.py": "13e584efbb01571166e8ef44791f12ab648b91aa4e79ac9ede41b4d83d73c5c9",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "7f0a4961a0f8b91053487732b51834f6927c95559c87c6a6e1bc8a4e298cd0b3",
+  "limitations": [
+    "Earlier floats and correction are supplied, not generated",
+    "Alias resolver only exercised with club+0x53 null; general alias generation remains unported",
+    "Lookup API requires known resolved club ID on fallback or returns ok=false",
+    "Does not start at full refresh entrypoint; earlier local +0x18 and +0x1C supplied",
+    "Positive residual branches are unreachable after signed guard; no coverage claimed",
+    "Finite input corpus; no live match"
+  ]
+}

@@ -140,7 +140,185 @@ w porównaniu obsługiwanych pól z Odin.
   klasyfikacji; zero różnic względem oryginalnego 0x005B47A0.
 - [x] Kopiowanie/wklejanie komórek i całych stanów: 140 sekwencji,
   8080 operacji / 456 720 klasyfikacji; zero różnic.
-- [ ] Przenieść i porównać callback UI wklejania, w tym gating,
+- [x] Przenieść i porównać callback UI wklejania, w tym gating,
   schowek oraz tworzenie kopii Undo w sekwencjach operacji.
 Szczegóły: [operacje siatek](functions/tactic-grid-operations.md),
 raporty tactic-mirror-result.json i tactic-clipboard-result.json.
+
+2026-10-15: **Callback UI wklejania przeniesiony do Odin**:
+140 sekwencji / 46 000 operacji wklejania i Undo, zero różnic
+([raport](experiments/tactic-paste-result.json)). Porównano bieżącą
+taktykę, backup, podsumowania oraz flagi po każdej operacji. Oryginalny
+callback dodatkowo sprawdzono pod kątem niezmienności całego UI przy
+odrzuceniu, pełnej kopii Undo i zachowania schowka. Uwzględniono także
+nietypowe bajty trybu i rodzaju schowka. Szczegóły:
+[operacje siatek](functions/tactic-grid-operations.md).
+Następna bramka: edycja i wklejanie w pełnym GUI oraz powiązanie
+masek i atrybutów z rzeczywistym stanem meczu.
+
+2026-10-15: na prośbę użytkownika ponownie uruchomiono automatyczną
+kontynuację kolejnych bramek co godzinę. Poprzednia automatyzacja nie
+istniała już w aplikacji; utworzono aktywny heartbeat tego czatu
+`kontynuacja-analizy-cm-01-02`. Powiadomienia tylko o istotnych wynikach,
+ukończeniu, nowych blokadach lub wymaganej akcji użytkownika.
+
+2026-10-15: **Akcje kopiowania z trwałym schowkiem zakończone**:
+140 sekwencji / 120 800 operacji kopiowania, wklejania i Undo,
+zero różnic ([raport](experiments/tactic-copy-actions-result.json)).
+Kopiowanie działa przy blokadzie edycji; Overview zachowuje poprzedni
+schowek. Porównano oba bufory schowka po każdym kroku. Wykonano
+oryginalne ciała akcji 16/17, nie cały dispatcher wejścia.
+
+Dostęp Computer Use w tej sesji potwierdzony przez bibliotekę @oai/sky:
+lista aplikacji i odczyt panelu CrossOver działają. Odczyt launchera
+`/Users/pushupek/Applications/CrossOver/cm0102.app` ponownie zgłosił
+`timeoutReached`; bramka pełnego GUI pozostaje otwarta.
+
+2026-10-15: **Połączenie masek taktyki z karą w częściowym kontekście
+meczu przeniesione i porównane**. Nowy port
+`src/legacy/match/positions.odin`: trzy czytniki masek, flagi slotów
+oraz naliczanie kary i aktualizacja właściwego licznika drużyny.
+40 par PCT, 15 728 640 odczytów masek, 168 960 obliczeń kary,
+zero różnic ([raport](experiments/match-positions-result.json)).
+Szczegóły i granice: [tablice pozycji](structures/match-position-tables.md).
+- [x] Zweryfikować połączenie tablic obu drużyn, slotów i flag z karą
+  na rzeczywistych maskach PCT w syntetycznym kontekście.
+- [ ] Przechwycić i porównać te wejścia w uruchomionym meczu.
+- [ ] Odtworzyć wcześniejsze odświeżanie i tworzenie pól atrybutów;
+  późniejszy dispatcher 63 pól ma już osobny port i raport.
+
+2026-10-15: **Pierwsze robocze atrybuty przed karą przeniesione**:
+Decisions (+0x91) i Handling (+0xA5) z funkcji 0x006EC010.
+18 874 368 porównań bitów float32, zero różnic przy x87 24/53/64.
+[Raport](experiments/working-attributes-result.json),
+[opis zakresu](functions/derived-attributes.md). Port ma jawną ograniczoną
+domenę modyfikatora (wielokrotności 2^-16, |x|<=65536).
+
+## TODO tej sesji — stan po roboczych atrybutach
+
+- [x] Callback wklejania: blokady, schowek, backup Undo — 46 000 operacji.
+- [x] Akcje kopiowania i trwały schowek — 120 800 operacji.
+- [x] Połączenie masek obu drużyn z karą — 15 728 640 odczytów
+  i 168 960 obliczeń kary.
+- [x] Pierwsze dwa robocze pola float (Decisions, Handling)
+  — 18 874 368 porównań.
+- [ ] Odtworzyć wcześniejsze wyliczenie wspólnego +0x3B i modyfikatora.
+- [ ] Odtworzyć pozostałe robocze float i tworzenie kombinacji int16.
+- [ ] Potwierdzić edycję w pełnym GUI — odczyt gry ostatnio timeout;
+  sam panel CrossOver i Computer Use działają.
+- [ ] Przechwycić wejścia, x87 i PRNG podczas rzeczywistego meczu.
+
+Wyniki powyżej mają zero różnic w zapisanych korpusach; nie oznaczają
+ukończenia całego odświeżania atrybutów ani walidacji pełnego meczu.
+
+2026-10-15: **Całkowita korekta przed tworzeniem +0x3B przeniesiona**:
+0x006EC3F0..0x006EC4CC, port `refresh_adjustment`.
+8 388 608 porównań, zero różnic ([raport](experiments/refresh-adjustment-result.json)).
+Potwierdzono dzielenie w stronę zera, zawijanie sumy int8 przed clampem
+oraz specjalny zakres tylko dla maski równej dokładnie 1.
+[Opis i zależności](functions/refresh-inputs.md).
+- [x] Odtworzyć całkowitą korektę z pól +0x33/+0x31 i trzech bajtów staff.
+- [ ] Odtworzyć dalsze float od 0x006EC4CD i wszystkie zapisy +0x3B.
+- [ ] Odtworzyć tworzenie lokalnego modyfikatora +0x14.
+Cały wcześniejszy punkt wyliczenia +0x3B i modyfikatora pozostaje otwarty.
+
+2026-10-15: **Kontekstowy float stos+0x1C przeniesiony**:
+0x006EC4CD..0x006EC646, port `refresh_context_float`.
+221 184 porównań float32, zero różnic dla x87 24/53/64
+([raport](experiments/refresh-float-result.json)). Potwierdzono gałęzie
+8/10, wybór dzielnika, próg 12/13, skalowanie wyłącznie maski równej 1
+oraz pomijanie obliczeń dla zerowego signed bajtu wejściowego.
+Szczegóły: [wejścia odświeżania](functions/refresh-inputs.md).
+- [x] Odtworzyć kontekstowy float od 0x006EC4CD.
+- [ ] Odtworzyć wszystkie zapisy +0x3B od 0x006EC647.
+- [ ] Odtworzyć tworzenie lokalnego modyfikatora +0x14.
+Wcześniejszy float +0x18 pozostaje wejściem nowego portu;
+całe odświeżanie 0x006EC010 nadal nie jest zakończone.
+
+2026-10-15: **Arytmetyka wszystkich zapisów +0x3B przeniesiona
+w trzech oddzielnych blokach**: obie inicjalizacje, korekta i końcowe
+ograniczenia/przeskalowanie. 22 020 096 porównań int16, zero różnic
+przy x87 24/53/64 ([raport](experiments/refresh-common-result.json)).
+Zachowano zawijanie słowa, kolejność limitów i oryginalny __ftol.
+- [x] Odtworzyć arytmetykę zapisów +0x3B od 0x006EC647.
+- [ ] Odtworzyć helper 0x0053CE90 i tworzenie lokalnego modyfikatora
+  +0x14 pomiędzy zapisami.
+- [ ] Połączyć bloki ze wszystkimi zmianami modyfikatora i porównać
+  całą ścieżkę, bez pomijania wywołań pomiędzy blokami.
+Zakres i domeny: [wejścia odświeżania](functions/refresh-inputs.md).
+Nie jest to jeszcze pełne odświeżanie 0x006EC010 ani ślad meczu.
+
+2026-10-15: **Helper powiązania i pierwsze utworzenie modyfikatora
+połączone z inicjalizacją +0x3B**. Oryginalny nieprzerwany przedział
+0x006EC647..0x006EC858: 98 304 scenariusze, 294 912 porównań pól,
+zero różnic ([raport](experiments/refresh-modifier-result.json)).
+Porównano helper, +0x3B i bity float32 dla x87 24/53/64.
+- [x] Port bezpośredniego lookupu helpera 0x0053CE90/0x004CF5F0
+  oraz fallbacku bez aliasu (club+0x53=NULL).
+- [x] Port pierwszego tworzenia lokalnego modyfikatora +0x14
+  i porównanie połączonego przedziału z inicjalizacją.
+- [ ] Ogólne rozwiązywanie aliasów klubu przez 0x00540A50;
+  port lookupu jawnie odrzuca nieznany wynik resolvera.
+- [ ] Późniejsze zmiany modyfikatora 0x006EC859..0x006EC9C5.
+- [ ] Połączenie pełnej ścieżki ze sprawdzonym finałem +0x3B.
+Szczegóły i zakres: [wejścia odświeżania](functions/refresh-inputs.md).
+
+2026-10-15: **Późniejsze zmiany modyfikatora i finał +0x3B połączone**.
+Nieprzerwany oryginalny zakres 0x006EC647..0x006ECA83:
+1 179 648 scenariuszy, 3 538 944 porównania pól, zero różnic
+([raport](experiments/refresh-section-result.json)).
+Wykonano rzeczywiste helpery i wszystkie bloki między inicjalizacją
+a finałem +0x3B; wcześniejsze floaty i korekta są jawnymi wejściami.
+Opis zawijania int16 i nieosiągalnych dodatnich progów residual:
+[wejścia odświeżania](functions/refresh-inputs.md).
+
+## Aktualne TODO tej sesji — po zintegrowanym +0x3B
+
+- [x] Callback wklejania, Undo, akcje kopiowania i trwały schowek.
+- [x] Połączenie masek obu drużyn i flag slotów z karą pozycyjną.
+- [x] Robocze Decisions i Handling w opisanej domenie liczbowej.
+- [x] Korekta całkowita i kontekstowy float poprzedzające +0x3B.
+- [x] Inicjalizacja, korekta, pierwsze i późniejsze zmiany modyfikatora
+  oraz finał +0x3B — jeden nieprzerwany test oryginału.
+- [ ] Odtworzyć generator wcześniejszego float stos+0x18
+  i połączyć go z już sprawdzonym kontekstowym float stos+0x1C.
+- [ ] Odtworzyć ogólne aliasy klubu w 0x00540A50;
+  obecny port wymaga znanego wyniku resolvera w fallbacku.
+- [ ] Odtworzyć pozostałe robocze atrybuty i tworzenie kombinacji int16.
+- [ ] Połączyć i zweryfikować pełne odświeżanie 0x006EC010.
+- [ ] Pełne GUI: potwierdzić edycję taktyki — ostatni odczyt gry timeout;
+  panel CrossOver i Computer Use działały.
+- [ ] Przechwycić wejścia, x87 i kolejność PRNG podczas rzeczywistego meczu.
+
+Wszystkie ukończone punkty mają zero różnic w zapisanych korpusach;
+nie jest to deklaracja zgodności całej funkcji ani pełnego meczu.
+
+2026-10-15: na prośbę użytkownika kontynuować kolejne wykonalne punkty
+bez ponaglania i przypominać aktualne TODO po każdych trzech zakończonych
+etapach. Przy szerokim punkcie rozdzielać rzeczywiste, nazwane zależności;
+nie oznaczać całego punktu jako gotowego po częściowej walidacji.
+
+Zakończona seria trzech zależności generatora +0x18:
+1. [x] Helper różnicy dat 0x0054CDB0: 3 014 656 porównań, zero różnic.
+2. [x] Helper źródłowy 0x006EBD70 z rzeczywistym lookupem i datami:
+   86 016 scenariuszy / 172 032 porównania, zero różnic.
+3. [x] Numeryczny generator +0x18 (wiek/staż/drużyna) i połączenie
+   z kontekstowym +0x1C: 1 376 256 scenariuszy / 6 881 280 porównań,
+   zero różnic, również dla znaku zera. Regresja kontekstowego float
+   221 184 porównania, zero różnic.
+Szczegóły i granice: [generator źródłowy](functions/refresh-source.md).
+Licznik do kolejnego przypomnienia TODO: 0 z 3 nowych etapów.
+
+## Aktualne TODO po serii generatora
+
+- [x] Kopiowanie/wklejanie, Undo, schowek i połączenie masek z karą.
+- [x] Decisions i Handling oraz ścieżka +0x3B/modyfikatora.
+- [x] Daty, helper źródłowy i numeryczne tworzenie +0x18/+0x1C.
+- [ ] Wybór zawodnika źródłowego 0x00897590 i pełne połączenie początku
+  odświeżania — nadal zależność generatora, nie ukończony cały początek.
+- [ ] Właściwe tworzenie lokalnych +0x24/+0x28 i pozostałych roboczych
+  atrybutów oraz kombinacji int16.
+- [ ] Ogólne aliasy klubu 0x00540A50.
+- [ ] Pełna integracja i porównanie 0x006EC010.
+- [ ] Walidacja edycji taktyki w GUI (ostatnio timeout gry).
+- [ ] Dane meczu, rzeczywisty x87 i kolejność PRNG.
