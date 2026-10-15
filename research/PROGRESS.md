@@ -5,15 +5,15 @@ Aktualizacja: 2026-10-15. Lista jest aktualizowana podczas pracy w tym czacie.
 ## Aktualny zakres odświeżania — licznik i pełna lista pól
 
 **Tworzenie roboczych float32 w ciągłym przebiegu: 34/34 sprawdzone, 0/34 pozostało.**
-Obecna granica walidacji: `0x006EC010..0x006EE238`. Cała funkcja kończy się
-pod `0x006EECA9`. Dwa pierwsze bloki wspólnych korekt są sprawdzone;
-pozostałe korekty od `0x006EE239` wymagają dalszej pracy.
+Obecna granica walidacji: `0x006EC010..0x006EE502`. Cała funkcja kończy się
+pod `0x006EECA9`. Osiem pierwszych bloków wspólnych korekt jest sprawdzonych;
+pozostałe korekty od `0x006EE503` wymagają dalszej pracy.
 Zaznaczenie poniżej oznacza sprawdzone **tworzenie pola w tym prefixie**,
 nie gotową całą funkcję ani końcowe zachowanie pola po wszystkich korektach.
 
 | Warstwa | Ile pól | Co jest sprawdzone | Co pozostaje |
 | --- | ---: | --- | --- |
-| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie wszystkich 34 oraz dwa pierwsze bloki korekt | Dalsze korekty od `0x006EE239` i pełna integracja |
+| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie wszystkich 34 oraz osiem pierwszych bloków korekt | Dalsze korekty od `0x006EE503` i pełna integracja |
 | Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Końcowy dispatcher i wzory dla wszystkich 63 | Tworzenie wejść/kombinacji i pełne połączenie z karą |
 | Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie w dotychczasowym prefixie | Pełna integracja całej funkcji |
 
@@ -64,9 +64,22 @@ zgadywanych etykiet. Lista jest uporządkowana według offsetu, nie kolejności 
 - [x] `0xf1` — tworzenie sprawdzone w ciągłym przebiegu.
 - [x] `0xf5` — tworzenie sprawdzone w ciągłym przebiegu.
 
+### Dalsze korekty — ostatnia seria
+
+- [x] `0x006EE239..0x006EE2CC`: limit staff i sześć mnożników.
+- [x] `0x006EE2CD..0x006EE36D`: flaga `0x40000`, rzeczywisty PRNG `bounded(50)`.
+- [x] `0x006EE36E..0x006EE45A`: powiązany rekord, signed progi i reputacja klubu.
+- [x] `0x006EE45B..0x006EE496`: maska `0x17`, jakość i `staff57`.
+- [x] `0x006EE497..0x006EE4CB`: maska `0x2088`, próg `4250`.
+- [x] `0x006EE4CC..0x006EE502`: maska `0x38DA00`, jakość `1` / poniżej `6`.
+- [ ] `0x006EE503..0x006EE72D`: flagi `0x20000` i `0x40`, ścieżki deterministyczne oraz losowania **20 i 25**.
+- [ ] `0x006EE72E..0x006EECA9`: dalsze korekty relacji.
+
+Szczegóły, testy i ograniczenia: [korekty wspólne](functions/refresh-shared-corrections.md).
+
 ### Pozostałe bramki poza powyższą checklistą
 
-- [ ] Pozostałe wspólne/kontekstowe korekty floatów: `0x006EE239..0x006EECA9` — **następny krok**.
+- [ ] Pozostałe wspólne/kontekstowe korekty floatów: `0x006EE503..0x006EECA9` — **następny krok**.
 - [ ] Tworzenie wejść 63 pól int16 i połączenie z gotowym dispatcherem.
 - [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
 - [ ] Pełne odświeżanie połączone z karą pozycyjną.
@@ -713,3 +726,24 @@ API skończone wyklucza staff5B=-20/-21 (mianownik0) oraz niezerowy
 abs(local24)<2^-64. Nie oznacza to gotowej funkcji ani walidacji meczu.
 **Checklista tworzenia pól zamknięta:34/34.** Następny etap:
 0x006EE239..0x006EECA9, następnie63 int16, aliasy i pełna integracja/GUI/mecz.
+
+2026-10-15: trzy kolejne bloki korekt do0x006EE45A sprawdzone:
+589 824 scenariusze /23 003 136 porównań fragmentu, zero różnic;
+86 016 rzeczywistych losowań i28 896 zawinięć PRNG, zgodny wynik ipełny stan.
+Ciągły przebieg od0x006EC010:98 304 scenariusze /9 142 272 porównania,
+zero różnic. Obejmuje unsigned database0A>8, signed staff5B<15,
+wyjście staffID>=limit, flagę40000 iwarunkowe bounded(50), signed progi
+link44=-25/-75, other44=15, staff5B=10, other0B=3750 oraz club80+250.
+Zamknięto trzy punkty; przypomniano TODO. Następny zakres:006EE45B..006EECA9.
+
+2026-10-15: kolejne trzy bloki masek17/2088/38DA00 sprawdzone do006EE502:
+4 423 680 porównań oryginalnego fragmentu, zero różnic; wszystkie32 pojedyncze
+bity, osiem kombinacji, wszystkie256 wartości signed staff5B, progi4250/4251.
+Ciągły przebieg:98 304 scenariusze /9 240 576 porównań bez różnic, razem
+z wcześniejszymi wartościami i stanem PRNG. Zapis snapshotu przed flagami
+zachowuje oryginalny TEST oraz równoważne kierunki JZ/fallthrough.
+Zamknięto drugą trójkę i przypomniano TODO. Osiem bloków korekt jest gotowych;
+34/34 tworzone pola pozostają sprawdzone. Następny zakres:006EE503..006EECA9.
+Nowe API korekt ogranicza wartości do zera lub2^-120<=abs(value)<=2^120,
+aby zachować zapas do przepełnienia i nie przeładowywać subnormalnych wyników.
+Oba wcześniejsze raporty tej serii ponowiono po finalizacji tego kontraktu.

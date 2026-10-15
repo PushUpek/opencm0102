@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-15T13:21:34.693723+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EE239..0x006EE45A",
+  "phases": [
+    "0x006EE2CC",
+    "0x006EE36D",
+    "0x006EE45A"
+  ],
+  "cases": 589824,
+  "comparisons": 23003136,
+  "mismatches": 0,
+  "random_draws": 86016,
+  "random_wraps": 28896,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_after_f5.odin": "1c4f934409fccc6a71caf18ff8790daa2a8bfa874794167f5b13bd138c240c0e",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_earlier.odin": "a040105f5079413916d1c4f85c2067597692eb11f9628ffdcbd26bb64622436f",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/penalty_oracle/after_f5.c": "0df6156dde08ca46041c977140620fe9acc6062396fbf2b052c7002c133e0876",
+    "tools/check_after_f5/main.odin": "b601a0479f15ee9be1c6cd4d09c92c4f29407350ad16e619f5e55ca8e97160f0",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_after_f5.py": "043c817d0544a125e9074e7cdf65556262ca9a073fe8b1691b68892fcc07d98d"
+  },
+  "output_sha256": "c88cc234b21677f640bc6fe9544226bfb86768ee1d919c9f061b34bd49dfc896",
+  "random_table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "limitations": [
+    "Isolated fragment; continuous prefix integration is a separate check",
+    "Non-null staff/match/player/club records, nonnegative staff IDs; all tested IDs beyond the limit take the real original early return",
+    "Original random helper executes with injected state; the call wrapper records its return without replacing its algorithm",
+    "Null link branch is cropped to the phase endpoint instead of entering the unmodeled block at 006EE72E",
+    "Private entry fixture supplies the original register/frame inputs; game files unchanged",
+    "Finite inputs bounded to zero or 2^-120<=abs(value)<=2^120, including signed zeros; no subnormal/NaN/infinite input claims",
+    "Three phases restart from identical inputs/state; no live match call-order claim"
+  ]
+}

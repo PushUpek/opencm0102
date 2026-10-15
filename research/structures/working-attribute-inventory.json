@@ -4,7 +4,7 @@
   "function_end": "0x006EECA9",
   "instruction_count": 3139,
   "method": "Unique offsets of original FST/FSTP float ptr [ESI+offset] in the entire Ghidra function body; ESI is the match player object.",
-  "continuous_verified_checkpoint": "0x006EE238",
+  "continuous_verified_checkpoint": "0x006EE502",
   "float_fields": 34,
   "continuous_creation_verified": 34,
   "continuous_creation_remaining": 0,
@@ -72,10 +72,7 @@
         "0x006ee270",
         "0x006ee3f8"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee270",
-        "0x006ee3f8"
-      ]
+      "later_direct_stores_after_checkpoint": []
     },
     {
       "offset": "0x81",
@@ -149,7 +146,6 @@
         "0x006ee6e0"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee356",
         "0x006ee588",
         "0x006ee5cf",
         "0x006ee699",
@@ -177,9 +173,6 @@
         "0x006ee716"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee2b5",
-        "0x006ee344",
-        "0x006ee431",
         "0x006ee576",
         "0x006ee605",
         "0x006ee687",
@@ -201,9 +194,7 @@
         "0x006ecef1",
         "0x006ee443"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee443"
-      ]
+      "later_direct_stores_after_checkpoint": []
     },
     {
       "offset": "0x9d",
@@ -226,9 +217,6 @@
         "0x006ee6f2"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee2a3",
-        "0x006ee320",
-        "0x006ee41f",
         "0x006ee552",
         "0x006ee5e1",
         "0x006ee663",
@@ -365,9 +353,6 @@
         "0x006ee728"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee2c7",
-        "0x006ee368",
-        "0x006ee455",
         "0x006ee617",
         "0x006ee728"
       ]
@@ -556,9 +541,6 @@
         "0x006ee704"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee291",
-        "0x006ee332",
-        "0x006ee40d",
         "0x006ee564",
         "0x006ee5f3",
         "0x006ee675",
@@ -597,12 +579,6 @@
         "0x006eebc2"
       ],
       "later_direct_stores_after_checkpoint": [
-        "0x006ee27f",
-        "0x006ee30e",
-        "0x006ee3e9",
-        "0x006ee491",
-        "0x006ee4c6",
-        "0x006ee4fd",
         "0x006ee540",
         "0x006ee5bd",
         "0x006ee651",
@@ -638,7 +614,13 @@
   },
   "verified_shared_correction_blocks": [
     "0x006EE00D..0x006EE0AC",
-    "0x006EE0AD..0x006EE1C9"
+    "0x006EE0AD..0x006EE1C9",
+    "0x006EE239..0x006EE2CC",
+    "0x006EE2CD..0x006EE36D",
+    "0x006EE36E..0x006EE45A",
+    "0x006EE45B..0x006EE496",
+    "0x006EE497..0x006EE4CB",
+    "0x006EE4CC..0x006EE502"
   ],
-  "next_unverified_interval": "0x006EE239..0x006EECA9"
+  "next_unverified_interval": "0x006EE503..0x006EECA9"
 }
