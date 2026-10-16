@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-16T05:16:08.873459+00:00",
+  "date": "2026-10-16T05:23:36.729713+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "method": "macOS CGWindowList identifies CM window; screencapture captures that window only; WinAPI SendInput focuses and sends mouse/keyboard to verified HWND/PID/title; screenshots visually inspected after actions",
   "bottle": "cm-analysis",
@@ -17,24 +17,27 @@
     "Manager news dated14 July2001 and Arsenal appointment visible",
     "Arsenal Tactics shows Overview, With Ball and Without Ball; selected tab and geometry change",
     "Without Ball selected cell lower-left; left FC dragged from client531,393 to500,360; point visibly moves and tactic gains star",
-    "Edit menu Undo enabled after drag; Undo restores visible point and removes star"
+    "Edit menu Undo enabled after drag; Undo restores visible point and removes star",
+    "Copy Without Ball cell and Paste into With Ball moves all visible points to source geometry; star appears; Undo restores With Ball geometry and removes star",
+    "Right mouse button selects ball cell; left empty-pitch click does not switch the selected cell",
+    "Asymmetric edited left With Ball FC reflected into right cell; Undo restores target geometry and also restores source-cell selection; earlier source edit remains",
+    "Overview drag of left FC leaves visible geometry unchanged; Copy/Copy All/Paste/Reflect menu entries disabled despite nonempty clipboard",
+    "Cancel followed by confirmation discards all test changes and returns to squad"
   ],
   "completed_gui_cases": [
     "tab switching",
     "point drag",
-    "Undo after point drag"
+    "Undo after point drag",
+    "cell Copy/Paste across states and Undo",
+    "asymmetric Reflect across cells and Undo",
+    "Overview point-drag restriction and disabled clipboard/reflect menu",
+    "Cancel test edits"
   ],
   "pending_gui_cases": [
-    "Copy/Paste result and Undo",
-    "Reflect and Undo",
-    "Overview editing restriction"
+    "Copy All is covered by isolated oracle, not a new full-GUI test"
   ],
-  "last_sent_actions": [
-    "Copy selected Without Ball cell",
-    "Switch With Ball",
-    "Open Edit menu"
-  ],
-  "last_sent_actions_visually_verified": false,
+  "last_sent_actions": [],
+  "last_sent_actions_visually_verified": true,
   "screenshots_sha256": {
     "build/game-window-macos.png": "2aa2d2759a93627f797118237b8e08687dbb406978be3b1221a73b34beda1db1",
     "build/game-step-02.png": "51bc22bbf152b21889367b966251955b1d7ed3981830b136d9dc84202731cbc8",
@@ -49,10 +52,24 @@
     "build/tactics-without-ball.png": "fbd46da5f245fdd4384b8e090479b8c0544e01cb57f554860a70bd141ad8f857",
     "build/tactics-edited.png": "ddf0326b74cf2740957f955d1d25ace9d0d99ffcc21aaf5f4f911e9ebdf3dbb1",
     "build/tactics-edit-menu.png": "206acf82923f628f13e10062c61ece0599015be41f3b9cb67065323b33331351",
-    "build/tactics-undone.png": "fbd46da5f245fdd4384b8e090479b8c0544e01cb57f554860a70bd141ad8f857"
+    "build/tactics-undone.png": "fbd46da5f245fdd4384b8e090479b8c0544e01cb57f554860a70bd141ad8f857",
+    "build/tactics-resume.png": "64e36e352a12a2b5425b53ec6af103cd5e95c699aa4c6069a50c74a8e643f895",
+    "build/tactics-pasted.png": "4de92f17cb6b48c8793287da53aa16db2ba835866ed12f222f2f566b7879b4d5",
+    "build/tactics-paste-undone.png": "7372a21cd5961a5e3af77e80430c11242539be88c733d7e7d8d9280079fe6e7a",
+    "build/tactics-cell-right.png": "af15fe3bb0090d3395f3a0bf8863d3b117d5e5a9e347f7d3ed9fa375febd46ed",
+    "build/tactics-reflect-source-edited.png": "9efab558d375cc36362fbf5ac17a0e2aa587746e39c589820ad19c5adae1f589",
+    "build/tactics-reflected.png": "2254f068527c81cc6e48070249b7b09c45356544c729a78de62f4946244453d0",
+    "build/tactics-reflect-undone.png": "9efab558d375cc36362fbf5ac17a0e2aa587746e39c589820ad19c5adae1f589",
+    "build/tactics-reflect-target-restored.png": "74ccb0805cc321ca01aef7b968f1a9c689727b9f35f9da536ceb8948cfa30bd6",
+    "build/tactics-overview-before.png": "e5cf365a41b1cdc94b8818c604b17d7214ac3a7b0b1a55eba30174227dc57bf4",
+    "build/tactics-overview-after.png": "e5cf365a41b1cdc94b8818c604b17d7214ac3a7b0b1a55eba30174227dc57bf4",
+    "build/tactics-overview-edit-menu.png": "d2700fd81bfcb7c7f9082c39387ec855c43941c621dbf110a4e3a2e2962d4b18",
+    "build/tactics-discard-confirmed.png": "a5623280c4c461526ab9fc475897a88074402619af884f63c5cb2b0ffe62ffbf",
+    "build/game-fixtures.png": "9af463015d10f08113eb9e442750ad076ad370504f4e2ec197454bbc13a650ad",
+    "build/game-continue-01.png": "f70311286c54bbfc671ea80179d0631715a81b631cb8dc0e840a7682f4a924fb"
   },
   "sources_sha256": {
-    "tools/runtime_probe/game_input.c": "40037d9cc59e554dcb2296f5f8e1422b07c7145a7833d3adddb3a4fb177e7154",
+    "tools/runtime_probe/game_input.c": "4a29d347ec8a90f4fcd573edf79a6526ec3e47e567827172179d8229077531e1",
     "tools/runtime_probe/game_windows.swift": "70e956c7bce90daf429ca777fa2c082b86b7b1f7ac5811100bcc557cbb36ceca",
     "tools/runtime_probe/window_probe.c": "070d41a5fd747b7fd3c121c243d9e226e68ba0fe9e97afb26783e5fd0accf1ea",
     "tools/runtime_probe/window_probe.py": "6a3776e4148f65c7ebe9ded3410575f804ca88cbb6d24fb621053281f9eb78a7"

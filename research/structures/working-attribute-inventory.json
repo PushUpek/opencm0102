@@ -8,7 +8,7 @@
   "float_fields": 34,
   "continuous_creation_verified": 34,
   "continuous_creation_remaining": 0,
-  "note": "Full float refresh, computed positional penalty, auxiliary bytes, all63 int16 inputs/outputs and final14 random calls verified together for bounded synthetic snapshots; live match and GUI remain unverified.",
+  "note": "Full float refresh and caller verified on bounded synthetic snapshots. Representative tactic GUI sequences and first real pre-kickoff prefix captured; complete live API replay and PRNG call order remain open.",
   "fields": [
     {
       "offset": "0x71",
@@ -647,7 +647,7 @@
     "mismatches": 0,
     "report": "research/experiments/refresh-through-relations-result.json"
   },
-  "next_gate": "GUI editor validation; actual match snapshots, captured x87 control word and PRNG call order.",
+  "next_gate": "Collect external staff/player/club records and replay actual match inputs; trace x87 and PRNG call order inside match refresh.",
   "selected_player_relation": {
     "status": "continuous_verified",
     "interval": "0x006EEA76..0x006EEBD9",
@@ -696,5 +696,34 @@
     "final_random_calls": 14,
     "final_random_bytes": 10,
     "report": "research/experiments/refresh-caller-result.json"
+  },
+  "tactic_gui": {
+    "report": "research/experiments/tactic-gui-result.json",
+    "status": "representative_visual_sequences_verified",
+    "cases": [
+      "tabs",
+      "point drag and Undo",
+      "cell Copy/Paste across states and Undo",
+      "asymmetric Reflect and Undo",
+      "Overview restrictions",
+      "Cancel test edits"
+    ],
+    "limitations": [
+      "No new UI byte snapshot",
+      "Copy All GUI not sampled"
+    ]
+  },
+  "live_match": {
+    "status": "pre_kickoff_prefix_captured_and_structurally_audited",
+    "bytes": 50389,
+    "populated_players": 31,
+    "starters_per_side": [
+      11,
+      11
+    ],
+    "gui_report": "research/experiments/live-match-gui-result.json",
+    "audit_report": "research/experiments/live-match-audit-result.json",
+    "api_replay": "pending external records",
+    "prng_trace": "pending"
   }
 }

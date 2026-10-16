@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-16",
+  "phase": "before kick off, minute 0, Waterford Utd 0-0 Arsenal, friendly 23 July 2001",
+  "verification": "Screenshot visually inspected immediately before read-only capture",
+  "window": {
+    "pid": 204,
+    "hwnd": 131166,
+    "macos_window_id": 152640
+  },
+  "screenshot": {
+    "path": "build/match-entry.png",
+    "sha256": "3e41bbcfc045d8f817dc4151a4321b8cccdee62402330f4f933de80de0cfb7e1",
+    "tracked": false
+  },
+  "capture_report": "research/experiments/live-match-capture-result.json",
+  "capture_report_sha256": "152cb691aaeba673b5f02cd9d6fcc855d6cae8d28b706b850edb9aeab6355db1",
+  "audit_report": "research/experiments/live-match-audit-result.json",
+  "audit_report_sha256": "79c62c794d29e973d1707bcef8a25141a37bd7814e2ec7623933deae40c12a8d",
+  "observations": {
+    "match_address": 156148112,
+    "bytes": 50389,
+    "equal_between_reads": true,
+    "populated_players": 31,
+    "starting_players_per_side": [
+      11,
+      11
+    ],
+    "empty_away_substitutes": 9,
+    "sampled_x87_control_words": [
+      639
+    ]
+  },
+  "limitations": [
+    "Pre-kickoff observation does not prove x87 state inside refresh functions",
+    "No PRNG call-order trace",
+    "No complete API replay; external records remain outside prefix",
+    "Screenshot and memory reads are sequential, not atomic"
+  ]
+}

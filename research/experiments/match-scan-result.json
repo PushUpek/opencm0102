@@ -1,10 +1,12 @@
 {
-  "date": "2026-10-15T17:42:37.293061+00:00",
+  "date": "2026-10-16T05:29:43.518469+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "phase": "read-only candidate scan; GUI and match phase unknown",
   "scan": {
-    "candidates": [],
-    "scanned_bytes": 24150072,
+    "candidates": [
+      156148112
+    ],
+    "scanned_bytes": 115466424,
     "truncated": false,
     "read_failures": 0
   },
@@ -14,45 +16,93 @@
     "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
     "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
     "random": {
-      "crt": 1255958651,
-      "bias": 19164,
-      "cursor_va": 11180768,
+      "crt": 1763917602,
+      "bias": 26915,
+      "cursor_va": 11218016,
       "last_va": 11354416
     },
     "threads": [
       {
         "tid": 208,
-        "eip": 2079642720,
+        "eip": 2079643184,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": [
           {
-            "offset": 92,
+            "offset": 0,
+            "value": 9728681
+          },
+          {
+            "offset": 24,
+            "value": 6870439
+          },
+          {
+            "offset": 52,
+            "value": 5633841
+          },
+          {
+            "offset": 400,
+            "value": 7753682
+          },
+          {
+            "offset": 452,
+            "value": 6172755
+          },
+          {
+            "offset": 456,
+            "value": 6172755
+          },
+          {
+            "offset": 476,
+            "value": 6172863
+          },
+          {
+            "offset": 524,
             "value": 8534320
           },
           {
-            "offset": 104,
+            "offset": 540,
+            "value": 9818718
+          },
+          {
+            "offset": 548,
+            "value": 7034329
+          },
+          {
+            "offset": 560,
             "value": 8534320
           },
           {
-            "offset": 116,
-            "value": 9730274
+            "offset": 576,
+            "value": 6119873
           },
           {
-            "offset": 120,
-            "value": 9730274
+            "offset": 584,
+            "value": 8374907
           },
           {
-            "offset": 128,
-            "value": 9486636
+            "offset": 680,
+            "value": 9732948
           },
           {
-            "offset": 140,
-            "value": 8504430
+            "offset": 888,
+            "value": 5480979
           },
           {
-            "offset": 152,
-            "value": 8534320
+            "offset": 992,
+            "value": 8381705
+          },
+          {
+            "offset": 996,
+            "value": 4540672
+          },
+          {
+            "offset": 1000,
+            "value": 4616688
+          },
+          {
+            "offset": 1008,
+            "value": 8384911
           }
         ]
       },

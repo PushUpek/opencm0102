@@ -18,12 +18,12 @@ int main(int argc,char **argv){
  INPUT event={0};event.type=INPUT_MOUSE;event.mi.dwFlags=MOUSEEVENTF_LEFTDOWN;if(SendInput(1,&event,sizeof(event))!=1)return 10;
  Sleep(80);for(int step=1;step<=10;step++){SetCursorPos(start.x+(end.x-start.x)*step/10,start.y+(end.y-start.y)*step/10);Sleep(30);}
  event.mi.dwFlags=MOUSEEVENTF_LEFTUP;if(SendInput(1,&event,sizeof(event))!=1)return 11;
- }else if(!strcmp(argv[3],"click") && argc==6){int x=atoi(argv[4]),y=atoi(argv[5]);RECT r;if(!GetClientRect(window,&r)||x<0||y<0||x>=r.right||y>=r.bottom)return 3;
+ }else if((!strcmp(argv[3],"click") || !strcmp(argv[3],"right")) && argc==6){int x=atoi(argv[4]),y=atoi(argv[5]);RECT r;if(!GetClientRect(window,&r)||x<0||y<0||x>=r.right||y>=r.bottom)return 3;
  if(!SetForegroundWindow(window) && GetForegroundWindow()!=window)return 8;
  POINT point={x,y};if(!ClientToScreen(window,&point)||!SetCursorPos(point.x,point.y))return 9;
- INPUT event={0};event.type=INPUT_MOUSE;event.mi.dwFlags=MOUSEEVENTF_LEFTDOWN;
+ INPUT event={0};event.type=INPUT_MOUSE;int right=!strcmp(argv[3],"right");event.mi.dwFlags=right?MOUSEEVENTF_RIGHTDOWN:MOUSEEVENTF_LEFTDOWN;
  if(SendInput(1,&event,sizeof(event))!=1)return 10;
- Sleep(80);event.mi.dwFlags=MOUSEEVENTF_LEFTUP;if(SendInput(1,&event,sizeof(event))!=1)return 11;
+ Sleep(80);event.mi.dwFlags=right?MOUSEEVENTF_RIGHTUP:MOUSEEVENTF_LEFTUP;if(SendInput(1,&event,sizeof(event))!=1)return 11;
  }else if(!strcmp(argv[3],"text") && argc==5){
  if(strlen(argv[4])>32)return 12;
  for(const unsigned char *c=(const unsigned char *)argv[4];*c;c++)if(*c<32||*c>126)return 13;

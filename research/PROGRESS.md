@@ -2,6 +2,15 @@
 
 Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## Aktualne TODO sesji
+
+- [x] Podstawowa walidacja GUI edytora taktyki.
+- [x] Pierwszy rzeczywisty zrzut przed rozpoczęciem meczu i kontrola struktury.
+- [ ] Zewnętrzne rekordy staff/player/club i odtworzenie wejść przez API.
+- [ ] x87 wewnątrz odświeżania oraz ślad kolejności PRNG w meczu.
+
+Licznik przypomnienia: 1 z 3 od ostatniego podsumowania.
+
 ## Aktualny zakres odświeżania — licznik i pełna lista pól
 
 **Tworzenie roboczych float32 w ciągłym przebiegu: 34/34 sprawdzone, 0/34 pozostało.**
@@ -181,7 +190,7 @@ Szczegóły, testy i ograniczenia: [korekty wspólne](functions/refresh-shared-c
 - [x] `00600A50` z rodzicami oraz `008982B0/00897590`: resolver, wiersz i slot źródłowy na grafie.
 - [x] Połączenie resolverów z lookupem rekordów i pełnym odświeżaniem: aliasy, wybór pierwszego/drugiego rekordu, rodzic i dziedziczona kontrola.
 - [x] Pełne odświeżanie połączone z obliczaną karą, bajtami pomocniczymi i `0x006F44A0`; pełny caller sprawdzony syntetycznie.
-- [ ] Walidacja GUI edytora.
+- [x] Podstawowa walidacja GUI: zakładki,drag/Undo,Copy/Paste,Reflect,ograniczenia Overview; Copy All ma osobny oracle, bez nowej próby GUI.
 - [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
 
 Poniżej znajduje się **chronologiczny dziennik** wcześniejszych etapów.
@@ -1108,3 +1117,47 @@ To obserwacje wizualne, bez nowej migawki bajtów UI; mapowanie stanów0/1
 nadal pochodzi z wcześniejszej analizy instrukcji i testów callbacków.
 Aktualne TODO: dokończyć powyższe GUI, rzeczywista migawka i integracja
 wejść meczu, przechwycenie x87 i kolejności PRNG podczas meczu.
+
+## Dokończenie trzech przypadków GUI — 2026-10-16
+
+1. Copy komórki Without Ball → Paste With Ball: widoczna geometria odpowiada
+   źródłu i pojawia się gwiazdka. Undo odtwarza With Ball i usuwa gwiazdkę.
+2. Reflect: po asymetrycznej edycji źródła lewa komórka odbija punkt do prawej.
+   Undo odtwarza geometrię celu oraz wybór komórki źródłowej; wcześniejsza
+   edycja źródła pozostaje, zgodnie z jednopoziomowym cofnięciem.
+3. Overview: kontrolowany drag nie zmienia widocznego punktu. Copy/Copy All/
+   Paste/Reflect są niedostępne mimo niepustego schowka.
+
+Komórkę piłki wybiera prawy przycisk myszy. Po testach Cancel i potwierdzenie
+odrzuciły wszystkie testowe zmiany. Dowód jest wizualny; brak nowego odczytu
+bajtów UI i pełnej równości binarnej. Copy All ma wcześniejszy oracle,
+nie zaliczono go jako nowego testu GUI. [Raport](experiments/tactic-gui-result.json).
+
+Commit8483311 wypchnięto na origin/main. Powyższe dopisano już po nim.
+TODO przypomniano po trzech przypadkach:
+- [ ] Rzeczywista migawka meczu i połączenie wejść z portem.
+- [ ] Rzeczywiste x87 i ślad kolejności PRNG podczas meczu.
+Licznik przypomnienia:0 z3. Najbliższy sparing:Arsenal–Waterford Utd,
+23 lipca2001 (wyjazd). Rozpoczęto Continue Game z14 lipca;
+widoczny etap przeliczania Inter-Toto Cup. To nie jest jeszcze mecz Arsenalu.
+
+## Pierwszy rzeczywisty zrzut meczu — 2026-10-16
+
+Wybrano jedenastkę Arsenalu i zatwierdzono wejście do sparingu. Ekran gry
+pokazuje Waterford Utd–Arsenal, 23 lipca 2001, minutę 0, wynik 0:0,
+przycisk Kick Off Match. Gra pozostaje przed pierwszym gwizdkiem.
+
+Kolektor znalazł dokładnie jeden kontekst, odczytał 115466424 bajty bez
+błędów i przekroczenia limitu. Zapisano 50389 bajtów pod adresem 0x94ea190;
+dwa kolejne odczyty były identyczne. Audit potwierdził cztery wskaźniki taktyki,
+31 obsadzonych rekordów, po 11 unikalnych pozycji startowych każdej strony,
+9 pustych miejsc rezerwowych Arsenalu i skończone wartości 34 floatów
+każdego obsadzonego rekordu. Zapisano także 63 wartości int16 na rekord.
+To kontrola struktury i wyjść, nie porównanie z ponownie obliczonym API.
+
+Próbki x87 przed i po odczycie: 0x027F. Nie ustalają precyzji wewnątrz
+callera i nie stanowią śladu PRNG. Pełny replay wymaga rekordów zewnętrznych.
+[Dowód GUI](experiments/live-match-gui-result.json),
+[zrzut](experiments/live-match-capture-result.json),
+[audit](experiments/live-match-audit-result.json). Binarny zrzut i obraz
+są lokalne w ignorowanym build/. Następny punkt: kolekcja rekordów zewnętrznych.

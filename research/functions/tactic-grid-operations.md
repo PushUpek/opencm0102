@@ -128,3 +128,14 @@ gwiazdkę changed i jej usunięcie wraz z powrotem punktu po Undo.
 Copy/Paste,Reflect i ograniczenia Overview pozostają do dokończenia.
 Dowód jest wizualny; nie zebrano nowego snapshotu bajtów UI.
 [Raport](../experiments/tactic-gui-result.json).
+
+## Dokończenie przypadków GUI — 2026-10-16
+
+Potwierdzono Copy komórki Without Ball i Paste do With Ball oraz Undo.
+Reflect po asymetrycznej edycji źródła przenosi odbity punkt do przeciwnej
+komórki; Undo odtwarza geometrię celu i wybór wcześniejszej komórki piłki.
+Wyboru komórki dokonuje prawy przycisk myszy. Overview nie reaguje na
+kontrolowaną próbę przeciągnięcia punktu, a akcje schowka i Reflect są
+niedostępne w menu. Cancel z potwierdzeniem odrzucił testowe zmiany.
+Copy All pozostaje sprawdzone oraclem; nie wykonano nowej próby GUI tej akcji.
+Są to wizualne dowody reprezentatywnych sekwencji, bez nowej migawki binarnej.
