@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-15T16:49:07.802594+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EFC1C..0x006F0425",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "cases": 294912,
+  "comparisons": 7667712,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/sim/penalty/derived_goalkeeper_seed.odin": "c9978b796ce3ae127044aa07504cc4de72bf467729c3daf7367e272a3c44d163",
+    "src/sim/penalty/derived_tail.odin": "0d35a7002efce87707e1c40906341b6216bba6484770763a7350b744677c1746",
+    "src/sim/penalty/derived_opening.odin": "47bc71b90c17833de7be9a7d282334873a115ab3f7a37fd6abaf6598f66ac9a4",
+    "src/sim/penalty/derived_head.odin": "5d123e7e3e2e6246b17834293e1a201a012c05d5793d1bafce6016b94e116df5",
+    "src/sim/penalty/derived.odin": "dabc9883312361f9f310ed8ba1e32b2451b573928c703fe900c7c30cda3fa939",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/penalty_oracle/derived_tail.c": "0db518ec970243ae27db8124075ee14c997a383ed97cfb28772dea7f074ad13d",
+    "tools/check_derived_tail/main.odin": "0f73caa43c8be158f6a40b2c1e3381002bea1bdf3f116e0b5ae669c3315373c0",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_derived_tail.py": "bd51310ee385101d4e4025608f13bc6123a59f79833d2fdf44047b16bfc050c4"
+  },
+  "output_sha256": "cec958ada2ed077270a355586daeb555a411a299cdba8ebfd401797419f9adc7",
+  "limitations": [
+    "Last45 inputs in three prefix phases of8/25/45 fields; positional penalty and auxiliary byte computations remain separate",
+    "16 float-bit patterns over16 spatial profiles and8 shifts,256 raw values; signed zeros and near-wrap values",
+    "Consumed float input contract zero or 2^-32<=abs(value)<=2^24; no NaN/infinity/subnormal claims",
+    "Original __ftol executes before signed16 extension and integer averaging; game file unchanged"
+  ]
+}

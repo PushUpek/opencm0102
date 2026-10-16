@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-15T16:28:38.192832+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EEBDA..0x006EECA9",
+  "phases": [
+    "0x006EEC43",
+    "0x006EECA9"
+  ],
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "cases": 221184,
+  "comparisons": 7520256,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/sim/penalty/working_relations.odin": "fcf80bb7836bf18fcd0cfbabc4881ad03cfa6577cb347fcf0d970f125af3ab62",
+    "src/sim/penalty/working_final_balance.odin": "66a139a8c2aa764d3e91ab85ab7bcd60cb3ab11f998ad892e3736310aedda326",
+    "src/sim/penalty/working_relation_corrections.odin": "4457f5275d40d993607a816983148632db7288ba2c15a79f969f59f2a2bd379c",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/penalty/refresh_earlier.odin": "a040105f5079413916d1c4f85c2067597692eb11f9628ffdcbd26bb64622436f",
+    "tools/penalty_oracle/final_balance.c": "e1a9437da63ad5682d0a2eb6c51962000e5229292ea186cc8db0cc63566126ea",
+    "tools/check_final_balance/main.odin": "97d48797144abbc351ac1f8ddb92c11b7a68646f5811cbdd0b7937203265c155",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_final_balance.py": "659ef40105e3f417e134e586efc627dec0a2dce35cdddb269de65df341e39991"
+  },
+  "output_sha256": "752fc2d2a552efa4c91d858c2fb3af310db5310354921b49b3f25c0395744646",
+  "limitations": [
+    "Isolated final fragment; continuous input resolution is checked separately",
+    "Two ordered numerator branches, signed int32 extremes, denominator<=0 and numerator<0 guards, null saved link",
+    "Includes exact 101*40/4000 threshold and neighboring denominators; PC24/53/64",
+    "Finite zero or 2^-32<=abs(value)<=2^32 including signed zeros; nearest-even masked exceptions",
+    "Private mapped image; game files unchanged"
+  ]
+}

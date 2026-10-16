@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-15T13:41:21.399309+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EE503..0x006EE72D",
+  "phases": [
+    "0x006EE61C",
+    "0x006EE72D"
+  ],
+  "cases": 393216,
+  "comparisons": 16515072,
+  "mismatches": 0,
+  "random_draws": 290112,
+  "random_wraps": 71328,
+  "fast_paths": 4800,
+  "two_draw_cases": 48192,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/working_trait_draws.odin": "0e55e6f90d91a3265dad4d0eb35121b5dd106225f1abe721dea7f2fd1985aadd",
+    "src/sim/penalty/working_after_f5.odin": "1c4f934409fccc6a71caf18ff8790daa2a8bfa874794167f5b13bd138c240c0e",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/refresh_earlier.odin": "a040105f5079413916d1c4f85c2067597692eb11f9628ffdcbd26bb64622436f",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/penalty_oracle/trait_draws.c": "1a7cb1b9e4999a4b366cfbdb98b31a9d473dab1f4e7deac9dd0f96e1566b39cf",
+    "tools/check_trait_draws/main.odin": "b12e099ece4948ea5c7e7e43c6acb6581464945b0d906e88ce3dce0d5150fe42",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_trait_draws.py": "c506c61637653f08a2f010a0d995abee7da2ff00b4d455be4d98831441f516a6"
+  },
+  "output_sha256": "5638957f4c8b9a29a60de38fd634ba385e22e6052561302a96e14eb3e5ce0121",
+  "random_table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "limitations": [
+    "Isolated fragment; continuous prefix integration is a separate check",
+    "Non-null staff/link records; other record present on every original dereference path; phases restart at identical state",
+    "Original random helper executes with injected state; the call wrapper records its return without replacing its algorithm",
+    "Flag20000 is evaluated before flag40; bounds20 and25 and both results are recorded",
+    "Private entry fixture supplies the original register/frame inputs; game files unchanged",
+    "Finite inputs bounded to zero or 2^-120<=abs(value)<=2^120, including signed zeros; no subnormal/NaN/infinite input claims",
+    "Three phases restart from identical inputs/state; no live match call-order claim"
+  ]
+}

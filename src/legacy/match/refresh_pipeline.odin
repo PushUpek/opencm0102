@@ -18,13 +18,14 @@ Refresh_Pipeline_Input :: struct {
  field_33,field_31,team_field_1ce:i16,
  staff_58,staff_5b,player_2c,counter:i8,
  match_phase:u8,
+ graph:^Refresh_Graph,
 }
 Refresh_Pipeline_Result :: struct {slot,source:i8,locals:[5]f32,common:i16}
 // Prefix 0x006EC010..0x006ECA83. Source selection uses a stable snapshot. All records
 // are explicit value inputs; general parent/alias resolution remains external.
 refresh_pipeline :: proc(x:^Refresh_Pipeline_Input,precision:p.Precision)->(r:Refresh_Pipeline_Result,ok:bool) {
  if x.side>1 {return {},false}
- r.slot,ok=select_source_slot(x.club,x.alternate,false,x.limits,x.rows,x.staff_ids)
+ r.slot,ok=refresh_source_slot(x,x.alternate)
  if !ok || r.slot<0 || r.slot>=20 {return {},false}
  selected:=x.players[int(x.side)][int(r.slot)]
  r.source,ok=p.refresh_source(selected.source,precision)

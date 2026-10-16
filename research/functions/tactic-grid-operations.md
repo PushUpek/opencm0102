@@ -119,3 +119,12 @@ funkcji dispatchera 0x0089F710 ani rozpoznawania wejścia myszy/klawiatury.
 Dodatkowo sprawdza brak zmian całego UI dla kopiowania w Overview,
 niezmienność taktyki i Undo podczas kopiowania, pełny backup wklejania
 oraz niezmienność schowka podczas wklejania i Undo. Nie potwierdza GUI.
+
+## Obserwacja pełnego GUI — 2026-10-16
+
+Utworzono testową rozgrywkę Arsenalu. W pełnym edytorze potwierdzono
+przełączanie With Ball/Without Ball, przesunięcie punktu napastnika,
+gwiazdkę changed i jej usunięcie wraz z powrotem punktu po Undo.
+Copy/Paste,Reflect i ograniczenia Overview pozostają do dokończenia.
+Dowód jest wizualny; nie zebrano nowego snapshotu bajtów UI.
+[Raport](../experiments/tactic-gui-result.json).

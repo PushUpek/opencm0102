@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-15T17:01:11.515320+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0x00600A50",
+    "0x008982B0",
+    "0x00897590"
+  ],
+  "cases": 49152,
+  "comparisons": 147456,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/club_graph.odin": "ae8508c2f241c7543bd24fddee4b2589de62a56b84df20aa9cf13163c50a3d30",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "research/experiments/club-graph-static.json": "1a601edb509ece6acece2646b415d65c281f5fa7d089d634ceeb38326f40e165",
+    "tools/penalty_oracle/club_graph.c": "b79b456d89e4ae0b59db6ec20dc65789a0e27b48b19881d5074ca6ad27a59076",
+    "tools/check_club_graph/main.odin": "935c612260eb9d95813d46ee347fd76387668785c05de382065e8cf8cc08620a",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_graph.py": "28cc3690403eb35fc18f0ffd28d5a425519e45a58d7b94c23ea447a9c65b8848"
+  },
+  "output_sha256": "77dcacc1060554b71de224ef4bdbb3d6d2e0be53b4d106366cc14e60c04c219d",
+  "limitations": [
+    "Acyclic graph of132 club slots, up to2 parent steps; non-null country records and valid session indices; null/mismatched human context, duplicate staff IDs at distinct pointers; no game diagnostic paths",
+    "Standalone resolver/row/slot composition; full float/int16 pipeline with graph inputs remains separate",
+    "Null club/country diagnostics, invalid session indices and cycles excluded from original execution; model rejects invalid snapshots",
+    "Original game file unchanged"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-15T17:01:04.407641+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0x005409B0",
+    "0x0053B3D0"
+  ],
+  "cases": 4608,
+  "comparisons": 9216,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/club_graph.odin": "ae8508c2f241c7543bd24fddee4b2589de62a56b84df20aa9cf13163c50a3d30",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "research/experiments/club-graph-static.json": "1a601edb509ece6acece2646b415d65c281f5fa7d089d634ceeb38326f40e165",
+    "tools/penalty_oracle/club_parent.c": "77721904fafac80bb6d68033ba219927b4a785db8de1e35d54aad59e4e6b4ba8",
+    "tools/check_club_parent/main.odin": "c7d6778b7875ae579424e6261c63f1e5f3f396d3de14d6f24508d8e4b0124659",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_parent.py": "48d4c5b8fb31277cb28159eb8da03c6d7ca29ca6d45a6a72a47c2ad2fa3ad6b0"
+  },
+  "output_sha256": "a0db420d82d42b12c090e6ea1a72dfd2b62e0900a3588e284494d81e4727e70d",
+  "limitations": [
+    "Initialized database; non-null clubs/countries; valid signed parent index;32 country IDs and threshold boundaries",
+    "Standalone resolver/row/slot composition; full float/int16 pipeline with graph inputs remains separate",
+    "Null club/country diagnostics, invalid session indices and cycles excluded from original execution; model rejects invalid snapshots",
+    "Original game file unchanged"
+  ]
+}

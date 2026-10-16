@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-15T17:10:29.746257+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0x004CF5F0",
+    "0x0053CE90"
+  ],
+  "cases": 65536,
+  "comparisons": 262144,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/club_link.odin": "6ee1d6a99a2b510f7ec292b584324e3aea06bc32cc85378b6b6000e7061e1f31",
+    "src/legacy/match/club_alias.odin": "0e30f434b2dda8b8fc41e6042441579eb889e631d80c9968fd1b221257ff77ec",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f",
+    "src/sim/penalty/refresh_modifier.odin": "d140ad93d0d1da74f2ab83d3971276f257fb80346b6bd993f5ba2c50febd7891",
+    "tools/penalty_oracle/club_alias_fixture.h": "daf58d928c9905dca0863cef1ecae2d34ffa358f29bd4232129f0b135626598c",
+    "research/structures/club-alias-table.json": "5c177198af55da0ebc1c26053008ed464edf3bb74d0176c1f524d970d26d63ab",
+    "tools/penalty_oracle/club_link.c": "8c250e840a7305d186259498e49277d5596e2a78c6f6937a11d833526e75c81e",
+    "tools/check_club_link/main.odin": "68b30c35c590d53ee85052ce6f7968080f6c667e006caf7a02c343686ad93498",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_link.py": "66b273ed712845c83cc661d34faf9a6979e5c85296f4c739c12fc6239c7f5b24"
+  },
+  "output_sha256": "621a02c7c20d86dea86eadb7f482a9f78ffb56852d546ac6cc2b9bc03f0a945b",
+  "limitations": [
+    "Actual alias function executes on fallback; compares selected link, signed low-byte adjustment and both independent flag side effects",
+    "Valid in-range staff rows/records; null staff is tested only for base lookup, where original guards it",
+    "Direct first/second, inverse alias first/second, forward alias ignored, invalid alias clears flag, country/enable gates, negative rows and nullable club",
+    "Standalone lookup/adjustment; full refresh is checked separately; original game file unchanged"
+  ]
+}

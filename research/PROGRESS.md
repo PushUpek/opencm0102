@@ -1,27 +1,36 @@
 # Postęp analizy CM 01/02
 
-Aktualizacja: 2026-10-15. Lista jest aktualizowana podczas pracy w tym czacie.
+Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 ## Aktualny zakres odświeżania — licznik i pełna lista pól
 
 **Tworzenie roboczych float32 w ciągłym przebiegu: 34/34 sprawdzone, 0/34 pozostało.**
-Obecna granica walidacji: `0x006EC010..0x006EE502`. Cała funkcja kończy się
-pod `0x006EECA9`. Osiem pierwszych bloków wspólnych korekt jest sprawdzonych;
-pozostałe korekty od `0x006EE503` wymagają dalszej pracy.
-Zaznaczenie poniżej oznacza sprawdzone **tworzenie pola w tym prefixie**,
-nie gotową całą funkcję ani końcowe zachowanie pola po wszystkich korektach.
+**Ciągły przebieg odświeżania floatów dochodzi do oryginalnego końca funkcji:
+`0x006EC010..0x006EECA9`. Wszystkie 18 bloków korekt/warunków są sprawdzone.**
+Najnowszy test całego callera: 98 304 przypadki, 45 219 840 porównań, zero różnic;
+x87 PC24/53/64. Integracja aliasów i rodziców przeszła testy syntetyczne pełnego przebiegu;
+rzeczywiste wejścia meczu nadal wymagają pracy. Końcowy rekord linku jest jawnym wejściem API; jego faktyczne
+pochodzenie w testowanym wariancie potwierdza migawka oryginalnego wskaźnika.
+Zaznaczenie pól poniżej dotyczy ich tworzenia; późniejsze korekty mają osobną
+checklistę. Pełny test obejmuje także końcowe wartości wszystkich 34 floatów.
 
 | Warstwa | Ile pól | Co jest sprawdzone | Co pozostaje |
 | --- | ---: | --- | --- |
-| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie wszystkich 34 oraz osiem pierwszych bloków korekt | Dalsze korekty od `0x006EE503` i pełna integracja |
-| Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Końcowy dispatcher i wzory dla wszystkich 63 | Tworzenie wejść/kombinacji i pełne połączenie z karą |
-| Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie w dotychczasowym prefixie | Pełna integracja całej funkcji |
+| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie i końcowe korekty wszystkich 34; 18 bloków korekt/warunków | Rzeczywiste wejścia meczu i integracja z dalszymi warstwami |
+| Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Tworzenie63/63, dispatcher63/63, obliczana kara i cały caller sprawdzone syntetycznie | Rzeczywiste wejścia meczu |
+| Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie i integracja z karą sprawdzone syntetycznie | Rzeczywisty mecz |
 
 **34 + 63 to dwie warstwy wartości, a nie 97 niezależnych atrybutów profilu.**
 Potwierdzenie liczby 34: wszystkie 3139 instrukcji funkcji zostały przejrzane
 pod kątem unikalnych docelowych offsetów `FST/FSTP float ptr [ESI+offset]`.
 Adresy zapisów i status każdego pola: [pełny spis](structures/working-attribute-inventory.json).
 Mapa 63 dalszych pól: [dispatcher int16](structures/derived-attribute-table.json).
+
+**Połączenie obu warstw z obliczaną karą i całym callerem:**
+98 304 syntetyczne przypadki,45 219 840 porównań,zero różnic.
+Obejmuje `006EECB0..006F05C7`, wszystkie63 wejścia/wyjścia int16,
+dziesięć bajtów pomocniczych i `006F44A0..006F45F1` z14 losowaniami.
+[Raport](experiments/refresh-caller-result.json), [zakres i ograniczenia](functions/refresh-caller.md).
 
 ### Checklist: tworzenie 34 roboczych float32
 
@@ -64,6 +73,82 @@ zgadywanych etykiet. Lista jest uporządkowana według offsetu, nie kolejności 
 - [x] `0xf1` — tworzenie sprawdzone w ciągłym przebiegu.
 - [x] `0xf5` — tworzenie sprawdzone w ciągłym przebiegu.
 
+### Checklist: tworzenie wejść 63 pól int16
+
+**63/63 sprawdzone, 0/63 pozostało.** Odhaczenie oznacza tworzenie wejścia
+z floatów, dla wszystkich 63 także połączenie z gotowym dispatcherem.
+Kara pozostaje jawnym wejściem tego połączenia; pominięte obliczenia kary
+oraz pól pomocniczych nie są nim objęte. Kolejność poniżej: offsety pól.
+
+- [x] `0x11A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x11C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x11E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x120` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x122` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x124` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x126` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x128` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x12A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x12C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x12E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x130` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x132` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x134` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x136` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x138` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x13A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x13C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x13E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x140` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x142` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x144` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x146` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x148` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x14A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x14C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x14E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x150` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x152` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x154` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x156` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x158` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x15A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x15C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x15E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x160` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x162` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x164` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x166` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x168` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x16A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x16C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x16E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x170` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x172` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x174` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x176` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x178` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x17A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x17C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x17E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x180` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x182` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x184` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x186` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x188` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x18A` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x18C` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x18E` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x190` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x192` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x194` — wejście i połączenie z dispatcherem sprawdzone.
+- [x] `0x196` — wejście i połączenie z dispatcherem sprawdzone.
+
+Tworzenie wszystkich wejść domknięte do `0x006F0425`; potem działa sprawdzony
+dispatcher `0x006F0426..0x006F05B6`. Wyliczenie kary i pomocniczych bajtów
+przed tworzeniem wejść oraz późniejsze `0x006F44A0` pozostają poza tą kompozycją.
+Szczegóły: [pierwsze wejścia int16](functions/derived-input-head.md), [kolejne trzy grupy](functions/derived-input-opening.md), [komplet 63 wejść](functions/derived-inputs-complete.md).
+
 ### Dalsze korekty — ostatnia seria
 
 - [x] `0x006EE239..0x006EE2CC`: limit staff i sześć mnożników.
@@ -72,17 +157,30 @@ zgadywanych etykiet. Lista jest uporządkowana według offsetu, nie kolejności 
 - [x] `0x006EE45B..0x006EE496`: maska `0x17`, jakość i `staff57`.
 - [x] `0x006EE497..0x006EE4CB`: maska `0x2088`, próg `4250`.
 - [x] `0x006EE4CC..0x006EE502`: maska `0x38DA00`, jakość `1` / poniżej `6`.
-- [ ] `0x006EE503..0x006EE72D`: flagi `0x20000` i `0x40`, ścieżki deterministyczne oraz losowania **20 i 25**.
-- [ ] `0x006EE72E..0x006EECA9`: dalsze korekty relacji.
+- [x] `0x006EE503..0x006EE61C`: flaga `0x20000`, ścieżka bez losowania / `bounded(20)`.
+- [x] `0x006EE61D..0x006EE72D`: flaga `0x40`, ścieżka bez losowania / `bounded(25)`.
+- [x] `0x006EE72E..0x006EE744`: rzeczywiste wcześniejsze wyjście dla `record40=0`; uwzględniony wpływ bajtu na wcześniejszy wybór źródła.
+- [x] Cztery funkcje porównujące relacje klub/menedżer: port i 393 216 porównań z oryginałem, bez różnic.
+- [x] `0x006EE745..0x006EE82B`: relacja z klubem przeciwnika, korekty `+75` i `+F5`.
+- [x] `0x006EE82C..0x006EE918`: relacja z menedżerem przeciwnika, korekty `+75` i `+F5`.
+- [x] `0x006EE919..0x006EE9B2`: relacja z własnym klubem, korekta `+F5`.
+- [x] `0x006EE9B3..0x006EEA75`: relacja z własnym menedżerem, korekty `+E1` i `+F5`.
+- [x] `0x006EEA76..0x006EEBD9`: relacja z zawodnikiem wskazanym przez oryginalny selektor; porównany także wybrany slot.
+- [x] `0x006EEBDA..0x006EEC43`: pierwszy signed iloraz z zapamiętanego linku, próg binary64 `1.01`, odejmowanie od `+E1`.
+- [x] `0x006EEC44..0x006EECA9`: drugi iloraz, dodawanie do `+E1`, oryginalne zakończenie funkcji.
 
-Szczegóły, testy i ograniczenia: [korekty wspólne](functions/refresh-shared-corrections.md).
+
+Szczegóły, testy i ograniczenia: [korekty wspólne](functions/refresh-shared-corrections.md), [losowania 20/25 i record40](functions/refresh-trait-draws.md), [korekty relacji](functions/refresh-relation-corrections.md), [pełny przebieg i końcowe korekty](functions/refresh-complete.md).
 
 ### Pozostałe bramki poza powyższą checklistą
 
-- [ ] Pozostałe wspólne/kontekstowe korekty floatów: `0x006EE503..0x006EECA9` — **następny krok**.
-- [ ] Tworzenie wejść 63 pól int16 i połączenie z gotowym dispatcherem.
-- [ ] Ogólne aliasy klubów, rodzice i pozostałe warianty resolvera.
-- [ ] Pełne odświeżanie połączone z karą pozycyjną.
+- [x] Wszystkie wspólne/kontekstowe korekty floatów do `0x006EECA9`.
+- [x] Tworzenie wszystkich **63/63 wejść int16** i połączenie z floatami oraz dispatcherem; kara jest jawnym wejściem.
+- [x] `00540A50`: wszystkie82 pary aliasów, obie strony, priorytet i zmiany flag.
+- [x] `005409B0/0053B3D0`: klasyfikacja i indeks rodzica.
+- [x] `00600A50` z rodzicami oraz `008982B0/00897590`: resolver, wiersz i slot źródłowy na grafie.
+- [x] Połączenie resolverów z lookupem rekordów i pełnym odświeżaniem: aliasy, wybór pierwszego/drugiego rekordu, rodzic i dziedziczona kontrola.
+- [x] Pełne odświeżanie połączone z obliczaną karą, bajtami pomocniczymi i `0x006F44A0`; pełny caller sprawdzony syntetycznie.
 - [ ] Walidacja GUI edytora.
 - [ ] Rzeczywisty mecz: wejścia, x87 i kolejność PRNG.
 
@@ -747,3 +845,266 @@ Zamknięto drugą trójkę i przypomniano TODO. Osiem bloków korekt jest gotowy
 Nowe API korekt ogranicza wartości do zera lub2^-120<=abs(value)<=2^120,
 aby zachować zapas do przepełnienia i nie przeładowywać subnormalnych wyników.
 Oba wcześniejsze raporty tej serii ponowiono po finalizacji tego kontraktu.
+
+2026-10-15: trzy następne punkty zakończone do0x006EE744.
+Osobno dwie korekty trait:393 216 scenariuszy /16 515 072 porównania,
+zero różnic;290 112 losowań,4 800 ścieżek bez losowania,48 192 przypadki
+dwóch losowań i71 328 zawinięć. Zachowano kolejność20000->40 oraz
+różne granice20/25, signed progi4/5,5/6,9/10 i5250/5251.
+Ciągły przebieg:98 304 scenariusze /13 467 648 porównań bez różnic.
+Obejmuje21 840 nowych losowań,7 200 przypadków dwóch nowych pobrań,
+5 520 sekwencji50+20+25,5 400 zawinięć po wcześniejszym punkcie oraz
+24 576 rzeczywistych wyjść record40=0. Bajty1/128/255 kontynuują.
+Odrzucono wcześniejszą próbę fixture z record40 zmienionym bez aktualizacji
+home alternate/row:różnica PC24 profile2 pattern1 raw1 w pierwszym local.
+record40 wpływa również na006EC06D/006EC108; po powiązaniu wyboru źródła
+oba odczyty oryginalnego selektora oraz cały dalszy ciąg są zgodne.
+Snapshot przed trait zachowuje poprzednie wartości i PRNG, wykonuje oryginalne
+MOV-y oraz zapisuje high przed możliwym wcześniejszym wyjściem.
+Zaktualizowano raporty z odciskami źródeł; przypomniano TODO po trzech punktach.
+Następny zakres:006EE745..006EECA9. Tworzenie34/34 pozostaje sprawdzone.
+
+## Relacje — funkcje porównujące wskaźniki
+
+Zamknięto osobną bramkę czterech funkcji `0x00547D60`, `0x00547D30`,
+`0x00547810`, `0x00547840`. Port zachowuje tożsamość wskaźnika i warunki null.
+Walidacja: 98 304 konfiguracje, 393 216 porównań, zero różnic.
+Dwa różne obiekty z identycznym ID pozostają różne; wszystkie 4096 masek
+trafień w 12 miejscach, duplikaty, puste miejsca i puste argumenty są sprawdzone.
+Szczegóły: [funkcje relacji](functions/refresh-relation-helpers.md).
+
+Granica ciągłego przebiegu pozostaje `0x006EE744`; implementacja korekt
+od `0x006EE745` jest następnym krokiem. Licznik przypomnienia TODO: 1 z 3.
+
+## Relacje — cztery bloki korekt i integracja
+
+Zamknięto dwie kolejne bramki: izolowany port czterech bloków klub/menedżer
+oraz ich połączenie z pełnym dotychczasowym odświeżaniem.
+Izolowany test: 98 304 przypadki / 3 342 336 porównań / zero różnic.
+Ciągły przebieg: 98 304 przypadki / 16 809 984 porównania / zero różnic.
+Granica przesunięta do `0x006EEA75`; 15 bloków korekt/warunków sprawdzonych.
+Przypomniano aktualne TODO po trzech bramkach razem z funkcjami pomocniczymi.
+Licznik do następnego przypomnienia: 0 z 3.
+Szczegóły: [korekty relacji](functions/refresh-relation-corrections.md).
+
+## Koniec funkcji odświeżania floatów — trzy kolejne bramki
+
+1. Relacja z wybranym zawodnikiem: ciągły test do `006EEBD9`,
+   98 304 przypadki / 20 250 624 porównania / zero różnic. Wybrany slot
+   porównany z wartością AL z oryginalnego wywołania selektora.
+2. Izolowane końcowe korekty `+E1`: 221 184 przypadki /
+   7 520 256 porównań / zero różnic, osobne punkty końcowe obu gałęzi.
+3. Pełny przebieg do oryginalnego RET `006EECA9`: 98 304 przypadki /
+   23 986 176 porównań / zero różnic. Porównane wszystkie wcześniejsze
+   punkty, 34 końcowe floaty, PRNG oraz faktyczny zapamiętany link i jego
+   trzy signed int32. Żadnego zastępowania końcowego epilogu.
+
+Aktualny TODO: wejścia 63 int16; aliasy/rodzice i warianty resolvera;
+pełne połączenie z karą pozycyjną; GUI edytora; rzeczywiste wejścia, x87 i PRNG.
+Przypomniano TODO po trzech bramkach. Licznik następnego przypomnienia: 0 z 3.
+Szczegóły i ograniczenia: [pełne odświeżanie](functions/refresh-complete.md).
+
+## Pierwsze sześć wejść int16 — trzy bramki
+
+1. `006EECBE..006EECE9`: bajt pomocniczy BL; wszystkie 256 signed wejść
+   przy x87 PC24/53/64, 768 porównań bez różnic.
+2. `006EF840..006EFA24`: tworzenie `+11A,+11C,+11E,+120,+122,+124`;
+   98 304 przypadki / 589 824 porównania / zero różnic.
+3. Połączenie pełnego odświeżania floatów, bajtu pomocniczego, sześciu wejść
+   oraz pierwszych sześciu wpisów oryginalnego dispatchera:
+   98 304 przypadki / 25 362 432 porównania / zero różnic.
+   Kara jest jawnie wstrzyknięta po tworzeniu wejść. Nie domyka to
+   pominiętej części kary ani pomocniczych bajtów wywołującej funkcji.
+
+Tworzenie wejść int16: 6/63 gotowe,57 pozostało. Następny fragment006EFA25.
+Aktualne TODO przypomniano po trzech bramkach; licznik przypomnienia0 z3.
+Pozostają także aliasy/rodzice, pełne połączenie z wyliczeniem kary,
+GUI edytora oraz rzeczywiste wejścia/x87/PRNG meczu.
+
+## Kolejne trzy grupy wejść int16 — stan18/63
+
+Sprawdzono grupy zapisywane do:
+
+1. `+18C,+190,+18E` (`006EFA25..006EFACE`).
+2. `+126,+128,+12A` (`006EFACF..006EFB28`).
+3. `+12C,+196,+12E,+130,+132,+134` (`006EFB29..006EFC1B`).
+
+Izolowany test trzech kolejnych punktów końcowych:294912 przypadków,
+2064384 porównania, zero różnic, PC24/53/64.
+Połączenie z pełnym odświeżaniem floatów, pierwszymi sześcioma wejściami
+oraz oryginalnym dispatcherem:98304 przypadki,27721728 porównań,zero różnic.
+Dispatcher wykonuje63 wpisy, ale dowód tworzenia wejść obejmuje tylko18;
+pozostałe45 wartości fixture nie są traktowane jako odtworzony kod gry.
+Kara pozostaje jawnym wejściem, wstrzykniętym po tworzeniu wejść.
+
+TODO:45 wejść int16 (następny kod006EFC1C), aliasy/rodzice klubów,
+pełne wyliczenie kary i integracja,GUI edytora,rzeczywiste wejścia/x87/PRNG.
+Przypomniano TODO po trzech grupach. Licznik przypomnienia:0 z3.
+Szczegóły: [kolejne wejścia int16](functions/derived-input-opening.md).
+
+## Domknięcie wszystkich63 wejść int16
+
+Trzy kolejne grupy oryginału:
+
+1. `006EFC1C..006EFEC7`: osiem wejść, stan26/63.
+2. `006EFEC8..006F01F0`: siedemnaście wejść, stan43/63.
+3. `006F01F1..006F0425`: dwadzieścia wejść, stan63/63.
+
+Test izolowany trzech punktów końcowych:294912 wykonań,7667712 porównań,
+zero różnic. Nowa kompozycja `refresh_to_derived_all` wykonuje także pełny
+builder wszystkich63 wejść i dispatcher wszystkich63 wyników.
+Test integracyjny:98304 przypadki,40108032 porównania,zero różnic,
+PC24/53/64. Wszystkie wcześniejsze punkty i PRNG nadal sprawdzane.
+Kara jawna; pominięte obliczenia kary, bajtów pomocniczych i006F44A0
+nadal wymagają połączenia. Nie jest to jeszcze cała funkcja callera/mecz.
+
+TODO przypomniano po trzech grupach: aliasy/rodzice i resolver;
+pełna kara oraz pominięte etapy callera;GUI edytora;realne wejścia/x87/PRNG.
+Licznik do następnego przypomnienia0 z3.
+Szczegóły: [komplet wejść int16](functions/derived-inputs-complete.md).
+
+## Resolvery klubów — trzy zamknięte bramki
+
+1. `00540A50`:82 uporządkowane pary runtime ID, obie strony, warunki kraju
+   i+244, zmiana parametru direction oraz czyszczenie+244 przy błędnym celu.
+   39840 przypadków /159360 porównań /zero różnic.
+2. `005409B0/0053B3D0`: signed próg afiliacji i indeks rodzica z rekordu
+   kraju, trzy rozmiary bazy i trzy liczby klubów dodatkowych.
+   4608 przypadków /9216 porównań /zero różnic.
+3. `00600A50` z dziedziczonym kontekstem staff, bramkami sesji i przejściem
+   do rodzica; połączone `008982B0/00897590`: wiersz i slot źródłowy.
+   49152 przypadki /147456 porównań /zero różnic. Dwa poziomy rodziców,
+   różne obiekty staff o tym samym ID i signed/progowe flagi sesji.
+
+Razem316032 porównania bez różnic. Te testy nie zastępują wcześniejszego
+pełnego korpusu float/int16: nowe API grafu i aliasów wymagają jeszcze
+połączenia z lookupem rekordów i pełnym callerem. Oryginalne ścieżki
+błędów/logowania oraz cykle nie są wykonywane; model odrzuca błędne migawki.
+Dokumentacja: [resolvery klubów](functions/club-resolvers.md).
+TODO przypomniano po trzech bramkach; licznik0 z3.
+
+## Integracja resolverów — kolejne trzy bramki
+
+1. Lookup `004CF5F0` i korekta `0053CE90`: pierwszy/drugi rekord,
+   priorytet trafień bezpośrednich nad aliasem, alias odwrotny, braki i mutacje flag.
+   65536 przypadków /262144 porównania /zero różnic.
+2. Pełne odświeżanie oraz63 wejścia i63 wyjścia dispatchera z aliasami
+   i różnymi rekordami pierwszym/drugim:98304 przypadki /40108032 porównania,
+   zero różnic, PC24/53/64.
+3. Ten sam przebieg z grafem rodziców, klubem3/95, dziedziczoną kontrolą
+   staff i obiema stronami meczu:98304 przypadki /40108032 porównania,
+   zero różnic. Klub95 pozostawia zapamiętany link pusty, przez co oryginał
+   pomija zależne korekty i losowania; ten wariant także porównano.
+
+Regresja bazowego pełnego przebiegu:40108032 porównania, zero różnic.
+Graf integracyjny obejmuje jedno przejście do rodzica; dwa przejścia pokrywa
+osobny test resolvera. Kara pozostaje jawnym wejściem. Nie jest to test meczu.
+Raporty: [lookup](experiments/club-link-result.json),
+[aliasy](experiments/refresh-with-aliases-result.json),
+[graf](experiments/refresh-with-club-graph-result.json).
+
+Aktualne TODO po trzech bramkach:
+- [ ] Wyliczenie kary i pominięte etapy `006EECEA..006EF83F`.
+- [ ] Integracja późniejszego `006F44A0`.
+- [ ] GUI edytora.
+- [ ] Rzeczywiste wejścia meczu, x87 i kolejność PRNG.
+
+Licznik przypomnienia TODO:0 z3.
+
+## Cały caller — trzy kolejne bramki
+
+1. Obliczana kara `006EECBE..006EF5D7`, licznik drużyny i dispatcher63 pól:
+   98304 przypadki /40206336 porównań /zero różnic.
+   Skalowanie korzysta z odświeżonego `+ED`, także0 i wartości ujemnych.
+2. Dziesięć bajtów `+10E..+117`, kod `006EF5D8..006EF83F`:
+   98304 przypadki /41189376 porównań /zero różnic.
+3. `006F44A0..006F45F1`,14 losowań i10 bajtów `+104..+10D`:
+   98304 przypadki /45219840 porównań /zero różnic.
+   Porównano każdą granicę, wynik i końcowy stan PRNG;274174 wywołania
+   z ujemną granicą,936 z zerową,64824 przypadki zawinięcia tabeli.
+
+Cały caller `006EECB0..006F05C7` wykonuje oryginalną karę, pomocnicze
+bajty i końcowy helper. Nie wstrzykuje już gotowej kary ani nie pomija helpera.
+Dotyczy syntetycznych migawek i PC24/53/64, nearest-even, CRT mode0.
+Kontrola zgodności starego API:18874368 przypadków,zero różnic.
+
+Aktualne TODO po trzech bramkach:
+- [ ] Walidacja GUI edytora i widocznych etykiet stanów.
+- [ ] Rzeczywiste migawki wejść meczu i ich połączenie z portem.
+- [ ] Przechwycenie rzeczywistego x87 i śladu kolejności PRNG podczas meczu.
+
+Licznik przypomnienia TODO:0 z3.
+Szczegóły: [cały caller](functions/refresh-caller.md).
+
+## Przygotowanie odczytu rzeczywistego kontekstu meczu
+
+Bramki GUI i rzeczywistego meczu nadal otwarte. Aktualna próba probe:
+`cm-analysis` zawiera0 procesów `cm0102.exe`. W bieżącej turze brak narzędzi
+Komputer; użytkownik potwierdził możliwość ponownego dołączenia pluginu.
+Nie uruchamiano gry i nie odświeżano starego raportu startowego.
+[Stan gotowości](experiments/runtime-readiness-result.json).
+
+Dodano `tools/runtime_probe/capture_match.py` i `match_snapshot.c`:
+wykrywanie kontekstu po czterech wskaźnikach taktyki i samoodwołaniach
+pierwszych zawodników obu stron; odczyt50389 bajtów, w tym40 obiektów
+zawodników i tablic taktyki. Skan ograniczony do256MiB, odrzucane są
+niepełne odczyty, niejednoznaczność i przekroczenie budżetu.
+
+Test narzędzia:15 kontroli. Osobny proces odczytał kontrolowany obiekt
+procesu testowego; zapis porównano bajt po bajcie. Sprawdzono także
+odrzucanie uszkodzonych wskaźników/stron/slotów i limitu skanowania.
+[Test kolektora](experiments/match-capture-self-test.json).
+To przygotowanie do migawki meczu; zewnętrzne rekordy staff/player/club
+nie są jeszcze zbierane, a odczyty nie są atomowe.
+
+TODO bez zmian:GUI edytora; rzeczywiste wejścia meczu; x87 i ślad PRNG.
+Nie zaliczono kolejnej bramki meczu na podstawie testu kolektora.
+
+## Ponowny start i weryfikacja kolektora na działającym procesie
+
+Uruchomiono istniejącą kopię `build/runtime-game/cm0102.exe` w `cm-analysis`,
+`-windowed -seed12345 -nonetwork`. Moduł i CWD potwierdzają izolację.
+Odczyt4 wątków:każdy x87 `0x027F`, PRNG stabilny między dwoma odczytami.
+To obserwacja po starcie; GUI ani mecz nie zostały potwierdzone.
+
+Próba kolektora ujawniła równoważne mapowanie modułu przez dysk `Y:`.
+Poprawiono walidację: rozwiązuje mapowania `dosdevices` i porównuje lokalną
+ścieżkę EXE, nadal wymagając właściwego CWD. Test8 przypadków:poprawne
+aliasy Z/z/Y akceptowane, obcy katalog/dysk, UNC i ścieżka względna odrzucane.
+Regresja kolektora:15 kontroli zgodnych, w tym zapis z procesu testowego.
+
+Skan działającej gry:24150072 bajty,0 błędów odczytu,bez przekroczenia
+limitu,0 kandydatów kontekstu meczu. Nie zapisano migawki meczu.
+[Wynik skanu](experiments/match-scan-result.json).
+Narzędzia Komputer nadal nie są udostępnione tej turze. Gra pozostaje
+uruchomiona; potrzebny dostęp do GUI, aby przejść dalej.
+TODO GUI/rzeczywiste wejścia/x87 i ślad PRNG nadal otwarte.
+
+## GUI dostępne alternatywną drogą — 2026-10-16
+
+Brak pluginu Komputer nie blokuje już odczytu: `CGWindowList` wskazuje okno
+CM, a `screencapture -l` zapisuje wyłącznie jego obraz. WinAPI potwierdza
+PID/uchwyt/tytuł, ustawia fokus i wysyła rzeczywiste wejście myszy/klawiatury.
+Samo `PostMessage` nie zmieniało ekranu; `SendInput` działa. Obraz GDI
+BitBlt/WM_PRINTCLIENT był niedostępny, dlatego dowód obrazu pochodzi z macOS.
+
+Utworzono neutralnego menedżera `test manager`, objęto Arsenal i zakończono
+konfigurację. Ekran News potwierdza powołanie i datę14 lipca2001.
+Pełne teksty przetrwały wpisywanie znak po znaku — wcześniejsza blokada
+formularza menedżera jest rozwiązana.
+
+GUI edytora:
+- [x] Overview,With Ball iWithout Ball: wybór zakładki i różna geometria.
+- [x] Przesunięcie lewego FC w Without Ball: punkt zmienia położenie,
+  a nazwa taktyki otrzymuje gwiazdkę.
+- [x] Undo przywraca widoczne położenie i usuwa gwiazdkę.
+- [ ] Copy/Paste i cofnięcie — skopiowano komórkę Without Ball,
+  wysłano przełączenie With Ball i otwarcie Edit; wynik wklejenia jeszcze
+  niezweryfikowany. W tym miejscu przerwano na prośbę o commit/push.
+- [ ] Reflect i cofnięcie oraz blokada edycji punktu w Overview.
+
+[Raport i hashe lokalnych zrzutów](experiments/tactic-gui-result.json).
+To obserwacje wizualne, bez nowej migawki bajtów UI; mapowanie stanów0/1
+nadal pochodzi z wcześniejszej analizy instrukcji i testów callbacków.
+Aktualne TODO: dokończyć powyższe GUI, rzeczywista migawka i integracja
+wejść meczu, przechwycenie x87 i kolejności PRNG podczas meczu.

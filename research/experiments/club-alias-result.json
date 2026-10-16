@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-15T16:56:18.983544+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0x00540A50"
+  ],
+  "alias_pairs": 82,
+  "cases": 39840,
+  "comparisons": 159360,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/club_alias.odin": "0e30f434b2dda8b8fc41e6042441579eb889e631d80c9968fd1b221257ff77ec",
+    "research/structures/club-alias-table.json": "5c177198af55da0ebc1c26053008ed464edf3bb74d0176c1f524d970d26d63ab",
+    "tools/penalty_oracle/club_alias.c": "ef02ecfc44701367c24164ef1d0c2002b7858c62c46c3f4903e19d6ed1dc05db",
+    "tools/check_club_alias/main.odin": "89896e3c0c2b95ac1fec2be9f4ceb6ed708d30c9e525740e91a5691a3b43c6a3",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_alias.py": "f32faebe1d4f8a1b198b0017b7531f997831a742cc9d14bff2fea40f3fa9ad79"
+  },
+  "output_sha256": "d120306acf6bc49eeb07f12555326cccbce555cea2a78d55f01e37142dd20897",
+  "limitations": [
+    "Standalone alias function; general club-parent and caller integration remain separate",
+    "Runtime82 ID pairs are injected; both directions, first-match priority, output flag preservation and alias-byte clearing are compared",
+    "Non-null club only; country nullable; diagnostic logging excluded",
+    "Return index decoded modulo2^32 from original581-byte pointer arithmetic; original function does not bounds-check the returned index",
+    "All82 pairs, unmatched IDs, overlapping/duplicate IDs, country/enable gates, sentinel-1/-2 and zero IDs; original game file unchanged"
+  ]
+}

@@ -60,3 +60,12 @@ pełnego handlera, UI ani całego kopiowanego obszaru.
 
 Port: `src/legacy/tactics/undo.odin`. Powtórzenie:
 `python3 tools/penalty_oracle/run_tactic_undo.py`.
+
+## Obserwacja pełnego GUI — 2026-10-16
+
+Utworzono testową rozgrywkę Arsenalu. W pełnym edytorze potwierdzono
+przełączanie With Ball/Without Ball, przesunięcie punktu napastnika,
+gwiazdkę changed i jej usunięcie wraz z powrotem punktu po Undo.
+Copy/Paste,Reflect i ograniczenia Overview pozostają do dokończenia.
+Dowód jest wizualny; nie zebrano nowego snapshotu bajtów UI.
+[Raport](../experiments/tactic-gui-result.json).

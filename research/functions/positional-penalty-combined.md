@@ -46,4 +46,9 @@ Weryfikacja forum: uniwersalny opis, że kara strzałki jest czterokrotnie słab
 
 Po naliczeniu +0x37 funkcja czyta karę m.in. przy 0x006EF609, 0x006EF64F, 0x006EF69D, 0x006EF72C i 0x006EF77A. Na końcu występuje pętla 63 pól int16: od +0x11A do +0x196, sterowana tabelą pod 0x006F05E8. Odtworzono adresy i matematyczne postacie gałęzi w `research/structures/derived-attribute-table.json`.
 
-To dopiero mapa statyczna: większość kategorii korzysta z kary, inne tylko skalują poprzednią wartość. Liczby w opisie formuł są matematycznym skrótem; dokładna implementacja musi zachować kolejność operacji, binarne stałe i obcięcia x87. Nie przypisano tym 63 polom nazw atrybutów, nie wykonano jeszcze ich portu ani testu różnicowego.
+Pełny port i test różnicowy63 wejść/wyjść są już gotowe. Najnowszy
+[pełny caller](refresh-caller.md) łączy floaty, obliczaną karę, bajty pomocnicze,
+dispatcher i14 końcowych losowań:98304 przypadki,45219840 porównań,
+zero różnic. Starsze liczby powyżej opisują izolowany korpus kary.
+API `compute` zachowuje kontrakt1..20; `compute_working` używa odświeżonego
+binary32 `+ED`, które w korpusie pełnym obejmuje signed zakres-128..127.

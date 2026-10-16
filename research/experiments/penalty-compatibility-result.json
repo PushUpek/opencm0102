@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-15T17:30:44.703944+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "method": "Current Odin compatibility API checked against previously generated original full-penalty corpus; corpus hash matches penalty-full-result.json",
+  "oracle_sha256": "98f14c752873fb72ec59358d0c44e089c425dba68d307909692b739762d54521",
+  "cases": 18874368,
+  "comparisons": 37748736,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/compute.odin": "7856215175ff715e1fa2a6e7312c6b8e666d3e8b4dbe6ccdd3fe4379c5a8ed37",
+    "src/sim/penalty/position_working.odin": "255000ec947c26ef02facc52f7adf38732b1cfba3612a82057cc153b76657cef",
+    "src/sim/penalty/base.odin": "aaead419a30c610033c82d83ab7d0eb2da9f4e180fc83003d68e9f307a76eb8d",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_full_penalty/main.odin": "38827f059437725ed661e28f67856069e58839962b48d9899090dac7c391605d"
+  },
+  "limitations": [
+    "Uses existing original corpus; original x86 oracle not rerun for this compatibility check",
+    "Integer versatility1..20, original position attributes0..20 and mask/profile corpus"
+  ]
+}

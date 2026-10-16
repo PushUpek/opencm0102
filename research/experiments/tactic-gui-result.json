@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-16T05:16:08.873459+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "method": "macOS CGWindowList identifies CM window; screencapture captures that window only; WinAPI SendInput focuses and sends mouse/keyboard to verified HWND/PID/title; screenshots visually inspected after actions",
+  "bottle": "cm-analysis",
+  "game_pid": 204,
+  "windows_handle": 131166,
+  "macos_window_id_at_observation": 152640,
+  "client_size": [
+    800,
+    600
+  ],
+  "observations": [
+    "Start New Game opens Select Leagues; default England accepted",
+    "Database loads from mounted CD; CD Not Required dialog accepted",
+    "Complete names test and manager survive per-character input; manager created and Arsenal control confirmed",
+    "Manager news dated14 July2001 and Arsenal appointment visible",
+    "Arsenal Tactics shows Overview, With Ball and Without Ball; selected tab and geometry change",
+    "Without Ball selected cell lower-left; left FC dragged from client531,393 to500,360; point visibly moves and tactic gains star",
+    "Edit menu Undo enabled after drag; Undo restores visible point and removes star"
+  ],
+  "completed_gui_cases": [
+    "tab switching",
+    "point drag",
+    "Undo after point drag"
+  ],
+  "pending_gui_cases": [
+    "Copy/Paste result and Undo",
+    "Reflect and Undo",
+    "Overview editing restriction"
+  ],
+  "last_sent_actions": [
+    "Copy selected Without Ball cell",
+    "Switch With Ball",
+    "Open Edit menu"
+  ],
+  "last_sent_actions_visually_verified": false,
+  "screenshots_sha256": {
+    "build/game-window-macos.png": "2aa2d2759a93627f797118237b8e08687dbb406978be3b1221a73b34beda1db1",
+    "build/game-step-02.png": "51bc22bbf152b21889367b966251955b1d7ed3981830b136d9dc84202731cbc8",
+    "build/game-step-03.png": "bfca59c7bcc8240d620974170409b52331eb3b4a4b951282685ce1a9ee09a894",
+    "build/game-step-05.png": "7d683eab4dc39f1e9cf9eb5398982c8bf0e221aca9259fa58c4d874fa0eb3bac",
+    "build/game-step-06.png": "65522d87f6a407eaf32ffe1978f9ab51878c08415408a8b57f4fdf90d69b7780",
+    "build/game-step-07.png": "f7aa051b0597f378270819147814e141b711778595a534b54e2f1f328f9d6890",
+    "build/game-step-12.png": "3a1a4169efb9c34fd9fb3a045d6c35a5ffab882dbf4547b616893852a69b5a5e",
+    "build/game-step-13.png": "6401cf08dc243073a76c5a553ed7ec693b2e7320d31985f52fe7c09356ff653b",
+    "build/game-step-16.png": "551a2ebcf11d3af2870a90871a7976d9384152d952c5bd46e6552f6fde26c3bd",
+    "build/tactics-with-ball.png": "9d51b7417d43fed33e303ba9484d1a9dfee4995ec549a7f894cbacd207a14716",
+    "build/tactics-without-ball.png": "fbd46da5f245fdd4384b8e090479b8c0544e01cb57f554860a70bd141ad8f857",
+    "build/tactics-edited.png": "ddf0326b74cf2740957f955d1d25ace9d0d99ffcc21aaf5f4f911e9ebdf3dbb1",
+    "build/tactics-edit-menu.png": "206acf82923f628f13e10062c61ece0599015be41f3b9cb67065323b33331351",
+    "build/tactics-undone.png": "fbd46da5f245fdd4384b8e090479b8c0544e01cb57f554860a70bd141ad8f857"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/game_input.c": "40037d9cc59e554dcb2296f5f8e1422b07c7145a7833d3adddb3a4fb177e7154",
+    "tools/runtime_probe/game_windows.swift": "70e956c7bce90daf429ca777fa2c082b86b7b1f7ac5811100bcc557cbb36ceca",
+    "tools/runtime_probe/window_probe.c": "070d41a5fd747b7fd3c121c243d9e226e68ba0fe9e97afb26783e5fd0accf1ea",
+    "tools/runtime_probe/window_probe.py": "6a3776e4148f65c7ebe9ded3410575f804ca88cbb6d24fb621053281f9eb78a7"
+  },
+  "limitations": [
+    "Visual endpoints only; original UI mode bytes not captured in this test",
+    "No new live-match snapshot or PRNG trace",
+    "Pixel-by-pixel and full binary tactic equality not yet compared",
+    "WinAPI BitBlt and WM_PRINTCLIENT failed; macOS window capture succeeded",
+    "Helpers move actual pointer/focus; no blind queued navigation across unknown screens"
+  ]
+}

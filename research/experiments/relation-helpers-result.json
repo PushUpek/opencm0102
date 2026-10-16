@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-15T16:19:39.446205+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0x00547D60",
+    "0x00547D30",
+    "0x00547810",
+    "0x00547840"
+  ],
+  "cases": 98304,
+  "comparisons": 393216,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/sim/penalty/working_relations.odin": "fcf80bb7836bf18fcd0cfbabc4881ad03cfa6577cb347fcf0d970f125af3ab62",
+    "tools/penalty_oracle/relation_helpers.c": "413ce457d9c939edd9649373197eeb4ff0df05939cb29ce75c5f80848a1da183",
+    "tools/check_relation_helpers/main.odin": "b6cc2cab7aa7148214ed977d0badf100a90382448dd8cdac240b48eb2eec29fc",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_relation_helpers.py": "33ff294b6320ee9fb89ed2da86096da499eb5c32d39a090daac986719b3a4842"
+  },
+  "output_sha256": "56d0dcf61801a3b53842e309848abcb2ef71d5274a49d2140a92be4572135740",
+  "limitations": [
+    "Standalone original helpers; refresh correction integration remains pending",
+    "Tokens model pointer identity; two native objects deliberately share the same stored ID",
+    "All 4096 match masks across twelve slots; null staff, relation record and target; duplicate matches and null or nonmatching slots",
+    "Private mapped image; original game files unchanged"
+  ]
+}

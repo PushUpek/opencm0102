@@ -4,11 +4,11 @@
   "function_end": "0x006EECA9",
   "instruction_count": 3139,
   "method": "Unique offsets of original FST/FSTP float ptr [ESI+offset] in the entire Ghidra function body; ESI is the match player object.",
-  "continuous_verified_checkpoint": "0x006EE502",
+  "continuous_verified_checkpoint": "0x006EECA9",
   "float_fields": 34,
   "continuous_creation_verified": 34,
   "continuous_creation_remaining": 0,
-  "note": "Creation/prefix validation is not full-function validation: later cross-field and contextual modifications are not yet ported.",
+  "note": "Full float refresh, computed positional penalty, auxiliary bytes, all63 int16 inputs/outputs and final14 random calls verified together for bounded synthetic snapshots; live match and GUI remain unverified.",
   "fields": [
     {
       "offset": "0x71",
@@ -22,7 +22,8 @@
         "0x006edb9f",
         "0x006edbce"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x75",
@@ -37,10 +38,8 @@
         "0x006ee829",
         "0x006ee916"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee829",
-        "0x006ee916"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x79",
@@ -53,7 +52,8 @@
       "store_addresses": [
         "0x006edc22"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x7d",
@@ -72,7 +72,8 @@
         "0x006ee270",
         "0x006ee3f8"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x81",
@@ -85,7 +86,8 @@
       "store_addresses": [
         "0x006edc52"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x85",
@@ -98,7 +100,8 @@
       "store_addresses": [
         "0x006edc70"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x89",
@@ -111,7 +114,8 @@
       "store_addresses": [
         "0x006edc8e"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x8d",
@@ -126,7 +130,8 @@
         "0x006ecc97",
         "0x006eccea"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x91",
@@ -145,12 +150,8 @@
         "0x006ee699",
         "0x006ee6e0"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee588",
-        "0x006ee5cf",
-        "0x006ee699",
-        "0x006ee6e0"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x95",
@@ -172,12 +173,8 @@
         "0x006ee687",
         "0x006ee716"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee576",
-        "0x006ee605",
-        "0x006ee687",
-        "0x006ee716"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x99",
@@ -194,7 +191,8 @@
         "0x006ecef1",
         "0x006ee443"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0x9d",
@@ -216,12 +214,8 @@
         "0x006ee663",
         "0x006ee6f2"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee552",
-        "0x006ee5e1",
-        "0x006ee663",
-        "0x006ee6f2"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xa1",
@@ -234,7 +228,8 @@
       "store_addresses": [
         "0x006edcfb"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xa5",
@@ -247,7 +242,8 @@
       "store_addresses": [
         "0x006ecf26"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xa9",
@@ -262,7 +258,8 @@
         "0x006ecfa8",
         "0x006ee17c"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xad",
@@ -276,7 +273,8 @@
         "0x006edd19",
         "0x006ee16a"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xb1",
@@ -289,7 +287,8 @@
       "store_addresses": [
         "0x006ecfca"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xb5",
@@ -303,7 +302,8 @@
         "0x006ed00d",
         "0x006ed081"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xb9",
@@ -320,7 +320,8 @@
         "0x006ee0a7",
         "0x006ee1c4"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xbd",
@@ -333,7 +334,8 @@
       "store_addresses": [
         "0x006ed40e"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xc1",
@@ -352,10 +354,8 @@
         "0x006ee617",
         "0x006ee728"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee617",
-        "0x006ee728"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xc5",
@@ -371,7 +371,8 @@
         "0x006ed524",
         "0x006ee1a0"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xc9",
@@ -384,7 +385,8 @@
       "store_addresses": [
         "0x006ed553"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xcd",
@@ -401,7 +403,8 @@
         "0x006ed921",
         "0x006ee18e"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xd1",
@@ -414,7 +417,8 @@
       "store_addresses": [
         "0x006ed98d"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xd5",
@@ -429,7 +433,8 @@
         "0x006edf4c",
         "0x006edf9e"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xd9",
@@ -442,7 +447,8 @@
       "store_addresses": [
         "0x006ede32"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xdd",
@@ -456,7 +462,8 @@
         "0x006ed9c0",
         "0x006ee1b2"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xe1",
@@ -473,12 +480,8 @@
         "0x006eec3c",
         "0x006eec9a"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006eea70",
-        "0x006eebd4",
-        "0x006eec3c",
-        "0x006eec9a"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xe5",
@@ -491,7 +494,8 @@
       "store_addresses": [
         "0x006edff5"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xe9",
@@ -504,7 +508,8 @@
       "store_addresses": [
         "0x006ed9ef"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xed",
@@ -517,7 +522,8 @@
       "store_addresses": [
         "0x006ee007"
       ],
-      "later_direct_stores_after_checkpoint": []
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xf1",
@@ -540,12 +546,8 @@
         "0x006ee675",
         "0x006ee704"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee564",
-        "0x006ee5f3",
-        "0x006ee675",
-        "0x006ee704"
-      ]
+      "later_direct_stores_after_checkpoint": [],
+      "final_value_verified_in_continuous_refresh": true
     },
     {
       "offset": "0xf5",
@@ -578,24 +580,11 @@
         "0x006eeb17",
         "0x006eebc2"
       ],
-      "later_direct_stores_after_checkpoint": [
-        "0x006ee540",
-        "0x006ee5bd",
-        "0x006ee651",
-        "0x006ee6ce",
-        "0x006ee785",
-        "0x006ee806",
-        "0x006ee872",
-        "0x006ee8f3",
-        "0x006ee9ad",
-        "0x006eea00",
-        "0x006eea5e",
-        "0x006eeb17",
-        "0x006eebc2"
-      ],
+      "later_direct_stores_after_checkpoint": [],
       "unconditional_creation_store": "0x006ee231",
       "pre_creation_conditional_store": "0x006ee071",
-      "creation_note": "The earlier conditional country multiplier is overwritten by unconditional calculation at 006EE231."
+      "creation_note": "The earlier conditional country multiplier is overwritten by unconditional calculation at 006EE231.",
+      "final_value_verified_in_continuous_refresh": true
     }
   ],
   "additional_layers": {
@@ -609,7 +598,10 @@
       "type": "int16",
       "offsets": "0x11a..0x196 step 2",
       "map": "research/structures/derived-attribute-table.json",
-      "status": "Final dispatcher/formulas verified; upstream construction and full integration not yet verified."
+      "status": "All63 initial input constructions and dispatcher outputs composed with complete float refresh for bounded synthetic inputs; penalty calculation and caller gaps remain separate.",
+      "initial_inputs_verified": 63,
+      "initial_inputs_remaining": 0,
+      "input_report": "research/experiments/refresh-to-derived-all-result.json"
     }
   },
   "verified_shared_correction_blocks": [
@@ -620,7 +612,89 @@
     "0x006EE36E..0x006EE45A",
     "0x006EE45B..0x006EE496",
     "0x006EE497..0x006EE4CB",
-    "0x006EE4CC..0x006EE502"
+    "0x006EE4CC..0x006EE502",
+    "0x006EE503..0x006EE61C",
+    "0x006EE61D..0x006EE72D",
+    "0x006EE72E..0x006EE744",
+    "0x006EE745..0x006EE82B",
+    "0x006EE82C..0x006EE918",
+    "0x006EE919..0x006EE9B2",
+    "0x006EE9B3..0x006EEA75",
+    "0x006EEA76..0x006EEBD9",
+    "0x006EEBDA..0x006EEC43",
+    "0x006EEC44..0x006EECA9"
   ],
-  "next_unverified_interval": "0x006EE503..0x006EECA9"
+  "next_unverified_interval": null,
+  "relationship_predicates": {
+    "status": "standalone_verified",
+    "functions": [
+      "0x00547D60",
+      "0x00547D30",
+      "0x00547810",
+      "0x00547840"
+    ],
+    "comparisons": 393216,
+    "mismatches": 0,
+    "report": "research/experiments/relation-helpers-result.json",
+    "continuous_integration": "verified through 0x006EECA9"
+  },
+  "relationship_corrections": {
+    "status": "continuous_verified",
+    "interval": "0x006EE745..0x006EEA75",
+    "blocks": 4,
+    "isolated_comparisons": 3342336,
+    "continuous_comparisons": 16809984,
+    "mismatches": 0,
+    "report": "research/experiments/refresh-through-relations-result.json"
+  },
+  "next_gate": "GUI editor validation; actual match snapshots, captured x87 control word and PRNG call order.",
+  "selected_player_relation": {
+    "status": "continuous_verified",
+    "interval": "0x006EEA76..0x006EEBD9",
+    "comparisons": 20250624,
+    "mismatches": 0,
+    "report": "research/experiments/refresh-through-selected-relation-result.json"
+  },
+  "complete_refresh": {
+    "status": "bounded_synthetic_continuous_verified",
+    "interval": "0x006EC010..0x006EECA9",
+    "correction_blocks": 18,
+    "cases": 98304,
+    "comparisons": 23986176,
+    "mismatches": 0,
+    "report": "research/experiments/refresh-complete-result.json",
+    "saved_link_resolution": "Synthetic integration verifies first/second direct and inverse-alias records; affiliate95 has null saved link. One parent transition in full corpus, two in standalone resolver."
+  },
+  "club_resolvers": {
+    "status": "standalone_and_full_caller_synthetic_verified",
+    "alias_pairs": 82,
+    "alias_comparisons": 159360,
+    "parent_comparisons": 9216,
+    "graph_comparisons": 147456,
+    "mismatches": 0,
+    "reports": [
+      "research/experiments/club-alias-result.json",
+      "research/experiments/club-parent-result.json",
+      "research/experiments/club-graph-result.json",
+      "research/experiments/club-link-result.json",
+      "research/experiments/refresh-with-aliases-result.json",
+      "research/experiments/refresh-with-club-graph-result.json"
+    ],
+    "full_refresh_integration": "verified for one parent transition and inherited control",
+    "linked_record_alias_integration": "verified: first/second direct and inverse alias, separate missing/invalid lookup corpus",
+    "graph_scope": "Acyclic graphs; synthetic corpus up to two parent transitions; valid initialized records and session indices."
+  },
+  "complete_caller": {
+    "status": "bounded_synthetic_continuous_verified",
+    "interval": "0x006EECB0..0x006F05C7",
+    "following_helper": "0x006F44A0..0x006F45F1",
+    "cases": 98304,
+    "comparisons": 45219840,
+    "mismatches": 0,
+    "positional_penalty": "computed",
+    "auxiliary_bytes": 10,
+    "final_random_calls": 14,
+    "final_random_bytes": 10,
+    "report": "research/experiments/refresh-caller-result.json"
+  }
 }

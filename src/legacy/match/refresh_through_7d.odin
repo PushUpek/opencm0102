@@ -11,6 +11,7 @@ refresh_through_7d :: proc(x:^Refresh_Pipeline_Input,working:^Working_Attribute_
  r.prefix,ok=refresh_pipeline(x,precision)
  if !ok {return {},false}
  w:=working^
+ w.graph=x.graph
  w.common=r.prefix.common;w.modifier=r.prefix.locals[4];w.age=x.current.staff_age
  w.clubs[int(x.side)]=x.club;w.limits=x.limits
  r.working,r.high,ok=working_attribute_7d(&w,positions,precision)

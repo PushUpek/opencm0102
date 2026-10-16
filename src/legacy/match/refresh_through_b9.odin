@@ -9,7 +9,7 @@ refresh_through_b9 :: proc(x:^Refresh_Pipeline_Input,working:^Working_Attribute_
  prefix:=r.previous.previous.previous.previous.previous.previous.previous.masked.previous.prefix
  b5_curve,valid:=p.working_b5_attribute(prefix.common,skill_32,prefix.locals[4],false,precision)
  if !valid {return {},false}
- human,human_ok:=refresh_human_control(x.club,x.limits,working.human_states)
+ human,human_ok:=refresh_human_optional(x.club,x.limits,working.human_states,x.graph,int(x.side))
  opponent,opponent_ok:=opponent_tactic_predicate(positions,working.player.side)
  forward,forward_ok:=forward_tactic_predicate(positions,working.player.side)
  first,second,_,masks_ok:=position_masks(positions,working.player)

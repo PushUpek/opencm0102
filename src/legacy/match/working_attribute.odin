@@ -10,6 +10,7 @@ Working_Attribute_Input :: struct {
  human_states:[]Human_Control_State,
  managers:[2]Working_Manager,
  player:Player_Position,
+ graph:^Refresh_Graph,
 }
 // Continuous 0x006ECA84..0x006ECBC9, valid match, fixed resolver call.
 working_attribute_7d :: proc(x:^Working_Attribute_Input,positions:^Position_Context,
@@ -19,7 +20,7 @@ working_attribute_7d :: proc(x:^Working_Attribute_Input,positions:^Position_Cont
  base,flag,valid:=p.working_base(x.common,x.skill,x.age,x.modifier,precision)
  if !valid {return 0,false,false}
  human:bool
- human,valid=refresh_human_control(x.clubs[side],x.limits,x.human_states)
+ human,valid=refresh_human_optional(x.clubs[side],x.limits,x.human_states,x.graph,side)
  if !valid {return 0,false,false}
  mask:u16
  mask,_,_,valid=position_masks(positions,x.player)

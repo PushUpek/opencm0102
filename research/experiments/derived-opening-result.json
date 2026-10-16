@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-15T16:43:24.786601+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EFA25..0x006EFC1B",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "cases": 294912,
+  "comparisons": 2064384,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/sim/penalty/derived_goalkeeper_seed.odin": "c9978b796ce3ae127044aa07504cc4de72bf467729c3daf7367e272a3c44d163",
+    "src/sim/penalty/derived_opening.odin": "47bc71b90c17833de7be9a7d282334873a115ab3f7a37fd6abaf6598f66ac9a4",
+    "src/sim/penalty/derived_head.odin": "5d123e7e3e2e6246b17834293e1a201a012c05d5793d1bafce6016b94e116df5",
+    "src/sim/penalty/derived.odin": "dabc9883312361f9f310ed8ba1e32b2451b573928c703fe900c7c30cda3fa939",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/penalty_oracle/derived_opening.c": "346179f56c4c382e7bda7740d50eb2f25a7b7caa30ebe3bc67660d8570b3ceec",
+    "tools/check_derived_opening/main.odin": "1593c5398afd20f8f4f9cb04b4c2b7f1302a0b061073e58b39c8f2a8758f5b76",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_derived_opening.py": "3c5db76b6c60522978b444f1328fc2d49abc224c12d0721b3e4c4f098190b8ad"
+  },
+  "output_sha256": "72322da3d1a25498d239e46ad6ca617e4027989f9e450d455784ed034d558cb1",
+  "limitations": [
+    "Twelve additional inputs in three prefix phases of3/6/12 fields; remaining45 input constructions and penalty calculation remain pending",
+    "16 float-bit patterns over16 spatial profiles and8 shifts,256 raw values; signed zeros and near-wrap values",
+    "Consumed float input contract zero or 2^-32<=abs(value)<=2^24; no NaN/infinity/subnormal claims",
+    "Original __ftol executes before signed16 extension and integer averaging; game file unchanged"
+  ]
+}

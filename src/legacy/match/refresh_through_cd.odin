@@ -8,7 +8,7 @@ refresh_through_cd :: proc(x:^Refresh_Pipeline_Input,working:^Working_Attribute_
  if !ok {return {},false}
  prefix:=r.previous.previous.previous.previous.previous.previous.previous.previous.previous.previous.previous.masked.previous.prefix
  first,second,_,valid:=position_masks(positions,working.player);if !valid {return {},false}
- human,human_ok:=refresh_human_control(x.club,x.limits,working.human_states);if !human_ok {return {},false}
+ human,human_ok:=refresh_human_optional(x.club,x.limits,working.human_states,x.graph,int(x.side));if !human_ok {return {},false}
  manager:=working.managers[int(working.player.side)]
  input:=p.Working_CD_Input{common=prefix.common,player_0d=player_0d,manager_04=manager.field_04,skill_39=skill_39,age=x.current.staff_age,manager_21=manager.field_21,manager_0e=manager_0e,modifier=prefix.locals[4],old_local28=prefix.locals[2],b9_local18=r.previous.previous.previous.previous.b9.local18,first=first,second=second,high=r.previous.previous.previous.previous.previous.previous.previous.previous.previous.previous.previous.masked.previous.high,human=human,has_manager=manager.present}
  r.cd,ok=p.working_cd_attribute(input,precision)

@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-15T16:38:59.592604+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_interval": "0x006EF840..0x006EFA24",
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "cases": 98304,
+  "comparisons": 589824,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/sim/penalty/derived_goalkeeper_seed.odin": "c9978b796ce3ae127044aa07504cc4de72bf467729c3daf7367e272a3c44d163",
+    "src/sim/penalty/derived_head.odin": "5d123e7e3e2e6246b17834293e1a201a012c05d5793d1bafce6016b94e116df5",
+    "src/sim/penalty/derived.odin": "dabc9883312361f9f310ed8ba1e32b2451b573928c703fe900c7c30cda3fa939",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/penalty_oracle/derived_head.c": "268a7a00b77cae22c7296076d65895634bfc7109cd812a3e5903a1ba0ed3aba2",
+    "tools/check_derived_head/main.odin": "31e9a0e9a981b5ccd462a783279aab1f29aeb8b7cf5c30618b8622ec9701f275",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_derived_head.py": "5d62963c7c871a6caf1b033cc750d4e3d73a0bb5d81705ba578406a2f2ae2ac8"
+  },
+  "output_sha256": "47cb6c745fd4deaa2c352207e895b473a373c53a55ec12228861f77a89f88ee7",
+  "limitations": [
+    "First six initial int16 fields only; remaining57 and connection to positional penalty remain pending",
+    "All256 signed seed bytes;16 float-bit patterns including signed zeros, near-integer and near-wrap values",
+    "Consumed float input contract zero or 2^-32<=abs(value)<=2^24; no NaN/infinity/subnormal claims",
+    "Original __ftol executes before signed16 extension and integer averaging; game file unchanged"
+  ]
+}

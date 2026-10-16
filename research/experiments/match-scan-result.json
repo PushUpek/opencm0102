@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-15T17:42:37.293061+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "phase": "read-only candidate scan; GUI and match phase unknown",
+  "scan": {
+    "candidates": [],
+    "scanned_bytes": 24150072,
+    "truncated": false,
+    "read_failures": 0
+  },
+  "probe": {
+    "pid": 204,
+    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+    "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
+    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
+    "random": {
+      "crt": 1255958651,
+      "bias": 19164,
+      "cursor_va": 11180768,
+      "last_va": 11354416
+    },
+    "threads": [
+      {
+        "tid": 208,
+        "eip": 2079642720,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": [
+          {
+            "offset": 92,
+            "value": 8534320
+          },
+          {
+            "offset": 104,
+            "value": 8534320
+          },
+          {
+            "offset": 116,
+            "value": 9730274
+          },
+          {
+            "offset": 120,
+            "value": 9730274
+          },
+          {
+            "offset": 128,
+            "value": 9486636
+          },
+          {
+            "offset": 140,
+            "value": 8504430
+          },
+          {
+            "offset": 152,
+            "value": 8534320
+          }
+        ]
+      },
+      {
+        "tid": 280,
+        "eip": 2079645824,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      },
+      {
+        "tid": 288,
+        "eip": 2124441823,
+        "x87_control_word": 639,
+        "stack_readable": false,
+        "stack_code_candidates": []
+      },
+      {
+        "tid": 292,
+        "eip": 2079641808,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      }
+    ]
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/match_snapshot.c": "5195efdc5fd7c08b783970f9d24cb4a7db0cb8748270b2e81a520fb84d61ecf1",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/capture_match.py": "acccd4cf4878211866cbaef95bdc84fc1c371a51142289ea8afe28ee53a2c334",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5",
+    "tools/runtime_probe/check_capture_paths.py": "71138ad04c3bd289534504da56a0fc9be80945543eaa917999b6fce170daa0ae"
+  },
+  "limitations": [
+    "No candidates means only that the initialized fingerprint was not found in the scanned private memory",
+    "GUI state and active match entry not verified",
+    "No process memory was modified"
+  ]
+}
