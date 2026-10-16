@@ -365,3 +365,27 @@ replays all recorded calls in Odin, verifies caller/order/identity/clock/PRNG,
 checks a result mutation and reports only witnessed words, callers and inferred
 branches. The native capture resolves tactical pointers; the port consumes
 explicit values. See `research/functions/nearest-candidate.md` for scope.
+
+### Minimum-distance trace and bounded dispatcher preparation
+
+`run_minimum_trace.py --self-test` verifies sixteen known ST0 results at TOP
+6/7 and two dynamic returns. `--label NEW --calls 40` attaches unarmed;
+create `build/NEW.arm` only after verifying the intended ordinary-match phase.
+It captures twenty candidates with original-memory resolved tactical words,
+side/target/include-busy, x87 register bytes/status/control word and PRNG.
+`check_minimum_trace.py --label minimum-live-01 --gui minimum-tactics-return.png minimum-observing.png`
+uses the fixture-verified physical TOP slot, rejects unsupported ST0 formats,
+compares exact float32 bits in Odin and checks mutation/cleanup evidence.
+The measured forty calls cover only return `0071106E` and include-busy=1.
+
+`tools/penalty_oracle/run_spatial_preparation.py` executes the original bounded
+dispatcher span in a private PE, with an exit-capture trampoline. It checks
+whole match/tactic buffers and private PRNG globals unchanged, repeated output,
+x87 TOP and control word. This is not injection into the running game.
+`check_spatial_step.py` compares 909,792 original cases (two outputs each),
+234 versioned original/Odin records, first-difference mutations and missing
+data rejection. `spatial_step_trace.py EXPECTED ACTUAL` is the strict v1 CLI;
+exit 0 is equal, 1 is divergence, 2 is invalid input. Use the validated Python
+front end before the internal `run_spatial_step` Odin runner. There are no
+RNG calls or persistent writes in this selected preparation span; it does not
+execute a whole action. See `research/functions/spatial-preparation.md`.

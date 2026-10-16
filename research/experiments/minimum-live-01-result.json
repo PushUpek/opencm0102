@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-16T11:43:18.282028+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x006C3950",
+  "calls": 40,
+  "mismatches": 0,
+  "prng_unchanged_inside_every_call": true,
+  "single_bit_mutation_detected": true,
+  "x87_samples": {
+    "639": 80
+  },
+  "top_values": {
+    "7": 40
+  },
+  "callsites": {
+    "0x0071106E": 40
+  },
+  "sides": {
+    "1": 25,
+    "0": 15
+  },
+  "include_busy_bytes": {
+    "1": 40
+  },
+  "result_bits": {
+    "0x404A3D71": 1,
+    "0x3F800000": 8,
+    "0x00000000": 27,
+    "0x3FB47AE1": 3,
+    "0x40000000": 1
+  },
+  "entry_clock_range": [
+    790,
+    826
+  ],
+  "artifacts_sha256": {
+    ".jsonl": "a258b24dcf67e855a01af93d0b43245c457adf7f1cbbf069785a0de0dac105ee",
+    ".identity.json": "a23f08590fe1c5cb4abfc6e05d663eef49d3729ff926b49d737ec24b40b54e27",
+    ".cleanup.json": "f51c9ca1232104013369173d42d0bda836886fe0700521f4abc040f4b2deefed",
+    ".cases.json": "b92240a4426f56d1a6d489518a0ef964bc2a68d4b736aa41e9de032b0ec71517"
+  },
+  "fixture_sha256": "c8ee847ad7b9f6bd06ae1ea484422fa941a83c98f1a31daba6f1d46d792c0f19",
+  "measured_sources_sha256": {
+    "tools/runtime_probe/trace_minimum.c": "7d72deff259828d846c56841a058c6de593503590dbbb89ee5aac6be9f2afd82",
+    "tools/runtime_probe/run_minimum_trace.py": "2c47f8d0a75d2970038e1ebaf2732c31eb91a1492622e1158ab31793774d54a2",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/check_minimum_trace.py": "73633505078dee7c951215fdf4e8f6d147e12217eddcfc28f54f1074e0c8f8ab",
+    "tools/check_live_minimum/main.odin": "dd67110a7b4024224237aca0ad1890c38b1cc8859c6d7e17abd48f790a166311",
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d"
+  },
+  "restored_instructions": [
+    {
+      "address": 7092560,
+      "size": 1,
+      "hex": "51",
+      "label": "point_0"
+    },
+    {
+      "address": 7409774,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_1"
+    },
+    {
+      "address": 7286283,
+      "size": 1,
+      "hex": "dc",
+      "label": "point_2"
+    },
+    {
+      "address": 7287834,
+      "size": 1,
+      "hex": "dc",
+      "label": "point_3"
+    },
+    {
+      "address": 7287975,
+      "size": 1,
+      "hex": "dc",
+      "label": "point_4"
+    },
+    {
+      "address": 7428963,
+      "size": 1,
+      "hex": "dc",
+      "label": "point_5"
+    }
+  ],
+  "gui_evidence_sha256": {
+    "minimum-tactics-return.png": "4caf8812ae8baf626812649ccc375ff2cd0b796a8202199970595d8d430ab2df",
+    "minimum-observing.png": "6c150a142d8e5cfce30433af5f2ef1472d86ffc859c38ad87083ba5c38ec93c3"
+  },
+  "limitations": [
+    "Bounded primary-thread helper calls; no whole-action or full-match equality claim",
+    "Wine physical x87 register layout indexed by observed TOP, verified on controlled known-value fixture",
+    "Only zero/normal exact float32 ST0 values supported; unexpected representations rejected",
+    "Candidate tactical words resolved from captured original pointers; API consumes explicit values",
+    "Software breakpoints affect timing; only reported callers and flags observed"
+  ]
+}

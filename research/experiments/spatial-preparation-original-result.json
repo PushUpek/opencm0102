@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-16T11:47:49.739742+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "step_entry": "0x00711046",
+  "step_exit_before": "0x00711096",
+  "original_cases": 909792,
+  "output_sha256": "5d10130da7f95386e463ea5fb250b299bd67a1bc4213ef7e7696cbdd2d46d0a4",
+  "repeat_identical": true,
+  "record_bytes": 5,
+  "record_format": "little-endian u32 local_60_bits, u8 AL",
+  "order": [
+    "precision PC24/53/64",
+    "subject side 0/1",
+    "scenario 0..12",
+    "candidate y/x",
+    "subject y/x"
+  ],
+  "private_pe_rng_raw": [
+    1,
+    0,
+    0
+  ],
+  "rng_calls_in_complete_static_graph": 0,
+  "no_match_or_tactic_or_rng_global_changes": true,
+  "x87_top_and_control_preserved": true,
+  "sources_sha256": {
+    "tools/penalty_oracle/spatial_preparation.c": "632375ba7bccc5541ccab8a70cfb21fae124428ac259e1693d2badf8a99c44be",
+    "tools/penalty_oracle/run_spatial_preparation.py": "993cfaaafc5128121d8c6208f1f7a3f1a06d90f7f7742abdc96f416d2e2abf46",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/spatial-preparation-static.json": "7a3503440d4409af30df80401979953eb99c614a859a40170e2e7a1577945e6a"
+  },
+  "limitations": [
+    "Executes original 80-byte preparation span and complete relative-call dependencies in private PE",
+    "Not a full dispatcher/action and not a live step trace",
+    "Five dependency absolute operands relocated; jump inserted only at exclusive exit to capture local and AL",
+    "Shared PE loader also patches an unused penalty fragment",
+    "Private PE RNG globals are raw initial values, not an initialized live-game stream",
+    "Parent guards and later decision/event processing are outside boundary"
+  ]
+}

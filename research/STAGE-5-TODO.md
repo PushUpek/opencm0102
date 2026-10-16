@@ -17,6 +17,12 @@ operacje taktyczne, lookup geometrii i predykat `006C3010`. Mamy również pomia
 zegara i dwóch granic okresów. Są to zależności przyszłego silnika; nie stanowią
 jeszcze zintegrowanej inicjalizacji, schedulera ani przebiegu meczu.
 
+Doszły port i 40 rzeczywistych wywołań `006C3950` oraz ograniczony podkrok
+przygotowania dwóch zapytań przestrzennych dispatchera: 909 792 przypadki,
+zero różnic obu wyjść i 234 zgodne rekordy formatu śladu v1. To częściowy
+postęp M1/M4, bez wykonania pełnej akcji czy zamknięcia któregoś kamienia.
+Szczegóły: [podkrok przestrzenny](functions/spatial-preparation.md).
+
 Pozostałe prace ujęto w **10 kamieni milowych** poniżej. Nie są równej wielkości;
 część ma już gotowe zależności. Nie jest to szacunek dziesięciu sesji, liczby
 funkcji ani czasu. Rozmiar głównego dispatchera i graf jego zależności nadal
@@ -142,9 +148,12 @@ ani zgodny końcowy wynik meczu nie zastępują tej bramki.
 
 ## Najbliższy krok i zasady postępu
 
-Najpierw zamknąć małą zależność `006C3950`, połączyć ją z odtworzeniem jednej
-konkretnej ścieżki akcji i rozbudować porównywarkę kroków. Następnie rozszerzać
-odcinki meczu, lokalizując pierwszą rozbieżność, aż do pełnego przebiegu.
+`006C3950`, złożony podkrok zapytań i pierwsza porównywarka są już gotowe
+w opisanym zakresie. Teraz poszerzyć granicę o decyzję oraz skutki zdarzenia,
+zaczynając od rozpoznania `006CE110`/`006CE310` i potrzebnych strażników
+poprzedzających podkrok. Pozyskać pełne wejścia nowej granicy live i rozbudować
+porównywarkę o rzeczywiste losowania oraz zapisy. Następnie rozszerzać odcinki
+meczu, lokalizując pierwszą rozbieżność, aż do pełnego przebiegu.
 Prace nad M1–M9 będą się częściowo przeplatać; numeracja określa rezultaty,
 a nie obowiązek ukończenia wszystkich funkcji jednego obszaru przed kolejnym.
 Każdy zamknięty punkt musi wskazywać kod, raport i niepokryty zakres.

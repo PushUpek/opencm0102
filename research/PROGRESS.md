@@ -4,17 +4,43 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 ## Aktualne TODO sesji
 
-- [ ] Port `006C3950` do Odin: jawne wejścia 20 kandydatów, słowa taktyczne, cel i include-busy; zachować filtr bitu 0, float32 oraz wyniki szczególne 0/5000. [Analiza](functions/minimum-distance.md).
-- [ ] Porównać port `006C3950` z 2 519 424 wynikami oryginału; sprawdzić mutację wyniku, granice domeny i pomijane ścieżki odczytu. Nie zaliczać odrzuceń API jako wyników oryginału.
-- [ ] Przechwycić ograniczoną serię rzeczywistych wywołań `006C3950`, z pełnymi używanymi wejściami, x87 i bitem wyniku float32; odtworzyć w Odin. Osobno raportować zaobserwowanych callerów i warunki.
-- [ ] Wybrać jedną konkretną ścieżkę wywołującą gotowe helpery w `007109F0` lub `006F09F0`; wyeksportować instrukcje, graf brakujących zależności, odczyty/zapisy i miejsca PRNG. Ustalić granice pojedynczego kroku akcji bez zgadywania jego znaczenia.
-- [ ] Przygotować wersjonowany format i porównywarkę śladu tego kroku: wejście, kolejność RNG, zmiany stanu, wynik, pierwsza rozbieżność. Potwierdzić powtarzalność oryginału i wykrywanie mutacji; brakujące dane jawnie odrzucać.
-- [ ] Zaimplementować wybrany ograniczony krok po domknięciu jego zależności i porównać oryginał/Odin na zapisanych wejściach. Zamknąć serię raportem wskazującym pozostałe zależności do dłuższego przebiegu meczu.
+- [ ] Zbadać `006CE110` i `006CE310` oraz potrzebne wcześniejsze warunki `006CB700`/`006CB780`: eksport instrukcji, rzeczywiste wejścia/wyjścia, odczyty/zapisy, wywołania PRNG i graf dalszych zależności. Zacząć od kontynuacji dispatchera za `00711096`.
+- [ ] Wybrać najmniejsze rozszerzenie gotowego podkroku dochodzące do konkretnej decyzji i jej skutku. Ustalić jawne granice, warunki wejścia, używane pola i wszystkie wyjścia; oddzielić przygotowanie parametrów zdarzenia od faktycznego zapisu jego skutków. Nie zgadywać znaczenia gałęzi na podstawie nazw.
+- [ ] Przygotować oryginalny oracle dla wybranej granicy: komplet zależności, przypadki zwykłe/graniczne i powtórzenie od tego samego stanu. Przechwycić rzeczywiste argumenty/wyniki RNG i zmienione pola; nie zastępować brakującej logiki atrapami ani zerami. Domknąć zależności przed portem.
+- [ ] Dostosować format śladu i porównywarkę do rozszerzonego kroku: porządek rzeczywistych losowań, stan przed/po, decyzja i trwałe zmiany; dodać czas symulacji, jeśli krok go używa. Przy zmianie kontraktu nadać nową wersję i zachować obsługę v1. Sprawdzić pierwszą różnicę oraz mutacje losowań, zapisów i brakujące dane.
+- [ ] Zaimplementować rozszerzony krok i jego konieczne zależności w Odin, porównać z przygotowanym oryginałem oraz utrzymać regresję gotowych helperów i podkroku przestrzennego. Wyjaśnić pierwszą rozbieżność przed poszerzeniem granicy.
+- [ ] Przygotować zwykłą fazę kolejnego izolowanego meczu (obecny jest na Full Time), przechwycić pełne używane wejścia i wynik rozszerzonego kroku na granicach rzeczywistych wywołań, odtworzyć w Odin. Raportować wyłącznie zmierzone gałęzie, osobno od korpusu syntetycznego; sprawdzić przywrócenie instrukcji i zaktualizować pozostały zakres etapu 5.
 
-Ta seria realizuje fragmenty M1/M4/M5; **nie zamyka całego punktu 5 planu**.
+Cel tej serii: przejść od dwóch zapytań przestrzennych do porównanej decyzji
+z jej rzeczywistymi skutkami. Punkty zaczepienia i obecna granica:
+[podkrok dispatchera](functions/spatial-preparation.md).
+Zakres dalszych zależności ustali analiza; lista nie zakłada, że sześć punktów
+zamknie cały dispatcher lub etap 5. Pełne warunki odbioru pozostają w
+[TODO etapu 5](STAGE-5-TODO.md).
+
+## Zamknięta seria: minimum odległości i podkrok dispatchera
+
+- [x] Port `006C3950` do Odin: jawne wejścia 20 kandydatów, słowa taktyczne, cel i include-busy; zachować filtr bitu 0, float32 oraz wyniki szczególne 0/5000. [Analiza](functions/minimum-distance.md).
+- [x] Porównać port `006C3950` z 2 519 424 wynikami oryginału; sprawdzić mutację wyniku, granice domeny i pomijane ścieżki odczytu. Nie zaliczać odrzuceń API jako wyników oryginału.
+- [x] Live `006C3950`: 40 wywołań / 0 różnic bitów z Odin; jedyny obserwowany caller `00711069`, include-busy=1, obie strony, licznik 790..826. 80 próbek x87 `027F`, PRNG bez zmian, mutacja wykryta, sześć miejsc instrukcji przywrócone. Odczyt rejestrów Wine przez TOP sprawdzony na znanych wynikach i TOP 6/7. [Raport](experiments/minimum-live-01-result.json).
+- [x] Wybrano podkrok przygotowania danych przestrzennych `00711046..00711095` w `007109F0`: 24 instrukcje, wyjście przed `00711096`; minimum odległości i ważona liczba pobliskich przeciwników. Domknięto brakującą zależność `006C3A00`. Brak RNG i trwałych zapisów meczu w tym zakresie. To przygotowanie danych, nie pełna akcja. [Opis i graf](functions/spatial-preparation.md).
+- [x] Format śladu v1 i pierwsza różnica: 234 oryginalne/Odin rekordy, powtarzalność obu przebiegów; mutacje zapytań/wyników, stanu, RNG, kolejności i dwóch rozbieżności wykryte. Sześć prób brakujących pól odrzuconych. Sekwencja RNG podkroku jest pusta; nie jest to walidacja kroku losującego. [Format](structures/spatial-step-trace-v1.md).
+- [x] Port podkroku i `006C3A00`: 909 792 przypadki oryginalnych instrukcji / 1 819 584 porównania / 0 różnic, PC24/53/64, 13 scenariuszy, obie strony. Powtórzenie identyczne, mutacje float/count wykryte; bufory meczu/taktyk i prywatne globale RNG bez zmian. Następne zależności `006CE110`/`006CE310`, wcześniejsze `006CB700`/`006CB780` i dalsze decyzje/zdarzenia pozostają poza granicą. [Raport](experiments/spatial-preparation-port-result.json).
+
+Wynik portu `006C3950`: 2 519 424 porównania bitów float32 / 0 różnic, 982 odrzucone współrzędne na czytanych ścieżkach, 5 sprawdzonych pominiętych ścieżek, mutacja wykryta. [Raport](experiments/minimum-distance-port-result.json).
+
+**Ta seria sześciu punktów zamknięta w opisanym ograniczonym zakresie.**
+Realizuje fragmenty M1/M4; podkrok przygotowania nie wykonuje jeszcze akcji z M5.
+**Nie zamyka całego punktu 5 planu**.
 Pełna lista pozostałych prac i warunki odbioru: [TODO etapu 5](STAGE-5-TODO.md).
 Stan na 2026-10-16: brak własnego pełnego meczu i brak pełnego śladu meczu
 porównanego z oryginałem. Dotychczasowe wyniki dotyczą ograniczonych fragmentów.
+
+Aktualny stan izolowanej gry: Full Time Blackburn 1–2 Arsenal, 18.08.2001;
+tracer odłączony i instrukcje przywrócone. Następny etap: poszerzyć podkrok
+o decyzję i skutki zdarzenia po zbadaniu kolejnych zależności oraz pozyskać
+jego pełne wejścia live. Ślad złożonego podkroku pochodzi z prywatnego PE;
+live dotyczy osobno samego `006C3950`.
 
 ## Zamknięta seria: predykat wyboru i następny odbiorca geometrii
 
@@ -33,7 +59,7 @@ Dogrywka, karne, pełny scheduler i port całego dispatchera nie należą do tej
 **Pięć punktów tej serii zakończone w opisanym zakresie.** Następny etap:
 port `006C3950` i porównanie z przygotowanym korpusem; dodatkowe gałęzie live
 `006C3010` (inne słowa taktyczne i akceptacja przy zerowej odległości) pozostają
-bez obserwacji. Aktualny stan izolowanej gry: pauza, minuta 71, ekran Arsenal
+bez obserwacji. Stan izolowanej gry po tamtej serii: pauza, minuta 71, ekran Arsenal
 Tactics po czerwonej kartce Henry'ego; tracer odłączony. Ślad selektora dotyczy
 wcześniejszego licznika 4..55 w pierwszej połowie, nie późniejszej karty/pauzy.
 

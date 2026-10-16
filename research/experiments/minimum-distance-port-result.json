@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-16T11:37:14.995094+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 2519424,
+  "mismatches": 0,
+  "invalid_coordinates_rejected": 982,
+  "skipped_invalid_coordinate_paths_accepted": 5,
+  "single_bit_mutation_detected": true,
+  "original_report_sha256": "326f6fd680c2f1eccba0e4b7743ffe7fd853acaf0d9c7805bdf3ae196af13f00",
+  "corpus_sha256": "78934d4236c1db12cab4083aa8504bb6f20b1de8409305d2916351c0bbf7e6a6",
+  "sources_sha256": {
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "tools/check_minimum_distance/main.odin": "84eefbcaf7c5f42aaa98d13e8cf61dc68699db7d3efb060eb4af4179f1d46bd0",
+    "tools/penalty_oracle/check_minimum_distance.py": "28ebcd2b4c722497f2294af9aa51788a30bed767ad163301d2774080780bb6f6"
+  },
+  "limitations": [
+    "Resolved candidate tactical words are explicit API inputs; no pointer traversal in port",
+    "Original corpus PC24/53/64; port compares stored finite float32 lookup values",
+    "Invalid inputs exercised for port policy only, not executed in original",
+    "No live invocation or whole-action equivalence claim"
+  ]
+}

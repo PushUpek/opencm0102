@@ -76,11 +76,20 @@ coordinates to the verified pitch domain; see [pitch-distance.md](pitch-distance
 The `006C3010` selection predicate called directly from `006B98C0` is now
 ported with 839,808 original/Odin comparisons and zero mismatches. Its contract,
 dependencies and evidence are documented in [nearest-candidate.md](nearest-candidate.md).
-The next prepared consumer is `006C3950`: dispatcher `007109F0` calls it at
+The consumer `006C3950` is also ported: dispatcher `007109F0` calls it at
 `00711069`; `006F09F0` calls it at `006F2E06`, `006F3415`, `006F34A2`, and
 `00714D40` at `00715B5E`. It finds a minimum distance with candidate tactical
-low-bit and busy filtering. Its 2,519,424 original cases precede the next port;
+low-bit and busy filtering. Its 2,519,424 original cases match Odin, as do
+40 bounded live calls from `00711069` with include-busy=1;
 see [minimum-distance.md](minimum-distance.md).
+
+The first compound preparation span is `00711046..00711095`, ending before
+`00711096`: opposite-side minimum distance followed by `006C3A00`'s weighted
+nearby count. Its complete bounded graph has no RNG or persistent match writes.
+909,792 original cases match both port outputs; a strict trace v1 compares
+234 representative records and detects the first divergence. This is query
+preparation, not action execution; the next `006CE110`/`006CE310` calls and
+parent guards remain outside scope. See [spatial-preparation.md](spatial-preparation.md).
 Two measured period boundaries are in [period-boundaries.md](period-boundaries.md),
 and one full entry-time caller replay is in [entry-caller-replay.md](entry-caller-replay.md).
 

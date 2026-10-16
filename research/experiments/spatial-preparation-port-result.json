@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-16T11:55:55.657430+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_cases": 909792,
+  "comparisons": 1819584,
+  "mismatches": 0,
+  "trace_schema_version": 1,
+  "trace_records": 234,
+  "trace_mismatches": 0,
+  "original_repeat_identical": true,
+  "odin_repeat_identical": true,
+  "float_and_weight_mutations_detected": true,
+  "first_difference_mutations": {
+    "event": {
+      "path": "records[1].events[0].value",
+      "expected": 1167867904,
+      "actual": 1167867905
+    },
+    "output": {
+      "path": "records[1].output.weight",
+      "expected": 0,
+      "actual": 1
+    },
+    "rng_state": {
+      "path": "records[1].rng.after[0]",
+      "expected": 1,
+      "actual": 0
+    },
+    "rng_call": {
+      "path": "records[1].rng.calls.length",
+      "expected": 0,
+      "actual": 1
+    },
+    "state_change": {
+      "path": "records[1].changes.length",
+      "expected": 0,
+      "actual": 1
+    }
+  },
+  "reordered_steps_detected": true,
+  "earliest_of_two_differences_detected": true,
+  "missing_fields_rejected": [
+    "cases[0].input.sides[0][0]: required fields ('slot', 'tactical_word', 'busy', 'x', 'y')",
+    "cases[0].input.sides[0][0]: required fields ('slot', 'tactical_word', 'busy', 'x', 'y')",
+    "cases[0].input.sides[0][0]: required fields ('slot', 'tactical_word', 'busy', 'x', 'y')",
+    "cases[0].input.sides[0][0]: required fields ('slot', 'tactical_word', 'busy', 'x', 'y')",
+    "cases[0].input.sides[0][0]: required fields ('slot', 'tactical_word', 'busy', 'x', 'y')",
+    "records[0].rng: required fields ('before', 'calls', 'after')"
+  ],
+  "comparator_cli_exit_codes": {
+    "equal": 0,
+    "difference": 1,
+    "invalid": 2
+  },
+  "original_report_sha256": "54da13bb4adf4f756e8a2b3fbfa5271d48b0b2ee6554011fb0ce36ea43236213",
+  "corpus_sha256": "5d10130da7f95386e463ea5fb250b299bd67a1bc4213ef7e7696cbdd2d46d0a4",
+  "trace_artifacts_sha256": {
+    "spatial-step-input.json": "af308618911d5c4d6a23ea6e7d031fbaff4489a8ab92cd18785609bb6c847069",
+    "spatial-step-original.json": "301a0c9f02b76b247b690db7bf24a0874144109f984ed690928f6ca600287dc1",
+    "spatial-step-odin.json": "49151f92e5c49ee1228337fffb2e51295647b638f7bf9cc7b45cc97b2ee3a00a"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/check_spatial_step.py": "e2b72640dd45b00d21d2a6f1932ab98323d594ce91a1bef074a18b281e5f004e",
+    "tools/runtime_probe/spatial_step_trace.py": "d125ee215836545eb00b876ec523157f35a85d19e46b315287746cc28178904b",
+    "tools/run_spatial_step/main.odin": "8b7b35f709da1124eaab26dbd65862e88d7ee54fb4ec5b9b14fac6120b895690",
+    "tools/check_spatial_preparation/main.odin": "171856fb10608e4b8d81246d439e726ad36cabda5982626d09e68f936ff4ab04",
+    "src/sim/geometry/spatial_preparation.odin": "0a7a6e21fc96a09a1576a36440ebfda3e5fdc29a0c768c50a41bdf160b4a88ea",
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d"
+  },
+  "limitations": [
+    "Prepares spatial data only, not a complete action or state-machine step",
+    "Original trace query events derived from captured outputs and verified straight-line original call order",
+    "Original whole-buffer/tactic/PRNG-global invariance checked by native harness for every case",
+    "Zero RNG calls in this complete bounded dependency graph; nonempty RNG execution needs a later extension",
+    "Synthetic private PE inputs, not a live compound-step capture; earlier live minimum trace is separate",
+    "Raw private PE PRNG globals are not an initialized game stream; their unchanged bytes are recorded",
+    "Strict Python front end is required before the internal Odin trace runner"
+  ]
+}

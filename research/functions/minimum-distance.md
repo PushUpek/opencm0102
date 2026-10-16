@@ -1,4 +1,4 @@
-# Next geometry consumer: 006C3950
+# Minimum-distance query: 006C3950
 
 The 63 verified instructions take ECX=match and four stack arguments: signed
 side byte, signed target x/y bytes, and an include-busy byte. The callee pops
@@ -35,4 +35,45 @@ fragment. This is not a production Odin port or a live invocation trace.
 
 ```sh
 python3 tools/penalty_oracle/run_minimum_distance.py
+```
+
+## Completed Odin port and bounded live check
+
+`Distance_Candidate` supplies signed slot/x/y, busy byte and already resolved
+unsigned tactical word. `minimum_candidate_distance` takes twenty ordered
+candidates, signed target coordinates and the original include-busy byte.
+It has no pointer traversal, RNG or writes. The caller selects the side and
+resolves applicable tactical words using the original getter semantics.
+Coordinate rejection occurs only for geometry actually read: a fully filtered
+set returns 5000 even for out-of-pitch target bytes; a zero-distance early
+return does not inspect later geometry. Rejections are a bounded API policy,
+not claimed original results for invalid coordinates.
+
+[Port report](../experiments/minimum-distance-port-result.json): 2,519,424
+float32-bit comparisons, zero differences, 982 rejected coordinate cases,
+five skipped-read cases and a detected output mutation.
+
+[Live report](../experiments/minimum-live-01-result.json): forty calls from
+`00711069` (return `0071106E`) during Blackburn–Arsenal, 18 August 2001,
+second-half clock 790..826. Side 1 has 25 calls, side 0 has 15; every call
+uses include-busy=1. Eighty x87 samples are `027F`, and PRNG is identical at
+each entry/exit. All forty exact results agree with Odin; a bit mutation is
+detected. Twenty-seven results are zero; the rest are finite nonzero distances.
+No live sentinel-5000 or other-caller/flag coverage is claimed. Six instruction
+sites are independently checked restored after detach.
+
+The tracer retains eighty register bytes, status/TOP and control word. Its
+controlled fixture verifies two return sites and known float32 values
+0/5000/1.41/13.6 at TOP 6 and 7. In this Wine, registers occupy physical slots;
+the checker selects TOP and rejects values other than exact zero/normal
+float32. TagWord is retained but not used to infer value. Live return TOP
+was 7. Software breakpoints alter timing.
+
+The game later finished Blackburn 1–2 Arsenal outside the helper trace and
+remains on Full Time. The match result is not a port validation. The compound
+substep is described separately in [spatial-preparation.md](spatial-preparation.md).
+
+```sh
+python3 tools/penalty_oracle/check_minimum_distance.py
+python3 tools/runtime_probe/check_minimum_trace.py --label minimum-live-01 --gui minimum-tactics-return.png minimum-observing.png
 ```
