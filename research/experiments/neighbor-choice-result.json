@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-16T18:16:42.503159+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006BCE80",
+  "caller_flags": 0,
+  "original_closure": [
+    "00714D30",
+    "00717410",
+    "006C38C0",
+    "006F09B0",
+    "0090CFC0",
+    "009469FA"
+  ],
+  "cases": 12288,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "actual_rng_calls": 8256,
+  "callsites": {
+    "006BCEEC": 4128,
+    "006BCEF5": 4128
+  },
+  "actual_f80_scores": 80538,
+  "observed_equal_score_ties": 1801,
+  "precision_sensitive_inputs": 2894,
+  "selected_output_precision_sensitive_inputs": 81,
+  "score_precision_sensitive_inputs_same_rng": 2894,
+  "accepted": 6021,
+  "early_unchanged_outputs": 2064,
+  "completed_no_choice": 4203,
+  "mutations_detected": {
+    "accepted": true,
+    "out_x": true,
+    "out_y": true,
+    "rng_after": true,
+    "event_count": true,
+    "score_sign": true,
+    "best_before_f32": true,
+    "draw_count": true,
+    "draw_bound": true,
+    "draw_result": true,
+    "draw_before": true,
+    "draw_after": true,
+    "event_order": true,
+    "signed_busy_eligibility": true
+  },
+  "whole_match_tactics_unchanged": true,
+  "x87_cw_top_preserved": true,
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "corpus_sha256": "c5444f32cd90d648c9a9bb80ab9655b31ad21a73d1d33e4f89e64c95decd4e4f",
+  "sources_sha256": {
+    "src/sim/geometry/neighbor_choice.odin": "f821af621c2d8e0554892960e97708648ddb7ebd1351b3c1d3b151318305fb44",
+    "src/sim/numeric/neighbor_score.odin": "5d6fb8a3e796a4f061ef9a8eb730269fb9c43160f71ccf466bfa6a31f9b7ed6c",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/check_neighbor_choice/main.odin": "ebc1c682a8d73394c60ce2b9c0cac4152b790fd0eaf09ea22d6eb9125bb5a420",
+    "tools/penalty_oracle/neighbor_choice.c": "2df01379ca3218aaba961fa64349a0940cadcf5bd5d3e862a3e8e8d1fb3d5359",
+    "tools/penalty_oracle/neighbor_relocations.inc": "10fc59a4465c1c3ead5b0770714275b246038f478ab7d513a309322f60075032",
+    "tools/penalty_oracle/run_neighbor_choice.py": "31b5d9d29231cbf2f3ab3293c0ac075454c226f27b0d85e7036ad4bbdead27ca",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/neighbor-choice-static.json": "693968777fe9d1ff4f8ecd3ddaea041f5dca6995ee78705531c07c0c9cc8f8aa"
+  },
+  "limitations": [
+    "Full reachable flags-0 path only, justified by literal 006C6A30 call; other flags excluded.",
+    "Subject and used nearest-distance coordinates restricted to pitch; candidate pointers null/current-match, cell capacity 11.",
+    "Distinct nonaliasing output byte pointers; high EAX bits not part of the contract.",
+    "Cell/roster fixtures need not satisfy a game-maintained spatial-index invariant.",
+    "No complete candidate selection or live match equality."
+  ]
+}

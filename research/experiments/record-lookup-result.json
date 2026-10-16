@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-16T17:53:33.720343+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006E1CD0",
+  "cases": 20480,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "all_first_match_indices": true,
+  "null_target_matches": true,
+  "identical_stored_ids_different_pointer_identities": true,
+  "all_slots_inactive": true,
+  "records_object_preserved": true,
+  "mutations_detected": {
+    "result": true,
+    "null_identity": true,
+    "target": true
+  },
+  "corpus_sha256": "fc5a6e0ba5aee8bc362a2f90f1665cee9b1afcbeded00c84b71c14b591ebc1be",
+  "sources_sha256": {
+    "src/sim/geometry/record_lookup.odin": "49aebc8bc9794ec9de304f4bd9dd95dffe439de894655882c4ae7499cca5bf8a",
+    "tools/check_record_lookup/main.odin": "8cf7a5895d97eb91d76d7afc1cd5abbc57f80de947b1c1bbfbcac8ff21a677d3",
+    "tools/penalty_oracle/record_lookup.c": "4e1a9bbfafe02e1a5220f96a25289ac9508aa42e487bd5a07a0a373d30923d7a",
+    "tools/penalty_oracle/run_record_lookup.py": "5b8b331cca3a28576349027c68c455ca36a50d5d913ad97d38f87c5da226e45b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/choice-dependencies-static.json": "40f5c1c5ccdf98ab29265477ee1e1e0b97d9485c53a2f9a7751c3f2d2cc04dbe"
+  },
+  "limitations": [
+    "Caller supplies a valid contiguous 20-record array through object+23.",
+    "Tokens represent pointer identity, zero is null; no database ID matching.",
+    "No complete candidate choice or live equality."
+  ]
+}

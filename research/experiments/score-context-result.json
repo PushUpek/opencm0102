@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-16T15:42:07.492676+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x006CE310",
+  "original_cases": 262144,
+  "comparisons": 1572864,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutated_outputs_detected": 6,
+  "special_flag_cases": 16646,
+  "input_bytes": 12,
+  "output_bytes": 6,
+  "corpus_sha256": "dc4dc16dbdd6b000809abd7b316805963aa39675532b3a51f1c0d544d4209bdc",
+  "no_match_fixture_or_rng_writes": true,
+  "groups": [
+    "all 65536 signed fixture types",
+    "all 65536 current score byte pairs",
+    "all 65536 previous score byte pairs",
+    "65536 generated inputs including full side/mode bytes"
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/score_context.c": "3ece349f024bb94d9a9d380ba8b32ac9e579b92915dfa42101b95c36f472c63d",
+    "tools/penalty_oracle/run_score_context.py": "428c249426343e6221321bec5487298bcdccf22ae5d83d8647b4ff6b912b3bbb",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_score_context/main.odin": "d9f0f21fddd0b9cb8dc18467f0db06413a721c927b4e3d3b14dd014c2947b49a",
+    "src/sim/geometry/score_context.odin": "f76e7941e7d169794f39b276e2298d9626edc33cc5d68f134d0e93f259505c8c",
+    "research/functions/decision-continuation-static.json": "08b16eb695f5919c1783fe1660d68fe8b18fdc5f67f7079adc8c86c020045b66"
+  },
+  "limitations": [
+    "Five distinct output pointers as at dispatcher; aliasing output pointers not modeled",
+    "AL only return contract; unspecified upper bits excluded",
+    "Helper computation only, not player+29 write or extended dispatcher",
+    "No RNG calls; unchanged raw private PE RNG bytes not an initialized game stream",
+    "Shared loader patches an unused penalty fragment",
+    "Synthetic corpus, no live helper capture in this report"
+  ]
+}

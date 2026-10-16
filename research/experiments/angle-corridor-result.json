@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-16T17:35:13.321793+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x006CBC00",
+  "applicable_dependency": "0x006CD330 mode 2",
+  "cases": 839808,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "pitch_endpoint_pairs": 11664,
+  "match_sides": [
+    0,
+    1
+  ],
+  "fixture_patterns": 12,
+  "high_byte_results": 864,
+  "mutations_detected": {
+    "result": true,
+    "cell_count": true,
+    "signed_slot": true,
+    "busy_filter": true,
+    "target": true
+  },
+  "whole_match_unchanged": true,
+  "private_rng_globals_unchanged": true,
+  "x87_top_and_control_preserved": true,
+  "corpus_sha256": "2b3de8d826a26e56cb636fd0f4558abcbd6253d81d83dd53164b85a8ad7fcdf9",
+  "sources_sha256": {
+    "tools/penalty_oracle/angle_corridor.c": "ab9b5361cc97785dce5c3d2dd22c9e25c1be6ca1cf6871d38b9511de30a80e5c",
+    "tools/penalty_oracle/run_angle_corridor.py": "c6543dc657eaedee088dc4fc6b8832d3e19e617dddacb33093837cef91e7fa9f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_angle_corridor/main.odin": "e26a21a88eef041de6cf3ed2fffdbec2cb91ebd09ae3afa076f53ea8385450b4",
+    "src/sim/geometry/angle_corridor.odin": "6a2687dfb5c511a17810852b39e9c9b8e663e3b9199361fce1310522f2b74ccf"
+  },
+  "limitations": [
+    "Pitch endpoints x=0..8,y=0..11; invalid coordinates rejected by port.",
+    "006CD330 mode 2 only; other modes mutate fields and call additional helpers.",
+    "Normalized cell snapshots preserve order/duplicates and signed counts/slot/busy.",
+    "No live capture or complete 006C6A30/dispatcher equality.",
+    "Shared map_image patches an unused penalty fragment; this closure executes its original instructions."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-16T17:41:24.582985+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006F9F90",
+  "original_closure": [
+    "006CB9B0",
+    "00714D30",
+    "006CBC00",
+    "006CD330 mode 2",
+    "00945640",
+    "0090CFC0",
+    "009469FA"
+  ],
+  "cases": 98304,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "precision_sensitive_inputs": 283,
+  "rng_calls": 22710,
+  "rng_zero_bounds": 3318,
+  "rng_max_bound": 15376,
+  "signed_negative_corridor_counts": 9,
+  "thresholds_observed": 87315,
+  "box_true_observed": 399,
+  "accepted": 40902,
+  "mutations_detected": {
+    "accepted": true,
+    "output_byte": true,
+    "threshold": true,
+    "state_after": true,
+    "box_result": true,
+    "draw_count": true,
+    "draw_bound": true,
+    "draw_result": true,
+    "draw_before": true,
+    "draw_after": true
+  },
+  "whole_match_unchanged": true,
+  "x87_cw_top_preserved": true,
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "corpus_sha256": "bdb40be3a4b65a4af6e7f8a2edd9518250fe07f04718f0422d5c22a9ec200318",
+  "sources_sha256": {
+    "src/sim/geometry/angle_gate.odin": "d711411018880c582e4647cd2ebe4e81c0b456b92dbf24743d1be278d6b14d63",
+    "src/sim/geometry/angle_corridor.odin": "6a2687dfb5c511a17810852b39e9c9b8e663e3b9199361fce1310522f2b74ccf",
+    "src/sim/geometry/corridor.odin": "82f1fb415253e8505f2be236298b03855605a5e6e27fff84b7d0e8940119975b",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/numeric/angle_threshold.odin": "ee725059a13043d15cf6c9a74e2201d448550c4037f24ec096e41aa86477ff78",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/check_angle_gate/main.odin": "813ad9d682d0c716356f2549273e73f17420c8a8c788e31be3fbd8b044c44c40",
+    "tools/penalty_oracle/angle_gate.c": "5276a3f23ccdb023e351d1850d93b315c6f3d612fdc1581ea8c8312d62ea801d",
+    "tools/penalty_oracle/run_angle_gate.py": "12cd45c2b2ed903c4b37cd2fc80bc89a77959ee6ebddabe3c7bc4a332e07e183",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "limitations": [
+    "Pitch endpoints and finite float domain zero or magnitude 2^-32..5000 on executed numeric paths.",
+    "Selected runtime angle-table word is an explicit input; no reconstruction of table initialization or football meaning.",
+    "Mode 0 and equal-angle early return retain unused float bits, including NaN/Inf fixtures.",
+    "Match side 0/1 equals subject side; mismatched side fields outside the normalized input domain.",
+    "Separate nonaliasing output byte; input/output aliases outside this oracle domain.",
+    "Only CD330 mode 2 is reachable from this closure.",
+    "No complete 006C6A30 or live-match equality."
+  ]
+}

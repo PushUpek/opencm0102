@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-16T17:41:23.078223+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "006FA1E0",
+    "006F4650",
+    "006CB780"
+  ],
+  "original_dependency_closure": [
+    "0070DFA0",
+    "006F9F90 mode 0/null output",
+    "00717410",
+    "006C38C0",
+    "006F09B0"
+  ],
+  "cases": 98304,
+  "function_outputs": 294912,
+  "observed_threshold_tags_and_bits": 196608,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "precision_sensitive_outputs": 0,
+  "combined_results": {
+    "0": 76128,
+    "1": 10149,
+    "2": 12027
+  },
+  "observed_thresholds": 37488,
+  "mutations_detected": {
+    "distance": true,
+    "facing": true,
+    "combined": true,
+    "threshold_called": true,
+    "threshold_bits": true,
+    "blocked_count": true,
+    "selected_angle_word": true
+  },
+  "whole_match_tactics_unchanged": true,
+  "rng_globals_unchanged": true,
+  "x87_cw_top_preserved": true,
+  "corpus_sha256": "c107e3022f947837cc5c2fa8bc482585fa4c8acbe794d664834a87841f6f0cc9",
+  "sources_sha256": {
+    "src/sim/geometry/goal_predicate.odin": "179c2c6ad11199018298cda43ff127bb01913d02af3343db57ffebc4803af191",
+    "src/sim/geometry/angle_gate.odin": "d711411018880c582e4647cd2ebe4e81c0b456b92dbf24743d1be278d6b14d63",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/geometry/position_predicates.odin": "0422920c571c1df2074130adfc0e3570b30ca758105eda18a03b1068bd9e4cfc",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "tools/check_goal_predicate/main.odin": "d29b355d48af8dc135ba006340c39011ff58b1b947026cde03ea5dd76dcc8d58",
+    "tools/penalty_oracle/goal_predicate.c": "3634b10ee9cb4f469be4e5f3f256f11179baf4813a2740ae3b65b826f1b4c28d",
+    "tools/penalty_oracle/run_goal_predicate.py": "8583c412ecc79903429ee4e1e8a7517fe4039e08e2d0868c91828e50d0100912",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/choice-dependencies-static.json": "40f5c1c5ccdf98ab29265477ee1e1e0b97d9485c53a2f9a7751c3f2d2cc04dbe"
+  },
+  "limitations": [
+    "Pitch coordinates, side 0/1, roster pointers null/current match only.",
+    "Selected runtime angle-table word is supplied explicitly, no angle-table initialization port.",
+    "Other 006F9F90 modes/output branches are excluded here by literal arguments; full gate has its own report.",
+    "Predicate returns AL=0/1/2, not a fabricated boolean.",
+    "Threshold stored as f32 after each addition; domain proof and three-PC original comparison justify f32 port arithmetic.",
+    "No complete 006C6A30 or live-match equality."
+  ]
+}

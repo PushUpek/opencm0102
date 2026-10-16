@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-16T17:19:33.560377+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "0070DFA0",
+    "0070DF40",
+    "0070DEF0",
+    "0070DF20",
+    "006F5B20"
+  ],
+  "rows": 327936,
+  "comparisons": 459008,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations_detected": {
+    "half": true,
+    "end": true,
+    "own_end": true,
+    "wide": true,
+    "box": true
+  },
+  "player_bytes_preserved": true,
+  "x87_cw_top_preserved": true,
+  "corpus_sha256": "6f5106f40451f7317e62bb0a5c1488230f40a0712476ac4f22fd109ce1aa4bf6",
+  "sources_sha256": {
+    "src/sim/geometry/position_predicates.odin": "0422920c571c1df2074130adfc0e3570b30ca758105eda18a03b1068bd9e4cfc",
+    "tools/check_position_predicates/main.odin": "947bdcac6eb8d567320b8804d8751e018d9cdf319301834701167550f0ae5ba2",
+    "tools/penalty_oracle/position_predicates.c": "31cfcd813a125268a614b0ca4c9bc082fad475da19f92520714e9056ceafe819",
+    "tools/penalty_oracle/run_position_predicates.py": "3a3e8cb7731e0b073f3fba1e0475472bf884c7238b5f9aaa7c9c068d2b721877",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "coverage": {
+    "side_y": "all 256*256 byte pairs for each of three predicates",
+    "x": "all 256 byte values",
+    "box": "all 256*256 x/y pairs for selector 0,1,2,255"
+  },
+  "limitations": [
+    "Box selector 1 is the only distinguished value; three representatives cover the other branch.",
+    "Leaf AL results only; undefined high return bits excluded.",
+    "No complete candidate choice or live-match equality.",
+    "Shared PE loader patches an unused penalty fragment."
+  ]
+}

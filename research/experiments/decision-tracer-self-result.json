@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-16T16:48:22.847808+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "calls": 64,
+  "trace_mismatches": 0,
+  "odin_repeat_identical": true,
+  "controlled_original_fixture": true,
+  "live": false,
+  "rng_calls": 34,
+  "recursive_calls": 14,
+  "mode4": 7,
+  "nonempty_before_lists": 10,
+  "appended_copies": 66,
+  "whole_match_unchanged_outside_subject_29": true,
+  "fixture_tactics_unchanged": true,
+  "x87_control_top_preserved": true,
+  "sources_sha256": {
+    "tools/runtime_probe/trace_decision.c": "5917f3ef559234998fd9fa388887f43fa25cbeec01394c7e358ded5c57c6ccfc",
+    "tools/runtime_probe/run_decision_trace.py": "d17ed2dc5bedf047cc880a5abb1f60a61939fbe2c7686a7cbd08e424bbb7a7db",
+    "tools/runtime_probe/check_decision_capture.py": "855e0adce4a13d03c80693c3790c4603a10054d7b4d933139936094e6f926a0c"
+  },
+  "artifacts_sha256": {
+    ".jsonl": "36c30c28ab44a4ec90035f95b5e8e9cd1168883ddf81289804c1319e867d1339",
+    ".original.json": "33ededa5557a819c0f2ab4cb4130794e51bbeee2820379e0fd2a751b1f998bad",
+    ".input.json": "c5e43736c024b5082018fb319f14424b5d0a5a64876628790e57a7bf427c8670",
+    ".odin.json": "b343ffdab741e3a5f1a0b5f4396de494b778dddf51329bb853983fe231b43093"
+  },
+  "limitations": [
+    "Net changes, not individual instruction writes.",
+    "Self-test uses relocated original code with existing oracle observers; live uses original fixed return sites.",
+    "Only measured branches covered; no full-match equality."
+  ]
+}

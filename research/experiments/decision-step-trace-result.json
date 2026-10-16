@@ -1,0 +1,40 @@
+{
+  "first_difference_order_checked": true,
+  "records": 144,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "recursive_calls": 6,
+  "mode4": 21,
+  "mutations_detected": {
+    "word": true,
+    "frame": true,
+    "bound": true,
+    "nested_state": true,
+    "list_payload": true,
+    "event": true,
+    "changes": true,
+    "missing_frame": true,
+    "missing_players": true,
+    "missing_before_list": true,
+    "missing_after_list": true,
+    "missing_pressure_sum": true,
+    "missing_rng_after": true
+  },
+  "cli_exit_codes": [
+    0,
+    1,
+    2
+  ],
+  "corpus_sha256": "6d93a2b04af24e83a00007762644032c0242220939da657c17183d366da7bde2",
+  "sources_sha256": {
+    "tools/runtime_probe/check_decision_step_trace.py": "11d40bf60590bca880d1bf5c73a9a5704154ae9fa46ff697e12d65ce78ab043a",
+    "tools/runtime_probe/decision_step_trace.py": "28b1392d1ec1c1b459602713ba27c5557b1e1b3f406e97165431b4f86ab0ba48",
+    "tools/run_decision_step/main.odin": "92a97853c33d25f078187e871e0ac4ada6d342eb89443f88694390b06a24322e"
+  },
+  "limitations": [
+    "Synthetic native fixtures, not live match capture.",
+    "Events other than RNG derived from observed outputs and static instruction order.",
+    "Changes are net deltas, not an instruction store journal.",
+    "Trailing 28 roster records are explicitly zero in the native fixture."
+  ]
+}

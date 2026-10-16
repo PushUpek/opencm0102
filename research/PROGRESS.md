@@ -2,7 +2,114 @@
 
 Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
-## Aktualne TODO sesji
+## Dalsza analiza za `007111F9` — równolegle do otwartego live
+
+- [x] Wyeksportować komplet `006CC070`, `006CD3D0` i `006C6A30`; ustalić argumenty wywołań dispatchera oraz granicę dalszej zależności.
+- [x] Domknąć i portować `006CC070` wraz z rzeczywiście używanym trybem 2 `006CD3D0`: 839 808 przypadków, 0 różnic, identyczne powtórzenie, pięć mutacji wykrytych.
+- [x] Rozdzielić gotowe i brakujące zależności bez duplikowania istniejących portów relacji.
+- [x] Domknąć pięć predykatów pozycyjnych: 459 008 porównań z oryginałem, 0 różnic, identyczne powtórzenie, pięć mutacji wykrytych.
+- [x] Domknąć `007163C0 -> 005B5270`, zachowując cały zwrot EDX:EAX: 16 384 przypadki / 32 768 porównań dword, 0 różnic, cztery mutacje wykryte.
+- [x] Domknąć `006CBC00 -> 006CD330 mode 2`: osobne reguły końców odcinka, 839 808 przypadków, 0 różnic.
+- [x] Domknąć pełną `006F9F90` w jawnej domenie pitch/float i wejściowej tabeli kąta, wraz z `006CB9B0`, progiem x87 i rzeczywistym RNG: 98 304 przypadki, 0 różnic, 283 wejścia zależne od precyzji.
+- [x] Domknąć `006FA1E0`, `006F4650` i pełną `006CB780` w jawnej domenie boiska/taktyki: 98 304 konfiguracje, 294 912 wyników funkcji oraz 196 608 porównań progu/tagu, 0 różnic; zachowane wszystkie wyniki AL=0/1/2.
+- [x] Domknąć `006CBAD0` i `006BD5B0`: 55 296 konfiguracji / 110 592 porównania, 0 różnic; dziesięć mutacji wykrytych.
+- [x] Domknąć `006E1CD0`: 20 480 przypadków, 0 różnic; pierwsza zgodna tożsamość wskaźnika, także null, bez filtrowania aktywności.
+- [x] Domknąć cały wariant flag 0 `006BCE80` używany przez wybór kandydata: 12 288 przypadków, 8 256 rzeczywistych losowań, 80 538 ocen x87, 0 różnic; zachowane remisy i f32 poprzedniego best.
+- [x] Domknąć `00713E90 -> 006CB6C0 / __ftol`: 196 608 przypadków (wszystkie słowa akcji × PC24/53/64), 0 różnic; 17 552 wejścia z progiem zależnym od precyzji, siedem mutacji wykrytych. [Kontrakt](functions/action-direction.md), [raport](experiments/action-direction-result.json).
+- [ ] Rozpoznać pełny graf zależności `006C6A30`, wejścia rejestrowe, dodatkowe wyniki, zapisy i arytmetykę x87.
+- [ ] Przygotować oryginalny oracle całego wyboru kandydata z rzeczywistymi losowaniami, pełnym stanem i niezmienianymi wyjściami.
+- [ ] Dopiero po domknięciu zależności portować wybór i rozszerzyć ślad/granicę dispatchera; nie zastępować nieznanych warunków atrapami.
+
+`006C6A30` ma 2 093 instrukcje, 24 różne cele CALL i dziewięć statycznych
+miejsc RNG. Już wstępne wyjście zużywa dwa losowania i zapisuje wynik — nie
+jest pustą ścieżką. Pełny port pozostaje otwarty.
+[Analiza i kontrakty](functions/corridor-choice.md),
+[raport helpera korytarza](experiments/corridor-result.json).
+
+[Stan zależności i kolejność oracle](functions/choice-dependencies.md).
+Łańcuch `006F9F90 -> 006CBC00 -> 006CD330` ma już pełny oracle i port
+w opisanej domenie, bez ograniczania do wariantu bez RNG: 22 710 faktycznych
+losowań, powtórzenie identyczne, dziesięć wykrytych mutacji. Wybrane słowo
+tabeli kąta jest jawnym wejściem; inicjalizacja tabeli pozostaje poza portem.
+[Kontrakt i wyniki](functions/angle-gate.md). Łańcuch
+`006CB780 -> 006FA1E0 / 006F4650` również jest domknięty:
+[opis i wynik](functions/goal-predicate.md), [raport](experiments/goal-predicate-result.json).
+Próg jest porównany z rzeczywistym f32 oryginału; kody 0/1/2 nie są spłaszczone
+do bool. Wspólne porównanie kąta wydzielono bez zmiany wyników pełnego oracle.
+`006CBAD0` i `006BD5B0` są już porównane z oryginałem:
+[opis](functions/forward-guards.md), [raport](experiments/forward-guards-result.json).
+Doszedł [lookup 006E1CD0](functions/record-lookup.md) z zachowaniem null
+i pierwszego trafienia. Na poziomie bezpośrednich wywołań pozostają większe
+grupy `00713E90`, `00897DC0` i runtime numeryczny `00945FF0`,
+wraz z ich zależnościami i integracją pełnego wyboru. Nie jest to szacunek
+trzech małych zadań ani zamknięty graf.
+
+
+`006BCE80` jest już domknięta dla rzeczywistych flag 0 tego callera:
+[opis i domena](functions/neighbor-choice.md), [raport](experiments/neighbor-choice-result.json).
+1 801 remisów i 81 wejść ze zmianą wybranej komórki między PC są porównane
+z oryginałem, razem z pełnymi ocenami f80 i losowaniami. Powtórzenie identyczne,
+14 mutacji wykrytych. Nie rozszerza to pokrycia na inne flagi ani na live.
+
+## Aktualne TODO sesji — kontynuacja za `007110BB`
+
+- [x] Domknąć analizę `006CE310` i `006BCBD0`, w tym rzeczywiste argumenty rejestrowe, signedness, aliasy wyjść, listę kandydatów, stałe x87 i dalsze zależności.
+- [x] Wybrać kolejną jawną granicę dispatchera dochodzącą do zapisu `player+29`; rozdzielić wariant trybu 4 i pozostałe ścieżki, ustalić komplet wejść/wyjść bez skracania trudnych gałęzi.
+- [x] Przygotować powtarzalne oryginalne oracle zależności i wybranej granicy, z faktycznymi wywołaniami RNG oraz zmianami pamięci; bez atrap brakujących funkcji.
+- [x] Rozszerzyć wersjonowany ślad o nowe pola/listy, argumenty i wyniki RNG oraz zapisy; zachować v1/v2 i wykrywanie pierwszej różnicy/brakujących danych.
+- [x] Portować domknięte zależności i krok w Odin, porównać z oryginałem i utrzymać regresję geometrii oraz decyzji cache.
+- [ ] Przechwycić zwykłe wywołania w ponownie przygotowanym izolowanym meczu (poprzedni proces Arsenal–Bolton już nie działa), odtworzyć komplet wejść/wyjść i oddzielić pokrycie live od syntetycznego.
+
+Poprzednia seria została zapisana w commicie `c31ed07`. Nowa analiza wskazuje
+zapis słowa `player+29` za obliczeniem zależnym od `006BCBD0`, odległości i
+warunkowego RNG. `006CE310` dostarcza pięć bajtów pomocniczych; jej wynik sam
+nie jest wykonaniem akcji. [Eksport](functions/decision-continuation-static.json).
+
+Bieżący wynik: `006CE310` ma już pełny oracle i port: 262 144 przypadki,
+1 572 864 porównań bajtowych, 0 różnic, identyczne powtórzenie i wykryte
+mutacje wszystkich sześciu wyjść. [Opis](functions/score-context.md),
+[raport](experiments/score-context-result.json). To gotowa zależność; wynik całej granicy podano poniżej.
+
+`006BCBD0` ma już oracle wykonujący oryginalną listę i kopiowanie rekordów
+na prawdziwej prywatnej stercie Win32 (jawny tryb CRT 0, udane alokacje).
+Port: 1 536 przypadków, 4 608 porównań skalarnych i 2 055 168 bajtów
+rekordów wyjściowych z paddingiem, 0 różnic. Osobno 3 146 112 kombinacji
+arytmetyki x87, 0 różnic. Powtórzenia identyczne; siedem mutacji wykrywanych.
+45 wejść helpera i 6 320 par numerycznych zależy od PC — port nie używa
+naiwnego hostowego float64. [Opis i domena](functions/pressure.md),
+[raport](experiments/pressure-result.json). Brak pomiaru live tej funkcji.
+
+Punkty 1–2 zamknięte dla opisanej domeny udanej alokacji: wybrano wejście
+`007110BB` i dwa wyjścia przed `007111F9` / `00711339` (tryb 4 wychodzi
+wcześniej bez zapisu +29). Nie pomijamy trudnych gałęzi pozostałych trybów.
+Punkty 3–5 również zamknięte w opisanej domenie syntetycznej. Oryginalna
+pełna granica i port Odin: 3 072 przypadki, 0 różnic, identyczne powtórzenie,
+13 wykrytych mutacji; 1 245 rzeczywistych wywołań RNG, w tym 474 rekurencyjne.
+Porównano pełne ramki, surowy wynik pressure, słowo +29, cache/BL, listy
+z kopiami rekordów oraz argumenty, wyniki i stany wszystkich losowań.
+126 wejść zależy od precyzji x87. Tryb 4: 294 wcześniejsze wyjścia bez zapisu.
+[Raport kroku](experiments/decision-step-result.json).
+
+Ślad v3: 144 zgodne rekordy, identyczne powtórzenie, wykrywane mutacje
+wartości i brakujące dane, sprawdzona pierwsza różnica oraz kody CLI.
+Zachowano v1/v2; regresja geometrii, cache, score i pressure bez różnic.
+[Kontrakt v3](structures/decision-step-trace-v3.md),
+[raport śladu](experiments/decision-step-trace-result.json).
+**Pozostał punkt 6: przechwyt i replay tej granicy w działającym meczu.**
+Dotychczasowy live dotyczy poprzedniej granicy cache.
+
+Przygotowano tracer nowej granicy z siedmioma punktami i parowaniem
+zagnieżdżonego RNG. Kontrolowany proces wykonujący oryginalny kod:
+64 pełne pary zgodne z niezależnym oracle i dwoma replayami Odin; 34 losowania,
+14 rekurencyjnych, 66 dopisanych kopii rekordów, 7 wcześniejszych wyjść trybu 4.
+[Raport testu przechwytu](experiments/decision-tracer-self-result.json),
+[instrukcja i ograniczenia](structures/decision-step-acquisition.md).
+Poprzednia pauza nie przetrwała zakończenia procesu. Nowa izolowana kopia działa,
+ale narzędzie UI nie powiązało okna Wine; nie potwierdzono zwykłej fazy meczu
+ani nie uzbrojono przechwytu decyzji. Punkt 6 pozostaje otwarty.
+[Kontrakt i zależności](functions/decision-continuation.md).
+
+## Zamknięte TODO poprzedniej serii
 
 - [x] Zbadać `006CE110` i `006CE310` oraz potrzebne wcześniejsze warunki `006CB700`/`006CB780`: eksport instrukcji, rzeczywiste wejścia/wyjścia, odczyty/zapisy, wywołania PRNG i graf dalszych zależności. Zacząć od kontynuacji dispatchera za `00711096`.
 - [x] Wybrać najmniejsze rozszerzenie gotowego podkroku dochodzące do konkretnej decyzji i jej skutku. Ustalić jawne granice, warunki wejścia, używane pola i wszystkie wyjścia; oddzielić przygotowanie parametrów zdarzenia od faktycznego zapisu jego skutków. Nie zgadywać znaczenia gałęzi na podstawie nazw.
@@ -1478,3 +1585,7 @@ slotami;nie ma dowodu całej symulacji meczu. Precyzja i update to jawne
 warianty testu,nie zmierzone argumenty wejściowe działającego oryginału.
 Pozostały pomiar x87 i kolejność PRNG w żywym meczu. TODO przypomniano
 po trzecim punkcie;licznik0/3.
+
+Test podłączenia/odłączenia do nowej izolowanej kopii (bez uzbrajania):
+0 przechwyconych wywołań, poprawne odłączenie, siedem instrukcji bez zmian
+i ta sama tożsamość procesu. [Raport](experiments/decision-idle-smoke-result.json).

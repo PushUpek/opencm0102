@@ -1,0 +1,76 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "Remaining direct dependency frontier; not a closed transitive graph.",
+  "pow_stub_assembly": {
+    "items": [
+      {
+        "address": "00945ff0",
+        "bytes": "83ec10",
+        "instruction": "SUB ESP,0x10",
+        "comment": null
+      },
+      {
+        "address": "00945ff3",
+        "bytes": "d9c9",
+        "instruction": "FXCH",
+        "comment": null
+      },
+      {
+        "address": "00945ff5",
+        "bytes": "dd1c24",
+        "instruction": "FSTP double ptr [ESP]",
+        "comment": null
+      },
+      {
+        "address": "00945ff8",
+        "bytes": "dd542408",
+        "instruction": "FST double ptr [ESP + 0x8]",
+        "comment": null
+      },
+      {
+        "address": "00945ffc",
+        "bytes": "8b44240c",
+        "instruction": "MOV EAX,dword ptr [ESP + 0xc]",
+        "comment": null
+      },
+      {
+        "address": "00946000",
+        "bytes": "e80d000000",
+        "instruction": "CALL 0x00946012",
+        "comment": null
+      },
+      {
+        "address": "00946005",
+        "bytes": "83c410",
+        "instruction": "ADD ESP,0x10",
+        "comment": null
+      },
+      {
+        "address": "00946008",
+        "bytes": "c3",
+        "instruction": "RET",
+        "comment": null
+      }
+    ],
+    "offset": 0,
+    "limit": 2000,
+    "total": 8,
+    "has_more": false
+  },
+  "pow_body_decompilation": {
+    "function": {
+      "name": "FUN_00946012",
+      "address": "00946012"
+    },
+    "code": "\nundefined4 FUN_00946012(int param_1,uint param_2,int param_3,uint param_4)\n\n{\n  uint in_EAX;\n  uint uVar1;\n  undefined4 uVar2;\n  byte extraout_CL;\n  char extraout_CL_00;\n  uint extraout_ECX;\n  int extraout_ECX_00;\n  int iVar3;\n  int extraout_ECX_01;\n  bool bVar4;\n  short in_FPUControlWord;\n  float10 extraout_ST0;\n  float10 fVar5;\n  float10 extraout_ST1;\n  float10 extraout_ST1_00;\n  float10 extraout_ST1_01;\n  float10 fVar6;\n  unkbyte10 in_ST7;\n  undefined1 local_78 [20];\n  undefined4 uStack_64;\n  undefined1 auStack_e [10];\n  short local_4;\n  undefined2 uStack_2;\n  \n  _local_4 = CONCAT22((short)(in_EAX >> 0x10),in_FPUControlWord);\n  uVar1 = in_EAX;\n  if (in_FPUControlWord != 0x27f) {\n    auStack_e._6_4_ = 0x946026;\n    in_EAX = FUN_0094bbe5();\n    uVar1 = extraout_ECX;\n  }\n  bVar4 = (uVar1 & 0x7ff00000) == 0x7ff00000;\n  if (bVar4) {\n    if ((in_EAX & 0xfffff) == 0 && param_3 == 0) {\n      auStack_e._6_4_ = 0x9460ef;\n      fVar5 = (float10)__fload_withFB();\n      iVar3 = extraout_ECX_01;\n      fVar6 = extraout_ST1_01;\n      goto LAB_009460ef;\n    }\n    auStack_e._6_4_ = 0x9460b2;\n    fVar5 = (float10)__fload_withFB();\n    if ((param_4 & 0x80000) == 0) {\n      iVar3 = extraout_ECX_00 + 1;\n      fVar6 = extraout_ST1_00;\n      goto LAB_009460ef;\n    }\nLAB_009460bc:\n    uVar2 = 1;\n  }\n  else {\n    auStack_e._6_4_ = 0x946041;\n    uVar1 = __fload_withFB();\n    if (!bVar4) {\n      if (((uVar1 & 0x7ff00000) != 0) || ((param_2 & 0xfffff) != 0 || param_1 != 0)) {\n        fVar5 = extraout_ST0;\n        if ((param_2 & 0x80000000) != 0) {\n          auStack_e._6_4_ = 0x9461c7;\n          fVar5 = (float10)FUN_009461e5();\n          fVar5 = -fVar5;\n          if (extraout_CL_00 == '\\0') {\n            uVar2 = 1;\n            goto LAB_0094608a;\n          }\n        }\n        log2(fVar5);\n        auStack_e._6_4_ = 0x946066;\n        uVar2 = FUN_0094bbd0();\n        if (DAT_00de2f84 != 0) {\n          return uVar2;\n        }\n        uVar2 = FUN_0094bcb9();\n        return uVar2;\n      }\n      if ((param_4 & 0x7ff00000) == 0) {\n        if ((param_4 & 0xfffff) != 0 || param_3 != 0) {\n          uVar2 = FUN_0094bc6e();\n          return uVar2;\n        }\n        uVar2 = FUN_0094bc6e();\n        return uVar2;\n      }\n      auStack_e._6_4_ = 0x94616d;\n      uVar2 = FUN_009461e5();\n      if ((param_4 & 0x80000000) == 0) {\n        if ((param_2._3_1_ >> 7 & extraout_CL) == 0) {\n          return uVar2;\n        }\n        uVar2 = FUN_0094bc6e();\n        return uVar2;\n      }\n      uVar2 = 2;\n      goto LAB_0094608a;\n    }\n    iVar3 = 0;\n    fVar5 = extraout_ST0;\n    fVar6 = extraout_ST1;\nLAB_009460ef:\n    if (((param_2 & 0x7ff00000) == 0x7ff00000) && ((param_2 & 0xfffff) != 0 || param_1 != 0)) {\n      if ((param_2 & 0x80000) != 0) goto LAB_009460bc;\n    }\n    else if (iVar3 == 0) {\n      uStack_64 = 0x94611d;\n      auStack_e = (undefined1  [10])in_ST7;\n      iVar3 = FUN_0094bd5c((double)fVar5,(double)fVar6,local_78);\n      if (iVar3 == 0) {\n        return 0;\n      }\n      uVar2 = 1;\n      goto LAB_0094608a;\n    }\n    uVar2 = 7;\n  }\nLAB_0094608a:\n  if (DAT_00de2f84 != 0) {\n    return uVar2;\n  }\n  auStack_e._6_4_ = 0x9460a7;\n  uVar2 = FUN_0094bb70();\n  return uVar2;\n}\n\n",
+    "truncated": false
+  },
+  "record_index_decompilation": {
+    "function": {
+      "name": "FUN_008982b0",
+      "address": "008982b0"
+    },
+    "code": "\nint FUN_008982b0(int *param_1,int param_2)\n\n{\n  int *piVar1;\n  int iVar2;\n  undefined1 *puVar3;\n  undefined1 *puVar4;\n  undefined4 uVar5;\n  undefined1 local_200 [256];\n  undefined1 local_100 [256];\n  \n  iVar2 = FUN_00600a50(param_1,1,1,0,0);\n  if ((iVar2 != 0) && (param_2 != 0)) {\n    iVar2 = FUN_005409b0(param_1);\n    if (iVar2 != 0) {\n      return -1;\n    }\n    piVar1 = *(int **)((int)param_1 + 0xcf);\n    if (piVar1 == (int *)0x0) {\n      FUN_00944cff(s_E__dev_CM3_cm3_00_01_cm3_code_ta_00a8b908,0,0,local_100,local_200);\n      puVar4 = local_200;\n      puVar3 = local_100;\n      uVar5 = 0x742;\n    }\n    else {\n      iVar2 = FUN_0053b900(param_1);\n      if (iVar2 == 0) {\n        iVar2 = (DAT_00ae2364 - *piVar1) + -1;\n      }\n      else {\n        iVar2 = (DAT_00ae2364 - *piVar1) + 0xf;\n      }\n      iVar2 = iVar2 + DAT_00ae235c;\n      if ((-1 < iVar2) && (iVar2 < DAT_00ae235c + 0x20)) {\n        return iVar2;\n      }\n      FUN_00944cff(s_E__dev_CM3_cm3_00_01_cm3_code_ta_00a8b908,0,0,local_200,local_100);\n      puVar4 = local_100;\n      puVar3 = local_200;\n      uVar5 = 0x755;\n    }\n    uVar5 = FUN_0090d130(puVar3,puVar4,uVar5);\n    FUN_00944c9f(&DAT_00ae24d0,s_v_s__s__s__d_009870e8,uVar5);\n    FUN_005e8290(s_Error_009870e0,&DAT_00ae24d0,0);\n    DAT_00b67a34 = 0;\n  }\n  return *param_1;\n}\n\n",
+    "truncated": false
+  }
+}

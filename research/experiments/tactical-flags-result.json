@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-16T17:22:05.459480+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "007163C0",
+    "005B5270"
+  ],
+  "cases": 16384,
+  "comparisons_u32": 32768,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "both_return_halves": true,
+  "player_match_bytes_preserved": true,
+  "signed_slots": [
+    -128,
+    127
+  ],
+  "sides": [
+    0,
+    1
+  ],
+  "fixture_patterns": 32,
+  "mutations_detected": {
+    "EAX": true,
+    "EDX": true,
+    "signed_slot": true,
+    "side": true
+  },
+  "corpus_sha256": "337073da4111751ba96c41bb41080f71c9d713b2f3103a586b650bd44c1f8328",
+  "sources_sha256": {
+    "src/sim/geometry/tactical_flags.odin": "43bf5fca64bd182e24ded2cb5d00e8e6c3812320920a659a988e147e955dc561",
+    "tools/check_tactical_flags/main.odin": "bed18ea3e7b3ce08b5b86e123f3adc02abf8401fc8d40a55a2df87ea331e4979",
+    "tools/penalty_oracle/tactical_flags.c": "b3e0b6717d99856618b8ca0c4859f1ee691654b06c23ca2c1a3b5cc0f11c0893",
+    "tools/penalty_oracle/run_tactical_flags.py": "1d0889186293669961e78169446cdc53b3b1da322608b22a7b01186413fe42d3",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "limitations": [
+    "Normalized 256-entry rows map original signed-slot addresses, including offsets before the active slot table.",
+    "No meaning assigned to flag bits.",
+    "No full candidate-choice or live equality.",
+    "Shared loader patches an unused penalty fragment."
+  ]
+}

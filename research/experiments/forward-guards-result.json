@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-16T17:53:31.607333+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": [
+    "006CBAD0",
+    "006BD5B0"
+  ],
+  "original_dependencies": [
+    "00714D30",
+    "00717410",
+    "006C38C0"
+  ],
+  "cases": 55296,
+  "comparisons": 110592,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "neighbor_true": 42944,
+  "roster_clear_true": 24192,
+  "control_word_samples": {
+    "24": 18432,
+    "53": 18432,
+    "64": 18432
+  },
+  "mode_samples": {
+    "0": 13824,
+    "1": 13824,
+    "2": 13824,
+    "255": 13824
+  },
+  "mutations_detected": {
+    "neighbor": true,
+    "roster_clear": true,
+    "sole_open_neighbor": true,
+    "current_cell": true,
+    "mode_bypass": true,
+    "signed_slot": true,
+    "tactical_word": true,
+    "null_match": true,
+    "same_column": true,
+    "strict_forward_y": true
+  },
+  "whole_match_tactics_unchanged": true,
+  "rng_globals_unchanged": true,
+  "x87_cw_top_preserved": true,
+  "corpus_sha256": "ed9bff0e576c07475e33d84d22a985ef52becbecdbc0f35bd9271690965c3c6a",
+  "sources_sha256": {
+    "src/sim/geometry/forward_guards.odin": "564666d50bf6b1a427166a6e713b3be3855f11b5e4caa3bf361451a2028fa720",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "tools/check_forward_guards/main.odin": "f96f4f54417182cb633c6d34c37193e41f4933df0fddabf330cb54a622c8a7f5",
+    "tools/penalty_oracle/forward_guards.c": "ae1df15f70ff9477c42ce3165cc01a34f0f2abbe7e456da1243078e41a803a6b",
+    "tools/penalty_oracle/run_forward_guards.py": "bb83aafc96f88ca0550932cbc3f4a098472a0b834dbfd012dbcad5593679552b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/choice-dependencies-static.json": "40f5c1c5ccdf98ab29265477ee1e1e0b97d9485c53a2f9a7751c3f2d2cc04dbe"
+  },
+  "limitations": [
+    "Subject pitch coordinates and side 0/1; scanned candidates retain arbitrary signed-byte coordinates.",
+    "Match identity is null/current match; other match pointers outside domain.",
+    "All occupancy masks for available forward neighbors; nonzero byte values remain occupied.",
+    "Control words rotate per fixture; these functions execute no x87 or RNG instructions.",
+    "No full 006C6A30 or live-match equality."
+  ]
+}

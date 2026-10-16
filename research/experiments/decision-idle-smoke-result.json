@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-16T16:48:34.526096+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "pid": 204,
+  "unarmed": true,
+  "captured_calls": 0,
+  "error": 0,
+  "seven_instruction_sites_unchanged": true,
+  "same_isolated_process_after_detach": true,
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "measured_sources_sha256": {
+    "tools/runtime_probe/trace_decision.c": "5917f3ef559234998fd9fa388887f43fa25cbeec01394c7e358ded5c57c6ccfc",
+    "tools/runtime_probe/run_decision_trace.py": "3d3b84471cf72cec5b30dca023773d8609a33eb68125716e3838e7722be13194",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/penalty_oracle/decision_step.c": "9080ab5b431029e2d60c94380027ec1bfeaae842224760b48f8d0c091c2ec272",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/pressure_relocations.inc": "3098b4fe841c39269ef09fe0d69169289bb79bfb52ae46eb52b9a1929e874c5b"
+  },
+  "limitations": [
+    "Attach/detach smoke test only; no ordinary match verified and no decision measured.",
+    "Never armed, so instruction bytes were checked unchanged rather than restored after patching."
+  ]
+}

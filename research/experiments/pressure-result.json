@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-16T15:59:37.491007+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x006BCBD0",
+  "original_cases": 1536,
+  "scalar_comparisons": 4608,
+  "payload_byte_comparisons": 2055168,
+  "mismatches": 0,
+  "numeric_cases": 3146112,
+  "numeric_mismatches": 0,
+  "repeat_identical": true,
+  "mutations_detected": {
+    "count": true,
+    "sum": true,
+    "list_count": true,
+    "payload": true,
+    "numeric": true,
+    "appended_payload": true,
+    "append_order": true
+  },
+  "precision_sensitive_helper_inputs": 45,
+  "precision_sensitive_numeric_inputs": 6320,
+  "original_logs": {
+    "pressure": "pressure original cases=1536 appended=843",
+    "pressure_numeric": "pressure numeric cases=3146112"
+  },
+  "odin_results": {
+    "pressure": "cases=1536 scalar_comparisons=4608 payload_bytes=2055168 mismatches=0 copied_payloads=1020",
+    "pressure_numeric": "numeric_cases=3146112 mismatches=0 rejected=5"
+  },
+  "heap_mode": 0,
+  "allocations": "original CRT/operator new/list constructor, real Win32 HeapAlloc on a private heap",
+  "normalized_match_and_link_pointers": true,
+  "match_tactics_rng_unchanged": true,
+  "x87_top_and_control_preserved": true,
+  "fixture_case_count_per_precision": 512,
+  "fixture_seed": 7064528,
+  "record_bytes": 7013,
+  "corpus_sha256": {
+    "pressure": "74cc23b5707746b2879369f7434e8dd08ae21b0d451b263b88b2bcadb0387868",
+    "pressure_numeric": "45601bcde7275ecf508dec26e2a50986a735070ed04147a00b6409f6ab16e494"
+  },
+  "sources_sha256": {
+    "tools/penalty_oracle/pressure.c": "2d99fff99f363b134cd7f7f8e09cd8f3d4cc7ff5f7fd7e3ed1bed543c5d98ec0",
+    "tools/penalty_oracle/pressure_numeric.c": "6e81bd7ec426203976d02be06ad0f6514c292c6f71bfe24af89341d1ac3bcd12",
+    "tools/penalty_oracle/pressure_relocations.inc": "3098b4fe841c39269ef09fe0d69169289bb79bfb52ae46eb52b9a1929e874c5b",
+    "tools/penalty_oracle/run_pressure.py": "2f5c2083f6c6aa0be94244762c7591595cca76c1e8a180c78a885308d329a0a5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_pressure/main.odin": "5f1d7abb0fe80b528f70ebf129e66662c486e6a3ed336e7dc3bf4a83257a877c",
+    "tools/check_pressure_numeric/main.odin": "7abdd264ca33e25a6842cafbaf772c5572872bf86be4f3c8a84a8d37a18001d8",
+    "src/sim/geometry/pressure.odin": "0a18aa3a935e375a469ea905fdc2416df8da2236becd0cb36b839f87672493fa",
+    "src/sim/numeric/truncated_ratio.odin": "3ba0782efc85379adb0bfc0602024c488ce02e4a8a879a14cc8a0dc650f78cd9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "research/functions/pressure-closure-static.json": "b7bf2b4f61ba1478e00e029c1bf91cc607cc53fc5fb7ba240a7c1f84bbf9d3e8"
+  },
+  "limitations": [
+    "Synthetic oracle, not live capture or extended player+29 dispatcher port",
+    "Original successful allocation path in explicitly selected CRT heap mode 0; no OOM/new-handler/other-heap-mode equality claim",
+    "Original list node links, sizes, order and all payload bytes checked; native fixture existing list lengths 0/1, repeated identities and permuted cell order",
+    "Odin returns logical append payloads; machine heap-pointer identity is excluded",
+    "Numeric closure exhaustive for integer -4096..4096, divisor 1..128, PC24/53/64, round-nearest arithmetic then truncation",
+    "Normalized input roster supports 40 identities; native fixtures use twelve and cell length <=11, signed nonpositive counts",
+    "Eight absolute operands relocated; HeapAlloc IAT bound to actual Win32 function, private heap handle and mode globals initialized explicitly",
+    "Shared loader patches an unused penalty fragment; no original game file changes"
+  ]
+}

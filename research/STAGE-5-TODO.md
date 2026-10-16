@@ -48,6 +48,79 @@ część ma już gotowe zależności. Nie jest to szacunek dziesięciu sesji, li
 funkcji ani czasu. Rozmiar głównego dispatchera i graf jego zależności nadal
 wymagają rozpoznania, więc wiarygodny termin lub procent nie są obecnie znane.
 
+Następna seria jest rozpoczęta: `006CE310` ma oryginalny oracle i port Odin
+(262 144 przypadki, 1 572 864 porównań, 0 różnic, powtórzenie i sześć mutacji).
+To dodatkowa zależność M4. Analiza
+`006BCBD0` ma już oracle/port w domenie udanej alokacji na prywatnej
+stercie Win32 (jawny tryb CRT 0): 1 536 przypadków helpera, zgodne skalary
+i pełne kopie rekordów. Arytmetyka x87: 3 146 112 kombinacji, 0 różnic.
+Cały krok `007110BB` do wyjść przed `007111F9` / `00711339` ma już oracle
+i port: 3 072 zgodne przypadki, identyczne powtórzenie, 1 245 rzeczywistych
+wywołań RNG (474 rekurencyjne), 13 wykrywanych mutacji. Ślad v3 obejmuje
+pełną ramkę, listy i stan losowań: 144 zgodne rekordy, zachowana obsługa
+v1/v2 i regresja wcześniejszych fragmentów. Tryb 4 wychodzi wcześniej bez
+zapisu +29; pozostałe ścieżki obejmują zapis obliczonego słowa.
+To częściowy postęp M1/M4, nadal bez pełnej akcji czy zamknięcia kamienia.
+**Przechwyt i replay nowej granicy w meczu pozostają otwarte.**
+Gotowy tracer przeszedł kontrolowany test na oryginalnym kodzie: 64 pary,
+34 losowania (14 rekurencyjnych), 66 dopisanych kopii, 0 różnic względem
+oracle i replay Odin. To przygotowanie narzędzia M1, bez nowego pokrycia live.
+Poprzedni proces meczu zakończył się; ponownie uruchomiona izolowana kopia
+wymaga przygotowania fazy meczu (obecnie narzędzie UI nie wiąże okna Wine).
+[Przechwyt i ograniczenia](structures/decision-step-acquisition.md).
+[Bieżąca analiza](functions/decision-continuation.md),
+[format v3](structures/decision-step-trace-v3.md),
+[raport kroku](experiments/decision-step-result.json).
+
+Dalsza zależność M4 `006CC070` (korytarz komórek, rzeczywisty tryb 2
+`006CD3D0`) ma pełny oracle i port: 839 808 przypadków, 0 różnic,
+identyczne powtórzenie, pięć wykrywanych mutacji. To kolejny mały helper;
+`006C6A30` z 24 bezpośrednimi zależnościami i dziewięcioma miejscami RNG
+pozostaje do domknięcia. Nie zamyka to M4 ani otwartego pomiaru live.
+[Analiza](functions/corridor-choice.md), [raport](experiments/corridor-result.json).
+
+Dodatkowo domknięto pięć predykatów pozycji (459 008 porównań, 0 różnic)
+i lookup 64-bitowych flag `007163C0 -> 005B5270` (16 384 przypadki,
+32 768 porównań dword, 0 różnic). Odtwarzane są obie części EDX:EAX,
+nie tylko wynik pokazany przez dekompilator. Porty relacji zostają użyte
+ponownie; pełny graf i oracle `006C6A30` nadal otwarte.
+[Stan zależności](functions/choice-dependencies.md).
+
+Domknięto również `006CBC00 -> 006CD330 mode 2` (839 808 zgodnych
+przypadków) oraz pełną `006F9F90` w jawnej domenie wejść: 98 304 przypadki,
+0 różnic, 22 710 rzeczywistych losowań i 283 wejścia zależne od PC.
+Port zachowuje próg x87, signed licznik i warunkowo niezmieniany wynik bajtowy.
+Wybrane słowo tabeli kąta jest przechwytywanym wejściem; nie odtworzono jej
+inicjalizacji ani całego wyboru kandydata. [Analiza](functions/angle-gate.md).
+To kolejne zależności M4, bez zamknięcia M4 ani pomiaru live.
+
+Łańcuch `006CB780 -> 006FA1E0 / 006F4650` ma już oryginalny oracle i port:
+98 304 konfiguracje, 294 912 wyników i 196 608 porównań rzeczywistego progu/tagu,
+0 różnic; powtórzenie identyczne, siedem mutacji wykrytych. Zachowano AL=0/1/2,
+ścisłe/nieścisłe nierówności i pełne słowo taktyczne. Regresja całej bramki kąta
+przeszła po wydzieleniu współdzielonego porównania.
+[Analiza](functions/goal-predicate.md). Pełny wybór i live nadal otwarte.
+
+Kolejne gotowe zależności M4: `006CBAD0`/`006BD5B0` (55 296 konfiguracji,
+110 592 porównania, 0 różnic) i `006E1CD0` (20 480 przypadków, 0 różnic).
+Zachowano dokładną kolumnę/kierunek, zero zamiast dodatniości licznika,
+pełne słowo taktyczne oraz tożsamość null w lookupie. Powtórzenia identyczne,
+mutacje wykrywane. [Predykaty](functions/forward-guards.md),
+[lookup](functions/record-lookup.md). Duże zależności, pełny caller i live
+pozostają otwarte.
+
+Domknięto również `00713E90` i jego lookup kąta: 196 608 przypadków,
+0 różnic dla zwrotu, zapisu short i obserwowanego progu/delty;
+17 552 wejścia rozróżniają precyzje x87. [Kontrakt](functions/action-direction.md).
+To nadal zależność M4, bez zamknięcia pełnego wyboru lub live.
+
+Większy helper `006BCE80` ma już pełny oracle i port dla literalnych flag 0
+używanych przez `006C6A30`: 12 288 przypadków, 0 różnic, 8 256 rzeczywistych
+losowań i 80 538 porównanych ocen f80. 81 wejść zmienia wybraną komórkę
+w zależności od PC; port zachowuje te różnice, remisy i zapis best jako f32.
+Powtórzenie identyczne, 14 mutacji wykrytych. [Analiza](functions/neighbor-choice.md).
+To dalsza zależność M4; pełny caller i live pozostają otwarte.
+
 ## Kamienie milowe i warunki odbioru
 
 ### M1. Powtarzalny scenariusz i porównywarka śladu
