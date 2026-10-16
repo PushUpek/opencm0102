@@ -4,17 +4,42 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 ## Aktualne TODO sesji
 
-- [ ] Ustalić jawny kontrakt API Odin dla `006C3010`: badany zawodnik, 20 kandydatów danej strony, słowo taktyczne i cel. Zachować signed-byte filtering, porównania float32 oraz regułę remisu dla słowa równego 1; opisać odrzucanie wejść spoza domeny osobno od zachowania oryginału.
-- [ ] Zaimplementować predykat `006C3010` w Odin, wykorzystując gotowy lookup `006F09B0`; bez PRNG i modyfikowania stanu meczu. Nie przypisywać znaczenia słowu taktycznemu 1 bez dodatkowego dowodu.
-- [ ] Porównać port z 839 808 zapisanymi wynikami oryginału: wszystkie 12 scenariuszy, obie strony, PC24/53/64; sprawdzić wykrycie mutacji wyniku i granice domeny API. Każdą różnicę wyjaśnić przed rozszerzeniem zakresu.
-- [ ] Przechwycić rzeczywiste wywołania `006C3010` podczas zwykłej gry: adres wywołania, pełne używane wejścia, x87 i wynik AL; odtworzyć je w Odin. Obecny mecz jest na ekranie karnych — do tego pomiaru najpierw przygotować i zweryfikować izolowany kontekst zwykłej gry. Raportować tylko faktycznie zaobserwowane gałęzie.
-- [ ] Zbadać następnego małego odbiorcę geometrii `006C3950`: instrukcje, zależności, filtrowanie kandydatów i wartości szczególne; przygotować przypadki oryginału przed decyzją o porcie. Uzupełnić mapę połączeń z dispatcherem na podstawie zweryfikowanych odwołań.
+- [ ] Port `006C3950` do Odin: jawne wejścia 20 kandydatów, słowa taktyczne, cel i include-busy; zachować filtr bitu 0, float32 oraz wyniki szczególne 0/5000. [Analiza](functions/minimum-distance.md).
+- [ ] Porównać port `006C3950` z 2 519 424 wynikami oryginału; sprawdzić mutację wyniku, granice domeny i pomijane ścieżki odczytu. Nie zaliczać odrzuceń API jako wyników oryginału.
+- [ ] Przechwycić ograniczoną serię rzeczywistych wywołań `006C3950`, z pełnymi używanymi wejściami, x87 i bitem wyniku float32; odtworzyć w Odin. Osobno raportować zaobserwowanych callerów i warunki.
+- [ ] Wybrać jedną konkretną ścieżkę wywołującą gotowe helpery w `007109F0` lub `006F09F0`; wyeksportować instrukcje, graf brakujących zależności, odczyty/zapisy i miejsca PRNG. Ustalić granice pojedynczego kroku akcji bez zgadywania jego znaczenia.
+- [ ] Przygotować wersjonowany format i porównywarkę śladu tego kroku: wejście, kolejność RNG, zmiany stanu, wynik, pierwsza rozbieżność. Potwierdzić powtarzalność oryginału i wykrywanie mutacji; brakujące dane jawnie odrzucać.
+- [ ] Zaimplementować wybrany ograniczony krok po domknięciu jego zależności i porównać oryginał/Odin na zapisanych wejściach. Zamknąć serię raportem wskazującym pozostałe zależności do dłuższego przebiegu meczu.
+
+Ta seria realizuje fragmenty M1/M4/M5; **nie zamyka całego punktu 5 planu**.
+Pełna lista pozostałych prac i warunki odbioru: [TODO etapu 5](STAGE-5-TODO.md).
+Stan na 2026-10-16: brak własnego pełnego meczu i brak pełnego śladu meczu
+porównanego z oryginałem. Dotychczasowe wyniki dotyczą ograniczonych fragmentów.
+
+## Zamknięta seria: predykat wyboru i następny odbiorca geometrii
+
+- [x] Ustalić jawny kontrakt API Odin dla `006C3010`: badany zawodnik, 20 kandydatów danej strony, słowo taktyczne i cel. Zachować signed-byte filtering, porównania float32 oraz regułę remisu dla słowa równego 1; opisać odrzucanie wejść spoza domeny osobno od zachowania oryginału.
+- [x] Zaimplementować predykat `006C3010` w Odin, wykorzystując gotowy lookup `006F09B0`; bez PRNG i modyfikowania stanu meczu. Nie przypisywać znaczenia słowu taktycznemu 1 bez dodatkowego dowodu.
+- [x] Porównać port z 839 808 zapisanymi wynikami oryginału: wszystkie 12 scenariuszy, obie strony, PC24/53/64; sprawdzić wykrycie mutacji wyniku i granice domeny API. Każdą różnicę wyjaśnić przed rozszerzeniem zakresu.
+- [x] Rzeczywiste wywołania `006C3010`: przygotowano zwykły mecz Blackburn–Arsenal (18.08.2001), 100 wywołań / 0 różnic z Odin, obie strony i cztery adresy powrotu, 200 próbek x87 `027F`, PRNG bez zmian wewnątrz każdego wywołania. Wejścia i wynik potwierdzają 84 bliższych kandydatów, 7 remisów i 9 akceptacji; wszystkie słowa taktyczne = 1. Pięć miejsc instrukcji niezależnie sprawdzone po odłączeniu. [Raport](experiments/selector-live-01-result.json).
+- [x] Zbadać następnego małego odbiorcę geometrii `006C3950`: instrukcje, zależności, filtrowanie kandydatów i wartości szczególne; przygotować przypadki oryginału przed decyzją o porcie. Uzupełnić mapę połączeń z dispatcherem na podstawie zweryfikowanych odwołań.
 
 Kolejność nowej serii: kontrakt → port `006C3010` → pełne porównanie
 syntetyczne → rzeczywiste wywołania → przygotowanie `006C3950`.
 Punkt startowy: [kontrakt i przypadki oryginału](functions/nearest-candidate.md).
 Przy każdym zakończonym punkcie dopisać wynik, zakres i odnośnik do raportu.
 Dogrywka, karne, pełny scheduler i port całego dispatchera nie należą do tej listy.
+
+**Pięć punktów tej serii zakończone w opisanym zakresie.** Następny etap:
+port `006C3950` i porównanie z przygotowanym korpusem; dodatkowe gałęzie live
+`006C3010` (inne słowa taktyczne i akceptacja przy zerowej odległości) pozostają
+bez obserwacji. Aktualny stan izolowanej gry: pauza, minuta 71, ekran Arsenal
+Tactics po czerwonej kartce Henry'ego; tracer odłączony. Ślad selektora dotyczy
+wcześniejszego licznika 4..55 w pierwszej połowie, nie późniejszej karty/pauzy.
+
+Wynik analizy `006C3950`: 63 instrukcje, pięć zweryfikowanych wywołań (w tym dispatcher `007109F0`), filtr bitu 0 słowa taktycznego, wartości 0/5000. Przygotowano 2 519 424 przypadki oryginału / 0 różnic kontraktu, powtórzenie identyczne. [Opis](functions/minimum-distance.md).
+
+Wynik pierwszych trzech punktów: API `Selection_Subject` / 20 kandydatów, port `is_nearest_candidate`, 839 808 porównań / 0 różnic; 1473 odrzucone współrzędne, 4 zaakceptowane pominięte ścieżki, mutacja wykryta. [Raport](experiments/nearest-candidate-port-result.json).
 
 ## Zamknięta seria: geometria, zegar i dokładny replay
 
@@ -30,8 +55,8 @@ wywołania → pierwszy fragment wyboru akcji. Nie zamykamy całego silnika
 na podstawie ukończenia pojedynczej serii. Szczegóły i punkty zaczepienia:
 [mapa przebiegu](functions/inplay-flow.md).
 
-**Ta seria sześciu punktów jest zamknięta w opisanym zakresie.** Aktualny
-stan izolowanej gry: pauza przy 90. minucie, ekran Arsenal Penalty Takers;
+**Ta seria sześciu punktów jest zamknięta w opisanym zakresie.** Stan
+izolowanej gry po tamtej serii: pauza przy 90. minucie, ekran Arsenal Penalty Takers;
 tracery odłączone, instrukcje przywrócone. Nie przeprowadzono serii karnych.
 
 Następny etap do realizacji: port `006C3010` do Odin i porównanie z zapisanymi

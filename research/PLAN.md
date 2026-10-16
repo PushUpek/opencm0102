@@ -74,6 +74,9 @@ Oddzielić zdarzenia symulacji od komentarza, dźwięku i prezentacji. Nie zakł
 
 Rezultat: silnik meczu bez GUI i porównanie śladów z oryginałem. Bramka: zgodność wybranych pełnych meczów na poziomie zdarzeń i zmian stanu; każde pierwsze rozjechanie śladu wyjaśnione przed rozszerzaniem zakresu. Testy statystyczne są uzupełnieniem testów dokładnych.
 
+Stan realizacji i konkretne warunki odbioru: [TODO zamknięcia etapu 5](STAGE-5-TODO.md).
+Krótkie listy kolejnych serii i wyniki: [PROGRESS.md](PROGRESS.md).
+
 ## 6. Aktualizacja dnia i systemy sezonu
 
 Mapować rzeczywistą kolejność aktualizacji. Odtwarzać systemy z jawnymi zależnościami: odpoczynek/kondycja, trening/rozwój, zdrowie, morale, wybór składu i taktyki AI, kalendarz i rozgrywki, kontrakty/transfery/finanse, starzenie/emerytury/generowanie zawodników. Kolejność implementacji dostosować do grafu zależności ujawnionego przez analizę.

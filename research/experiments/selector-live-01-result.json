@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-16T11:32:25.718900+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "calls": 100,
+  "mismatches": 0,
+  "prng_unchanged_inside_every_call": true,
+  "x87_samples": {
+    "639": 200
+  },
+  "callsites": {
+    "0x006BA0C9": 24,
+    "0x006BA0EE": 24,
+    "0x006BA653": 26,
+    "0x006BA678": 26
+  },
+  "inferred_branch_witnesses": {
+    "closer candidate rejects": 84,
+    "scan accepts": 9,
+    "word-1 tie rejects": 7
+  },
+  "tactical_words": {
+    "1": 100
+  },
+  "sides": {
+    "0": 50,
+    "1": 50
+  },
+  "entry_clock_range": [
+    4,
+    55
+  ],
+  "period_boundaries": [
+    495
+  ],
+  "single_bit_mutation_detected": true,
+  "restored_instructions": [
+    {
+      "address": 7090192,
+      "size": 1,
+      "hex": "53",
+      "label": "point_0"
+    },
+    {
+      "address": 7053513,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_1"
+    },
+    {
+      "address": 7053550,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_2"
+    },
+    {
+      "address": 7054931,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_3"
+    },
+    {
+      "address": 7054968,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_4"
+    }
+  ],
+  "artifacts_sha256": {
+    ".jsonl": "291a807e6cebed8ab3cd7e5487ea4aba48d3fdefefcc836582c2bc73af20d59a",
+    ".identity.json": "60c3e1e9b6094c3b96c6fdca9515415f520f8cbd37a71490e0e9a54f41a314e4",
+    ".cleanup.json": "0ccb3010c0a8f112a1edbcd1a30f8a4333d36ba53d9c79527bef25bb51cf4c11",
+    ".cases.json": "39672092a2ee17ce8b95ccd31ba016ecf4ccb5c04b4b0a8cb16148737dd914a8"
+  },
+  "measured_sources_sha256": {
+    "tools/runtime_probe/trace_selector.c": "6952f06e395f391bb185c72a1e09a28bfae3144b0dd84e48b20f04077ec57540",
+    "tools/runtime_probe/run_selector_trace.py": "221674a721ab03eb9aed7c40082bfa4813ec8283f3660b7494a9d0f11a34f4db",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/check_selector_trace.py": "52b552ab719f7c2ea611adf7e00d6a9be4dc7f724d17edbe8ddc4d12c28f7280",
+    "tools/check_live_selector/main.odin": "0089977c8793dad3cb936dd581fc1f2c32be5a5c297b896320e248c5fbd3d0b4",
+    "src/sim/geometry/nearest_candidate.odin": "d227834c70559b6733db78ec128343066dfd03a9fadd5f653c43ef21eb250985",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d"
+  },
+  "gui_evidence_sha256": {
+    "selector-match-ready.png": "8e0ad3aa2a64c546373313c9355d92dc3cef62efb95175f0e83e61e95e6378b5",
+    "selector-observing.png": "3871c7f1ec47f2f012916472bf1ae4532085ab25c001445907871b9ff5ef2c0d",
+    "selector-final-state.png": "43f726cee7173c0ad8532ae4742bc6e5904e92f0a22c472ec962ada754bf9ce5"
+  },
+  "limitations": [
+    "Bounded primary-thread calls; software breakpoints alter timing",
+    "Branch witnesses inferred from captured inputs and observed AL, not internal branch breakpoints",
+    "Tactical-word pointer traversal resolved by original-memory capture; Odin consumes the resulting word",
+    "Only reported callers, words and branches are live evidence; no complete match coverage"
+  ]
+}

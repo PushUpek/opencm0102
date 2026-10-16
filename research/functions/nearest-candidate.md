@@ -45,8 +45,71 @@ identical repeat, no match-buffer writes and unchanged control word.
 Case bytes remain in ignored `build/nearest-candidate-original.bin`; fixture
 generation and output ordering are versioned. These are synthetic original
 cases, not a live selection trace. The shared PE loader additionally patches
-an unused penalty fragment in private memory. A production Odin selection
-predicate and differential test against these case bytes are the next work.
+an unused penalty fragment in private memory. The completed production Odin predicate and differential check are described below.
+
+## Odin API and completed corpus comparison
+
+`Selection_Subject` supplies opaque identity, signed x/y, and the already
+resolved unsigned tactical word. `[20]Selection_Candidate` supplies the
+selected side in original order: opaque identity, signed slot, busy byte and
+signed x/y. `is_nearest_candidate` returns `(nearest, ok)` and uses the existing
+float32 lookup. Identities model pointer equality without dereferencing memory;
+the adapter remains responsible for side selection and tactical-word lookup.
+
+The API rejects coordinates outside x=0..8/y=0..11 only on paths that actually
+read them: subject/target always, eligible candidates until a decision. Negative
+slots, self and busy candidates are skipped; the original zero-distance early
+return also skips candidate geometry. Rejection is an API policy, not claimed
+original behavior on out-of-domain inputs. Candidate slot 11 is not rejected.
+Inputs are values; no state, RNG or pointers are modified.
+
+[Port report](../experiments/nearest-candidate-port-result.json): 839,808 exact
+Boolean comparisons, zero mismatches, 1,473 invalid-coordinate rejections,
+four skipped-invalid-coordinate path checks and a detected output mutation.
+The corpus was generated independently before the port. Original PC24/53/64
+all agree because this predicate compares exact stored float32 lookup values.
+
+```sh
+python3 tools/penalty_oracle/check_nearest_candidate.py
+```
+
+## Bounded live replay
+
+The isolated session advanced through the previous shootout (not traced here)
+to the ordinary Premier Division match Blackburn–Arsenal, 18 August 2001.
+The starting XI excludes injured Bergkamp, replaced by Ljungberg. The tracer
+was attached unarmed at Kick Off, then armed before starting ordinary play.
+
+The capture records entry-resolved subject identity/coordinates/tactical word,
+all twenty ordered candidates' identities/slots/busy bytes/coordinates, target,
+match clock, return address, x87, and entry/exit PRNG. The four immediate
+return sites are allowed explicitly; each dynamic return breakpoint is removed
+at exit, and the next call supplies its own return. A controlled attach fixture
+checks sixteen calls alternating between two return sites, both AL values,
+x87 and successful child completion before live use.
+
+[Live result](../experiments/selector-live-01-result.json): 100 calls match
+Odin, with clock 4..55 and boundary 495. Return sites `006BA0C9` / `006BA0EE`
+have 24 calls each; `006BA653` / `006BA678` have 26 each. Both sides have
+50 calls. All 200 x87 samples are `027F`, with identical PRNG at each call's
+entry/exit. Five instruction bytes were independently checked unchanged after
+detach. Mutating the first captured result is detected by the Odin replay.
+
+All captured tactical words equal 1. Input/output witnesses imply 84 rejecting
+closer candidates, 7 rejecting ties and 9 accepting scans. These classifications
+are inferred from captured inputs and observed AL, not internal branch probes.
+No live coverage is claimed for other tactical words or the zero-distance early
+accept path. This is a bounded primary-thread measurement, with software timing
+effects, not a whole-match replay. Capture resolves the original tactical-word
+pointer traversal; the Odin API receives its final value explicitly.
+
+The game later advanced outside the trace and is paused at minute 71 on the
+Arsenal Tactics screen following Henry's red card. That later event is outside
+the 100-call evidence.
+
+```sh
+python3 tools/runtime_probe/check_selector_trace.py --label selector-live-01 --gui selector-match-ready.png selector-observing.png selector-final-state.png
+```
 
 ```sh
 python3 tools/penalty_oracle/run_nearest_candidate.py

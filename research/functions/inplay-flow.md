@@ -73,9 +73,14 @@ Its 20 instructions and 108 exact table entries have now been checked and
 ported: 34,992 original/Odin comparisons, zero differences. The API restricts
 coordinates to the verified pitch domain; see [pitch-distance.md](pitch-distance.md).
 
-The next bounded production port is the `006C3010` selection predicate called
-directly from `006B98C0`. Its contract, dependencies and 839,808 original cases
-are documented in [nearest-candidate.md](nearest-candidate.md).
+The `006C3010` selection predicate called directly from `006B98C0` is now
+ported with 839,808 original/Odin comparisons and zero mismatches. Its contract,
+dependencies and evidence are documented in [nearest-candidate.md](nearest-candidate.md).
+The next prepared consumer is `006C3950`: dispatcher `007109F0` calls it at
+`00711069`; `006F09F0` calls it at `006F2E06`, `006F3415`, `006F34A2`, and
+`00714D40` at `00715B5E`. It finds a minimum distance with candidate tactical
+low-bit and busy filtering. Its 2,519,424 original cases precede the next port;
+see [minimum-distance.md](minimum-distance.md).
 Two measured period boundaries are in [period-boundaries.md](period-boundaries.md),
 and one full entry-time caller replay is in [entry-caller-replay.md](entry-caller-replay.md).
 

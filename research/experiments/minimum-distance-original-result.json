@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-16T11:20:46.195066+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "0x006C3950",
+  "cases": 2519424,
+  "contract_mismatches": 0,
+  "first_mismatches": [],
+  "repeat_identical": true,
+  "x87_precision": [
+    24,
+    53,
+    64
+  ],
+  "sides": [
+    0,
+    1
+  ],
+  "include_busy_bytes": [
+    0,
+    1,
+    255
+  ],
+  "scenarios": [
+    "no eligible entry",
+    "ordinary distance",
+    "word 1",
+    "word 2",
+    "word 3",
+    "busy entry",
+    "word 256",
+    "word 257",
+    "zero second entry",
+    "last entry",
+    "slot 11",
+    "null player match"
+  ],
+  "special_value_counts": {
+    "0x459c4000": 909792,
+    "0x0": 222912
+  },
+  "output_sha256": "78934d4236c1db12cab4083aa8504bb6f20b1de8409305d2916351c0bbf7e6a6",
+  "order": [
+    "precision",
+    "side",
+    "scenario",
+    "include_busy",
+    "source y/x",
+    "target y/x"
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/minimum_distance.c": "7ec26828e88585e39a9fc93e77f186612980e5d6585e2187d7dec5051dc67cbe",
+    "tools/penalty_oracle/run_minimum_distance.py": "5693e1344edc6caa510fc9dd602f8792f44269e61ea0c9645a44d8cb099ffaad",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/minimum-distance-static.json": "5b3a47b0af16494397a8085ac55846073f83ec7df2c7528bc9bbac70eccbae22"
+  },
+  "limitations": [
+    "Original private PE only; no production Odin port or live invocation claim",
+    "Returns original float32 promoted through ST0; preserved float32 bits compared",
+    "Three absolute operands relocated; original relative calls and filtering execute unchanged",
+    "Shared loader patches an unused penalty fragment in private memory",
+    "No match-buffer writes and unchanged x87 control word checked by native harness"
+  ]
+}

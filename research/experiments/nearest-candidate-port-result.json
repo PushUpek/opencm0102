@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-16T11:18:21.824388+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "comparisons": 839808,
+  "mismatches": 0,
+  "invalid_coordinates_rejected": 1473,
+  "skipped_invalid_coordinate_paths_accepted": 4,
+  "single_bit_mutation_detected": true,
+  "original_report_sha256": "cbb57f4c0daf50a2630e99c86bb1afc9ba22f17c81b67622156c22bcd140bf38",
+  "corpus_sha256": "cf7716db56b2db37e93ffc4b3edba56c2077334d7122bc2d17bd14f987029494",
+  "sources_sha256": {
+    "src/sim/geometry/nearest_candidate.odin": "d227834c70559b6733db78ec128343066dfd03a9fadd5f653c43ef21eb250985",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "tools/check_nearest_candidate/main.odin": "1336e38e0a7dd0808ba0856ba8a4cd76fb345b66440a2ef5f9e14fc3239a9eee",
+    "tools/penalty_oracle/check_nearest_candidate.py": "d46dddc30869176d1cbffe8bbc4e1a7971f003f7bf60484289a2dd9c7eb12e94"
+  },
+  "limitations": [
+    "Original corpus includes PC24/53/64; Odin compares only exact stored float32 distances",
+    "Invalid coordinates exercised only for Odin rejection, not executed in original",
+    "Opaque identities and tactical word are explicit resolved inputs; no pointer traversal in API",
+    "Synthetic cases, not live invocation evidence"
+  ]
+}
