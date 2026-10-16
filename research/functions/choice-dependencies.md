@@ -85,9 +85,9 @@ fixed RNG records do not establish capacity for a 20-player scoring loop.
 | 006E1CD0 | complete first-match token lookup oracle/port; object+23 caller adapter pending |
 | 006BCE80 | complete flags-0 closure oracle/port, real RNG and per-cell f80 scores; see neighbor-choice.md |
 | 00713E90 | complete action/short-output closure in bounded finite domain; see action-direction.md |
-| 00897DC0 | indexed external record lookup plus diagnostics on invalid inputs; pending |
+| 00897DC0 | reached valid-record closure oracle/port, parent walk and availability; diagnostics excluded; see external-lookup.md |
 | 00945640 | known truncation primitive; each caller x87 input sequence must be ported |
-| 00945FF0 | numeric runtime dependency; exact ABI/domain still pending |
+| 00945FF0 | reachable count 0..2 power/×100/ftol oracle and integer-output port complete; see choice-power.md |
 
 ## Newly exposed transitive frontier
 
@@ -113,7 +113,18 @@ The forward guards and record lookup are now compared in [forward-guards.md](for
 and [record-lookup.md](record-lookup.md).
 The flags-0 neighboring score is now compared in [neighbor-choice.md](neighbor-choice.md).
 Action direction is now compared in [action-direction.md](action-direction.md).
-Next work: external record lookup and runtime numeric dependencies.
+The reachable power/×100/ftol block is now compared in [choice-power.md](choice-power.md).
+The external record family is now compared in [external-lookup.md](external-lookup.md).
+Static ESP/CFG, call sites, outputs and constants are now audited in
+[choice-caller-audit.md](choice-caller-audit.md).
+The first complete native invocation corpus now checks baseline/observer equality,
+RNG replay and ftol observations: [acquisition](../structures/choice-caller-acquisition.md).
+All direct RNG/ftol sites now have acquisition coverage. Generated-record
+fixtures and 12,672 actual query replays are included in CCH3.
+The first independent score block now matches 6,270 full-caller checkpoints:
+[choice-initial.md](choice-initial.md).
+Next work: goal/tactical and manager/context score adjustments, then remaining
+arithmetic/proposal generation and full-state domain closure.
 The full choice oracle/port and earlier live measurement remain open.
 
 
@@ -127,11 +138,14 @@ narrow future oracle domains; they do not close a transitive dependency.
   flags modes can be excluded only with this caller-specific contract.
 - `00897DC0` calls `008982B0`. The latter reaches `00600A50`, `005409B0`,
   `0053B900`, external roots AE235C/AE2364 and diagnostic branches. Supplying
-  a fabricated index or null record would skip original decision logic.
+  a fabricated index or null record would skip original decision logic. The
+  reached valid-record closure now executes these helpers in the original oracle;
+  [external-lookup.md](external-lookup.md) states its domain and remaining limits.
 - Before `00945FF0`, `006C76A1` loads integer `3-count`, then `006C76A8`
   loads double **3.0** from 968930. The wrapper does FXCH and serializes
   arguments as `(3-count, 3.0)` before calling `00946012`; it is not safe to
   reverse the operands based on the top-of-stack value or the decompiler.
   The next multiply is double **100.0** from 9688A8, followed by original
-  ftol. Exact runtime results/rounding still need an original oracle before
-  replacing this sequence with integer arithmetic.
+  ftol. The reachable count 0..2 block now has an original oracle: final
+  results 2700/800/100 across PC24/53/64, while PC64 retains a small f80
+  transcendental residue for 3³. See [choice-power.md](choice-power.md).

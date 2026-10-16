@@ -121,6 +121,53 @@ w zależności od PC; port zachowuje te różnice, remisy i zapis best jako f32.
 Powtórzenie identyczne, 14 mutacji wykrytych. [Analiza](functions/neighbor-choice.md).
 To dalsza zależność M4; pełny caller i live pozostają otwarte.
 
+Domknięto osiągalny fragment potęgowania `006C76A1..006C76BD`:
+180 konfiguracji PC24/53/64, flagi CRT, głębokości stosu i sticky precision,
+0 różnic dla końcowego wyniku 2700/800/100. Obejmuje oryginalne
+`00945FF0`, mnożenie przez 100 i `__ftol`; nie jest ogólnym portem pow.
+[Kontrakt](functions/choice-power.md), [raport](experiments/choice-power-result.json).
+Rodzina `00897DC0` została domknięta w domenie opisanej poniżej; pełny wybór i live pozostają otwarte.
+
+Rodzina `00897DC0` ma teraz oracle i port w jawnej domenie poprawnych
+rekordów: 12 288 konfiguracji / 36 864 porównania, 0 różnic. Obejmuje
+wyznaczenie indeksu, rzeczywiste przejścia do rekordów nadrzędnych i oba
+helpery dostępności. [Kontrakt i ograniczenia](functions/external-lookup.md).
+Pełny graf/stany callera `006C6A30`, jego oracle/port oraz live pozostają otwarte.
+
+Statyczny audyt całego `006C6A30` potwierdza bajty 2 093 instrukcji,
+spójny stos przez pełny CFG, 89 CALL do 24 funkcji oraz dokładne wyjścia.
+Pozostały 24 callerowe konwersje `__ftol`, akwizycja całego stanu i zmiennej
+długości śladu RNG, pełny oracle/port oraz live.
+[Kontrakt i kolejna seria](functions/choice-caller-audit.md).
+
+Działa pierwsza akwizycja **kompletnego** wywołania `006C6A30`: 162 przypadki,
+0 różnic bazowy/obserwowany i identyczne powtórzenie, 21 wyborów kandydata.
+Odin odtwarza 1 722 zdarzenia RNG i sprawdza 2 529 konwersji; nie odtwarza
+jeszcze pełnej punktacji ani wyboru. W nowszej serii poniżej domknięto pokrycie miejsc RNG/`ftol`; dodatkowe
+ścieżki, pełny port oraz live pozostają otwarte.
+[Format, wynik i luki](structures/choice-caller-acquisition.md).
+
+Rozszerzona akwizycja ma 492 przypadki i obejmuje wszystkie bezpośrednie
+miejsca RNG oraz wszystkie 24 `__ftol`: 31 800 losowań, 42 609 konwersji,
+0 różnic bazowy/obserwowany. Port końcowej redukcji zgadza się dla 3 969
+propozycji, w tym 522 remisów i do sześciu zmian zwycięzcy w wywołaniu.
+Punkty nadal pochodzą z oryginału; pełny port punktacji/callera i live są otwarte.
+[Format CCH2 i zakres dowodu](structures/choice-caller-acquisition.md).
+
+Pełny caller obejmuje już wygenerowane rekordy: 588 przypadków,
+0 różnic bazowy/obserwowany; 12 672 rzeczywiste zapytania odtworzone przez
+port Odin, w tym 3 654 w nowej serii. Potwierdzono przejścia do rodziców,
+oba helpery dostępności i atrybut właściciela 399/400; 16 mutacji wykrytych.
+[Format CCH3 i domena](structures/choice-caller-acquisition.md). Nadal otwarte:
+pełna domena stanu, samodzielna punktacja w Odin, integracja i live.
+
+Pierwszy blok punktacji `006C6A30` jest już obliczany samodzielnie w Odin:
+najbliższy przeciwnik, taktyka, pozycja i dwie sekwencje x87. Wszystkie
+6 270 punktów kontrolnych w 588 wywołaniach są zgodne. Szerszy oracle:
+62 784 przypadki / 251 136 porównań, 0 różnic; 3 702 zestawy wejść
+dają wynik całkowity zależny od precyzji. [Kontrakt](functions/choice-initial.md).
+Dalsze korekty punktacji, pełny stan, integracja i live nadal pozostają otwarte.
+
 ## Kamienie milowe i warunki odbioru
 
 ### M1. Powtarzalny scenariusz i porównywarka śladu

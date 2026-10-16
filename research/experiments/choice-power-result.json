@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-16T18:54:52.539980+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "006C76A1..006C76BD, reachable count 0..2, pow then multiply 100 then ftol",
+  "cases": 180,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "math_flag_values": [
+    0,
+    1
+  ],
+  "initial_x87_stack_depths": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "initial_precision_sticky": [
+    false,
+    true
+  ],
+  "observations": {
+    "count=0,pc=24": {
+      "result": 2700,
+      "power_f80_le": "00000000000000d80340",
+      "scaled_f80_le": "000000000000c0a80a40"
+    },
+    "count=0,pc=53": {
+      "result": 2700,
+      "power_f80_le": "00000000000000d80340",
+      "scaled_f80_le": "000000000000c0a80a40"
+    },
+    "count=0,pc=64": {
+      "result": 2700,
+      "power_f80_le": "01000000000000d80340",
+      "scaled_f80_le": "010000000000c0a80a40"
+    },
+    "count=1,pc=24": {
+      "result": 800,
+      "power_f80_le": "00000000000000800240",
+      "scaled_f80_le": "00000000000000c80840"
+    },
+    "count=1,pc=53": {
+      "result": 800,
+      "power_f80_le": "00000000000000800240",
+      "scaled_f80_le": "00000000000000c80840"
+    },
+    "count=1,pc=64": {
+      "result": 800,
+      "power_f80_le": "00000000000000800240",
+      "scaled_f80_le": "00000000000000c80840"
+    },
+    "count=2,pc=24": {
+      "result": 100,
+      "power_f80_le": "0000000000000080ff3f",
+      "scaled_f80_le": "00000000000000c80540"
+    },
+    "count=2,pc=53": {
+      "result": 100,
+      "power_f80_le": "0000000000000080ff3f",
+      "scaled_f80_le": "00000000000000c80540"
+    },
+    "count=2,pc=64": {
+      "result": 100,
+      "power_f80_le": "0000000000000080ff3f",
+      "scaled_f80_le": "00000000000000c80540"
+    }
+  },
+  "mutations_detected": {
+    "count": true,
+    "precision": true,
+    "math_flag": true,
+    "stack_depth": true,
+    "sticky_precision": true,
+    "return": true
+  },
+  "x87_control_and_stack_preserved": true,
+  "lower_stack_sentinels_preserved": true,
+  "corpus_sha256": "b97ce0f321c45c517a1ef8d077495089868c89771e6c5e25ffbf9046e874ee6c",
+  "sources_sha256": {
+    "src/sim/numeric/choice_power.odin": "9695dedcc1c03e12ee7c66e0a0673309c306be6616e8118653efd2f6b815c4a1",
+    "tools/check_choice_power/main.odin": "2636745f256736cfca17576a816c1532810f1e01b0d980e1e25305ef7f757e19",
+    "tools/penalty_oracle/choice_power.c": "047850eaa9a860f761456e4a31b08e3ad14b0dc423fd21c50e16ead1633dd352",
+    "tools/penalty_oracle/run_choice_power.py": "e7e00c794e5bb50ff441e93154f44fa4d786784b84469d60044eb8fe562c2d33",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/choice-power-static.json": "36eca3e4abe9433d22417fbdfa34fe6c2519901fec251a062e5f3b0c0defdd5d"
+  },
+  "limitations": [
+    "Caller count comes from a nonnegative 20-record scan, max 60; pow branch requires count<3.",
+    "Masked exceptions, nearest-even PC24/53/64. Other rounding modes and generic pow inputs are outside scope.",
+    "Raw f80 observations document this Wine/x87 host; the port promises only consumed integer EAX, not transcendental intermediates.",
+    "Original positive finite CRT path executed without error callback mocks; absolute references on the reachable path are fingerprinted and rebased.",
+    "Shared loader patches an unrelated unused penalty fragment; a private fragment return and two passive observers delimit the original caller block.",
+    "Full candidate choice and live equality remain open."
+  ]
+}

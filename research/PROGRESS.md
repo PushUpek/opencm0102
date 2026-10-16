@@ -16,8 +16,16 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 - [x] Domknąć `006E1CD0`: 20 480 przypadków, 0 różnic; pierwsza zgodna tożsamość wskaźnika, także null, bez filtrowania aktywności.
 - [x] Domknąć cały wariant flag 0 `006BCE80` używany przez wybór kandydata: 12 288 przypadków, 8 256 rzeczywistych losowań, 80 538 ocen x87, 0 różnic; zachowane remisy i f32 poprzedniego best.
 - [x] Domknąć `00713E90 -> 006CB6C0 / __ftol`: 196 608 przypadków (wszystkie słowa akcji × PC24/53/64), 0 różnic; 17 552 wejścia z progiem zależnym od precyzji, siedem mutacji wykrytych. [Kontrakt](functions/action-direction.md), [raport](experiments/action-direction-result.json).
+- [x] Domknąć osiągalny fragment `006C76A1..006C76BD` (`00945FF0`, ×100, `__ftol`): 180 konfiguracji, 0 różnic; wyniki 2700/800/100, zachowany stos i CW x87, sześć mutacji wykrytych. [Kontrakt](functions/choice-power.md), [raport](experiments/choice-power-result.json).
+- [x] Domknąć `00897DC0` z rzeczywistym wyznaczeniem indeksu, przejściami do rekordów nadrzędnych i dostępnością w jawnej domenie poprawnych rekordów: 12 288 konfiguracji / 36 864 porównania, 0 różnic. [Kontrakt](functions/external-lookup.md), [raport](experiments/external-lookup-result.json).
+- [x] Zrobić statyczny audyt całego `006C6A30`: bajty 2 093 instrukcji zgodne z EXE, spójny ESP na 2 413 krawędziach CFG i obu powrotach, 89 CALL / 24 cele, siedem zapisów poza stosem, 24 `__ftol`, 40 stałych x87. [Audyt i kolejna seria](functions/choice-caller-audit.md). To nie jest jeszcze pełny dynamiczny read-set ani port callera.
 - [ ] Rozpoznać pełny graf zależności `006C6A30`, wejścia rejestrowe, dodatkowe wyniki, zapisy i arytmetykę x87.
-- [ ] Przygotować oryginalny oracle całego wyboru kandydata z rzeczywistymi losowaniami, pełnym stanem i niezmienianymi wyjściami.
+- [x] Uruchomić pierwszy oracle kompletnego wywołania `006C6A30` z porównaniem bazowy/obserwowany: 162 przypadki, 0 różnic, identyczne powtórzenie; 21 wyborów, 1 722 zdarzenia RNG i 2 529 konwersji, pełny replay RNG oraz kontrola `ftol` w Odin. [Akwizycja i luki pokrycia](structures/choice-caller-acquisition.md). Pełna punktacja/wybór w Odin nadal otwarte.
+- [x] Rozszerzyć akwizycję do 492 przypadków: wszystkie 9 miejsc RNG i 24 `__ftol`, 31 800 zdarzeń RNG / 42 609 konwersji, 0 różnic bazowy/obserwowany; 3 969 propozycji, 522 remisy. Port końcowej redukcji zwycięzcy zgodny na punktach z oryginału; 11 mutacji wykrytych.
+- [x] Dodać wygenerowane rekordy do pełnego callera: 588 przypadków, 0 różnic bazowy/obserwowany; 12 672 rzeczywiste zapytania odtworzone w Odin, w tym 3 654 w nowej serii i faktyczne przejścia do rekordów nadrzędnych / oba helpery dostępności. Format CCH3, 16 mutacji wykrytych.
+- [x] Obliczać niezależnie pierwszy blok punktacji do `006C6EF0`: najbliższy przeciwnik, taktyka, korekta pozycji i dwie sekwencje x87. 6 270 punktów kontrolnych w 588 wywołaniach, 0 różnic; dodatkowo 62 784 przypadki / 251 136 porównań, 0 różnic. [Kontrakt i domena](functions/choice-initial.md). Format CCH4, 19 mutacji w pełnym korpusie.
+- [ ] Obliczać niezależnie korekty gola/taktyki oraz kontekstu managera przed oceną sąsiada i akcji.
+- [ ] Zamknąć domenę pełnego stanu wejścia i obliczać punkty/propozycje samodzielnie w Odin; corpus nie jest dowodem wszystkich kombinacji grafu ani live.
 - [ ] Dopiero po domknięciu zależności portować wybór i rozszerzyć ślad/granicę dispatchera; nie zastępować nieznanych warunków atrapami.
 
 `006C6A30` ma 2 093 instrukcje, 24 różne cele CALL i dziewięć statycznych
