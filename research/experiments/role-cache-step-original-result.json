@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-16T12:10:39.321472+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "entry": "0x00711046",
+  "exit_before": "0x007110BB",
+  "original_cases": 12288,
+  "output_sha256": "5146088cc2b0dd723a6b4953792ca78b1e86e0309c3fcdf7f2447b7cbfdecf6b",
+  "repeat_identical": true,
+  "header_bytes": 8,
+  "record_bytes": 477,
+  "record_format": "u32 precision; 376-byte input; 97-byte output, little endian",
+  "fixture_seed": 5705990,
+  "fixture_rng": "LCG 1664525*x+1013904223, fixture generation only",
+  "precision_modes": [
+    24,
+    53,
+    64
+  ],
+  "scenarios_per_mode": 4096,
+  "targeted_scenarios_per_mode": 16,
+  "private_pe_rng_raw": [
+    1,
+    0,
+    0
+  ],
+  "rng_calls_in_complete_static_graph": 0,
+  "match_unchanged_outside_two_caches_and_80_slot_bytes": true,
+  "tactics_and_rng_unchanged": true,
+  "scratch_locals_49_and_4c_zero": true,
+  "x87_top_and_control_preserved": true,
+  "sources_sha256": {
+    "tools/penalty_oracle/role_cache_step.c": "5a722ed60c87ae74e9d58af0b3302d5424794258f9756cbeb6c4a02e1924dd9a",
+    "tools/penalty_oracle/run_role_cache_step.py": "a6d0b094245026761611bf4d12e57a79861865924e4c3a32125f932453346943",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/role-cache-step-static.json": "3776682caf65b8d706dab80f27b0541bbf3b3ae13bb68b6f23008d616f1cd035"
+  },
+  "limitations": [
+    "Original 117-byte dispatcher span with complete relative-call dependencies",
+    "Five absolute operands relocated and exclusive exit redirected in private PE",
+    "Shared PE loader also patches an unused penalty fragment",
+    "Subject match must be valid; candidate matches may be null; cache pointers limited to captured 40 players or null",
+    "Input coordinates on pitch and player sides 0/1; parent guards outside this boundary",
+    "Both caches and slot changes measured, not a full match action or score event",
+    "No RNG calls in this closure; raw private PE globals are not an initialized live stream",
+    "Synthetic corpus is separate from live evidence"
+  ]
+}

@@ -389,3 +389,34 @@ exit 0 is equal, 1 is divergence, 2 is invalid input. Use the validated Python
 front end before the internal `run_spatial_step` Odin runner. There are no
 RNG calls or persistent writes in this selected preparation span; it does not
 execute a whole action. See `research/functions/spatial-preparation.md`.
+
+### Spatial decision and persistent role-cache effects
+
+`tools/penalty_oracle/run_role_cache_step.py` executes original instructions
+`00711046..007110BA` and all their dependencies in private PE memory. Its
+12,288-case corpus includes complete inputs and normalized pointer/slot outputs,
+PC24/53/64, targeted edge cases and identical repeat. It checks whole match
+memory outside the allowed caches/slot bytes, tactics, PRNG, scratch zero locals
+and x87 TOP/control. `check_role_cache_step.py` compares 1,044,480 scalar outputs
+and 240 strict v2 records; mutation/missing-field/order/repeat checks retain v1
+compatibility. Changes describe net differences sorted by offset, not an
+instruction-level store journal. This closure has zero RNG calls and no clock
+reads; those facts do not validate later RNG paths or a full match action.
+
+`run_role_cache_trace.py --self-test` verifies sixteen pairs at fixed entry/exit
+breakpoints using known full input/output bytes and cache/slot effects in a
+controlled child. The fixture validates acquisition, not the game logic (the
+private PE corpus provides that). `--label NEW --calls 100` attaches unarmed to
+the exact isolated module/CWD. After independently verifying an ordinary match
+phase, create `build/NEW.arm`. `NEW.arm.stop` requests clean inactive detach.
+The tracer captures full used inputs, output locals/return pointer, final caches
+and slots, clock metadata, x87 and PRNG. It rejects foreign roster pointers and
+unexpected writes in the captured 64 KiB match; the wrapper independently checks
+both patched instruction bytes restored after detach.
+
+`check_role_cache_trace.py --label NEW --gui BEFORE.png AFTER.png` replays every
+live pair in Odin, compares v2 traces, verifies repeated Odin output, mutations,
+identity and cleanup, and reports observed sides/results/net changes. Calls are
+replayed independently: intervening unported dispatcher work is not a simulated
+sequence. See `research/functions/role-cache-step.md` and
+`research/structures/spatial-step-trace-v2.md` for the boundary and contract.

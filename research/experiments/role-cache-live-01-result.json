@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-16T15:33:14.118376+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "entry": "0x00711046",
+  "exit_before": "0x007110BB",
+  "calls": 100,
+  "comparisons": 8500,
+  "mismatches": 0,
+  "trace_schema_version": 2,
+  "trace_mismatches": 0,
+  "odin_repeat_identical": true,
+  "prng_unchanged_each_call": true,
+  "whole_match_unchanged_outside_allowed_writes": true,
+  "scratch_zeros_checked": true,
+  "observed_cache_branches": {
+    "preserved_valid": 200
+  },
+  "sides": {
+    "0": 58,
+    "1": 42
+  },
+  "selected_indices": {
+    "20": 58,
+    "0": 42
+  },
+  "net_changes": {},
+  "entry_clock_range": [
+    62,
+    200
+  ],
+  "periods": [
+    0
+  ],
+  "clock_thresholds": [
+    495
+  ],
+  "x87_samples": {
+    "639": 200
+  },
+  "x87_tops": {
+    "0": 200
+  },
+  "mutations_detected": {
+    "decision": {
+      "path": "records[0].output.selected",
+      "expected": 20,
+      "actual": -1
+    },
+    "slot": {
+      "path": "records[0].after.players[0].slot",
+      "expected": 0,
+      "actual": 1
+    },
+    "rng": {
+      "path": "records[0].rng.after[0]",
+      "expected": 896471592,
+      "actual": 896471593
+    }
+  },
+  "artifacts_sha256": {
+    ".jsonl": "6470fcf88df8bcb2c165a2c6e2ad835a221f0f167368a539debf6edbd21eda23",
+    ".identity.json": "62d927ce038f375c821005b75249b346e7d26c707baad6d2a87e65638f12c51b",
+    ".cleanup.json": "e4afb8ed4e698425a6e20f653d64dbd6c04a93aecd6729866f6f8a7a2ebef4fa",
+    ".input.json": "c6f2fbd5cdd658c6a480ab2985c6b88ac5f94bb73f91324467762805cc309fd7",
+    ".original.json": "9aaa0428ede425259c84240e7995b62f50602b62d1084002f2bd5acb9b409637",
+    ".odin.json": "d71c069345adf2e122a8385afa46bcbb33a98befdd84deadd53fac75da85caba",
+    ".bin": "7772fe1274be53f998c326fc72eb52d3766598cfafb99a2287fa6ef14fa90cde"
+  },
+  "fixture_sha256": "a4e70e5852d267f9f6ad032f4ed9fd47b95ae7706bf8fd706479f6d40e960e73",
+  "measured_sources_sha256": {
+    "tools/runtime_probe/trace_role_cache.c": "bcc64ed0bcd5335cdf19698197bb7d0bbbd1da0b715cb7fca8a5310a6bd6f24c",
+    "tools/runtime_probe/run_role_cache_trace.py": "01586938e887e770a1ec630d2fb3e4ffbca69e6d46c5e2d06ec6034310740b82",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd"
+  },
+  "sources_sha256": {
+    "src/sim/geometry/spatial_preparation.odin": "0a7a6e21fc96a09a1576a36440ebfda3e5fdc29a0c768c50a41bdf160b4a88ea",
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "tools/runtime_probe/spatial_step_trace.py": "d125ee215836545eb00b876ec523157f35a85d19e46b315287746cc28178904b",
+    "tools/runtime_probe/check_role_cache_trace.py": "2f7f5168d8d4e649b95b5828beb5f3614b91799098de3979c1f3569d8b47a4e3",
+    "tools/runtime_probe/check_role_cache_step.py": "72876b6b1dafeb2bda72de4c334c02a15aaca7e83c2d5e919a33f2c2ba68fd34",
+    "tools/runtime_probe/role_cache_trace.py": "150ab727b4116b6085721ff7d2a7c89eeed0aa07e255d1232a73f35f0eb0abf5",
+    "tools/check_role_cache_step/main.odin": "83fb2a8d4bb2c903b6876184560961bceb3d9649dc163911355c52ea50fc1d98",
+    "tools/run_role_cache_step/main.odin": "5957d8c1ca763f7d62f7a95ed791d281bdc3b59e3f5f255c337387c12f75e4a1",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae"
+  },
+  "restored_instructions": [
+    {
+      "address": 7409734,
+      "size": 1,
+      "hex": "8a",
+      "label": "point_0"
+    },
+    {
+      "address": 7409851,
+      "size": 1,
+      "hex": "8d",
+      "label": "point_1"
+    }
+  ],
+  "gui_evidence_sha256": {
+    "role-cache-match-ready.png": "67fdfc1ef1a1760c4e8c104e93e1f040e0276195c3bca843422350486c7ef6ef",
+    "role-cache-ordinary-phase.png": "d188669b3b84805f4f6dd253af9eabcbcc9d31a5a11b91b5faaa10531ff1a738",
+    "role-cache-observing.png": "02217c44f557fc8647bb81061f1c441ea96973aeef3772ebc63e35bf10f83918",
+    "role-cache-paused.png": "005db89c7b51823f82c87745bc01aeb920d96bc25f488e963aee22b90d1162ce"
+  },
+  "limitations": [
+    "Live primary-thread bounded span, each invocation independently replayed from its captured state",
+    "Other dispatcher work between these calls is not ported or replayed",
+    "Net changes sorted by offset, not individual instruction writes; unchanged stores omitted",
+    "Only branches observed in these live inputs are covered; synthetic corpus reported separately",
+    "No RNG calls in this closure; identical state is not evidence for an executing RNG branch",
+    "Software breakpoints alter timing; isolated copy only; original files unchanged",
+    "No full action/event, score update or full-match equality claim"
+  ]
+}

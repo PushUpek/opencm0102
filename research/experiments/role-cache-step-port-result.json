@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-16T15:31:32.239828+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_cases": 12288,
+  "comparisons": 1044480,
+  "mismatches": 0,
+  "changed_player_observations": 246,
+  "domain_rejections_without_mutation": 6,
+  "trace_schema_version": 2,
+  "trace_records": 240,
+  "trace_mismatches": 0,
+  "original_repeat_identical": true,
+  "odin_repeat_identical": true,
+  "binary_mutations_detected": {
+    "distance": true,
+    "weight": true,
+    "selected": true,
+    "cache": true,
+    "slot": true,
+    "alternate": true
+  },
+  "first_difference_mutations": {
+    "event": {
+      "path": "records[1].events[2].value",
+      "expected": 20,
+      "actual": 39
+    },
+    "output": {
+      "path": "records[1].output.weight",
+      "expected": 0,
+      "actual": 1
+    },
+    "rng_state": {
+      "path": "records[1].rng.after[0]",
+      "expected": 1,
+      "actual": 0
+    },
+    "rng_call": {
+      "path": "records[1].rng.calls.length",
+      "expected": 0,
+      "actual": 1
+    },
+    "state": {
+      "path": "records[1].after.players[0].slot",
+      "expected": 0,
+      "actual": 7
+    },
+    "change": {
+      "path": "records[1].changes.length",
+      "expected": 2,
+      "actual": 3
+    }
+  },
+  "missing_fields_rejected": [
+    "input.state.players.0.slot",
+    "input.state.players.0.alternate_slot",
+    "input.state.players.0.field_20",
+    "input.state.players.0.side",
+    "input.state.players.0.busy",
+    "input.state.players.0.x",
+    "input.state.players.0.y",
+    "input.state.players.0.has_match",
+    "input.state.cached",
+    "after",
+    "changes",
+    "rng.after",
+    "output.local_4c"
+  ],
+  "earliest_of_two_differences_detected": true,
+  "reordered_records_detected": true,
+  "v1_compatibility": true,
+  "cli_exit_codes": {
+    "equal": 0,
+    "difference": 1,
+    "invalid": 2
+  },
+  "original_report_sha256": "f3cbd34b61a50bb719f711514905b0a6580db05a89f84449f605394426792051",
+  "corpus_sha256": "5146088cc2b0dd723a6b4953792ca78b1e86e0309c3fcdf7f2447b7cbfdecf6b",
+  "sources_sha256": {
+    "src/sim/geometry/spatial_preparation.odin": "0a7a6e21fc96a09a1576a36440ebfda3e5fdc29a0c768c50a41bdf160b4a88ea",
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "tools/runtime_probe/spatial_step_trace.py": "d125ee215836545eb00b876ec523157f35a85d19e46b315287746cc28178904b",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "tools/check_role_cache_step/main.odin": "83fb2a8d4bb2c903b6876184560961bceb3d9649dc163911355c52ea50fc1d98",
+    "tools/run_role_cache_step/main.odin": "5957d8c1ca763f7d62f7a95ed791d281bdc3b59e3f5f255c337387c12f75e4a1",
+    "tools/runtime_probe/role_cache_trace.py": "150ab727b4116b6085721ff7d2a7c89eeed0aa07e255d1232a73f35f0eb0abf5",
+    "tools/runtime_probe/check_role_cache_step.py": "72876b6b1dafeb2bda72de4c334c02a15aaca7e83c2d5e919a33f2c2ba68fd34"
+  },
+  "limitations": [
+    "Net changes sorted by offset, not an instruction-level write journal",
+    "Query and role-cache events derived from original outputs and statically verified call order",
+    "Zero RNG calls in closure, no simulation-clock reads; no executing RNG branch tested",
+    "Both cache updates and slot effects, not a full action/event or full match",
+    "Synthetic private PE corpus; live replay remains a separate gate",
+    "Strict Python validation required before internal Odin JSON runner"
+  ]
+}

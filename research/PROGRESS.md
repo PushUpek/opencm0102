@@ -4,12 +4,12 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 ## Aktualne TODO sesji
 
-- [ ] Zbadać `006CE110` i `006CE310` oraz potrzebne wcześniejsze warunki `006CB700`/`006CB780`: eksport instrukcji, rzeczywiste wejścia/wyjścia, odczyty/zapisy, wywołania PRNG i graf dalszych zależności. Zacząć od kontynuacji dispatchera za `00711096`.
-- [ ] Wybrać najmniejsze rozszerzenie gotowego podkroku dochodzące do konkretnej decyzji i jej skutku. Ustalić jawne granice, warunki wejścia, używane pola i wszystkie wyjścia; oddzielić przygotowanie parametrów zdarzenia od faktycznego zapisu jego skutków. Nie zgadywać znaczenia gałęzi na podstawie nazw.
-- [ ] Przygotować oryginalny oracle dla wybranej granicy: komplet zależności, przypadki zwykłe/graniczne i powtórzenie od tego samego stanu. Przechwycić rzeczywiste argumenty/wyniki RNG i zmienione pola; nie zastępować brakującej logiki atrapami ani zerami. Domknąć zależności przed portem.
-- [ ] Dostosować format śladu i porównywarkę do rozszerzonego kroku: porządek rzeczywistych losowań, stan przed/po, decyzja i trwałe zmiany; dodać czas symulacji, jeśli krok go używa. Przy zmianie kontraktu nadać nową wersję i zachować obsługę v1. Sprawdzić pierwszą różnicę oraz mutacje losowań, zapisów i brakujące dane.
-- [ ] Zaimplementować rozszerzony krok i jego konieczne zależności w Odin, porównać z przygotowanym oryginałem oraz utrzymać regresję gotowych helperów i podkroku przestrzennego. Wyjaśnić pierwszą rozbieżność przed poszerzeniem granicy.
-- [ ] Przygotować zwykłą fazę kolejnego izolowanego meczu (obecny jest na Full Time), przechwycić pełne używane wejścia i wynik rozszerzonego kroku na granicach rzeczywistych wywołań, odtworzyć w Odin. Raportować wyłącznie zmierzone gałęzie, osobno od korpusu syntetycznego; sprawdzić przywrócenie instrukcji i zaktualizować pozostały zakres etapu 5.
+- [x] Zbadać `006CE110` i `006CE310` oraz potrzebne wcześniejsze warunki `006CB700`/`006CB780`: eksport instrukcji, rzeczywiste wejścia/wyjścia, odczyty/zapisy, wywołania PRNG i graf dalszych zależności. Zacząć od kontynuacji dispatchera za `00711096`.
+- [x] Wybrać najmniejsze rozszerzenie gotowego podkroku dochodzące do konkretnej decyzji i jej skutku. Ustalić jawne granice, warunki wejścia, używane pola i wszystkie wyjścia; oddzielić przygotowanie parametrów zdarzenia od faktycznego zapisu jego skutków. Nie zgadywać znaczenia gałęzi na podstawie nazw.
+- [x] Przygotować oryginalny oracle dla wybranej granicy: komplet zależności, przypadki zwykłe/graniczne i powtórzenie od tego samego stanu. Przechwycić rzeczywiste argumenty/wyniki RNG i zmienione pola; nie zastępować brakującej logiki atrapami ani zerami. Domknąć zależności przed portem.
+- [x] Dostosować format śladu i porównywarkę do rozszerzonego kroku: porządek rzeczywistych losowań, stan przed/po, decyzja i trwałe zmiany; dodać czas symulacji, jeśli krok go używa. Przy zmianie kontraktu nadać nową wersję i zachować obsługę v1. Sprawdzić pierwszą różnicę oraz mutacje losowań, zapisów i brakujące dane.
+- [x] Zaimplementować rozszerzony krok i jego konieczne zależności w Odin, porównać z przygotowanym oryginałem oraz utrzymać regresję gotowych helperów i podkroku przestrzennego. Wyjaśnić pierwszą rozbieżność przed poszerzeniem granicy.
+- [x] Przygotować zwykłą fazę kolejnego izolowanego meczu (obecny jest na Full Time), przechwycić pełne używane wejścia i wynik rozszerzonego kroku na granicach rzeczywistych wywołań, odtworzyć w Odin. Raportować wyłącznie zmierzone gałęzie, osobno od korpusu syntetycznego; sprawdzić przywrócenie instrukcji i zaktualizować pozostały zakres etapu 5.
 
 Cel tej serii: przejść od dwóch zapytań przestrzennych do porównanej decyzji
 z jej rzeczywistymi skutkami. Punkty zaczepienia i obecna granica:
@@ -17,6 +17,35 @@ z jej rzeczywistymi skutkami. Punkty zaczepienia i obecna granica:
 Zakres dalszych zależności ustali analiza; lista nie zakłada, że sześć punktów
 zamknie cały dispatcher lub etap 5. Pełne warunki odbioru pozostają w
 [TODO etapu 5](STAGE-5-TODO.md).
+
+## Decyzja cache — bieżąca seria
+
+Zamknięto analizę, granicę, oracle, ślad v2 i port. [Opis granicy](functions/role-cache-step.md),
+[format v2](structures/spatial-step-trace-v2.md). Oryginał: 12 288 przypadków,
+identyczne powtórzenie. Odin: 1 044 480 porównań, 0 różnic, 246 obserwacji
+zmiany pól zawodników. Ślad: 240 rekordów, 0 różnic, wykryte mutacje sześciu
+grup i 13 brakujących pól, zachowana obsługa v1. Regresja przygotowania:
+909 792 przypadki / 1 819 584 porównania, 0 różnic.
+
+Granica `00711046..007110BA` wybiera cache i rzeczywiście zmienia wskaźniki
+cache/pola składu. Nie obejmuje pełnego zdarzenia ani aktualizacji wyniku.
+Brak wywołań RNG i odczytów czasu w tej domkniętej granicy; nierozwiązane
+`006F9F90` należy do zewnętrznego warunku `006CB780`, nie do tej granicy.
+Punkt 6 zamknięty: [pomiar live](experiments/role-cache-live-01-result.json),
+Arsenal–Bolton, 22.08.2001, pierwsza połowa, zegar 62..200. Przechwycono
+100 pełnych par wejście/wyjście: 8 500 porównań, 0 różnic, zgodny ślad v2
+i powtórzenie Odin. Strony 0/1: 58/42; zwracane indeksy 20/0. We wszystkich
+przypadkach oba cache były ważne (0,20) i pozostały bez zmian; nie zmieniły
+się sloty. Gałęzie unieważnienia, odbudowy cache i zmiany slotów są pokryte
+**korpusem syntetycznym**, nie tym pomiarem live. PRNG i x87 zachowane,
+64 KiB meczu bez nieoczekiwanych zapisów, oba miejsca breakpointów odczytane
+niezależnie po odłączeniu i przywrócone. Gra pozostaje na pauzie w 19. minucie
+przy 0:0; wynik spotkania nie jest częścią walidacji.
+
+Całe TODO tej serii (6/6) zamknięte w jawnej granicy. Etap 5 nadal otwarty.
+Następne rozszerzenie wymaga kontynuacji za `007110BB`, domknięcia używanej
+logiki `006CE310` i ustalenia kolejnego faktycznego skutku z instrukcji;
+nie należy utożsamiać wyniku jej pomocniczych obliczeń z wykonaniem akcji.
 
 ## Zamknięta seria: minimum odległości i podkrok dispatchera
 

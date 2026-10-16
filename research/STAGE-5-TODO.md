@@ -23,6 +23,26 @@ zero różnic obu wyjść i 234 zgodne rekordy formatu śladu v1. To częściowy
 postęp M1/M4, bez wykonania pełnej akcji czy zamknięcia któregoś kamienia.
 Szczegóły: [podkrok przestrzenny](functions/spatial-preparation.md).
 
+Rozszerzenie `00711046..007110BA` obejmuje teraz `006CE110`: wybór cache
+i trwałe zmiany wskaźników oraz pól slot/alternate-slot. Domknięto zależności
+tej granicy i zaimplementowano port Odin. Oryginalny korpus: 12 288 przypadków
+w PC24/53/64, identyczne powtórzenie; port: 1 044 480 porównań, 0 różnic,
+246 obserwacji zmiany pól zawodników. Ślad v2: 240 zgodnych rekordów,
+mutacje i brakujące dane wykrywane, v1 nadal obsługiwany. To dalszy częściowy
+postęp M1/M4. Pomiar rozszerzenia w zwykłej fazie meczu Arsenal–Bolton (22.08.2001)
+jest zakończony: 100 pełnych par, 8 500 porównań i ślad v2 bez różnic,
+identyczne powtórzenie Odin, niezależnie potwierdzone przywrócenie breakpointów.
+Zegar 62..200, pierwsza połowa; oba cache były ważne i nie zmieniały się,
+bez zmian slotów. Odbudowę/unieważnienie i skutki w slotach potwierdza korpus
+syntetyczny, nie ta próbka live. [Raport live](experiments/role-cache-live-01-result.json). [Analiza i raporty](functions/role-cache-step.md),
+[kontrakt v2](structures/spatial-step-trace-v2.md).
+
+Ślad zapisuje stan przed/po i zmiany netto w kolejności offsetów; nie jest
+dziennikiem pojedynczych instrukcji zapisu. Wybrana granica nie czyta zegara
+i nie losuje. Nie potwierdza więc wykonania gałęzi RNG, pełnej akcji, zmiany
+wyniku ani zgodności całego meczu. Zewnętrzne warunki i dalszy dispatcher,
+w tym zależność `006F9F90` z `006CB780`, pozostają poza portem.
+
 Pozostałe prace ujęto w **10 kamieni milowych** poniżej. Nie są równej wielkości;
 część ma już gotowe zależności. Nie jest to szacunek dziesięciu sesji, liczby
 funkcji ani czasu. Rozmiar głównego dispatchera i graf jego zależności nadal
@@ -43,6 +63,9 @@ wymagają rozpoznania, więc wiarygodny termin lub procent nie są obecnie znane
 Odbiór: dwa powtórzenia kontrolowanej sekwencji dają ten sam ślad; celowa zmiana
 zdarzenia, pola lub stanu PRNG zostaje wskazana w pierwszym różniącym się kroku.
 Dotychczasowe tracery obejmują wybrane funkcje, nie pełny przebieg spotkania.
+Częściowy wynik: wersjonowane v1/v2 i porównywarka pierwszej różnicy działają
+dla dwóch ograniczonych granic. Powtarzalność oracle i replayu Odin jest
+sprawdzona; nie zastępuje to powtórzenia pełnej sekwencji meczu.
 
 ### M2. Kompletny stan wejściowy i inicjalizacja bez GUI
 
@@ -74,8 +97,12 @@ Odbiór: zgodna kolejność kroków i zmian stanu na zapisanych scenariuszach;
   selektory zawodników/celów, ruch i przejęcia posiadania. Zależności mapować
   według instrukcji i wywołań; znaczeń akcji nie wyprowadzać tylko z nazw.
 - [ ] Portować małymi fragmentami z pełnymi wejściami, zmianami stanu i PRNG.
-  Następny gotowy do portu fragment: `006C3950`, korpus 2 519 424 wyników.
-  `006F09B0` i `006C3010` mają już porty i osobną walidację.
+  `006F09B0`, `006C3010` i `006C3950` mają już porty i osobną walidację.
+  Gotowe jest też przygotowanie przestrzenne oraz rozszerzenie przez `006CE110`
+  ze skutkami cache/slot; ich raporty nie zamykają całego M4.
+  Najbliższy krok: domknięcie kolejnej granicy dispatchera za `007110BB`
+  (dalsza logika `006CE310` i jej
+  rzeczywiste skutki); zakres ustalać z instrukcji i zależności.
 
 Odbiór: spójna sekwencja wyboru i wykonania akcji, porównana z oryginałem;
 nie tylko izolowane wyniki predykatów.
