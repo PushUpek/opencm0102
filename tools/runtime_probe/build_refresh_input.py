@@ -17,7 +17,7 @@ def s16(data, offset):
     return struct.unpack_from('<h', data, offset)[0]
 
 
-def make_bundle(prefix, groups, reports):
+def make_bundle(prefix, groups, reports, expected_cases=22):
     raw = [{r['label']: bytes.fromhex(r['hex']) for r in group} for group in groups]
     baseline, session, links, context = raw
     limits = reports['session']['values']['limits']
@@ -140,7 +140,7 @@ def make_bundle(prefix, groups, reports):
                                        negative=i32(link, 0x10) if link else 0, positive=i32(link, 0x14) if link else 0),
                           penalty=dict(attributes=attributes, tactical_flag=bool(positions['slot_flags'][side][slot] & 0x200000), team_counter=positions['counters'][side]),
                           field4d=field4d))
-    assert len(cases) == 22
+    assert expected_cases is None or len(cases) == expected_cases
     table_bytes = b''.join(context[f'random_table_{offset}'] for offset in range(0, TABLE_BYTES, 4096))
     return dict(limits=limits, clubs=clubs, managers=managers, human_states=human_states, positions=positions,
                 rows=rows, staff_ids=ids, players=players, identities=identities,

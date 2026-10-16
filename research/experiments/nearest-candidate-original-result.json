@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-16T11:09:35.550880+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "0x006C3010",
+  "dependency_functions": [
+    "0x00714D30",
+    "0x006F09B0",
+    "0x00717410",
+    "0x006C38C0"
+  ],
+  "cases": 839808,
+  "coordinate_pairs": 11664,
+  "sides": [
+    0,
+    1
+  ],
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "scenarios": [
+    "no rival",
+    "rival at target",
+    "equal distance",
+    "farther rival",
+    "inactive rival",
+    "busy rival",
+    "self only",
+    "role 1 tie",
+    "role 2 tie",
+    "last entry rival",
+    "rival slot 11",
+    "other side rival"
+  ],
+  "contract_mismatches": 0,
+  "first_mismatches": [],
+  "output_sha256": "cf7716db56b2db37e93ffc4b3edba56c2077334d7122bc2d17bd14f987029494",
+  "repeat_identical": true,
+  "histogram": {
+    "0:1": 69984,
+    "1:1": 648,
+    "1:0": 69336,
+    "2:1": 69984,
+    "3:1": 69984,
+    "4:1": 69984,
+    "5:1": 69984,
+    "6:1": 69984,
+    "7:0": 69984,
+    "8:1": 69984,
+    "9:1": 648,
+    "9:0": 69336,
+    "10:0": 69984,
+    "11:1": 69984
+  },
+  "no_match_state_writes": true,
+  "output_order": [
+    "precision 24/53/64",
+    "side 0/1",
+    "scenario 0..11",
+    "source y/x",
+    "target y/x"
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/nearest_candidate.c": "b72745d3b318729e090f917f8b8012988cc3f2c7e89df6138eab35898dace585",
+    "tools/penalty_oracle/run_nearest_candidate.py": "520de72821ba9469af1e85815390c54cd658d391964047b5cf6b2bcf86d723f5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/nearest-candidate-static.json": "504d9970c239f305f39ba19024bc9c6f9d732eaf4f16c7e5c685d9b695092204",
+    "research/structures/pitch-distance-table.json": "1b1212fcae6ab719342bb16c8fc8a5bb5ede8bc6e346169ffa042ee5c32b9f6e"
+  },
+  "limitations": [
+    "Original private PE only; production Odin selector has not been implemented",
+    "Synthetic bounded geometry and eligibility fixtures, not a live action trace",
+    "Two absolute constant/table operands relocated; internal relative calls remain original",
+    "Shared PE loader also patches an unused penalty fragment in private memory",
+    "Scenario slot 11 checks the nonnegative eligibility predicate; normal tactical slots are 0..10",
+    "Return compared as AL; upper EAX bits are unspecified"
+  ]
+}

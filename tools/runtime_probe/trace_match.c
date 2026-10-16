@@ -46,24 +46,44 @@ static int debug_context(HANDLE thread,int enabled,int suspended) {
  return ok;
 }
 static int random_state(HANDLE process,uint32_t *state){return read_at(process,0xad6c30,state,4)&&read_at(process,0xde1f60,state+1,4)&&read_at(process,0xde1f5c,state+2,4);}
-int main(int argc,char **argv) {
+#ifndef CM_CAPTURE_OBSERVER
+#define CM_CAPTURE_OBSERVER(phase, object, match) 1
+#endif
+
+static int dump_player(FILE *out,const char *phase,unsigned call,uint32_t object) {
+ unsigned char player[0x1a2];if(!read_at(target_process,object,player,sizeof(player)))return 0;
+ fprintf(out,"{\"event\":\"player_bytes\",\"phase\":\"%s\",\"call\":%u,\"hex\":\"",phase,call);
+ for(unsigned i=0;i<sizeof(player);i++)fprintf(out,"%02x",player[i]);
+ fputs("\"}\n",out);return 1;
+}
+#ifndef CM_TRACE_MAIN
+#define CM_TRACE_MAIN main
+#endif
+int CM_TRACE_MAIN(int argc,char **argv) {
  if(argc==2 && !strcmp(argv[1],"--fixture-child")) {
   unsigned short cw=0x027f;__asm__ volatile("fldcw %0"::"m"(cw));
   unsigned sum=0;for(unsigned i=1;i<=4;i++)sum+=fixture_outer(i);
   return sum==474 && fixture_total==380?0:9;
  }
- int detach_self=argc==3 && !strcmp(argv[1],"--self-test-software-detach");
+ int attach_self=argc==3 && !strcmp(argv[1],"--self-test-software-attach");
+ int attach_game=argc==8 && !strcmp(argv[1],"--attach-software");
+ int detach_self=(argc==3 && !strcmp(argv[1],"--self-test-software-detach")) || attach_self;
  int self=argc==3 && (!strcmp(argv[1],"--self-test") || !strcmp(argv[1],"--self-test-software") || detach_self);
- software=(self && strcmp(argv[1],"--self-test")) || (!self && argc==8 && !strcmp(argv[1],"--launch-software"));
+ software=(self && strcmp(argv[1],"--self-test")) || attach_game || (!self && argc==8 && !strcmp(argv[1],"--launch-software"));
  is_game=!self;
- if(!self && (argc!=8 || (strcmp(argv[1],"--launch") && strcmp(argv[1],"--launch-software"))))return 1;
+ if(!self && !attach_game && (argc!=8 || (strcmp(argv[1],"--launch") && strcmp(argv[1],"--launch-software"))))return 1;
  char exe[4096],command[8192];const char *cwd=NULL,*arm=NULL,*output;unsigned limit=0;
  if(self) {
   if(!GetModuleFileNameA(NULL,exe,sizeof(exe)))return 2;
   snprintf(command,sizeof(command),"\"%s\" --fixture-child",exe);output=argv[2];
   points[0]=(uint32_t)fixture_outer;points[1]=(uint32_t)fixture_inner;
+ } else if(attach_game) {
+  arm=argv[4];output=argv[5];limit=strtoul(argv[6],NULL,0);
+  if(!limit || limit>200 || strcmp(argv[7],"confirmed-isolated-copy") || GetFileAttributesA(arm)!=INVALID_FILE_ATTRIBUTES)return 2;
+  points[0]=0x6eecb0;points[1]=0x6ec010;points[2]=0x90cfc0;points[3]=0x6f05be;
  } else {
-  if(strlen(argv[2])>=sizeof(exe))return 2;strcpy(exe,argv[2]);cwd=argv[3];arm=argv[4];output=argv[5];
+  if(strlen(argv[2])>=sizeof(exe))return 2;
+  strcpy(exe,argv[2]);cwd=argv[3];arm=argv[4];output=argv[5];
   limit=strtoul(argv[6],NULL,0);if(!limit || limit>200 || strcmp(argv[7],"confirmed-isolated-copy"))return 2;
   if(GetFileAttributesA(arm)!=INVALID_FILE_ATTRIBUTES){fprintf(stderr,"stale arm file\n");return 2;}
   snprintf(command,sizeof(command),"\"%s\" -windowed -seed 12345 -nonetwork",exe);
@@ -71,7 +91,23 @@ int main(int argc,char **argv) {
  }
  FILE *out=fopen(output,"wb");if(!out)return 3;
  STARTUPINFOA start={0};start.cb=sizeof(start);PROCESS_INFORMATION child={0};
- if(!CreateProcessA(exe,command,NULL,NULL,FALSE,DEBUG_ONLY_THIS_PROCESS,NULL,cwd,&start,&child)){fclose(out);return 4;}
+ if(attach_game) {
+  child.dwProcessId=strtoul(argv[2],NULL,0);child.dwThreadId=strtoul(argv[3],NULL,0);
+  child.hProcess=OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ|PROCESS_VM_WRITE|PROCESS_VM_OPERATION,FALSE,child.dwProcessId);
+  child.hThread=OpenThread(THREAD_GET_CONTEXT|THREAD_SET_CONTEXT|THREAD_SUSPEND_RESUME|THREAD_QUERY_INFORMATION,FALSE,child.dwThreadId);
+  char module[4096]={0},directory[4096]={0};uint32_t basic[6]={0},parameters=0;
+  FARPROC procedure=GetProcAddress(GetModuleHandleA("ntdll.dll"),"NtQueryInformationProcess");QueryInfo query;memcpy(&query,&procedure,sizeof(query));
+  const char *expected="Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe";
+  const char *expected_cwd="Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\";
+  if(!child.hProcess || !child.hThread || GetProcessIdOfThread(child.hThread)!=child.dwProcessId ||
+     !GetModuleFileNameExA(child.hProcess,NULL,module,sizeof(module)-1) || _stricmp(module,expected) ||
+     !query || query(child.hProcess,0,basic,sizeof(basic),NULL)!=0 || !read_at(child.hProcess,basic[1]+0x10,&parameters,4) ||
+     !unicode_at(child.hProcess,parameters+0x24,directory,sizeof(directory)) || _stricmp(directory,expected_cwd) ||
+     !DebugActiveProcess(child.dwProcessId)){fclose(out);return 4;}
+ } else {
+  if(!CreateProcessA(exe,command,NULL,NULL,FALSE,attach_self?CREATE_SUSPENDED:DEBUG_ONLY_THIS_PROCESS,NULL,cwd,&start,&child)){fclose(out);return 4;}
+  if(attach_self && (!DebugActiveProcess(child.dwProcessId) || ResumeThread(child.hThread)==(DWORD)-1)){TerminateProcess(child.hProcess,4);fclose(out);return 4;}
+ }
  target_process=child.hProcess;
  DebugSetProcessKillOnExit(FALSE);
  fprintf(out,"{\"event\":\"started\",\"pid\":%lu,\"tid\":%lu,\"self_test\":%s}\n",child.dwProcessId,child.dwThreadId,self?"true":"false");fflush(out);
@@ -98,7 +134,11 @@ int main(int argc,char **argv) {
    exit_code=event.u.ExitProcess.dwExitCode;done=1;
   } else if(event.dwDebugEventCode==EXCEPTION_DEBUG_EVENT) {
    DWORD code=event.u.Exception.ExceptionRecord.ExceptionCode;
-   if(code==EXCEPTION_BREAKPOINT && !initial_break){initial_break=1;if(armed && !debug_context(child.hThread,1,0)){error=22;done=1;}}
+   if(code==EXCEPTION_BREAKPOINT && (!initial_break ||
+      ((attach_self || attach_game) && event.u.Exception.ExceptionRecord.ExceptionAddress==
+       (void *)GetProcAddress(GetModuleHandleA("ntdll.dll"),"DbgBreakPoint")))) {
+    initial_break=1;if(armed && !debug_context(child.hThread,1,0)){error=22;done=1;}
+   }
    else if(software && code==EXCEPTION_SINGLE_STEP && armed) {
     Pending *p=pending_for(event.dwThreadId);HANDLE thread=OpenThread(THREAD_GET_CONTEXT|THREAD_SET_CONTEXT,FALSE,event.dwThreadId);
     CONTEXT c={0};c.ContextFlags=CONTEXT_CONTROL;
@@ -112,7 +152,7 @@ int main(int argc,char **argv) {
     if(!thread || !GetThreadContext(thread,&c)){error=9;done=1;}
     else {
      int point=-1;for(int i=0;i<4;i++)if(points[i] && c.Eip==points[i]+(software?1:0))point=i;
-     if(point<0 || (!software && !(c.Dr6&15))){error=10;done=1;}
+     if(point<0 || (!software && !(c.Dr6&15))){fprintf(out,"{\"event\":\"unexpected_break\",\"tid\":%lu,\"eip\":%lu,\"code\":%lu}\n",event.dwThreadId,c.Eip,code);error=10;done=1;}
      else {
       uint32_t stack[2]={0};int readable=read_at(child.hProcess,c.Esp,stack,sizeof(stack));
       if(self) {
@@ -128,12 +168,12 @@ int main(int argc,char **argv) {
          memcpy(&match,player+0x19e,4);uint32_t pointers[4];
          if(player[0x27]>1 || !read_at(child.hProcess,match+0x8ebc,pointers,sizeof(pointers)) || pointers[0]!=match+0x930f || pointers[1]!=match+0xabf2 || pointers[2]!=match+0x9330 || pointers[3]!=match+0xac13){error=15;done=1;}
          else if(player[0x19]>10){fprintf(out,"{\"event\":\"caller_skipped\",\"slot\":%d}\n",(signed char)player[0x19]);}
-         else {active=1;fprintf(out,"{\"event\":\"caller_entry\",\"call\":%u,\"object\":%lu,\"match\":%lu,\"side\":%u,\"slot\":%u,\"update\":%lu,\"cw\":%lu,\"state\":[%lu,%lu,%lu]}\n",completed,(unsigned long)object,(unsigned long)match,player[0x27],player[0x19],(unsigned long)(stack[1]&255),c.FloatSave.ControlWord&65535,(unsigned long)state[0],(unsigned long)state[1],(unsigned long)state[2]);}
+         else {active=1;fprintf(out,"{\"event\":\"caller_entry\",\"call\":%u,\"return\":%lu,\"object\":%lu,\"match\":%lu,\"side\":%u,\"slot\":%u,\"update\":%lu,\"cw\":%lu,\"state\":[%lu,%lu,%lu]}\n",completed,(unsigned long)stack[0],(unsigned long)object,(unsigned long)match,player[0x27],player[0x19],(unsigned long)(stack[1]&255),c.FloatSave.ControlWord&65535,(unsigned long)state[0],(unsigned long)state[1],(unsigned long)state[2]);if(attach_game && !dump_player(out,"entry",completed,object)){error=28;done=1;}fflush(out);if(attach_game && !CM_CAPTURE_OBSERVER("entry",object,match)){error=29;done=1;}}
         }
        } else if(active) {
         if(point==1)fprintf(out,"{\"event\":\"refresh_entry\",\"call\":%u,\"object\":%lu,\"cw\":%lu}\n",completed,(unsigned long)c.Ecx,c.FloatSave.ControlWord&65535);
         if(point==2 && readable)fprintf(out,"{\"event\":\"bounded_entry\",\"call\":%u,\"return\":%lu,\"bound\":%ld,\"cw\":%lu,\"state\":[%lu,%lu,%lu]}\n",completed,(unsigned long)stack[0],(long)(int32_t)stack[1],c.FloatSave.ControlWord&65535,(unsigned long)state[0],(unsigned long)state[1],(unsigned long)state[2]);
-        if(point==3){fprintf(out,"{\"event\":\"caller_exit\",\"call\":%u,\"cw\":%lu,\"state\":[%lu,%lu,%lu]}\n",completed,c.FloatSave.ControlWord&65535,(unsigned long)state[0],(unsigned long)state[1],(unsigned long)state[2]);active=0;completed++;if(completed==limit)done=1;}
+        if(point==3){if(attach_game && !dump_player(out,"exit",completed,object)){error=28;done=1;}fflush(out);if(attach_game && !CM_CAPTURE_OBSERVER("exit",object,match)){error=29;done=1;}fprintf(out,"{\"event\":\"caller_exit\",\"call\":%u,\"cw\":%lu,\"state\":[%lu,%lu,%lu]}\n",completed,c.FloatSave.ControlWord&65535,(unsigned long)state[0],(unsigned long)state[1],(unsigned long)state[2]);active=0;completed++;if(completed==limit)done=1;}
        }
       }
       if(software) {

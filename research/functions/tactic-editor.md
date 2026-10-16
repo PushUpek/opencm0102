@@ -101,5 +101,8 @@ komórki; Undo odtwarza geometrię celu i wybór wcześniejszej komórki piłki.
 Wyboru komórki dokonuje prawy przycisk myszy. Overview nie reaguje na
 kontrolowaną próbę przeciągnięcia punktu, a akcje schowka i Reflect są
 niedostępne w menu. Cancel z potwierdzeniem odrzucił testowe zmiany.
-Copy All pozostaje sprawdzone oraclem; nie wykonano nowej próby GUI tej akcji.
+W tej wcześniejszej serii Copy All pozostawało sprawdzone oraclem.
+Późniejsza sekwencja GUI Copy All/Paste/Undo jest w
+[raporcie](../experiments/tactic-copyall-gui-result.json) i
+[uzupełnieniu](tactic-grid-operations.md#copy-all-w-pełnym-gui--2026-10-16).
 Są to wizualne dowody reprezentatywnych sekwencji, bez nowej migawki binarnej.

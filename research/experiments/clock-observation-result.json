@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-16T10:49:19.665805+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "paused_observations": [
+    {
+      "gui_minute": 5,
+      "tick": 59,
+      "samples": 16
+    },
+    {
+      "gui_minute": 7,
+      "tick": 82,
+      "samples": 12
+    }
+  ],
+  "synchronized_cycle": {
+    "samples": 160,
+    "first_tick": 82,
+    "last_tick": 93,
+    "last_12_samples_clock_and_random_stable": true,
+    "gui_final_minute": 8
+  },
+  "ticks_per_minute": 11,
+  "ticks_per_minute_evidence": "signed division by 11 in two independent static consumers; floor(tick/11) agrees with three paused GUI observations",
+  "verified_direct_writers": 31,
+  "reports_sha256": {
+    "clock-paused-01.json": "9560b90e3835d83c2c909cad3b0444e5e160e6a7333acae8358c596b6bb00680",
+    "clock-paused-02.json": "73c4af167d862c6a0e27bd4feaa80a6bae2cbeba4e79909bf4779ae7869c3ec1",
+    "clock-cycle-01.json": "3f63f85231cadb6fa087c2a1b4e6edec22ee87f74ec14116335512415e8742a9"
+  },
+  "gui_evidence": {
+    "clock-paused-visible.png": {
+      "minute": 5,
+      "sha256": "ca76cb804f2c0f09cd693c85fcb26b4473d736aa66bc6ef78f9287938fb1667b"
+    },
+    "clock-pause-request.png": {
+      "minute": 7,
+      "sha256": "d5437307e0bad243192c63083f7ce284d3846c1f75fb441615828889178de27a"
+    },
+    "clock-cycle-01-final.png": {
+      "minute": 8,
+      "sha256": "9878c3c33f7952045720beaac810a89d3df222134e0cabffc47917c978dcec8d"
+    }
+  },
+  "cycle_actions_sha256": "eb12d93422aa52b84f2a90ff63ec93c344b157409109d9f48f8cc94236281bde",
+  "static_sha256": "7797cf88051fb93f3a1e13f0edb4dc66ac2c723ed2ddf57da4874e12012ff964",
+  "limitations": [
+    "Polling can miss individual instructions/updates and is not an event trace",
+    "Writer inventory covers direct disp32 references, not every possible alias write",
+    "Earlier clock-resume-01 started late relative to GUI actions; not used to infer pause boundaries",
+    "No wall-clock duration contract, complete scheduler port, or period transition trace"
+  ]
+}

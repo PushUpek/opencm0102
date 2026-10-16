@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-16T10:22:07.077834+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "context": "Arsenal-Liverpool paused minute 5, after Edu/Ljungberg substitution and Vieira/Bergkamp positional swap",
+  "pid": 228,
+  "match_address": 73717184,
+  "records": 547,
+  "bytes": 272178,
+  "complete_repeat_equal": true,
+  "starting_players": 22,
+  "snapshot_sha256": "012312caa680198bdc9dbb0767a8b1d142c76964cd1b85b9cf700251c00dc419",
+  "input_sha256": "a1ad6b63958142c636470052038fa6baf67b701cf3132a232477a0da30a7ce87",
+  "sources_sha256": {
+    "tools/runtime_probe/capture_inplay_snapshot.py": "da0dcea2a1a069096cdac93ce5d55a838c5a93211f85525538ce9ad8a32ad2ad",
+    "tools/runtime_probe/build_refresh_input.py": "47f45e78902d33561e41a30ecb477d821775c19666039e4b4fa67e9198a72dab",
+    "tools/runtime_probe/capture_session.py": "c4172bf8c4ccd2b2bfa475b35752dcf910021c47d0eaa9fa0f791f2c1f8bfdc1",
+    "tools/runtime_probe/capture_links.py": "a8c18f2e39c507e379f0a71461e63f492290efc4db044f1815d33078ed294ef7",
+    "tools/runtime_probe/capture_context.py": "2f6366b65674e751c9986e0e52b492ececb99fd1906682cd74c30bcbfc975d2d",
+    "tools/runtime_probe/read_records.c": "730d7a92442d3a4114e5f837bee7e42ebeee791a06da87d977308d7c20702079"
+  },
+  "limitations": [
+    "Sequential repeated reads while GUI paused; not an atomic debugger-entry capture",
+    "Distinct from earlier 22 traced live calls; cannot assert full caller live-trace equality",
+    "Regular clubs only; no affiliate graph"
+  ]
+}

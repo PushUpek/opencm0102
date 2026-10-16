@@ -4,6 +4,95 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 ## Aktualne TODO sesji
 
+- [ ] Ustalić jawny kontrakt API Odin dla `006C3010`: badany zawodnik, 20 kandydatów danej strony, słowo taktyczne i cel. Zachować signed-byte filtering, porównania float32 oraz regułę remisu dla słowa równego 1; opisać odrzucanie wejść spoza domeny osobno od zachowania oryginału.
+- [ ] Zaimplementować predykat `006C3010` w Odin, wykorzystując gotowy lookup `006F09B0`; bez PRNG i modyfikowania stanu meczu. Nie przypisywać znaczenia słowu taktycznemu 1 bez dodatkowego dowodu.
+- [ ] Porównać port z 839 808 zapisanymi wynikami oryginału: wszystkie 12 scenariuszy, obie strony, PC24/53/64; sprawdzić wykrycie mutacji wyniku i granice domeny API. Każdą różnicę wyjaśnić przed rozszerzeniem zakresu.
+- [ ] Przechwycić rzeczywiste wywołania `006C3010` podczas zwykłej gry: adres wywołania, pełne używane wejścia, x87 i wynik AL; odtworzyć je w Odin. Obecny mecz jest na ekranie karnych — do tego pomiaru najpierw przygotować i zweryfikować izolowany kontekst zwykłej gry. Raportować tylko faktycznie zaobserwowane gałęzie.
+- [ ] Zbadać następnego małego odbiorcę geometrii `006C3950`: instrukcje, zależności, filtrowanie kandydatów i wartości szczególne; przygotować przypadki oryginału przed decyzją o porcie. Uzupełnić mapę połączeń z dispatcherem na podstawie zweryfikowanych odwołań.
+
+Kolejność nowej serii: kontrakt → port `006C3010` → pełne porównanie
+syntetyczne → rzeczywiste wywołania → przygotowanie `006C3950`.
+Punkt startowy: [kontrakt i przypadki oryginału](functions/nearest-candidate.md).
+Przy każdym zakończonym punkcie dopisać wynik, zakres i odnośnik do raportu.
+Dogrywka, karne, pełny scheduler i port całego dispatchera nie należą do tej listy.
+
+## Zamknięta seria: geometria, zegar i dokładny replay
+
+- [x] Geometria `006F09B0`: sprawdzono wszystkie 20 instrukcji, signed-byte narrowing i domenę x=0..8/y=0..11; eksport 108 dokładnych float32 z `00A15E44` i niezależna kontrola danych PE.
+- [x] Port lookupu w Odin: wszystkie 11 664 pary źródło/cel × PC24/53/64 = 34 992 porównania / 0 różnic; 982 wejścia spoza domeny odrzucone, mutacja wyniku wykryta. [Opis i raport](functions/pitch-distance.md).
+- [x] Pierwszy pomiar zegara: 11 jednostek/min potwierdzone dzieleniem w dwóch odbiorcach oraz GUI 5/7/8 przy liczniku 59/82/93. Pauza: stały zegar i PRNG; zsynchronizowany cykl Resume/Pause: 160 próbek. 31 bezpośrednich instrukcji zapisu zweryfikowanych w Ghidrze; zapisy przez aliasy i pełny scheduler poza tym zakresem. [Raport](experiments/clock-observation-result.json).
+- [x] Przerwa i koniec regulaminowego czasu `006BD930`: 77 + 53 wywołania, 263 próbki x87 `027F`, 3 losowania / 0 rozbieżności PRNG, bez odświeżeń wewnątrz helpera. Przerwa: 536/495/+40 → 495/990/+0, wynik 1; koniec: 1019/990/+28 → próg 0, seria 4, wynik 4 i ekran wykonawców karnych. Sekwencja wejść/wyjść, bez śladu każdego zapisu wewnątrz funkcji. [Opis](functions/period-boundaries.md).
+- [x] Komplet zależności na wejściu jednego rzeczywistego callera po zmianie Bergkamp → Lauren: 547 rekordów przy zatrzymanym zdarzeniu debuggera, powtórny odczyt identyczny; wszystkie modelowane końcowe wyjścia i granice losowań kontra Odin: 136 porównań / 0 różnic, mutacja wykryta. To pierwszy caller grupy aktualizacji, slot 0, nie wywołanie samego Laurena. [Opis](functions/entry-caller-replay.md).
+- [x] Wydzielono mały predykat wyboru `006C3010` z pętli `006B98C0`: 75 instrukcji, cztery zależności, jawne wejścia/AL, reguła remisu zależna od słowa taktycznego badanego zawodnika. Przygotowano 839 808 przypadków oryginału, 12 scenariuszy, obie strony i PC24/53/64; kontrakt bez różnic, powtórzenie identyczne. Port selektora pozostaje następnym etapem. [Opis](functions/nearest-candidate.md).
+
+Kolejność: geometria → pomiar zegara → granice okresów → dokładny replay
+wywołania → pierwszy fragment wyboru akcji. Nie zamykamy całego silnika
+na podstawie ukończenia pojedynczej serii. Szczegóły i punkty zaczepienia:
+[mapa przebiegu](functions/inplay-flow.md).
+
+**Ta seria sześciu punktów jest zamknięta w opisanym zakresie.** Aktualny
+stan izolowanej gry: pauza przy 90. minucie, ekran Arsenal Penalty Takers;
+tracery odłączone, instrukcje przywrócone. Nie przeprowadzono serii karnych.
+
+Następny etap do realizacji: port `006C3010` do Odin i porównanie z zapisanymi
+839 808 wynikami oryginału. Dalej: rzeczywisty ślad użycia predykatu oraz
+kolejne małe fragmenty dispatchera. Dogrywka, karne, producenci doliczonego
+czasu i kolejność pojedynczych zapisów okresu pozostają poza zamkniętą serią.
+
+## Zamknięta seria: pierwszy pomiar podczas gry
+
+- [x] Pierwszy pomiar podczas gry: 22 wywołania, 308 losowań, 374 próbki x87; helper Odin zgodny w 594 porównaniach. Pełny caller na osobnej migawce z 5. minuty: 132 przypadki / 28 116 porównań / 0 różnic.
+- [x] Pierwsza zmiana zawodnika i przydziału pozycji: Edu → Ljungberg oraz Vieira ↔ Bergkamp; 11 wywołań po zmianie zawodnika, 10/11 po zmianie pozycji (limit tracera).
+- [x] Rozszerzono pełny replay o Liverpool i kontekst meczu po zmianie zawodnika/pozycji; zwykłe kluby, bez nowej walidacji afiliacji.
+- [x] Pierwsza mapa pętli stanu, progów okresów i odbiorców atrybutów; wybrano `006F09B0` jako małą zależność geometrii do następnego portu. Pełny zegar i dispatcher pozostają dalszym zakresem.
+- [x] Uzupełniająco: sekwencja GUI Copy All → Paste → Undo; widoczna geometria przywrócona, Cancel pozostawił 50 389 bajtów kontekstu meczu bez zmian. Bez nowego dowodu binarnego wszystkich 132 punktów edytora.
+
+Celem sesji jest pierwszy porównany fragment rzeczywistego przebiegu meczu.
+Każdą rozbieżność wyjaśniamy przed rozszerzeniem zakresu. Kolejność zgodna
+z etapem 5 [planu](PLAN.md); wybór fragmentu do portu zależy od analizy.
+
+### Wyniki punktów 1–4 — pierwszy ograniczony zakres
+
+- [x] Potwierdzono działający izolowany proces i ekran wyboru składu Arsenal–Liverpool.
+- [x] Dodano dołączanie tracera do istniejącego procesu oraz adres powrotu i bajty zawodnika przed/po wywołaniu.
+- [x] Test launch/detach/attach: 48 uporządkowanych trafień, x87 `0x027F`, poprawne zakończenie procesów testowych; kompilacja bez ostrzeżeń.
+- [x] Pomiar po rozpoczęciu meczu i niezależna kontrola przywrócenia czterech instrukcji.
+- [x] Końcowy helper na obserwowanych bajtach: 594 porównania z Odin, zero różnic, kontrolna mutacja wykryta.
+- [x] Osobna migawka zatrzymanego meczu: 547 rekordów / 272 178 bajtów; powtórny odczyt całej kolekcji identyczny.
+- [x] Pełny caller oryginał/Odin na tej migawce: 132 przypadki, 28 116 porównań, zero różnic; oba przebiegi powtarzalne, mutacja wykryta.
+
+[Test tracera](experiments/inplay-tracer-self-test.json). Dołączanie w Wine
+generuje dodatkowy breakpoint `ntdll!DbgBreakPoint`; obsługę sprawdzono
+na kontrolowanym procesie przed użyciem w grze. Tracer zmienia tymczasowo
+pamięć instrukcji i czas wykonania.
+
+Raporty: [ślad podczas gry](experiments/inplay-trace-result.json),
+[migawka w pauzie](experiments/inplay-snapshot-result.json),
+[pełny replay](experiments/inplay-caller-result.json),
+[mapa sterowania i następny port](functions/inplay-flow.md).
+Stan po tamtej serii: pauza, minuta 5, Arsenal–Liverpool 0:0; tracer odłączony.
+W śladzie 1 naturalne wywołanie `update=false` wraca do `006FCB0D`,
+pozostałe 21 `update=true` do `006BBE20`. Druga seria jest ucięta po slocie 9.
+Pełny replay migawki i ślad wywołań są oddzielnymi eksperymentami:
+nie przechwycono kompletu rekordów zewnętrznych dokładnie na wejściach tych
+22 wywołań. Nie deklarujemy pełnej zgodności całego śladu meczu.
+
+[Copy All w GUI](experiments/tactic-copyall-gui-result.json): With Ball →
+Copy All → Without Ball → Paste → Undo → Cancel. Sprawdzono menu i widoczną
+geometrię zaznaczonej komórki. Próby inspekcji drugiej komórki nie zmieniły
+widocznego zaznaczenia, więc nie zaliczono ich jako dodatkowego pokrycia.
+Po Cancel prefiks meczu 50 389 bajtów jest identyczny z migawką w pauzie.
+Całe 132 punkty nadal mają wcześniejszy oracle, a nie nową binarną próbę GUI.
+
+**Lista tej serii zamknięta w powyższym ograniczonym zakresie.** Następny
+konkretny etap: `006F09B0` i tablica `00A15E44` — sprawdzić instrukcje,
+wyeksportować dokładne bity, ustalić domenę i porównać oryginał/Odin dla
+wszystkich poprawnych par współrzędnych. Potem kolejni odbiorcy geometrii
+i pomiar pętli `006B98C0` oraz przejść okresów `006BD930`.
+Pełny zegar, dispatcher i ślad całego meczu pozostają otwarte.
+
+## Zamknięte TODO poprzedniej sesji
+
 - [x] Podstawowa walidacja GUI edytora taktyki.
 - [x] Pierwszy rzeczywisty zrzut przed rozpoczęciem meczu i kontrola struktury.
 - [x] Podstawowe zewnętrzne rekordy staff/player i prefiksy obu klubów.
@@ -26,17 +115,22 @@ Dalsze rozszerzenia poza zamkniętą listą: ślad podczas gry i zmian zawodnik�
 **Ciągły przebieg odświeżania floatów dochodzi do oryginalnego końca funkcji:
 `0x006EC010..0x006EECA9`. Wszystkie 18 bloków korekt/warunków są sprawdzone.**
 Najnowszy test całego callera: 98 304 przypadki, 45 219 840 porównań, zero różnic;
-x87 PC24/53/64. Integracja aliasów i rodziców przeszła testy syntetyczne pełnego przebiegu;
-rzeczywiste wejścia meczu nadal wymagają pracy. Końcowy rekord linku jest jawnym wejściem API; jego faktyczne
+x87 PC24/53/64. Integracja aliasów i rodziców przeszła testy syntetyczne pełnego przebiegu.
+Pełny caller sprawdzono też na migawkach przed meczem oraz w pauzie w 5. minucie:
+po 132 przypadki / 28 116 porównań / zero różnic.
+Na wejściu jednego późniejszego rzeczywistego wywołania przechwycono już
+pełny graf zależności i potwierdzono 136 wartości wyjścia/granic losowań;
+nie rozszerza to zgodności na wszystkie wywołania meczu.
+Końcowy rekord linku jest jawnym wejściem API; jego faktyczne
 pochodzenie w testowanym wariancie potwierdza migawka oryginalnego wskaźnika.
 Zaznaczenie pól poniżej dotyczy ich tworzenia; późniejsze korekty mają osobną
 checklistę. Pełny test obejmuje także końcowe wartości wszystkich 34 floatów.
 
 | Warstwa | Ile pól | Co jest sprawdzone | Co pozostaje |
 | --- | ---: | --- | --- |
-| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie i końcowe korekty wszystkich 34; 18 bloków korekt/warunków | Rzeczywiste wejścia meczu i integracja z dalszymi warstwami |
-| Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Tworzenie63/63, dispatcher63/63, obliczana kara i cały caller sprawdzone syntetycznie | Rzeczywiste wejścia meczu |
-| Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie i integracja z karą sprawdzone syntetycznie | Rzeczywisty mecz |
+| Robocze `float32`, `+0x71..+0xF5`, krok 4 | 34 | Tworzenie i końcowe korekty wszystkich 34; pełny replay rzeczywistych migawek przed meczem i w 5. minucie | Pełna zgodność śladu przy kolejnych wywołaniach i dalsze warstwy meczu |
+| Dalsze `int16`, `+0x11A..+0x196`, krok 2 | 63 | Tworzenie63/63, dispatcher63/63, obliczana kara i cały caller; także obie rzeczywiste migawki | Pełne wejścia na granicach kolejnych wywołań |
+| Wspólne `+0x3B` | 1 pomocnicze `int16` | Wyliczenie i integracja z karą, także w pełnym replayu rzeczywistych migawek | Pełna sekwencja wywołań meczu |
 
 **34 + 63 to dwie warstwy wartości, a nie 97 niezależnych atrybutów profilu.**
 Potwierdzenie liczby 34: wszystkie 3139 instrukcji funkcji zostały przejrzane

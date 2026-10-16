@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-16T10:43:42.025328+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "0x006F09B0",
+  "table_address": "0x00A15E44",
+  "table_entries": 108,
+  "domain": {
+    "x": [
+      0,
+      8
+    ],
+    "y": [
+      0,
+      11
+    ]
+  },
+  "coordinate_pairs": 11664,
+  "x87_control_words": [
+    "0x007F",
+    "0x027F",
+    "0x037F"
+  ],
+  "comparisons": 34992,
+  "mismatches": 0,
+  "port_invalid_inputs_rejected": 982,
+  "single_bit_mutation_detected": true,
+  "output_sha256": "70b8e364fd0955d1e1e8b9bfe25c8185f52f275e465aefb2dd0a04fecf44ff30",
+  "sources_sha256": {
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "tools/check_pitch_distance/main.odin": "bc6ff053ca5efc5d77110124ab78aa5c390bf937aee126219dfc3598a80bf9b1",
+    "tools/penalty_oracle/pitch_distance.c": "03023dd665d4c771d8ad07b730fc7afecd24ffc1af43f7ee09b59d3ec5ed5ac1",
+    "tools/penalty_oracle/run_pitch_distance.py": "059fad446227b140d2ff83f48b73af6a7f44cacc5bd409de7af3682df115671d",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/structures/pitch-distance-table.json": "1b1212fcae6ab719342bb16c8fc8a5bb5ede8bc6e346169ffa042ee5c32b9f6e"
+  },
+  "limitations": [
+    "Private PE execution; no live game or event-chain trace",
+    "Port restricts coordinates to pitch domain; original has unchecked memory reads outside it",
+    "Invalid inputs tested only against port rejection, never executed in original",
+    "Only original absolute table operand relocated; common loader also patches unused penalty fragment in private memory"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-16T10:31:38.193660+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "context": "Arsenal-Liverpool paused minute 5; temporary editor sequence, Cancel returns to paused match",
+  "sequence": [
+    "With Ball selected as source",
+    "Edit -> Copy All clicked",
+    "Without Ball selected as target; pre-paste geometry differs from source",
+    "Edit -> Paste; displayed geometry matches With Ball source",
+    "Edit -> Undo; original Without Ball geometry restored",
+    "Cancel; returned to paused match, 0:0 at minute 5"
+  ],
+  "evidence_sha256": {
+    "copyall-editor-start.png": "701d20decea5d92baac33286b0849abdc70404daaed7b6d50222cf0373edf15f",
+    "copyall-source.png": "705d04f3bfc6a5a01ee541cef133e6d455f6fe5780085b66fd2ecd33eb26a1ca",
+    "copyall-edit-menu.png": "31b2010bc6806c369851fcb50f1840ce5616767de911973890ce95bd07d23ef3",
+    "copyall-target-before.png": "1502421f2c0d779a0b5576fcccdf912f21bb3bc8226748c578710858fc9c8734",
+    "copyall-paste-menu.png": "e7d6c80da2dd6e0c2b431933b7854b2a7f0a5440cf15b02f45b1296b513ee40b",
+    "copyall-pasted.png": "2588abc6e076806e667bccab09c5fdbd3371d78b3f57117c5fc3e61ac74a3bf7",
+    "copyall-undo-menu.png": "fa575833edac82f548b2b30e04233ed123f67510a67387f3346e96454189e8d1",
+    "copyall-undone.png": "1502421f2c0d779a0b5576fcccdf912f21bb3bc8226748c578710858fc9c8734",
+    "copyall-cancel.png": "ca76cb804f2c0f09cd693c85fcb26b4473d736aa66bc6ef78f9287938fb1667b"
+  },
+  "limitations": [
+    "Visual evidence for the menu sequence and currently selected cell; no new binary snapshot of editor object",
+    "Does not establish equality of all 132 points through GUI; full-grid arithmetic remains covered by existing oracle",
+    "Attempts to inspect a second cell did not visibly change the highlighted cell; excluded from validation"
+  ],
+  "match_prefix_after_cancel": {
+    "bytes": 50389,
+    "differences": 0,
+    "first_offsets": [],
+    "proof_sha256": "2bb02936507b1ce3fb0e2a9dc0f9c3c4e8aef200e1fa31da2ffedab1a83a4b91"
+  }
+}

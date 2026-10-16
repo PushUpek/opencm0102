@@ -137,5 +137,19 @@ komórki; Undo odtwarza geometrię celu i wybór wcześniejszej komórki piłki.
 Wyboru komórki dokonuje prawy przycisk myszy. Overview nie reaguje na
 kontrolowaną próbę przeciągnięcia punktu, a akcje schowka i Reflect są
 niedostępne w menu. Cancel z potwierdzeniem odrzucił testowe zmiany.
-Copy All pozostaje sprawdzone oraclem; nie wykonano nowej próby GUI tej akcji.
+W tej serii Copy All pozostawało sprawdzone oraclem; nową próbę GUI opisano poniżej.
 Są to wizualne dowody reprezentatywnych sekwencji, bez nowej migawki binarnej.
+
+## Copy All w pełnym GUI — 2026-10-16
+
+W pauzie meczu Arsenal–Liverpool (minuta 5) wykonano With Ball → Edit/Copy All
+→ Without Ball → Edit/Paste → Edit/Undo → Cancel. Przed wklejeniem geometria
+docelowa różniła się od źródła; po wklejeniu odpowiadała źródłu, po Undo
+wróciła do wcześniejszego układu. Undo było dostępne po Paste. Cancel wrócił
+do meczu w pauzie i nie zmienił żadnego z 50 389 bajtów prefiksu kontekstu.
+[Raport](../experiments/tactic-copyall-gui-result.json).
+
+To dowód sekwencji menu i wyświetlanej komórki, bez nowej binarnej równości
+wszystkich 132 punktów edytora. Próby wyboru drugiej komórki nie zmieniły
+widocznego zaznaczenia i nie stanowią dodatkowego pokrycia. Pełne siatki
+pozostają objęte wcześniejszym testem oracle.

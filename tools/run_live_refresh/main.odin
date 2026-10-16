@@ -33,11 +33,13 @@ Result :: struct {
  rolls:p.Auxiliary_Rolls,random:rng.State,
 }
 main :: proc() {
- if len(os.args)!=3 {os.exit(1)}
+ snapshot_mode:=len(os.args)==4 && os.args[3]=="--captured-snapshot"
+ if len(os.args)!=3 && !snapshot_mode {os.exit(1)}
  data,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil {os.exit(1)};defer delete(data)
  b:Bundle
  parse_error:=json.unmarshal(data,&b);if parse_error!=nil {fmt.eprintln(parse_error);os.exit(2)}
- if len(b.cases)!=22 || len(b.table)!=51000 || len(b.source_checks)!=93 {os.exit(2)}
+ if ((!snapshot_mode && len(b.cases)!=22) || (snapshot_mode && (len(b.cases)<1 || len(b.cases)>22))) || len(b.table)!=51000 {os.exit(2)}
+ if (!snapshot_mode && len(b.source_checks)!=93) || (snapshot_mode && len(b.source_checks)!=0) {os.exit(2)}
  for check in b.source_checks {
   if check.index<0 || check.index>=40 {os.exit(2)}
   source:=b.players[check.index/20][check.index%20].source
@@ -68,5 +70,5 @@ main :: proc() {
  }}}
  output,encode_error:=json.marshal(results[:]);if encode_error!=nil {fmt.eprintln(encode_error);os.exit(4)};defer delete(output)
  if os.write_entire_file(os.args[2],output)!=nil {os.exit(4)}
- fmt.printf("players=22 API_calls=%d rejected=0\n",len(results))
+ fmt.printf("players=%d API_calls=%d rejected=0\n",len(b.cases),len(results))
 }

@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-16T09:04:10.391801+00:00",
+  "checks": [
+    {
+      "mode": "software",
+      "hits": 16,
+      "sha256": "a81dc9a81a2d477c5864a0d4222db98b6b0c1f5d085378f3ef639dabe1c1b53b"
+    },
+    {
+      "mode": "software-detach",
+      "hits": 16,
+      "sha256": "e9b1af1719a4ec5cddbeab0d1886f30453995b56cd1487d7f7e33441f78cc5ab"
+    },
+    {
+      "mode": "software-attach",
+      "hits": 16,
+      "sha256": "3eaa74bcb2bff6568bc4fe92ed5c0dafa805e0e28535ec0ffdd63c0ee4fd595f"
+    }
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/trace_match.c": "70af408566c48d099a1ba2f3a781998374e062ae92ad51a5fc0c94873d4ed002",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/run_inplay_trace.py": "5dbab91c524c68e1b8b2ca970b9ef3b481a0dda16d5668fe80ddfc82388c4816",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5",
+    "tools/runtime_probe/capture_match.py": "acccd4cf4878211866cbaef95bdc84fc1c371a51142289ea8afe28ee53a2c334"
+  },
+  "tracer_exe_sha256": "1ed62e2a03b9f152ea0dedb549087ee3df9dfb3724761fd7585bd480af97441c",
+  "limitations": [
+    "Controlled child processes only; no live match validation",
+    "Software breakpoints change process memory and execution timing"
+  ]
+}
