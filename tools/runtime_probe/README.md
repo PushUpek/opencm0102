@@ -110,6 +110,133 @@ The self-test writes `record-collector-self-test.json`. These records are an
 input collection step. Relationships, managers, session tables and the PRNG
 stream remain to be collected before complete refresh API replay.
 
+## Relations, manager and selector session dependencies
+
+```bash
+python3 tools/runtime_probe/capture_session.py --bottle cm-analysis
+python3 tools/runtime_probe/check_session_capture.py
+python3 tools/runtime_probe/replay_source_selector.py
+```
+
+The first command requires the earlier prefix and external-record capture.
+It gathers relation prefixes at staff `+65`, club human/manager pointers,
+leader data at match `+904D+side*D0`, the relevant session window from
+`+9A01` through `+9AD1`, regular/alternate selector rows and the staff IDs
+referenced by those rows. It verifies the entire earlier capture before and
+after traversal, including the fixture pointer and both leader pointers.
+Each record is read twice and all collected records are read again afterward.
+Per-call limits remain 128 records of at most 4096 bytes.
+
+This collector handles regular clubs and rejects affiliate/parent paths.
+The observed staff threshold is **not** an allocation bound: Waterford's
+generated staff indices extend above it. Collection bounds physical indices
+independently and requires successful native reads. Raw records remain in
+ignored `build/live-match-session.json`; the tracked report contains their
+hash, addresses, sizes and decoded selector cases.
+
+The offline traversal check uses the saved fixture and rejects six mutated
+inputs. The replay command executes the original row/slot selector in a private
+mapped PE, relocates its pointers to buffers holding captured rows/IDs, and
+compares four real cases with Odin. It neither injects code into the game nor
+executes the full attribute refresh. Links, database rows and PRNG tracing
+remain separate work.
+
+## Link records and source-helper replay
+
+```bash
+python3 tools/runtime_probe/capture_links.py --bottle cm-analysis
+python3 tools/runtime_probe/check_link_capture.py
+python3 tools/runtime_probe/replay_refresh_source.py
+```
+
+The collector reads 79-byte per-staff database rows below the classification
+threshold and the referenced 80-byte link records. Negative first indices
+suppress the second entry, matching the original lookup. It also records all
+82 runtime alias pairs, the three alias-country IDs, the club database pointer
+and the raw current date. The earlier inline/external/session capture must
+remain byte-identical before and after traversal. New records are read twice,
+then the complete new collection is read again. Raw data is saved only under
+ignored `build/live-match-links.json`; the tracked report holds metadata/hash.
+
+The offline test verifies the captured traversal, oversized-index rejection
+and the absent-first-link rule. Replay runs 004CF5F0, 0053CE90 and 006EBD70
+in a private PE against Odin for all 31 populated player objects, at explicit
+PC24/53/64. Only direct-link and staff-threshold routes are admitted; alias
+entry is rejected before execution. Link indices/pointers are relocated to
+local buffers; record contents and source inputs are preserved. The verified
+date-helper CRT initialization bypass is used. This does not trace the live
+game's control word/calls or replay the complete attribute refresh.
+
+## Remaining context and full API ingestion
+
+```bash
+python3 tools/runtime_probe/capture_context.py --bottle cm-analysis
+python3 tools/runtime_probe/check_context_capture.py
+python3 tools/runtime_probe/run_refresh_input.py
+```
+
+Context collection reads the fixture competition through `+6A`, related-club
+and staff-country IDs, special competition/country globals, CRT mode and PRNG
+globals. It reads all 51,000 table entries and requires the established target
+table hash. The full earlier 50,389-byte match prefix and all prior external
+records must still match before and after collection. New records are read
+twice and the complete set is read again; sampled PRNG globals must remain
+unchanged. This is a stable sequential observation, not an atomic snapshot.
+The offline check rejects six invalid state/table mutations.
+
+`build_refresh_input.py` converts the captured records into explicit Odin API
+values for the 22 on-pitch players. The scope is regular clubs with the observed
+direct-link/staff-threshold routes; affiliate graphs are rejected. Actual
+pointer values are retained as relation identity tokens. The raw current date,
+source players, selector rows, masks/flags, session status, manager data,
+competition context, link data and PRNG state/table are carried through.
+
+`run_refresh_input.py` builds and runs `tools/run_live_refresh`, checks the
+adapter against 93 original source-helper observations, and executes the full
+API for 22 players × PC24/53/64 × update=false/true. Every call starts from the
+same captured input/state; calls are independent, not a simulated live order.
+A second complete run must produce identical output. The 34 float outputs are
+stored as raw bits alongside 63 derived inputs/outputs, auxiliary/roll bytes,
+penalty/counter and final PRNG state in ignored `build/`.
+
+Tracked reports: `live-match-context-result.json`, `context-collector-checks.json`,
+`live-refresh-input-result.json`, `live-refresh-api-result.json`.
+Successful API execution and repeatability do **not** establish equality with
+the original full caller. That differential replay and the live x87/PRNG
+call-order trace remain open.
+
+## Complete original-vs-Odin replay of the saved match
+
+```bash
+python3 tools/runtime_probe/replay_refresh_caller.py
+python3 tools/runtime_probe/check_caller_build.py
+```
+
+This stage runs entirely offline. It verifies all capture/input hashes and
+rejects conflicting overlapping captured bytes before building a binary pack.
+The optional `CM_LIVE_REPLAY` mode of the established caller harness reserves
+captured dynamic address ranges in its own process, failing on collisions.
+It copies saved dynamic records at those addresses to preserve pointer
+identity; module globals/table are copied into the private PE, with PRNG
+pointers rebased. Every call restores all saved regions. The current object
+uses a padded private copy for the existing diagnostic hooks.
+
+The full original caller executes for 22 players × three explicit precisions
+× two update arguments. Comparison covers 213 values per call: 34 float bit
+patterns, 63 derived inputs and 63 outputs, penalty/counter, 10 auxiliary and
+10 roll bytes, 14 roll bounds/results each, and three final PRNG state values.
+Both original and Odin runs repeat identically; a single-bit output mutation
+must be detected. `live-refresh-caller-result.json` records the result.
+
+`check_caller_build.py` compares all five content sections and symbol-resolved
+relocations of the default synthetic build against baseline commit `548ef6b`.
+This verifies that adding the optional mode leaves that build unchanged;
+it does not claim a fresh run of the entire synthetic corpus.
+
+The differential result is limited to this pre-kickoff regular-club snapshot.
+Calls reset to the same observed state; no real call order or entry-time x87
+mode is inferred. The remaining live x87/PRNG trace still needs the game.
+
 ## GUI diagnostic helpers
 
 `game_windows.swift` lists only visible CM windows through macOS CoreGraphics.
@@ -125,3 +252,30 @@ It moves the real host cursor. Use fresh screenshots for coordinates and
 verify results after each meaningful step; never replay a stored navigation
 sequence across unknown screens. Text is bounded printable ASCII, sent with
 120ms spacing. The tested GUI flow is in `tactic-gui-result.json`.
+
+
+## Bounded live refresh trace
+
+`python3 tools/runtime_probe/run_trace.py --self-test` checks two software
+breakpoint modes (32 ordered hits, x87 and successful child continuation).
+Hardware breakpoints produced no hits under this CrossOver setup.
+`--launch` requires no existing game and starts only the hash-verified isolated
+copy under a debugger. It remains unarmed until `build/trace-arm.txt` exists.
+Create that marker at an identified match-preparation screen, then continue
+through the GUI. Software mode temporarily patches four process instructions;
+it restores them and detaches after 22 on-pitch callers. EXE files are unchanged.
+Do not describe this as read-only collection or a timing-neutral trace.
+
+`check_live_trace.py` validates matching caller/refresh entries, side/slot order,
+x87 precision/rounding, each observed PRNG pre-state and caller end-state,
+and the 14 terminal helper call sites. It uses the separately captured table
+and requires the identity/cleanup evidence in `build/`. PRNG return values are
+predicted, not directly sampled. `check_trace_model.py` independently compares
+that transition model with 1,848 original draws from the earlier offline replay.
+
+Measured Arsenal–Liverpool preparation: 22 calls, 308 bounded entries,
+374 x87 samples all 0x027F, zero state/order mismatches. Four restored bytes
+were independently read after detach. See `live-match-trace-result.json`.
+This covers preparation before lineup confirmation, not in-play refresh,
+substitutions or a whole-match/all-thread trace. Raw trace, screenshots, table,
+identity and cleanup evidence remain under ignored `build/`.

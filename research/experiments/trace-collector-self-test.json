@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-16T08:47:49.738387+00:00",
+  "runs": [
+    {
+      "mode": "software",
+      "hits": 16,
+      "x87_control_word": 639,
+      "output_sha256": "5dd8b3f730b139a8ca1b6066b5af6842e6d4a342780332ccc8ecc46d5a071d3d"
+    },
+    {
+      "mode": "software-detach",
+      "hits": 16,
+      "x87_control_word": 639,
+      "output_sha256": "1949fdf7874e153e4c72f349c2cbd26bc156b13bd4265eaac6d44e61904fcef9"
+    }
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/trace_match.c": "65905c3879ada108f63669bcddad7d4f086fe3b5e9f2b8df6f943718b60807fa",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/run_trace.py": "decb4cadc1f67835e8f7a4c9527078764e7145524303a489613538d19616d279",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5"
+  },
+  "limitations": [
+    "Controlled child processes only; no game measurements yet",
+    "Hardware breakpoint trials produced no hits in this CrossOver environment",
+    "Software mode temporarily patches child memory; EXE files are not patched"
+  ]
+}

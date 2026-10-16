@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-16T07:35:12.165440+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "session_report_sha256": "36bd36dbfd98a2bd0a3e177e39979d2b9089bfb992eb8e6eac2090c1b332126c",
+  "input_sha256": "514afd6c7b3aa042e4b94ccb0d69a7f90dbc16e707723b040433b38882c98e16",
+  "output_sha256": "d4aa5e9f6a773156f4524e23217598996c2923565db1690dab685ec5b46ada77",
+  "cases": 4,
+  "comparisons": 8,
+  "mismatches": 0,
+  "observed": [
+    {
+      "side": 0,
+      "alternate": false,
+      "original_row": 3751,
+      "original_slot": 2
+    },
+    {
+      "side": 0,
+      "alternate": true,
+      "original_row": 3751,
+      "original_slot": 2
+    },
+    {
+      "side": 1,
+      "alternate": false,
+      "original_row": 517,
+      "original_slot": 7
+    },
+    {
+      "side": 1,
+      "alternate": true,
+      "original_row": 4279,
+      "original_slot": 0
+    }
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/replay_source_selector.py": "99618dd7ff234e39668d8087fbf0881c771fb36f28b2f5d9ba1e5cce2c1107d3",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5",
+    "tools/penalty_oracle/live_source_selector.c": "fd5eafaa022169e2e3d548313d5dbde1077ecc179da96c5cab142b435fe9eea8",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_live_source_selector/main.odin": "6607c3e5a49dc1878ee9f3f8d9f7820d589a99b88a28da762d8c31cd96b74d82",
+    "src/legacy/match/source_selection.odin": "86b278ed44dedddd241169edb1386c3981e3ab7c5fed83f7ef206f1461fea04f"
+  },
+  "limitations": [
+    "Replay in private mapped PE; no code injected into the live game",
+    "Four captured regular-club selector cases only, not full attribute refresh",
+    "Pointer fields relocated to private fixture buffers; only referenced staff IDs populated",
+    "No live x87 or PRNG call-order trace"
+  ]
+}

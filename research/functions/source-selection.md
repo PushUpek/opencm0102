@@ -1,5 +1,30 @@
 # Selekcja źródła i połączony początek odświeżania
 
+## Rzeczywiste wejścia selektora — 2026-10-16
+
+Z meczu Waterford Utd–Arsenal przed rozpoczęciem pobrano zwykłe i alternatywne
+wiersze obu klubów oraz wszystkie używane przez nie identyfikatory staff.
+`tools/runtime_probe/replay_source_selector.py` wykonuje oryginalne
+008982B0 i00897590 w prywatnie mapowanym PE i porównuje port Odin:
+4 przypadki,8 porównań,zero różnic.
+
+| Strona | Alternate | Wiersz | Slot |
+| --- | --- | ---: | ---: |
+| Waterford | false | 3751 | 2 |
+| Waterford | true | 3751 | 2 |
+| Arsenal | false | 517 | 7 |
+| Arsenal | true | 4279 | 0 (fallback, pusty wiersz) |
+
+Próg staff wynosi15879; wiersz Waterford zawiera poprawne indeksy do15902.
+Próg służy klasyfikacji i nie jest rozmiarem alokacji tablicy runtime.
+Port już sprawdza indeks względem faktycznej długości staff_ids; kolektor
+nie może odrzucać rekordu tylko dlatego, że index>=staff_limit.
+
+To replay przechwyconych wejść w izolowanym harnessie, nie ślad wywołań
+wewnątrz działającej gry i nie pełny replay odświeżania atrybutów.
+[Raport](../experiments/live-source-selector-result.json),
+[kolekcja zależności](../experiments/live-match-session-result.json).
+
 EXE SHA-256 `0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86`.
 2026-10-15. Ta seria zamyka trzy kolejne etapy w opisanych domenach.
 

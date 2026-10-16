@@ -7,10 +7,18 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 - [x] Podstawowa walidacja GUI edytora taktyki.
 - [x] Pierwszy rzeczywisty zrzut przed rozpoczęciem meczu i kontrola struktury.
 - [x] Podstawowe zewnętrzne rekordy staff/player i prefiksy obu klubów.
-- [ ] Pozostałe relacje, menedżerowie i tablice sesji; odtworzenie wejść przez API.
-- [ ] x87 wewnątrz odświeżania oraz ślad kolejności PRNG w meczu.
+- [x] Relacje, menedżer i używane wiersze selekcji oraz stan sesji.
+- [x] Pierwszy replay API na rzeczywistych danych: selektor źródła, 4 przypadki / 8 porównań / 0 różnic.
+- [x] Rekordy linków, wiersze bazy, runtime ID aliasów i bieżąca data.
+- [x] Replay lookupu, korekty linku i helpera źródłowego: 31 zawodników, PC24/53/64, 279 porównań / 0 różnic.
+- [x] Kontekst rozgrywek/powiązań i stabilny stan oraz tablica PRNG.
+- [x] Adapter i wykonanie pełnego API na 22 zawodnikach: 132 przebiegi, bez odrzuceń, powtarzalny wynik; źródła sprawdzone w 93 porównaniach.
+- [x] Pełny caller na przechwyconych wejściach kontra Odin: 132 przypadki / 28 116 porównań / 0 różnic.
+- [x] x87 na granicach odświeżania oraz ślad kolejności PRNG: 22 wywołania, 308 losowań, 374 próbki `0x027F`, bez rozbieżności.
 
-Licznik przypomnienia: 2 z 3 od ostatniego podsumowania.
+TODO sesji zamknięte w opisanym zakresie. Pomiar dotyczy przygotowania meczu Arsenal–Liverpool (12.08.2001), przed potwierdzeniem składu; nie całego spotkania. [Raport](experiments/live-match-trace-result.json).
+
+Dalsze rozszerzenia poza zamkniętą listą: ślad podczas gry i zmian zawodników, kolejne konteksty/kluby oraz pełna sekwencja GUI Copy All.
 
 ## Aktualny zakres odświeżania — licznik i pełna lista pól
 
@@ -1181,3 +1189,118 @@ Dane surowe pozostają lokalnie w build/live-match-records.json.
 Nie jest to jeszcze pełny replay API:pozostają relacje,menedżerowie,
 tablice sesji i strumień PRNG. Zakończono drugi podpunkt od ostatniego
 przypomnienia TODO; licznik2/3.
+
+## Relacje i selektor na rzeczywistym meczu — 2026-10-16
+
+Dalsza kolekcja:59 rekordów,2119 bajtów. Obejmuje12 rekordów relacji,
+menedżera Arsenalu, stan właściwej sesji, progi baz oraz zwykłe/alternatywne
+wiersze obu drużyn i używane identyfikatory staff. Waterford ma pustego
+menedżera w tym zrzucie. Poprzednie65 rekordów i40 obiektów inline oraz
+wskaźnik meczu i liderzy pozostały identyczne. Wszystkie nowe rekordy
+odczytano ponownie po przejściu zależności; zero różnic. Test offline
+potwierdza dokładną trasę odczytu i odrzuca6 mutacji wejść.
+
+Wykryto istotną granicę:staff_limit15879 nie określa rozmiaru tablicy.
+Wiersz Waterford zawiera wygenerowane rekordy do indeksu15902; odczytane
+ID potwierdzają ich istnienie. Kolektor używa niezależnego limitu fizycznych
+indeksów oraz kontroli odczytu. Nie zmieniono logiki portu.
+
+Po trzecim zakończonym punkcie przypomniano TODO. Następnie zakończono
+pierwszy replay rzeczywistych wejść:oryginalny selektor i Odin zgadzają się
+w4 przypadkach /8 porównaniach. Waterford row3751 slot2 w obu wariantach;
+Arsenal row517 slot7 albo alternatywny pusty row4279 i fallback slot0.
+To wykonanie oryginału w prywatnym PE, bez ingerencji w działającą grę.
+Nie jest pełnym replayem odświeżania ani śladem rzeczywistych wywołań.
+
+[Zależności](experiments/live-match-session-result.json),
+[test kolektora](experiments/session-collector-checks.json),
+[replay selektora](experiments/live-source-selector-result.json).
+Pozostają linki i wiersze bazy oraz dopięcie pełnego API; następnie
+x87 wewnątrz odświeżania i kolejność PRNG. Licznik po przypomnieniu:1/3.
+
+## Linki i helper źródłowy na rzeczywistych wejściach — 2026-10-16
+
+Kolekcja rozszerzona o196 rekordów /2596 bajtów:12 wierszy bazy po79 bajtów,
+12 linków po80 bajtów,82 pary runtime ID aliasów,trzy ID krajów aliasów,
+korzenie tablic i bieżącą surową datę.19 zawodników ma ID>=staff_limit
+i pomija lookup;pozostałych12 ma bezpośredni link do klubu. Nie trzeba
+było odczytywać klubów docelowych aliasów. Każdy nowy odczyt i cała
+kolekcja powtórzone; wcześniejsze dane zewnętrzne,sesja i40 obiektów
+inline nadal identyczne. To sekwencyjny odczyt,nie atomowa migawka.
+
+Offline:test dokładnego przejścia,odrzucenie2 zbyt dużych indeksów oraz
+braku pierwszego linku z pominięciem drugiego. Replay:31 zawodników razy
+trzy precyzje PC24/53/64 =93 przypadki,279 porównań,zero różnic.
+Oryginalne004CF5F0,0053CE90 i006EBD70 wykonują lookup,korektę i helper
+źródłowy wraz z datami w prywatnym PE;wyniki zgodne z Odin. Wskaźniki
+i indeksy linków przeniesiono do lokalnych buforów,bez zmiany rekordów.
+Ścieżka aliasu odrzucana w tym korpusie;inicjalizacja CRT dat pominięta
+zweryfikowaną flagą. Nie jest to jeszcze pełne odświeżanie.
+
+[Zebrane dane](experiments/live-match-links-result.json),
+[test kolektora](experiments/link-collector-checks.json),
+[replay](experiments/live-refresh-source-result.json).
+Po kolejnych trzech punktach przypomniano całe TODO;licznik0/3.
+Dalej:pozostałe rekordy kontekstu i adapter pełnego API,pełny replay,
+potem x87 wewnątrz odświeżania i kolejność wywołań PRNG.
+
+## Kontekst i podłączenie pełnego API — 2026-10-16
+
+Pobrano122 rekordy /204391 bajtów:rekord rozgrywek,powiązane kluby,kraje
+zawodników,specjalne ID,CRT mode oraz stan i całą tablicę PRNG. Rekord
+rozgrywek ma ID72 i kategorię1;specjalny globalny ID wynosi31. Tablica
+51000 elementów ma oczekiwany hash EXE. Stan obserwowany:CRT1763917602,
+index16899,bias26915. Jest stabilny przed/po odczycie. Cały wcześniejszy
+prefiks50389 bajtów i wszystkie rekordy pozostały identyczne;nowe rekordy
+odczytano ponownie. Offline:6 uszkodzonych stanów/tabel odrzuconych.
+To nie jest atomowa migawka ani stan przechwycony na wejściu odświeżania.
+
+Adapter tworzy jawne wartości API dla22 zawodników boiskowych,zachowując
+tożsamości wskaźników dla relacji. Nie obejmuje grafu afiliacji ani pełnego
+callera dla rezerwowych bez prawidłowego slotu flag. Źródła adaptera
+sprawdzono przeciw93 wcześniej wykonanym wynikom oryginalnego helpera.
+Pełne refresh_caller wykonało132 niezależne przebiegi:22 zawodników,
+PC24/53/64 i oba warianty update_state. Bez odrzuceń;powtórny przebieg
+z identycznymi wejściami dał identyczny plik wyników. Zapisano bity34 floatów,
+63 wejścia/wyjścia int16,karę/licznik,bajty pomocnicze/losowane i stan PRNG.
+
+To sprawdzenie adaptera i wykonania API,nie dowód zgodności pełnych wyników
+z oryginalnym callerem. Każde wywołanie resetuje wejścia i PRNG do tej samej
+obserwacji przed Kick Off;precyzja/update to warianty testu,nie zmierzone
+argumenty oryginalnych wywołań.
+
+[Kontekst](experiments/live-match-context-result.json),
+[test kolektora](experiments/context-collector-checks.json),
+[wejścia](experiments/live-refresh-input-result.json),
+[wykonanie API](experiments/live-refresh-api-result.json).
+Następne:oryginalny pełny caller na tych samych wejściach i porównanie,
+a następnie x87 i kolejność PRNG w działającym meczu. Licznik TODO:2/3.
+
+## Pełny caller na zapisanym meczu — 2026-10-16
+
+Zakończono porównanie oryginału z Odin:22 zawodników boiskowych,
+PC24/53/64 i update=false/true:132 przypadki /28116 porównań /0 różnic.
+Obejmuje34 float32 bitowo,63 wejścia i63 wyjścia int16,karę/licznik,
+10 bajtów pomocniczych,10 wynikowych,14 granic i14 wyników losowań
+oraz końcowy CRT/index/bias. Oryginał i Odin dają powtarzalny wynik;
+kontrolowana zmiana pojedynczego bitu jest wykrywana.
+
+Harness odtwarza zapisane dynamiczne adresy w osobnym procesie,bez dostępu
+do uruchomionej gry. Nie nadpisuje istniejących obszarów:kolizja alokacji
+przerywa replay. Sprawdza zgodność nakładających się zapisanych bajtów.
+Globale/table kopiowane są do prywatnego PE;wskaźniki PRNG relokowane.
+Każdy przypadek przywraca wszystkie dane wejściowe;hooki diagnostyczne
+wykorzystują dopełnioną kopię bieżącego zawodnika. Kod arytmetyczny
+oryginału i wcześniejsze helpery wykonują się przez dotychczasowy harness.
+
+Pięć sekcji obiektowych i relokacje domyślnego harnessu są identyczne
+z kompilacją źródła548ef6b. Nie uruchamiano ponownie całego starego
+korpusu syntetycznego,bo opcjonalny tryb nie zmienił jego kompilacji.
+[Replay](experiments/live-refresh-caller-result.json),
+[kontrola kompilacji](experiments/refresh-caller-build-isolation.json).
+
+Granice:jeden zrzut przed Kick Off,zwykłe kluby i gracze z poprawnymi
+slotami;nie ma dowodu całej symulacji meczu. Precyzja i update to jawne
+warianty testu,nie zmierzone argumenty wejściowe działającego oryginału.
+Pozostały pomiar x87 i kolejność PRNG w żywym meczu. TODO przypomniano
+po trzecim punkcie;licznik0/3.

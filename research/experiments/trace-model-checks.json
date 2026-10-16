@@ -1,0 +1,14 @@
+{
+  "reference_report_sha256": "357db8530f5e86b7d8f807302a5f4056b69847c27d936a68b74e86be6ba0d32a",
+  "cases": 132,
+  "original_draws_checked": 1848,
+  "mismatches": 0,
+  "sources_sha256": {
+    "tools/runtime_probe/check_trace_model.py": "11b62eb15ff6ac2da68c48638348c7286d4451e1b3c1c135073f3519f1464c4e",
+    "tools/runtime_probe/check_live_trace.py": "667302c80c9c6e165430cd5e6fc6d82886d1f7fcf1c0b939cf78888d7b3f37b8"
+  },
+  "limitations": [
+    "Offline validation of the transition checker; not a live measurement",
+    "This fixture does not wrap inside the final 14 draws"
+  ]
+}

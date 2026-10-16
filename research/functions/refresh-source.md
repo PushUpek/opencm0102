@@ -1,5 +1,25 @@
 # Generator wcześniejszego float: daty, helper i arytmetyka
 
+## Replay rzeczywistych wejść — 2026-10-16
+
+`tools/runtime_probe/replay_refresh_source.py` porównuje oryginalne
+004CF5F0,0053CE90 i006EBD70 z API Odin na31 zawodnikach przechwyconego
+meczu Waterford Utd–Arsenal. Przechwycono bieżącą datę, staff/player,
+club oraz odpowiednie79-bajtowe wiersze bazy i80-bajtowe linki.
+19 zawodników pomija lookup przez próg staff;12 ma dopasowanie bezpośrednie.
+
+PC24/53/64:93 przypadki,279 porównań,zero różnic. Porównano obecność
+i indeks linku w lokalnym fixture, signed korektę oraz signed wynik źródłowy.
+Oryginalny helper wykonuje własny lookup i obliczenie dat; inicjalizacja
+CRT helpera dat jest pominięta sprawdzoną wcześniej flagą.
+
+To prywatny replay PE z przeniesionymi wskaźnikami i indeksami linków;
+działająca gra pozostaje bez modyfikacji. Nie obejmuje ścieżki aliasu,
+pełnego odświeżania ani pomiaru x87 i kolejności PRNG wewnątrz meczu.
+[Raport](../experiments/live-refresh-source-result.json),
+[kolekcja](../experiments/live-match-links-result.json),
+[test kolektora](../experiments/link-collector-checks.json).
+
 EXE SHA-256 `0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86`.
 Analiza i wykonanie: 2026-10-15. Trzy etapy zamknięte; wybór zawodnika
 źródłowego i pełna funkcja 0x006EC010 nadal otwarte.

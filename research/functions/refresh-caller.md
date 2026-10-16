@@ -1,5 +1,51 @@
 # Cały caller odświeżania
 
+## Pomiar przygotowania meczu — 2026-10-16
+
+Osobny przebieg Arsenal–Liverpool, Charity Shield, 12.08.2001 PM:
+22 kolejne wywołania dla slotów 0..10 obu stron jednego obiektu meczu,
+wszystkie z aktualizacją włączoną. Pomiar nastąpił przy przygotowaniu meczu,
+przed potwierdzeniem składu. 374 próbki control word mają `0x027F`
+(PC53, nearest): wejście callera, refreshu i PRNG oraz wyjście callera.
+308 wywołań PRNG daje dokładnie 14 końcowych losowań na zawodnika;
+nie wystąpiły dodatkowe losowania cech. Wszystkie obserwowane stany przed
+losowaniami i na końcu callera zgadzają się z modelem przejść.
+Wyniki losowań są przewidywane z tych stanów, nie próbkowane na powrocie.
+[Raport](../experiments/live-match-trace-result.json).
+
+Programowe breakpointy tymczasowo zmieniały pamięć procesu i jego timing.
+Po 22 wywołaniach debugger odłączył się; niezależny odczyt potwierdził
+przywrócenie wszystkich czterech instrukcji i działający proces gry.
+Pliki EXE pozostały bez zmian. To nie dowód całego meczu, zmian zawodników
+ani wszystkich wątków. Brak losowań cech w tej próbce nie wyklucza ich gdzie indziej.
+
+## Replay wejść rzeczywistego meczu — 2026-10-16
+
+Pełne oryginalne006EECB0..006F05C7 oraz006F44A0..006F45F1 wykonano
+na zapisanych wejściach22 zawodników Waterford Utd–Arsenal. PC24/53/64
+i oba argumenty aktualizacji dają132 niezależne przypadki. Porównano
+28116 wartości z Odin;zero różnic. Oba wykonania są powtarzalne.
+
+Na przypadek:34 bity float32,63 wejścia i63 wyjścia int16,karę,licznik,
+10 bajtów pomocniczych,10 wynikowych bajtów losowych,14 granic i14 wyników
+losowań oraz3 pola końcowego stanu PRNG. Komparator wykrywa kontrolowaną
+zmianę pojedynczego bitu. [Raport](../experiments/live-refresh-caller-result.json).
+
+Wariant CM_LIVE_REPLAY korzysta z dotychczasowych relokacji i hooków
+diagnostycznych. W osobnym procesie odtwarza dynamiczne zakresy pamięci
+pod zapisanymi adresami,odrzuca kolizje,zachowuje tożsamości wskaźników.
+Globale i tablica trafiają do prywatnego PE;wskaźniki PRNG są relokowane.
+Każde wywołanie przywraca ten sam zrzut sprzed Kick Off. Gra nie jest
+uruchamiana ani odczytywana. Oryginalny plik EXE pozostaje bez zmian.
+
+Dodanie opcjonalnego wariantu nie zmienia skompilowanych pięciu sekcji
+ani relokacji domyślnego harnessu syntetycznego względem548ef6b.
+[Kontrola kompilacji](../experiments/refresh-caller-build-isolation.json).
+
+Dowód obejmuje ten jeden kontekst,graczy boiskowych i zwykłe kluby.
+Nie ustala faktycznego trybu x87 na wejściu funkcji ani kolejności PRNG
+w żywym meczu;nie jest odtworzeniem całego przebiegu spotkania.
+
 Oryginał: `006EECB0..006F05C7`, wywoływane `006EC010..006EECA9`
 i `006F44A0..006F45F1`. SHA-256:
 `0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86`.
@@ -63,8 +109,7 @@ Inne niepoprawne wejścia lookupu i dwa poziomy rodziców mają osobne testy.
 Korpus nie wyczerpuje kombinacji atrybutów pozycji; sześć z12 bajtów pozycji
 jest zerowych w integracji. Pełniejszy korpus pozycji pokrywa osobny test kary.
 Obsługiwany jest CRT mode0, nearest-even i skończone ograniczone floaty.
-Nie ma jeszcze weryfikacji wejść rzeczywistego meczu, jego control word x87,
-pełnego śladu PRNG ani GUI edytora.
+Rzeczywiste wejścia i ograniczony pomiar x87/PRNG opisano powyżej. Pełny ślad całego spotkania pozostaje poza tym dowodem.
 
 Uruchomienia z katalogu repozytorium:
 

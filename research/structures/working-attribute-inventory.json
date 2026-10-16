@@ -8,7 +8,7 @@
   "float_fields": 34,
   "continuous_creation_verified": 34,
   "continuous_creation_remaining": 0,
-  "note": "Full float refresh and caller verified on bounded synthetic snapshots. Representative tactic GUI sequences and first real pre-kickoff prefix captured; complete live API replay and PRNG call order remain open.",
+  "note": "Full refresh/caller verified synthetically and on one captured match snapshot. Live match preparation trace separately verifies 22 on-pitch calls, PC53 nearest and 308 ordered PRNG transitions.",
   "fields": [
     {
       "offset": "0x71",
@@ -647,7 +647,7 @@
     "mismatches": 0,
     "report": "research/experiments/refresh-through-relations-result.json"
   },
-  "next_gate": "Collect remaining relationships, managers and session tables; adapt actual match inputs to API; trace x87 and PRNG call order inside refresh.",
+  "next_gate": "Session TODO complete within bounded scope. Further coverage: in-play/substitution traces, additional match contexts and complete GUI Copy All sequence.",
   "selected_player_relation": {
     "status": "continuous_verified",
     "interval": "0x006EEA76..0x006EEBD9",
@@ -723,7 +723,7 @@
     ],
     "gui_report": "research/experiments/live-match-gui-result.json",
     "audit_report": "research/experiments/live-match-audit-result.json",
-    "api_replay": "pending relationships, managers, session tables and input adaptation",
+    "api_replay": "complete caller verified against original on132 independent cases from22 on-pitch players;28116 comparisons,zero differences",
     "prng_trace": "pending",
     "external_records": {
       "status": "bounded_read_only_collection_verified",
@@ -735,6 +735,91 @@
       "fixture_records": 1,
       "report": "research/experiments/live-match-records-result.json",
       "self_test": "research/experiments/record-collector-self-test.json"
+    },
+    "session_dependencies": {
+      "status": "regular_club_dependencies_captured",
+      "records": 59,
+      "bytes": 2119,
+      "relation_records": 12,
+      "report": "research/experiments/live-match-session-result.json",
+      "checks": "research/experiments/session-collector-checks.json"
+    },
+    "source_selector_replay": {
+      "status": "captured_inputs_original_vs_odin_verified",
+      "cases": 4,
+      "comparisons": 8,
+      "mismatches": 0,
+      "report": "research/experiments/live-source-selector-result.json"
+    },
+    "link_dependencies": {
+      "status": "captured_and_repeated_read_verified",
+      "records": 196,
+      "bytes": 2596,
+      "database_rows": 12,
+      "link_records": 12,
+      "alias_pairs": 82,
+      "report": "research/experiments/live-match-links-result.json",
+      "checks": "research/experiments/link-collector-checks.json"
+    },
+    "source_helper_replay": {
+      "status": "captured_inputs_original_vs_odin_verified",
+      "players": 31,
+      "cases": 93,
+      "comparisons": 279,
+      "mismatches": 0,
+      "precisions": [
+        24,
+        53,
+        64
+      ],
+      "report": "research/experiments/live-refresh-source-result.json"
+    },
+    "remaining_context": {
+      "status": "captured_stable_sequential_observation",
+      "records": 122,
+      "bytes": 204391,
+      "random_table_count": 51000,
+      "random_table_matches_target": true,
+      "report": "research/experiments/live-match-context-result.json",
+      "checks": "research/experiments/context-collector-checks.json"
+    },
+    "full_api_execution": {
+      "status": "captured_inputs_accepted_and_repeatable_no_full_original_comparison",
+      "players": 22,
+      "calls": 132,
+      "rejected": 0,
+      "source_adapter_checks_against_original": 93,
+      "report": "research/experiments/live-refresh-api-result.json",
+      "input_report": "research/experiments/live-refresh-input-result.json"
+    },
+    "full_caller_replay": {
+      "status": "captured_inputs_original_vs_odin_verified",
+      "players": 22,
+      "cases": 132,
+      "comparisons": 28116,
+      "mismatches": 0,
+      "precisions": [
+        24,
+        53,
+        64
+      ],
+      "update_state": [
+        false,
+        true
+      ],
+      "original_repeat_identical": true,
+      "single_bit_mutation_detected": true,
+      "report": "research/experiments/live-refresh-caller-result.json",
+      "synthetic_build_isolation": "research/experiments/refresh-caller-build-isolation.json"
     }
+  },
+  "live_trace": {
+    "status": "bounded_match_preparation_verified",
+    "calls": 22,
+    "bounded_entries": 308,
+    "x87_samples": 374,
+    "x87_control_word": "0x027F",
+    "report": "research/experiments/live-match-trace-result.json",
+    "limitation": "Arsenal-Liverpool preparation before lineup confirmation; not a whole-match trace"
   }
 }

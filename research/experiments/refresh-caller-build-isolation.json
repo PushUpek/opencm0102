@@ -1,0 +1,40 @@
+{
+  "baseline_commit": "548ef6bc2819187644f5ee7b7328fac1450483f9",
+  "baseline_source_sha256": "7525cb9af3be3c2b0af2e8233d246d1d21069e91b8bdb671d24f354986b556df",
+  "synthetic_sections_identical": {
+    ".text": {
+      "bytes": 1856,
+      "sha256": "91fccb345f7751745d73de5db3d74758b04ae3e08ae33a16eb56cd99b8555f74"
+    },
+    ".text.startup": {
+      "bytes": 22336,
+      "sha256": "82bf04e56b60649082ee773bcf19385e1dec0b385e8c5f47fcb2399e80969b84"
+    },
+    ".data": {
+      "bytes": 1888,
+      "sha256": "e548de31e74cb0bfe32cdf6cc8ff4532dff2cd1d164615cc560d0631a999b8b9"
+    },
+    ".rdata": {
+      "bytes": 5984,
+      "sha256": "b79c8d377c2711f53eafb4a00352d0c402b5e31089a25c515720791d17d5f7cb"
+    },
+    ".rdata$zzz": {
+      "bytes": 20,
+      "sha256": "2c3a06f1c8f763e9e6041085a24efb863b04c1e728f1ce758f9708f31b637ff4"
+    }
+  },
+  "relocations_identical": true,
+  "sources_sha256": {
+    "tools/runtime_probe/check_caller_build.py": "1d919a4489c509fec2cc78a660467048700a15abd48fa9a47f992c65e78b48ef",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5",
+    "tools/penalty_oracle/refresh_caller.c": "90b5eaedce9159988804c372b25f941b0b75af6869a98300bf84d6563d3f0484",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/human_control_fixture.h": "ba26a709cac5f5b7131faa4acdac0993a78b5cf53801293113af0094debd9dda",
+    "tools/penalty_oracle/saved_prefix_fixture.h": "a18e40866c87e890fb9d2f69a3f33961b06107ccf15b3a96a83833b7a8e1958e",
+    "tools/penalty_oracle/club_alias_fixture.h": "daf58d928c9905dca0863cef1ecae2d34ffa358f29bd4232129f0b135626598c"
+  },
+  "limitations": [
+    "Default build only; optional CM_LIVE_REPLAY mode verified by its differential replay",
+    "Object sections/relocations compared, not a new run of the full synthetic corpus"
+  ]
+}

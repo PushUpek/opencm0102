@@ -1,71 +1,163 @@
 {
-  "date": "2026-10-15T17:57:32.431539+00:00",
+  "date": "2026-10-16T08:31:27.809107+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "method": "WinAPI visible windows filtered by verified test-game PID; client-area GDI capture",
   "probe": {
-    "pid": 204,
-    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+    "pid": 228,
+    "module": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
     "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
-    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
+    "command_line": "\"Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
     "random": {
-      "crt": 1255958651,
-      "bias": 19164,
-      "cursor_va": 11180768,
+      "crt": 1805919672,
+      "bias": 27556,
+      "cursor_va": 11185052,
       "last_va": 11354416
     },
     "threads": [
       {
-        "tid": 208,
-        "eip": 2079642720,
+        "tid": 232,
+        "eip": 2079814168,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": [
           {
-            "offset": 92,
-            "value": 8534320
+            "offset": 56,
+            "value": 8703144
           },
           {
-            "offset": 104,
-            "value": 8534320
+            "offset": 68,
+            "value": 6082322
           },
           {
-            "offset": 116,
-            "value": 9730274
-          },
-          {
-            "offset": 120,
-            "value": 9730274
+            "offset": 100,
+            "value": 7340143
           },
           {
             "offset": 128,
-            "value": 9486636
+            "value": 9718989
           },
           {
-            "offset": 140,
-            "value": 8503419
+            "offset": 184,
+            "value": 9490637
           },
           {
-            "offset": 152,
-            "value": 8534320
+            "offset": 192,
+            "value": 9806915
+          },
+          {
+            "offset": 208,
+            "value": 6080191
+          },
+          {
+            "offset": 212,
+            "value": 6870242
+          },
+          {
+            "offset": 284,
+            "value": 6647137
+          },
+          {
+            "offset": 380,
+            "value": 9719542
+          },
+          {
+            "offset": 400,
+            "value": 9719400
+          },
+          {
+            "offset": 408,
+            "value": 9719036
+          },
+          {
+            "offset": 420,
+            "value": 7845453
+          },
+          {
+            "offset": 432,
+            "value": 4456543
+          },
+          {
+            "offset": 436,
+            "value": 5505089
+          },
+          {
+            "offset": 440,
+            "value": 9764929
+          },
+          {
+            "offset": 456,
+            "value": 9764929
+          },
+          {
+            "offset": 524,
+            "value": 9748316
+          },
+          {
+            "offset": 528,
+            "value": 9902448
+          },
+          {
+            "offset": 540,
+            "value": 9756426
+          },
+          {
+            "offset": 576,
+            "value": 9729251
+          },
+          {
+            "offset": 612,
+            "value": 9485837
+          },
+          {
+            "offset": 928,
+            "value": 9748303
+          },
+          {
+            "offset": 960,
+            "value": 9724441
+          },
+          {
+            "offset": 972,
+            "value": 9724547
+          },
+          {
+            "offset": 976,
+            "value": 8774656
+          },
+          {
+            "offset": 980,
+            "value": 8774639
+          },
+          {
+            "offset": 984,
+            "value": 8774656
+          },
+          {
+            "offset": 1000,
+            "value": 9730785
+          },
+          {
+            "offset": 1004,
+            "value": 4194304
           }
         ]
       },
       {
-        "tid": 280,
+        "tid": 300,
         "eip": 2079645824,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": []
       },
       {
-        "tid": 288,
+        "tid": 308,
         "eip": 2124441823,
         "x87_control_word": 639,
         "stack_readable": false,
         "stack_code_candidates": []
       },
       {
-        "tid": 292,
+        "tid": 312,
         "eip": 2079641808,
         "x87_control_word": 639,
         "stack_readable": true,
@@ -74,7 +166,7 @@
     ]
   },
   "result": {
-    "pid": 204,
+    "pid": 228,
     "windows": [
       {
         "handle": 131166,

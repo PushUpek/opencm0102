@@ -1,0 +1,24 @@
+{
+  "capture_reports_sha256": {
+    "records": "cdec6568f3e8bcc20ac9ddb2c7f13f8c9062e548126b88e37222ce865763cfa3",
+    "session": "36bd36dbfd98a2bd0a3e177e39979d2b9089bfb992eb8e6eac2090c1b332126c",
+    "links": "1da0b5e46563761042b52f7a9dd23afed55c15c808117bf652256c3e9f07e20b",
+    "context": "bc264ed1f27c1fcdd3c2bdf7ce895ab8c0d1a636498bd2615cbee5e1b6e3c729"
+  },
+  "source_replay_report_sha256": "149ee0f93e57601fdf95a1d10e0c79c6637eb02c38809287283d2ef76fb8f938",
+  "output_sha256": "5ca4e49d6d9602ff1f90f8be09492b1c8af9b8024893044df05c5d3743aae5be",
+  "starting_players": 22,
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/runtime_probe/build_refresh_input.py": "47f45e78902d33561e41a30ecb477d821775c19666039e4b4fa67e9198a72dab",
+    "tools/runtime_probe/capture_context.py": "2f6366b65674e751c9986e0e52b492ececb99fd1906682cd74c30bcbfc975d2d",
+    "tools/runtime_probe/capture_session.py": "c4172bf8c4ccd2b2bfa475b35752dcf910021c47d0eaa9fa0f791f2c1f8bfdc1",
+    "tools/runtime_probe/capture_records.py": "807f117c16ad65845c535d0ca134abda1d299a55c9d1220fc6568c1a0bafb733"
+  },
+  "limitations": [
+    "Value adapter for this regular-club snapshot; no affiliate graph",
+    "Call argument update_state is deliberately left to the replay runner",
+    "PRNG state is the observed pre-kickoff state, not a traced refresh-entry state",
+    "Bundle creation alone does not verify output against original instructions"
+  ]
+}

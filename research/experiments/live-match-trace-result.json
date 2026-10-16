@@ -1,0 +1,2025 @@
+{
+  "date": "2026-10-16T08:47:33.824420+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "trace_sha256": "69b2b50707d9e723c52fd5efe2f36fe5aa7d236c80510d3b27ed220e233225c6",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "completed_calls": 22,
+  "bounded_entries": 308,
+  "context": "Arsenal-Liverpool, Charity Shield, 12 August 2001 PM; match preparation before lineup confirmation",
+  "identity_sha256": "e2fed2bd4dd83884e5828f2658aee11a45cb6496253fdd3929160f96f49501c9",
+  "cleanup_sha256": "2c7c5afc5906c740a69122e94be23607754029a236be63715d3fd62c4315d6ff",
+  "measured_sources_sha256": {
+    "tools/runtime_probe/check_live_trace.py": "becc8ade6cb1e45249e2dc21d203d1633aa3542150fe60cc0cbc26d9bfc8c88e",
+    "tools/runtime_probe/trace_match.c": "2ce96a22b1eabd7a3098f7ce0dddf6fc646d548d4bf79dd66f75de83613be273",
+    "tools/runtime_probe/run_trace.py": "decb4cadc1f67835e8f7a4c9527078764e7145524303a489613538d19616d279",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5"
+  },
+  "measured_tracer_exe_sha256": "84d8260a5f23839eda947adf2c574dc4ba81188cad269668de59f3fe9daad9b5",
+  "restored_instructions": [
+    {
+      "address": 7269552,
+      "size": 1,
+      "hex": "83",
+      "label": "7269552"
+    },
+    {
+      "address": 7258128,
+      "size": 1,
+      "hex": "83",
+      "label": "7258128"
+    },
+    {
+      "address": 9490368,
+      "size": 1,
+      "hex": "51",
+      "label": "9490368"
+    },
+    {
+      "address": 7275966,
+      "size": 1,
+      "hex": "5f",
+      "label": "7275966"
+    }
+  ],
+  "gui_evidence_sha256": {
+    "trace-matchday2.png": "7f4a2a4b962cd901cdec237c2b87ac880dd1861cffc7b855bf4e513219ad13e8",
+    "trace-match-select.png": "d0219370dc204a7e61834155eb74d414a94b76555c99a42b2dd1250f3a216526"
+  },
+  "x87_samples": {
+    "639": 374
+  },
+  "calls": [
+    {
+      "call": 0,
+      "side": 0,
+      "slot": 0,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 6,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292138,
+          "bound": 6,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292166,
+          "bound": 8,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 8,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292228,
+          "bound": 11,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292247,
+          "bound": 2,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292266,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292281,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292309,
+          "bound": 14,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292324,
+          "bound": 14,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292352,
+          "bound": 13,
+          "predicted_result": 12
+        },
+        {
+          "return": 7292371,
+          "bound": 15,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 0
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209196,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209252,
+        16256
+      ]
+    },
+    {
+      "call": 1,
+      "side": 0,
+      "slot": 1,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 13,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292138,
+          "bound": 13,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292166,
+          "bound": 3,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292181,
+          "bound": 3,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292228,
+          "bound": 3,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292247,
+          "bound": 10,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292266,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292281,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292309,
+          "bound": 7,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 12,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292371,
+          "bound": 19,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292390,
+          "bound": 14,
+          "predicted_result": 7
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209252,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209308,
+        16256
+      ]
+    },
+    {
+      "call": 2,
+      "side": 0,
+      "slot": 2,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 10,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292138,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292166,
+          "bound": 5,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292181,
+          "bound": 5,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292209,
+          "bound": 15,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292228,
+          "bound": 39,
+          "predicted_result": 16
+        },
+        {
+          "return": 7292247,
+          "bound": 9,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292266,
+          "bound": 8,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292281,
+          "bound": 8,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292309,
+          "bound": 8,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 8,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 11,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292371,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 1
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209308,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209364,
+        16256
+      ]
+    },
+    {
+      "call": 3,
+      "side": 0,
+      "slot": 3,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 12,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292138,
+          "bound": 12,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292166,
+          "bound": 5,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292181,
+          "bound": 5,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292209,
+          "bound": 12,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292228,
+          "bound": 9,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292247,
+          "bound": 9,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292266,
+          "bound": 19,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292281,
+          "bound": 19,
+          "predicted_result": 12
+        },
+        {
+          "return": 7292309,
+          "bound": 7,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292324,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 12,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292371,
+          "bound": 25,
+          "predicted_result": 22
+        },
+        {
+          "return": 7292390,
+          "bound": 13,
+          "predicted_result": 8
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209364,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209420,
+        16256
+      ]
+    },
+    {
+      "call": 4,
+      "side": 0,
+      "slot": 4,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 13,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292138,
+          "bound": 13,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292166,
+          "bound": 9,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292209,
+          "bound": 11,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292228,
+          "bound": 46,
+          "predicted_result": 20
+        },
+        {
+          "return": 7292247,
+          "bound": 5,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292266,
+          "bound": 6,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292281,
+          "bound": 6,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292309,
+          "bound": 5,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292324,
+          "bound": 5,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 10,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292371,
+          "bound": 19,
+          "predicted_result": 15
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 7
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209420,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209476,
+        16256
+      ]
+    },
+    {
+      "call": 5,
+      "side": 0,
+      "slot": 5,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 11,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292138,
+          "bound": 11,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292166,
+          "bound": 9,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292181,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292228,
+          "bound": 55,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292247,
+          "bound": 7,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292266,
+          "bound": 7,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292281,
+          "bound": 7,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292309,
+          "bound": 13,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292324,
+          "bound": 13,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292352,
+          "bound": 11,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292371,
+          "bound": 18,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292390,
+          "bound": 14,
+          "predicted_result": 4
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209476,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209532,
+        16256
+      ]
+    },
+    {
+      "call": 6,
+      "side": 0,
+      "slot": 6,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 11,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292138,
+          "bound": 11,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292166,
+          "bound": 11,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292181,
+          "bound": 11,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292209,
+          "bound": 15,
+          "predicted_result": 14
+        },
+        {
+          "return": 7292228,
+          "bound": 8,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292247,
+          "bound": 16,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292266,
+          "bound": 11,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292281,
+          "bound": 11,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292309,
+          "bound": 16,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292324,
+          "bound": 16,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292371,
+          "bound": 18,
+          "predicted_result": 14
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 6
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209532,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209588,
+        16256
+      ]
+    },
+    {
+      "call": 7,
+      "side": 0,
+      "slot": 7,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 11,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292138,
+          "bound": 11,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292166,
+          "bound": 9,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292181,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 12
+        },
+        {
+          "return": 7292228,
+          "bound": 6,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292247,
+          "bound": 10,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292266,
+          "bound": 12,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292281,
+          "bound": 12,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292309,
+          "bound": 11,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292324,
+          "bound": 11,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292371,
+          "bound": 21,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 6
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209588,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209644,
+        16256
+      ]
+    },
+    {
+      "call": 8,
+      "side": 0,
+      "slot": 8,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 12,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292138,
+          "bound": 12,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292166,
+          "bound": 15,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 15,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292209,
+          "bound": 21,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292228,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 22,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292266,
+          "bound": 13,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292281,
+          "bound": 13,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292309,
+          "bound": 9,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292324,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292352,
+          "bound": 13,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292371,
+          "bound": 21,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292390,
+          "bound": 12,
+          "predicted_result": 8
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209644,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209700,
+        16256
+      ]
+    },
+    {
+      "call": 9,
+      "side": 0,
+      "slot": 9,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 14,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292138,
+          "bound": 14,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292166,
+          "bound": 4,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 4,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292209,
+          "bound": 10,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292228,
+          "bound": 4,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292247,
+          "bound": 8,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292266,
+          "bound": 4,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292281,
+          "bound": 4,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292309,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292324,
+          "bound": 10,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292352,
+          "bound": 12,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292371,
+          "bound": 16,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 1
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209700,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209756,
+        16256
+      ]
+    },
+    {
+      "call": 10,
+      "side": 0,
+      "slot": 10,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292138,
+          "bound": 10,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292166,
+          "bound": 16,
+          "predicted_result": 15
+        },
+        {
+          "return": 7292181,
+          "bound": 16,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292209,
+          "bound": 17,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292228,
+          "bound": 7,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 14,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292266,
+          "bound": 14,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292281,
+          "bound": 14,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292309,
+          "bound": 13,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 13,
+          "predicted_result": 12
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292371,
+          "bound": 22,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292390,
+          "bound": 10,
+          "predicted_result": 1
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209756,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209812,
+        16256
+      ]
+    },
+    {
+      "call": 11,
+      "side": 1,
+      "slot": 0,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 11,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292138,
+          "bound": 11,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292166,
+          "bound": 16,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292181,
+          "bound": 16,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292209,
+          "bound": 15,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292228,
+          "bound": 10,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 2,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292266,
+          "bound": 9,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292281,
+          "bound": 9,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292309,
+          "bound": 7,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292324,
+          "bound": 7,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292371,
+          "bound": 3,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 9
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209904,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11209960,
+        16256
+      ]
+    },
+    {
+      "call": 12,
+      "side": 1,
+      "slot": 1,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 13,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292138,
+          "bound": 13,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292166,
+          "bound": 9,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292181,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292209,
+          "bound": 17,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292228,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292247,
+          "bound": 13,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292266,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292281,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292309,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292324,
+          "bound": 9,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 13
+        },
+        {
+          "return": 7292371,
+          "bound": 20,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292390,
+          "bound": 12,
+          "predicted_result": 4
+        }
+      ],
+      "entry_state": [
+        23938,
+        11209960,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210016,
+        16256
+      ]
+    },
+    {
+      "call": 13,
+      "side": 1,
+      "slot": 2,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 9,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292138,
+          "bound": 9,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292166,
+          "bound": 13,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292181,
+          "bound": 13,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292228,
+          "bound": 15,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292247,
+          "bound": 2,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292266,
+          "bound": 8,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292281,
+          "bound": 8,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292309,
+          "bound": 8,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292352,
+          "bound": 13,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292371,
+          "bound": 12,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292390,
+          "bound": 10,
+          "predicted_result": 9
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210016,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210072,
+        16256
+      ]
+    },
+    {
+      "call": 14,
+      "side": 1,
+      "slot": 3,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292138,
+          "bound": 9,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292166,
+          "bound": 8,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292209,
+          "bound": 15,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292228,
+          "bound": 8,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 2,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292266,
+          "bound": 7,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292281,
+          "bound": 7,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292309,
+          "bound": 10,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292324,
+          "bound": 10,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292352,
+          "bound": 12,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292371,
+          "bound": 14,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 5
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210072,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210128,
+        16256
+      ]
+    },
+    {
+      "call": 15,
+      "side": 1,
+      "slot": 4,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 8,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292138,
+          "bound": 8,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292166,
+          "bound": 10,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292181,
+          "bound": 10,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292228,
+          "bound": 14,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292247,
+          "bound": 2,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292266,
+          "bound": 11,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292281,
+          "bound": 11,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292309,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292324,
+          "bound": 8,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292371,
+          "bound": 14,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292390,
+          "bound": 10,
+          "predicted_result": 7
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210128,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210184,
+        16256
+      ]
+    },
+    {
+      "call": 16,
+      "side": 1,
+      "slot": 5,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 9,
+          "predicted_result": 6
+        },
+        {
+          "return": 7292138,
+          "bound": 9,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292166,
+          "bound": 5,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292181,
+          "bound": 5,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292209,
+          "bound": 16,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292228,
+          "bound": 5,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 9,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292266,
+          "bound": 10,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292281,
+          "bound": 10,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292309,
+          "bound": 6,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292324,
+          "bound": 6,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 13,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292371,
+          "bound": 13,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 2
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210184,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210240,
+        16256
+      ]
+    },
+    {
+      "call": 17,
+      "side": 1,
+      "slot": 6,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 9,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292138,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292166,
+          "bound": 3,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292181,
+          "bound": 3,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292209,
+          "bound": 11,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292228,
+          "bound": 3,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292247,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292266,
+          "bound": 8,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292281,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292309,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292324,
+          "bound": 8,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292352,
+          "bound": 9,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292371,
+          "bound": 25,
+          "predicted_result": 20
+        },
+        {
+          "return": 7292390,
+          "bound": 12,
+          "predicted_result": 5
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210240,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210296,
+        16256
+      ]
+    },
+    {
+      "call": 18,
+      "side": 1,
+      "slot": 7,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 10,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292138,
+          "bound": 10,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292166,
+          "bound": 9,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292181,
+          "bound": 9,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292209,
+          "bound": 14,
+          "predicted_result": 13
+        },
+        {
+          "return": 7292228,
+          "bound": 31,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292247,
+          "bound": 19,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292266,
+          "bound": 6,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292281,
+          "bound": 6,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292309,
+          "bound": 7,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292324,
+          "bound": 7,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292352,
+          "bound": 12,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292371,
+          "bound": 11,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292390,
+          "bound": 9,
+          "predicted_result": 2
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210296,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210352,
+        16256
+      ]
+    },
+    {
+      "call": 19,
+      "side": 1,
+      "slot": 8,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 13,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292138,
+          "bound": 13,
+          "predicted_result": 12
+        },
+        {
+          "return": 7292166,
+          "bound": 4,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292181,
+          "bound": 4,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292209,
+          "bound": 17,
+          "predicted_result": 9
+        },
+        {
+          "return": 7292228,
+          "bound": 7,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292247,
+          "bound": 24,
+          "predicted_result": 15
+        },
+        {
+          "return": 7292266,
+          "bound": 11,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292281,
+          "bound": 11,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292309,
+          "bound": 5,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292324,
+          "bound": 5,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 14,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292371,
+          "bound": 16,
+          "predicted_result": 13
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 10
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210352,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210408,
+        16256
+      ]
+    },
+    {
+      "call": 20,
+      "side": 1,
+      "slot": 9,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 13,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292138,
+          "bound": 13,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292166,
+          "bound": 6,
+          "predicted_result": 5
+        },
+        {
+          "return": 7292181,
+          "bound": 6,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292209,
+          "bound": 15,
+          "predicted_result": 8
+        },
+        {
+          "return": 7292228,
+          "bound": 6,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292247,
+          "bound": 18,
+          "predicted_result": 13
+        },
+        {
+          "return": 7292266,
+          "bound": 10,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292281,
+          "bound": 10,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292309,
+          "bound": 10,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 10,
+          "predicted_result": 7
+        },
+        {
+          "return": 7292352,
+          "bound": 13,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292371,
+          "bound": 16,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292390,
+          "bound": 11,
+          "predicted_result": 0
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210408,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210464,
+        16256
+      ]
+    },
+    {
+      "call": 21,
+      "side": 1,
+      "slot": 10,
+      "update": 1,
+      "match": 73717184,
+      "draws": [
+        {
+          "return": 7292102,
+          "bound": 12,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292138,
+          "bound": 12,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292166,
+          "bound": 5,
+          "predicted_result": 3
+        },
+        {
+          "return": 7292181,
+          "bound": 5,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292209,
+          "bound": 12,
+          "predicted_result": 10
+        },
+        {
+          "return": 7292228,
+          "bound": 3,
+          "predicted_result": 1
+        },
+        {
+          "return": 7292247,
+          "bound": 22,
+          "predicted_result": 11
+        },
+        {
+          "return": 7292266,
+          "bound": 6,
+          "predicted_result": 2
+        },
+        {
+          "return": 7292281,
+          "bound": 6,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292309,
+          "bound": 6,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292324,
+          "bound": 6,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292352,
+          "bound": 10,
+          "predicted_result": 0
+        },
+        {
+          "return": 7292371,
+          "bound": 14,
+          "predicted_result": 4
+        },
+        {
+          "return": 7292390,
+          "bound": 12,
+          "predicted_result": 2
+        }
+      ],
+      "entry_state": [
+        23938,
+        11210464,
+        16256
+      ],
+      "exit_state": [
+        23938,
+        11210520,
+        16256
+      ]
+    }
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/check_live_trace.py": "667302c80c9c6e165430cd5e6fc6d82886d1f7fcf1c0b939cf78888d7b3f37b8",
+    "tools/runtime_probe/trace_match.c": "65905c3879ada108f63669bcddad7d4f086fe3b5e9f2b8df6f943718b60807fa",
+    "tools/runtime_probe/run_trace.py": "decb4cadc1f67835e8f7a4c9527078764e7145524303a489613538d19616d279",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5"
+  },
+  "limitations": [
+    "Instrumented run: software breakpoints pause/resume execution and alter timing",
+    "Sampled refresh invocations only; no claim of a whole-match or all-thread trace",
+    "PRNG return values predicted from verified transitions, not directly sampled at return",
+    "Control word sampled at caller/refresh/RNG entries and caller exit, not every instruction"
+  ]
+}

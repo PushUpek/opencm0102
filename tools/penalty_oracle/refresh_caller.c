@@ -183,8 +183,17 @@ static void graph_rebase(unsigned char *image) {
  for(unsigned i=0;i<sizeof(refs)/sizeof(*refs);i++){uint32_t old,v=(uint32_t)image+refs[i][1]-0x400000;memcpy(&old,image+refs[i][0]-0x400000,4);if(old!=refs[i][1]&&old!=v)die("graph rebase");memcpy(image+refs[i][0]-0x400000,&v,4);}
 }
 
+#ifdef CM_LIVE_REPLAY
+#include "live_refresh_fixture.h"
+#endif
+
 int main(int argc,char **argv) {
+#ifdef CM_LIVE_REPLAY
+ if(argc!=4)die("usage: live caller original capture-pack output");
+ live_prepare(argv[2]);
+#else
  if(argc!=3)die("usage: refresh modifier original output");
+#endif
  unsigned char *image=map_image(argv[1]);
  unsigned char alias_clubs[132*581]={0};uint32_t alias_country=11;for(int i=0;i<132;i++)memcpy(alias_clubs+i*581,&i,4);ca_setup(image,alias_clubs);
  void *derived_hook=install_derived_head(image);void *roll_hook=install_roll(image);
@@ -274,6 +283,10 @@ int main(int argc,char **argv) {
  unsigned char parent_human[128]={0};int parent_staff_id=31,parent_club_id=3;memcpy(parent_human,&parent_staff_id,4);memcpy(alias_clubs+101*581,&parent_club_id,4);hc_ptr(alias_clubs+101*581+0xcf,parent_human);
  Select select=(Select)(image+0x497590);FlushInstructionCache(GetCurrentProcess(),image,0x700000);
  Link helper=(Link)(image+0x13ce90);
+#ifdef CM_LIVE_REPLAY
+ live_replay(image,argv[2],argv[3]);
+ return 0;
+#endif
  const unsigned short modes[]={0x007f,0x027f,0x037f};
  const float floats[]={0,0.0000152587890625f,-0.0000152587890625f,0.125f,5.5f,20,65536,-65536};
  const int16_t bases[]={-32768,-1,0,79,80,124,125,32767};

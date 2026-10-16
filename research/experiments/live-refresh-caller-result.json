@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-16T08:13:41.868623+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "api_report_sha256": "fb5dad64c7446dd9293d82b7d2d7c05965d028677d4f0f49f96986f25a44500e",
+  "pack_sha256": "34907d9ea9f4d127fcb4235ce6b9674b4e431da459820f9faa62315a1336219f",
+  "original_output_sha256": "181a02101fe4a4381bdfeed5b261a17550dc87d403cfc1a51c55c1b6c5e995d7",
+  "players": 22,
+  "cases": 132,
+  "comparisons": 28116,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "original_repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "sources_sha256": {
+    "tools/runtime_probe/replay_refresh_caller.py": "c00b1267b0d343d0481aa683890a2e5ab78a6fdca5376d92fa4225584edc0dd5",
+    "tools/penalty_oracle/refresh_caller.c": "90b5eaedce9159988804c372b25f941b0b75af6869a98300bf84d6563d3f0484",
+    "tools/penalty_oracle/live_refresh_fixture.h": "ee7f4dae2c9a18d325e00ed03958d2f5f37eb06f98559d85f52a07572e359b89",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/human_control_fixture.h": "ba26a709cac5f5b7131faa4acdac0993a78b5cf53801293113af0094debd9dda",
+    "tools/penalty_oracle/saved_prefix_fixture.h": "a18e40866c87e890fb9d2f69a3f33961b06107ccf15b3a96a83833b7a8e1958e",
+    "tools/penalty_oracle/club_alias_fixture.h": "daf58d928c9905dca0863cef1ecae2d34ffa358f29bd4232129f0b135626598c",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5"
+  },
+  "limitations": [
+    "Offline private PE replay with captured dynamic addresses recreated locally; no running-game access",
+    "Each call restores the same pre-kickoff snapshot; precision/update are explicit test variants",
+    "Reuses synthetic harness relocation and diagnostic hooks with unchanged original arithmetic",
+    "On-pitch regular-club snapshot only; no live x87 or PRNG call-order trace"
+  ]
+}
