@@ -647,7 +647,7 @@
     "mismatches": 0,
     "report": "research/experiments/refresh-through-relations-result.json"
   },
-  "next_gate": "Collect external staff/player/club records and replay actual match inputs; trace x87 and PRNG call order inside match refresh.",
+  "next_gate": "Collect remaining relationships, managers and session tables; adapt actual match inputs to API; trace x87 and PRNG call order inside refresh.",
   "selected_player_relation": {
     "status": "continuous_verified",
     "interval": "0x006EEA76..0x006EEBD9",
@@ -723,7 +723,18 @@
     ],
     "gui_report": "research/experiments/live-match-gui-result.json",
     "audit_report": "research/experiments/live-match-audit-result.json",
-    "api_replay": "pending external records",
-    "prng_trace": "pending"
+    "api_replay": "pending relationships, managers, session tables and input adaptation",
+    "prng_trace": "pending",
+    "external_records": {
+      "status": "bounded_read_only_collection_verified",
+      "records": 65,
+      "bytes": 6808,
+      "staff_records": 31,
+      "player_records": 31,
+      "club_prefixes": 2,
+      "fixture_records": 1,
+      "report": "research/experiments/live-match-records-result.json",
+      "self_test": "research/experiments/record-collector-self-test.json"
+    }
   }
 }

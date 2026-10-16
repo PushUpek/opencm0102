@@ -83,6 +83,33 @@ Each completed scan writes `research/experiments/match-scan-result.json`,
 including a scan with zero candidates. No live-capture success report is
 created unless exactly one valid candidate was captured.
 
+## External records from the captured match
+
+```bash
+python3 tools/runtime_probe/capture_records.py --self-test
+python3 tools/runtime_probe/capture_records.py --bottle cm-analysis
+```
+
+The collector follows the existing prefix's `+69/+6D` player-object pointers
+to 110-byte staff and 70-byte player records. It also reads the fixture at
+`M+4792` through `+41`, and the two club pointers at fixture `+1C/+20`
+through club `+244`. Club data is a bounded prefix, not a complete object.
+Every read is repeated; the entire collection is repeated after traversal.
+All 40 inline objects must still equal the captured prefix, including their
+external pointers. Original/copy hashes, PID and canonical process paths are
+checked. Equality across sequential reads does not establish atomicity.
+
+The native reader permits at most 128 records, each at most 4096 bytes,
+and emits no result on an invalid plan or failed/unequal read. Its self-test
+checks an exact 4096-byte controlled buffer and rejects an invalid address;
+the Python runner also checks eight invalid plans/process cases.
+
+Successful runs save raw records only to ignored `build/live-match-records.json`;
+the tracked `live-match-records-result.json` contains addresses, sizes and hashes.
+The self-test writes `record-collector-self-test.json`. These records are an
+input collection step. Relationships, managers, session tables and the PRNG
+stream remain to be collected before complete refresh API replay.
+
 ## GUI diagnostic helpers
 
 `game_windows.swift` lists only visible CM windows through macOS CoreGraphics.

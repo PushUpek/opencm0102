@@ -6,10 +6,11 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 
 - [x] Podstawowa walidacja GUI edytora taktyki.
 - [x] Pierwszy rzeczywisty zrzut przed rozpoczęciem meczu i kontrola struktury.
-- [ ] Zewnętrzne rekordy staff/player/club i odtworzenie wejść przez API.
+- [x] Podstawowe zewnętrzne rekordy staff/player i prefiksy obu klubów.
+- [ ] Pozostałe relacje, menedżerowie i tablice sesji; odtworzenie wejść przez API.
 - [ ] x87 wewnątrz odświeżania oraz ślad kolejności PRNG w meczu.
 
-Licznik przypomnienia: 1 z 3 od ostatniego podsumowania.
+Licznik przypomnienia: 2 z 3 od ostatniego podsumowania.
 
 ## Aktualny zakres odświeżania — licznik i pełna lista pól
 
@@ -1161,3 +1162,22 @@ callera i nie stanowią śladu PRNG. Pełny replay wymaga rekordów zewnętrznyc
 [zrzut](experiments/live-match-capture-result.json),
 [audit](experiments/live-match-audit-result.json). Binarny zrzut i obraz
 są lokalne w ignorowanym build/. Następny punkt: kolekcja rekordów zewnętrznych.
+
+## Podstawowe rekordy zewnętrzne — 2026-10-16
+
+Odczytano31 rekordów staff po110 bajtów i31 player po70 bajtów,
+rekord spotkania przez+41 oraz oba kluby przez+244:65 rekordów,6808 bajtów.
+Każdy rekord odczytano dwukrotnie, a całość ponownie po przejściu wskaźników;
+wszystkie wyniki zgodne. Wszystkie40 obiektów inline nadal są identyczne
+z wcześniejszym prefiksem. Ekran gry nadal pokazuje Kick Off,0:0,23 lipca.
+
+Nowy kolektor nie modyfikuje pamięci procesu. Kontrolowany test4096 bajtów
+przeszedł, niepoprawny adres odrzucono; osiem błędnych planów/procesów
+odrzucono bez wyniku. Kompilacja-Wall-Wextra-Werror bez ostrzeżeń.
+[Raport rzeczywisty](experiments/live-match-records-result.json),
+[test kolektora](experiments/record-collector-self-test.json).
+Dane surowe pozostają lokalnie w build/live-match-records.json.
+
+Nie jest to jeszcze pełny replay API:pozostają relacje,menedżerowie,
+tablice sesji i strumień PRNG. Zakończono drugi podpunkt od ostatniego
+przypomnienia TODO; licznik2/3.
