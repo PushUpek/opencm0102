@@ -4,7 +4,7 @@ import r "../random"
 
 Angle_Input :: struct {
  corridor:Corridor_Input,
- current_angle,target_angle:i16,attribute:i8,mode:u8,
+ current_angle,target_angle:i16,attribute:i8,mode:u8,box_side:u8,has_box_side:bool,
  first,second:u32,output_present:bool,output_byte:u8,
  random:r.State,precision:n.Precision,
 }
@@ -42,7 +42,7 @@ angle_gate :: proc(input:Angle_Input,table:[]i32)->(out:Angle_Result,ok:bool) {
  out.threshold_called=true;out.threshold=75
  if input.mode!=0 {
   distances:=DISTANCE_BITS;bits:=distances[abs(int(p.y)-int(p.target_y))*9+abs(int(p.x)-int(p.target_x))]
-  out.box_called=true;out.box_result=angle_box_test(p.match_side,p.x,p.y,p.target_x,p.target_y)
+  out.box_called=true;out.box_result=angle_box_test(input.has_box_side?input.box_side:p.match_side,p.x,p.y,p.target_x,p.target_y)
   value,valid:=n.angle_threshold(input.attribute,out.box_result,input.first,input.second,bits,input.precision)
   if !valid {return {},false};out.threshold=value
  }

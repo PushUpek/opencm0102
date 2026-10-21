@@ -1,11 +1,11 @@
 package numeric
 
 // Exact signed f32 decoding on a 2^-64 scale. Bounded finite caller domain:
-// magnitude zero, or 2^-32..5000; no host floating-point arithmetic.
+// magnitude zero, or 2^-32..32768; no host floating-point arithmetic.
 angle_fixed :: proc(raw:u32)->(value:i128,ok:bool) {
  bits:=raw&0x7fffffff
  if bits==0 {return 0,true}
- if bits<0x2f800000 || bits>0x459c4000 {return 0,false}
+ if bits<0x2f800000 || bits>0x47000000 {return 0,false}
  exponent:=int(bits>>23)-86
  value=i128((bits&0x7fffff)|0x800000)<<uint(exponent)
  if raw>>31!=0 {value= -value}

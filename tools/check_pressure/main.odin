@@ -36,7 +36,7 @@ main :: proc() {
   case 0:bad.subject_index=40
   case 1:bad.count=12
   case 2:bad.players[0][0x101]=5
-  case 3:bad.players[0][0x1ae]=41
+  case 3:bad.players[0][0x101]=1;bad.players[0][0x1ae]=41
   case 4:bad.list_present=true;bad.existing_count=32766
   case 5:bad.precision=n.Precision(25)
   }

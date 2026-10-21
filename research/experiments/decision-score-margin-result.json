@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-20T23:01:33.512548+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "007116A7",
+  "end_exclusive": "00711761",
+  "cases": 27648,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "repeat_identical": true,
+  "baseline_observer_mismatches": 0,
+  "checker_output": "score-margin cases=27648 draws=10368 adjusted=18432 flag_skipped=17280 signed_negative=9216 wrapped=1559 mismatches=0",
+  "coverage": {
+    "negative_bound": 5616,
+    "zero_bound": 288,
+    "positive_bound": 4464,
+    "draw_less_one": 6199,
+    "draw_ge_one": 4169,
+    "wrap_0_to_255": 1559,
+    "role_one_skipped": 3456,
+    "invalid_slot_rng": 6912,
+    "delta_minus3": 2304,
+    "delta_minus2": 2304,
+    "delta_minus1": 4608
+  },
+  "mutations_detected": {
+    "frame10": true,
+    "frame30": true,
+    "frame_preserved": true,
+    "source100": true,
+    "RNG_final": true,
+    "RNG_site": true,
+    "RNG_bound": true,
+    "RNG_result": true,
+    "RNG_before": true,
+    "RNG_after": true,
+    "input_record5b": true
+  },
+  "corpus_sha256": "275f476c6d66b57207e680a03dc5732e9adb6d870a07af971385477356bef4b5",
+  "sources_sha256": {
+    "tools/penalty_oracle/decision_score_margin.c": "ab261c5561e82747a919954a89dfbb6162306325f02c64f507a16ad7c055d542",
+    "tools/penalty_oracle/decision_choice.c": "e22205ea9b162ee6e87a38651fdc1f93feca7c2b99a4337411612d84fbdf4086",
+    "tools/penalty_oracle/choice_caller.c": "dc822ab198a510bae7a9869721c6f8c962569d53d4804e595908399bcfa45259",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/run_decision_score_margin.py": "aa2bc6bd7d50d8c5f24e25a50ec6e776299e773e8b31d21338dee40392213e00",
+    "tools/check_decision_score_margin/main.odin": "d5e3fa2a5414e14dd6d662ea2f0230eb2ac067e3978dd5770ea1e6618750526c",
+    "src/sim/geometry/decision_score_margin.odin": "af8d417e94d76ccd4569825753224701bbf89490c4998db775c686f8bc91d5c1",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c"
+  },
+  "limitations": [
+    "Constructed valid match pointers, both sides, slot and role-word boundaries; null match would already be dereferenced at entry and is not an executable path.",
+    "Actual original role lookup and RNG are executed. Full frame, source byte, ordered draws and generator state compared; no helper results supplied to Odin.",
+    "Native baseline/observer compare full frame, tracked registers and generator. Entire 1 MiB arena checked for any write beyond source+100.",
+    "Isolated block, not a live match or complete dispatcher."
+  ]
+}

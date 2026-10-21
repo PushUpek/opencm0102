@@ -1,6 +1,74 @@
 # Postęp analizy CM 01/02
 
-Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
+Aktualizacja: 2026-10-21. Lista jest aktualizowana podczas pracy w tym czacie.
+
+## Zlecona kolejność: scenariusz RNG → analiza → live — 2026-10-21
+
+- [x] Rzeczywista gałąź byte 5: 38 wywołań z dwóch meczów / 1294 RNG / 38 RNG `00711714`, dwie dekrementacje `+100` (3→2 i 2→1). Zero różnic, cleanup 81/81 każdej serii. [Dowód](functions/decision-margin-active-20261021.md).
+- [x] Analiza `007118EA..00711A87`: 121 instrukcji / 413 bajtów, dwa wyjścia i ich stos, nowa zależność `006D42A0 → 00600A50`; kontrakt kolejnego portu zapisany. [Dowody](functions/decision-late-gate.md).
+- [ ] Tracer/replay rozszerzony do `007118EA`: kontrolowane 6 wywołań / 102 RNG / 13 nowych RNG / 3 wywołania power / 5 korekt nakładania, zero różnic i identyczne powtórzenie. Live ÍBV–Newcastle: 32 wywołania / 853 RNG / cztery strzały / 12 dopisań, zero różnic, cleanup 81/81. Pozostaje aktywne pokrycie nowych trzech RNG/power/nakładania: w próbce nie wystąpiły. [Dowód i ograniczenia](functions/decision-distance-live-20261021.md).
+
+## Port następnego bloku i celowane live — 2026-10-21
+
+- [x] Numeryka power→double: wszystkie n=0..32 × PC24/53/64 × oba flagi CRT, 198 zgodnych przypadków.
+- [x] Port `00711761..007118EA`: 12 288 przypadków / 6120 RNG, zero różnic; 4 mutacje power i 13 całego bloku wykryte. Zachowane signed i16 oraz dolne 32 bity wyniku i64 __ftol.
+- [x] Ciągły oracle do `007118EA`: 432 przypadki / 4656 RNG / 78 strzałów / 24 dopisania listy, zero różnic; 33 mutacje wykryte. Regresja do `00711761`: 432 / 4155 RNG, nadal zgodna. [Kontrakt i raporty](functions/decision-distance-adjust.md).
+- [x] Aktywna gałąź `00711714` live zamknięta w kolejnych próbach ÍBV–Newcastle i Lazio–Vardar opisanych wyżej. Wcześniejsze próby Anderlecht–FC Haka miały zero trafień i nie były pokryciem gałęzi.
+
+## Kolejne punkty 15 → 16 — 2026-10-21
+
+- [x] Kontrakt `00711761..007118EA`: 98 instrukcji / 393 bajty, cele skoków i stałe zgodne z oryginałem. [Zakres i numeryka](functions/decision-distance-adjust.md).
+- [x] Rozszerzyć kontrolowany tracer do `00711761`: sześć przebiegów / 60 RNG / trzy losowania nowego miejsca / dwie zmiany `+100`, zero różnic.
+- [x] Pomiar 32 rzeczywistych przebiegów: Anderlecht–FC Haka, 1.08.2001, 673 RNG / dwa strzały / 11 dopisań listy / jedna zmiana `+39`, zero różnic; 78 instrukcji przywróconych. Jedna nowa korekta non-5, bez nowego RNG i zmian `+100`. [Dokładne pokrycie](functions/decision-margin-live-20261021.md).
+- [x] Regresja starszej granicy: sześć live / 119 RNG, nadal zero różnic. Gra wstrzymana w 16. minucie przy 0:0.
+- [x] Numeryka i port do `007118EA` (TODO 17) wykonane w kolejnej serii powyżej; aktywny nowy RNG/dekrementacja w meczu pozostają osobną luką (TODO 18).
+
+## Zlecona kolejność 1 → 2 → 3 — 2026-10-21
+
+- [x] Portować blok `007116A7..00711761` jako samodzielną kontynuację oraz wariant złożony z poprzednim dispatcherem.
+- [x] Sprawdzić signed oceny, role, granice RNG i zawijanie `+100`: 27 648 przypadków / 10 368 RNG, zero różnic, 1559 przejść 0→255; 11 mutacji wykrytych.
+- [x] Rozszerzyć ciągły oracle do `00711761`: 432 przypadki / 4155 RNG / 93 strzały, zero różnic, powtórzenie identyczne; 25 mutacji wykrytych. [Kontrakt i raporty](functions/decision-score-margin.md).
+- [x] Rozpoznać zakres od `00711761` i rozszerzyć live — wykonane powyżej, w opisanych granicach pokrycia.
+
+## Wyciszenie i dalsza kolejność 1 → 2 — 2026-10-20
+
+- [x] Wyciszyć mecz przez Medium, następnie ustawić globalne Sound: Off i zatwierdzić. Ponowne otwarcie ustawień potwierdza Off.
+- [x] Kontrolowany tracer pełnego dispatchera: sześć wywołań, trzy strzały, 57 RNG, dwukrotny replay zgodny.
+- [x] Pomiar rzeczywistego dispatchera `007110BB..007116A7`: 38 przebiegów / 865 RNG / dwa strzały / dwie zmiany `+39`, zero różnic i identyczny replay. Cache porównane, bez zmian w próbce; 77 instrukcji przywróconych. [Raport](functions/decision-full-live-20261020.md).
+- [x] Poprawić inline lookup kąta dla tej samej komórki, strażnik lewej trasy oraz domenę F1 od 0.5. Regresja 3492 wywołań wyboru, trzech integracji po 432 przypadki i 12288 przypadków numeryki zgodna. Mecz Arsenal–Barnsley zakończył się 2:1; to nie dowód zgodności pełnego meczu.
+- [x] Wyznaczyć dalszą granicę: `007116A7..00711761`, 55 instrukcji / 186 bajtów, audyt wszystkich bajtów i skoków. [Kontrakt następnego portu](functions/decision-score-margin.md).
+
+## Bieżące zlecenie 1 → 2 → 3 — zakończone w sprawdzonych zakresach
+
+1. [x] Pełne wywołania wyboru z meczu: 6 / 107 RNG / 10 propozycji / 4 zwycięzców, 0 różnic.
+2. [x] Ciągły dispatcher z bramką taktyki do `00711442`: 432 przypadki, 0 różnic.
+3. [x] Blok ocen do `007116A7` i pełny helper strzału: 10 608 przypadków helpera i 432 integracji, 0 różnic.
+
+Pełny odcinek dispatchera do `007116A7` ma dowód syntetyczny oraz 38 zgodnych rzeczywistych przebiegów live.
+
+## Poprzednia zlecona kolejność 1 → 2 → 3 → 4
+
+- [x] 1. Dokończyć pozostałe korekty punktacji `006C79D5..006C86E9`, w tym relacje i końcowe akcje, w jawnej domenie fixture’ów.
+- [x] 2. Złożyć samodzielny `geometry.choice_caller`: strażniki, oceny, rzeczywisty RNG, propozycje i wybór. 3 492 pełne wywołania, 0 różnic; bez wyników helperów lub przechwyconych ocen jako wejść.
+- [x] 3. Porównać pełny wybór, wyniki, zapisy i RNG: 3 492 wywołania, 58 347 zdarzeń RNG, 8 583 propozycje, 0 różnic; 162 rodzaje mutacji / 270 prób wykrytych. [Kontrakt i ograniczenia](functions/choice-caller-port.md).
+- [x] 4. Włączyć wybór do dispatchera `007110BB..00711370`: 432 przypadki, 0 różnic, 13 mutacji wykrytych, oba miejsca wywołania. [Zakres integracji](functions/decision-choice-followup.md).
+- [x] Osobna bramka live pełnego wyboru: sześć rzeczywistych wywołań, 107 RNG, dziesięć propozycji, czterech zwycięzców, 0 różnic. [Dowód](functions/choice-live-20261020.md).
+
+## Uruchomiony mecz i pierwsze porównanie live — 2026-10-20
+
+- [x] Samodzielnie otworzyć i uruchomić sparing po potwierdzeniu płyty: Arsenal–Barnsley, Highbury, pauza 3. minuta / 0:0.
+- [x] Zebrać i porównać 32 rzeczywiste kroki `007110BB..007111F9`: 0 różnic, 7 losowań, 18 kopii listy, powtarzalny Odin; tracer odłączony, siedem instrukcji przywróconych.
+- [x] Poprawić zbyt szeroką interpretację nieużywanych slotów powiązań i zachować ich surowe bajty. Regresja presji, numeryki, 432 przypadków integracji i self-test tracera zgodne. [Szczegóły](functions/decision-live-20261020.md).
+- [x] Rozszerzyć live na pełny wybór `006C6A30`; dwukrotny replay identyczny, 13 rodzajów mutacji wykrytych, 20 instrukcji przywróconych. Pauza w 5. minucie / 0:0. Nie jest to pełny live dispatchera.
+
+## Następna gałąź dispatchera — 2026-10-20
+
+- [x] Rozpoznać `00711370..00711442` i przenieść bramkę taktyki z oryginalnym RNG: 27 648 przypadków / 18 432 losowania, 0 różnic, identyczne powtórzenie, 10 mutacji wykrytych. [Kontrakt i ograniczenia](functions/decision-tactic-gate.md).
+- [x] Wyznaczyć następny blok `00711442..007116A7`: 161 instrukcji / 613 bajtów zgodnych z EXE; zależność strzału `00700BD0` wymaga osobnego domknięcia.
+- [x] Połączyć bramkę z ciągłym oracle do `00711442`: 432 przypadki / 3981 RNG, 0 różnic, 14 mutacji wykrytych. [Kontrakt](functions/decision-choice-tactic.md).
+- [x] Przenieść ocenę do `007116A7` z pełnym helperem strzału: 10 608 przypadków helpera / 72 309 RNG oraz 432 przypadki integracji / 3699 RNG / 93 strzały, 0 różnic. 20 mutacji integracji wykrytych. [Kontrakt](functions/decision-action-score.md).
+- [x] Sprawdzić wybór bramkarza i zapisy obu cache/slotów: 1024 przypadki, 0 różnic. [Pełny helper](functions/shot-score-port.md).
+- [x] Port `007116A7..00711761` i ciągły oracle — zakończone 2026-10-21 (TODO 14).
 
 ## Dalsza analiza za `007111F9` — równolegle do otwartego live
 
@@ -24,9 +92,26 @@ Aktualizacja: 2026-10-16. Lista jest aktualizowana podczas pracy w tym czacie.
 - [x] Rozszerzyć akwizycję do 492 przypadków: wszystkie 9 miejsc RNG i 24 `__ftol`, 31 800 zdarzeń RNG / 42 609 konwersji, 0 różnic bazowy/obserwowany; 3 969 propozycji, 522 remisy. Port końcowej redukcji zwycięzcy zgodny na punktach z oryginału; 11 mutacji wykrytych.
 - [x] Dodać wygenerowane rekordy do pełnego callera: 588 przypadków, 0 różnic bazowy/obserwowany; 12 672 rzeczywiste zapytania odtworzone w Odin, w tym 3 654 w nowej serii i faktyczne przejścia do rekordów nadrzędnych / oba helpery dostępności. Format CCH3, 16 mutacji wykrytych.
 - [x] Obliczać niezależnie pierwszy blok punktacji do `006C6EF0`: najbliższy przeciwnik, taktyka, korekta pozycji i dwie sekwencje x87. 6 270 punktów kontrolnych w 588 wywołaniach, 0 różnic; dodatkowo 62 784 przypadki / 251 136 porównań, 0 różnic. [Kontrakt i domena](functions/choice-initial.md). Format CCH4, 19 mutacji w pełnym korpusie.
-- [ ] Obliczać niezależnie korekty gola/taktyki oraz kontekstu managera przed oceną sąsiada i akcji.
-- [ ] Zamknąć domenę pełnego stanu wejścia i obliczać punkty/propozycje samodzielnie w Odin; corpus nie jest dowodem wszystkich kombinacji grafu ani live.
-- [ ] Dopiero po domknięciu zależności portować wybór i rozszerzyć ślad/granicę dispatchera; nie zastępować nieznanych warunków atrapami.
+- [x] Obliczać niezależnie korekty gola/taktyki do `006C6FC6`: 6 300 punktów kontrolnych w 660 wywołaniach, 0 różnic; wszystkie wyniki gola 0/1/2 × bit 32 źródła oraz pominięcie na połowie. Format CCH5, 24 mutacje wykryte. [Kontrakt i zakres](functions/choice-goal-adjust.md).
+- [x] Ustalić kontrakt bloku managera `006C6FC6..006C711A`: 110 instrukcji / 340 bajtów zgodnych z EXE. Przenieść numeryczną sekwencję `−5 × F1²`: 12 288 przypadków / 24 576 porównań, 0 różnic; 544 wejścia z wynikiem całkowitym zależnym od PC. [Kontrakt i raport](functions/choice-manager-context.md).
+- [x] Złożyć korekty kontekstu managera z lookupem i składem: 6 300 zgodnych punktów kontrolnych w 660 wywołaniach, 0 różnic; ścieżki 1/2/3 zapytań, rzeczywiste rekordy i surowe f80. Format CCH6, 30 mutacji wykrytych.
+- [x] Rozszerzyć pełny caller o celowane null/duplikaty/nieaktywne pierwsze dopasowanie i różne strony źródła/kandydata: 96 nowych przypadków, wszystkie 16 kombinacji osiągnięte; dokładny indeks lookupu porównany z oryginałem. Całość: 756 wywołań, 6 396 punktów kontrolnych, 0 różnic, 34 mutacje wykryte; CCH7. [Macierz i zakres](functions/choice-manager-context.md#targeted-full-caller-identity-coverage-cch7).
+- [x] Przenieść korekty pozycji/atrybutów i taktyki `006C711A..006C723B`: 81 instrukcji / 289 bajtów zgodnych z EXE; obie sekwencje x87 i końcowe lokalne oceny samodzielnie odtworzone. 6 540 punktów kontrolnych w 900 wywołaniach, 0 różnic, 41 mutacji wykrytych. [Kontrakt](functions/choice-position-adjust.md).
+- [x] Przenieść bramkę atrybutów/RNG `006C723B..006C72C4`: 37 instrukcji / 142 bajty zgodne z EXE; samodzielny iloczyn, próg PC→double, bound, wynik RNG i decyzja wywołania sąsiada. 6 684 punktów kontrolnych w 1 044 wywołaniach, 0 różnic, 48 mutacji wykrytych; CCH9. [Kontrakt i zakres](functions/choice-attribute-gate.md).
+- [x] Złożyć port `006BCE80` z callerem i dalszym blokiem do `006C740D`: niezależne wyniki, współrzędne, wspólny RNG, dystans i jakość. 1 140 wywołań / 6 780 punktów kontrolnych, 0 różnic, 56 mutacji wykrytych. Format CCHA. [Kontrakt i celowane pokrycie](functions/choice-neighbor-step.md).
+- [x] Przenieść `006C740D..006C75DD`: wskaźnik bajtowy, kolejność dwóch RNG, korekta jakości i geometria wybranego celu. 1 332 wywołania / 6 972 punkty kontrolne, 0 różnic, 64 mutacje wykryte; wszystkie cztery ścieżki losowań. Format CCHB. [Kontrakt](functions/choice-lane-adjust.md).
+- [x] Przenieść ważony licznik i jakość `006C75DD..006C76C6`: exact word 1, 0/+3, <=1.5/+1, korekta liniowa i bonus potęgowy. 1 476 wywołań / 7 116 punktów kontrolnych, 0 różnic; 70 mutacji wykrytych, licznik do 60, wszystkie bonusy 2700/800/100. Format CCHC. [Kontrakt](functions/choice-density-adjust.md).
+- [x] Złożyć kierunek akcji źródła i warunkową karę RNG `006C76C6..006C771E`: 1 572 wywołania / 7 212 punktów kontrolnych, 0 różnic, 81 mutacji wykrytych. Porównane rzeczywiste argumenty, bajt wyniku, short oraz pełny strumień RNG. Format CCHD. [Kontrakt](functions/choice-action-adjust.md).
+- [x] Przenieść oceny selectorów 52/55 `006C771E..006C77FF`: 1 716 wywołań / 7 356 punktów kontrolnych, 0 różnic, 88 mutacji wykrytych. Porównane surowe f80 i wynik ftol; 10 nowych fixture’ów zachowuje całkowite różnice PC24/53/64. Format CCHE. [Kontrakt](functions/choice-selector-adjust.md).
+- [x] Przenieść korekty presji/kontekstu `006C77FF..006C78E9`: 2 004 wywołania / 7 644 punkty kontrolne, 0 różnic; trzy współczynniki, 48 nowych wzorców, wszystkie 97 mutacji wykryte. Format CCHF. [Kontrakt](functions/choice-pressure-adjust.md).
+- [x] Przenieść gałąź taktyki exact word 1 `006C78E9..006C79D5`: predykaty źródła, rzeczywisty RNG 100 000, wczesne odrzucenie, korekta x87 i trzy zmiany kontekstu. 2 292 wywołania / 7 932 punkty kontrolne, 0 różnic; 12 celowanych przejść po draw=0, wszystkie 111 mutacji wykryte. Format CCHG. [Kontrakt](functions/choice-tactic-one.md).
+- [x] Przenieść `006C79D5..006C7AAA`: taktyka źródła i pola karne źródła/celu; 2 676 wywołań / 8 316 punktów kontrolnych, 0 różnic, 121 mutacji wykrytych. [Kontrakt](functions/choice-source-box.md).
+- [x] Przenieść `006C7AAA..006C7C54`: dwie oceny i premie flag, 2 964 wywołania / 8 604 punkty kontrolne, 0 różnic; 16 celowanych mutacji wykrytych. [Kontrakt](functions/choice-cross-adjust.md).
+- [x] Przenieść korekty pozycji/dystansu `006C7C54..006C7FA1`: 2 964 wywołania / 8 136 końcowych punktów, 0 różnic, 11 celowanych mutacji. [Kontrakt](functions/choice-route-adjust.md).
+- [x] Przenieść bliskość, wolną drogę i aktywność `006C7FA1..006C8257`: ten sam pełny korpus, 0 różnic, 10 celowanych mutacji. [Kontrakt](functions/choice-near-adjust.md).
+- [x] Domknąć końcowe losowania, relacje, akcje i samodzielny caller. [Pełny port i raport](functions/choice-caller-port.md).
+- [x] Zdefiniować jawną domenę wejść i obliczać punkty/propozycje samodzielnie w Odin. Korpus nie dowodzi wszystkich kombinacji grafu ani live.
+- [x] Rozszerzyć niezależny port i natywny oracle dispatchera do granicy przed `00711370`, bez atrap osiąganych helperów.
 
 `006C6A30` ma 2 093 instrukcje, 24 różne cele CALL i dziewięć statycznych
 miejsc RNG. Już wstępne wyjście zużywa dwa losowania i zapisuje wynik — nie

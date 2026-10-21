@@ -13,16 +13,17 @@ p_u32 :: proc(p:[446]u8,at:int)->u32 {return u32(p[at])|u32(p[at+1])<<8|u32(p[at
 
 // 006BCBD0, logical successful-allocation outputs. Heap pointer identity is not
 // part of this API; every copied payload byte is. Input uses 0=null, 1=match,
-// links 1..40=player index+1. Invalid inputs are rejected before processing.
+// Used subject links 1..40=player index+1. Unread link-slot bytes are opaque
+// payload (the original can store packed flags there) and are copied unchanged.
 pressure :: proc(input:Pressure_Input)->(result:Pressure_Result,ok:bool) {
  if input.subject_index>=40 || input.count>11 || input.existing_count>32765 || (input.existing_count!=0 && !input.list_present) {return {},false}
  for id in input.candidates {if id>=40 {return {},false}}
  if input.precision!=.Bits_24 && input.precision!=.Bits_53 && input.precision!=.Bits_64 {return {},false}
  for p in input.players {
   if p[0x27]>1 || p_u32(p,0x19e)>1 {return {},false}
-  for k in 0..<4 {if p_u32(p,0x1ae+k*4)>40 {return {},false}}
  }
  subject:=input.players[input.subject_index];link_count:=i8(subject[0x101]);if link_count>4 {return {},false}
+ for k in 0..<int(max(i8(0),link_count)) {if p_u32(subject,0x1ae+k*4)>40 {return {},false}}
  first,second:=-1,-1;best,runner_up:i16=-1000,-1000
  result.list_count=input.existing_count
  for i in 0..<int(max(i8(0),input.count)) {

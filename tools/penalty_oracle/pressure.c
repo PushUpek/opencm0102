@@ -7,7 +7,7 @@ static uint32_t seedp;
 static uint32_t nextp(void){seedp=seedp*1664525u+1013904223u;return seedp;}
 static void normalize(unsigned char *out,const unsigned char *p,unsigned char *match){
  memcpy(out,p,446);uint32_t m;memcpy(&m,p+0x19e,4);if(m && m!=(uint32_t)match)die("foreign match");put32p(out+0x19e,m!=0);
- for(int k=0;k<4;k++){uint32_t v;memcpy(&v,p+0x1ae + k*4,4);if(v){uint32_t d=v-(uint32_t)(match+0x4796);if(d%446 || d/446>=12)die("foreign link");v=d/446+1;}put32p(out+0x1ae + k*4,v);}
+ for(int k=0;k<4;k++){uint32_t v;memcpy(&v,p+0x1ae + k*4,4);if(v){uint32_t d=v-(uint32_t)(match+0x4796);if(d%446 || d/446>=12){if(k<(signed char)p[0x101])die("foreign used link");continue;}v=d/446+1;}put32p(out+0x1ae + k*4,v);}
 }
 typedef unsigned char (__attribute__((thiscall)) *PressureFn)(void *,void *,int16_t *,void *);
 typedef void (__attribute__((thiscall)) *AppendFn)(void *,void *,int);
@@ -45,6 +45,8 @@ int main(int argc,char **argv){
    }
    for(int side=0;side<2;side++)memcpy(match+0x9796+side*0x18e3,roles+side*128,128);
    if(n>=32)for(int i=1;i<12;i++)if(i>(signed char)subject[0x101] && nextp()%7==0)put32p(subject+i*446+0x19e,0);
+   /* Real live records carry opaque packed data in unread link slots. */
+   if(n%4==1)for(int i=0;i<12;i++){unsigned char *p=subject+i*446;if((signed char)p[0x101]<4)put32p(p+0x1ba,(uint32_t[]){0x1e000,0x804e000,0x52aa0000,0xffff}[i%4]);}
    unsigned char ids[11];for(int i=0;i<11;i++)ids[i]=n%17==16?1:1+(i+n%11)%11;
    unsigned other=1-subject[0x27];unsigned char *cell=match+0x215e + (5+4*12)*90;cell[0x58+other]=count;for(int i=0;i<11;i++)put32p(cell+other*44+i*4,(uint32_t)(subject+ids[i]*446));
    unsigned char list[14]={0};unsigned char list_present=n%5!=1,existing=n%7==0 && list_present;

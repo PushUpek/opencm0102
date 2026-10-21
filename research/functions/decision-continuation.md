@@ -113,3 +113,9 @@ pressure-arithmetic cases, all without differences.
 Live replay of this boundary remains pending. Existing live cache evidence
 ends at its entry and does not establish equality for this continuation.
 No full action, match scheduler or full-match equality is claimed.
+
+## Extended composed boundary (2026-10-20)
+
+The independently compared span now reaches before 00711370, including both
+full-choice calls and list payloads. See [integration contract](decision-choice-followup.md).
+This extends synthetic native verification; the live-match gate remains open.

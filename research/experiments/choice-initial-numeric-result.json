@@ -1,9 +1,9 @@
 {
-  "date": "2026-10-16T21:13:05.298013+00:00",
+  "date": "2026-10-20T19:28:36.637367+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "scope": "Original 006C6E47..006C6E5F and 006C6EB2..006C6ED1, including original ftol",
-  "cases": 62784,
-  "comparisons": 251136,
+  "cases": 104640,
+  "comparisons": 418560,
   "mismatches": 0,
   "repeat_identical": true,
   "precision": [
@@ -13,9 +13,9 @@
   ],
   "distance_inputs": 109,
   "signed_word_inputs": 16,
-  "float_inputs": 12,
-  "raw_precision_sensitive_inputs": 19632,
-  "integer_precision_sensitive_inputs": 3702,
+  "float_inputs": 20,
+  "raw_precision_sensitive_inputs": 30128,
+  "integer_precision_sensitive_inputs": 4982,
   "mutations_detected": {
     "distance_integer": true,
     "quality_integer": true,
@@ -25,22 +25,22 @@
     "float_domain": true
   },
   "control_and_stack_preserved": true,
-  "corpus_sha256": "4df26bed5718e73c753cc77ae29d880b1a51d699155d945858e6d2d98de13765",
+  "corpus_sha256": "52920de5c8d05f0e191f08fb0410155171f9a43b0a708d0de9a6eb01f40392b2",
   "sources_sha256": {
-    "src/sim/numeric/choice_initial.odin": "89a11f12db0c9011ab2c91aa339b7b3a882139b0dacfab4f9ffb3ed55069c91c",
-    "src/sim/numeric/angle_threshold.odin": "ee725059a13043d15cf6c9a74e2201d448550c4037f24ec096e41aa86477ff78",
+    "src/sim/numeric/choice_initial.odin": "167707805159005a6201590d1303bd9e769ca902870936950ee459b6acee6e01",
+    "src/sim/numeric/angle_threshold.odin": "3f0fc2709caac5fb6470f5d09e1cd6deca454b9e88f9784e9febe5d4c9e6217d",
     "src/sim/numeric/neighbor_score.odin": "5d6fb8a3e796a4f061ef9a8eb730269fb9c43160f71ccf466bfa6a31f9b7ed6c",
     "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
-    "tools/check_choice_initial_numeric/main.odin": "6f772204350eb36a92f806b7c3dc3a9ab2ab8168adef384268291d8259c20014",
-    "tools/penalty_oracle/choice_initial_numeric.c": "7b7cb66192d9ff1130e7444d917c16807a81c1b6ad5294e7d4e8ede39885b1dd",
-    "tools/penalty_oracle/run_choice_initial_numeric.py": "0a74dc20bcb3517e290d62bb78b8a0bf6f4438cf3ceeab6799a79569b3fcbeec",
+    "tools/check_choice_initial_numeric/main.odin": "1f8735145e7cdbd69af08d132f47e08278c07e4170187f69f9bf7283d513d635",
+    "tools/penalty_oracle/choice_initial_numeric.c": "34163efd68ec1ea23004dc0686f0e4d5e967cc8e71dbaf0d639454537a73de17",
+    "tools/penalty_oracle/run_choice_initial_numeric.py": "7424f077959ebeaecaca42d07ef6500d3ec29a72d62acab14de406c5d7cede29",
     "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
   },
   "limitations": [
-    "Distance zero or finite 1..5000; quality f32 zero or finite magnitude 2^-32..5000; signed word i16.",
+    "Distance zero or finite 1..5000; quality f32 zero or finite magnitude 2^-32..32768; signed word i16.",
     "Original sequence boundaries use private returns; ftol observer preserves f80 and executes actual original converter.",
     "Four constant operands and both calls fingerprinted; shared loader patches an unrelated unused penalty fragment.",
     "Position and nearest-opponent search are compared separately through full-caller initial checkpoints.",
-    "Only the first two conversion sequences are ported; full score generation remains open."
+    "This report only validates two conversion sequences; full caller and actual live invocations have separate reports."
   ]
 }

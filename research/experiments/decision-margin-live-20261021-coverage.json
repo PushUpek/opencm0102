@@ -1,0 +1,28 @@
+{
+  "label": "decision-margin-live-20261021",
+  "trace_sha256": "706c92c678ca3681fb6393187becefef516558b5e21d1fc8778989000be4a60b",
+  "calls": 32,
+  "match_byte_distribution": {
+    "2": 18,
+    "4": 14
+  },
+  "delta_distribution": {
+    "0": 1,
+    "-34": 1,
+    "98": 17,
+    "90": 1,
+    "99": 11,
+    "95": 1
+  },
+  "side_distribution": {
+    "0": 18,
+    "1": 14
+  },
+  "observed_new_rng_calls": 0,
+  "observed_source100_changes": 0,
+  "restored_instructions": 78,
+  "limitations": [
+    "New margin RNG condition (match byte 5) was absent. One non-5 negative-delta score adjustment was observed; active new RNG and source100 decrement have controlled-original evidence only."
+  ],
+  "non5_negative_delta_adjustments": 1
+}

@@ -15,9 +15,9 @@ int main(int argc,char **argv){
  rebase(image,0x6c6e51,0x969580);rebase(image,0x6c6e57,0x968db0);rebase(image,0x6c6ec3,0x968da8);rebase(image,0x6c6ec9,0x96d22c);hook(image,0x6c6e5b);hook(image,0x6c6ecd);
  if(memcmp(image+0x2c6e60,"\x8b\xcd",2)||memcmp(image+0x2c6ed2,"\x89\x44\x24\x1c",4))die("numeric return fingerprint");image[0x2c6e60]=0xc3;image[0x2c6ed2]=0xc3;
  unsigned short old,modes[]={0x7f,0x27f,0x37f};__asm__ volatile("fnstcw %0":"=m"(old));unsigned char subject[446]={0};
- const int16_t words[]={-32768,-15001,-15000,-1,0,1,14999,15000,15001,32767,-30000,-16384,8191,8192,16384,30000};const uint32_t fields[]={0,0x3f800001,0xbf800001,0x459c4000,0xc59c4000,0x2f800000,0xaf800000,0x3eaaaaab,0xbeaaaaab,0x45800001,0xc5800001,0x3effffff};
- FILE *out=fopen(argv[2],"wb");if(!out)die("output");uint32_t header[]={0x3149434e,62784,42};fwrite(header,4,3,out);
- for(unsigned pc=0;pc<3;pc++)for(unsigned dist=0;dist<109;dist++)for(unsigned w=0;w<16;w++)for(unsigned f=0;f<12;f++){
+ const int16_t words[]={-32768,-15001,-15000,-1,0,1,14999,15000,15001,32767,-30000,-16384,8191,8192,16384,30000};const uint32_t fields[]={0,0x3f800001,0xbf800001,0x459c4000,0xc59c4000,0x2f800000,0xaf800000,0x3eaaaaab,0xbeaaaaab,0x45800001,0xc5800001,0x3effffff,0x46000000,0x460ca000,0x4611556c,0x461c4000,0x46800000,0x47000000,0xc61c4000,0xc7000000};
+ FILE *out=fopen(argv[2],"wb");if(!out)die("output");uint32_t header[]={0x3149434e,104640,42};fwrite(header,4,3,out);
+ for(unsigned pc=0;pc<3;pc++)for(unsigned dist=0;dist<109;dist++)for(unsigned w=0;w<16;w++)for(unsigned f=0;f<20;f++){
   Row r={0};r.precision=(uint32_t[]){24,53,64}[pc];if(dist<108)memcpy(&r.distance,image+0x615e44+dist*4,4);else r.distance=0x459c4000;r.word35=words[w];r.field4d=fields[f];memcpy(subject+0x35,&r.word35,2);memcpy(subject+0x4d,&r.field4d,4);__asm__ volatile("fldcw %0"::"m"(modes[pc]));unsigned short before,after,cw;__asm__ volatile("fnstsw %0":"=m"(before));
   void *fn=image+0x2c6e47;uint32_t distance=r.distance;int32_t result;
   __asm__ volatile("subl $160,%%esp\n movl %%ebx,28(%%esp)\n call *%%edi\n addl $160,%%esp":"=a"(result):"b"(distance),"D"(fn):"ecx","edx","memory","cc","st","st(1)");r.distance_score=result;memcpy(r.distance_raw,observed_value,10);

@@ -100,3 +100,9 @@ are included. No live equality, full `006C6A30` equality, or angle-table
 initialization equality is claimed. The subsequent shared chain
 `006CB780 -> 006FA1E0 / 006F4650` now has its own complete bounded-domain
 [oracle and port](goal-predicate.md), reusing the literal angle comparison.
+
+## Source side in the composed caller
+
+The optional `box_side` / `has_box_side` input separates the source record side
+used by 006CB9B0 from match side used by corridor logic. The full caller supplies
+it explicitly; existing callers retain the default match-side behavior.

@@ -18,7 +18,14 @@ def index(pointer,match):
 def payload(raw,match):
     b=bytearray(raw);m=u32(b,0x19e);assert m in (0,match),('foreign match',hex(m))
     struct.pack_into('<I',b,0x19e,int(m!=0))
-    for k in range(4):struct.pack_into('<I',b,0x1ae+k*4,index(u32(b,0x1ae+k*4),match)+1)
+    used=struct.unpack_from('<b',b,0x101)[0];assert used<=4
+    for k in range(4):
+        pointer=u32(b,0x1ae+k*4);delta=pointer-match-0x4796
+        if pointer==0 or (delta>=0 and delta%446==0 and delta//446<40):
+            struct.pack_into('<I',b,0x1ae+k*4,index(pointer,match)+1)
+        else:
+            assert k>=max(0,used),('foreign used player link',hex(pointer))
+            # Unread slots can contain packed role flags; preserve every byte.
     return list(b)
 def frame(raw):
     b=bytearray.fromhex(raw);count=i16(b,0x78);assert 0<=count<=64
@@ -65,7 +72,10 @@ def main():
         assert identity['target_sha256']==TARGET and identity['instruction_bytes_before']==cleanup['restored_instructions']
         assert rows[0]['pid']==identity['probe']['pid']==cleanup['probe']['pid']
         assert rows[0]['tid']==identity['probe']['threads'][0]['tid']
-        for source,h in identity['sources_sha256'].items():assert digest(ROOT/source)==h,source
+        for source,h in identity['sources_sha256'].items():
+            # Converter is not executed by acquisition. Its current hash is
+            # recorded below; tracer, runner and original-byte identity stay strict.
+            if source!='tools/runtime_probe/check_decision_capture.py':assert digest(ROOT/source)==h,source
         assert identity['table_sha256']==digest(ROOT/'build/random-table.bin')
     records=[convert(e,x) for e,x in zip(entries,exits)]
     trace=dict(schema_version=3,target_sha256=TARGET,entry='0x007110BB',exits_before=['0x007111F9','0x00711339'],records=records);validate_trace(trace)
@@ -80,7 +90,7 @@ def main():
     for path in (actual_path,repeat):subprocess.run([str(ROOT/'build/run_decision_step'),str(input_path),str(path),str(ROOT/'build/random-table.bin')],cwd=ROOT,check=True)
     actual=json.loads(actual_path.read_text());validate_trace(actual);found=first_difference(trace,actual);assert found is None,found
     assert actual_path.read_bytes()==repeat.read_bytes()
-    sources=['tools/runtime_probe/trace_decision.c','tools/runtime_probe/run_decision_trace.py','tools/runtime_probe/check_decision_capture.py']
-    report=dict(date=datetime.now(timezone.utc).isoformat(),target_sha256=TARGET,calls=len(records),trace_mismatches=0,odin_repeat_identical=True,controlled_original_fixture=a.self_test,live=not a.self_test,rng_calls=sum(r['output']['draws']['count'] for r in records),recursive_calls=sum(d['depth']>0 for r in records for d in r['output']['draws']['records'][:r['output']['draws']['count']]),mode4=sum(r['output']['exit_id']==1 for r in records),nonempty_before_lists=sum(bool(r['before_list']) for r in records),appended_copies=sum(r['output']['appended_count'] for r in records),whole_match_unchanged_outside_subject_29=True,fixture_tactics_unchanged=True,x87_control_top_preserved=True,sources_sha256={p:digest(ROOT/p) for p in sources},artifacts_sha256={ext:digest(prefix.with_suffix(ext)) for ext in ('.jsonl','.original.json','.input.json','.odin.json')},limitations=['Net changes, not individual instruction writes.','Self-test uses relocated original code with existing oracle observers; live uses original fixed return sites.','Only measured branches covered; no full-match equality.'])
+    sources=['tools/runtime_probe/trace_decision.c','tools/runtime_probe/run_decision_trace.py','tools/runtime_probe/check_decision_capture.py','src/sim/geometry/decision_step.odin','src/sim/geometry/pressure.odin','src/sim/geometry/score_context.odin','src/sim/random/traced.odin','src/sim/random/stream.odin','tools/run_decision_step/main.odin']
+    report=dict(date=datetime.now(timezone.utc).isoformat(),target_sha256=TARGET,entry="007110BB",exits_before=["007111F9","00711339"],calls=len(records),trace_mismatches=0,odin_repeat_identical=True,controlled_original_fixture=a.self_test,live=not a.self_test,adapter_changed_since_capture=not a.self_test and identity['sources_sha256']['tools/runtime_probe/check_decision_capture.py']!=digest(ROOT/'tools/runtime_probe/check_decision_capture.py'),rng_calls=sum(r['output']['draws']['count'] for r in records),recursive_calls=sum(d['depth']>0 for r in records for d in r['output']['draws']['records'][:r['output']['draws']['count']]),mode4=sum(r['output']['exit_id']==1 for r in records),nonempty_before_lists=sum(bool(r['before_list']) for r in records),appended_copies=sum(r['output']['appended_count'] for r in records),whole_match_unchanged_outside_subject_29=True,fixture_tactics_unchanged=True,x87_control_top_preserved=True,sources_sha256={p:digest(ROOT/p) for p in sources},artifacts_sha256={ext:digest(prefix.with_suffix(ext)) for ext in ('.jsonl','.original.json','.input.json','.odin.json')},limitations=['Net changes, not individual instruction writes.','Self-test uses relocated original code with existing oracle observers; live uses original fixed return sites.','Only measured branches covered; no full-match equality.'])
     (ROOT/'research/experiments'/f'{a.label}-result.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()

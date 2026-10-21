@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-20T15:32:34.878966+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "entry": "007110BB",
+  "exits_before": [
+    "007111F9",
+    "00711339"
+  ],
+  "calls": 32,
+  "trace_mismatches": 0,
+  "odin_repeat_identical": true,
+  "controlled_original_fixture": false,
+  "live": true,
+  "adapter_changed_since_capture": true,
+  "rng_calls": 7,
+  "recursive_calls": 0,
+  "mode4": 0,
+  "nonempty_before_lists": 0,
+  "appended_copies": 18,
+  "whole_match_unchanged_outside_subject_29": true,
+  "fixture_tactics_unchanged": true,
+  "x87_control_top_preserved": true,
+  "sources_sha256": {
+    "tools/runtime_probe/trace_decision.c": "5917f3ef559234998fd9fa388887f43fa25cbeec01394c7e358ded5c57c6ccfc",
+    "tools/runtime_probe/run_decision_trace.py": "d17ed2dc5bedf047cc880a5abb1f60a61939fbe2c7686a7cbd08e424bbb7a7db",
+    "tools/runtime_probe/check_decision_capture.py": "1f2622afa3ade3c17b70f61f0a64307025f08c588308bb362ac6614c2ff57347",
+    "src/sim/geometry/decision_step.odin": "fbca2eab68a136e3a2455291cb2eabb5412dbe7d28669e4b2cf23213be1ce921",
+    "src/sim/geometry/pressure.odin": "a1ad14626d0d6e83d70e25ed6b413456053599c95f1b6be5a844c207bb5293f9",
+    "src/sim/geometry/score_context.odin": "f76e7941e7d169794f39b276e2298d9626edc33cc5d68f134d0e93f259505c8c",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "tools/run_decision_step/main.odin": "92a97853c33d25f078187e871e0ac4ada6d342eb89443f88694390b06a24322e"
+  },
+  "artifacts_sha256": {
+    ".jsonl": "dcfdffcca7f197bbb9edc21a2d9b163f6e87f6ebfa59c8075b89a0c6a1a256b8",
+    ".original.json": "a82fa17d8646ea9b0f9359d608a29d87215817e89c87a0310c869a013facecca",
+    ".input.json": "e00f98f2eed440ac909894552a928fa0a7984163daa3604ccc415f8e05d499b2",
+    ".odin.json": "6532e1a4c345c19a82783f076d63ca91ec952c2b92363ba533c0fa5d0ac56538"
+  },
+  "limitations": [
+    "Net changes, not individual instruction writes.",
+    "Self-test uses relocated original code with existing oracle observers; live uses original fixed return sites.",
+    "Only measured branches covered; no full-match equality."
+  ]
+}

@@ -8,7 +8,7 @@ Choice_Initial_Values :: struct {
 }
 // 006C6E47..006C6E5F and 006C6EB2..006C6ED6. Each arithmetic instruction
 // rounds independently at x87 PC. Distance is zero or finite 1..5000;
-// field4d is zero or finite magnitude 2^-32..5000, signed word35 is unrestricted.
+// field4d is zero or finite magnitude 2^-32..32768, signed word35 is unrestricted.
 choice_initial_values :: proc(distance_bits:u32,word35:i16,field4d:u32,tactic_one:bool,p:Precision)->(out:Choice_Initial_Values,ok:bool) {
  if p!=.Bits_24 && p!=.Bits_53 && p!=.Bits_64 {return {},false}
  if distance_bits!=0 && (distance_bits<0x3f800000 || distance_bits>0x459c4000) {return {},false}

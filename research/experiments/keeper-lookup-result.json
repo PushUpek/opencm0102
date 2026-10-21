@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-20T19:31:06.707869+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CE110",
+  "cases": 1024,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "checker_output": "keeper cases=1024 changed-bytes=2052 empty=640 mismatches=0",
+  "mutations_detected": {
+    "selected": true,
+    "home_cache": true,
+    "away_cache": true,
+    "player_slot": true,
+    "substitute_previous_slot": true,
+    "unrelated_match_write": true
+  },
+  "corpus_sha256": "f44efa0c2d0dc8e78101ec6942948486f9d37eb93e1ac74f01cc701cfd5ca4e4",
+  "sources_sha256": {
+    "src/sim/geometry/keeper_lookup.odin": "24e871466c9ee7e32c0b79b5edc1b21f9bb1c2560ec77047fecdcdb053d2e4d3",
+    "tools/check_keeper_lookup/main.odin": "40cc3d1adfaae381abb056adc35ab6f06f52182ce0fafacb71cbb253e0f748a0",
+    "tools/penalty_oracle/keeper_lookup.c": "66a200c7b2bab24bd773a52020a64fff2ea8b68c22d8e6593c2e96f52869b69f",
+    "tools/penalty_oracle/run_keeper_lookup.py": "3aeeeb59a4533f1931e01fa676b5dff1de3468eacf22e8321793c14c9aa9072d",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "limitations": [
+    "Synthetic valid roster and tactic pointers, caches null or roster identity.",
+    "Both caches and all 65536 match bytes compared, including slot repair.",
+    "No RNG or x87 arithmetic in this helper; full shot helper remains separate."
+  ]
+}

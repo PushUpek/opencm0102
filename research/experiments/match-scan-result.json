@@ -1,127 +1,95 @@
 {
-  "date": "2026-10-16T05:29:43.518469+00:00",
+  "date": "2026-10-20T15:32:00.153048+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "phase": "read-only candidate scan; GUI and match phase unknown",
   "scan": {
     "candidates": [
-      156148112
+      59357352
     ],
-    "scanned_bytes": 115466424,
+    "scanned_bytes": 152959244,
     "truncated": false,
     "read_failures": 0
   },
   "probe": {
-    "pid": 204,
+    "pid": 340,
     "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
     "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
     "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
     "random": {
-      "crt": 1763917602,
-      "bias": 26915,
-      "cursor_va": 11218016,
+      "crt": 1797945669,
+      "bias": 27434,
+      "cursor_va": 11181524,
       "last_va": 11354416
     },
     "threads": [
       {
-        "tid": 208,
-        "eip": 2079643184,
+        "tid": 344,
+        "eip": 8375213,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": [
           {
-            "offset": 0,
-            "value": 9728681
-          },
-          {
-            "offset": 24,
-            "value": 6870439
-          },
-          {
-            "offset": 52,
-            "value": 5633841
-          },
-          {
-            "offset": 400,
-            "value": 7753682
-          },
-          {
-            "offset": 452,
-            "value": 6172755
-          },
-          {
-            "offset": 456,
-            "value": 6172755
-          },
-          {
-            "offset": 476,
-            "value": 6172863
-          },
-          {
-            "offset": 524,
-            "value": 8534320
-          },
-          {
-            "offset": 540,
-            "value": 9818718
-          },
-          {
-            "offset": 548,
-            "value": 7034329
-          },
-          {
-            "offset": 560,
-            "value": 8534320
-          },
-          {
-            "offset": 576,
-            "value": 6119873
-          },
-          {
-            "offset": 584,
-            "value": 8374907
-          },
-          {
-            "offset": 680,
+            "offset": 92,
             "value": 9732948
           },
           {
-            "offset": 888,
+            "offset": 300,
             "value": 5480979
           },
           {
-            "offset": 992,
+            "offset": 404,
             "value": 8381705
           },
           {
-            "offset": 996,
+            "offset": 408,
             "value": 4540672
           },
           {
-            "offset": 1000,
+            "offset": 412,
             "value": 4616688
           },
           {
-            "offset": 1008,
+            "offset": 420,
             "value": 8384911
+          },
+          {
+            "offset": 456,
+            "value": 4540637
+          },
+          {
+            "offset": 516,
+            "value": 9816918
+          },
+          {
+            "offset": 648,
+            "value": 9728251
+          },
+          {
+            "offset": 708,
+            "value": 6748451
+          },
+          {
+            "offset": 892,
+            "value": 8621508
           }
         ]
       },
       {
-        "tid": 280,
+        "tid": 352,
         "eip": 2079645824,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": []
       },
       {
-        "tid": 288,
+        "tid": 360,
         "eip": 2124441823,
         "x87_control_word": 639,
         "stack_readable": false,
         "stack_code_candidates": []
       },
       {
-        "tid": 292,
+        "tid": 364,
         "eip": 2079641808,
         "x87_control_word": 639,
         "stack_readable": true,

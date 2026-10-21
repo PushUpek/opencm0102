@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-20T20:20:15.118162+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "Original 006C70F7..006C710C including actual ftol, not complete manager block",
+  "cases": 12288,
+  "comparisons": 24576,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "raw_precision_sensitive_inputs": 4088,
+  "integer_precision_sensitive_inputs": 497,
+  "mutations_detected": {
+    "precision": true,
+    "input": true,
+    "integer": true,
+    "raw_value": true
+  },
+  "control_and_stack_preserved": true,
+  "corpus_sha256": "418910df1fd3f9f292aa98dffcde9180e82ad9345b1cf7ccd77058c67cfd3feb",
+  "sources_sha256": {
+    "src/sim/numeric/choice_manager.odin": "2bb994b4b49eeea328cab87fb13c2668248823059167c28c3317f6022194f510",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/numeric/neighbor_score.odin": "5d6fb8a3e796a4f061ef9a8eb730269fb9c43160f71ccf466bfa6a31f9b7ed6c",
+    "tools/check_choice_manager_numeric/main.odin": "ff7bede5b081a7bab28e2649b4309f417049a01f91a745714c2a03611598347a",
+    "tools/penalty_oracle/choice_manager_numeric.c": "bf7e920eacaddadb678733f375640aade9cf286c4a4ce41324de29512f4d2e2a",
+    "tools/penalty_oracle/run_choice_manager_numeric.py": "a7ecf8d5538c259c4193871eb1376866587a59040cd036bf381f5f442ba82993",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "limitations": [
+    "Zero or finite absolute F1 in 0.5..5000; no NaN, infinity, subnormal or smaller magnitude.",
+    "4096 synthetic values, not exhaustive f32 coverage or live inputs.",
+    "Private RET boundary, passive f80 observer and actual original converter; shared PE loader patches unrelated unused penalty fragment.",
+    "Manager branch selection, metadata, lookup identities and full-caller checkpoint remain separate work."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-20T15:07:21.171031+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "00711370",
+  "end_exclusive": "00711442",
+  "cases": 27648,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "baseline_observer_mismatches": 0,
+  "repeat_identical": true,
+  "checker_output": "tactic-gate cases=27648 draws=18432 adjusted=4167 flag_skipped=9216 signed_negative=6912 mismatches=0",
+  "mutations_detected": {
+    "BL": true,
+    "RNG_after": true,
+    "draw_bound": true,
+    "draw_result": true,
+    "draw_site": true,
+    "score_14": true,
+    "score_44": true,
+    "unchanged_frame": true,
+    "attribute_input": true,
+    "tactic_input": true
+  },
+  "corpus_sha256": "dd0cc6942f4a9c7c079466a913b795dc7c4a9d67409fe0d927208c0529547948",
+  "sources_sha256": {
+    "src/sim/geometry/decision_tactic_gate.odin": "d63a2f2c3f7b52449ea9f39175c12c2d260e8ccdad4a0d859135d3b0495dba1d",
+    "src/sim/geometry/decision_step.odin": "fbca2eab68a136e3a2455291cb2eabb5412dbe7d28669e4b2cf23213be1ce921",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "tools/check_decision_tactic_gate/main.odin": "8baa1367d41ff150f85c292bbd22e37aa35a54e5ce05630db41e89a5bb147e43",
+    "tools/penalty_oracle/decision_tactic_gate.c": "23fc16f8cf539690eb9842789e005ef24d42e83d03e7828f6657c93473deac6c",
+    "tools/penalty_oracle/choice_caller.c": "dc822ab198a510bae7a9869721c6f8c962569d53d4804e595908399bcfa45259",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/run_decision_tactic_gate.py": "df04d9e31c8220b1f8e2a132381215b730f33bd5fdfa0c2f192ecde526c7bbed",
+    "research/functions/decision-tactic-static.json": "ab8e3a8b09d744e878bde2b9a20a3d73315677b987686c1f8b193692bba8c930"
+  },
+  "limitations": [
+    "Standalone original-code gate with signed coordinates/attributes, both sides and tactic flag states; not integrated with previous dispatcher span.",
+    "Original RNG is real; observer/baseline compare full frame, BL and RNG; source record and x87 CW/TOP preserved.",
+    "No live-game invocation or full-match equivalence claimed."
+  ]
+}

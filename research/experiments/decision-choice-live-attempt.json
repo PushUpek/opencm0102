@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-20T15:09:01.510915+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "status": "awaiting_initialized_match",
+  "game_pid": 340,
+  "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+  "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
+  "scan": {
+    "candidates": [],
+    "scanned_bytes": 24092716,
+    "truncated": false,
+    "read_failures": 0
+  },
+  "scan_report_sha256": "7f7fa20aefb8315a27d4efe81ec6a5920cd11c305a0160e6f23cfb385313a5ff",
+  "live_comparison_performed": false,
+  "reason": "User launched game; isolated module/CWD verified, but bounded scan found zero initialized match contexts without read failures or truncation. Waiting for user to open and pause a match.",
+  "limitations": [
+    "Game presence is not evidence of match entry.",
+    "Prior successful live captures are historical and were not replaced by this failed capture."
+  ]
+}

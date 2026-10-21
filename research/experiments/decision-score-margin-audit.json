@@ -1,0 +1,69 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "007116A7",
+  "end_exclusive": "00711761",
+  "instructions": 55,
+  "bytes": 186,
+  "all_instruction_bytes_match": true,
+  "all_branches_internal_or_join": true,
+  "calls": [
+    {
+      "site": "007116ee",
+      "target": "0x006c38c0"
+    },
+    {
+      "site": "00711714",
+      "target": "0x0090cfc0"
+    }
+  ],
+  "branches": [
+    {
+      "site": "007116b9",
+      "target": "00711729"
+    },
+    {
+      "site": "007116eb",
+      "target": "007116F9"
+    },
+    {
+      "site": "007116f7",
+      "target": "00711761"
+    },
+    {
+      "site": "0071171f",
+      "target": "00711761"
+    },
+    {
+      "site": "00711727",
+      "target": "00711761"
+    },
+    {
+      "site": "00711738",
+      "target": "00711761"
+    }
+  ],
+  "stores": [
+    {
+      "site": "007116e0",
+      "instruction": "MOV dword ptr [ESP + 0x10],EAX"
+    },
+    {
+      "site": "007116e7",
+      "instruction": "MOV dword ptr [ESP + 0x30],EAX"
+    },
+    {
+      "site": "00711721",
+      "instruction": "DEC byte ptr [ESI + 0x100]"
+    },
+    {
+      "site": "00711756",
+      "instruction": "MOV dword ptr [ESP + 0x10],ECX"
+    },
+    {
+      "site": "0071175d",
+      "instruction": "MOV dword ptr [ESP + 0x30],EAX"
+    }
+  ],
+  "source_sha256": "f37fc81a74c5d1eaaabfd2ccb4b7139f0c59ef37e786c77456b1bd1150f8e06c",
+  "scope": "Static next-span audit only; no dynamic coverage or Odin port implied"
+}

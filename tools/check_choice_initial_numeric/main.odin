@@ -10,11 +10,11 @@ fixed :: proc(b:[]u8,scale:int)->(v:i128,ok:bool) {
  if b[9]&128!=0 {v= -v};return v,true
 }
 main :: proc(){
- if len(os.args)!=2 {os.exit(1)};raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil || len(raw)!=12+62784*42 || u32le(raw)!=0x3149434e || u32le(raw[4:])!=62784 || u32le(raw[8:])!=42 {os.exit(2)};defer delete(raw)
- for k in 0..<62784 {
+ if len(os.args)!=2 {os.exit(1)};raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil || len(raw)!=12+104640*42 || u32le(raw)!=0x3149434e || u32le(raw[4:])!=104640 || u32le(raw[8:])!=42 {os.exit(2)};defer delete(raw)
+ for k in 0..<104640 {
   b:=raw[12+k*42:];out,ok:=n.choice_initial_values(u32le(b[4:]),i16(u16(b[8])|u16(b[9])<<8),u32le(b[10:]),false,n.Precision(u32le(b)))
   d,vd:=fixed(b[22:32],48);q,vq:=fixed(b[32:42],64)
   if !ok || !vd || !vq || out.distance_score!=i32(u32le(b[14:])) || out.quality_score!=i32(u32le(b[18:])) || out.distance_raw!=d || out.quality_raw!=q {fmt.eprintf("initial numeric mismatch case=%d got=%v\n",k,out);os.exit(3)}
  }
- fmt.println("cases=62784 raw_and_integer_comparisons=251136 mismatches=0")
+ fmt.println("cases=104640 raw_and_integer_comparisons=418560 mismatches=0")
 }

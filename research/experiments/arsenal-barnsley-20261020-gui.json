@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-20T15:33:55.904054+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "bottle": "cm-analysis",
+  "game_pid": 340,
+  "windows_handle": 131172,
+  "macos_window_id": 26383,
+  "manager": "Codex Test",
+  "fixture": "Arsenal v Barnsley",
+  "in_game_date": "2001-07-21",
+  "venue": "Highbury, London",
+  "paused": true,
+  "minute": 3,
+  "score": [
+    0,
+    0
+  ],
+  "method": "Window-only screencapture visually inspected; verified game HWND/PID/title checked before WinAPI SendInput; no user save was loaded.",
+  "screenshots_sha256": {
+    "build/arsenal-barnsley-20261020-kickoff.png": "ee2d2c61a79e91354f72d4f821811baa15b24844ee2b907c4944b7b03ded4f10",
+    "build/arsenal-barnsley-20261020-paused.png": "63de3f7cf47ca6a363afe254dd84d01c4af76a5d178e832d1e6f03d342ea259c"
+  },
+  "live_report": "decision-live-20261020-result.json",
+  "limitations": [
+    "GUI state and live trace are separate evidence; the measured trace ends before the full candidate-choice call.",
+    "No complete-match equivalence claim."
+  ]
+}

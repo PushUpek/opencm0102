@@ -1,6 +1,6 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
-Stan: 2026-10-16. Zakres i bramka wynikają z [punktu 5 planu](PLAN.md).
+Stan: 2026-10-21. Zakres i bramka wynikają z [punktu 5 planu](PLAN.md).
 Ta lista dotyczy całego etapu; krótsze serie wykonawcze są w
 [PROGRESS.md](PROGRESS.md). Zamknięcie serii nie zamyka etapu.
 
@@ -166,7 +166,73 @@ najbliższy przeciwnik, taktyka, pozycja i dwie sekwencje x87. Wszystkie
 6 270 punktów kontrolnych w 588 wywołaniach są zgodne. Szerszy oracle:
 62 784 przypadki / 251 136 porównań, 0 różnic; 3 702 zestawy wejść
 dają wynik całkowity zależny od precyzji. [Kontrakt](functions/choice-initial.md).
-Dalsze korekty punktacji, pełny stan, integracja i live nadal pozostają otwarte.
+- [x] Korekty gola/taktyki `006C6EF0..006C6FC6`: Odin samodzielnie wywołuje
+  predykat kandydata i używa bitu 32 flag zawodnika źródłowego. 6 300 punktów
+  kontrolnych w 660 wywołaniach, 0 różnic; wszystkie sześć kombinacji gola/flagi
+  oraz pominięcie korekty. Bazowy i obserwowany oryginał zgodne, powtórzenie
+  identyczne, 24 mutacje wykryte. [Kontrakt](functions/choice-goal-adjust.md),
+  [raport](experiments/choice-caller-acquisition-result.json). Format CCH5.
+- [x] Obliczyć korekty kontekstu managera przed sąsiadem i akcjami; ukończone w kolejnej serii poniżej.
+
+Dalsza punktacja i samodzielne generowanie propozycji, pełny stan, integracja
+oraz live nadal pozostają otwarte.
+
+
+## Seria: kontekst managera i dalsza punktacja `006C6A30`
+
+- [x] 1. Ustalić granice `006C6FC6..006C711A`, kolejność zapytań i tożsamości rekordów; sprawdzić bajty i stałe w EXE.
+- [x] 2. Przenieść sekwencję x87 pola `+F1` (`006C70F7..006C711A`) i porównać surowe f80 oraz wynik `ftol` z oryginałem dla PC24/53/64.
+  Wynik punktów 1–2: 110 instrukcji / 340 bajtów zgodnych z EXE; 12 288
+  przypadków / 24 576 porównań numerycznych, 0 różnic, cztery mutacje wykryte.
+  [Kontrakt](functions/choice-manager-context.md),
+  [raport](experiments/choice-manager-numeric-result.json).
+- [x] 3. Złożyć korekty managera z rzeczywistym portem lookupu i wyszukiwaniem rekordów składu; obliczać punkty od wejścia, bez wyników helperów z korpusu.
+  Złożony port i punkt kontrolny `006C711A`: 6 300 zgodnych wyników w 660
+  wywołaniach; ścieżki z 1/2/3 zapytaniami: 27/6 096/177. Powtórzenie identyczne,
+  30 mutacji wykrytych, także wejściowego słowa kontekstu i aktywności
+  pierwszego dopasowania. [Kontrakt](functions/choice-manager-context.md).
+- [x] 4. Rozszerzyć istniejący punkt kontrolny w pełnym callerze o celowane gałęzie null/duplikatów, nieaktywne pierwsze dopasowanie i różne strony źródła/kandydata. 96 nowych wywołań obejmuje 16 kombinacji wariantu i relacji stron, każda po sześć wyników; porównany dokładny indeks pierwszego dopasowania z oryginału. Pełny korpus: 756 wywołań / 6 396 punktów kontrolnych, 0 różnic; 34 mutacje wykryte. Format CCH7. [Macierz i ograniczenia](functions/choice-manager-context.md#targeted-full-caller-identity-coverage-cch7).
+- [x] 5. Przenieść blok korekt pozycji/atrybutów i priorytetów taktyki `006C711A..006C723B`: predykat pola karnego, dwie sekwencje x87, pozycja źródła i maski. 6 540 punktów kontrolnych w 900 wywołaniach, 0 różnic; 24 kombinacje maski/pozycji źródła, 41 mutacji wykrytych. Dwa z 12 nowych zestawów atrybutów mają wynik całkowity zależny od PC. [Kontrakt i zakres](functions/choice-position-adjust.md). Format CCH8.
+- [x] 5b. Przenieść bramkę `006C723B..006C72C4`: signed-byte iloczyn ×38, próg x87 z oryginalnym double 0.1, niezależny bound i rzeczywisty RNG oraz warunek wejścia do sąsiada. 6 684 punktów kontrolnych w 1 044 wywołaniach, 0 różnic; 24 kombinacje atrybutów/taktyki, 48 mutacji wykrytych. Losowanie nadpisuje slot iloczynu przed FCOMP; porównywany jest draw <= threshold. [Kontrakt i niepokryte warunki](functions/choice-attribute-gate.md). Format CCH9.
+- [x] 5c. Złożyć istniejący port sąsiada `006BCE80` z callerem do `006C740D`: wspólny PRNG, samodzielny wynik/współrzędne, clamp, dystans i korekta jakości. 6 780 punktów kontrolnych w 1 140 wywołaniach, 0 różnic, 56 mutacji wykrytych; 16 celowanych wzorców × obie strony × PC24/53/64. Przechwycone wyniki helpera nie są wejściem portu. [Kontrakt i zakres](functions/choice-neighbor-step.md). Format CCHA.
+- [x] 5d. Przenieść `006C740D..006C75DD`: zawijany wskaźnik bajtowy, dwa warunkowe RNG, selector 54, korekta jakości i geometria celu. 6 972 punktów kontrolnych w 1 332 wywołaniach, 0 różnic; 32 wzorce × obie strony × PC, wszystkie cztery kolejności losowań, 64 mutacje wykryte. Format CCHB. [Kontrakt i zakres](functions/choice-lane-adjust.md).
+- [x] 5e. Przenieść ważony licznik przeciwników i korektę `006C75DD..006C76C6`: exact word 1, dystans 0/+3 i <=1.5/+1, liniowa korekta oraz złożony bonus 2700/800/100. 7 116 punktów kontrolnych w 1 476 wywołaniach, 0 różnic, 70 mutacji wykrytych; 24 celowane wzorce obejmują licznik 60 i obie blokady bonusu. Format CCHC. [Kontrakt i zakres](functions/choice-density-adjust.md).
+- [x] 5f. Złożyć kierunek akcji źródła `00713E90` i karę RNG `006C76C6..006C771E`: samodzielne argumenty/kierunek/short, rzeczywiste rekordy źródła i wspólny RNG. 7 212 punktów kontrolnych w 1 572 wywołaniach, 0 różnic; 16 wzorców obejmuje stany 128/255, zerowe short i podpisane granice RNG. 81 mutacji wykrytych, CCHD. [Kontrakt i zakres](functions/choice-action-adjust.md).
+- [x] 5g. Przenieść oceny selectorów 52/55 `006C771E..006C77FF`: oryginalna pozycja kandydata przy dystansie do bramki, próg źródło–cel <3, licznik i kolejność x87. 7 356 punktów kontrolnych w 1 716 wywołaniach, 0 różnic; 24 wzorce, 10 fixture’ów z całkowitym wynikiem zależnym od PC, 88 mutacji wykrytych. Format CCHE. [Kontrakt i zakres](functions/choice-selector-adjust.md).
+- [x] 5h. Przenieść korekty presji/kontekstu `006C77FF..006C78E9`: priorytet dystansu przeciwnika i pola karnego, trzy współczynniki, dwie konwersje x87 oraz ruch celu. 7 644 punkty kontrolne w 2 004 wywołaniach, 0 różnic; 48 wzorców × obie strony × PC24/53/64, 97 mutacji wykrytych. Format CCHF. [Kontrakt i zakres](functions/choice-pressure-adjust.md).
+- [x] 5i. Przenieść gałąź taktyki exact word 1 `006C78E9..006C79D5`: rzeczywiste predykaty źródła, RNG `006C7909`, odrzucenie, x87 i trzy korekty kontekstu. 7 932 punkty kontrolne w 2 292 wywołaniach, 0 różnic; 48 wzorców × obie strony × PC, 12 przejść po rzeczywistym draw=0, 111 mutacji wykrytych. Format CCHG. [Kontrakt i zakres](functions/choice-tactic-one.md).
+- [x] 5j. Przenieść `006C79D5..006C7AAA`: taktyka źródła i pola karne źródła/celu, dwie konwersje x87 oraz wcześniejsze odrzucenie. 2 676 wywołań / 8 316 punktów kontrolnych, 0 różnic; 64 nowe wzorce, 121 mutacji wykrytych. CCHH. [Kontrakt](functions/choice-source-box.md).
+- [x] 5k. Przenieść `006C7AAA..006C7C54`: rzeczywisty predykat, dwie oceny, bit 34 i flagi kierunków. 2 964 wywołania / 8 604 punkty kontrolne, 0 różnic; 48 nowych wzorców, 16 celowanych mutacji wykrytych (filtrowany zestaw). CCHI. [Kontrakt](functions/choice-cross-adjust.md).
+- [x] 5l. Przenieść `006C7C54..006C7FA1`: pozycje, zapisy f32, cofnięcie, licznik, linia i cztery konwersje. 2 964 wywołania / 8 136 końcowych punktów, 0 różnic, 11 celowanych mutacji. CCHJ. [Kontrakt](functions/choice-route-adjust.md).
+- [x] 5m. Przenieść `006C7FA1..006C8257`: korekty bliskości, oba rzeczywiste helpery wolnej drogi, podpisana aktywność i cztery konwersje. 2 964 wywołania / 8 136 punktów, 0 różnic, 10 celowanych mutacji. CCHK. [Kontrakt](functions/choice-near-adjust.md).
+- [x] 5n. Domknąć `006C8257..006C86E9`: końcowe RNG, relacje rekordów, wybór akcji i propozycje. [Pełny port](functions/choice-caller-port.md).
+- [x] 6. Złożyć samodzielne oceny i propozycje: 3 492 wywołania / 9 132 punkty kandydatów, 0 różnic, 162 rodzaje mutacji / 270 prób wykrytych. Jawne ograniczenia w kontrakcie pełnego portu.
+- [x] 7. Zintegrować dispatcher `007110BB..00711370`: 432 przypadki, 4 044 zdarzenia RNG, 90 dopisanych rekordów, 0 różnic, 13 mutacji wykrytych. [Kontrakt](functions/decision-choice-followup.md).
+- [x] 8. Domknąć live pełnego `006C6A30`: sześć wywołań z meczu Arsenal–Barnsley, czterech zwycięzców, dziesięć propozycji, 107 RNG, 0 różnic; 13 rodzajów mutacji wykrytych, 20 instrukcji przywróconych. Osobny wcześniejszy krok dispatchera: 32 wywołania / 0 różnic. [Dowód i granice](functions/choice-live-20261020.md).
+- [x] 9. Rozpoznać gałąź od `00711370`: audyt 71 instrukcji / 210 bajtów, samodzielny port do `00711442`, 27 648 przypadków, 0 różnic, 10 mutacji wykrytych. Dalsza granica `007116A7` i zależność `00700BD0` opisane w [kontrakcie](functions/decision-tactic-gate.md).
+- [x] 10. Połączyć bramkę taktyki z ciągłym oracle `007110BB..00711442`: 432 przypadki, 3981 RNG (288 bramki), 21 korekt, 0 różnic, 14 mutacji wykrytych. [Kontrakt](functions/decision-choice-tactic.md).
+- [x] 11. Przenieść ocenę `00711442..007116A7` i pełny helper strzału `00700BD0`: helper 10 608 przypadków / 72 309 RNG, integracja 432 przypadki / 3699 RNG i 93 strzały; 0 różnic, 20 mutacji integracji wykrytych. [Kontrakt](functions/decision-action-score.md).
+- [x] 12. Rzeczywisty trace/replay `007110BB..007116A7`: 38 przebiegów, 865 RNG, dwa strzały i dwie zmiany `+39`, zero różnic. Cache porównane, w próbce bez zmian; 77 instrukcji przywróconych. [Pomiar i ograniczenia](functions/decision-full-live-20261020.md).
+- [x] 13. Rozpoznać gałąź od `007116A7`: następny zamknięty blok `007116A7..00711761`, 55 instrukcji / 186 bajtów, rola źródła, jedno RNG i potencjalny zapis `source+100`; bajty i granice skoków zgodne z EXE. [Kontrakt](functions/decision-score-margin.md).
+- [x] 14. Port `007116A7..00711761`: 27 648 przypadków / 10 368 RNG, signed granice i zawijanie `+100` zgodne; 11 mutacji. Ciągły oracle do `00711761`: 432 przypadki / 4155 RNG / 93 strzały, zero różnic, identyczne powtórzenie, 25 mutacji. [Kontrakt i dowody](functions/decision-score-margin.md).
+- [x] 15. Rozpoznać `00711761..007118EA`: 98 instrukcji / 393 bajty, wszystkie bajty, pięć skoków i osiem stałych zgodne z EXE; power→double, sześć __ftol i trzy RNG opisane w [kontrakcie](functions/decision-distance-adjust.md).
+- [x] 16. Live do `00711761`: 32 przebiegi / 673 RNG / dwa strzały, zero różnic; jedna korekta nowego bloku, `+100` zachowane, 78 instrukcji przywróconych. Nowy RNG nie wystąpił live; kontrolowany tracer ma trzy takie losowania i dwie zmiany `+100`. [Dowód i granice](functions/decision-margin-live-20261021.md).
+- [x] 17. Numeryka i port `00711761..007118EA`: 198 przypadków power→double oraz 12 288 przypadków całego bloku / 6120 RNG, zero różnic. Ciągły oracle do `007118EA`: 432 przypadki / 4656 RNG / 78 strzałów, 33 mutacje wykryte. EAX z __ftol zachowuje dolne 32 bity wyniku i64. [Kontrakt i dowody](functions/decision-distance-adjust.md).
+- [x] 18. Rzeczywista gałąź `match+1AB+side == 5`: ÍBV–Newcastle sześć wywołań / 150 RNG i Lazio–Vardar 32 / 1144 RNG, razem 38 rzeczywistych losowań `00711714`. W Lazio dwie dekrementacje `source+100`: 3→2 i 2→1 po wyniku RNG=0. Zero różnic, identyczny replay, cleanup 81/81 obu serii. [Dowód i ograniczenia](functions/decision-margin-active-20261021.md).
+- [x] 19. Kontrakt `007118EA..00711A87`: 121 instrukcji / 413 bajtów, pięć wywołań, zwykłe wyjście ESP+0 i wcześniejsze `007139CB` z ESP−4. Helper `006D42A0` (52 instrukcje / 129 bajtów) rozpoznany, `00600A50` pozostaje zależnością do domknięcia. Arytmetyka zegara zgodna dla 65 536 signed words. [Kontrakt](functions/decision-late-gate.md).
+- [ ] 20. Rozszerzyć rzeczywisty trace/replay do `007118EA`, z nowymi trzema RNG, zapisanym double i zmianami oceny. Rejestrator i replay gotowe: kontrolowane 6 wywołań / 102 RNG, 13 losowań nowych miejsc, 3 power, 5 korekt nakładania, zero różnic. Live ÍBV–Newcastle: 32 wywołania / 853 RNG / cztery strzały, zero różnic; cleanup 81/81. **Pozostaje live aktywnych nowych korekt**: w próbce brak nowych RNG, power i nakładania. [Pomiar i luka pokrycia](functions/decision-distance-live-20261021.md).
+
+Każdy punkt zamykamy kodem lub kontraktem, raportem i zakresem dowodu.
+Integracja do `007116A7` jest sprawdzona na syntetycznych wejściach i w 38 rzeczywistych przebiegach live. Rozszerzenie do `00711761` ma też 32 zgodne wywołania live, z jawną luką pokrycia gałęzi nowego RNG. Cały dispatcher i etap 5 pozostają otwarte.
+
+## Zlecona kolejność 1 → 2 → 3 → 4
+
+1. [x] Dokończyć korekty za `006C79D5`, końcowe relacje i akcje.
+2. [x] Złożyć pełny caller z surowych wejść, bez przechwyconych ocen.
+3. [x] Porównać wybór, wyjścia, zapisy i RNG; pełny zestaw mutacji zakończony.
+4. [x] Zintegrować wybór z dispatcherem do `00711370` i porównać z rzeczywistym kodem oryginału.
+
+Następne: celowane pokrycie nowego RNG live (punkt 18), analiza gałęzi od `007118EA` i przyszły live nowego bloku. Te wyniki nie zamykają całego dispatchera ani etapu 5.
 
 ## Kamienie milowe i warunki odbioru
 

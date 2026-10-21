@@ -1,102 +1,38 @@
 {
-  "date": "2026-10-16T07:33:19.453316+00:00",
+  "date": "2026-10-20T15:32:15.870697+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
-  "capture_report_sha256": "152cb691aaeba673b5f02cd9d6fcc855d6cae8d28b706b850edb9aeab6355db1",
-  "baseline_report_sha256": "cdec6568f3e8bcc20ac9ddb2c7f13f8c9062e548126b88e37222ce865763cfa3",
-  "output_sha256": "42baf42814158595bc7c1ec3f6a3ff0bad5edff973fb03de84dc2c3b242941c4",
+  "capture_report_sha256": "d164560ffa631c140005fe80433a004512622defb4f45e59ad344c556a70f404",
+  "baseline_report_sha256": "400da4e458fe259124bcde14d719315fda5b7101e389e957860ad888d6d7c6da",
+  "output_sha256": "e556add6efa48e27ab35464640f14e66e16e7a2e829965f8f216e2679d5eae04",
   "values": {
     "limits": {
-      "staff": 15879,
-      "clubs": 4279,
+      "staff": 15926,
+      "clubs": 4312,
       "extra_clubs": 213
     },
     "human_ids": {
-      "0": null,
-      "1": 15878
+      "0": 15925,
+      "1": 8929
     },
     "session_count": 16,
     "selectors": [
       {
         "side": 0,
         "alternate": false,
-        "row": 3751,
-        "target_id": 15880,
+        "row": 519,
+        "target_id": 10579,
         "staff_indices": [
-          15887,
-          15889,
-          15880,
-          15890,
-          15898,
-          15882,
-          15881,
-          7887,
-          15886,
-          15892,
-          15891,
-          15893,
-          15879,
-          15894,
-          15899,
-          15883,
-          15884,
-          15888,
-          15885,
-          15902
-        ],
-        "matching_slots": [
-          2
-        ],
-        "selected_slot": 2
-      },
-      {
-        "side": 0,
-        "alternate": true,
-        "row": 3751,
-        "target_id": 15880,
-        "staff_indices": [
-          15887,
-          15889,
-          15880,
-          15890,
-          15898,
-          15882,
-          15881,
-          7887,
-          15886,
-          15892,
-          15891,
-          15893,
-          15879,
-          15894,
-          15899,
-          15883,
-          15884,
-          15888,
-          15885,
-          15902
-        ],
-        "matching_slots": [
-          2
-        ],
-        "selected_slot": 2
-      },
-      {
-        "side": 1,
-        "alternate": false,
-        "row": 517,
-        "target_id": 10557,
-        "staff_indices": [
-          9346,
-          13967,
-          1165,
-          1758,
-          8189,
-          14513,
-          8923,
-          10557,
-          12011,
-          3312,
-          14623,
+          9356,
+          1759,
+          1157,
+          8190,
+          629,
+          10579,
+          9756,
+          14673,
+          12061,
+          3319,
+          14019,
           -1,
           -1,
           -1,
@@ -108,14 +44,14 @@
           -1
         ],
         "matching_slots": [
-          7
+          5
         ],
-        "selected_slot": 7
+        "selected_slot": 5
       },
       {
-        "side": 1,
+        "side": 0,
         "alternate": true,
-        "row": 4279,
+        "row": 4312,
         "target_id": -1,
         "staff_indices": [
           -1,
@@ -141,12 +77,76 @@
         ],
         "matching_slots": [],
         "selected_slot": 0
+      },
+      {
+        "side": 1,
+        "alternate": false,
+        "row": 756,
+        "target_id": 4660,
+        "staff_indices": [
+          8476,
+          1175,
+          9613,
+          2142,
+          4660,
+          8765,
+          6576,
+          7865,
+          9127,
+          7348,
+          8413,
+          13087,
+          1701,
+          4443,
+          8158,
+          4592,
+          5082,
+          12134,
+          9404,
+          13086
+        ],
+        "matching_slots": [
+          4
+        ],
+        "selected_slot": 4
+      },
+      {
+        "side": 1,
+        "alternate": true,
+        "row": 756,
+        "target_id": 4660,
+        "staff_indices": [
+          8476,
+          1175,
+          9613,
+          2142,
+          4660,
+          8765,
+          6576,
+          7865,
+          9127,
+          7348,
+          8413,
+          13087,
+          1701,
+          4443,
+          8158,
+          4592,
+          5082,
+          12134,
+          9404,
+          13086
+        ],
+        "matching_slots": [
+          4
+        ],
+        "selected_slot": 4
       }
     ],
-    "relation_records": 12,
+    "relation_records": 31,
     "leaders": [
-      0,
-      109946548
+      113949414,
+      113179854
     ]
   },
   "records": [
@@ -172,297 +172,510 @@
     },
     {
       "label": "selection_rows_pointer",
-      "address": 52689857,
+      "address": 58466241,
       "size": 4
     },
     {
       "label": "session_header",
-      "address": 52660288,
+      "address": 32655000,
       "size": 8
     },
     {
+      "label": "relations_0",
+      "address": 143944848,
+      "size": 52
+    },
+    {
+      "label": "relations_1",
+      "address": 143549804,
+      "size": 52
+    },
+    {
+      "label": "relations_2",
+      "address": 143518500,
+      "size": 52
+    },
+    {
+      "label": "relations_3",
+      "address": 143884216,
+      "size": 52
+    },
+    {
+      "label": "relations_4",
+      "address": 143491044,
+      "size": 52
+    },
+    {
+      "label": "relations_5",
+      "address": 144008444,
+      "size": 52
+    },
+    {
+      "label": "relations_6",
+      "address": 143965648,
+      "size": 52
+    },
+    {
       "label": "relations_7",
-      "address": 143540780,
+      "address": 144221332,
+      "size": 52
+    },
+    {
+      "label": "relations_8",
+      "address": 144085508,
+      "size": 52
+    },
+    {
+      "label": "relations_9",
+      "address": 143630924,
+      "size": 52
+    },
+    {
+      "label": "relations_10",
+      "address": 144187324,
       "size": 52
     },
     {
       "label": "relations_20",
-      "address": 143616648,
+      "address": 143899088,
       "size": 52
     },
     {
       "label": "relations_21",
-      "address": 143856940,
+      "address": 143519436,
       "size": 52
     },
     {
       "label": "relations_22",
-      "address": 143191236,
+      "address": 143958212,
       "size": 52
     },
     {
       "label": "relations_23",
-      "address": 143222072,
+      "address": 143569720,
       "size": 52
     },
     {
       "label": "relations_24",
-      "address": 143556484,
+      "address": 143700656,
       "size": 52
     },
     {
       "label": "relations_25",
-      "address": 143885332,
+      "address": 143914116,
       "size": 52
     },
     {
       "label": "relations_26",
-      "address": 143594652,
+      "address": 143800288,
       "size": 52
     },
     {
       "label": "relations_27",
-      "address": 143679620,
+      "address": 143867316,
       "size": 52
     },
     {
       "label": "relations_28",
-      "address": 143755228,
+      "address": 143932940,
       "size": 52
     },
     {
       "label": "relations_29",
-      "address": 143302880,
+      "address": 143840432,
       "size": 52
     },
     {
       "label": "relations_30",
-      "address": 143891052,
+      "address": 143895812,
       "size": 52
     },
     {
+      "label": "relations_31",
+      "address": 144138860,
+      "size": 52
+    },
+    {
+      "label": "relations_32",
+      "address": 143546788,
+      "size": 52
+    },
+    {
+      "label": "relations_33",
+      "address": 143689372,
+      "size": 52
+    },
+    {
+      "label": "relations_34",
+      "address": 143882552,
+      "size": 52
+    },
+    {
+      "label": "relations_35",
+      "address": 143697120,
+      "size": 52
+    },
+    {
+      "label": "relations_36",
+      "address": 143722600,
+      "size": 52
+    },
+    {
+      "label": "relations_37",
+      "address": 144089304,
+      "size": 52
+    },
+    {
+      "label": "relations_38",
+      "address": 143947344,
+      "size": 52
+    },
+    {
+      "label": "relations_39",
+      "address": 144138808,
+      "size": 52
+    },
+    {
+      "label": "human_0",
+      "address": 113949414,
+      "size": 110
+    },
+    {
+      "label": "leader_0",
+      "address": 113949414,
+      "size": 110
+    },
+    {
       "label": "country_0",
-      "address": 99499982,
+      "address": 103488398,
       "size": 140
     },
     {
       "label": "human_1",
-      "address": 109946548,
+      "address": 113179854,
       "size": 110
     },
     {
       "label": "leader_1",
-      "address": 109946548,
+      "address": 113179854,
       "size": 110
     },
     {
       "label": "country_1",
-      "address": 99490702,
+      "address": 103488398,
       "size": 140
     },
     {
+      "label": "session_0",
+      "address": 169304614,
+      "size": 209
+    },
+    {
+      "label": "manager_data_0",
+      "address": 53057720,
+      "size": 34
+    },
+    {
       "label": "row_0_0",
-      "address": 57887927,
+      "address": 57353751,
       "size": 145
     },
     {
       "label": "row_0_1",
-      "address": 57887927,
+      "address": 57903736,
       "size": 145
     },
     {
-      "label": "session_1",
-      "address": 58679846,
-      "size": 209
-    },
-    {
       "label": "manager_data_1",
-      "address": 139629212,
+      "address": 52982988,
       "size": 34
     },
     {
       "label": "row_1_0",
-      "address": 57418997,
+      "address": 57388116,
       "size": 145
     },
     {
       "label": "row_1_1",
-      "address": 57964487,
+      "address": 57388116,
       "size": 145
     },
     {
-      "label": "staff_id_1165",
-      "address": 108328118,
+      "label": "staff_id_629",
+      "address": 112266854,
       "size": 4
     },
     {
-      "label": "staff_id_1758",
-      "address": 108393348,
+      "label": "staff_id_1157",
+      "address": 112324934,
       "size": 4
     },
     {
-      "label": "staff_id_3312",
-      "address": 108564288,
+      "label": "staff_id_1175",
+      "address": 112326914,
       "size": 4
     },
     {
-      "label": "staff_id_7887",
-      "address": 109067538,
+      "label": "staff_id_1701",
+      "address": 112384774,
       "size": 4
     },
     {
-      "label": "staff_id_8189",
-      "address": 109100758,
+      "label": "staff_id_1759",
+      "address": 112391154,
       "size": 4
     },
     {
-      "label": "staff_id_8923",
-      "address": 109181498,
+      "label": "staff_id_2142",
+      "address": 112433284,
       "size": 4
     },
     {
-      "label": "staff_id_9346",
-      "address": 109228028,
+      "label": "staff_id_3319",
+      "address": 112562754,
       "size": 4
     },
     {
-      "label": "staff_id_10557",
-      "address": 109361238,
+      "label": "staff_id_4443",
+      "address": 112686394,
       "size": 4
     },
     {
-      "label": "staff_id_12011",
-      "address": 109521178,
+      "label": "staff_id_4592",
+      "address": 112702784,
       "size": 4
     },
     {
-      "label": "staff_id_13967",
-      "address": 109736338,
+      "label": "staff_id_4660",
+      "address": 112710264,
       "size": 4
     },
     {
-      "label": "staff_id_14513",
-      "address": 109796398,
+      "label": "staff_id_5082",
+      "address": 112756684,
       "size": 4
     },
     {
-      "label": "staff_id_14623",
-      "address": 109808498,
+      "label": "staff_id_6576",
+      "address": 112921024,
       "size": 4
     },
     {
-      "label": "staff_id_15879",
-      "address": 109946658,
+      "label": "staff_id_7348",
+      "address": 113005944,
       "size": 4
     },
     {
-      "label": "staff_id_15880",
-      "address": 109946768,
+      "label": "staff_id_7865",
+      "address": 113062814,
       "size": 4
     },
     {
-      "label": "staff_id_15881",
-      "address": 109946878,
+      "label": "staff_id_8158",
+      "address": 113095044,
       "size": 4
     },
     {
-      "label": "staff_id_15882",
-      "address": 109946988,
+      "label": "staff_id_8190",
+      "address": 113098564,
       "size": 4
     },
     {
-      "label": "staff_id_15883",
-      "address": 109947098,
+      "label": "staff_id_8413",
+      "address": 113123094,
       "size": 4
     },
     {
-      "label": "staff_id_15884",
-      "address": 109947208,
+      "label": "staff_id_8476",
+      "address": 113130024,
       "size": 4
     },
     {
-      "label": "staff_id_15885",
-      "address": 109947318,
+      "label": "staff_id_8765",
+      "address": 113161814,
       "size": 4
     },
     {
-      "label": "staff_id_15886",
-      "address": 109947428,
+      "label": "staff_id_9127",
+      "address": 113201634,
       "size": 4
     },
     {
-      "label": "staff_id_15887",
-      "address": 109947538,
+      "label": "staff_id_9356",
+      "address": 113226824,
       "size": 4
     },
     {
-      "label": "staff_id_15888",
-      "address": 109947648,
+      "label": "staff_id_9404",
+      "address": 113232104,
       "size": 4
     },
     {
-      "label": "staff_id_15889",
-      "address": 109947758,
+      "label": "staff_id_9613",
+      "address": 113255094,
       "size": 4
     },
     {
-      "label": "staff_id_15890",
-      "address": 109947868,
+      "label": "staff_id_9756",
+      "address": 113270824,
       "size": 4
     },
     {
-      "label": "staff_id_15891",
-      "address": 109947978,
+      "label": "staff_id_10579",
+      "address": 113361354,
       "size": 4
     },
     {
-      "label": "staff_id_15892",
-      "address": 109948088,
+      "label": "staff_id_12061",
+      "address": 113524374,
       "size": 4
     },
     {
-      "label": "staff_id_15893",
-      "address": 109948198,
+      "label": "staff_id_12134",
+      "address": 113532404,
       "size": 4
     },
     {
-      "label": "staff_id_15894",
-      "address": 109948308,
+      "label": "staff_id_13086",
+      "address": 113637124,
       "size": 4
     },
     {
-      "label": "staff_id_15898",
-      "address": 109948748,
+      "label": "staff_id_13087",
+      "address": 113637234,
       "size": 4
     },
     {
-      "label": "staff_id_15899",
-      "address": 109948858,
+      "label": "staff_id_14019",
+      "address": 113739754,
       "size": 4
     },
     {
-      "label": "staff_id_15902",
-      "address": 109949188,
+      "label": "staff_id_14673",
+      "address": 113811694,
       "size": 4
     }
   ],
-  "bytes": 2119,
+  "bytes": 3361,
   "repeated_records_equal": true,
   "baseline_and_inline_unchanged": true,
   "probe_before": {
-    "pid": 204,
+    "pid": 340,
     "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
     "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
     "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
     "random": {
-      "crt": 1763917602,
-      "bias": 26915,
-      "cursor_va": 11218016,
+      "crt": 1797945669,
+      "bias": 27434,
+      "cursor_va": 11181524,
       "last_va": 11354416
     },
     "threads": [
       {
-        "tid": 208,
+        "tid": 344,
+        "eip": 2142510456,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": [
+          {
+            "offset": 40,
+            "value": 6870362
+          },
+          {
+            "offset": 88,
+            "value": 5633841
+          },
+          {
+            "offset": 436,
+            "value": 7753682
+          },
+          {
+            "offset": 488,
+            "value": 6172755
+          },
+          {
+            "offset": 492,
+            "value": 6172755
+          },
+          {
+            "offset": 512,
+            "value": 9818718
+          },
+          {
+            "offset": 520,
+            "value": 7035275
+          },
+          {
+            "offset": 560,
+            "value": 8534320
+          },
+          {
+            "offset": 576,
+            "value": 9818718
+          },
+          {
+            "offset": 584,
+            "value": 7034329
+          },
+          {
+            "offset": 596,
+            "value": 8534320
+          },
+          {
+            "offset": 612,
+            "value": 6119873
+          },
+          {
+            "offset": 620,
+            "value": 8374907
+          },
+          {
+            "offset": 716,
+            "value": 9732948
+          },
+          {
+            "offset": 924,
+            "value": 5480979
+          }
+        ]
+      },
+      {
+        "tid": 352,
+        "eip": 2079645824,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      },
+      {
+        "tid": 360,
+        "eip": 2124441823,
+        "x87_control_word": 639,
+        "stack_readable": false,
+        "stack_code_candidates": []
+      },
+      {
+        "tid": 364,
+        "eip": 2125681735,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      }
+    ]
+  },
+  "probe_after": {
+    "pid": 340,
+    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+    "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
+    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
+    "random": {
+      "crt": 1797945669,
+      "bias": 27434,
+      "cursor_va": 11181524,
+      "last_va": 11354416
+    },
+    "threads": [
+      {
+        "tid": 344,
         "eip": 2079643184,
         "x87_control_word": 639,
         "stack_readable": true,
@@ -474,6 +687,14 @@
           {
             "offset": 24,
             "value": 5674530
+          },
+          {
+            "offset": 88,
+            "value": 7864365
+          },
+          {
+            "offset": 116,
+            "value": 7864365
           },
           {
             "offset": 136,
@@ -509,7 +730,11 @@
           },
           {
             "offset": 728,
-            "value": 6172863
+            "value": 9818718
+          },
+          {
+            "offset": 736,
+            "value": 7035275
           },
           {
             "offset": 776,
@@ -542,136 +767,21 @@
         ]
       },
       {
-        "tid": 280,
+        "tid": 352,
         "eip": 2079645824,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": []
       },
       {
-        "tid": 288,
+        "tid": 360,
         "eip": 2124441823,
         "x87_control_word": 639,
         "stack_readable": false,
         "stack_code_candidates": []
       },
       {
-        "tid": 292,
-        "eip": 2079641808,
-        "x87_control_word": 639,
-        "stack_readable": true,
-        "stack_code_candidates": []
-      }
-    ]
-  },
-  "probe_after": {
-    "pid": 204,
-    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
-    "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
-    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
-    "random": {
-      "crt": 1763917602,
-      "bias": 26915,
-      "cursor_va": 11218016,
-      "last_va": 11354416
-    },
-    "threads": [
-      {
-        "tid": 208,
-        "eip": 5638034,
-        "x87_control_word": 639,
-        "stack_readable": true,
-        "stack_code_candidates": [
-          {
-            "offset": 32,
-            "value": 5633801
-          },
-          {
-            "offset": 376,
-            "value": 7753682
-          },
-          {
-            "offset": 428,
-            "value": 6172755
-          },
-          {
-            "offset": 432,
-            "value": 6172755
-          },
-          {
-            "offset": 452,
-            "value": 6172863
-          },
-          {
-            "offset": 500,
-            "value": 8534320
-          },
-          {
-            "offset": 516,
-            "value": 9818718
-          },
-          {
-            "offset": 524,
-            "value": 7034329
-          },
-          {
-            "offset": 536,
-            "value": 8534320
-          },
-          {
-            "offset": 552,
-            "value": 6119873
-          },
-          {
-            "offset": 560,
-            "value": 8375321
-          },
-          {
-            "offset": 656,
-            "value": 9732948
-          },
-          {
-            "offset": 864,
-            "value": 5480979
-          },
-          {
-            "offset": 968,
-            "value": 8381705
-          },
-          {
-            "offset": 972,
-            "value": 4540672
-          },
-          {
-            "offset": 976,
-            "value": 4616688
-          },
-          {
-            "offset": 984,
-            "value": 8384911
-          },
-          {
-            "offset": 1020,
-            "value": 4540637
-          }
-        ]
-      },
-      {
-        "tid": 280,
-        "eip": 2079645824,
-        "x87_control_word": 639,
-        "stack_readable": true,
-        "stack_code_candidates": []
-      },
-      {
-        "tid": 288,
-        "eip": 2124441823,
-        "x87_control_word": 639,
-        "stack_readable": false,
-        "stack_code_candidates": []
-      },
-      {
-        "tid": 292,
+        "tid": 364,
         "eip": 2079641808,
         "x87_control_word": 639,
         "stack_readable": true,

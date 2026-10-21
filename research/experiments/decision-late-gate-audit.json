@@ -1,0 +1,187 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "007118EA",
+  "end_exclusive": "00711A87",
+  "instructions": 121,
+  "bytes": 413,
+  "all_bytes_match": true,
+  "branches": [
+    {
+      "site": "007118F0",
+      "target": "00711A87"
+    },
+    {
+      "site": "007118FE",
+      "target": "00711A87"
+    },
+    {
+      "site": "0071190C",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711943",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711954",
+      "target": "00711972"
+    },
+    {
+      "site": "00711958",
+      "target": "0071198C"
+    },
+    {
+      "site": "0071195C",
+      "target": "0071198C"
+    },
+    {
+      "site": "00711966",
+      "target": "0071198C"
+    },
+    {
+      "site": "0071196A",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711970",
+      "target": "0071198C"
+    },
+    {
+      "site": "00711974",
+      "target": "0071198C"
+    },
+    {
+      "site": "00711978",
+      "target": "0071198C"
+    },
+    {
+      "site": "00711982",
+      "target": "0071198C"
+    },
+    {
+      "site": "00711986",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711994",
+      "target": "00711A87"
+    },
+    {
+      "site": "007119A7",
+      "target": "00711A87"
+    },
+    {
+      "site": "007119C8",
+      "target": "00711A87"
+    },
+    {
+      "site": "007119DF",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A11",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A15",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A1F",
+      "target": "00711A25"
+    },
+    {
+      "site": "00711A23",
+      "target": "00711A49"
+    },
+    {
+      "site": "00711A2A",
+      "target": "00711A35"
+    },
+    {
+      "site": "00711A33",
+      "target": "00711A42"
+    },
+    {
+      "site": "00711A37",
+      "target": "00711A49"
+    },
+    {
+      "site": "00711A40",
+      "target": "00711A49"
+    },
+    {
+      "site": "00711A44",
+      "target": "007139CB"
+    },
+    {
+      "site": "00711A4E",
+      "target": "00711A59"
+    },
+    {
+      "site": "00711A57",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A5B",
+      "target": "00711A66"
+    },
+    {
+      "site": "00711A64",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A6B",
+      "target": "00711A87"
+    },
+    {
+      "site": "00711A73",
+      "target": "00711A87"
+    }
+  ],
+  "calls": [
+    {
+      "site": "00711921",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007119B5",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007119BE",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007119D8",
+      "target": "0x006d42a0"
+    },
+    {
+      "site": "00711A0A",
+      "target": "0x006ce310"
+    }
+  ],
+  "exit_stack_deltas": {
+    "007139CB": [
+      -4
+    ],
+    "00711A87": [
+      0
+    ]
+  },
+  "helper_instructions": 52,
+  "helper_bytes": 129,
+  "helper_all_bytes_match": true,
+  "clock_signed16_division_cases": 65536,
+  "clock_division_mismatches": 0,
+  "sources_sha256": {
+    "research/functions/decision-late-gate-static.json": "0cc9a3ce72345d52d9e4d6e9d8e8d7e811f751a2075edfe5c327db1af6592275",
+    "research/functions/decision-late-helper-static.json": "27afcb66db40da13fd9f9266a3a3320fc25b7d209441153dcdc4a525fd4a3f95",
+    "tools/choice_audit/decision_late_gate.py": "44ae7582a7f5ce252ca8d0e3453bad46a11f8c2fb18e49330d8a7e18541cfb9b"
+  },
+  "limitations": [
+    "Static instruction/CFG/ABI contract, not a dynamic oracle or port.",
+    "006D42A0 calls unported 00600A50; its raw dependency closure remains open.",
+    "Early exit 007139CB carries one pushed argument; downstream action 0070EC80 is outside this contract."
+  ]
+}

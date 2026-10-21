@@ -1,0 +1,163 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "00711761",
+  "end_exclusive": "007118EA",
+  "instructions": 98,
+  "bytes": 393,
+  "all_instruction_bytes_match": true,
+  "all_branches_internal_or_join": true,
+  "calls": [
+    {
+      "site": "00711794",
+      "target": "0x00945640"
+    },
+    {
+      "site": "007117A7",
+      "target": "0x00945ff0"
+    },
+    {
+      "site": "007117BF",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007117E4",
+      "target": "0x00945640"
+    },
+    {
+      "site": "007117FD",
+      "target": "0x00945640"
+    },
+    {
+      "site": "00711890",
+      "target": "0x00945640"
+    },
+    {
+      "site": "00711896",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007118A9",
+      "target": "0x00945640"
+    },
+    {
+      "site": "007118AF",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "007118D3",
+      "target": "0x00945640"
+    }
+  ],
+  "branches": [
+    {
+      "site": "0071176E",
+      "target": "007118EA"
+    },
+    {
+      "site": "00711783",
+      "target": "007118EA"
+    },
+    {
+      "site": "0071178E",
+      "target": "00711806"
+    },
+    {
+      "site": "00711855",
+      "target": "007118EA"
+    },
+    {
+      "site": "00711882",
+      "target": "007118EA"
+    }
+  ],
+  "stores": [
+    {
+      "site": "00711799",
+      "instruction": "MOV dword ptr [ESP + 0x28],EAX"
+    },
+    {
+      "site": "007117AC",
+      "instruction": "FSTP double ptr [ESP + 0x9c]"
+    },
+    {
+      "site": "007117B9",
+      "instruction": "FSTP float ptr [ESP + 0x28]"
+    },
+    {
+      "site": "007117C8",
+      "instruction": "MOV dword ptr [ESP + 0x20],EAX"
+    },
+    {
+      "site": "007117EC",
+      "instruction": "MOV dword ptr [ESP + 0x20],EDX"
+    },
+    {
+      "site": "00711802",
+      "instruction": "ADD dword ptr [ESP + 0x14],EAX"
+    },
+    {
+      "site": "007118B9",
+      "instruction": "MOV dword ptr [ESP + 0x20],EAX"
+    },
+    {
+      "site": "007118DC",
+      "instruction": "MOV dword ptr [ESP + 0x4c],0x1"
+    },
+    {
+      "site": "007118E6",
+      "instruction": "MOV dword ptr [ESP + 0x14],ECX"
+    }
+  ],
+  "constants": [
+    {
+      "address": "00968970",
+      "bytes": "00000000",
+      "width": 4,
+      "value": 0.0
+    },
+    {
+      "address": "00968930",
+      "bytes": "0000000000000840",
+      "width": 8,
+      "value": 3.0
+    },
+    {
+      "address": "00967890",
+      "bytes": "000000000000f03f",
+      "width": 8,
+      "value": 1.0
+    },
+    {
+      "address": "00968968",
+      "bytes": "000000000000e03f",
+      "width": 8,
+      "value": 0.5
+    },
+    {
+      "address": "009689A0",
+      "bytes": "0000000000000000",
+      "width": 8,
+      "value": 0.0
+    },
+    {
+      "address": "00968A78",
+      "bytes": "00002041",
+      "width": 4,
+      "value": 10.0
+    },
+    {
+      "address": "00969560",
+      "bytes": "00004842",
+      "width": 4,
+      "value": 50.0
+    },
+    {
+      "address": "0096D840",
+      "bytes": "00001643",
+      "width": 4,
+      "value": 150.0
+    }
+  ],
+  "source_sha256": "2aa5124a92ee61c316fa021179706a3e9aab0e953ab0ac5e413f26200b101d3a",
+  "scope": "Static closed-span contract only; no dynamic proof, power port or live coverage of this span implied."
+}

@@ -120,3 +120,9 @@ predicate or a fabricated null result during full-caller acquisition.
 This audit closes static ESP/switch inventory. It does not establish a full
 transitive dynamic read set, exact numeric-domain closure, complete caller oracle,
 port or live equality. Those items remain unchecked in the stage plan.
+
+## Subsequent implementation (2026-10-20)
+
+The bounded independent caller is now implemented and dynamically compared;
+see [current contract and limits](choice-caller-port.md). Earlier open work in
+this static-audit milestone is historical, not the current port status.
