@@ -1,0 +1,75 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "007118EA",
+  "end_exclusive": "00711A87",
+  "instructions": 121,
+  "meaningful_incoming_registers": [
+    "ESI",
+    "ESP"
+  ],
+  "incoming_scratch_reads_affecting_branches_addresses_or_arguments": 0,
+  "exit_incoming_taints": {
+    "007139CB": {
+      "EAX": [],
+      "EBX": [],
+      "ECX": [],
+      "EDX": [],
+      "ESI": [
+        "ESI"
+      ],
+      "EDI": [],
+      "EBP": [
+        "EBP"
+      ],
+      "ESP": [
+        "ESP"
+      ]
+    },
+    "00711A87": {
+      "EAX": [
+        "EAX"
+      ],
+      "EBX": [
+        "EBX"
+      ],
+      "ECX": [
+        "ECX"
+      ],
+      "EDX": [
+        "EDX"
+      ],
+      "ESI": [
+        "ESI"
+      ],
+      "EDI": [
+        "EDI"
+      ],
+      "EBP": [
+        "EBP"
+      ],
+      "ESP": [
+        "ESP"
+      ]
+    }
+  },
+  "contract": {
+    "always": [
+      "full frame",
+      "BL",
+      "preserved EBP cached identity",
+      "ESI source identity",
+      "PRNG and ordered events",
+      "exit address and stack delta/argument"
+    ],
+    "full_EBX": "Only after 00711921. Otherwise export explicit mask 0x000000FF.",
+    "scratch_flags": "Not exported; each branch consumes flags established inside the block."
+  },
+  "sources_sha256": {
+    "research/functions/decision-late-gate-static.json": "0cc9a3ce72345d52d9e4d6e9d8e8d7e811f751a2075edfe5c327db1af6592275",
+    "tools/choice_audit/decision_late_join.py": "7d9913491f1540f4721549fa3d8a299fba2a57ab30bee1288609ef061d625684"
+  },
+  "limitations": [
+    "Register-byte taint checks use verified helper ABI and raw external memory inputs; not a proof of every memory alias.",
+    "Full source/frame/raw helper dependencies still required. Future continuation must audit scratch liveness again."
+  ]
+}

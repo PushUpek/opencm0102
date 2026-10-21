@@ -1,0 +1,36 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "00711A87",
+  "end_exclusive": "00711B1A",
+  "instructions": 42,
+  "all_bytes_match": true,
+  "calls": {
+    "00711AC5": "006C38C0",
+    "00711AEC": "00945640"
+  },
+  "RNG_calls": 0,
+  "stack_deltas": {
+    "00711B1A": 0
+  },
+  "positive_signed_division_cases": 165600,
+  "division_mismatches": 0,
+  "meaningful_preserved_registers": [
+    "EBX (including any prior mask)",
+    "EBP",
+    "ESI",
+    "EDI"
+  ],
+  "constants": {
+    "00968930_double": 3.0,
+    "0096D210_f32": 250.0,
+    "00968DB0_f32": 5000.0
+  },
+  "sources_sha256": {
+    "research/functions/decision-execution-static.json": "4584d3572f77979787c3604a6be12f53c985a391bd0d05ce08b3978a4d34d709",
+    "tools/choice_audit/decision_normal_continuation.py": "8147959653353c0effa4b5cc84513dbd308604f0aae811bf6b89db37fa17f42a"
+  },
+  "limitations": [
+    "Static CFG/stack and sampled reciprocal check; original executable oracle independently checks numeric results.",
+    "Comparison/x87 status flags and scratch EAX/ECX/EDX are not exported."
+  ]
+}

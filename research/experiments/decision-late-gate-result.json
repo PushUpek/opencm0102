@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-21T02:53:20.662029+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "007118EA",
+  "end_exclusive": "00711A87",
+  "early_exit": "007139CB",
+  "cases": 24576,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "mismatches": 0,
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "full_arena_preserved": true,
+  "diagnostic_state_preserved": true,
+  "x87_cw_top_preserved": true,
+  "sites": {
+    "00711921": 17529,
+    "007119B5": 3744,
+    "007119BE": 3744
+  },
+  "bound_signs": {
+    "negative": 1134,
+    "zero": 504,
+    "positive": 23379
+  },
+  "exits": {
+    "00711A87": 24525,
+    "007139CB": 51
+  },
+  "fixture_calls": 2799,
+  "context_calls": 912,
+  "score_adjustments": 18,
+  "mutations_detected": {
+    "early_exit": true,
+    "stack_delta": true,
+    "pushed_argument": true,
+    "EBX": true,
+    "full_frame": true,
+    "context4a": true,
+    "context6f": true,
+    "frame14": true,
+    "frame5f": true,
+    "helper_call": true,
+    "context_call": true,
+    "RNG_final": true,
+    "RNG_site": true,
+    "RNG_bound": true,
+    "RNG_result": true,
+    "RNG_before": true,
+    "RNG_after": true
+  },
+  "checker_output": "late-gate cases=24576 draws=25017 fixtures=2799 contexts=912 early=51 adjusted=18 mismatches=0",
+  "corpus_sha256": "6d5c2fadc8897d1ef716b09c71326e27ce96ac453b37e2d85c047a3a49a33d0a",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "src/sim/geometry/position_predicates.odin": "0422920c571c1df2074130adfc0e3570b30ca758105eda18a03b1068bd9e4cfc",
+    "src/sim/records/external_lookup.odin": "4e14c95d7b0d2406afbf81ff9598934d47cdff81e7ac8293133538bf2078a2df",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/penalty_oracle/decision_late_gate.c": "94fc1db8f501a6627a7a5f6a3bb2f5d5b390b54ff9fbda58d53a57f865e41abc",
+    "tools/penalty_oracle/run_decision_late_gate.py": "bdbba9ea8e05d34d40fb4f82ef9386c94e1fb1a1000886178b3e1037c388191b",
+    "tools/penalty_oracle/decision_choice.c": "a2233070b71db36e37552c6998ab7ebad5b4ae690228a100fc8a66f3f537ea0f",
+    "tools/penalty_oracle/choice_caller.c": "dc822ab198a510bae7a9869721c6f8c962569d53d4804e595908399bcfa45259",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "src/sim/geometry/decision_late_gate.odin": "70cdec0ae5844e9cbcac860af6cf60e0e9c28d2896b29a5b84168fc5fdb55afe",
+    "src/sim/geometry/score_context.odin": "f76e7941e7d169794f39b276e2298d9626edc33cc5d68f134d0e93f259505c8c",
+    "src/sim/records/decision_eligibility.odin": "910c9a543281685539ec534c8ce18ff4cf1be49a9bb7fdc602b1b5facf4bea14",
+    "tools/check_decision_late_gate/main.odin": "8a9681bbbf81411f50101b64f8e5a01e590585fc54ecea9ed6d8127752e4401c",
+    "tools/choice_audit/decision_late_gate.py": "44ae7582a7f5ce252ca8d0e3453bad46a11f8c2fb18e49330d8a7e18541cfb9b",
+    "research/functions/decision-late-gate-static.json": "0cc9a3ce72345d52d9e4d6e9d8e8d7e811f751a2075edfe5c327db1af6592275"
+  },
+  "limitations": [
+    "Constructed isolated original-code corpus, not continuous integration or live.",
+    "Original 007139CB is a stop boundary carrying PUSH 1 and ESP-4; downstream 0070EC80 is not executed.",
+    "Late block uses a valid direct ordinary club/competition and calendar row; independent 32768-case eligibility corpus covers broader parent/owner graphs.",
+    "Port returns full frame, EBX, ordered RNG and exit stack contract; scratch EAX/ECX/EDX/EDI and their flags are not exported.",
+    "Source coordinates restricted to valid pitch, side 0/1; valid required pointer/table graph and masked nearest-even x87."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_and_constants_match": true,
+  "instructions": 27,
+  "returns": [
+    "007165F1",
+    "00716628"
+  ],
+  "calls": {
+    "007165EC": "00945640",
+    "00716623": "00945640"
+  },
+  "RNG_sites": 0,
+  "player_writes": 0,
+  "constants": {
+    "00967898": "3f847ae147ae147b",
+    "00969040": "3fe8000000000000",
+    "00968E18": "4004000000000000",
+    "009688A0": "4014000000000000",
+    "00968968": "3fe0000000000000"
+  },
+  "limitations": [
+    "Numeric helper, not complete 006C87E0 or 0070EC80.",
+    "ftol is an existing separately validated primitive; its original code is executed by the native oracle."
+  ]
+}

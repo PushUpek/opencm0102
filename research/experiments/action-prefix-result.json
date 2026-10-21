@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-21T09:27:40.596739+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "0070EC80",
+  "end_exclusive": "0070ED1F",
+  "rejection": "real callee RET4 at 00710267",
+  "cases": 12288,
+  "RNG_events": 12288,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "mismatches": 0,
+  "counts": {
+    "accepted": 8190,
+    "rejected": 4098,
+    "side_helper_calls": 5850,
+    "zero_bounds": 2646,
+    "counter_wraps": 258,
+    "argument_high_bytes": 3510
+  },
+  "bounds": [
+    0,
+    2000,
+    10366,
+    36580,
+    36582
+  ],
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "actual_stack_and_nonvolatile_preservation": true,
+  "known_frame_bytes_compared": true,
+  "only_allowed_arena_writes": true,
+  "x87_cw_top_preserved": true,
+  "mutations_detected": {
+    "exit": true,
+    "stack_delta": true,
+    "EBX": true,
+    "EBP": true,
+    "EDI": true,
+    "known_frame": true,
+    "counter": true,
+    "player_field": true,
+    "helper_calls": true,
+    "RNG_final": true,
+    "RNG_site": true,
+    "RNG_depth": true,
+    "RNG_bound": true,
+    "RNG_result": true,
+    "RNG_before": true,
+    "RNG_after": true,
+    "rejected_exit": true
+  },
+  "checker_output": "cases=12288 accepted=8190 rejected=4098 adjust_branches=5850 zero_bounds=2646 RNG=12288 mismatches=0",
+  "corpus_sha256": "28bf6e5cb4ecc513219c32095089599713c99f8b6066debfb05d466d25631b90",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "src/sim/geometry/action_prefix.odin": "d665b5046086111ab2b58a6598578d13213f3a484a27b48a78564bba6f51e83c",
+    "src/sim/geometry/action_side_adjust.odin": "818e7b2708d07e374a34c52bc0aa5b3ee3c9956069575bcdd1b0158726be71b9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/penalty_oracle/action_prefix.c": "81de91f51278742c5cf8294500c0072565c9bb3889846ab5b7dafa5094a9676a",
+    "tools/penalty_oracle/run_action_prefix.py": "fde5a8ab68fcf9de1ea039624c07cc7c730a122dbaeb220c0d8c22560750d0cd",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/check_action_prefix/main.odin": "929985bc082d5f1e3a27d21676c15d2be6395eeab072771447fe587d221c5803",
+    "tools/choice_audit/action_prefix.py": "9e3124740fc956d4ec182c5675562ce107ac4c335215e703dac50e42ed4d0f72",
+    "tools/choice_audit/decision_execution.py": "04a4dee36b6557c572295fa3c59d7b903cfdc0e36c89e0bce74d45299f20f8ec",
+    "research/functions/decision-execution-static.json": "4584d3572f77979787c3604a6be12f53c985a391bd0d05ce08b3978a4d34d709"
+  },
+  "limitations": [
+    "Isolated constructed prefix, not the rest of 0070EC80 or live action.",
+    "Finite f32 +4D magnitude <=2^31; low signed word consumes original ftol output.",
+    "Selected +1A2 uses established side-adjust domain and actual factor2.25.",
+    "Only initialized frame bytes and meaningful register outputs exported; no arbitrary scratch/flags or general x87 status claim."
+  ]
+}

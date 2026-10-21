@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-21T02:06:19.493236+00:00",
+  "date": "2026-10-21T03:37:58.926912+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "start": "007110BB",
   "end_exclusive": "007118EA",
@@ -8,6 +8,11 @@
   "repeat_identical": true,
   "counts": {
     "calls": 6,
+    "late_draws": 0,
+    "late_fixture_calls": 0,
+    "late_context_calls": 0,
+    "late_early_exits": 0,
+    "late_adjustments": 0,
     "draws": 102,
     "appends": 0,
     "shots": 3,
@@ -43,13 +48,18 @@
   "trace_sha256": "eefa45c4c67d55d430a5988c84919ef3f1307a599e914eb34e774eb97e571fce",
   "capture_manifest_sha256": "2978189a4f8f5b87fdd8e217db8453fd27bf0789b7cdd0bf640be3d3ab41ea26",
   "cleanup_sha256": null,
-  "capture_sources_changed_since_acquisition": [],
+  "capture_sources_changed_since_acquisition": [
+    "tools/runtime_probe/capture_decision_full_input.py",
+    "tools/runtime_probe/trace_decision_full.c",
+    "tools/runtime_probe/run_decision_full_capture.py",
+    "tools/runtime_probe/capture_choice_input.py"
+  ],
   "sources_sha256": {
-    "tools/runtime_probe/trace_decision_full.c": "1518099d33bfa91f37603320cdc5847a595ab169ab0bc2adcba8bba70802997c",
-    "tools/runtime_probe/run_decision_full_capture.py": "1a3eca31cf625c88b870b0003080915e18bc5ce9ac2645cfac9ee8fb1089df76",
-    "tools/runtime_probe/check_decision_full_capture.py": "923a440f27b37a47490d5ec2986f583c7c79ae38b5111bd84ca59419dee6224a",
-    "tools/runtime_probe/capture_choice_input.py": "f7c7c5994e9a605da3a5d26ea41ce5875221cee91606623f05f52a98cb44b6c9",
-    "tools/run_decision_action/main.odin": "7cbd4832216ea90fb6ec57687994a3f4d8eea94957abe4272aa8920d15416510",
+    "tools/runtime_probe/trace_decision_full.c": "20ff2912db51a8570311bbea7df81d0a9830fe0aedc71c314f7fac554f37fe14",
+    "tools/runtime_probe/run_decision_full_capture.py": "e88dcf884e1c69a70a805efa5514147058fe3117aba899e33d5a736fb0602970",
+    "tools/runtime_probe/check_decision_full_capture.py": "8e36f115315779857b2d25f7a264d4bc28d7ecaa9e31e32bf229f6b2e8174394",
+    "tools/runtime_probe/capture_choice_input.py": "ce3f8e987997716879d53f3f88b389a69327c07b6d95b6bf975f41600e6cdfe0",
+    "tools/run_decision_action/main.odin": "f2e4ea8e296b08a539f5f81a3321fef3a42829990b4d1721ce6fcb2294df0905",
     "src/sim/geometry/action_direction.odin": "cd479156c2d8ff136bca20c0120b7f8e834dc2b0037da0f0f523a313bef18801",
     "src/sim/geometry/angle_corridor.odin": "6a2687dfb5c511a17810852b39e9c9b8e663e3b9199361fce1310522f2b74ccf",
     "src/sim/geometry/angle_gate.odin": "0a78ae72ab14f5a4a31f4b57fbb6579b2bbe692deda9b80563d3d9e8f8ed6509",
@@ -77,6 +87,8 @@
     "src/sim/geometry/decision_action_score.odin": "29d6d0982cab0ea8a1e70bc700f990176ccec433823910360c66c0d4614a5cfd",
     "src/sim/geometry/decision_choice_followup.odin": "7e572a87513113c9843db75b4234bf098400f33117eb9985f63adc1cffb90212",
     "src/sim/geometry/decision_distance_adjust.odin": "17954cdfa69189206796a71a3c2872a36b90b7a263ce0bbc6750307d4bb19f44",
+    "src/sim/geometry/decision_late_gate.odin": "70cdec0ae5844e9cbcac860af6cf60e0e9c28d2896b29a5b84168fc5fdb55afe",
+    "src/sim/geometry/decision_late_step.odin": "eed39f5a038b4e2dc9735cd4d62cd9f65d41b29fce5b13beb0374f3e79a076bd",
     "src/sim/geometry/decision_score_margin.odin": "af8d417e94d76ccd4569825753224701bbf89490c4998db775c686f8bc91d5c1",
     "src/sim/geometry/decision_step.odin": "fbca2eab68a136e3a2455291cb2eabb5412dbe7d28669e4b2cf23213be1ce921",
     "src/sim/geometry/decision_tactic_gate.odin": "d63a2f2c3f7b52449ea9f39175c12c2d260e8ccdad4a0d859135d3b0495dba1d",
@@ -121,6 +133,7 @@
     "src/sim/numeric/truncated_ratio.odin": "3ba0782efc85379adb0bfc0602024c488ce02e4a8a879a14cc8a0dc650f78cd9",
     "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
     "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/records/decision_eligibility.odin": "910c9a543281685539ec534c8ce18ff4cf1be49a9bb7fdc602b1b5facf4bea14",
     "src/sim/records/external_lookup.odin": "4e14c95d7b0d2406afbf81ff9598934d47cdff81e7ac8293133538bf2078a2df"
   },
   "artifacts_sha256": {

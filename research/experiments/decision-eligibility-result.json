@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-21T02:46:49.701925+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00600A50(club,0,fixture_byte,0,0) -> 006D42A0",
+  "cases": 32768,
+  "comparisons": 65536,
+  "mismatches": 0,
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "actual_helper_calls": {
+    "parent_calls": 56592,
+    "availability05_calls": 2611,
+    "availability06_calls": 3025,
+    "block_calls": 27212
+  },
+  "eligible": 4811,
+  "allowed": 6911,
+  "fixture_types": [
+    0,
+    1,
+    2,
+    9,
+    128,
+    255
+  ],
+  "fixture_bytes": [
+    0,
+    1,
+    128,
+    255
+  ],
+  "sides": [
+    0,
+    1
+  ],
+  "mutations_detected": {
+    "eligible": true,
+    "allowed": true,
+    "side_domain": true,
+    "fixture_type": true,
+    "fixture_byte": true,
+    "side0_flags": true,
+    "side1_flags": true,
+    "side0_state": true,
+    "side1_state": true,
+    "owner_score": true,
+    "availability": true,
+    "block9ace": true,
+    "block9a01": true,
+    "generated_identity": true
+  },
+  "input_records_tables_preserved": true,
+  "rng_and_x87_preserved": true,
+  "diagnostic_state_preserved": true,
+  "corpus_sha256": "d233ebb315112762f21eff0881324b44283e549a439381f7f7b0e7069f599830",
+  "sources_sha256": {
+    "src/sim/records/decision_eligibility.odin": "910c9a543281685539ec534c8ce18ff4cf1be49a9bb7fdc602b1b5facf4bea14",
+    "tools/check_decision_eligibility/main.odin": "8b66bf1688bd87fd648984d84029fba61ee561e67d79ec01738019fb37d02972",
+    "tools/penalty_oracle/decision_eligibility.c": "406fee6c87af59e776038da4ef44728dd06ea6ad8302007de4d32c7dfa7f9328",
+    "tools/penalty_oracle/external_lookup_relocations.inc": "d21b9fff348373a6a75b7dc8064fa0a18991fb71481db8d5f987242481a6a550",
+    "tools/penalty_oracle/run_decision_eligibility.py": "e00487ec9cab9c1ad449813ab524e301795c26c32d88d7efe07a32c35ae9ef79",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/decision-eligibility-static.json": "de6573fa68cb1b06b515b67d63b7b86ec1463370596d1ae8fb9c32133beb954b",
+    "tools/choice_audit/decision_eligibility.py": "458762840ebe80b5f5ec9dd726634969c2c8c00b2e253c14e5cc03d792187763"
+  },
+  "limitations": [
+    "Raw normalized non-null valid club graph, finite parent walks, valid calendar indices; diagnostics excluded without stubs.",
+    "Only caller arguments (club,0,fixture_byte,0,0); existing external lookup covers separate (club,1,1,0,0).",
+    "Four club/competition identities, 17 calendar entries and 160 generated mappings; base counts 32/64/128, generated count 4.",
+    "Only AL of 006D42A0 is its result; scratch high EAX is excluded.",
+    "Isolated original-code corpus, not live or complete dispatcher/match equivalence."
+  ]
+}

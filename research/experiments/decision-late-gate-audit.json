@@ -177,11 +177,11 @@
   "sources_sha256": {
     "research/functions/decision-late-gate-static.json": "0cc9a3ce72345d52d9e4d6e9d8e8d7e811f751a2075edfe5c327db1af6592275",
     "research/functions/decision-late-helper-static.json": "27afcb66db40da13fd9f9266a3a3320fc25b7d209441153dcdc4a525fd4a3f95",
-    "tools/choice_audit/decision_late_gate.py": "44ae7582a7f5ce252ca8d0e3453bad46a11f8c2fb18e49330d8a7e18541cfb9b"
+    "tools/choice_audit/decision_late_gate.py": "8b47eae3854363baed7784e7e3e32520b6df2b436fe001d6c32404887913e57e"
   },
   "limitations": [
     "Static instruction/CFG/ABI contract, not a dynamic oracle or port.",
-    "006D42A0 calls unported 00600A50; its raw dependency closure remains open.",
+    "006D42A0 / 00600A50 have a separate eligibility oracle and port; this report only audits their static call boundary.",
     "Early exit 007139CB carries one pushed argument; downstream action 0070EC80 is outside this contract."
   ]
 }

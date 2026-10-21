@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-21T10:24:25.335940+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 73728,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "all_signed_bytes": true,
+  "argument_cases": [
+    "null",
+    "non-null equal",
+    "non-null different"
+  ],
+  "f32_patterns": 32,
+  "distinct_results": 1911,
+  "repeat_identical": true,
+  "original_full_helper": true,
+  "original_ftol_and_RET4": true,
+  "native_player_unchanged": true,
+  "native_cw_top_preserved": true,
+  "RNG_events": 0,
+  "mutations_detected": {
+    "null_argument": true,
+    "matching_argument": true,
+    "different_argument": true,
+    "PC24": true,
+    "PC53": true,
+    "PC64": true,
+    "negative_byte": true,
+    "negative_float": true
+  },
+  "checker_output": "cases=73728 mismatches=0",
+  "corpus_sha256": "f2961ab3de2c3f747e8ba81a0a8b0b29aa426460a1f9d7addba4132498502156",
+  "sources_sha256": {
+    "src/sim/numeric/action_player_factor.odin": "0128885e97930df17894af10be8940116499972b5d3c034f17cfcf4afdc25d45",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "tools/check_action_player_factor/main.odin": "67f24be51837ca3fbf1f3528c0115d63400bba6554ce629863731cb10cc75bc7",
+    "tools/penalty_oracle/action_player_factor.c": "12b5a1f44b034bdfe7ce4bcb17e9f705449296278bfaff7ba9b28572af2bc239",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_player_factor.py": "9615fd9e5fd06f956d551edc705fa03380625ab4670f63469e1faddf2842bb34",
+    "tools/choice_audit/action_player_factor.py": "9d7f7d731454640a434a254698d1df1fdb19271e00cc82034b72df40fb538930",
+    "research/functions/action-player-factor-static.json": "6169c9630baaa1cc74f178b5c545746ab02eade4a56c4bda492a022fedead2e6"
+  },
+  "limitations": [
+    "Finite field1A2 zero or magnitude 2^-32..32768; NaN/Inf/subnormal rejected by port.",
+    "EAX integer result only; arbitrary scratch registers/flags and full x87 status not exported.",
+    "Standalone helper; no complete parent action, integration, or live."
+  ]
+}

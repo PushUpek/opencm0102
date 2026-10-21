@@ -1,0 +1,83 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "independent_decoder_matches": true,
+  "instructions": {
+    "event": {
+      "all": 141,
+      "negative_code_reachable": 133
+    },
+    "setter": {
+      "all": 3,
+      "negative_code_reachable": 3
+    }
+  },
+  "calls": {
+    "event": {
+      "006D099D": "0090CFC0",
+      "006D09AE": "0090CFC0",
+      "006D0ADA": "007160E0",
+      "006D0AE5": "007160E0",
+      "006D0A3B": "00945640",
+      "006D0A41": "0090CFC0",
+      "006D0A66": "00945640",
+      "006D0A6C": "0090CFC0"
+    },
+    "setter": {}
+  },
+  "stack_return_deltas": {
+    "event": {
+      "006D0B56": 20
+    },
+    "setter": {
+      "007160E7": 8
+    }
+  },
+  "negative_code_pruned_edge": {
+    "006D09D7": "006D09F2"
+  },
+  "rng_sites": [
+    "006D099D",
+    "006D09AE",
+    "006D0A41",
+    "006D0A6C"
+  ],
+  "max_rng_calls": 4,
+  "max_rng_bound": 32767,
+  "relocations": 11,
+  "constants": {
+    "00968968": {
+      "bytes": 8,
+      "bits": "3FE0000000000000"
+    },
+    "00968F18": {
+      "bytes": 4,
+      "bits": "3F000000"
+    },
+    "009688E8": {
+      "bytes": 8,
+      "bits": "40B3880000000000"
+    },
+    "0096D458": {
+      "bytes": 8,
+      "bits": "40BBBC0000000000"
+    },
+    "0096D1A8": {
+      "bytes": 4,
+      "bits": "43FA0000"
+    },
+    "00967890": {
+      "bytes": 8,
+      "bits": "3FF0000000000000"
+    },
+    "00968910": {
+      "bytes": 8,
+      "bits": "40C3880000000000"
+    }
+  },
+  "limitations": [
+    "Reached code low byte must be negative; positive-code registration is outside this audit; see event-registration-audit.json.",
+    "Finite numeric domain is enforced by the port, after original early-return guards.",
+    "No parent 006CFE10/action integration or live."
+  ]
+}

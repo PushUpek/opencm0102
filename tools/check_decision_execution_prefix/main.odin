@@ -1,0 +1,71 @@
+package main
+import "core:os"
+import "core:fmt"
+import g "../../src/sim/geometry"
+import n "../../src/sim/numeric"
+import r "../../src/sim/random"
+u32le :: proc(b:[]u8)->u32{return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])<<24}
+u64le :: proc(b:[]u8)->u64{return u64(u32le(b))|u64(u32le(b[4:]))<<32}
+state :: proc(b:[]u8)->r.State{return {crt=u32le(b),index=int(u32le(b[4:])),bias=u32le(b[8:])}}
+fail :: proc(k:int,what:string){fmt.eprintf("decision-execution-prefix mismatch case=%d %s\n",k,what);os.exit(3)}
+arena_offset :: proc(input:[]u8,pointer:u32,size,k:int)->int{if pointer<0x20000000 || u64(pointer)-0x20000000+u64(size)>u64(len(input)) {fail(k,"fixture pointer")};return int(pointer-0x20000000)}
+put32 :: proc(b:[]u8,at:int,v:u32){for j in 0..<4 {b[at+j]=u8(v>>uint(j*8))}}
+main :: proc(){
+ if len(os.args)!=4 || os.args[3]!="execute" {os.exit(1)}
+ raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil || len(raw)<16 || u32le(raw)!=0x33504344 || u32le(raw[4:])!=52 || u32le(raw[8:])!=768 || u32le(raw[12:])!=44 {os.exit(2)};defer delete(raw)
+ tb,te:=os.read_entire_file(os.args[2],context.allocator);if te!=nil || len(tb)!=204000 {os.exit(2)};defer delete(tb);table:[51000]i32;for &v,j in table {v=i32(u32le(tb[j*4:]))}
+ pos:=16;prefix_calls,draw_count,missing_rejections:=0,0,0
+ for k in 0..<52 {
+  row:=raw[pos:pos+32];pos+=32;if u32le(row)!=u32(k) || u32le(row[12:])!=1048576 {os.exit(2)}
+  input:=raw[pos:pos+1048576];pos+=1048576;before:=raw[pos:pos+768];pos+=768;result:=raw[pos:pos+56];pos+=56;after:=raw[pos:pos+768];pos+=768;payload:=raw[pos:pos+892];pos+=892;world_after:=raw[pos:pos+17848];pos+=17848;lm:=raw[pos:pos+32];pos+=32;em:=raw[pos:pos+104];pos+=104
+  dc:=int(u32le(result[28:]));draws:=raw[pos:pos+dc*44];pos+=dc*44
+  precision:=n.Precision(u32le(row[8:]));header:[96]u8;put32(header[:],4,u32(precision));put32(header[:],16,0xffffffff);copy(header[28:40],row[20:32]);subject:=arena_offset(input,u32le(input[0xf582:]),446,k)
+  put32(header[:],8,u32(input[subject+0x102]));put32(header[:],12,u32(input[subject+0x103]));put32(header[:],20,u32(before[0x8c])|u32(before[0x54])<<8|u32(before[0x94])<<16|u32(before[0x98])<<24)
+  world:Full_Fixture
+  // PC comes from the original case rather than the compact selected row index.
+  full_fixture(&world,input,header[:],int(u32le(row[4:]))*3+(precision==.Bits_24?0:precision==.Bits_53?1:2),precision)
+  meta:=arena_offset(input,u32le(input[0x4792:]),0x50,k);record:=arena_offset(input,u32le(input[subject+0x69:]),110,k)
+  decision:g.Decision_Input;copy(decision.frame[:],before);decision.cached=i32(u32le(row[16:]))-1
+  decision.score={side=input[subject+0x27],home=input[0xf5bd],away=input[0xf5f3],previous_home=input[meta+0x4b],previous_away=input[meta+0x4c],fixture_type=i16(u16(input[meta+0x30])|u16(input[meta+0x31])<<8),flags=u16(input[meta+0x38])|u16(input[meta+0x39])<<8,period=i16(u16(input[0x8ed4])|u16(input[0x8ed5])<<8)}
+  for side in 0..<2 {copy(decision.pressure.roles[side][:],input[0x9796+side*0x18e3:0x9816+side*0x18e3])}
+  caches:[2]u32;for side in 0..<2 {p:=u32le(input[0xf59e+side*4:]);if p!=0 {caches[side]=(p-0x20004796)/446+1}}
+  blocks:[17][2]u32;calendar_blocks:[][2]u32
+  if len(world.model.external[0].availability)!=0 {calendar:=arena_offset(input,u32le(input[0x18000:]),17*0xa6ef,k);for &v,j in blocks {v={u32le(input[calendar+j*0xa6ef+0x9ace:]),u32le(input[calendar+j*0xa6ef+0x9a01:])}};calendar_blocks=blocks[:]}
+  config:g.Decision_Execution_Prefix_Input
+  config.previous={previous={previous={previous={previous={decision=decision,choice=world.model,roster_base=0x20004796},cached=caches,weather=i8(input[0x4756]),pitch=i8(input[1])},match_bytes={input[0x1ab],input[0x1ac]},record5b=i8(input[record+0x5b])}},clock=i16(u16(input[0x8ed0])|u16(input[0x8ed1])<<8),record5c=i8(input[record+0x5c]),fixture_type=input[meta+0x3a],fixture_byte=input[meta+0x40],calendar_blocks=calendar_blocks}
+  config.current_source_token=u32(world.model.subject)+1;config.counters={input[0x8d46],input[0x8d47]}
+  for j in 0..<40 {p:=u32le(input[0x4796+j*446+0x69:]);if p!=0 {at:=arena_offset(input,p,110,k);config.record5d[j]=i8(input[at+0x5d]);config.record5d_present[j]=true}}
+  execution,valid:=g.decision_execution_prefix(config,table[:]);if !valid {fail(k,"domain")}
+  late:=execution.previous.late;distance:=execution.previous.previous.distance;margin:=execution.previous.previous.previous.margin;action:=execution.previous.previous.previous.previous.action;tactic:=execution.previous.previous.previous.previous.previous.gate;choice:=execution.previous.previous.previous.previous.previous.step;out:=choice.followup;pressure:=choice.decision;prefix:=execution.action
+  mask:=execution.previous.ebx_known_mask
+  if late.exit_address!=u32le(lm) || late.stack_delta!=i32(u32le(lm[4:])) || late.pushed_argument!=u32le(lm[8:]) || u32(late.fixture_called)!=u32le(lm[12:]) || u32(late.context_called)!=u32le(lm[16:]) || mask!=u32le(lm[24:]) || late.ebx&mask!=u32le(lm[20:])&mask || u32le(lm[28:])!=1 {fail(k,"late boundary")}
+  random:=late.random;if execution.action_called {random=prefix.random;prefix_calls+=1}
+  if u32(execution.action_called)!=u32le(em) || (u32(execution.counters[0])|u32(execution.counters[1])<<8)!=u32le(em[36:]) || u32le(em[44:])!=1 {fail(k,"prefix call/counters")}
+  if execution.action_called {
+   if u32(prefix.continuation)!=u32le(em[4:]) || prefix.stack_delta!=i32(u32le(em[8:])) || u32le(em[12:])!=late.pushed_argument || prefix.bl!=u8(late.pushed_argument) || u32(prefix.continuation&&prefix.bl!=0)!=u32le(em[32:]) {fail(k,"prefix boundary/helper")}
+   if prefix.continuation {if (u32le(em[40:])&mask)!=(late.ebx&mask) || (execution.action_ebx&execution.action_ebx_known_mask)!=(u32le(em[16:])&execution.action_ebx_known_mask) || prefix.ebp!=u32le(em[20:]) || u32le(em[24:])!=0 || u32le(em[28:])!=0x20004796+u32(world.model.subject)*446 {fail(k,"prefix registers")};for known,j in prefix.frame_known {if known && prefix.local_frame[j]!=em[48+j] {fail(k,"prefix local frame")}}}
+   // The production adapter rejects missing reached metadata before the prefix.
+   selected:=int(input[subject+0x27]==0);for j in selected*20..<selected*20+20 {if config.record5d_present[j] {bad:=config;bad.record5d_present[j]=false;_,accepted:=g.decision_execution_prefix(bad,table[:]);if accepted {fail(k,"missing record accepted")};missing_rejections+=1;break}}
+  }
+  for p,j in execution.players {for v,t in p {if v!=world_after[j*446+t] {fail(k,"players")}}};for side in 0..<2 {if action.cached[side]!=u32le(world_after[17840+side*4:]) {fail(k,"keeper caches")}}
+  for v,j in late.frame {if v!=after[j] {fail(k,"parent frame")}}
+  cached:u32;if decision.cached>=0 {cached=0x20004796+u32(decision.cached)*446}
+  if out.player_29!=u16(u32le(result)) || u32(u8(late.ebx))!=u32le(result[8:]) || cached!=u32le(result[12:]) || random!=state(result[16:]) || u32(pressure.pressure_called)!=u32le(result[32:]) || u32(u8(pressure.pressure_count))!=u32le(result[36:]) || i32(pressure.pressure_sum)!=i32(u32le(result[40:])) || u32(pressure.appended_count)!=u32le(result[48:]) {fail(k,"legacy state")}
+  flag:=input[0x8eb2];if out.choice_called {flag=out.choice.match_flag};if u32(flag)!=u32le(result[44:]) {fail(k,"match flag")}
+  for j in 0..<int(pressure.appended_count) {for v,t in pressure.payloads[j] {if v!=payload[j*446+t] {fail(k,"pressure payload")}}}
+  expected_site:u32;if out.choice_called {expected_site=g.position_box_target(u8(input[subject+0x27]==0),i8(input[subject+0x102]),i8(input[subject+0x103]))?0x711309:0x711296};if expected_site!=u32le(result[52:]) {fail(k,"choice call site")}
+  total:=int(pressure.draws.count)+out.choice.draw_count+int(tactic.draws.count)+action.draw_count+action.shot.selection.draw_count+int(margin.draws.count)+int(distance.draws.count)+int(late.draws.count)+int(prefix.draws.count);if total!=dc {fail(k,"draw count")}
+  old_dc:=dc-int(prefix.draws.count);previous_dc:=old_dc-int(late.draws.count)
+  for j in 0..<dc {
+   expected:r.Draw_Record;candidate:u32=0xffffffff
+   if j>=old_dc {expected=prefix.draws.records[j-old_dc]}else if j>=previous_dc {expected=late.draws.records[j-previous_dc]}else if j<int(pressure.draws.count) {expected=pressure.draws.records[j]}else if j<int(pressure.draws.count)+out.choice.draw_count {d:=out.choice.draws[j-int(pressure.draws.count)];expected=d.record;candidate=d.candidate}else if j<int(pressure.draws.count)+out.choice.draw_count+int(tactic.draws.count) {expected=tactic.draws.records[j-int(pressure.draws.count)-out.choice.draw_count]}else if j>=previous_dc-int(distance.draws.count) {expected=distance.draws.records[j-(previous_dc-int(distance.draws.count))]}else if j>=previous_dc-int(distance.draws.count)-int(margin.draws.count) {expected=margin.draws.records[j-(previous_dc-int(distance.draws.count)-int(margin.draws.count))]}else{
+    offset:=j-int(pressure.draws.count)-out.choice.draw_count-int(tactic.draws.count)
+    if action.shot_called && offset>=action.before_shot_count && offset<action.before_shot_count+action.shot.selection.draw_count {expected=action.shot.selection.draws[offset-action.before_shot_count]}else{at:=offset;if action.shot_called && at>=action.before_shot_count+action.shot.selection.draw_count {at-=action.shot.selection.draw_count};expected=action.draws[at]}
+   }
+   actual:=draws[j*44:];if expected.site!=u32le(actual) || expected.depth!=u32le(actual[4:]) || candidate!=u32le(actual[8:]) || expected.bound!=i32(u32le(actual[12:])) || expected.result!=i32(u32le(actual[16:])) || expected.before!=state(actual[20:]) || expected.after!=state(actual[32:]) {fail(k,"ordered RNG")}
+  }
+  draw_count+=dc
+ }
+ if pos!=len(raw) || prefix_calls==0 || missing_rejections==0 {os.exit(2)}
+ fmt.printf("cases=52 action_prefix_calls=%d missing_record_rejections=%d RNG=%d mismatches=0\n",prefix_calls,missing_rejections,draw_count)
+}

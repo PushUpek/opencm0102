@@ -1,0 +1,178 @@
+{
+  "items": [
+    {
+      "address": "007165b0",
+      "bytes": "8b442404",
+      "instruction": "MOV EAX,dword ptr [ESP + 0x4]",
+      "comment": null
+    },
+    {
+      "address": "007165b4",
+      "bytes": "85c0",
+      "instruction": "TEST EAX,EAX",
+      "comment": null
+    },
+    {
+      "address": "007165b6",
+      "bytes": "743c",
+      "instruction": "JZ 0x007165f4",
+      "comment": null
+    },
+    {
+      "address": "007165b8",
+      "bytes": "3b81a6010000",
+      "instruction": "CMP EAX,dword ptr [ECX + 0x1a6]",
+      "comment": null
+    },
+    {
+      "address": "007165be",
+      "bytes": "7534",
+      "instruction": "JNZ 0x007165f4",
+      "comment": null
+    },
+    {
+      "address": "007165c0",
+      "bytes": "d981a2010000",
+      "instruction": "FLD float ptr [ECX + 0x1a2]",
+      "comment": null
+    },
+    {
+      "address": "007165c6",
+      "bytes": "0fbe81ff000000",
+      "instruction": "MOVSX EAX,byte ptr [ECX + 0xff]",
+      "comment": null
+    },
+    {
+      "address": "007165cd",
+      "bytes": "dc0d98789600",
+      "instruction": "FMUL double ptr [0x00967898]",
+      "comment": null
+    },
+    {
+      "address": "007165d3",
+      "bytes": "83c005",
+      "instruction": "ADD EAX,0x5",
+      "comment": null
+    },
+    {
+      "address": "007165d6",
+      "bytes": "89442404",
+      "instruction": "MOV dword ptr [ESP + 0x4],EAX",
+      "comment": null
+    },
+    {
+      "address": "007165da",
+      "bytes": "dc0540909600",
+      "instruction": "FADD double ptr [0x00969040]",
+      "comment": null
+    },
+    {
+      "address": "007165e0",
+      "bytes": "db442404",
+      "instruction": "FILD dword ptr [ESP + 0x4]",
+      "comment": null
+    },
+    {
+      "address": "007165e4",
+      "bytes": "dec9",
+      "instruction": "FMULP",
+      "comment": null
+    },
+    {
+      "address": "007165e6",
+      "bytes": "dc0d188e9600",
+      "instruction": "FMUL double ptr [0x00968e18]",
+      "comment": null
+    },
+    {
+      "address": "007165ec",
+      "bytes": "e84ff02200",
+      "instruction": "CALL 0x00945640",
+      "comment": null
+    },
+    {
+      "address": "007165f1",
+      "bytes": "c20400",
+      "instruction": "RET 0x4",
+      "comment": null
+    },
+    {
+      "address": "007165f4",
+      "bytes": "d981a2010000",
+      "instruction": "FLD float ptr [ECX + 0x1a2]",
+      "comment": null
+    },
+    {
+      "address": "007165fa",
+      "bytes": "0fbe89ff000000",
+      "instruction": "MOVSX ECX,byte ptr [ECX + 0xff]",
+      "comment": null
+    },
+    {
+      "address": "00716601",
+      "bytes": "dc0d98789600",
+      "instruction": "FMUL double ptr [0x00967898]",
+      "comment": null
+    },
+    {
+      "address": "00716607",
+      "bytes": "894c2404",
+      "instruction": "MOV dword ptr [ESP + 0x4],ECX",
+      "comment": null
+    },
+    {
+      "address": "0071660b",
+      "bytes": "dc0540909600",
+      "instruction": "FADD double ptr [0x00969040]",
+      "comment": null
+    },
+    {
+      "address": "00716611",
+      "bytes": "db442404",
+      "instruction": "FILD dword ptr [ESP + 0x4]",
+      "comment": null
+    },
+    {
+      "address": "00716615",
+      "bytes": "dec9",
+      "instruction": "FMULP",
+      "comment": null
+    },
+    {
+      "address": "00716617",
+      "bytes": "dc05a0889600",
+      "instruction": "FADD double ptr [0x009688a0]",
+      "comment": null
+    },
+    {
+      "address": "0071661d",
+      "bytes": "dc0d68899600",
+      "instruction": "FMUL double ptr [0x00968968]",
+      "comment": null
+    },
+    {
+      "address": "00716623",
+      "bytes": "e818f02200",
+      "instruction": "CALL 0x00945640",
+      "comment": null
+    },
+    {
+      "address": "00716628",
+      "bytes": "c20400",
+      "instruction": "RET 0x4",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 27,
+  "has_more": false,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "constants": {
+    "00967898": "3f847ae147ae147b",
+    "00969040": "3fe8000000000000",
+    "00968E18": "4004000000000000",
+    "009688A0": "4014000000000000",
+    "00968968": "3fe0000000000000"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-21T09:03:40.239927+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "Complete 006BB950 side loop and original 00716450, factor 0x40100000 (2.25) used at 0070ED04",
+  "cases": 12288,
+  "field_comparisons": 491520,
+  "helper_calls": 158256,
+  "changed_fields": 158082,
+  "lower_cap_results": 98589,
+  "upper_cap_results": 76044,
+  "negative_zero_results": 150,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "sides": [
+    0,
+    1
+  ],
+  "mismatches": 0,
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "only_field1a2_written": true,
+  "x87_control_top_preserved": true,
+  "mutations_detected": {
+    "precision": true,
+    "side": true,
+    "presence": true,
+    "input": true,
+    "output": true,
+    "helper_calls": true
+  },
+  "checker_output": "cases=12288 field_comparisons=491520 helper_calls=158256 changed_fields=158082 mismatches=0",
+  "corpus_sha256": "5ff05c6341fb65f5283bcaa83d9ded381adac2329573d34abe86c5c007e4d42e",
+  "sources_sha256": {
+    "src/sim/geometry/action_side_adjust.odin": "818e7b2708d07e374a34c52bc0aa5b3ee3c9956069575bcdd1b0158726be71b9",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/penalty_oracle/action_side_adjust.c": "4981af9eb6b500b362532f9cd4265595de831397113d8aab55bbe8ff64d7ce3a",
+    "tools/penalty_oracle/run_action_side_adjust.py": "1b09be9acc2d03c17e99721c085c6e4052a1211b816fb4f0455aff29ed1e3b83",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_action_side_adjust/main.odin": "9dcc0d4eb85e23ec1d103daae753ea5c824f8e1a1b6d259ba1d9c980a13afb7c",
+    "research/functions/decision-execution-static.json": "4584d3572f77979787c3604a6be12f53c985a391bd0d05ce08b3978a4d34d709",
+    "tools/choice_audit/decision_execution.py": "04a4dee36b6557c572295fa3c59d7b903cfdc0e36c89e0bce74d45299f20f8ec"
+  },
+  "limitations": [
+    "Actual caller multiplier 2.25 only; generic helper multipliers not ported.",
+    "Present selected records require finite zero or absolute field1a2 2^-16..5000; signed record5d spans all 256 byte values.",
+    "No NaN, infinity, subnormal, general FP status or intermediate store-event equivalence claimed.",
+    "Constructed original-code corpus, not full 0070EC80 or live action execution."
+  ]
+}

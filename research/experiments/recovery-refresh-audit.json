@@ -1,0 +1,76 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "independent_decoder_matches": true,
+  "instructions": {
+    "refresh": {
+      "all": 562,
+      "conditional_reachable": 296
+    },
+    "date_difference": {
+      "all": 111,
+      "conditional_reachable": 102
+    },
+    "date_copy": {
+      "all": 16,
+      "conditional_reachable": 16
+    },
+    "lookup": {
+      "all": 60,
+      "conditional_reachable": 35
+    },
+    "hint": {
+      "all": 28,
+      "conditional_reachable": 28
+    }
+  },
+  "conditional_calls": {
+    "refresh": {
+      "0062C7A7": "0X0054CC30",
+      "0062CC12": "0X00945640",
+      "0062CD8C": "0X00945640",
+      "0062CDAC": "0X00945640",
+      "0062CDDB": "0X00417C10",
+      "0062CC39": "0X00945640",
+      "0062CCCF": "0X00945640",
+      "0062CC7B": "0X00945640",
+      "0062CCA5": "0X00945640"
+    },
+    "date_difference": {
+      "0054CCC3": "0X0054CC30"
+    },
+    "date_copy": {},
+    "lookup": {
+      "0062EDFC": "0X0062C680"
+    },
+    "hint": {}
+  },
+  "pruned_edges": {
+    "0062C6B6": "0062C6DA",
+    "0062C6E1": "0062C705",
+    "0062C70F": "0062C732",
+    "0062C7E6": "0062C8B6",
+    "0062C8C5": "0062C930",
+    "0062C93C": "0062CB35",
+    "0054CC5D": "0054CC93",
+    "0062ED83": "0062EDEE"
+  },
+  "relocations": 74,
+  "constants": {
+    "00967880": "3FB999999999999A",
+    "00968918": "3FC999999999999A",
+    "0096AF30": "3FED99999999999A",
+    "0096BAD0": "3FCC28F5C28F5C29",
+    "00968968": "3FE0000000000000",
+    "00967890": "3FF0000000000000",
+    "0096A608": "3F3A36E2EB1C432D",
+    "00968DC0": "3FF6666666666666",
+    "009689D0": "3FEE666666666666"
+  },
+  "RNG_sites_in_conditional_closure": 0,
+  "limitations": [
+    "Initialized static bits B63D10&7=7 and AE249D&1=1; initial atexit registration excluded.",
+    "Reached cold path requires normalized injury index=-1 and record club pointers +24/+39=null.",
+    "Other branches and live match integration remain unvalidated."
+  ]
+}

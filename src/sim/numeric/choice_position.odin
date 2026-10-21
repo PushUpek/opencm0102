@@ -1,7 +1,8 @@
 package numeric
 Choice_Position_Values :: struct {product_raw,square_raw:i128,product_score,square_score,delta:i32}
+// Zero or finite absolute 0.5..5000, exact on the 2^-24 grid.
 choice_attribute_fixed24 :: proc(bits:u32)->(v:i128,ok:bool) {
- a:=bits&0x7fffffff;if a!=0 && (a<0x3f800000 || a>0x459c4000) {return 0,false}
+ a:=bits&0x7fffffff;if a!=0 && (a<0x3f000000 || a>0x459c4000) {return 0,false}
  v=neighbor_distance_fixed24(a);if bits&0x80000000!=0 {v= -v};return v,true
 }
 // 006C712E..006C7174. Both ftol calls pop their argument; the second

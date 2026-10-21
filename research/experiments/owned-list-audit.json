@@ -1,0 +1,53 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "blocks": {
+    "0068D010": {
+      "size": 10,
+      "sha256": "46e4be7c7e7ca876e9c122b5e0d37559d9c95baf8737f3603d866a9ecd562229"
+    },
+    "0068D040": {
+      "size": 51,
+      "sha256": "c478e0f509ec6a5990c7398732939a8cb1e88687570876d4bf3878027c3c2391"
+    },
+    "00944C94": {
+      "size": 13,
+      "sha256": "9e7e26535d56a208c5599adf82abd7b8c493a267818e3f6f963ad0085d90065b"
+    },
+    "009452CA": {
+      "size": 105,
+      "sha256": "9a2dcc1df676f5f373684fef9a16ec24bd66aadabbbdaa259e4eb6e577593edc"
+    }
+  },
+  "calls": {
+    "0068D013": "00944C94",
+    "0068D05A": "0068D010",
+    "0068D060": "00944C94",
+    "00944C98": "009452CA"
+  },
+  "mode_zero_closure": [
+    "0068D040",
+    "0068D010",
+    "00944C94",
+    "009452CA",
+    "kernel32!HeapFree"
+  ],
+  "mode_global": "00DE4404",
+  "heap_global": "00DE4400",
+  "heap_free_iat": "0096715C",
+  "preserved_header": [
+    "count +0",
+    "tail +6",
+    "extra +A"
+  ],
+  "head_zeroed": "+2",
+  "release_order": [
+    "payload (null allowed)",
+    "node"
+  ],
+  "limitations": [
+    "Conditional CRT mode=0 only; modes 2 and 3 use additional unvalidated heap helpers.",
+    "Valid acyclic owned lists with distinct non-null allocations; no invalid-pointer or allocation-failure equivalence.",
+    "No dispatcher/action integration or live result."
+  ]
+}

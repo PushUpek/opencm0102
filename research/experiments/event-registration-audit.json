@@ -1,0 +1,123 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "independent_decoder_matches": true,
+  "blocks": {
+    "0062be00": {
+      "all": 117,
+      "conditional_reachable": 116
+    },
+    "0068d020": {
+      "all": 7,
+      "conditional_reachable": 7
+    },
+    "0068d1b0": {
+      "all": 9,
+      "conditional_reachable": 9
+    },
+    "0068d0d0": {
+      "all": 71,
+      "conditional_reachable": 58
+    },
+    "0068cfc0": {
+      "all": 28,
+      "conditional_reachable": 28
+    },
+    "00944cf1": {
+      "all": 6,
+      "conditional_reachable": 6
+    },
+    "00944e58": {
+      "all": 16,
+      "conditional_reachable": 8
+    },
+    "00944e84": {
+      "all": 46,
+      "conditional_reachable": 17
+    },
+    "0068d040": {
+      "all": 24,
+      "conditional_reachable": 24
+    },
+    "0068d010": {
+      "all": 5,
+      "conditional_reachable": 5
+    },
+    "00944c94": {
+      "all": 4,
+      "conditional_reachable": 4
+    },
+    "009452ca": {
+      "all": 45,
+      "conditional_reachable": 19
+    }
+  },
+  "conditional_calls": {
+    "0062be00": {
+      "0062BE25": "00944CF1",
+      "0062BE3F": "0068D020",
+      "0062BE5F": "0068D1B0",
+      "0062BE77": "0068D1B0",
+      "0062BEA4": "0068D0D0"
+    },
+    "0068d020": {},
+    "0068d1b0": {},
+    "0068d0d0": {
+      "0068D0F1": "00944CF1",
+      "0068D115": "0068CFC0",
+      "0068D137": "00944CF1",
+      "0068D15B": "0068CFC0"
+    },
+    "0068cfc0": {
+      "0068CFD6": "00944CF1"
+    },
+    "00944cf1": {
+      "00944CF7": "00944E58"
+    },
+    "00944e58": {
+      "00944E63": "00944E84"
+    },
+    "00944e84": {
+      "00944EF0": "IAT:00967154"
+    },
+    "0068d040": {
+      "0068D05A": "0068D010",
+      "0068D060": "00944C94"
+    },
+    "0068d010": {
+      "0068D013": "00944C94"
+    },
+    "00944c94": {
+      "00944C98": "009452CA"
+    },
+    "009452ca": {
+      "0094532A": "IAT:0096715C"
+    }
+  },
+  "pruned_success_mode_zero_edges": {
+    "0062BE3B": "0062BE3D",
+    "0068D107": "0068D109",
+    "0068D14D": "0068D14F",
+    "0068D123": "0068D191",
+    "0068D172": "0068D188",
+    "00944E5D": "00944E5F",
+    "00944E6B": "00944E83",
+    "00944E91": "00944EA8",
+    "00944EAB": "00944EDA",
+    "00944EDC": "00944EE1",
+    "009452D4": "009452D6",
+    "009452DE": "009452F6",
+    "009452F9": "00945321"
+  },
+  "relocations": 10,
+  "heap_apis": {
+    "00967154": "kernel32!HeapAlloc",
+    "0096715C": "kernel32!HeapFree"
+  },
+  "RNG_calls": 0,
+  "limitations": [
+    "Successful allocations, valid acyclic owned six-byte payload lists; allocation failures and exceptions excluded.",
+    "CRT mode=0 only; modes 2/3 and new-handler failure recovery not validated.",
+    "Constructor/append copies six bytes; code/severity pointer aliases of each other or owned storage are excluded."
+  ]
+}

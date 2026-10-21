@@ -8,7 +8,7 @@ extern void decision_full_fixture_ready(void);
 #include "../../build/decision_full_fixture.inc"
 #undef main
 __attribute__((noinline,used)) void decision_full_fixture_ready(void){__asm__ volatile("nop");}
-static int live_active,self_mode,require_margin;static uint32_t code_base=0x400000;
+static int live_active,self_mode,require_margin,require_late;static uint32_t code_base=0x400000;
 static uint32_t points[128];
 static int software,is_game;static HANDLE target_process;static unsigned char saved_bytes[128];static int saved[128];
 typedef struct {DWORD tid;int point;} Pending;
@@ -49,7 +49,8 @@ static int debug_context(HANDLE thread,int enabled,int suspended) {
 }
 
 static uint32_t captured_match,entry_esp,entry_subject,current_candidate;
-static unsigned draw_count_live,rng_depth,rng_stack[8];
+static int capture_stage;
+static unsigned draw_count_live,rng_depth,rng_stack[8],fixture_calls_live,context_calls_live;
 typedef struct {uint32_t site,depth,candidate;int32_t bound,result;uint32_t before[3],after[3];} LiveDraw;
 static LiveDraw live_draws[1024];
 static uint32_t rng_sites[]={
@@ -62,7 +63,9 @@ static int state_read(uint32_t *state){uint32_t cursor;if(!read_at(target_proces
 static int player_index(uint32_t pointer,uint32_t *index){uint32_t first=captured_match+0x4796;if(pointer<first || (pointer-first)%446 || (pointer-first)/446>=40)return 0;*index=(pointer-first)/446;return 1;}
 static void configure_points(uint32_t base,int fixture){
  (void)fixture;code_base=base;points[0]=at(0x7110bb);
-#ifdef WITH_DISTANCE_ADJUST
+#ifdef WITH_LATE_GATE
+ points[1]=at(0x711a87);points[8]=at(0x7139cb);points[9]=at(0x7119dd);points[10]=at(0x711a0f);
+#elif defined(WITH_DISTANCE_ADJUST)
  points[1]=at(0x7118ea);
 #elif defined(WITH_SCORE_MARGIN)
  points[1]=at(0x711761);
@@ -76,7 +79,7 @@ static int hold_entry(const char *path,unsigned call,uint32_t match,uint32_t sub
  char ready[4200],ack[4200];snprintf(ready,sizeof(ready),"%s.%u.entry.ready",path,call);snprintf(ack,sizeof(ack),"%s.%u.entry.ack",path,call);
  if(GetFileAttributesA(ready)!=INVALID_FILE_ATTRIBUTES || GetFileAttributesA(ack)!=INVALID_FILE_ATTRIBUTES)return 0;
  FILE *f=fopen(ready,"wb");if(!f)return 0;fprintf(f,"{\"match\":%lu,\"subject\":%lu,\"code_base\":%lu}\n",(unsigned long)match,(unsigned long)subject,(unsigned long)base);if(fclose(f))return 0;
- ULONGLONG start=GetTickCount64();while(GetTickCount64()-start<120000){if(GetFileAttributesA(ack)!=INVALID_FILE_ATTRIBUTES)return 1;Sleep(50);}return 0;
+ ULONGLONG start=GetTickCount64();while(GetTickCount64()-start<600000){if(GetFileAttributesA(ack)!=INVALID_FILE_ATTRIBUTES)return 1;Sleep(50);}return 0;
 }
 static int dump_list(FILE *out,const unsigned char *frame){
  int16_t count;memcpy(&count,frame+0x78,2);if(count<0 || count>64)return 0;
@@ -85,11 +88,24 @@ static int dump_list(FILE *out,const unsigned char *frame){
  fputs("]",out);return !node && word32(frame+0x7e)==previous;
 }
 static int capture_full(FILE *out,CONTEXT *c,unsigned call,int exit,const char *path,int fixture){
- (void)fixture;unsigned char match[65536],frame[768];uint32_t rng[3];
- if(!exit){entry_esp=c->Esp;entry_subject=c->Esi;if(!read_at(target_process,entry_subject+0x19e,&captured_match,4)||!captured_match)return 0;draw_count_live=rng_depth=0;current_candidate=UINT32_MAX;}
- else if(c->Esp!=entry_esp || c->Esi!=entry_subject || rng_depth)return 0;
- if(!read_at(target_process,captured_match,match,sizeof(match))||word32(match+0xf582)!=entry_subject || !read_at(target_process,c->Esp,frame,sizeof(frame))||!state_read(rng))return 0;
- fprintf(out,"{\"event\":\"decision_%s\",\"call\":%u,\"cw\":%lu,\"status\":%lu,\"esp\":%lu,\"match\":%lu,\"subject\":%lu,\"cached\":%lu,\"bl\":%lu,\"rng\":[%lu,%lu,%lu],\"match_hex\":\"",exit?"exit":"entry",call,c->FloatSave.ControlWord&65535,c->FloatSave.StatusWord&65535,c->Esp,(unsigned long)captured_match,(unsigned long)entry_subject,exit?c->Ebp:c->Eax,c->Ebx&255,(unsigned long)rng[0],(unsigned long)rng[1],(unsigned long)rng[2]);hex(out,match,sizeof(match));fputs("\",\"frame_hex\":\"",out);hex(out,frame,sizeof(frame));fputs("\",\"list\":",out);if(!dump_list(out,frame))return 0;
+ (void)fixture;capture_stage=1;unsigned char match[65536],frame[768];uint32_t rng[3];
+ if(!exit){entry_esp=c->Esp;entry_subject=c->Esi;if(!read_at(target_process,entry_subject+0x19e,&captured_match,4)||!captured_match)return 0;draw_count_live=rng_depth=0;current_candidate=UINT32_MAX;fixture_calls_live=context_calls_live=0;}
+ else if(c->Esi!=entry_subject || rng_depth)return 0;
+ capture_stage=2;uint32_t ebx_mask=255;for(unsigned i=0;i<draw_count_live;i++)if(live_draws[i].site==0x711921)ebx_mask=UINT32_MAX;
+ (void)ebx_mask;
+ int32_t delta=exit?(int32_t)(c->Esp-entry_esp):0;uint32_t exit_address=exit?c->Eip-1-code_base+0x400000:0,argument=0;
+(void)exit_address;(void)argument;
+#ifdef WITH_LATE_GATE
+ if(exit){if(exit_address==0x7139cb){if(delta!=-4||!read_at(target_process,c->Esp,&argument,4)||argument!=1)return 0;}else if(exit_address!=0x711a87||delta)return 0;}
+#else
+ if(delta)return 0;
+#endif
+ capture_stage=3;if(!read_at(target_process,captured_match,match,sizeof(match))||word32(match+0xf582)!=entry_subject || !read_at(target_process,entry_esp,frame,sizeof(frame))||!state_read(rng))return 0;
+ capture_stage=4;fprintf(out,"{\"event\":\"decision_%s\",\"call\":%u,\"cw\":%lu,\"status\":%lu,\"esp\":%lu,\"match\":%lu,\"subject\":%lu,\"cached\":%lu,\"bl\":%lu,\"rng\":[%lu,%lu,%lu],\"match_hex\":\"",exit?"exit":"entry",call,c->FloatSave.ControlWord&65535,c->FloatSave.StatusWord&65535,c->Esp,(unsigned long)captured_match,(unsigned long)entry_subject,exit?c->Ebp:c->Eax,c->Ebx&255,(unsigned long)rng[0],(unsigned long)rng[1],(unsigned long)rng[2]);hex(out,match,sizeof(match));fputs("\"",out);
+#ifdef WITH_LATE_GATE
+ fprintf(out,",\"exit_address\":%lu,\"stack_delta\":%ld,\"pushed_argument\":%lu,\"ebx\":%lu,\"ebx_known_mask\":%lu,\"fixture_calls\":%u,\"context_calls\":%u,\"frame_esp\":%lu,\"trace_version\":4",(unsigned long)exit_address,(long)delta,(unsigned long)argument,c->Ebx,(unsigned long)ebx_mask,fixture_calls_live,context_calls_live,(unsigned long)entry_esp);
+#endif
+ fputs(",\"frame_hex\":\"",out);hex(out,frame,sizeof(frame));fputs("\",\"list\":",out);capture_stage=5;if(!dump_list(out,frame))return 0;
  if(exit){fprintf(out,",\"draw_count\":%u,\"draws_hex\":\"",draw_count_live);hex(out,(unsigned char*)live_draws,draw_count_live*sizeof(LiveDraw));fputs("\"",out);}
  fputs("}\n",out);fflush(out);if(!exit && !hold_entry(path,call,captured_match,entry_subject,code_base))return 0;return 1;
 }
@@ -98,8 +114,8 @@ int main(int argc,char **argv) {
  int self=argc==3 && !strcmp(argv[1],"--self-test");
  if(!self && (argc!=8 || strcmp(argv[1],"--attach-decision-full")))return 1;
  const char *arm=self?NULL:argv[4],*output=self?argv[2]:argv[5];unsigned limit=self?6:strtoul(argv[6],NULL,0);
- if(!self && (!limit || limit>1000 || (strcmp(argv[7],"confirmed-isolated-copy") && strcmp(argv[7],"confirmed-isolated-copy-margin")) || GetFileAttributesA(arm)!=INVALID_FILE_ATTRIBUTES))return 2;
- software=1;is_game=0;self_mode=self;require_margin=!self && !strcmp(argv[7],"confirmed-isolated-copy-margin");
+ if(!self && (!limit || limit>1000 || (strcmp(argv[7],"confirmed-isolated-copy") && strcmp(argv[7],"confirmed-isolated-copy-margin") && strcmp(argv[7],"confirmed-isolated-copy-late")) || GetFileAttributesA(arm)!=INVALID_FILE_ATTRIBUTES))return 2;
+ software=1;is_game=0;self_mode=self;require_margin=!self && !strcmp(argv[7],"confirmed-isolated-copy-margin");require_late=!self && !strcmp(argv[7],"confirmed-isolated-copy-late");
  STARTUPINFOA start={0};start.cb=sizeof(start);PROCESS_INFORMATION child={0};
  if(self) {
   char exe[4096],command[8192];if(!GetModuleFileNameA(NULL,exe,sizeof(exe)))return 3;
@@ -169,17 +185,21 @@ int main(int argc,char **argv) {
       }else if(point==0){
        unsigned measure=1;if(self && !read_at(target_process,(uint32_t)&decision_full_measure,&measure,4)){error=54;done=1;}
        if(require_margin && measure){uint32_t match=0;unsigned char side=255,value=0;if(!read_at(target_process,c.Esi+0x19e,&match,4)||!read_at(target_process,c.Esi+0x27,&side,1)||side>1||!match||!read_at(target_process,match+0x1ab+side,&value,1)){error=55;done=1;measure=0;}else if(value!=5)measure=0;}
+       if(require_late && measure){uint32_t match=0;int16_t clock=0;unsigned char mode=255;if(!read_at(target_process,c.Esi+0x19e,&match,4)||!match||!read_at(target_process,match+0x8ed0,&clock,2)||!read_at(target_process,c.Esp+0x68,&mode,1)){error=56;done=1;measure=0;}else if(clock<880||mode)measure=0;}
        if(!measure){}else if(live_active || !capture_full(out,&c,completed,0,output,self)){error=18;done=1;}
        else{active=live_active=1;if(!debug_context(child.hThread,1,0)){error=42;done=1;}}
-      }else if(point==1){
-       if(!live_active || !capture_full(out,&c,completed,1,output,self)){error=21;done=1;}
+      }else if(point==1 || point==8){
+       if(!live_active || !capture_full(out,&c,completed,1,output,self)){uint32_t top=0;read_at(target_process,c.Esp,&top,4);fprintf(out,"{\"event\":\"capture_error\",\"point\":%d,\"stage\":%d,\"eip\":%lu,\"esp\":%lu,\"expected_esp\":%lu,\"esi\":%lu,\"expected_esi\":%lu,\"rng_depth\":%u,\"top\":%lu}\n",point,capture_stage,c.Eip,c.Esp,(unsigned long)entry_esp,c.Esi,(unsigned long)entry_subject,rng_depth,(unsigned long)top);error=21;done=1;}
        else{active=live_active=0;completed++;if(completed==limit)done=1;if(!debug_context(child.hThread,1,0)){error=43;done=1;}}
-      }else if(point==2){
+      }else if(point==9){if(c.Esp!=entry_esp){error=57;done=1;}fprintf(out,"{\"event\":\"late_checkpoint\",\"site\":\"fixture\",\"delta\":%ld}\n",(long)(int32_t)(c.Esp-entry_esp));fixture_calls_live++;}
+      else if(point==10){if(c.Esp!=entry_esp){error=58;done=1;}fprintf(out,"{\"event\":\"late_checkpoint\",\"site\":\"context\",\"delta\":%ld}\n",(long)(int32_t)(c.Esp-entry_esp));context_calls_live++;}
+      else if(point==2){
        uint32_t args[2];if(!live_active || draw_count_live>=1024 || rng_depth>=8 || !read_at(target_process,c.Esp,args,8)){error=45;done=1;}
        else{unsigned j;for(j=0;j<sizeof(rng_sites)/4;j++)if(args[0]==points[16+j])break;
         if(j==sizeof(rng_sites)/4){fprintf(out,"{\"event\":\"unknown_RNG\",\"return\":%lu}\n",(unsigned long)args[0]);error=47;done=1;}else{LiveDraw *d=live_draws+draw_count_live;d->site=args[0]-code_base+0x400000-5;d->depth=rng_depth;d->candidate=current_candidate;d->bound=args[1];rng_stack[rng_depth++]=draw_count_live++;if(!state_read(d->before)){error=48;done=1;}}
        }
       }else if(point>=16 && point<16+(int)(sizeof(rng_sites)/4)){
+       if(points[point]==at(0x7119ba)||points[point]==at(0x7119c3))fprintf(out,"{\"event\":\"late_checkpoint\",\"site\":%lu,\"delta\":%ld}\n",(unsigned long)(points[point]-code_base+0x400000),(long)(int32_t)(c.Esp-entry_esp));
        if(!live_active || !rng_depth){error=49;done=1;}else{LiveDraw *d=live_draws+rng_stack[--rng_depth];if(d->site!=points[point]-code_base+0x400000-5){error=51;done=1;}d->result=c.Eax;if(!state_read(d->after)){error=50;done=1;}}
       }else if(point==4){uint32_t pointer;if(!read_at(target_process,c.Esp+0x28,&pointer,4)||!player_index(pointer,&current_candidate)){error=52;done=1;}}
       else if(point==5 || point==6 || point==7){current_candidate=UINT32_MAX;}

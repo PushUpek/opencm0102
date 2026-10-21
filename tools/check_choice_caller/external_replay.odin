@@ -71,7 +71,7 @@ check_external :: proc(input,events,checkpoints,numerics,draws:[]u8,k:int,precis
   found:=false
   for t in 0..<len(numerics)/26 {
    event:=numerics[t*26:];if u32le(event)!=0x6c7107 || u32le(event[4:])!=candidate {continue}
-   raw,valid:=f80_fixed(event[8:18],48)
+   raw,valid:=f80_fixed(event[8:18],80)
    if found || !out.numeric_called || !valid || raw!=out.numeric.raw || i32(u32le(event[18:]))!=out.numeric.score {fail(k,"manager raw arithmetic")};found=true
   }
   if found!=out.numeric_called {fail(k,"manager numeric branch")}

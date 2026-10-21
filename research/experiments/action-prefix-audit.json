@@ -1,0 +1,42 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "0070EC80",
+  "end_exclusive": "0070ED1F",
+  "rejection_return": "00710267",
+  "instructions": 54,
+  "calls": {
+    "0070EC92": "00945640",
+    "0070ECB8": "0090CFC0",
+    "0070ED04": "006BB950"
+  },
+  "stack_deltas": {
+    "0070ED1F": -56,
+    "return": 8
+  },
+  "low_signed_word_cases": 65536,
+  "bound_mismatches": 0,
+  "bound_min": 0,
+  "bound_max": 36582,
+  "known_frame_zero_offsets": [
+    18,
+    19,
+    24,
+    28,
+    32,
+    33,
+    34,
+    35,
+    48,
+    49,
+    50,
+    51
+  ],
+  "sources_sha256": {
+    "research/functions/decision-execution-static.json": "4584d3572f77979787c3604a6be12f53c985a391bd0d05ce08b3978a4d34d709",
+    "tools/choice_audit/action_prefix.py": "9e3124740fc956d4ec182c5675562ce107ac4c335215e703dac50e42ed4d0f72"
+  },
+  "limitations": [
+    "Closed prefix and its rejection return only, not complete action.",
+    "Meaningful source/frame/PRNG contract checked dynamically by separate oracle; arbitrary scratch/flags and uninitialized frame bytes are not exported."
+  ]
+}

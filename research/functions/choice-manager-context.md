@@ -36,14 +36,14 @@ x87 precision and multiplies by the exact double -5 at that precision. Actual
 popped. Local 30 remains based on the original metadata context.
 
 `numeric.choice_manager_value` ports this sequence for signed zero or finite
-absolute F1 in 0.5..5000. Both arithmetic instructions round separately at
-PC24/53/64, using exact dyadic integers. The raw result uses 2^-48 units.
+absolute F1 in 2^-16..5000. Both arithmetic instructions round separately at
+PC24/53/64, using exact dyadic integers. The raw result uses 2^-80 units.
 All values in this bounded domain fit the signed dword result.
 
 The [numeric report](../experiments/choice-manager-numeric-result.json) covers
 12,288 cases / 24,576 raw-f80 and integer comparisons, with zero differences,
-identical repeats and four detected mutations. Of 4096 inputs, 4089 have
-precision-sensitive raw results and 544 have precision-sensitive integers.
+identical repeats and four detected mutations. Of 4096 inputs, 4085 have
+precision-sensitive raw results and 245 have precision-sensitive integers.
 The native oracle executes the actual original sequence and converter with a
 private RET boundary and passive f80 observer. It checks x87 control/TOP.
 The shared loader patches an unrelated unused penalty fragment.
@@ -124,4 +124,6 @@ mutations replace the first null/non-null match with a different **valid** recor
 pointer; the later duplicate must then become the first match. These checks
 exercise ordering rather than only rejecting malformed pointers.
 
-Live 2026-10-20 exposed F1=0.9845366477966309 (bits 3F7C0A98). The exact decoder domain now starts at 0.5; the refreshed 12,288-case numeric oracle includes this value and adjacent boundary floats, with zero differences.
+Live 2026-10-20 exposed F1=0.9845366477966309 (bits 3F7C0A98). At that milestone the decoder domain started at 0.5; the refreshed 12,288-case numeric oracle includes this value and adjacent boundary floats, with zero differences.
+
+Live 2026-10-21 exposed F1 bits 3E00D1B6 (about 0.1258). The decoder now uses an exact 2^-40 input grid and exports raw results in 2^-80 units. The refreshed 12,288-case original x87 oracle includes that input and the new lower boundary, with zero raw/integer differences; full-caller replay decoding was updated to match. The recorded 3492-case full-caller regression also passes.

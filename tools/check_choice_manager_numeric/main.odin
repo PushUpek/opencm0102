@@ -12,7 +12,7 @@ fixed :: proc(b:[]u8,scale:int)->(v:i128,ok:bool) {
 main :: proc(){
  if len(os.args)!=2 {os.exit(1)};raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil || len(raw)!=12+12288*22 || u32le(raw)!=0x314d434e || u32le(raw[4:])!=12288 || u32le(raw[8:])!=22 {os.exit(2)};defer delete(raw)
  for k in 0..<12288 {
-  b:=raw[12+k*22:];out,ok:=n.choice_manager_value(u32le(b[4:]),n.Precision(u32le(b)));value,valid:=fixed(b[12:22],48)
+  b:=raw[12+k*22:];out,ok:=n.choice_manager_value(u32le(b[4:]),n.Precision(u32le(b)));value,valid:=fixed(b[12:22],80)
   if !ok || !valid || out.score!=i32(u32le(b[8:])) || out.raw!=value {fmt.eprintf("manager numeric mismatch case=%d got=%v\n",k,out);os.exit(3)}
  }
  fmt.println("cases=12288 raw_and_integer_comparisons=24576 mismatches=0")

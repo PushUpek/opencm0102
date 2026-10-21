@@ -8,7 +8,7 @@ def i32(b,o=0):return struct.unpack_from('<i',b,o)[0]
 def i16(b,o=0):return struct.unpack_from('<h',b,o)[0]
 def i8(b,o=0):return struct.unpack_from('<b',b,o)[0]
 
-def capture_choice(wine,pid,entry):
+def capture_choice(wine,pid,entry,full_eligibility=False):
     reader=Reader(wine,pid);base=entry['match'];code=entry['code_base'];records=[]
     def get(label,address,size):
         assert address and 0<size<=2000000,(label,address,size)
@@ -81,9 +81,12 @@ def capture_choice(wine,pid,entry):
             nodes.append(dict(id=id,parent_id=parent_id,competition=ci))
             if retained is None and comp:retained=comp
             if comp and comp==retained and competitions[ci]['year']>=staff-16:
-                if not initial:
+                if not initial or full_eligibility:
                     calendar=u32(module('calendar-root',0xb63c98,4));h=get('calendar-header',calendar,8);states,n=struct.unpack('<Ii',h);assert 1<=n<=32
-                    availability=[list(get(f'availability-{j}',states+j*42735+0x9a05,2)) for j in range(n)]
+                    if full_eligibility:
+                        rows=reader.read([(f'availability-{j}-0',states+j*42735+0x9a05,2) for j in range(n)]);records.extend(rows)
+                        availability=[list(bytes.fromhex(r['hex'])) for r in rows]
+                    else:availability=[list(get(f'availability-{j}',states+j*42735+0x9a05,2)) for j in range(n)]
                     cb=get(f'competition-owner-{side}',comp,0x28);owner=u32(cb,0x24)
                     if owner:
                         score_ptr=u32(get(f'owner-{side}',owner,0x57),0x53);competitions[ci].update(has_owner=True,owner_score=i32(get(f'owner-score-{side}',score_ptr,0x8c),0x88))
@@ -91,8 +94,8 @@ def capture_choice(wine,pid,entry):
                     available=availability[idx][0]!=0
                     if id>=clubs-2*extra:available=availability[idx][1]!=0 and (not competitions[ci]['has_owner'] or competitions[ci]['owner_score']>=400)
                     if not available and id>=clubs-extra:pass
-                    else:break
-                else:break
+                    elif not full_eligibility:break
+                elif not full_eligibility:break
             if id<clubs-extra:break
             index=parent_id-2*extra+clubs;assert 0<=index<1000000
             generated=u32(module('generated-table',0xae23b4,4));cursor=generated+index*581;mapping[index]=len(nodes);initial=False

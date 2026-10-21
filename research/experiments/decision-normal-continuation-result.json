@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-21T09:43:36.506218+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "start": "00711A87",
+  "end_exclusive": "00711B1A",
+  "cases": 24576,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "sides": [
+    0,
+    1
+  ],
+  "mismatches": 0,
+  "counts": {
+    "role_calls": 16380,
+    "numeric_calls": 1296,
+    "ratio_frame_changes": 6816,
+    "score14_changes": 954,
+    "half_adjustments": 888,
+    "nan_comparisons": 6048,
+    "infinity_comparisons": 4032
+  },
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "arena_preserved": true,
+  "nonvolatile_preserved": true,
+  "x87_cw_top_preserved": true,
+  "RNG_calls": 0,
+  "mutations_detected": {
+    "ratio44": true,
+    "score14": true,
+    "half10": true,
+    "full_frame": true,
+    "role_call": true,
+    "numeric_call": true,
+    "raw_x87": true,
+    "precision": true
+  },
+  "checker_output": "cases=24576 ratio_adjustments=11445 role_calls=16380 numeric_calls=1296 half_adjustments=888 mismatches=0",
+  "corpus_sha256": "3ab850af000e7b03990aacbc7dfa012d2fa10edc43dba7b2cdca77332cfb6deb",
+  "sources_sha256": {
+    "src/sim/geometry/decision_normal_continuation.odin": "7a21af45392f7dcb946116ec0c65b9c8164bb799b21985b2ca8e8ca2e95df5ee",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/penalty_oracle/decision_normal_continuation.c": "efc443609410350a3bb9e14d5df2dbbeee5eab101628dbbf4e1603eda34f495a",
+    "tools/penalty_oracle/run_decision_normal_continuation.py": "75c4dd0f15f8a7c9876882eb7d9fee26685feffd1bf73a9fab062b79d5b09f89",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_decision_normal_continuation/main.odin": "df0c7259f81041e191e0941ea4e7a10a562d1edc84a160df463019341dec9cc4",
+    "tools/choice_audit/decision_normal_continuation.py": "8147959653353c0effa4b5cc84513dbd308604f0aae811bf6b89db37fa17f42a",
+    "tools/choice_audit/decision_execution.py": "04a4dee36b6557c572295fa3c59d7b903cfdc0e36c89e0bce74d45299f20f8ec",
+    "research/functions/decision-execution-static.json": "4584d3572f77979787c3604a6be12f53c985a391bd0d05ce08b3978a4d34d709"
+  },
+  "limitations": [
+    "Standalone constructed normal continuation; full normal dispatcher beyond 00711B1A is outside boundary.",
+    "Reached source+9D numeric domain: zero or finite absolute 2^-16..5000; ignored NaN +9D inputs are included when flag10A is zero.",
+    "Frame+18 comparison includes NaN/signaling NaN and infinities under masked x87; no general status-word equality claim.",
+    "Not live or full-match equivalence."
+  ]
+}

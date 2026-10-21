@@ -4,6 +4,169 @@ Stan: 2026-10-21. Zakres i bramka wynikają z [punktu 5 planu](PLAN.md).
 Ta lista dotyczy całego etapu; krótsze serie wykonawcze są w
 [PROGRESS.md](PROGRESS.md). Zamknięcie serii nie zamyka etapu.
 
+## Najbliższa seria wykonawcza — 2026-10-21
+
+Punkt wyjścia: samodzielny port i ciągły oracle `007110BB..007118EA`
+są gotowe w opisanej domenie. Live do tej granicy jest zgodne, ale nie
+uruchomiło nowych korekt dystansu. Następny blok `007118EA..00711A87`
+ma już osobny oracle/port oraz ciągłą integrację od `007110BB` z obiema
+krawędziami wyjścia. Nowa granica ma 32 zgodne wejścia live; wcześniejsze wyjście i korekta +4000 pozostają niezaobserwowane.
+
+Kolejność wykonania poniżej; punkty 1 i 2 można przeplatać, jeśli szukanie
+rzadkiej gałęzi live nie daje trafień. Brak trafień pozostawia lukę otwartą.
+
+- [ ] **1. Domknąć aktywne live korekt dystansu (otwarty punkt 20).**
+  Najpierw potwierdzić bieżący proces, izolowaną kopię EXE i fazę meczu;
+  stan z poprzedniego raportu nie określa obecnej minuty ani spotkania.
+  Dobrać scenariusz na podstawie strażników: tryb 2 i dodatni dystans dla
+  power oraz zerowy dystans tabeli i exact count 1 dla drugiej korekty.
+  Jeśli potrzebny filtr, wybierać rzeczywiste wejścia bez nadpisywania stanu.
+  Odbiór: rzeczywiste trafienia `007117BF`, `00711896`, `007118AF`, aktywny
+  zapis double `frame+9C` i obliczenie `frame+14`; dwa identyczne replaye,
+  zero różnic i potwierdzone przywrócenie instrukcji. Osobno raportować
+  trafienia każdej gałęzi, również jeśli korekta netto wyniosła zero.
+  [Strażniki](functions/decision-distance-adjust.md),
+  [dotychczasowe live](functions/decision-distance-live-20261021.md).
+- [x] **2. Domknąć `00600A50 → 006D42A0`.**
+  Z Ghidry i bajtów EXE ustalić konwencję, pełny osiągalny graf, odczyty,
+  zapisy i ewentualny RNG. Wydzielić jawny kontrakt wejść, potem oryginalny
+  oracle i port Odin, bez podawania gotowego wyniku helpera jako wejścia.
+  Odbiór: porównanie rzeczywistych wyników i skutków, obu stron, typów
+  fixture 1/9/innych, bitu 0x4000 oraz byte 3/4/innych; powtórzenie
+  i wykrywane mutacje. Dodatkowe przypadki wynikają z analizy `00600A50`.
+  [Znany kontrakt](functions/decision-late-gate.md).
+  Wynik: 32 768 przypadków / 65 536 porównań, 0 różnic; bazowy i obserwowany
+  oryginał identyczne, powtórzenie zgodne, 14 klas mutacji wykrytych.
+  [Pełny kontrakt i ograniczenia](functions/decision-eligibility.md).
+- [x] **3. Oracle i port `007118EA..00711A87` z dwoma wyjściami.**
+  Objąć signed zegar i próg `trunc(clock/11) > draw+70`, strażniki,
+  trzy uporządkowane miejsca RNG, rzeczywisty `006CE310(mode=1)` i aliasy
+  pięciu wyjść ramki. Zbadać żywotność rejestrów na obu krawędziach.
+  Odbiór: pełna ramka, PRNG, zapisy zależności, zawijanie `+14`, byte `+5F`,
+  wybrany adres wyjścia i ESP+0 albo ESP−4 zgodne; testy granic,
+  powtórzenie i mutacje. Wcześniejszą ścieżkę kończyć przed `007139CB`
+  z jawnym PUSH 1; wykonanie `0070EC80` jest osobnym punktem 6.
+  Wynik: 24 576 przypadków / 25 017 RNG, 0 różnic; 51 wcześniejszych
+  wyjść, 18 korekt, identyczne powtórzenie, 17 klas mutacji wykrytych.
+  [Kontrakt i raport](functions/decision-late-gate.md#port-i-oracle--2026-10-21).
+- [x] **4. Złożyć ciągły dispatcher od `007110BB` z nowym blokiem.**
+  Najpierw uzgodnić żywotność rejestrów: poprzednia granica eksportuje BL,
+  osobny nowy blok pełny EBX; nie zakładać zgodności wyższych bitów.
+  Zachować jeden stan PRNG, pełny stan po wcześniejszych krokach oraz
+  rozróżnienie zwykłego i wcześniejszego wyjścia. Rozszerzyć format i
+  porównywarkę o wymagane dane; brak zależności ma przerwać replay.
+  Odbiór: bazowy i obserwowany oryginał zgodne, samodzielny Odin zgodny,
+  oba wyjścia pokryte, powtórzenie identyczne, mutacje wykryte;
+  regresja poprzedniej granicy i helperów zmienionych przy integracji.
+  Wynik: 576 przypadków / 18 118 RNG, 0 różnic; 51 wcześniejszych wyjść,
+  18 korekt, 35 klas mutacji wykrytych i trzy odrzucenia brakujących danych.
+  W 576 wejściach potwierdzono zmianę scratch bez zmiany kontraktu oraz
+  rzeczywistą deltę ESP. BL zawsze porównywane, wyższe bity EBX jawnie
+  maskowane na pominiętych ścieżkach. Regresje dwóch granic po 432 przypadki
+  zgodne. [Kontrakt i raport](functions/decision-late-step.md).
+- [x] **5. Rozszerzyć tracer i zebrać aktywne live nowego bloku.**
+  Najpierw kontrolowany self-test obu wyjść, następnie pełne rzeczywiste
+  wejścia i replay. Szukać końcówki meczu według progu zegara, nie samego
+  widoku minuty. Raportować osobno przejście strażników, każde nowe RNG,
+  helper, zapisy i wcześniejszą krawędź.
+  Odbiór: zgodne aktywne przebiegi, dwa replaye i cleanup wszystkich
+  uzbrojonych miejsc; niezaobserwowane ścieżki pozostają jawną luką.
+  Wynik: self-test 6 wejść / 400 RNG, oba wyjścia i dwie korekty;
+  live 32 wejścia / 977 RNG, w tym nowe miejsca 25/9/9, po 4 wywołania
+  obu helperów, zero różnic i identyczne powtórzenie. Cleanup 87 miejsc
+  potwierdzony. Live: 0 wcześniejszych wyjść i 0 korekt +4000 — luka
+  pozostaje otwarta, podobnie jak punkt 1.
+  [Raport i ograniczenia](functions/decision-late-live-20261021.md).
+- [x] **6. Przejść od decyzji do pierwszego wykonania akcji — wybór granicy.**
+  Rozpoznać `007139CB → 0070EC80`, zapis `source+198=0x10`, epilog
+  oraz zwykłą kontynuację od `00711A87`. Ustalić graf zależności i wybrać
+  najmniejszą pełną granicę wykonania z rzeczywistymi skutkami.
+  Odbiór planowania tej granicy: kontrakt wejść/wyjść, wszystkie osiągalne
+  zależności, zapisy, RNG i warunki zakończenia. Potem oracle → port →
+  integracja → live. Nie nadawać akcji znaczenia wyłącznie z kodu 0x10.
+  Wynik planowania: obie krawędzie, thiscall/RET4 i epilog rozpoznane;
+  graf 0070EC80 ma 1788 instrukcji, 5 tablic skoków, 72 wywołania do
+  21 celów i 27 miejsc RNG. Uzupełniono 117 instrukcji brakujących w ciele
+  funkcji Ghidry. Wybrano prefiks 0070EC80..0070ED1F z wyjściem odrzucenia
+  źródła; kompletna zależność tego prefiksu obejmuje ftol, PRNG i mały
+  łańcuch z punktu 7. Pełny graf przechodni reszty akcji pozostaje otwarty
+  w punkcie 10. [Kontrakt i audyt](functions/decision-execution.md).
+- [x] **7. Oracle i port 006BB950 → 00716450 dla mnożnika akcji 2,25.**
+  12 288 przypadków / 491 520 porównań pól / 158 256 wywołań helpera,
+  zero różnic. Obie strony, PC24/53/64, signed record+5D, limity i ujemne
+  zero; bazowy/obserwowany oryginał oraz powtórzenie zgodne, 6 klas mutacji
+  wykrytych. Tylko +1A2 może zmieniać się w arenie. Brak live i pełnej akcji.
+  [Raport](experiments/action-side-adjust-result.json).
+- [x] **8. Oracle, port i integracja prefiksu 0070EC80..0070ED1F.**
+  Sprawdzić pierwsze RNG przed strażnikiem tożsamości, oba wyjścia,
+  argument 0/1/inny, zmianę przeciwnej strony i własnego licznika +8D46,
+  zawijanie bajtu, pełny fizyczny kontrakt ramki/rejestrów oraz wejścia
+  z poprzedniego dispatchera. Nie zastępować helperów gotowymi wynikami.
+  Wynik: 12 288 samodzielnych wejść / 12 288 RNG, 0 różnic; 4098 odrzuceń,
+  2646 zerowych granic i 258 zawinięć licznika, 17 mutacji wykrytych.
+  Integracja od 007110BB: 52 wejścia / 4741 RNG, 24 rzeczywiste wywołania
+  prefiksu i zawinięcia licznika, 0 różnic. Powtórzenie, 52 próby scratch,
+  24 odrzucenia brakujących danych i 17 mutacji zgodne.
+  [Raporty i zakres](functions/decision-execution.md#implemented-prefix-and-both-edge-composition--2026-10-21).
+- [x] **9. Oracle i port zwykłej kontynuacji 00711A87..00711B1A.**
+  Objąć float +18, double 3,0, signed korektę +44, role 006C38C0,
+  +10A/+9D i korekty +14/+10. Zweryfikować x87, żywotność scratch,
+  brak RNG i połączenie z obiema dotychczasowymi maskami EBX.
+  Wynik: 24 576 przypadków / 1296 obliczeń x87, pełna ramka i wynik f80
+  zgodne; 8 mutacji wykrytych, NaN i nieskończoności porównania pokryte.
+  Cały krok obu krawędzi: 52 wejścia / 4741 RNG / 0 różnic, 28 zwykłych
+  przejść (20 obliczeń) i 24 prefiksy akcji; maski EBX FF ×2 i FFFFFFFF ×26
+  na normalnej krawędzi, 13 mutacji wykrytych. Brak nowego live.
+  [Raport](experiments/decision-branch-step-result.json).
+- [ ] **10. Domknąć pozostały graf wykonania 0070EC80 i epilog.**
+  - [x] Samodzielny port rzeczywistego zwalniania listy 0068D040:
+    4096 przypadków / 117860 rzeczywistych zwolnień / 0 różnic;
+    kolejność payload→node, null payload, count/tail/extra zachowane,
+    stos/rejestry/CW/TOP i prywatna sterta sprawdzone. Oracle CRT mode=0;
+    tryby 2/3 i integracja z własnością listy dispatchera pozostają otwarte.
+  - [x] Zależność 007165B0: niezależny port x87, 73728 przypadków,
+    signed byte -128..127, PC24/53/64, null/equal/different pointers,
+    0 różnic; pełny oryginalny helper z ftol/RET4, 8 mutacji wykrytych.
+    [Kontrakty i granice](functions/action-lifecycle-and-factor.md).
+  - [x] Ograniczona ścieżka 0062ED70→0062C680 i 0062ECE0: rzeczywiste
+    odświeżanie rekordu bez klubu/aktywnego urazu, daty i ich cache,
+    signed narrowing/x87 oraz wybór wiersza po odświeżeniu. 49152 przypadki /
+    24566 odświeżeń / 0 różnic, PC24/53/64, powtórzenia zgodne,
+    21 mutacji wykrytych; zero RNG w tej warunkowo zamkniętej ścieżce.
+    Zachowano oddzielny globalny limit id i manager+8 oraz ścisłe index>limit.
+    [Kontrakt i raport](functions/recovery-refresh.md).
+  - [x] 006D0980→007160E0 dla osiągniętego ujemnego code byte:
+    pełne zapisy/RNG i RET16, 24576 przypadków / 46399 RNG / 0 różnic,
+    14787 dopuszczeń; alias other=source, zawijanie word+31, dziedziczona
+    flaga, obie wartości settera, 0..4 RNG i PC24/53/64. Powtórzenie zgodne,
+    31 mutacji wykrytych. [Kontrakt](functions/action-event.md).
+  - [x] Dodatnie kody 006D0980: port 0062BE00 z rzeczywistą alokacją listy,
+    pierwszym dopasowaniem, kursorem i signed scalenie code/severity.
+    16384 przypadki / 13312 alokacji / 157696 zwolnień / 0 różnic.
+    Pełne 006D0980→0062BE00: 12288 przypadków / 9216 rejestracji /
+    22680 RNG / 0 różnic; 46 mutacji wykrytych, regresja ujemnych kodów
+    bez zmian. Oryginalny CRT mode=0, udane alokacje; tryby 2/3 i błędy
+    alokacji poza kontraktem. [Kontrakt](functions/event-registration.md).
+  - [ ] Pełne połączenie helperów z pozostałymi wywołaniami z 006CFE10.
+  - [ ] Pełne 006C87E0/006CFE10/006CEB90 oraz przechodnie zależności,
+    w tym pozostałe zimne ścieżki 0062C680 z klubem/aktywnym urazem i RNG.
+  - [ ] Aliasy, uporządkowane RNG/zdarzenia, pełny powrót z akcji,
+    source+198=0x10 i rzeczywisty epilog w ciągłym oracle/porcie.
+  - [ ] Integracja zakończenia akcji z następnym krokiem i live.
+  Dwupoziomowy spis wywołań nie jest pełną zależnością przechodnią.
+  Opracować duże helpery 006C87E0/006CFE10/006CEB90 i pozostałe cele,
+  aliasy źródła/innych graczy, zdarzenia oraz zwalnianie lokalnej listy.
+  Potem pełny oracle → port → integracja → live. Walidatory nowych dużych
+  struktur używają -o:none; wydajność zoptymalizowanej kompilacji wymaga
+  osobnego sprawdzenia po zaobserwowanym koszcie LLVM EarlyCSE.
+  Osobno szukać brakujących
+  live z punktu 1 oraz wcześniejszego wyjścia/korekty +4000 z punktu 5.
+
+Rezultat tej serii: szerszy, sprawdzony odcinek dispatchera i przygotowane
+przejście do wykonania akcji. Nie zamyka M4 ani etapu 5. Następny cel
+integracyjny to sekwencja decyzja → wykonanie → stan wejściowy następnego
+kroku, zanim rozszerzymy zakres na pełny mecz.
+
 ## Ile pozostało
 
 Nie mamy jeszcze samodzielnego silnika rozgrywającego pełny mecz ani pełnego
@@ -232,7 +395,7 @@ Integracja do `007116A7` jest sprawdzona na syntetycznych wejściach i w 38 rzec
 3. [x] Porównać wybór, wyjścia, zapisy i RNG; pełny zestaw mutacji zakończony.
 4. [x] Zintegrować wybór z dispatcherem do `00711370` i porównać z rzeczywistym kodem oryginału.
 
-Następne: celowane pokrycie nowego RNG live (punkt 18), analiza gałęzi od `007118EA` i przyszły live nowego bloku. Te wyniki nie zamykają całego dispatchera ani etapu 5.
+Następne: aktywne korekty dystansu live (punkt 20), zależność `00600A50` i port od `007118EA`, zgodnie z najbliższą serią powyżej. Punkt 18 i analiza statyczna punktu 19 są ukończone. Cały dispatcher i etap 5 pozostają otwarte.
 
 ## Kamienie milowe i warunki odbioru
 
@@ -286,9 +449,10 @@ Odbiór: zgodna kolejność kroków i zmian stanu na zapisanych scenariuszach;
   `006F09B0`, `006C3010` i `006C3950` mają już porty i osobną walidację.
   Gotowe jest też przygotowanie przestrzenne oraz rozszerzenie przez `006CE110`
   ze skutkami cache/slot; ich raporty nie zamykają całego M4.
-  Najbliższy krok: domknięcie kolejnej granicy dispatchera za `007110BB`
-  (dalsza logika `006CE310` i jej
-  rzeczywiste skutki); zakres ustalać z instrukcji i zależności.
+  Bieżąca ciągła granica portu: `007110BB..00711A87` oraz wcześniejsze
+  wyjście przed `007139CB` (ESP−4, argument 1), bez wykonania dalszej akcji.
+  Najbliżej pozostają rozszerzenie tracera i aktywne live nowego bloku,
+  osobno otwarte live korekt dystansu. Szczegóły w najbliższej serii.
 
 Odbiór: spójna sekwencja wyboru i wykonania akcji, porównana z oryginałem;
 nie tylko izolowane wyniki predykatów.
@@ -361,12 +525,10 @@ ani zgodny końcowy wynik meczu nie zastępują tej bramki.
 
 ## Najbliższy krok i zasady postępu
 
-`006C3950`, złożony podkrok zapytań i pierwsza porównywarka są już gotowe
-w opisanym zakresie. Teraz poszerzyć granicę o decyzję oraz skutki zdarzenia,
-zaczynając od rozpoznania `006CE110`/`006CE310` i potrzebnych strażników
-poprzedzających podkrok. Pozyskać pełne wejścia nowej granicy live i rozbudować
-porównywarkę o rzeczywiste losowania oraz zapisy. Następnie rozszerzać odcinki
-meczu, lokalizując pierwszą rozbieżność, aż do pełnego przebiegu.
+Wykonywać najbliższą serię z początku dokumentu: aktywne live korekt
+dystansu → zależność `00600A50` → kolejny blok → ciągła integracja → live
+→ granica wykonania akcji. Starsze opisy powyżej dokumentują kolejne etapy
+prac; bieżący zakres i kolejność określa ta seria oraz aktualny PROGRESS.
 Prace nad M1–M9 będą się częściowo przeplatać; numeracja określa rezultaty,
 a nie obowiązek ukończenia wszystkich funkcji jednego obszaru przed kolejnym.
 Każdy zamknięty punkt musi wskazywać kod, raport i niepokryty zakres.

@@ -2,6 +2,131 @@
 
 Aktualizacja: 2026-10-21. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## Walidacja przed commitem — 2026-10-21
+
+Ponowiono ciągły oracle obu gałęzi (52 przypadki), późną bramkę (576),
+numeric managera (12288), ujemne zdarzenia (24576), rejestrację (16384)
+i dodatnie zdarzenia (12288): zero rozbieżności, identyczne powtórzenia
+i wykryte mutacje. Test własny sondy: 6 wejść, 400 RNG, zero rozbieżności;
+bez podłączania do gry. Pierwszy odczyt zależności przekroczył dawny limit
+120 sekund, więc limit oczekiwania na ACK zwiększono do 600 sekund.
+Ponowiony test przeszedł wraz z kontrolą obu wyjść i korekty późnej bramki.
+Punkt 10 i cały etap pozostają otwarte w granicach opisanych poniżej.
+
+## Punkt 10 — rejestracja i dodatnie kody zdarzeń — 2026-10-21
+
+- [x] `records.register_event` i właściciel `Event_Registry`: cały 0062BE00 z konstrukcją, iteracją, dopisaniem i rzeczywistą własnością header/node/payload. 16384 przypadki / 13312 nowych alokacji / 157696 zwolnień / 0 różnic. Pierwsze dopasowanie przy duplikatach, kursor za znalezionym węzłem, signed sumy z zawijaniem od dołu, limit od góry, remisy różnych kodów i count wrap sprawdzone. Cleanup ponownie używa zweryfikowanego destruktora listy.
+- [x] `geometry.action_event_registered`: pełne oryginalne 006D0980→0062BE00 dla dodatnich kodów, a potem dalsze RNG/zapisy na severity wynikającym z rzeczywistego scalenia. 12288 przypadków / 9216 rejestracji / 9984 alokacje / 109056 zwolnień / 22680 RNG / 0 różnic, PC24/53/64. Regresja ujemnego code zachowuje identyczny korpus 24576 przypadków / 46399 RNG / 0 różnic.
+- [x] Native wykonuje oryginalne CRT new/malloc/free w trybie 0 i rzeczywiste HeapAlloc/HeapFree na prywatnych stertach. Pełne stany list, argumenty, manager/arena, kolejność alokacji/zwolnień i RNG, ESP/rejestry/CW/TOP/SEH sprawdzone. Powtórzenia identyczne; 46 mutacji wykrytych. Pozostawiono wyłącznie oryginalne korpusy.
+- [ ] Kontrakt wymaga udanych alokacji, spójnego grafu własności i osobnych argumentów code/severity; CRT 2/3, new-handler/błędy i wyjątki poza walidacją. Dodatni port ma jawny węższy zakres numeric/pointer przed mutacją. Pozostały pełne 006CFE10/006C87E0/006CEB90, zimne ścieżki record refresh, epilog/integracja i live; punkt 10 nadal otwarty.
+
+[Kontrakt i ograniczenia](functions/event-registration.md),
+[audyt](experiments/event-registration-audit.json), [raport](experiments/event-registration-result.json).
+
+## Punkt 10 — helper zdarzeń, ujemny code — 2026-10-21
+
+- [x] `geometry.action_event`: cały 006D0980→007160E0 dla osiągniętego ujemnego bajtu code, z oryginalnym RET16. 24576 przypadków / 14787 dopuszczeń / 46399 uporządkowanych RNG / 0 różnic, PC24/53/64 i wszystkie signed byte severity. Porównano wszystkie 446 bajtów gracza, drugi word, flagę/licznik meczu, końcowy PRNG, dopuszczenie, wywołania settera i każdy rekord RNG. Pełny oryginał wykonuje własne ftol/RNG/setter; obserwatory nie dostarczają odpowiedzi.
+- [x] 4915 aliasów other=source, 4860 osobnych obiektów, 5012 null, 3072 zawinięcia word+31, 776 inkrementacji z odziedziczoną flagą, 7006 zawinięć indeksu PRNG, 633 zerowe granice, 3853 zerowe wyniki drugiej bramki i obie wartości settera. Pokryto 0..4 losowań oraz wczesne wyjścia przed sprawdzeniem argumentów/numeric. Identyczne powtórzenie i 31 mutacji wykrytych, w tym zamiana kolejności RNG.
+- [x] Audyt wszystkich 141+3 instrukcji, niezależny dekoder, szerokości stałych, 11 relokacji i zamknięty warunkowy CFG/stos. Native sprawdza pełną arenę między bazowym/obserwowanym przebiegiem, dopuszczalne zapisy, ESP/rejestry oraz CW/TOP. Duplikat korpusu i kopia mutacji usunięte.
+- [ ] Dodatnie kody uruchamiają 0062BE00 i pozostają odrzucane w osiągniętej ścieżce portu. Potrzebne oryginalne alokowanie/przeszukiwanie/scalanie listy, potem pełne 006CFE10. Brak nowego live i integracji całej akcji; punkt 10 nadal otwarty.
+
+[Kontrakt i ograniczenia](functions/action-event.md),
+[audyt](experiments/action-event-audit.json), [raport](experiments/action-event-result.json).
+
+## Punkt 10 — leniwy lookup i odświeżanie rekordu — 2026-10-21
+
+- [x] `records.recovery_refresh_clubless`, `recovery_lookup_clubless`, `recovery_hint` oraz niezależna arytmetyka `numeric.recovery_clubless_values`. Pełny oryginalny 0062C680 w ograniczonej ścieżce, pełny wywołujący 0062ED70 oraz 0062ECE0, rzeczywiste helpery dat/ftol. 49152 porównania / 24566 odświeżeń / 0 różnic, PC24/53/64, wszystkie signed byte info+34, signed word granice i sąsiedzi progów. Kontrola wszystkich bajtów rekordu i scratch dat, wyniku lookupu/hintu, ESP/rejestrów/CW/TOP/SEH i guardów. Identyczne powtórzenia; 21 mutacji wykrytych.
+- [x] Utrzymano oryginalne reguły dat (rok późniejszej daty przy pożyczce, rok różnicy mnożony przez 365), pomijanie pomocniczego dworda przy cache hit, signed narrowing wyniku ftol i ścisłe index>manager_limit. Globalny limit id i limit indeksu managera są osobnymi wejściami. Zwracany wiersz wynika z rzeczywistego stanu po odświeżeniu, bez gotowej odpowiedzi helpera na wejściu.
+- [x] Audyt wszystkich bajtów pięciu funkcji, zgodny niezależny objdump, 74 relokacje i dziewięć stałych. Warunkowo zamknięty graf nie zawiera RNG; niespodziewane wywołanie RNG przerywa native oracle. Duplikaty korpusów i kopie mutacji usunięte; oba oryginały zachowane.
+- [ ] Nadal brak pełnych zimnych ścieżek z klubem/aktywnym urazem, jednorazowej inicjalizacji/atexit i integracji z 006CFE10. Nowa walidacja nie obejmuje live ani pełnej akcji; punkt 10 pozostaje otwarty.
+
+[Kontrakt i ograniczenia](functions/recovery-refresh.md),
+[audyt](experiments/recovery-refresh-audit.json),
+[raport](experiments/recovery-refresh-result.json).
+
+## Punkt 10 — lista i zależność numeryczna — 2026-10-21
+
+- [x] `records.destroy_owned_list`, oryginalny 0068D040 wraz z 0068D010/00944C94/009452CA, warunkowa ścieżka CRT mode=0 do rzeczywistego HeapFree. 4096 przypadków / 117860 rzeczywistych zwolnień / 0 różnic, 125 pustych list i 13096 null payloadów. Oryginał zachowuje count/tail/extra; kolejność zwolnień payload→node, stos/rejestry/CW/TOP, nagłówek/guardy i prywatna sterta sprawdzone. Odin rzeczywiście zwalnia wszystkie alokacje. Identyczny powtórzony korpus i 6 mutacji wykrytych.
+- [x] `numeric.action_player_factor`, pełny oryginalny 007165B0 z rzeczywistym ftol i RET4: 73728 przypadków / 0 różnic, wszystkie signed byte +FF, trzy relacje wskaźników, PC24/53/64 i 32 f32. 1911 różnych wyników; brak zapisów do gracza/RNG, CW/TOP zachowane, identyczne powtórzenie i 8 mutacji wykrytych.
+- [ ] Punkt 10 pozostaje otwarty: duże helpery 006C87E0/006CFE10/006CEB90 i przechodnie zależności, aliasy, pełne zdarzenia/RNG, powrót z akcji, zapis source+198 i integracja destruktora z rzeczywistą własnością lokalnej listy. CRT mode=2/3 niezweryfikowane; tryb działającej gry niezmierzony. Nie wykonano nowego live.
+
+[Kontrakty, zakres i następne zależności](functions/action-lifecycle-and-factor.md),
+[lista](experiments/owned-list-result.json), [helper x87](experiments/action-player-factor-result.json).
+
+## Prefiks akcji i zwykła kontynuacja — 2026-10-21
+
+- [x] Punkt 8: `geometry.action_prefix`, oryginalne 0070EC80..0070ED1F i prawdziwy RET4 na odrzuceniu. 12 288 przypadków / 12 288 RNG / 0 różnic; 8190 przejść, 4098 odrzuceń, 5850 wywołań korekty strony, 2646 zerowych granic, 258 zawinięć licznika. Stos, zainicjalizowane bajty ramki, rejestry, gracze i PRNG zgodne; 17 klas mutacji wykrytych. Pełne 65 536 signed word potwierdza górną granicę RNG 36582.
+- [x] `geometry.decision_execution_prefix`: 52 ciągłe wejścia od 007110BB, 4741 RNG, 24 rzeczywiste wywołania przez oryginalne 007139CB/007139CD, korekty strony i zawinięcia licznika; 0 różnic. 52 próby scratch i 24 odrzucenia braku record+5D; 17 klas mutacji. EBX i maska po prefiksie wynikają z niezależnego poprzedniego portu, bez gotowego checkpointu jako wejścia.
+- [x] Punkt 9: `geometry.decision_normal_continuation`, 00711A87..00711B1A: 24 576 wejść / 1296 obliczeń x87 / 0 różnic, pełna ramka i surowy wynik f80; 8 klas mutacji. Pokryto signed dzielenie, dodawanie z zawijaniem, role, obie strony, 6048 porównań NaN i 4032 nieskończoności. Brak RNG i zapisów do areny.
+- [x] `geometry.decision_branch_step` łączy oba wyjścia: 52 wejścia / 4741 uporządkowanych RNG / 0 różnic. 28 normalnych kontynuacji (20 obliczeń) oraz 24 prefiksy akcji; maska BL-only ×2 i pełna ×26 na normalnej ścieżce. Powtórzenie i bazowy/obserwowany oryginał zgodne, 52 próby scratch i 13 klas mutacji wykrytych.
+- [ ] Dalej punkt 10: reszta 0070EC80, duże helpery, rzeczywiste zakończenie akcji i epilog/lista; dalsza normalna kontynuacja od 00711B1A. Nowy zakres nie ma jeszcze live; wcześniejsze luki live pozostają otwarte.
+
+[Kontrakt i raporty](functions/decision-execution.md#implemented-prefix-and-both-edge-composition--2026-10-21),
+[formaty](structures/decision-branch-oracle-v1.md).
+Porównywarki ciągłych dużych struktur kompilują się z -o:none; profil wykazał bardzo kosztowny LLVM EarlyCSE przy optymalizacji, której wydajność pozostaje niesprawdzona. Korpusy powtórne i robocze kopie mutacji są usuwane po udanym sprawdzeniu; oryginały zachowane.
+To walidacja granic 00711B1A/0070ED1F, bez reszty akcji, source+198=0x10, zwalniania listy, nowego live i pełnego meczu.
+
+## Granica wykonania i pierwszy helper akcji — 2026-10-21
+
+- [x] Punkt 6 (planowanie): ustalono `007139CB → 0070EC80`, unconditional word source+198=0x10 po powrocie, RET4 oraz epilog i zwalnianie lokalnej listy. Zwykła kontynuacja zaczyna od porównania z 3,0 i korekty frame+44. Wybrana następna granica wykonawcza: **0070EC80..0070ED1F z wyjściem odrzucenia źródła**; dalsza część akcji pozostaje oddzielnym zadaniem.
+- [x] Audyt oryginalnego EXE: 1788 osiągalnych instrukcji akcji, wszystkie 5 tablic skoków, 72 wywołania / 21 celów, 27 miejsc RNG i 3 wyjścia RET4. Ghidra pomijała 117 instrukcji ramion switch; uzupełniono je niezależnym dekoderem i sprawdzono cały graf. Zapisano też pełne 3824 instrukcje dispatchera i dwupoziomowy spis zależności. Spis nie jest pełnym grafem przechodnim akcji.
+- [x] Punkt 7: samodzielny port `geometry.action_side_adjust`, cały `006BB950 → 00716450` dla rzeczywistego mnożnika 2,25. 12 288 konfiguracji / 491 520 porównań bitowych / 158 256 wywołań helpera, 0 różnic. Obie strony i trzy PC, signed record+5D, limity, 150 wyników ujemnego zera; powtórzenie i bazowy/obserwowany oryginał zgodne, 6 klas mutacji wykrytych. Kontrola areny dopuszcza wyłącznie +1A2; CW/TOP zachowane.
+- [x] Punkty 8 i 9 zakończone w zakresie opisanym powyżej; pozostał pełny graf akcji/epilog (10) i live.
+
+[Kontrakt i następne granice](functions/decision-execution.md),
+[audyt](experiments/decision-execution-audit.json),
+[oracle helpera](experiments/action-side-adjust-result.json).
+Nie uruchamiano pełnego `0070EC80` ani nowego live; to zamknięta mała zależność i plan dalszej integracji.
+
+## Tracer v4 i aktywne live do 00711A87 — 2026-10-21
+
+- [x] Self-test rzeczywistego tracera: 6 wejść / 400 RNG, oba wyjścia (2 wcześniejsze), 2 korekty +4000, 27 klas mutacji wykrytych; replay powtórzony po zmianach numerycznych.
+- [x] Anorthosis Famagusta–Zimbru, końcówka meczu, izolowana kopia: 32 wejścia / 977 RNG / 0 różnic, identyczne dwa replaye. Nowe miejsca RNG: 00711921 ×25, 007119B5 ×9, 007119BE ×9; bramka fixture ×4 i kontekst ×4. Wszystkie 87 miejsc kodu przywrócone i odczytane po odłączeniu.
+- [x] Rzeczywiste wejścia ujawniły niższe atrybuty: manager F1=0x3E00D1B6 wymagał rozszerzenia dokładnej siatki do 2^-80 i domeny do 2^-16..5000. Oryginalny oracle: 12 288 przypadków / 24 576 porównań / 0 różnic. Pozycja +99=0,9258 mieści się na dotychczasowej siatce 2^-48; rozszerzono dolną granicę do 0,5. Regresja zapisanego pełnego callera: 3492 wejścia / 58 347 RNG / 86 943 zdarzenia numeryczne, 0 różnic.
+- [ ] Live wcześniejszego wyjścia i korekty +4000: w tej próbce oba liczniki 0. Aktywne korekty dystansu również pozostają otwarte. Punkt 6: kontrakt wykonania akcji.
+
+[Raport live](functions/decision-late-live-20261021.md), [format tracera](structures/decision-late-live-trace-v4.md).
+To walidacja zmierzonego odcinka, nie całego meczu.
+
+## Ciągła integracja do 00711A87 — 2026-10-21
+
+- [x] Samodzielny `geometry.decision_late_step` od `007110BB`, jeden PRNG, surowe zależności helperów i dwa wyjścia; brak przechwyconych wyników pośrednich jako wejść.
+- [x] Oryginalny ciągły oracle: 576 przypadków / 18 118 RNG / 78 strzałów / 24 dopisane rekordy, zero różnic. 525 zwykłych wyjść i 51 wcześniejszych ESP−4; 132 wywołania bramki, 72 kontekstu, 18 korekt +4000. Obie strony oraz aktywne kontrole kalendarza.
+- [x] Audyt żywotności i 576 prób zmiany scratch oraz rzeczywistej delty ESP; bazowy i obserwowany oryginał zgodne, powtórzenie korpusu identyczne. Maska EBX rozróżnia znane BL od pełnego wyniku po zegarze.
+- [x] Format DCP2 i porównywarka: 35 klas mutacji wykrytych, brak kalendarza/rekordu źródłowego/końcówki śladu odrzucany. Regresje zapisanych 432 przypadków do `007118EA` i 432 do `00711761` bez różnic.
+- [x] Punkt 5: tracer i aktywne live zakończone w zakresie opisanym powyżej. Wykonanie `0070EC80` i stare aktywne live korekt dystansu nadal otwarte.
+
+[Kontrakt i raporty](functions/decision-late-step.md),
+[format oracle](structures/decision-late-step-oracle-v2.md).
+To dowód ciągłej granicy na skonstruowanych wejściach, bez nowego live lub pełnego meczu.
+
+## Zależność kolejnego bloku — 2026-10-21
+
+- [x] Domknąć wariant `00600A50(club,0,fixture_byte,0,0)` i bramkę `006D42A0`: 32 768 konfiguracji / 65 536 wyników, zero różnic; bazowy/obserwowany oryginał i powtórzenie zgodne, 14 klas mutacji wykrytych.
+- [x] Zweryfikować bajty ośmiu funkcji: 643 instrukcje. Rzeczywiste liczniki potwierdzają oba helpery dostępności, przejścia rodziców i nowy `005FE040`.
+- [x] Oracle/port `007118EA..00711A87`: 24 576 przypadków / 25 017 RNG, zero różnic. 51 wcześniejszych wyjść ESP−4, 18 korekt +4000, 2799 wywołań bramki i 912 kontekstu. Bazowy/obserwowany oryginał i powtórzenie zgodne, 17 klas mutacji wykrytych. [Kontrakt i raport](functions/decision-late-gate.md#port-i-oracle--2026-10-21).
+- [x] Regresja zapisanych korpusów: external lookup 12 288 przypadków / 36 864 wyniki oraz korekty dystansu 12 288 przypadków / 6120 RNG; zero różnic.
+- [x] Ciągła integracja od `007110BB`, audyt żywotności rejestrów i oba wyjścia — zakończone w serii powyżej. Nowy blok nie ma jeszcze live.
+
+[Kontrakt, dane i ograniczenia](functions/decision-eligibility.md).
+Bieżąca obserwacja UI: Lazio–Vardar zakończone 1:0 (Full Time, 92).
+Nie zebrano nowego live; aktywne korekty dystansu wymagają kolejnego scenariusza.
+
+## Zaplanowana najbliższa seria — 2026-10-21
+
+Plan wykonawczy i warunki odbioru: [STAGE-5-TODO](STAGE-5-TODO.md#najbliższa-seria-wykonawcza--2026-10-21).
+
+1. [ ] Aktywne live korekt dystansu: trzy nowe miejsca RNG, power/double i korekta nakładania (otwarty punkt 20).
+2. [x] Analiza, oryginalny oracle i port `00600A50 → 006D42A0` na surowych wejściach.
+3. [x] Oracle i port `007118EA..00711A87`, w tym wcześniejsze wyjście do `007139CB` ze stanem ESP−4, bez zaliczania wykonania akcji.
+4. [x] Ciągła integracja od `007110BB`, oba wyjścia, wspólny RNG, pełny stan i regresja.
+5. [x] Kontrolowany tracer, następnie aktywne live nowego bloku z replayem i potwierdzonym cleanup.
+6. [x] Kontrakt krawędzi i wybór prefiksu akcji; szczegółowe dalsze punkty 7–10 w STAGE-5-TODO.
+
+Bieżące wyniki i ich ograniczenia są opisane powyżej. Ghidra potwierdziła
+właściwy `cm0102.exe` i hash zgodny z kontraktami. Bieżący stan meczu
+należy odczytać przed pomiarem; wcześniejsze raporty opisują poprzednie próby.
+
 ## Zlecona kolejność: scenariusz RNG → analiza → live — 2026-10-21
 
 - [x] Rzeczywista gałąź byte 5: 38 wywołań z dwóch meczów / 1294 RNG / 38 RNG `00711714`, dwie dekrementacje `+100` (3→2 i 2→1). Zero różnic, cleanup 81/81 każdej serii. [Dowód](functions/decision-margin-active-20261021.md).
