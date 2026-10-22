@@ -1,0 +1,89 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 4096,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "length_1": 1024,
+    "step_1": 2048,
+    "notify_0": 2560,
+    "derived_parent_hops": 3840,
+    "notify_1": 1536,
+    "length_2": 1024,
+    "length_3": 1024,
+    "length_4": 1024,
+    "step_3": 2048
+  },
+  "separate_original_parent_pointer_queries": 16384,
+  "audit": {
+    "independent_decoder_matches": true,
+    "instructions": {
+      "00600a50": 164,
+      "005409b0": 44,
+      "0053b3d0": 81,
+      "005fe040": 73,
+      "0053b900": 45
+    },
+    "relocations": 58,
+    "reached_helpers": [
+      "005FE040",
+      "0053B900",
+      "005409B0",
+      "0053B3D0"
+    ],
+    "excluded_entrypoints_fatal": [
+      "005FD480",
+      "005FD6B0",
+      "diagnostics"
+    ]
+  },
+  "checker_output": "cases=4096 parent-chain policy/address mismatches=0",
+  "mutations_detected": {
+    "policy_0": true,
+    "policy_1": true,
+    "policy_2": true,
+    "policy_3": true,
+    "policy_4": true,
+    "policy_5": true,
+    "policy_6": true,
+    "policy_7": true,
+    "length_1_token_0": true,
+    "length_1_token_1": true,
+    "length_1_token_2": true,
+    "length_1_token_3": true,
+    "length_2_token_0": true,
+    "length_2_token_1": true,
+    "length_2_token_2": true,
+    "length_2_token_3": true,
+    "length_3_token_0": true,
+    "length_3_token_1": true,
+    "length_3_token_2": true,
+    "length_3_token_3": true,
+    "length_4_token_0": true,
+    "length_4_token_1": true,
+    "length_4_token_2": true,
+    "length_4_token_3": true
+  },
+  "original_policy_and_lookup": true,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "club_array_and_manager_table_unchanged": true,
+  "corpus_sha256": "b3fcf57464746dee2ad114825847ada130fc06cba57608fcaba648bc708303f6",
+  "sources_sha256": {
+    "src/sim/records/club_notify_parent.odin": "39c7243335261a5315695e0482a6b2b413d518918153a53cdd858ba50c1c799a",
+    "src/sim/records/club_notify.odin": "1f5004bf33ce7a573a0bf05cda32c850cdb97242ea0ee11909e7bfc802da391e",
+    "src/sim/records/club_date_selector.odin": "b32372581b55094542e2ffa48de9587d40e84e16eedc5b415a8500332d779a3f",
+    "tools/check_club_notify_parent/main.odin": "1c67fb25031d94f12c981e48a9f6161070a144becc04589c22ed4c7dcd4caf05",
+    "tools/penalty_oracle/club_notify_parent.c": "0c65df8f3730d18acd2b2419016e61cc2c54ad0296bcfa7fc4e51652dba3ae8d",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/run_club_notify_parent.py": "1445d3dcc367c9235d100fc69ba00df71ca5b1204d18807d925a9e8e64d72035",
+    "tools/penalty_oracle/run_club_notify.py": "fb2f5ad2add1d0760caa698d70944a60af016c35a8ce81b9b682203dfca98328",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/club-notify-static.json": "86cd8c4ae50d60754e0008958264b58597cbce4a9883ea8f54cba9646d7f5658"
+  },
+  "limitations": [
+    "Present root; expiry arguments (club,0,1,null,0); at most four clubs with manager-free ancestors.",
+    "Root manager cases as immediate policy; fixed native globals count32/2350=8/235C=32, one allocated manager row.",
+    "Parent-manager flag-cleared paths 005FD480/005FD6B0, notification effects 00630EE0, cycles/diagnostics remain unexecuted."
+  ]
+}

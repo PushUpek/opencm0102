@@ -1,6 +1,498 @@
 # Postęp analizy CM 01/02
 
-Aktualizacja: 2026-10-21. Lista jest aktualizowana podczas pracy w tym czacie.
+Aktualizacja: 2026-10-22. Lista jest aktualizowana podczas pracy w tym czacie.
+
+## Punkt 10 — pełny bounded resolver i korekta katalogu — 2026-10-22
+
+- [x] `records.club_manager_resolve`: ciągłe 0053CA90 → 00540A50 /
+  0053B3D0, do czterech klubów, wszystkie flagi +244 i token menedżera.
+  Alternatywny klub bez menedżera prowadzi do rodzica oryginalnego źródła.
+- [x] Nowe wejście ujawniło brak ostatniej pary: katalog ma 82, nie 81.
+  Ostatni blok wpada w test bez JMP. Uzupełnione fixture/katalog/checkery,
+  ponowiony wcześniejszy oracle: 1312 / 0 różnic, 984 złożenia, 88 mutacji.
+  Wcześniejsze twierdzenie o kompletnych 81 parach wycofane.
+- [x] Nowy cały resolver: 1312 / 0 różnic, 164 null / 903 token1 /
+  245 token2; każdy z czterech flagów zmieniony w 82 przypadkach.
+  Powtórzenie identyczne, 96 mutacji wykrytych. Cały resolver ma pomiar
+  ABI/x87/SEH i pełnych zapisów; rzeczywiste helpery, bez atrap wyników.
+- [x] Domknięcie trzech ciał: 1225 instrukcji; katalog obu kierunków
+  sprawdzany statycznie, żeby końcowa para nie mogła znów wypaść.
+- [ ] Gate/wiadomość/kolejka i reakcje RNG, pełne zimne odświeżanie/live
+  pozostają otwarte. To resolver w bounded grafie, bez utworzenia wiadomości.
+
+[Kontrakt i korekta poprzedniego wyniku](functions/club-manager-resolver.md),
+[wynik](experiments/club-manager-resolver-result.json).
+
+## Punkt 10 — alternatywne kluby i resolver menedżera — 2026-10-22
+
+- [x] `records.club_alternate`: wcześniejszy podzbiór 81 par (korekta powyżej)
+  00540A50, warunki narodu/flag, kierunek i rzeczywisty zapis club+244.
+  Forward odrzuca tylko -1; reverse odrzuca każdy signed ujemny cel.
+  Surowe wyniki adresowe pozostają oddzielone od bezpiecznego dereference.
+- [x] 1296 przypadków / 0 różnic: 81 par × 16 profili, 729 trafień,
+  243 wyzerowania flagi. Pierwszeństwo wcześniejszej lewej pary sprawdzone.
+  `club_alternate_resolve`: 972 rzeczywiste złożenia 0053CA90 → 00540A50,
+  405 niezerowych menedżerów; niebezpieczne adresy nie są odczytywane.
+- [x] 1076 instrukcji i 502 relokacje helpera zgodne z EXE; identyczne
+  powtórzenie i 88 mutacji wykrytych. ABI/x87/SEH sprawdzone wokół
+  samodzielnego helpera; złożenie nie ma osobnego pomiaru ABI. Jeden korpus.
+- [ ] Nadrzędny fallback resolvera, ciągłe gate/wiadomość/kolejka,
+  reakcje losowe oraz pełne zimne odświeżanie/live pozostają otwarte.
+
+[Kontrakt i odtwarzanie](functions/club-alternate.md),
+[wynik](experiments/club-alternate-result.json).
+
+## Punkt 10 — bezpośrednia bramka odbiorcy 007875E0 — 2026-10-22
+
+- [x] `records.notify_gate_direct` i `notify_manager_flag`: cały oryginalny
+  gate, bezpośredni resolver 0053CA90 i rzeczywisty odczyt 005FD210.
+  Ustalona różnica argumentów (club,1,1,null,0) względem polityki wygaśnięcia.
+  Nie ma zmiany wybranego menedżera; wynik odczytu +9A01 jest odrzucany.
+- [x] 4096 przypadków / 0 różnic: 2048 zgód / 2048 odmów, w tym
+  1640 zgód mimo zerowego odczytu i 1024 zgody dla ID poza tabelą.
+  To syntetyczne sprawdzenie semantyki helpera, bez twierdzenia o live.
+- [x] Oryginalny gate/polityka/resolver/read, brak atrap osiągniętych helperów;
+  561 instrukcji i 76 relokacji zgodnych. Powtórzenie identyczne, 16 mutacji
+  wykrytych, ABI/x87/SEH i club/table zachowane. Pozostał jeden korpus.
+- [ ] Alternatywny/nadrzędny resolver 00540A50, złożenie gate/wiadomości,
+  rzeczywista kolejka i kategoria 12 oraz pełne odświeżanie/live otwarte.
+
+[Kontrakt i odtwarzanie](functions/notify-gate.md),
+[wynik](experiments/notify-gate-result.json).
+
+## Punkt 10 — przygotowanie wiadomości 00630EE0 — 2026-10-22
+
+- [x] `records.notify_message_prepare`: 222 zainicjalizowane bajty,
+  jedenaście parametrów, surowa data i flagi. Zachowane signed byte/word
+  oraz unsigned word; dwa niezainicjalizowane końcowe bajty poza porównaniem.
+- [x] 4096 przypadków / 0 różnic, 16 typów bez reakcji losowej × 256
+  kodowań pierwszego bajtu. Oryginalny konstruktor, data i settery, oryginalny
+  RET20; argumenty dispatchera sprawdzone na granicy z obserwatorem RET24.
+  Nie wykonano dopisania powiadomienia do kolejki.
+- [x] 622 instrukcje, 17 relokacji i 128 bajtów kategorii zgodnych
+  z EXE; powtórzenie identyczne, 41 mutacji wykrytych, ABI/x87/SEH i wejścia
+  zachowane. Wymuszony niski bajt trasy=1, bez gate i kategorii 12.
+- [ ] Gate 007875E0, realny dispatcher/kolejka dla trasy 0 i reakcje/RNG
+  typów 77..81 pozostają otwarte; potem ciągłe złożenie z wygaśnięciem.
+
+[Kontrakt i odtwarzanie](functions/notify-message.md),
+[wynik](experiments/notify-message-result.json).
+
+## Punkt 10 — przodkowie z menedżerem, flaga wyzerowana — 2026-10-22
+
+- [x] `records.club_notify_manager_chain`: rzeczywiste ścieżki
+  00600A50 → 005FD480/005FD6B0, flagi bajtowe i warunek signed <400.
+  Port zachowuje wybrany wskaźnik menedżera pomiędzy klubami.
+- [x] 8192 przypadki / 0 różnic: bajty 0..255, dwie klasy helpera,
+  brak relacji/399/400/-1 i cztery kształty polityki. 1530 zgód,
+  6662 odmowy; 1024 przypadki ignorowania innego późniejszego menedżera.
+- [x] Oryginalny caller i wszystkie osiągnięte helpery, bez atrap wyników;
+  591 instrukcji i 78 relokacji sprawdzonych. Powtórzenie identyczne,
+  32 mutacje wykryte; ABI/x87/SEH i pełne club/source/table zachowane.
+  Wcześniejszy checker rodziców po ponownym buildzie: 4096 / 0 różnic.
+- [ ] Pozostają skutki 00630EE0 i złożenie z wygaśnięciem/historią;
+  inne argumenty/układy, null-diagnostyka i standalone output 005FD6B0
+  poza bieżącym kontraktem. Pełne zimne odświeżanie i live otwarte.
+
+[Kontrakt i odtwarzanie](functions/club-notify-manager.md),
+[wynik](experiments/club-notify-manager-result.json).
+
+## Punkt 10 — przejście do klubu nadrzędnego — 2026-10-22
+
+- [x] `records.club_notify_parent` i `club_parent_address`: oryginalne
+  00600A50 → 0053B3D0, surowy rekord powiązania i krok 581 bajtów.
+  Bounded domena: najwyżej cztery kluby, przodkowie bez menedżera.
+- [x] 4096 przypadków / 0 różnic: po 1024 dla długości 1..4,
+  dwie kolejności fizycznych slotów, 1536 zgód i 2560 odmów.
+  16384 dodatkowe rzeczywiste wyniki mapowania wskaźników porównane
+  z adresem portu. Liczba 3840 przejść polityki jest wyliczona z fixtures,
+  nie stanowi licznika zdarzeń zaobserwowanych w runtime.
+- [x] Identyczne powtórzenie, 24 mutacje wykryte; ABI/x87/SEH i pełne
+  club/table zachowane. Cykl i nieprzydzielony indeks odrzucane przez port;
+  takie niepoprawne grafy nie były uruchamiane w oryginale.
+- [ ] Przodkowie z menedżerem przy wyzerowanej fladze (005FD480/005FD6B0),
+  skutki 00630EE0, złożenie z wygaśnięciem i pełne odświeżanie/live otwarte.
+
+[Kontrakt i odtwarzanie](functions/club-notify-parent.md),
+[wynik](experiments/club-notify-parent-result.json).
+
+## Punkt 10 — bezpośrednia polityka powiadomień klubowych — 2026-10-22
+
+- [x] `records.club_notify_immediate`: 00600A50 dla faktycznych argumentów
+  wygaśnięcia (club,0,1,null,0), w domenie bez przejścia do klubu nadrzędnego.
+  Rzeczywiste helpery 005FE040/0053B900/005409B0, bez podstawiania wyników.
+- [x] 4096 przypadków / 0 różnic: 1536 zgód, 2560 odmów, obecność/ID
+  menedżera, oba dwordy flag i granice signed ID klubu. Identyczne powtórzenie,
+  8 mutacji wykrytych; ABI/x87/SEH oraz pełne club/table zachowane.
+  407 instrukcji i 58 relokacji sprawdzonych. Pozostawiony jeden korpus.
+- [ ] Przejście do klubu nadrzędnego i dalsze ścieżki po wyzerowaniu flagi,
+  rzeczywiste skutki 00630EE0 oraz ciągłe złożenie z wygaśnięciem/historią
+  pozostają otwarte. Wynik true jest decyzją, nie utworzonym powiadomieniem.
+
+[Kontrakt i odtwarzanie](functions/club-notify.md),
+[wynik](experiments/club-notify-result.json).
+
+## Punkt 10 — ciągłe wygaśnięcie i historia plikowa — 2026-10-22
+
+- [x] `records.recovery_expiry_history`: 0062E700 → 0058E340,
+  archiwizacja oryginalnego urazu, publikacja offsetów i unieważnienie.
+  Pełne wyjścia dla ID poza count/nieaktywnego indeksu oraz pominięcie typu 0x51.
+- [x] 4096 przypadków / 0 różnic: cztery tryby pliku × wszystkie 256
+  typów × cztery warianty wejścia. 2040 archiwizacji, 2048 unieważnień,
+  8 cichych typów 0x51; po 1024 wyjścia ID i nieaktywnego indeksu.
+- [x] Rzeczywisty zagnieżdżony CALL i oryginalny RET8, bez podmiany
+  helperów; sześć adapterów CRT operuje na prawdziwym pliku tymczasowym.
+  Podczas zapisu potwierdzony pełny pierwotny payload i aktywny indeks.
+  Powtórzenie identyczne, 96 mutacji wykrytych, ABI/x87/SEH i strażniki zgodne.
+- [ ] Powiadomienia klubowe 00600A50 → 00630EE0, błędy I/O i ciągłe
+  złożenie dat/liczników/ogólnego ogona, pełne zimne odświeżanie/live otwarte.
+
+[Kontrakt i odtwarzanie](functions/recovery-expiry-history.md),
+[wynik](experiments/recovery-expiry-history-result.json).
+
+## Punkt 10 — zapis historii urazu 0058E340 — 2026-10-22
+
+- [x] `records.injury_history_add`: niezależny obraz pliku z węzłami
+  48+4 bajty, head/tail jako offsety; cztery udane ścieżki dodania/nadpisania.
+  Bounded domena: wyrównane węzły, maksymalnie 208 bajtów, bez błędów I/O.
+- [x] 1024 przypadki / 0 różnic, wszystkie kodowania bajtów payloadu.
+  Oryginalny helper od wejścia do RET12 steruje prawdziwym plikiem tymczasowym;
+  sześć funkcji CRT podłączonych do CRT harnessu, bez podstawiania wyników I/O.
+  To nie jest walidacja wnętrza oryginalnego CRT gry.
+- [x] 485 instrukcji i 61 relokacji sprawdzonych, identyczne powtórzenie,
+  20 mutacji wykrytych. Porównane head/tail/długość i bajty pliku,
+  ABI/x87/SEH i payload zachowane. Plik tymczasowy i duplikaty usunięte.
+- [ ] Złożenie z 0062E700 musi potwierdzić zapis przed unieważnieniem;
+  powiadomienia klubowe, błędy I/O, pełne odświeżanie i live pozostają otwarte.
+
+[Kontrakt i odtwarzanie](functions/injury-history.md),
+[wynik](experiments/injury-history-result.json).
+
+## Punkt 10 — ciche unieważnienie urazu 0062E700 — 2026-10-22
+
+- [x] `records.recovery_expiry_silent`: cały helper od wejścia do RET8
+  dla obecnego rekordu i osiągniętego typu 0x51, gdy flag=0 lub club+39=null.
+  Rzeczywiste zapisy injury[0]=FF i row+0E=-1; zachowana kolejność wyjść.
+- [x] 12288 przypadków / 0 różnic: 8192 unieważnienia, 2048 wyjść poza
+  globalny count i 2048 wyjść nieaktywnego indeksu. Oryginalny helper bez
+  atrap callees, 97 instrukcji zgodnych z dekoderem, 44 w warunkowym grafie.
+  Identyczne powtórzenie, 24 mutacje wykryte; ABI/x87/SEH, rekord źródłowy
+  i strażniki tabel zachowane. Pozostawiony jeden korpus.
+- [ ] Typy inne niż 0x51 prowadzą do historii plikowej 0058E340;
+  powiadomienie wymaga 00600A50 → 00630EE0. Te skutki oraz ciągłe złożenie
+  dat/liczników/wygaśnięcia/ogona i pełne zimne odświeżanie/live są otwarte.
+
+[Kontrakt i zakres](functions/recovery-expiry.md),
+[wynik](experiments/recovery-expiry-result.json).
+
+## Punkt 10 — liczniki aktywnego urazu — 2026-10-22
+
+- [x] `records.recovery_active_partition`: pięć gałęzi podziału dni w
+  0062C83A..0062C8B5. Zachowane signed progi, równości i ujemne wyniki;
+  czwarty licznik pozostaje zerowy. Dni wejściowe ograniczone do 0..4096.
+- [x] 65536 oryginalnych przebiegów fragmentu / 0 różnic; wszystkie pięć
+  gałęzi, 11242 ujemne wyniki, 25664 żądania wygaśnięcia. Powtórzenie
+  identyczne, 25 mutacji wykrytych, 41 instrukcji zgodnych z dekoderem EXE.
+- [x] Argumenty manager/record/flag=1 na granicy 0062E700 potwierdzone;
+  jego ciało zastąpione obserwatorem granicy, więc skutki wygaśnięcia nie
+  są tu wykonywane ani uznane za przeniesione. Zachowany jeden korpus.
+- [ ] Następne: pełne skutki 0062E700, złożenie dat/liczników/ogólnego
+  ogona numerycznego, klubowe query/cache/RNG i pełne odświeżanie/live.
+
+[Kontrakt i zakres](functions/recovery-partition.md),
+[wynik](experiments/recovery-partition-result.json).
+
+## Punkt 10 — polityka indeksu i złożenie z adresem daty — 2026-10-22
+
+- [x] `records.club_record_upper_partition` i `club_date_selector`:
+  005409B0 → 0076D780 dla obecnego rekordu. Odtworzone zawijanie SUB,
+  porównanie ze znakiem i pełna flaga 32-bit, nie tylko jej dolny bajt.
+- [x] 65536 przypadków oryginalnego predykatu/selektora/adresu, 0 różnic;
+  prawdziwy zagnieżdżony predykat i przekazanie wyniku selektora do 0076E040.
+  Wszystkie trzy indeksy; 23440 rozbieżności względem błędnego unsigned CMP,
+  24576 niezerowych flag z zerowym dolnym bajtem. Powtórzenie identyczne,
+  8 mutacji wykrytych, ABI/x87/SEH i pamięć wejściowa zachowane.
+- [x] Regresja poprzedniego helpera adresu: ponowny build, 65536 / 0 różnic.
+  Zapisany audyt 75 instrukcji i dwóch relokacji; zachowany jeden nowy korpus.
+- [ ] Aktywny uraz/liczniki ogona, 0062E700, klubowe query/cache i RNG,
+  pełne odświeżanie oraz live pozostają otwarte. Null-diagnostyka poza kontraktem.
+
+[Kontrakt i odtwarzanie](functions/club-date-selector.md),
+[wynik](experiments/club-date-selector-result.json).
+
+## Punkt 10 — zimne odświeżanie: mapa i adres daty klubowej — 2026-10-22
+
+- [x] Rozdzielone gałęzie aktywnego urazu/wygaśnięcia oraz obu wskaźników
+  klubowych. Pięć kompletnych eksportów zależności, 538 instrukcji zgodnych
+  z niezależnym disassembly oryginalnego EXE. Ujawnione dalsze wywołania,
+  cache dat oraz zmiany tabeli urazów i historii; graf pozostaje otwarty.
+- [x] `records.club_date_address`, pełne 0076E040: 65536 oryginalnych
+  wywołań, 0 różnic, 256 kodowań indeksu, ujemne indeksy i zawijanie
+  adresu 32-bit. Identyczne powtórzenie, 7 mutacji wykrytych, ABI/x87/SEH
+  i wejściowa pamięć zachowane. Pozostawiony jeden korpus.
+- [ ] Kolejne granice: polityka 005409B0 → 0076D780, liczniki aktywnego
+  urazu, skutki 0062E700, query/cache klubowe i RNG. Dziedziny dotychczasowych
+  pełnych portów pozostają ograniczone do uprzednio zweryfikowanych ścieżek.
+
+[Mapa, kontrakt i odtwarzanie](functions/recovery-cold.md),
+[wynik oracle](experiments/club-date-address-result.json).
+
+## Punkt 10 — inwariant pierwszego gracza u callerów — 2026-10-22
+
+- [x] Wszystkie siedem bezpośrednich CALL 006CFE10 wymaga niezerowego
+  pierwszego wskaźnika: jeden jawny TEST/JZ, sześć poprzedzających odczytów
+  [ESI+19E]. Rejestr gracza pozostaje niezmieniony do przekazania argumentu.
+- [x] Spis Ghidry potwierdzony niezależnym skanem disassembly całego EXE;
+  brak bezpośredniego JMP do helpera. Sprawdzone bajty bloków i 47 adresów
+  bez rozpoznanych wejść omijających warunek. Zapisany odtwarzalny audyt.
+- [ ] Dowód dotyczy zwykłego sterowania przy niezmapowanej stronie null;
+  nie zastępuje live ani pełnej analizy pośrednich wywołań. Następne:
+  zimne ścieżki odświeżania i pozostały graf helperów z punktu 10.
+
+[Dowód, tabela wywołań i audyt](functions/action-entry-callers.md).
+
+## Punkt 10 — first-null: potwierdzona granica poprawnego wejścia — 2026-10-22
+
+- [x] Założenie, że first=null/second!=null można połączyć z pętlą jako
+  normalną gałąź, wycofane. Oryginał skacze nad pierwszym ryzykiem, lecz
+  podczas drugiego bezwarunkowo wykonuje 006D0039 MOV ECX,[ESI+6D]
+  z ESI=0. Rzeczywisty odczyt adresu 0x6D kończy się ACCESS_VIOLATION.
+- [x] 12288 przypadków, PC24/53/64: 6144 przechwycone oryginalne AV
+  i 6144 rzeczywiste powroty dla obu null; 60642 RNG, 2304 odświeżenia
+  i 2304 klasyfikacje przed wyjątkiem. Flagi 0/1/255/DEAD0000 niczego
+  nie omijają. Baseline/observer i powtórzenia zgodne, pełne częściowe
+  rows/date/RNG/locals porównane z niezależnymi portami; 39 mutacji wykrytych.
+- [x] Przejęcie wyjątku/unwind jest wyłącznie odzyskaniem sterowania przez
+  prywatny harness, nie poprawnym RET20 oryginału. Gotowe porty pełnego
+  wejścia odrzucają first-null: sprawdzone względem akceptowanych wejść
+  kontrolnych, przy zmianie tylko pierwszego tokena. Zachowany jeden korpus.
+- [x] Inwariant dla siedmiu bezpośrednich wywołań potwierdzony statycznie;
+  [osobny dowód](functions/action-entry-callers.md). Brak dowodu live.
+  Zimne rekordy, pozostały graf helperów, caller/source+198/epilog,
+  integracja i live nadal otwarte. Nie powstał sztuczny port normalnego wyniku.
+
+[Kontrakt](functions/action-first-null.md), [format](structures/action-first-null-oracle-v1.md),
+[wynik i audyt](experiments/action-first-null-result.json).
+
+## Punkt 10 — ciągłe wejście/ryzyko/pętla dla obecnego pierwszego — 2026-10-22
+
+- [x] `geometry.action_risk_loop`: od rzeczywistego 006CFE10 przez
+  prefiks, oba ryzyka, zerową flagę, pełną pętlę i prawdziwe helpery
+  do oryginalnego powrotu. Pierwszy obecny i field+4D>=4000; brak resetu
+  RNG i podstawiania obserwowanych risk locals przy połączeniu.
+- [x] 24576 przypadków / 180642 uporządkowanych RNG / 0 różnic,
+  PC24/53/64: 130827 prefiks/ryzyko + 49815 pętla/zdarzenia. Po 6144
+  przypadki każdej postaci pary, 18234 przebiegi przez oba indeksy.
+  3267 rzeczywistych wywołań, 2436 rejestracji, wszystkie 11 kodów.
+- [x] 18 sekwencji 2→5 z prawdziwego prefiksu/ryzyka: pierwsza zmienia
+  RNG w 15 i rejestr w 9. Pełne rows/date scratch, aliasy, argumenty,
+  stany po każdym zdarzeniu i końcowe zgodne; 48 nowych alokacji,
+  221232 zwolnienia, 687 setterów. Baseline/observer i powtórzenia zgodne,
+  ESP/rejestry/CW/TOP/SEH zachowane; 99 celowych mutacji wykrytych,
+  wcześniejsza pętla i gałąź flagowana nadal bez różnic. Zachowany jeden korpus.
+- [ ] First-null w poprzedzającym ryzyku pozostaje osobnym krokiem;
+  dotychczasowa pełna pętla obejmuje first-null dopiero od 006D01FC.
+  Ograniczenia zimnych ścieżek rekordów oraz caller/source+198/epilog,
+  integracja i live nadal otwarte. Punkt 10 nie jest zamknięty.
+
+[Kontrakt](functions/action-risk-loop.md), [format](structures/action-risk-loop-oracle-v1.md),
+[audyt](experiments/action-risk-loop-audit.json), [wynik](experiments/action-risk-loop-result.json).
+
+## Punkt 10 — pełna pętla po ryzyku z rzeczywistymi zdarzeniami — 2026-10-22
+
+- [x] `geometry.action_loop_events`: oryginalne 006D01FC przez oba indeksy,
+  korekty, wybór, rzeczywiste helpery zdarzeń/rejestrację i oryginalne powroty.
+  Brak pierwszego/drugiego, oba null, osobni gracze i alias; jeden strumień
+  RNG, aktualne pola/licznik/flaga/lista przekazywane między zdarzeniami.
+- [x] 12288 przypadków / 48120 uporządkowanych RNG / 0 różnic,
+  PC24/53/64. 12546 rzeczywistych wywołań, 5316 rejestracji, 1587 setterów;
+  wszystkie 11 kodów i 19 miejsc CALL. 7065 przebiegów przez oba indeksy,
+  282 rzeczywiste sekwencje 2→5: pierwsze zmienia RNG w 198 i listę w 129.
+- [x] Stan listy po każdym zdarzeniu i stan końcowy zgodne; 2340 prawdziwych
+  alokacji, 112932 zwolnienia, 99 zawinięć count 65535→0. Baseline/observer,
+  arena i powtórzenia identyczne, ESP/rejestry/CW/TOP/SEH zachowane;
+  82 celowe mutacje wykryte. Zachowany jeden korpus.
+- [ ] Wejście oracle jest po ryzyku: factor/kind/severity są danymi wejściowymi,
+  nie odpowiedziami helperów. Następne: ciągły prefiks/ryzyko → pętla, także
+  first-null; pozostałe zimne rekordy, duże helpery, source+198, caller/epilog,
+  integracja i live. Pełna pętla nie oznacza całego 006CFE10 ani punktu 10.
+
+[Kontrakt](functions/action-loop-events.md), [format](structures/action-loop-events-oracle-v1.md),
+[audyt](experiments/action-loop-events-audit.json), [wynik](experiments/action-loop-events-result.json).
+
+## Punkt 10 — próg i wybór zdarzeń pojedynczej iteracji — 2026-10-21
+
+- [x] `geometry.action_loop_selection`: oryginalne 006D038F przez próg
+  i dispatch do granic wywołań zdarzeń. Własna komenda 5, match+8EA9=4,
+  partner null/same/distinct, bezpośrednie klasy i losowania 5/9/11.
+  Rozróżnione oryginalne wczesne RET20 i stop przed inkrementacją indeksu.
+- [x] 49152 przypadki / 77052 RNG / 0 różnic, PC24/53/64. Wszystkie
+  11 kodów, 19 miejsc CALL i wyniki trzech losowań wyboru; 37356 zapisanych
+  argumentów wywołań, 519 wczesnych powrotów, 1024 triplety progów zależne od PC.
+- [x] Zachowane oryginalne przejście: bez partnera losowy kod 2 powoduje
+  dwa kolejne wywołania 2→5 (489 przypadków), a bezpośrednia klasa 2 tylko
+  jedno. Baseline/obserwator i powtórzenia identyczne; arena oraz
+  ESP/rejestry/CW/TOP/SEH zgodne. 40 mutacji wykrytych, w tym zamiana
+  kolejności zdarzeń/RNG. Zachowany jeden korpus.
+- [ ] To izolowany selektor: helpery zdarzeń są granicami rejestrującymi
+  argumenty. Dalej połączyć korekty, prawdziwe efekty/rejestrację i kolejny
+  indeks z ryzykiem; pełna pętla/caller/epilog/live pozostają otwarte.
+
+[Kontrakt](functions/action-loop-selection.md), [format](structures/action-loop-selection-oracle-v1.md),
+[audyt](experiments/action-loop-selection-audit.json), [wynik](experiments/action-loop-selection-result.json).
+
+## Punkt 10 — korekty pojedynczej iteracji pętli — 2026-10-21
+
+- [x] `geometry.action_loop_correction`: izolowane 006D0221..006D038F,
+  oba indeksy bieżącego gracza, wskazanie match+F582, komenda/field+D9
+  partnera, zmiany severity dla 34/44/47 i własna komenda 5/field+79.
+  Obowiązkowy zapis f32 pomiędzy korektami i signed zero zachowane.
+- [x] 49152 przypadki / 0 różnic, PC24/53/64; 18432 korekty partnera,
+  17532 własnej komendy 5, 1674 zmiany severity. Wszystkie 47 pozycji
+  tablicy i przypadki domyślne, osiem postaci wskazań/aliasów po 6144.
+- [x] 664 triplety zależne od PC, 3552 ujemne zera, 4476 quiet-NaN
+  wybierających próg 2 i 30720 ignorowanych NaN partnera. Powtórzenia
+  identyczne, arena bez zapisów, ESP/rejestry/CW/TOP/SEH zgodne;
+  9 celowych mutacji wykrytych. Zachowany jeden korpus.
+- [ ] Dalszy próg/wybór/wywołania zdarzeń i przejście do drugiego indeksu
+  pozostają otwarte. To osobna iteracja przed RNG, bez ciągłego połączenia
+  z ryzykiem i rejestracją; pozostałe granice punktu 10 nadal obowiązują.
+
+[Kontrakt](functions/action-loop-correction.md), [format](structures/action-loop-correction-oracle-v1.md),
+[audyt](experiments/action-loop-correction-audit.json), [wynik](experiments/action-loop-correction-result.json).
+
+## Punkt 10 — ciągły normalny wybór i dodatnia rejestracja — 2026-10-21
+
+- [x] `geometry.action_single_event`: 006CFE10 → rzeczywiste ryzyko obu
+  graczy → selektor pierwszego przy niezerowej fladze → oryginalny helper,
+  rejestracja i efekty → oryginalny RET20. Pierwsze +4D>=4000; także pełny
+  powrót bez zdarzenia. Jeden strumień RNG, bez podstawiania odpowiedzi.
+- [x] 24576 przypadków / 156996 uporządkowanych RNG / 0 różnic,
+  PC24/53/64. 24414 powrotów bez zdarzenia, 162 wybrane wywołania,
+  120 dopuszczeń/rejestracji i 42 odrzucenia przez helper. Wszystkie kody
+  1..5; 6144 przypadki każdej postaci aliasów, 36 dopuszczonych Same_Player.
+- [x] 24 dopisania, 96 scaleń, 21 pierwszych trafień spośród duplikatów;
+  27 przykładów odróżnia efekty/RNG po scaleniu od użycia wejściowego severity.
+  51 rzeczywistych alokacji i 219459 zwolnień na prywatnej stercie,
+  33 rzeczywiste settery; listy, arena, row/date scratch i ABI zgodne.
+  Dwa korpusy identyczne; 69 celowych mutacji wykrytych, wcześniejsze
+  selektor i gałąź niskiego pola nadal bez różnic. Zachowany jeden korpus.
+- [ ] Otwarta pętla przy zerowej fladze/braku pierwszego gracza, pozostałe
+  zimne ścieżki rekordów, duże helpery, source+198, epilog, integracja i live.
+  To pełna wskazana gałąź, nie cała funkcja ani akcja. Punkt 10 otwarty.
+
+[Kontrakt](functions/action-single-event.md), [format](structures/action-single-event-oracle-v1.md),
+[audyt](experiments/action-single-event-audit.json), [wynik](experiments/action-single-event-result.json).
+
+## Punkt 10 — selektor zdarzenia pierwszego gracza — 2026-10-21
+
+- [x] `geometry.action_single_selection`: izolowane 006D011B z niezerową
+  flagą, próg f32*10, signed-low32 wyniku signed64 __ftol, bezpośrednia
+  klasa 1..5 albo rzeczywiste losowanie 11 i oryginalne tablice skoków.
+- [x] 49152 przypadki / 65608 RNG / 0 różnic, PC24/53/64; 16798 wyborów,
+  342 bezpośrednie klasy, wszystkie 256 bajtów klasy/severity. Baseline
+  bez obserwatorów porównany z pełnym śladem; ESP/rejestry/CW/TOP sprawdzone.
+- [x] Powtórzenia identyczne, 36 mutacji wykrytych, 2048 tripletów z progiem
+  zależnym od PC. Regresja wcześniejszej gałęzi niskiego pola: 24576 przypadków
+  / 163518 RNG / 0 różnic. Zachowany jeden korpus, duplikaty usunięte.
+- [ ] Granica przed wywołaniem helpera zdarzeń. Kolejne zadanie: połączyć
+  ciągłe ryzyko, selektor i rzeczywistą dodatnią rejestrację. Nadal otwarte
+  flag-zero/two-player, zimne rekordy, duże helpery, epilog i live.
+
+[Kontrakt](functions/action-single-selection.md), [format](structures/action-single-selection-oracle-v1.md),
+[wynik](experiments/action-single-selection-result.json).
+
+## Punkt 10 — wczesne zdarzenie i pełny powrót gałęzi — 2026-10-21
+
+- [x] `geometry.action_low_event`: ciągłe 006CFE10 przez oba ryzyka
+  i rzeczywiste 006D0980(-1,0,source,null), a następnie oryginalny RET20
+  006D0104. Pierwsza ścieżka powrotu z obecnym graczem objęta portem/oracle;
+  pozostałe wejścia kończą się przed normalnym wyborem w 006D0107.
+- [x] 24576 przypadków / 163518 uporządkowanych RNG / 0 różnic,
+  PC24/53/64. 15360 pełnych powrotów, 6873 dopuszczenia zdarzenia,
+  8487 odrzuceń przez helper i 9216 normalnych zatrzymań. Ścisły próg
+  4000 i oba sąsiednie f32 sprawdzone po 768 przypadków.
+- [x] Pełne bajty obu graczy i aliasy, counter/flag, row/scratch, przejście
+  stanu RNG bez resetowania oraz oryginalne argumenty/RET16 helpera.
+  1752 dopuszczone aliasy source=second, lecz other=null; 13746 losowań
+  bound=0, 27 zerowych drugich bramek, 6144 zachowane ignorowane NaN D5.
+  Baseline/observer i powtórzenia identyczne; ESP/rejestry/CW/TOP/SEH
+  oraz 42 mutacje sprawdzone. Duplikaty korpusu usunięte.
+- [ ] To pełny powrót tylko gałęzi niskiego pola, nie cała funkcja ani akcja.
+  Pozostają normalny wybór/dodatnie rejestracje, zimne ścieżki record refresh,
+  duże helpery, source+198, rzeczywisty epilog i live. Punkt 10 otwarty.
+
+[Kontrakt](functions/action-low-event.md), [format](structures/action-low-event-oracle-v1.md),
+[audyt](experiments/action-low-event-audit.json), [wynik](experiments/action-low-event-result.json).
+
+## Punkt 10 — drugi gracz, aliasy i wspólne odświeżanie — 2026-10-21
+
+- [x] `geometry.action_pair_risk`: ciągłe 006CFE10..006D00DB, oba
+  rzeczywiste lookup/refresh/class/hint i wspólny strumień RNG. Drugi
+  mianownik/operand bierze dane drugiego gracza, lecz wybór gałęzi
+  używa info+2D pierwszego. 1024 przypadki odróżniają tę zależność
+  od błędnego użycia własnej cechy; 1884 tripletów drugiego f32 zależy od PC.
+- [x] 24576 przypadków / 131979 RNG / 0 różnic, PC24/53/64, po 6144
+  przypadki: brak drugiego, osobne rekordy, ten sam gracz, wspólne metadata.
+  9216/2349 odświeżeń, 9216/6846 aktywnych urazów; 4608 sprawdzonych
+  trafień cache drugiego lookup po wspólnym odświeżeniu, 888 podwójnych
+  odświeżeń osobnych rekordów ze wspólnym date scratch. 153 ujemne bajty
+  severity drugiego po podwojeniu i 309 zerowych losowań urazu.
+- [x] Baseline/observer, powtórzenia i cała arena/seam/RNG/scratch zgodne;
+  ESP/rejestry/CW/TOP/SEH i 42 mutacje sprawdzone. Regresja pierwszego
+  gracza: 24576 przypadków / 125133 RNG / 0 różnic, identyczny korpus.
+- [ ] Zatrzymanie przed zdarzeniem niskiego +4D; brak pełnego powrotu,
+  wyboru/rejestracji zdarzeń, pozostałych dużych helperów, epilogu i live.
+  Cold club/active-injury i szersze nakładanie obiektów nadal poza domeną.
+  Punkt 10 pozostaje otwarty.
+
+[Kontrakt](functions/action-pair-risk.md), [format](structures/action-pair-risk-oracle-v1.md),
+[audyt](experiments/action-pair-risk-audit.json), [wynik](experiments/action-pair-risk-result.json).
+
+## Punkt 10 — ciągłe odświeżanie i ryzyko pierwszego gracza — 2026-10-21
+
+- [x] `geometry.action_first_risk` od 006CFE10 do 006CFFBE: prefiks
+  severity → rzeczywiste 0062ED70/0062C680 → 0062EC00 → dodatkowe RNG
+  i signed severity wrap → ryzyko → rzeczywiste 0062ECE0 (1/2 wywołania).
+  Brak podstawionych odpowiedzi helperów; token lookup z realnego wskaźnika.
+- [x] Niezależna arytmetyka x87 z dzieleniem, binary32 0.1, progiem
+  mianownika, oryginalną kolejnością mnożeń i dwoma zapisami f32. 24576
+  przypadków / 125133 RNG / 0 różnic, PC24/53/64. 9216 odświeżeń,
+  9216 aktywnych urazów, 6144 normalizacje indeksu; 2617 tripletów
+  wyniku f32 zależnych od PC. 207 ujemnych bajtów po podwojeniu severity.
+- [x] Identyczne powtórzenie i baseline/observer dla całej areny, lokalnych,
+  RNG i scratch. ESP/rejestry/CW/TOP/SEH, dozwolone zapisy i 38 mutacji
+  sprawdzone. Native wykonuje rzeczywiste date/lookup/class/hint/ftol.
+- [ ] Zatrzymanie prefiksu przed drugim graczem nie stanowi pełnego
+  powrotu 006CFE10. Pozostają drugi gracz, wczesne zdarzenie, wybór/
+  rejestracja zdarzeń, zimne club/active-injury refresh, pozostałe duże
+  helpery, epilog i live. Punkt 10 nadal otwarty.
+
+[Kontrakt](functions/action-first-risk.md), [format](structures/action-first-risk-oracle-v1.md),
+[audyt](experiments/action-first-risk-audit.json), [wynik](experiments/action-first-risk-result.json).
+
+## Punkt 10 — severity 006CFE10 i klasyfikacja urazu — 2026-10-21
+
+- [x] `geometry.action_severity_prefix`: 50 instrukcji do 006CFEAC,
+  obie wartości severity i dokładna kolejność 4/5/6/7/8/10 RNG. Osobny
+  ślad o pojemności 10 bez zmiany istniejących API. `action_event_empty`
+  obejmuje całą oryginalną funkcję wyłącznie przy obu graczach null,
+  przez rzeczywisty RET20; odrzuca niepustą parę.
+- [x] 24576 przypadków, w tym 12288 pełnych pustych powrotów i 12288
+  zatrzymań prefiksu; 115917 RNG, 510 zerowych granic, 11256 zawinięć
+  indeksu, PC24/53/64 i zero różnic. Bazowy/obserwowany RNG i powtórzenia
+  zgodne; ESP/rejestry/CW/TOP sprawdzone; 27 mutacji wykrytych.
+- [x] `records.injury_class`: pełne 0062EC00, signed dolny bajt ×13,
+  oryginalne surowe dane tabeli. 1024 przypadki / 0 różnic, wszystkie
+  256 bajtów i cztery warianty starszych bitów argumentu. Ujemne indeksy
+  czytają poprzedzające dane PE; nie oznacza to poprawnych semantycznie ID.
+- [ ] Obecni gracze wymagają rzeczywistych lookup/refresh, arytmetyki ryzyka,
+  wyboru zdarzeń i połączenia z gotowym helperem rejestracji. Zatrzymanie
+  prefiksu nie jest pełnym powrotem funkcji dla obecnego gracza. Brak nowego
+  live i integracji całej akcji; punkt 10 nadal otwarty.
+
+[Kontrakt](functions/action-severity.md), [format](structures/action-severity-oracle-v1.md),
+[audyt](experiments/action-severity-audit.json), [wynik](experiments/action-severity-result.json).
 
 ## Walidacja przed commitem — 2026-10-21
 

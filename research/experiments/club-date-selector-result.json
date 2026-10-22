@@ -1,0 +1,52 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 65536,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "selector_0": 3308,
+    "predicate_0": 26464,
+    "subtraction_wrap": 28640,
+    "signed_vs_unsigned_comparison": 23440,
+    "flag_nonzero_low_byte_zero": 24576,
+    "threshold_equal": 11264,
+    "address_wrap": 52840,
+    "selector_1": 57344,
+    "selector_2": 4884,
+    "predicate_1": 39072
+  },
+  "mutations_detected": {
+    "predicate_equal": true,
+    "predicate_signed": true,
+    "selector_low_byte_zero": true,
+    "selector_zero": true,
+    "selector_two": true,
+    "address": true,
+    "wrapped_threshold": true,
+    "sequence": true
+  },
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "input_memory_and_count_globals_unchanged": true,
+  "real_nested_predicate": true,
+  "real_selector_to_address": true,
+  "only_two_absolute_operands_relocated": true,
+  "checker_output": "cases=65536 predicate/selector/address mismatches=0",
+  "previous_leaf_regression": "cases=65536 mismatches=0",
+  "corpus_sha256": "7e204ebb8479e64ff560e473574e315c031b6c8fade0e9be840c65197c43db81",
+  "sources_sha256": {
+    "src/sim/records/club_date_selector.odin": "b32372581b55094542e2ffa48de9587d40e84e16eedc5b415a8500332d779a3f",
+    "src/sim/records/club_date_address.odin": "e4142cbf42c84760588b84e3ccf651968ec2717eda3d5f70934483c8b2c1ca04",
+    "tools/check_club_date_selector/main.odin": "5413f5ff74fa6796fe9e357c5c8e42ea7c3dd1dc831348ff1449a54472168b35",
+    "tools/penalty_oracle/club_date_selector.c": "f230ae4e6e853dff8e094755317776c0116ea6a1e7857298665a2beebb96829b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_date_selector.py": "9222a6a1138c72e3f45adb416f112866aecb3b4bf829e702f3b41553ba1a7631",
+    "tools/choice_audit/club_date_selector.py": "05f52c0e639075ab3ed918e56c47060c7ff502bf5972e12fbde6ccc9dc50a22a",
+    "research/functions/club-date-selector-static.json": "a95f4098bfa631c711cb9ecc90195a390ccbde311226b77a76e6226f5ecb9c0f",
+    "research/functions/recovery-cold-static.json": "dcd82e5f30e9e11ac70d0137a109e0a6e35a8104d8d7c0f629126529d9a97732"
+  },
+  "limitations": [
+    "Nonnull record required; original null diagnostics are excluded.",
+    "Only selector and address composition, not dereferenced date or full cold refresh."
+  ]
+}

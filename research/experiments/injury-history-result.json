@@ -1,0 +1,71 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 1024,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "scenarios": {
+    "empty_append": 256,
+    "tail_append_and_link": 256,
+    "reuse_next_node": 256,
+    "overwrite_head_with_missing_tail": 256
+  },
+  "all_payload_byte_encodings": true,
+  "audit": {
+    "instructions": 485,
+    "independent_decoder_matches": true,
+    "relocations": 61,
+    "CRT_adapters": [
+      "fopen",
+      "fseek",
+      "ftell",
+      "fwrite",
+      "fread",
+      "fclose"
+    ],
+    "diagnostics": "Fatal if reached; success paths only."
+  },
+  "native_io_counts": "open=1024 seek=2304 tell=512 write=1792 read=512 close=1024",
+  "checker_output": "cases=1024 history metadata/file mismatches=0",
+  "mutations_detected": {
+    "0_head": true,
+    "0_tail": true,
+    "0_length": true,
+    "0_payload": true,
+    "0_next_link": true,
+    "1_head": true,
+    "1_tail": true,
+    "1_length": true,
+    "1_payload": true,
+    "1_next_link": true,
+    "2_head": true,
+    "2_tail": true,
+    "2_length": true,
+    "2_payload": true,
+    "2_next_link": true,
+    "3_head": true,
+    "3_tail": true,
+    "3_length": true,
+    "3_payload": true,
+    "3_next_link": true
+  },
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "payload_unchanged": true,
+  "original_helper_to_RET12": true,
+  "corpus_sha256": "62381361a9ecd8b26c38b4834369c41a3970729f581cc8103774629d8e9213e9",
+  "sources_sha256": {
+    "src/sim/records/injury_history.odin": "af0fb4625bc2691e6fa3784f227bde4516ddfc883fde123c9458216cb4b1ede9",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_injury_history/main.odin": "60a758ec993c088581239d25a30e57a1766a6a7da7e2385674f2fb76c42efedc",
+    "tools/penalty_oracle/injury_history.c": "2de0289f7b0e8bf8602683ce9c1e88cd18caba4588f2e4d3aa52778d70476931",
+    "tools/penalty_oracle/injury_history_relocations.inc": "dc0451efe0650730a71755a55742343fcf268f61c915ca77d5606734e1ecb1c1",
+    "tools/penalty_oracle/run_injury_history.py": "f045b30061dfddd86be70ffe68b0bebdc6ac7617d5664c96242171c0520cf339",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/injury-history-static.json": "bf4729436e808fb334852f5d125fdb8883205c03c21eda68657c2241be5f9a57"
+  },
+  "limitations": [
+    "48-byte payload, aligned 52-byte nodes, bounded 208-byte successful files.",
+    "Original list control flow and actual files; six CRT entrypoints adapted to harness CRT, not original game CRT equivalence.",
+    "I/O errors and original diagnostics excluded; no continuous composition with 0062E700 or notifications/full refresh/live."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "address": "0062ec00",
+      "bytes": "0fbe442404",
+      "instruction": "MOVSX EAX,byte ptr [ESP + 0x4]",
+      "comment": null
+    },
+    {
+      "address": "0062ec05",
+      "bytes": "8d0c40",
+      "instruction": "LEA ECX,[EAX + EAX*0x2]",
+      "comment": null
+    },
+    {
+      "address": "0062ec08",
+      "bytes": "8a8488d97a9e00",
+      "instruction": "MOV AL,byte ptr [EAX + ECX*0x4 + 0x9e7ad9]",
+      "comment": null
+    },
+    {
+      "address": "0062ec0f",
+      "bytes": "c20400",
+      "instruction": "RET 0x4",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 500,
+  "total": 4,
+  "has_more": false
+}

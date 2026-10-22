@@ -1,0 +1,37 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 65536,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "selector_encodings": 256,
+  "negative_selector_cases": 32768,
+  "address_wrap_cases": 51505,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "input_memory_unchanged": true,
+  "original_helper_unmodified": true,
+  "mutations_detected": {
+    "result": true,
+    "negative_selector": true,
+    "record_id": true,
+    "base": true,
+    "sequence": true,
+    "sign_boundary_result": true,
+    "wrap_result": true
+  },
+  "checker_output": "cases=65536 mismatches=0",
+  "corpus_sha256": "39fc64e138fecba0fea4b1757e68b419593895b0fc3989c9277d7ce8b544ac98",
+  "sources_sha256": {
+    "src/sim/records/club_date_address.odin": "e4142cbf42c84760588b84e3ccf651968ec2717eda3d5f70934483c8b2c1ca04",
+    "tools/check_club_date_address/main.odin": "0544cee61efc83d35c3765737c72a0304a8e80662db6dcf1ffd88a2412eabd26",
+    "tools/penalty_oracle/club_date_address.c": "910f11f39197fbff2b5443a5abae03d429afac7b6cad9e06a7363c9e113884ea",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_club_date_address.py": "8d9d6a095d6795b6ccdf1d30b2201b6d4fd76365e1840b6b61c008422b081dae",
+    "tools/choice_audit/recovery_cold.py": "0ce7500dd9a95ca4abfb819d1cb55c21a2c4e8e0ee06189841de1211029a81b2",
+    "research/functions/recovery-cold-static.json": "dcd82e5f30e9e11ac70d0137a109e0a6e35a8104d8d7c0f629126529d9a97732"
+  },
+  "limitations": [
+    "Address arithmetic only; returned synthetic address is never dereferenced.",
+    "No validation of table allocation, club selector policy, date contents, full cold refresh or live match."
+  ]
+}

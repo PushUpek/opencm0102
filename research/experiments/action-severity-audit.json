@@ -1,0 +1,53 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_function_bytes_match": true,
+  "independent_reached_decoder_matches": true,
+  "prefix_instructions": 50,
+  "prefix_boundary": "006CFEAC",
+  "boundary_stack_delta": -40,
+  "empty_reached_instructions": 86,
+  "empty_actual_RET20": "006D057D",
+  "empty_return_stack_delta": 24,
+  "forced_null_edges": {
+    "006CFEB2": "006CFFBE",
+    "006CFFC4": "006D00DB",
+    "006D00DD": "006D0107",
+    "006D0115": "006D01FC",
+    "006D0227": "006D0564"
+  },
+  "rng_sites": [
+    "006CFE35",
+    "006CFE3B",
+    "006CFE50",
+    "006CFE5E",
+    "006CFE64",
+    "006CFE74",
+    "006CFE7A",
+    "006CFE8C",
+    "006CFE9A",
+    "006CFEA0"
+  ],
+  "rng_calls_min": 4,
+  "rng_calls_max": 10,
+  "rng_bounds": [
+    0,
+    3,
+    76,
+    102
+  ],
+  "class_instructions": 4,
+  "class_table": {
+    "base": "009E7AD9",
+    "signed_min_address": "009E7459",
+    "rows": 256,
+    "stride": 13,
+    "bytes": 3328,
+    "sha256": "1b39bd91a38bbc7d19987e441ad8cc30c81a4038c6ee1ee7093c9a48400291d0",
+    "distinct_bytes": 53
+  },
+  "limitations": [
+    "Only the severity prefix and the complete path with both player pointers null.",
+    "No record refresh, injury risk arithmetic, event selection/registration, caller epilogue or live.",
+    "Classifier input is low signed byte; negative indices read preceding original data, not a semantic claim about valid injury IDs."
+  ]
+}

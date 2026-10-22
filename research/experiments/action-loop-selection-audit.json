@@ -1,0 +1,94 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "instructions": 482,
+  "independent_decoder_matches": true,
+  "relocations": 45,
+  "dispatch_tables": {
+    "006D08E0": [
+      "006D03F8",
+      "006D03F8",
+      "006D03F8",
+      "006D0405",
+      "006D0414"
+    ],
+    "006D08F4": [
+      "006D05EC",
+      "006D0658",
+      "006D0610",
+      "006D0634",
+      "006D067C"
+    ],
+    "006D0908": [
+      "006D048C",
+      "006D049B",
+      "006D049B",
+      "006D049B",
+      "006D04AA",
+      "006D04AA",
+      "006D04B9",
+      "006D04B9",
+      "006D04CA",
+      "006D048C",
+      "006D048C"
+    ],
+    "006D0934": [
+      "006D06A0",
+      "006D0730",
+      "006D06D0",
+      "006D0700",
+      "006D0760",
+      "006D0790",
+      "006D07C0",
+      "006D07F0",
+      "006D0820"
+    ],
+    "006D0958": [
+      "006D04FC",
+      "006D0507",
+      "006D0512",
+      "006D051D",
+      "006D0528",
+      "006D0533",
+      "006D053E",
+      "006D0549",
+      "006D0554"
+    ]
+  },
+  "calls": {
+    "006D0394": "0x0090cfc0",
+    "006D03A8": "0x00945640",
+    "006D03E0": "0x0090cfc0",
+    "006D0474": "0x0090cfc0",
+    "006D04C5": "0x006d0980",
+    "006D04E8": "0x0090cfc0",
+    "006D055F": "0x006d0980",
+    "006D0595": "0x006d0980",
+    "006D05B9": "0x006d0980",
+    "006D05DD": "0x006d0980",
+    "006D0601": "0x006d0980",
+    "006D0625": "0x006d0980",
+    "006D0649": "0x006d0980",
+    "006D066D": "0x006d0980",
+    "006D0691": "0x006d0980",
+    "006D06C1": "0x006d0980",
+    "006D06F1": "0x006d0980",
+    "006D0721": "0x006d0980",
+    "006D0751": "0x006d0980",
+    "006D0781": "0x006d0980",
+    "006D07B1": "0x006d0980",
+    "006D07E1": "0x006d0980",
+    "006D0811": "0x006d0980",
+    "006D0841": "0x006d0980"
+  },
+  "double_event_fallthrough": [
+    "006D04C5",
+    "006D04CA",
+    "006D055F"
+  ],
+  "private_entry": "006D038F",
+  "continuation_stop": "006D0564",
+  "limitations": [
+    "Post-correction present-player selection only; outgoing event calls are recording boundaries.",
+    "No helper effects/registration, next-side increment, risk composition or full function equivalence."
+  ]
+}

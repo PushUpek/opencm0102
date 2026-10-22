@@ -1,0 +1,50 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "independent_decoder_matches": true,
+  "instructions": 319,
+  "reachable_instructions": 307,
+  "original_RET20": {
+    "006D018D": 24,
+    "006D01A8": 24,
+    "006D01C3": 24,
+    "006D01DE": 24,
+    "006D01F9": 24,
+    "006D084D": 24
+  },
+  "x87_depth_at_all_returns": 0,
+  "absolute_relocations": 402,
+  "selector": {
+    "original_instructions_checked": 93,
+    "absolute_relocations_checked": 283,
+    "constant_f32": "41200000",
+    "direct_codes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "random_codes": [
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      4,
+      4,
+      2,
+      2,
+      5
+    ]
+  },
+  "conditional_dependency_audits": {
+    "action-low-event-audit.json": "c90ccbec1ea4a40a10d0f66f65c6c22a1a05785db9ece92b64c575373c53e8e3",
+    "event-registration-audit.json": "cd9102ece8a20972a8727631b412502f97877643e7f7cc1c3764807851f20c97"
+  },
+  "limitations": [
+    "First present, flag low byte nonzero, first finite field4D>=4000; inherited pair/refresh and positive event domains.",
+    "Successful allocations, CRT mode zero/private heap. No flag-zero loop, other cold refresh paths, full caller action or live."
+  ]
+}

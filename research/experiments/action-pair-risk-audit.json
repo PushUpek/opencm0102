@@ -1,0 +1,105 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "all_bytes_match": true,
+  "independent_decoder_matches": true,
+  "start": "006CFE10",
+  "end_exclusive": "006D00DB",
+  "first_player_required": true,
+  "second_player_optional": true,
+  "cross_player_branch": {
+    "first_info_pointer_load": "006D0039",
+    "first_info_compare": "006D003C",
+    "operand_player": "second"
+  },
+  "first_player_null_edge_pruned": "006CFEB2",
+  "instructions": 202,
+  "reached_instructions": 202,
+  "boundary_stack_delta": -40,
+  "boundary_x87_depth": 0,
+  "calls": {
+    "006CFE35": "0090CFC0",
+    "006CFE3B": "0090CFC0",
+    "006CFE50": "0090CFC0",
+    "006CFE5E": "0090CFC0",
+    "006CFE64": "0090CFC0",
+    "006CFE74": "0090CFC0",
+    "006CFE7A": "0090CFC0",
+    "006CFE8C": "0090CFC0",
+    "006CFE9A": "0090CFC0",
+    "006CFEA0": "0090CFC0",
+    "006CFEC2": "0062ED70",
+    "006CFEDC": "0062EC00",
+    "006CFEE7": "0090CFC0",
+    "006CFF72": "0062ECE0",
+    "006CFF85": "0062ECE0",
+    "006CFFD4": "0062ED70",
+    "006CFFEE": "0062EC00",
+    "006CFFF9": "0090CFC0",
+    "006D008F": "0062ECE0",
+    "006D00A2": "0062ECE0"
+  },
+  "rng_sites": [
+    "006CFE35",
+    "006CFE3B",
+    "006CFE50",
+    "006CFE5E",
+    "006CFE64",
+    "006CFE74",
+    "006CFE7A",
+    "006CFE8C",
+    "006CFE9A",
+    "006CFEA0",
+    "006CFEE7",
+    "006CFFF9"
+  ],
+  "max_rng_calls": 12,
+  "relocations": 376,
+  "constants": {
+    "00968F18": {
+      "bytes": 4,
+      "bits": "3F000000"
+    },
+    "00968DB0": {
+      "bytes": 4,
+      "bits": "459C4000"
+    },
+    "0096D2DC": {
+      "bytes": 4,
+      "bits": "447A0000"
+    },
+    "0096D1B0": {
+      "bytes": 4,
+      "bits": "461C4000"
+    },
+    "0096AFC4": {
+      "bytes": 4,
+      "bits": "3DCCCCCD"
+    },
+    "00968E70": {
+      "bytes": 4,
+      "bits": "3F800000"
+    },
+    "00968968": {
+      "bytes": 8,
+      "bits": "3FE0000000000000"
+    },
+    "00968940": {
+      "bytes": 8,
+      "bits": "3FF8000000000000"
+    },
+    "00968930": {
+      "bytes": 8,
+      "bits": "4008000000000000"
+    },
+    "00969584": {
+      "bytes": 4,
+      "bits": "40400000"
+    }
+  },
+  "recovery_conditional_audit_sha256": "6a8d2cbe0352e823f65a02ec126e28708b4544a7fa5bc0237f7c50a4044a2bbe",
+  "limitations": [
+    "Initialized static bits; cold refresh requires null club pointers and normalized injury index=-1; warm/no-info exits may return active rows.",
+    "First player present; second absent, distinct, same-player, or shared-metadata; distinct metadata IDs must differ. No events, full action return, dispatcher epilogue or live.",
+    "Finite f32 magnitude zero or 2^-32..32768, signed info2D byte; hint from the real supported record graph."
+  ]
+}

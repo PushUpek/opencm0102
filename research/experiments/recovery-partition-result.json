@@ -1,0 +1,73 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 65536,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "expiry_all_full": 17088,
+    "negative_output": 11242,
+    "expiry_calls": 25664,
+    "lower_equal": 3072,
+    "upper_equal": 3072,
+    "expiry_split": 8576,
+    "before_lower": 26624,
+    "middle_all_half": 8180,
+    "middle_split": 5068
+  },
+  "audit": {
+    "instructions": 41,
+    "independent_decoder_matches": true,
+    "entry": "0062C83A",
+    "exit": "0062CB35",
+    "expiry_boundary": "0062E700",
+    "zero_initialized_stack_counters": [
+      "10",
+      "14",
+      "18",
+      "1C"
+    ]
+  },
+  "checker_output": "cases=65536 partition/expiry-boundary mismatches=0",
+  "mutations_detected": {
+    "expiry_all_full_20": true,
+    "expiry_all_full_24": true,
+    "expiry_all_full_28": true,
+    "expiry_all_full_32": true,
+    "expiry_all_full_36": true,
+    "expiry_split_20": true,
+    "expiry_split_24": true,
+    "expiry_split_28": true,
+    "expiry_split_32": true,
+    "expiry_split_36": true,
+    "before_lower_20": true,
+    "before_lower_24": true,
+    "before_lower_28": true,
+    "before_lower_32": true,
+    "before_lower_36": true,
+    "middle_all_half_20": true,
+    "middle_all_half_24": true,
+    "middle_all_half_28": true,
+    "middle_all_half_32": true,
+    "middle_all_half_36": true,
+    "middle_split_20": true,
+    "middle_split_24": true,
+    "middle_split_28": true,
+    "middle_split_32": true,
+    "middle_split_36": true
+  },
+  "corpus_sha256": "3f3609eac92dc857bc3a2b1535d6c4a2f6b07e1ed64fd5e59fd43498a032bb8c",
+  "sources_sha256": {
+    "src/sim/records/recovery_partition.odin": "1e04871b6fe0766973d075055b1b6aa2254c6efe2895f888dd07e9afb253ce78",
+    "tools/check_recovery_partition/main.odin": "2d8899657e19b8f9d7049e121d34603ab370cc9720c99b82a67d1f4611674fb1",
+    "tools/penalty_oracle/recovery_partition.c": "6a75f7037c2e9aee405264b8f8744f66974a6b1ebfda7748f7f0817c3a324b32",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_recovery_partition.py": "f51e9d13ff5fe2f7192153b5ea0ae73c2e22517e1df4538b3de00d56c68a5fce",
+    "research/functions/recovery-refresh-static.json": "73a926a4c05a0a8f0655fa7fcc00d5613413d54b7f2ebc64294f69dec5e391fd"
+  },
+  "limitations": [
+    "Isolated integer counter partition with precomputed day inputs in 0..4096, signed 16-bit thresholds and zero initial counters.",
+    "0062E700 is replaced by a call-boundary observer checking manager/record/flag; its side effects are NOT executed or ported.",
+    "No date arithmetic, numeric tail, whole-function ABI claim, full cold refresh or live validation."
+  ]
+}

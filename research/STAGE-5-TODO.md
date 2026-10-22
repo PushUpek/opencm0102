@@ -147,7 +147,165 @@ rzadkiej gałęzi live nie daje trafień. Brak trafień pozostawia lukę otwart�
     22680 RNG / 0 różnic; 46 mutacji wykrytych, regresja ujemnych kodów
     bez zmian. Oryginalny CRT mode=0, udane alokacje; tryby 2/3 i błędy
     alokacji poza kontraktem. [Kontrakt](functions/event-registration.md).
-  - [ ] Pełne połączenie helperów z pozostałymi wywołaniami z 006CFE10.
+  - [x] Prefiks severity 006CFE10..006CFEAC i pełna ścieżka bez obu graczy
+    przez oryginalny RET20: 24576 przypadków / 115917 uporządkowanych RNG /
+    0 różnic, PC24/53/64; 12288 pełnych pustych powrotów. Wszystkie 10
+    miejsc, 4..10 losowań (bez niemożliwego 9), 510 zerowych granic,
+    11256 zawinięć indeksu; powtórzenia zgodne i 27 mutacji wykrytych.
+    Zależność 0062EC00: signed indeks ×13, 1024 przypadki obejmujące
+    wszystkie bajty i ignorowane starsze bity argumentu / 0 różnic.
+    [Kontrakt i ograniczenia](functions/action-severity.md).
+  - [x] Ciągły prefiks → lookup/refresh → ryzyko pierwszego gracza,
+    006CFE10..006CFFBE: 24576 przypadków / 125133 RNG / 0 różnic,
+    PC24/53/64, 9216 rzeczywistych odświeżeń i 9216 aktywnych wierszy.
+    Oryginalne lookup/date/class/hint/ftol bez podstawiania odpowiedzi;
+    zapisy f32 przed mnożnikiem hint, signed severity wrap, rzeczywiste
+    zmiany wiersza/scratch. 2617 tripletów zależnych od PC, zgodne
+    powtórzenie i 38 mutacji wykrytych. [Kontrakt](functions/action-first-risk.md).
+  - [x] Ryzyko drugiego gracza i ciągłe 006CFE10..006D00DB:
+    24576 przypadków / 131979 RNG / 0 różnic, PC24/53/64. Gałąź według
+    info+2D pierwszego, operand drugiego; 1024 rozróżniające przykłady.
+    Brak drugiego, osobni gracze, ten sam gracz i wspólne metadata:
+    po 6144 przypadki; kolejność lookup/RNG/date scratch i 4608 trafień
+    cache po wspólnym odświeżeniu. Powtórzenia zgodne, 42 mutacje wykryte;
+    regresja pierwszego gracza zachowuje identyczny korpus.
+    [Kontrakt i granice](functions/action-pair-risk.md).
+  - [x] Wczesne zdarzenie niskiego +4D: ciągłe ryzyko obu graczy →
+    oryginalne 006D0980(-1,0,source,null) → rzeczywisty RET20 006D0104.
+    24576 przypadków / 163518 RNG / 0 różnic, PC24/53/64; 15360 pełnych
+    powrotów (6873 dopuszczenia, 8487 odrzuceń), 9216 zatrzymań przed
+    normalnym wyborem. Ścisły próg 4000, pełne zapisy/aliasy, 13746
+    zerowych granic, 6144 ignorowane NaN D5; 42 mutacje wykryte,
+    powtórzenia zgodne. [Kontrakt i granice](functions/action-low-event.md).
+  - [x] Izolowany selektor pierwszego gracza przy niezerowej fladze:
+    006D011B → próg f32*10 / signed-low32 __ftol → kod 1..5.
+    49152 przypadki / 65608 RNG / 0 różnic, PC24/53/64; wszystkie bajty
+    klasy i severity, obie oryginalne tablice skoków i pełne ślady RNG.
+    2048 tripletów zależnych od PC, powtórzenia zgodne, 36 mutacji wykrytych.
+    Granica przed helperem, bez rejestracji i ciągłego prefix/risk.
+    [Kontrakt i granice](functions/action-single-selection.md).
+  - [x] Ciągłe 006CFE10 → oba ryzyka → selektor przy niezerowej fladze
+    i obecnym pierwszym graczu → rzeczywista dodatnia rejestracja/efekty
+    → wszystkie sześć oryginalnych RET20 tej gałęzi. 24576 przypadków /
+    156996 RNG / 0 różnic, PC24/53/64; 120 rejestracji wszystkich pięciu
+    kodów, 24 dopisania, 96 scaleń, 51 prawdziwych alokacji. 27 przykładów
+    odróżnia poprawne efekty po scaleniu severity; aliasy i pełne zwalnianie
+    list sprawdzone; powtórzenia identyczne, 69 mutacji wykrytych.
+    [Kontrakt i granice](functions/action-single-event.md).
+  - [x] Izolowane korekty jednej obecnej iteracji pętli 006D0221..006D038F:
+    match+F582, komenda/field+D9 partnera, severity 34/44/47, własna
+    komenda 5 i field+79. 49152 przypadki / 0 różnic, PC24/53/64;
+    wszystkie pozycje tablicy, aliasy, signed zero/NaN, 664 triplety
+    zależne od PC, powtórzenia identyczne, 9 mutacji wykrytych.
+    Przed RNG, bez połączenia z ryzykiem/rejestracją.
+    [Kontrakt i granice](functions/action-loop-correction.md).
+  - [x] Izolowany selektor pętli od 006D038F: próg, komenda 5,
+    match+8EA9=4, partner/null, klasy i losowania 5/9/11. 49152 przypadki /
+    77052 RNG / 0 różnic, PC24/53/64; wszystkie 11 kodów i 19 CALL,
+    519 wczesnych powrotów, 489 podwójnych wywołań losowego 2→5.
+    Granice zamiast helperów; 40 mutacji wykrytych, powtórzenia zgodne.
+    [Kontrakt i granice](functions/action-loop-selection.md).
+  - [x] Pełna pętla po ryzyku od 006D01FC: oba indeksy, korekty,
+    selektor, prawdziwe zdarzenia/rejestracja, przejście do następnego gracza
+    i oryginalne powroty. 12288 przypadków / 48120 RNG / 0 różnic,
+    PC24/53/64; 5316 rejestracji, wszystkie 11 kodów/19 CALL i 282 sekwencje
+    2→5. Stan listy po każdym zdarzeniu, 2340 alokacji/112932 zwolnienia,
+    aliasy i first-null sprawdzone; 82 mutacje wykryte, powtórzenia zgodne.
+    Factor/kind/severity nadal wejściem po ryzyku.
+    [Kontrakt i granice](functions/action-loop-events.md).
+  - [x] Ciągłe 006CFE10 → prefiks/oba ryzyka → zerowa flaga → gotowa
+    pętla/prawdziwe zdarzenia → oryginalny powrót, pierwszy obecny,
+    +4D>=4000. 24576 przypadków / 180642 RNG / 0 różnic, PC24/53/64;
+    2436 rejestracji i 18 rzeczywistych sekwencji 2→5, cztery postacie
+    par po 6144. Risk locals wyliczane niezależnie, bez resetu RNG;
+    powtórzenia zgodne, pełne snapshoty/listy/ABI i 48 alokacji sprawdzone;
+    99 celowych mutacji wykrytych, wcześniejsze regresje przechodzą.
+    [Kontrakt i granice](functions/action-risk-loop.md).
+  - [x] First-null rozstrzygnięte jako niepoprawne wejście oryginału:
+    first=null/second!=null powoduje AV na 006D0039, odczyt [ESI+6D]=0x6D.
+    12288 przypadków, PC24/53/64: 6144 przechwycone AV i 6144 prawdziwe
+    powroty dla obu null, 60642 RNG; częściowe stany zgodne, powtórzenia
+    identyczne, 39 mutacji wykrytych. Gotowe pełne wejścia portu odrzucają
+    tę kombinację; prywatny unwind wyjątku nie jest RET20 oryginału.
+    [Kontrakt i dowód](functions/action-first-null.md).
+  - [x] Inwariant siedmiu bezpośrednich wywołań 006CFE10: pierwszy
+    wskaźnik niezerowy przy zwykłym dojściu do CALL. Jeden jawny TEST/JZ,
+    sześć wcześniejszych odczytów [ESI+19E]; 47 adresów bez wejść bocznych.
+    Audyt bajtów EXE i pełnego spisu CALL/JMP; dowód statyczny, bez live.
+    [Dowód i ograniczenia](functions/action-entry-callers.md).
+  - [x] Rozdzielić zimne ścieżki 0062C680: aktywny uraz, wygaśnięcie,
+    oba wskaźniki klubowe i dwa miejsca RNG. Pięć pełnych eksportów helperów,
+    538 instrukcji zgodnych z niezależnym dekoderem EXE; graf przechodni otwarty.
+    [Mapa zależności](functions/recovery-cold.md).
+  - [x] 0076E040: niezależny port adresu daty klubowej i oracle całego
+    oryginalnego helpera; 65536 przypadków, wszystkie 256 indeksów bajtowych,
+    znak i zawijanie 32-bit; powtórzenie oraz 7 mutacji sprawdzone.
+    [Wynik](experiments/club-date-address-result.json).
+  - [x] 005409B0 → 0076D780: polityka indeksu daty dla obecnego rekordu,
+    zawijane odejmowanie i porównanie ze znakiem. Rzeczywiste złożenie
+    selektora z 0076E040: 65536 przypadków / 0 różnic, identyczne powtórzenie,
+    8 mutacji wykrytych; wcześniejszy helper adresu nadal 65536 / 0 różnic.
+    [Kontrakt i dowód](functions/club-date-selector.md).
+  - [x] Aktywny uraz: podział czterech liczników 0062C83A..0062C8B5,
+    pięć gałęzi i granice wygaśnięcia. 65536 przypadków / 0 różnic,
+    identyczne powtórzenie, 25 mutacji wykrytych; 25664 obserwowane żądania
+    0062E700, bez wykonania jego skutków. [Kontrakt](functions/recovery-partition.md).
+  - [x] Pełne 0062E700 w domenie cichego unieważnienia: typ 0x51,
+    flag=0 lub club+39=null; wcześniejsze wyjścia zachowane. 12288 przypadków,
+    8192 rzeczywiste unieważnienia / 0 różnic, oryginalny RET8, bez atrap
+    callees; identyczne powtórzenie i 24 mutacje wykryte.
+    [Kontrakt i ograniczenia](functions/recovery-expiry.md).
+  - [x] 0058E340: udane operacje historii plikowej, cztery ścieżki
+    dodania/nadpisania węzła. 1024 przypadki / 0 różnic, rzeczywisty plik
+    tymczasowy, identyczne powtórzenie i 20 mutacji wykrytych. Oryginalna
+    logika listy do RET12; sześć funkcji CRT przez adaptery harnessu.
+    [Kontrakt i granica CRT](functions/injury-history.md).
+  - [x] 0062E700 → 0058E340: ciągła archiwizacja przed unieważnieniem,
+    pełne rows/offsety/plik; 4096 przypadków / 0 różnic, 2040 archiwizacji,
+    2048 unieważnień, identyczne powtórzenie i 96 mutacji wykrytych.
+    Rzeczywisty CALL/RET8 i plik przez adaptery CRT; błędy I/O poza domeną.
+    [Kontrakt i kolejność](functions/recovery-expiry-history.md).
+  - [x] 00600A50: bezpośrednie decyzje dla argumentów wygaśnięcia
+    (club,0,1,null,0), z prawdziwymi 005FE040/0053B900/005409B0.
+    4096 przypadków / 0 różnic, 1536 zgód / 2560 odmów, identyczne
+    powtórzenie i 8 mutacji wykrytych. [Kontrakt](functions/club-notify.md).
+  - [x] 00600A50 → 0053B3D0: mapowanie rodzica i łańcuchy do czterech
+    klubów z przodkami bez menedżera. 4096 przypadków / 0 różnic,
+    16384 osobne oryginalne zwroty wskaźników, identyczne powtórzenie,
+    24 mutacje wykryte. [Zakres](functions/club-notify-parent.md).
+  - [x] Przodkowie z menedżerem po wyzerowaniu flagi: rzeczywiste
+    005FD480/005FD6B0, bajty +9A05/+9A06 i signed próg relacji <400.
+    Zachowany wybrany wskaźnik menedżera między klubami. 8192 przypadki,
+    0 różnic, 1530 zgód / 6662 odmowy, identyczne powtórzenie, 32 mutacje
+    wykryte; poprzednia regresja 4096 / 0 różnic. Bounded graf i faktyczne
+    argumenty wygaśnięcia, bez null/diagnostyki i standalone output helpera.
+    [Kontrakt](functions/club-notify-manager.md).
+  - [x] 00630EE0: przygotowanie 222 zainicjalizowanych bajtów wiadomości,
+    oryginalny konstruktor/settery i argumenty na granicy 00786090.
+    4096 przypadków / 0 różnic, identyczne powtórzenie i 41 mutacji wykrytych.
+    Wymuszona trasa omija gate, dispatcher jest obserwatorem — bez kolejki.
+    [Kontrakt](functions/notify-message.md).
+  - [x] 007875E0: bramka dla bezpośredniego menedżera bieżącego klubu,
+    rzeczywiste (club,1,1,null,0), resolver i odczyt 005FD210. Odczyt nie
+    zmienia menedżera, a jego wynik jest ignorowany. 4096 / 0 różnic,
+    po 2048 zgód/odmów, identyczne powtórzenie i 16 mutacji wykrytych.
+    [Kontrakt](functions/notify-gate.md).
+  - [x] 00540A50: 82 uporządkowane pary, oba kierunki i zapis club+244;
+    niezależny port oraz bezpieczne złożenie z 0053CA90. 1312 / 0 różnic,
+    984 ciągłe przypadki resolvera, identyczne powtórzenie, 88 mutacji wykrytych.
+    [Kontrakt i asymetria](functions/club-alternate.md).
+  - [x] 0053CA90: ciągły nadrzędny fallback z mutującym 00540A50 i
+    0053B3D0; 1312 / 0 różnic, wszystkie flagi czterech klubów i menedżer,
+    oryginalne helpery/powrót, identyczne powtórzenie, 96 mutacji wykrytych.
+    Nowy audyt skorygował katalog 81→82 par i wcześniejszy oracle ponowiono.
+    [Kontrakt i korekta](functions/club-manager-resolver.md).
+  - [ ] Ciągłe gate → przygotowanie wiadomości dla trasy 0.
+  - [ ] 00786090 → 007861E0 → 00785D40: rzeczywisty zapis wiadomości
+    dla trasy wygaśnięcia 0; złożenie z 00630EE0 i wygaśnięciem/historią.
+  - [ ] Kategoria zdarzenia 12 w 00630EE0: RNG/reakcje dla typów 77..81.
+    Sama decyzja polityki lub gotowy payload nie jest dodanym powiadomieniem.
+  - [ ] Złożenie dat/liczników/wygaśnięcia/ogólnego ogona;
+    potem query/cache klubowe i uporządkowane RNG w ciągłym odświeżaniu.
   - [ ] Pełne 006C87E0/006CFE10/006CEB90 oraz przechodnie zależności,
     w tym pozostałe zimne ścieżki 0062C680 z klubem/aktywnym urazem i RNG.
   - [ ] Aliasy, uporządkowane RNG/zdarzenia, pełny powrót z akcji,

@@ -110,3 +110,7 @@ numeric/date domain or a capture from a running match.
 
 This is a bounded dependency implementation. It does not close `006CFE10`,
 the remaining action graph, ownership integration or live verification.
+
+The next cold-path boundaries and completed 0076E040 address helper are
+tracked in [the cold-refresh map](recovery-cold.md). This does not widen the
+accepted domain of `recovery_refresh_clubless`.

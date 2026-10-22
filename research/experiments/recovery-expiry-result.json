@@ -1,0 +1,86 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 12288,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "scenario_0": 2048,
+    "invalid_id_exit": 2048,
+    "inactive_exit": 2048,
+    "invalidations": 8192,
+    "injury_changes": 8192,
+    "flag_nonzero_club_null": 3584,
+    "flag_zero_club_present": 2048,
+    "scenario_1": 2048,
+    "scenario_2": 2048,
+    "scenario_3": 2048,
+    "scenario_4": 2048,
+    "scenario_5": 2048
+  },
+  "audit": {
+    "all_instructions": 97,
+    "conditional_reachable": 44,
+    "reached_calls": 0,
+    "pruned_edges": {
+      "0062e713": "0062e77c",
+      "0062e7af": "0062e7c2",
+      "0062e7d2": "0062e7fa"
+    },
+    "relocation": {
+      "0062E780": "00AE2364"
+    },
+    "conditions": [
+      "Nonnull record.",
+      "Reached active injury type=0x51.",
+      "Flag=0 or source club+39=null."
+    ]
+  },
+  "checker_output": "cases=12288 full silent expiry mismatches=0",
+  "mutations_detected": {
+    "0_row_index": true,
+    "0_row_preserved": true,
+    "0_injury_type": true,
+    "0_injury_preserved": true,
+    "1_row_index": true,
+    "1_row_preserved": true,
+    "1_injury_type": true,
+    "1_injury_preserved": true,
+    "2_row_index": true,
+    "2_row_preserved": true,
+    "2_injury_type": true,
+    "2_injury_preserved": true,
+    "3_row_index": true,
+    "3_row_preserved": true,
+    "3_injury_type": true,
+    "3_injury_preserved": true,
+    "4_row_index": true,
+    "4_row_preserved": true,
+    "4_injury_type": true,
+    "4_injury_preserved": true,
+    "5_row_index": true,
+    "5_row_preserved": true,
+    "5_injury_type": true,
+    "5_injury_preserved": true
+  },
+  "original_parent_return": true,
+  "no_callee_stubs": true,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "table_guards_and_source_unchanged": true,
+  "corpus_sha256": "35097214bedc3c0b3c9b75d2f894975da8e19a9bc9394b2f55e4742357c645fd",
+  "sources_sha256": {
+    "src/sim/records/recovery_expiry.odin": "9d412f8083b1b54e459e1e8fe06cc3505badd963abcca373011d17e74df218f1",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_recovery_expiry/main.odin": "ba4d831e141ea1d71e0fa708f75590b93f0b3c5766f6428668e53022d1920735",
+    "tools/penalty_oracle/recovery_expiry.c": "9a08b0442264f3e7d2ad34b502664bceab04ea3bfa39bc9e5d100d0549b8d02d",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_recovery_expiry.py": "fe1fb8dcd89bbc582ea4b7775c69eb0655b794cdea888ae0c65a56c4810a417b",
+    "tools/choice_audit/recovery_cold.py": "0ce7500dd9a95ca4abfb819d1cb55c21a2c4e8e0ee06189841de1211029a81b2",
+    "research/functions/recovery-cold-static.json": "dcd82e5f30e9e11ac70d0137a109e0a6e35a8104d8d7c0f629126529d9a97732"
+  },
+  "limitations": [
+    "Present record; negative IDs and invalid allocated injury indices rejected when reached.",
+    "Reached active type must be 0x51; flag must be zero or source club+39 null.",
+    "File-backed history, club notification, continuous partition-to-expiry and full cold refresh/live remain open."
+  ]
+}

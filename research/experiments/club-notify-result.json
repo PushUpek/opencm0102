@@ -1,0 +1,74 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 4096,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "scenario_0": 512,
+    "notify_0": 2560,
+    "high_bit_manager_flags": 1152,
+    "manager_absent": 512,
+    "manager_below_cutoff": 512,
+    "scenario_1": 512,
+    "scenario_2": 512,
+    "scenario_3": 512,
+    "scenario_4": 512,
+    "notify_1": 1536,
+    "scenario_5": 512,
+    "scenario_6": 512,
+    "scenario_7": 512
+  },
+  "audit": {
+    "independent_decoder_matches": true,
+    "instructions": {
+      "00600a50": 164,
+      "005409b0": 44,
+      "0053b3d0": 81,
+      "005fe040": 73,
+      "0053b900": 45
+    },
+    "relocations": 58,
+    "reached_helpers": [
+      "005FE040",
+      "0053B900",
+      "005409B0"
+    ],
+    "excluded_entrypoints_fatal": [
+      "0053B3D0",
+      "005FD480",
+      "005FD6B0",
+      "diagnostics"
+    ]
+  },
+  "checker_output": "cases=4096 immediate club policy mismatches=0",
+  "mutations_detected": {
+    "scenario_0": true,
+    "scenario_1": true,
+    "scenario_2": true,
+    "scenario_3": true,
+    "scenario_4": true,
+    "scenario_5": true,
+    "scenario_6": true,
+    "scenario_7": true
+  },
+  "original_policy_and_reached_helpers": true,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "club_and_manager_table_unchanged": true,
+  "corpus_sha256": "e4e1964cbfb6054db27f287d15a0b4fad1412dc14b4dbea447ab34df5d0420e6",
+  "sources_sha256": {
+    "src/sim/records/club_notify.odin": "1f5004bf33ce7a573a0bf05cda32c850cdb97242ea0ee11909e7bfc802da391e",
+    "src/sim/records/club_date_selector.odin": "b32372581b55094542e2ffa48de9587d40e84e16eedc5b415a8500332d779a3f",
+    "tools/check_club_notify/main.odin": "fa51e3eca0da301342b9620a8d760e0915fc16f9bd530f433d146d049d4133e6",
+    "tools/penalty_oracle/club_notify.c": "97d672a95272fb8e69393aeaaaab41ed5c47ff7ef3959b1770b4205d6110afb1",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/run_club_notify.py": "fb2f5ad2add1d0760caa698d70944a60af016c35a8ce81b9b682203dfca98328",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/club-notify-static.json": "86cd8c4ae50d60754e0008958264b58597cbce4a9883ea8f54cba9646d7f5658"
+  },
+  "limitations": [
+    "Actual expiry arguments (club,0,1,null,0), present club, immediate decisions only.",
+    "Native matrix uses count=32, globals2350=8/235C=32 and one allocated manager row; fallback club IDs below signed cutoff.",
+    "Parent-club traversal, other flags, diagnostics and 00630EE0 notification effects not executed or ported."
+  ]
+}

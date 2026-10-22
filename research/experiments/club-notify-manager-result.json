@@ -1,0 +1,112 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 8192,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "result_0": 6662,
+    "shape_0": 2048,
+    "class_0": 4096,
+    "mode_0": 2048,
+    "result_1": 1530,
+    "mode_1": 2048,
+    "mode_2": 2048,
+    "mode_3": 2048,
+    "class_1": 4096,
+    "helper6_mode_0_nonzero": 255,
+    "helper6_mode_1_nonzero": 255,
+    "helper6_mode_2_nonzero": 255,
+    "helper6_mode_3_nonzero": 255,
+    "shape_1": 2048,
+    "shape_2": 2048,
+    "shape_3": 2048,
+    "different_manager_ignored_after_hop": 1024
+  },
+  "audit": {
+    "independent_decoder_matches": true,
+    "instructions": {
+      "00600a50": 164,
+      "005409b0": 44,
+      "0053b3d0": 81,
+      "005fe040": 73,
+      "0053b900": 45
+    },
+    "relocations": 58,
+    "reached_helpers": [
+      "005FE040",
+      "0053B900",
+      "005409B0",
+      "0053B3D0",
+      "005FD480",
+      "005FD6B0"
+    ],
+    "excluded_entrypoints_fatal": [
+      "diagnostics"
+    ],
+    "manager_helpers": {
+      "005fd480": 80,
+      "005fd6b0": 104
+    },
+    "additional_relocations": 20
+  },
+  "checker_output": "cases=8192 manager-chain policy mismatches=0",
+  "mutations_detected": {
+    "0_0_0": true,
+    "0_0_1": true,
+    "0_0_2": true,
+    "0_0_3": true,
+    "0_1_0": true,
+    "0_1_1": true,
+    "0_1_2": true,
+    "0_1_3": true,
+    "1_0_0": true,
+    "1_0_1": true,
+    "1_0_2": true,
+    "1_0_3": true,
+    "1_1_0": true,
+    "1_1_1": true,
+    "1_1_2": true,
+    "1_1_3": true,
+    "2_0_0": true,
+    "2_0_1": true,
+    "2_0_2": true,
+    "2_0_3": true,
+    "2_1_0": true,
+    "2_1_1": true,
+    "2_1_2": true,
+    "2_1_3": true,
+    "3_0_0": true,
+    "3_0_1": true,
+    "3_0_2": true,
+    "3_0_3": true,
+    "3_1_0": true,
+    "3_1_1": true,
+    "3_1_2": true,
+    "3_1_3": true
+  },
+  "previous_parent_regression": "cases=4096 parent-chain policy/address mismatches=0",
+  "original_policy_and_all_reached_helpers": true,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "club_manager_sources_and_table_unchanged": true,
+  "corpus_sha256": "1623ae23550fb51983e7b25afaad3993bd4c1ce9a7a3ae6d0e6a02ba67d2f442",
+  "sources_sha256": {
+    "src/sim/records/club_notify_manager.odin": "012bd63dddd1437588f6486c865a75c57d9885228a206e5521fa9ee4136403f8",
+    "src/sim/records/club_date_selector.odin": "b32372581b55094542e2ffa48de9587d40e84e16eedc5b415a8500332d779a3f",
+    "tools/check_club_notify_manager/main.odin": "78bde4096962654e671cdf5d716fa3cda4aa39878310297bc300d0888508e5ca",
+    "tools/penalty_oracle/club_notify_manager.c": "cce16ca00458845fe87fc9487980bc87fa950cff4183b6af5a1b75a3bcc27461",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/club_notify_manager_relocations.inc": "7b0c33609c72c3d3987e0b7af53d84b066e3485fdeafe8e503c6513bf48d7d80",
+    "tools/penalty_oracle/run_club_notify_manager.py": "179072f361fdc717fac62c2ec8e7d5a753e1cbcde3d9916dc3696ae9666c719e",
+    "tools/penalty_oracle/run_club_notify.py": "fb2f5ad2add1d0760caa698d70944a60af016c35a8ce81b9b682203dfca98328",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/club-notify-static.json": "86cd8c4ae50d60754e0008958264b58597cbce4a9883ea8f54cba9646d7f5658",
+    "research/functions/club-notify-manager-static.json": "bfe76307f60fdd03f9e3e66121ed84f8eea1182ffb626864cffc6e91f565cbcc"
+  },
+  "limitations": [
+    "Actual expiry call arguments, nonnull allocated graph, max four nodes and token-to-table-row identity.",
+    "Native root has no manager; three-club matrix, two manager rows, globals count32/2350=8/235C=32.",
+    "005FD6B0 optional output pointer is null as in the parent; standalone output/reset behavior and null fallback diagnostics excluded.",
+    "00630EE0 notification effects and continuous expiry/history/full refresh/live remain open."
+  ]
+}

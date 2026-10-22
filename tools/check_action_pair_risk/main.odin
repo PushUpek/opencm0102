@@ -1,0 +1,69 @@
+package main
+import "core:os"
+import "core:fmt"
+import g "../../src/sim/geometry"
+import rec "../../src/sim/records"
+import n "../../src/sim/numeric"
+import r "../../src/sim/random"
+u32le :: proc(b:[]u8)->u32{return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])<<24}
+state :: proc(b:[]u8)->r.State{return {crt=u32le(b),index=int(u32le(b[4:])),bias=u32le(b[8:])}}
+fail :: proc(k:int,s:string){fmt.eprintf("action-pair-risk mismatch case=%d %s\n",k,s);os.exit(3)}
+recovery :: proc(p,current,scratch:[]u8)->rec.Recovery_Refresh_Input {
+ out:rec.Recovery_Refresh_Input
+ out.record_present=true;out.record_count=8;out.info34=i8(i32(u32le(p[8:])));out.id=i32(u32le(p[12:]));out.info_present=u32le(p[16:])!=0;out.index_limit=i32(u32le(p[20:]));out.club24=u32le(p[24:])!=0;out.club39=u32le(p[28:])!=0
+ copy(out.row[:],p[32:63]);copy(out.current[:],current[:8]);copy(out.date_scratch[:],scratch[:8]);return out
+}
+check_draw :: proc(k:int,d:r.Draw_Record,p:[]u8){
+ if d.site!=u32le(p)||d.depth!=u32le(p[4:])||d.bound!=i32(u32le(p[8:]))||d.result!=i32(u32le(p[12:]))||d.before!=state(p[16:])||d.after!=state(p[28:]) {fail(k,"ordered RNG")}
+}
+check_locals :: proc(k:int,severity,kind:[2]i8,factors:[2]u32,b:[]u8){
+ for side in 0..<2 {
+  if i32(severity[side])!=i32(u32le(b[side*4:]))||i32(kind[side])!=i32(u32le(b[8+side*4:]))||factors[side]!=u32le(b[16+side*4:]) {fmt.eprintf("side=%d expected factor=%08x actual=%08x\n",side,u32le(b[16+side*4:]),factors[side]);fail(k,"locals/risk")}
+ }
+}
+main :: proc(){
+ if len(os.args)!=3 {os.exit(1)}
+ raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil {os.exit(2)};defer delete(raw)
+ base::16+3328;row_size::896
+ if len(raw)!=base+24576*row_size||u32le(raw)!=0x31524b50||u32le(raw[4:])!=24576||u32le(raw[8:])!=row_size||u32le(raw[12:])!=3328 {os.exit(2)}
+ tb,te:=os.read_entire_file(os.args[2],context.allocator);if te!=nil||len(tb)!=51000*4 {os.exit(2)};defer delete(tb)
+ table:[51000]i32;for &v,i in table {v=i32(u32le(tb[i*4:]))}
+ total,updates0,updates1,cross_branch_witnesses:=0,0,0,0
+ for k in 0..<24576 {
+  b:=raw[base+k*row_size:];if u32le(b)!=u32(k)||u32le(b[8:])>3 {fail(k,"id/link")}
+  p0,p1:=b[12:106],b[106:200]
+  injury_rows:[9][48]u8;for &v,i in injury_rows {v[0]=b[248+i]}
+  input:g.Action_Pair_Risk_Input;input.link=g.Action_Risk_Link(u32le(b[8:]));input.first={random=state(b[200:]),precision=n.Precision(u32le(b[4:])),field4d=u32le(p0),info2d=i8(i32(u32le(p0[4:]))),recovery=recovery(p0,b[224:],b[232:]),injury_rows=injury_rows[:],injury_classes=raw[16:base]}
+  input.second_field4d=u32le(p1);input.second_info2d=i8(i32(u32le(p1[4:])));input.second_recovery=recovery(p1,b[224:],b[232:])
+  out,ok:=g.action_pair_risk(input,table[:]);if !ok {fail(k,"domain")}
+  if out.random!=state(b[212:])||out.first.random!=state(b[281:]) {fail(k,"final/seam RNG")}
+  check_locals(k,out.first.severity,out.first.injury_kind,out.first.factor_bits,b[257:]);check_locals(k,out.severity,out.injury_kind,out.factor_bits,b[332:])
+  for v,i in out.first.recovery.row {if v!=b[301+i]||v!=p0[63+i] {fail(k,"first row seam/final")}}
+  for v,i in out.second_recovery.row {if v!=p1[63+i] {fail(k,"second/shared row")}}
+  for v,i in out.first.recovery.date_scratch {if v!=b[293+i] {fail(k,"first scratch")}}
+  for v,i in out.second_recovery.date_scratch {if v!=b[240+i] {fail(k,"final shared scratch")}}
+  tokens:=[2]u32{out.first.lookup_token,out.second_lookup_token};hints:=[2]u32{u32(out.first.hint),u32(out.second_hint)};lookups:=[2]u32{out.first.lookup_calls,out.second_lookup_calls};classes:=[2]u32{out.first.class_calls,out.second_class_calls};hint_calls:=[2]u32{out.first.hint_calls,out.second_hint_calls};copies:=[2]u32{u32(out.first.recovery.updated),u32(out.second_recovery.updated)};elapsed:=[2]i32{out.first.recovery.elapsed,out.second_recovery.elapsed}
+  for side in 0..<2 {
+   if tokens[side]!=u32le(b[356+side*4:])||hints[side]!=u32le(b[364+side*4:])||lookups[side]!=u32le(b[372+side*4:])||classes[side]!=u32le(b[380+side*4:])||hint_calls[side]!=u32le(b[388+side*4:])||copies[side]!=u32le(b[396+side*4:])||elapsed[side]!=i32(u32le(b[404+side*4:])) {fail(k,"helper/token/hint/update metadata")}
+  }
+  count:=out.first.prefix.draw_count+u32(out.first.injury_draw_called)+u32(out.second_injury_draw_called);if count!=u32le(b[412:]) {fail(k,"draw count")}
+  j:=0;for j<int(out.first.prefix.draw_count) {check_draw(k,out.first.prefix.draws[j],b[416+j*40:]);j+=1}
+  if out.first.injury_draw_called {check_draw(k,out.first.injury_draw,b[416+j*40:]);j+=1}
+  if out.second_injury_draw_called {check_draw(k,out.second_injury_draw,b[416+j*40:]);j+=1}
+  for byte in b[416+j*40:row_size] {if byte!=0 {fail(k,"unused trace")}}
+  if input.link==.Distinct||input.link==.Shared_Metadata {
+   naive,valid:=n.action_first_injury_risk(input.second_field4d,input.second_info2d,out.second_lookup_token!=0,out.second_hint,input.first.precision)
+   if valid&&naive!=out.factor_bits[1] {cross_branch_witnesses+=1}
+  }
+  if input.link==.Same_Player {
+   bad:=input;bad.second_field4d=0x7fc12345;bad.second_info2d= -128;bad.second_recovery.record_present=false
+   same,accepted:=g.action_pair_risk(bad,table[:]);if !accepted||same.random!=out.random||same.factor_bits!=out.factor_bits||same.severity!=out.severity||same.second_recovery.row!=out.second_recovery.row {fail(k,"same-player identity ignored")}
+  }
+  if input.link==.Distinct&&out.second_recovery.updated {
+   bad:=input;bad.second_recovery.club39=true;_,accepted:=g.action_pair_risk(bad,table[:]);if accepted {fail(k,"second cold club accepted")}
+  }
+  total+=int(count);updates0+=int(copies[0]);updates1+=int(copies[1])
+ }
+ if cross_branch_witnesses==0 {fail(0,"no cross-player branch witnesses")}
+ fmt.printf("cases=24576 updates_first=%d updates_second=%d cross_branch_witnesses=%d RNG=%d mismatches=0\n",updates0,updates1,cross_branch_witnesses,total)
+}

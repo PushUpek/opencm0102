@@ -1,0 +1,18 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "entry": "006D01FC",
+  "original_instructions": 574,
+  "absolute_relocations": 353,
+  "real_helpers": [
+    "006D0980",
+    "0062BE00",
+    "007160E0",
+    "0090CFC0",
+    "00945640"
+  ],
+  "limitations": [
+    "Complete post-risk loop; prefix/risk locals supplied as input.",
+    "Successful allocations/private CRT heap mode zero; seeded four-node lists contain ID111, ID222 may append.",
+    "No full 006CFE10 prefix, caller action/epilogue or live."
+  ]
+}
