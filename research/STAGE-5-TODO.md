@@ -299,7 +299,25 @@ rzadkiej gałęzi live nie daje trafień. Brak trafień pozostawia lukę otwart�
     oryginalne helpery/powrót, identyczne powtórzenie, 96 mutacji wykrytych.
     Nowy audyt skorygował katalog 81→82 par i wcześniejszy oracle ponowiono.
     [Kontrakt i korekta](functions/club-manager-resolver.md).
-  - [ ] Ciągłe gate → przygotowanie wiadomości dla trasy 0.
+  - [x] Ciągłe gate → przygotowanie wiadomości dla trasy 0:
+    4096 / 0 różnic, 2048 wiadomości / 2048 odrzuceń, w tym 512
+    odrzuconych typów reakcyjnych bez RNG. Oryginalne gate/helpery/powrót,
+    identyczne powtórzenie, 32 mutacje wykryte. Dispatcher nadal obserwatorem,
+    bez zapisu do kolejki. [Zakres](functions/notify-gated-message.md).
+  - [x] Złożenie gate/wiadomości z przodkami bez menedżera: 4096 / 0
+    różnic, długości 1..4 i oba kierunki slotów; 2048 wiadomości / 2048
+    odrzuceń, 46 mutacji wykrytych. Oryginalna polityka/parent lookup,
+    dispatcher obserwatorem. [Zakres](functions/notify-parent-message.md).
+  - [x] Gate przez przodków z menedżerami → resolver → odczyt flagi
+    → wiadomość: 8192 / 0 różnic, 5104 wiadomości / 3088 odrzuceń,
+    oba helpery polityki i dwa tokeny odbiorców, 224 mutacje wykryte.
+    Oryginalne helpery i obserwowany argument odczytu; bez kolejki.
+    [Zakres](functions/notify-manager-message.md).
+  - [x] Gate/wiadomość z udanym alternate lookup i mutacjami flag:
+    1312 / 0 różnic, 82 pary × 16 profili, 1230 wiadomości / 82 odrzucenia,
+    246 zmian flagi źródła i 82 rodzica; 320 mutacji wykrytych. Oryginalne
+    helpery/odczyt, dispatcher obserwatorem.
+    [Zakres](functions/notify-alternate-message.md).
   - [ ] 00786090 → 007861E0 → 00785D40: rzeczywisty zapis wiadomości
     dla trasy wygaśnięcia 0; złożenie z 00630EE0 i wygaśnięciem/historią.
   - [ ] Kategoria zdarzenia 12 w 00630EE0: RNG/reakcje dla typów 77..81.

@@ -2,6 +2,76 @@
 
 Aktualizacja: 2026-10-22. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## Punkt 10 — alternate odbiorcy i mutacje flag w ciągłej wiadomości — 2026-10-22
+
+- [x] Gotowy port `records.notify_manager_message` przeszedł bez zmian
+  nowy ciągły oracle: gate/polityka → resolver/alternate/parent → prawdziwy
+  odczyt flagi → konstruktor/settery → granica dispatchera.
+- [x] 1312 / 0 różnic, wszystkie 82 pary × 16 profili: 1230 wiadomości,
+  82 odrzucenia, tokeny 1/2 w 1065/165 przypadkach. Flaga źródła zmieniona
+  246 razy, rodzica 82 razy; pierwszeństwo wcześniejszej pary i parent fallback
+  sprawdzone. Powtórzenie identyczne, 320 mutacji wykrytych.
+- [x] Wszystkie cztery flagi, odczyty/argument odbiorcy i 222 bajty wiadomości
+  zgodne; pozostałe dane źródłowe oraz ABI/x87/SEH zachowane.
+- [ ] Następne: rzeczywista kolejka 00786090 → 007861E0 → 00785D40;
+  przyjęta kategoria 12 i pełne wygaśnięcie/refresh/live pozostają otwarte.
+
+Walidacja zestawu przed commitem: pięć świeżych oracle, łącznie 21 792
+przypadki / 0 różnic i 663 wykryte mutacje; trzy pakiety Odin przechodzą
+`check -no-entry-point`. Zweryfikowano hashe 44 źródeł i pięciu korpusów.
+
+[Kontrakt i odtwarzanie](functions/notify-alternate-message.md),
+[wynik](experiments/notify-alternate-message-result.json).
+
+## Punkt 10 — gate z menedżerami przodków i resolverem — 2026-10-22
+
+- [x] `records.notify_manager_message`: ciągłe 00630EE0 → gate/polityka
+  z 005FD480/005FD6B0 → resolver przez przodków → prawdziwy odczyt flagi
+  → przygotowanie wiadomości. Obserwowany argument menedżera, bez stubu
+  wyniku polityki/resolvera/odczytu; dispatcher pozostaje przechwyceniem.
+- [x] 8192 / 0 różnic: 5104 wiadomości, 3088 odrzuceń; tokeny odbiorcy
+  1/2 w 2550/2554 przypadkach. Powtórzenie identyczne, 224 mutacje wykryte,
+  cztery flagi klubowe i 222 bajty wiadomości zgodne; ABI/x87/SEH oraz dane
+  źródłowe zachowane. Status words bypassowane przez rzeczywiste flag=1;
+  zachowana tożsamość wybranego menedżera przy kolejnych przodkach.
+- [ ] Udany alternate lookup z mutacją flag, rzeczywista kolejka,
+  przyjęta kategoria 12 oraz pełne wygaśnięcie/refresh/live pozostają otwarte.
+
+[Kontrakt i odtwarzanie](functions/notify-manager-message.md),
+[wynik](experiments/notify-manager-message-result.json).
+
+## Punkt 10 — gate/wiadomość przez przodków bez menedżera — 2026-10-22
+
+- [x] `records.notify_parent_message`: oryginalne gate i polityka z parent
+  lookup, łańcuchy długości 1..4 w obu kierunkach slotów. Uprawniony menedżer
+  źródła daje zgodę przed przejściem; pozostałe profile odrzuca koniec łańcucha.
+- [x] 4096 / 0 różnic: 2048 wiadomości, 2048 odrzuceń, w tym 512 typów 77
+  bez RNG. Powtórzenie identyczne, 46 mutacji wykrytych, 222 bajty wiadomości
+  i argumenty zgodne; ABI/x87/SEH oraz dane źródłowe zachowane.
+- [ ] Przodkowie z menedżerami i ciągły resolver po zgodzie pozostają otwarte.
+  Dispatcher nadal tylko przechwytuje wiadomość; bez rzeczywistej kolejki.
+
+[Kontrakt i odtwarzanie](functions/notify-parent-message.md),
+[wynik](experiments/notify-parent-message-result.json).
+
+## Punkt 10 — ciągłe gate i wiadomość dla trasy 0 — 2026-10-22
+
+- [x] `records.notify_gated_message`: realne 00630EE0 → 007875E0
+  → polityka/resolver/read → konstruktor/data/settery. Payload współdzielony
+  z poprzednim portem, zachowana kolejność odrzucania i ignorowanych pól.
+- [x] 4096 / 0 różnic, 2048 wiadomości / 2048 odrzuceń, w tym 512
+  odrzuceń kategorii 12 bez RNG. Trasa low-byte=0, bezpośredni gate;
+  argumenty przekazania i 222 zainicjalizowane bajty zgodne.
+- [x] Powtórzenie identyczne, 32 mutacje wykryte; ABI/x87/SEH oraz
+  source/club/nation/names/manager table zachowane. Regresja poprzedniej
+  wymuszonej trasy po refaktorze: 4096 / 0 różnic i 41 mutacji wykrytych.
+- [ ] Dispatcher jest granicą przechwycenia: niczego nie dopisano do
+  kolejki. Gate przez rodziców, realna kolejka, przyjęta kategoria 12 oraz
+  całe wygaśnięcie/zimne odświeżanie/live pozostają otwarte.
+
+[Kontrakt i odtwarzanie](functions/notify-gated-message.md),
+[wynik](experiments/notify-gated-message-result.json).
+
 ## Punkt 10 — pełny bounded resolver i korekta katalogu — 2026-10-22
 
 - [x] `records.club_manager_resolve`: ciągłe 0053CA90 → 00540A50 /

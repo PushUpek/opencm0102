@@ -1,0 +1,153 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 4096,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "counts": {
+    "produced_0": 2048,
+    "scenario_0": 512,
+    "rejected_reaction_type": 512,
+    "scenario_1": 512,
+    "scenario_2": 512,
+    "produced_1": 2048,
+    "scenario_3": 512,
+    "scenario_4": 512,
+    "scenario_5": 512,
+    "scenario_6": 512,
+    "scenario_7": 512
+  },
+  "audit": {
+    "message": {
+      "instructions": {
+        "00630ee0": 521,
+        "0077bbe0": 40,
+        "00785790": 40,
+        "0054a110": 5,
+        "00417c10": 16
+      },
+      "independent_decoder_matches": true,
+      "relocations": 17,
+      "category_bytes_checked": 128,
+      "native_types": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        127
+      ],
+      "boundary_observer": "00786090; six stack args checked; RET24, no queue effects",
+      "initialized_message_bytes": 222,
+      "excluded_uninitialized_tail_bytes": 2
+    },
+    "gate": {
+      "independent_decoder_matches": true,
+      "instructions": {
+        "00600a50": 164,
+        "005409b0": 44,
+        "0053b3d0": 81,
+        "005fe040": 73,
+        "0053b900": 45
+      },
+      "relocations": 58,
+      "reached_helpers": [
+        "00600A50",
+        "0053B900",
+        "005409B0",
+        "0053CA90",
+        "005FD210"
+      ],
+      "excluded_entrypoints_fatal": [
+        "0053B3D0",
+        "00540A50",
+        "005FD480",
+        "005FD6B0",
+        "diagnostics"
+      ],
+      "gate_instructions": {
+        "007875e0": 27,
+        "0053ca90": 68,
+        "005fd210": 59
+      },
+      "additional_relocations": 18
+    }
+  },
+  "checker_output": "cases=4096 continuous gate/message mismatches=0",
+  "mutations_detected": {
+    "0_capture": true,
+    "0_parameter": true,
+    "0_date": true,
+    "0_tail": true,
+    "1_capture": true,
+    "1_parameter": true,
+    "1_date": true,
+    "1_tail": true,
+    "2_capture": true,
+    "2_parameter": true,
+    "2_date": true,
+    "2_tail": true,
+    "3_capture": true,
+    "3_parameter": true,
+    "3_date": true,
+    "3_tail": true,
+    "4_capture": true,
+    "4_parameter": true,
+    "4_date": true,
+    "4_tail": true,
+    "5_capture": true,
+    "5_parameter": true,
+    "5_date": true,
+    "5_tail": true,
+    "6_capture": true,
+    "6_parameter": true,
+    "6_date": true,
+    "6_tail": true,
+    "7_capture": true,
+    "7_parameter": true,
+    "7_date": true,
+    "7_tail": true
+  },
+  "real_original_gate_resolver_constructor_setters": true,
+  "dispatcher_arguments_checked": true,
+  "native_ESP_nonvolatile_CW_TOP_SEH_preserved": true,
+  "source_and_manager_fixture_unchanged": true,
+  "corpus_sha256": "ddf99ab3820789727e48f385beee94a7cbf175ea6884de53202dc68e91f5e07b",
+  "sources_sha256": {
+    "src/sim/records/notify_gated_message.odin": "b320326649273d1bdd1c081ead3731f35c28f793e72a047f15bd9fb4e9b23fcd",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090",
+    "src/sim/records/notify_gate.odin": "0919ff9d1657d8e37751355a35d6a1e927943bf1fce2f065b49ad9e9a66c0ce0",
+    "src/sim/records/club_date_selector.odin": "b32372581b55094542e2ffa48de9587d40e84e16eedc5b415a8500332d779a3f",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_notify_gated_message/main.odin": "6a50f199499f7da6bea2b50deee69fe1e6628200f15273277514630ec20fd806",
+    "tools/penalty_oracle/notify_gated_message.c": "eb5597a02bffcbc930dbe3bc00206607c37fc9508e0b22d03662fc15cccb621f",
+    "tools/penalty_oracle/notify_message_relocations.inc": "49aae2803c33c5a894c997b226d109920d95ec2f8bb14a3d13b9de3192d108ab",
+    "tools/penalty_oracle/notify_message_types.inc": "b40b5b31321ffd4e6d6f18d942a90d61c0ad6184ec9e63f8f23b14495db9016d",
+    "tools/penalty_oracle/notify_gate_relocations.inc": "af26ca125099001420498fd4fff9f33a1a442431f3fe609d5fb7ebd928f331a4",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/run_notify_gated_message.py": "e1eadb9bbc2cc26d693d6aa5fb9ea7a9b4276e6c5a73781a52272352ba08c83a",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "tools/penalty_oracle/run_notify_gate.py": "fbc9a2c6a86f99ed13c1a0a5fd17ccc4788884898f9ec759369789041e1193ce",
+    "tools/penalty_oracle/run_club_notify.py": "fb2f5ad2add1d0760caa698d70944a60af016c35a8ce81b9b682203dfca98328",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/notify-message-static.json": "3c5e298d960c143b80009d7ab5df63e0dffb95885cec375aae52ae86ac297d04",
+    "research/functions/notify-gate-static.json": "749ff2305d30f105745e531e9f17ccb58fe6facc880a0874e77991048e8fba87",
+    "research/functions/club-notify-static.json": "86cd8c4ae50d60754e0008958264b58597cbce4a9883ea8f54cba9646d7f5658"
+  },
+  "limitations": [
+    "Present source, route low byte zero, direct-root gate/resolver domain, 16 admitted nonreaction event types.",
+    "Rejected gate ignores reaction type77; admitted category12 remains excluded.",
+    "00786090 dispatcher is replaced by capture boundary; no message is enqueued.",
+    "Parent gate/resolver composition, actual route0 queue, full expiry/cold refresh/live remain open."
+  ]
+}

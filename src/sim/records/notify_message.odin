@@ -11,8 +11,14 @@ notify_event_categories :: [128]u8{0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3
 // Preparation only: forced low-byte route !=0 bypasses the recipient gate.
 // The queue dispatcher and event-category-12 reactions are outside this API.
 notify_message_prepare :: proc(input:Notify_Message_Input)->(message:[222]u8,ok:bool){
+ if u8(input.route)==0 {return message,false}
+ return notify_message_payload(input)
+}
+
+// Shared preparation after the caller has passed its route-specific gate.
+notify_message_payload :: proc(input:Notify_Message_Input)->(message:[222]u8,ok:bool){
  categories:=notify_event_categories
- if u8(input.route)==0||u8(input.kind)>=128||categories[u8(input.kind)]==12 {return message,false}
+ if u8(input.kind)>=128||categories[u8(input.kind)]==12 {return message,false}
  recovery_put32(message[:],2001)
  values:=[11]u32{u32(i32(i8(u8(input.first)))),u32(i32(i8(u8(input.kind)))),input.source_id,input.names[0],input.names[1],input.names[2],u32(i32(i16(input.source_word10))),u32(input.source_word12),u32(i32(i16(u16(input.extra)))),0xffff_ffff,0}
  for value,j in values {recovery_put32(message[5+j*4:],value)}
