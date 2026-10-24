@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-24T14:03:40.668073+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "mismatches": 0,
+  "RNG_calls": 152,
+  "cleanup": {
+    "event": "finished",
+    "hits": 368,
+    "restored": 13,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 RNG=152 mismatches=0",
+  "raw_second_argument_words": [
+    13,
+    108,
+    256,
+    4294967295
+  ],
+  "first_null_cases": 0,
+  "second_null_cases": 30,
+  "precisions": [
+    53
+  ],
+  "mutations_detected": 15,
+  "trace_sha256": "28aae1d9e4f8fbe62f7f7b8d78ac4e38a34c6c8e8d692013d0ca0ec6de80dc1f",
+  "corpus_sha256": "fecc058df9713235c0edd07e2ba9554a7732fa1045774063a37c296bb95b31a4",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_severity_live.py": "5b23c56a36986ed237f4a42febb1a63ae5470acdc952c3ed60a909e74e8bbfd6",
+    "tools/runtime_probe/trace_severity.c": "6375a8a0fb305b4f6a5ddd8a49858d628db1fb5292816f9de8a60fb8f78bd968",
+    "tools/runtime_probe/severity_live_capture.inc": "ee9e7bc8a8965432e0207e18f63a37e41553e5afc45693b9649c5a6011fd1fe3",
+    "tools/check_severity_live/main.odin": "e6590425eba08e8abb83c30dc42b5452da75aaa4d2f9db0ad7f835d22e70fd29",
+    "src/sim/geometry/action_severity.odin": "2ad523c37535df51779af1668cf4193ea3a1a6f6e48500965240d350ebde8673"
+  },
+  "limitations": [
+    "Real006CFE10 prefix only; no recovery/event effects or full match equivalence.",
+    "No additional rare branch coverage beyond the listed observed commands/precision."
+  ]
+}

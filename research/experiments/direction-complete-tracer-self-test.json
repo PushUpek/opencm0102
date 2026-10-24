@@ -1,0 +1,27 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 128,
+    "restored": 56,
+    "detached": true,
+    "error": 0,
+    "skipped_contexts": 0
+  },
+  "checker_output": [
+    "cases=32 suffix=29 phase_resets=0 RNG=32 mismatches=0",
+    ""
+  ],
+  "corpus_sha256": "4e2672a4c5b98537347777d264a39de4e091f4e2ba23a124242529556f6676e0",
+  "sources_sha256": {
+    "tools/runtime_probe/run_direction_complete_self_test.py": "d4528b0ff6a4ab9b5245ff22e8dcf46b4ba39f2be017256cb9e66392e385d155",
+    "tools/runtime_probe/prepare_direction_collector.py": "b14b0a0edef5984536dfd3729c0f3d37eeb87be483f69ecb1dd70d507f2140e5",
+    "tools/runtime_probe/direction_complete_live_capture.inc": "c9580a2c518cb516949d204a81859813e72045adca2e56d62120cd4659ce3c04",
+    "tools/penalty_oracle/action_direction_complete.c": "5932cc80a97740883f2ed618bd78cbadf25f3e549899b3f2647f08e7a730c925",
+    "tools/check_direction_complete_live/main.odin": "5a6444d562fad4b039c2a7a63461f6f9218d3bae3cc2c9ae4a525e361d1d274d",
+    "tools/penalty_oracle/action_direction_complete_relocations.inc": "7930dad70569ecc6364fa03e9a0ba8409bfb06d5250097f2ccd5c6c5055e18ec",
+    "src/sim/geometry/action_direction_complete.odin": "58ee5f2154005fd7694d6205f6b694b3123092c7408a8fbc2e85b9972f7f24df"
+  }
+}

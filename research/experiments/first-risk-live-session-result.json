@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-25T00:29:30.956215+02:00",
+  "scope": "first-player risk006CFE10 to006CFFBE only",
+  "cases": 32,
+  "mismatches": 0,
+  "RNG_calls": 151,
+  "mutations_detected": 33,
+  "post_process": {
+    "pid": 208,
+    "debugger_present": false,
+    "exit_code": 259,
+    "bytes": [
+      {
+        "address": 9487632,
+        "hex": "e984ad0300909090"
+      },
+      {
+        "address": 7142928,
+        "hex": "83ec18535556578b"
+      },
+      {
+        "address": 7143358,
+        "hex": "8b5c243485db0f84"
+      },
+      {
+        "address": 9490368,
+        "hex": "51568b74240c85f6"
+      },
+      {
+        "address": 7142970,
+        "hex": "50e880d123008ad8"
+      },
+      {
+        "address": 7142976,
+        "hex": "8ad883c40880fb32"
+      },
+      {
+        "address": 7142997,
+        "hex": "83c40485c074166a"
+      },
+      {
+        "address": 7143011,
+        "hex": "50e857d123008ad8"
+      },
+      {
+        "address": 7143017,
+        "hex": "8ad883c408885c24"
+      },
+      {
+        "address": 7143033,
+        "hex": "50e841d1230083c4"
+      },
+      {
+        "address": 7143039,
+        "hex": "83c4083c32884424"
+      },
+      {
+        "address": 7143057,
+        "hex": "83c40485c074146a"
+      },
+      {
+        "address": 7143071,
+        "hex": "50e81bd1230083c4"
+      },
+      {
+        "address": 7143077,
+        "hex": "83c408884424158b"
+      },
+      {
+        "address": 7143148,
+        "hex": "83c40485c07406d0"
+      },
+      {
+        "address": 7143111,
+        "hex": "85c0742e8a08c744"
+      },
+      {
+        "address": 7143287,
+        "hex": "84c074438b46698b"
+      },
+      {
+        "address": 7143306,
+        "hex": "0fbec8894c242cdb"
+      }
+    ]
+  },
+  "instruction_ranges_verified": 18,
+  "all_recorded_bytes_match_original_PE": true,
+  "gui_review": {
+    "match": "St.Pauli0-1ManchesterUnited, friendly",
+    "before": "paused at16minutes",
+    "after": "paused at30minutes",
+    "images_visually_reviewed": true
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "evidence_sha256": {
+    "build/trace-first-risk-live-20261025.jsonl": "a826b0149efc1e132141287bafd279721e313718d9cf2bc8a5201342fe0e1d4b",
+    "build/first-risk-live-20261025-process.json": "956890b14ff3c009174ee10bc39abf946cba794bdf7ed3086765e9cd8014f5da",
+    "build/direction-live-ready.png": "fc56d12eabf5ea2c469bc636c76ac09b24d787be609b792baef33b4ab404a766",
+    "build/direction-live-observing.png": "350db332c64eefe2b5840c107a8db9230f253fbcc266c6298d26157fb42a7db7",
+    "build/direction-live-paused.png": "9e3102887e9e99043958d0eb6d5df847cbb1978a7f7858fdbddcbf15ee2efbc6"
+  },
+  "replay_report_sha256": "919bd78a703082f130a7d70d8e4c5162beeea1929cc17b8ccdc24e0e3badfba0",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_first_risk_session.py": "80c88cc3ae4016d1aedb19dd5677581e9d5f1852695beda1cd86e45ed1f20b7f"
+  },
+  "limitations": [
+    "No full direction-helper, second-player risk, complete caller or full-match live equivalence.",
+    "No active injury/recovery transition in these32 cases; measured PC53 only.",
+    "GUI state visually reviewed by the agent; hashes preserve the reviewed images under ignored build/."
+  ]
+}

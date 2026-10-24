@@ -446,3 +446,69 @@ The842-byte rows include raw candidate/context,role word,conditional nested RNG,
 score and command. `audit_target_classify_live.py --pid PID --tid TID` accepts
 only a clean10/10 restoration and detach. This is classification,not full
 selector or final winner observation. See `research/functions/action-target-tail.md`.
+
+
+### Skutek po wyborze `006F56C0`
+
+`trace_selection_effect.c` obserwuje wejście i dwa wyjścia helpera w izolowanej
+kopii gry; zapisuje cały rekord gracza przed/po i stan PRNG. Trzy tymczasowe
+breakpointy są przywracane przed odłączeniem. Najpierw uruchom
+`python3 tools/runtime_probe/run_selection_effect_self_test.py`; analiza
+zakończonego śladu: `python3 tools/runtime_probe/audit_selection_effect_live.py`.
+Self-test nie jest pomiarem meczu. Wynik live i granice zakresu opisano w
+[kontrakcie](../../research/functions/action-selection-effect.md).
+
+
+### Prefiks `006CFE10..006CFEAC`
+
+`trace_severity.c` zapisuje surowe argumenty,PC,locals i uporządkowany PRNG.
+Przed użyciem w grze uruchom `python3 tools/runtime_probe/run_severity_self_test.py`.
+Audyt zakończonego pomiaru: `python3 tools/runtime_probe/audit_severity_live.py`.
+13 breakpointów jest przywracanych przed odłączeniem. Prefiks nie obejmuje
+późniejszych odczytów recovery ani zdarzeń; granice w
+[kontrakcie](../../research/functions/selector-severity.md).
+
+
+### Diagnostyka procesu po nieudanym pomiarze ryzyka
+
+`risk_process_state.c` otwiera wyłącznie prawa query/read. Sprawdza dokładną
+ścieżkę izolowanej kopii EXE, `CheckRemoteDebuggerPresent`, kod wyjścia
+oraz8 bajtów przy adresie wyjątku i17 miejscach kolektora. Nie podłącza
+kolejnego debuggera i nie wznawia/zatrzymuje procesu.
+
+```
+i686-w64-mingw32-gcc -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation tools/runtime_probe/risk_process_state.c -lpsapi -o build/risk_process_state.exe
+wine --bottle cm-analysis --no-update --no-gui build/risk_process_state.exe 208 > build/risk-process-state.json
+python3 tools/runtime_probe/audit_risk_process_state.py
+```
+
+PID208 opisuje konkretną obecną sesję;przed użyciem wybierz aktualny PID.
+Audyt odczytu porównuje kod z chronionym hashem PE i zapisuje raport
+`research/experiments/risk-process-state-result.json`.
+Obecność debuggera i przywrócone instrukcje nie oznaczają,że przyczyna
+wyjątku została naprawiona albo że gra reaguje na wejście.
+
+## Pełny kierunek006CFC60/006E9820
+
+`prepare_direction_collector.py` generuje kolektor na sprawdzonej pętli debuggera
+z `trace_first_risk.c`. Wejścia to surowe rekordy obu graczy, kontekst meczu,
+staff/sędzia/taktyka/klub, faza i PRNG. Żaden wynik helpera nie jest wejściem portu.
+RNG jest obserwowany tylko podczas aktywnego wywołania, z obsługą rekurencji.
+Format: magic314C4446, liczba rekordów, rozmiar133874; tabela51000×i32 osobno.
+
+```sh
+python3 -B tools/runtime_probe/run_direction_complete_self_test.py
+python3 -B tools/runtime_probe/prepare_direction_collector.py
+/opt/homebrew/bin/i686-w64-mingw32-gcc -O2 -Wall -Wextra -Werror \
+  -Wno-unused-function -Wno-misleading-indentation -Itools/runtime_probe \
+  -Wl,--disable-dynamicbase build/trace_direction_complete.c -lpsapi \
+  -o build/trace_direction_complete.exe
+# Uruchomienie w cm-analysis: trace_direction_complete.exe PID TID TRACE STOP
+# Gra musi być we właściwej butelce i zweryfikowanym runtime-game.
+python3 -B tools/runtime_probe/audit_direction_complete_live.py
+```
+
+Self-test używa osobnego procesu z oryginalnymi instrukcjami i wymaga jego
+normalnego zakończenia. Po live audyt sprawdza wszystkie56 zakresów instrukcji
+(8B każdy), brak debuggera, niezmienione EXE/zapisy i odtwarzalność wyników.
+Nie należy wnioskować o zgodności całego callera lub pełnego meczu.

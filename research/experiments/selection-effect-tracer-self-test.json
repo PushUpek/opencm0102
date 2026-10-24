@@ -1,0 +1,26 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 64,
+    "restored": 3,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": [
+    "cases=32 changed=29 RNG=0 mismatches=0",
+    ""
+  ],
+  "corpus_sha256": "58aacb6c9b82060e8b1508c25ac0b4cf89dacabf724d8b052e65d22604ea2859",
+  "sources_sha256": {
+    "tools/runtime_probe/run_selection_effect_self_test.py": "9b514d7f5716fbf5e2754d0ae27884d38428b3bcfd9a27d1dc84bd0e02a4127a",
+    "tools/runtime_probe/trace_selection_effect.c": "dda9af3867adf4e9c403ca02b03cafc7b0ba8e235178291efdd26367e1b504d5",
+    "tools/runtime_probe/selection_effect_live_capture.inc": "a548a8e43c8d7c2c9849d26b934ac7ee38f28294fb54da7e4c4e9dfeafc2ade6",
+    "tools/penalty_oracle/action_selection_effect.c": "22130180d856a484315f92428eee92fcbcd30dde1caef5874677f90de2d82e1f",
+    "tools/check_selection_effect_live/main.odin": "32add418f542c02e22d4695262081fec12d57a7dcc2cadf50a82366eb432be79",
+    "tools/penalty_oracle/action_selection_effect_relocations.inc": "abd6d3bb5612a35358f9c4ae8387d8d57d30d7e61755080404b22dea3c630019",
+    "src/sim/numeric/action_selection_effect.odin": "6f51bbda36aa08cc6a6b6fcd668b1c7cdc5beed38b78c0345836a02c0926f534"
+  }
+}

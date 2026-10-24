@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-24T17:07:45.412766+00:00",
+  "completed_points": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "open_points": [],
+  "continuous": {
+    "cases": 416,
+    "mismatches": 0,
+    "RNG_events": 42208,
+    "mutations_detected": 147,
+    "recovery_counts": {
+      "first_calls": 120,
+      "second_calls": 54,
+      "first_rows_changed": 30,
+      "second_rows_changed": 21,
+      "first_hint_enabled_inputs": 30,
+      "second_hint_enabled_inputs": 21
+    },
+    "baseline_observed_identical": true,
+    "repeat_identical": true
+  },
+  "self_test": {
+    "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "cases": 32,
+    "normal_child_exit": true,
+    "cleanup": {
+      "event": "finished",
+      "hits": 516,
+      "restored": 17,
+      "detached": true,
+      "error": 0,
+      "skipped_contexts": 0
+    },
+    "checker_output": [
+      "cases=32 updates=32 active=0 hints=30 RNG=179 mismatches=0",
+      ""
+    ],
+    "corpus_sha256": "0d27a417f2857d60b65cbd71a768ee374c9f5d397024727f835f66c47432d163",
+    "sources_sha256": {
+      "tools/runtime_probe/run_first_risk_self_test.py": "fafd8165faffc24fda1c50f641e844d323a1960b8c29b16836a6b22f1a3f649c",
+      "tools/runtime_probe/trace_first_risk.c": "dfa11c412bba61fa2484f02c2b17ba09cbd0cb0def05be609a1c89bc2759acf5",
+      "tools/runtime_probe/first_risk_live_capture.inc": "bdd2caed723e2ec8f231fb5fc720cbe800ca3e604f7ac15fe8cbb6f306702573",
+      "tools/penalty_oracle/action_first_risk.c": "c68fae4e27af66cc3616c90e6d395de1b9a521467fde43edf23f64c2bbbea41d",
+      "tools/check_first_risk_live/main.odin": "7da5c3d306ded3e4af6a67005db42f04a6abf222f4e503d70d71c2dabe3d6d15",
+      "tools/penalty_oracle/action_risk_relocations.inc": "3987ee9d71e55d5dfc46fd0263c02c7e91bfca48b3d081e672ca222c5cd27887",
+      "src/sim/geometry/action_first_risk.odin": "49c4002b4cdd21ed32f5d326a86a4dc20e256bb9646a69eb372f0e2e8c4ab56d"
+    }
+  },
+  "live": {
+    "status": "incomplete",
+    "accepted_cases": 0,
+    "trace": [
+      {
+        "event": "armed"
+      },
+      {
+        "event": "exception",
+        "code": 3221225477,
+        "address": 9487632,
+        "first_chance": 1,
+        "thread": 212,
+        "pending": -1
+      },
+      {
+        "event": "finished",
+        "hits": 0,
+        "restored": 17,
+        "detached": true,
+        "error": 0,
+        "skipped_contexts": 0
+      }
+    ],
+    "trace_sha256": "ce993ceef7869d4c055a6ba0d47a8f732ce2a32ed5522cb881e92ccea046d831",
+    "exception_address_hex": "0090C510",
+    "retry_attach_error": 5,
+    "automatic_debugger_observed": "winedbg --auto 208 176",
+    "causality": "Not established. Existing automatic debugger observed; successful cleanup does not prove live game responsiveness.",
+    "game_screen": "16 minutes, St. Pauli 0-1 Manchester United, Resume Match; unchanged after input"
+  },
+  "regressions": {
+    "action_first_risk": 24576,
+    "action_pair_risk": 24576,
+    "action_target_tail": 24576,
+    "action_target_iterator": 4096,
+    "action_selection_effect": 49152,
+    "mismatches": 0,
+    "odin_packages_checked": [
+      "src/sim/geometry",
+      "src/sim/records",
+      "src/sim/numeric"
+    ]
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "limits": [
+    "Constructed continuous kind16 entries only, not a live whole selector or full match.",
+    "Warm recovery and bounded cold clubless/no-active-injury refresh. Cold club or valid active injury remains outside port domain.",
+    "Stops at006D00DB; epilogue used for controlled harness unwind. Later event branches and normal caller continuation are not established."
+  ],
+  "follow_up_date": "2026-10-25",
+  "live_follow_up": {
+    "report": "first-risk-live-result.json",
+    "session_report": "first-risk-live-session-result.json",
+    "cases": 32,
+    "RNG": 151,
+    "mismatches": 0,
+    "mutations": 33,
+    "scope": "first-player risk only; PC53; no active recovery"
+  }
+}

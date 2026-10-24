@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-24T19:16:01.854669+00:00",
+  "completed_items": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partial_items": [
+    2
+  ],
+  "all_ten_complete": false,
+  "direction_prefix_end": "006E996E",
+  "full_direction_port_complete": false,
+  "cases": 49574,
+  "RNG_events": 75105,
+  "mismatches": 0,
+  "mutations_detected": 437,
+  "continuous_helpers": {
+    "direction": 57,
+    "role_reads": 60
+  },
+  "continuous_post": {
+    "entries": 126,
+    "returns": 36,
+    "stores": 36,
+    "boundaries": {
+      "007100CE": 15,
+      "0070F85B": 57,
+      "0071024E": 18
+    }
+  },
+  "controlled_branches": {
+    "boundary_00000000": 3930,
+    "alias_cases": 1788,
+    "direction_calls": 14400,
+    "active_direction_contexts": 7209,
+    "role_reads": 12837,
+    "argument_zero": 12291,
+    "mode_nonzero": 12264,
+    "boundary_0070F85B": 6225,
+    "role_decrement_59": 357,
+    "role_decrement_70": 11991,
+    "RNG5_nonzero": 5259,
+    "boundary_0071024E": 978,
+    "boundary_0071019A": 1029,
+    "boundary_007100CE": 4875,
+    "boundary_006E996E": 7197,
+    "RNG5_zero": 1296,
+    "boundary_0070F8B8": 228,
+    "boundary_0070EEE4": 114
+  },
+  "unchanged_artifacts": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "sources_sha256": {
+    "research/experiments/action-direction-prefix-result.json": "2d6016be3a8455ba16ca2c90bff7126d689c90ed3f9d2cdc51d8eddda4684013",
+    "research/experiments/action-post-helpers-result.json": "85610eeede438ebfcb4441f963bdf2b5210ae45199182b842c18b8b27a1f00fc",
+    "research/experiments/decision-execution-post-helpers-result.json": "b8fe61b6c9f32a51415dec579859de164dc9f8f60ebd9869a9e79064ed3d6d34",
+    "research/experiments/decision-execution-post-helpers-acquisition.json": "5f0b7d46daae3ffa213f1551e7310cd25223e6914a05cdf2edcb95cc235d2fbb",
+    "research/functions/decision-post-helpers-static.json": "b75cca098f8347d829d2330c57dd2b18d9311ee73a7f0a9e5242591d5ef2e618",
+    "research/functions/decision-post-helpers.md": "e0b1c881fda845ffcdfe03ab7a4e3b4448db8215495d01896a4836f6b89b9d5a",
+    "tools/penalty_oracle/audit_decision_post_helpers.py": "e8f9cb4708d84e9bccfe74c225f620a9e09d29ae347828856e152edbf2d9f496",
+    "tools/penalty_oracle/summarize_decision_post_helpers.py": "44c4ab3b942994778c26e7b09260f06788cb1bf26ebe31b6f1451e70a79b8d6f"
+  },
+  "regressions_verified_this_series": {
+    "post-route": "422 cases /43419 RNG /0 differences",
+    "risk-loop": "24576 cases /180642 total RNG /0 differences",
+    "loop-events": "12288 cases /48120 RNG /0 differences",
+    "low-event": "24576 cases /163518 total RNG /0 differences",
+    "odin_check": [
+      "geometry",
+      "numeric",
+      "random",
+      "records"
+    ]
+  },
+  "limitations": [
+    "Full006E9820 beyond006E996E is not implemented; TODO item2 remains partial.",
+    "Continuous direction calls have null context; active prefix contexts are validated in separate controlled corpora.",
+    "No execution beyond caller command-switch/commentary boundaries, dispatcher cleanup, or live/full-match proof."
+  ]
+}

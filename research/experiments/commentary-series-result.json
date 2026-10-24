@@ -1,0 +1,23 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 472780,
+  "RNG": 918852,
+  "mutations_detected": 285,
+  "reports_sha256": {
+    "research/experiments/commentary-filter-result.json": "82ab1ba7a42a5fb1adf52be3a623c2d1ede316b07cde88a2ba9a08012d827bdf",
+    "research/experiments/commentary-weather-result.json": "fff024532ba4e31cd12e04e3afd3f9acc1f5184996a3a1435b88d3e0159925e7",
+    "research/experiments/commentary-replay-result.json": "2fbd297479895672e462fae74a9fc2e7975e3a424765d7f5359d2861e94752c2",
+    "research/experiments/commentary-run-result.json": "e39f7009ec9500c92e3c6c8b92b897bd2bbc146c0eccfef8ebe81086f924f0c6",
+    "research/experiments/action-direction-rare-result.json": "cd7d18e3eb4b2b8db5284c1779e7c926187dbe199b8f3149fe3b4afe85feb48a",
+    "research/experiments/action-assign-carrier-result.json": "03b1e7010e996e968bd90e4d0338c4e9c3e90654924be6ed47b456782e82f90c",
+    "research/experiments/action-direction-apply-result.json": "422a8ca5e01525570f0891786a4eb2705cb07549d67cd7fa7e100a01e8b0c22e",
+    "research/experiments/action-begin-phase-result.json": "75ae276cc295329bdbbda36adf6013d42c05a9b42c7a2c722333d5fce159c30e",
+    "research/experiments/decision-execution-commentary-result.json": "1b56b03137694a28bba916c0de6d739b46cf085531b6701921e5796417ba2a45",
+    "research/experiments/decision-execution-cleanup-result.json": "81f42560303231caff2b7866188e40d5bb5a080f048a3c914ec2fd6d903c37ea"
+  },
+  "limitations": [
+    "Commentary2153 remains bounded before actor/date helper717470.",
+    "Synthetic valid normalized input domains; no full match or complete caller equivalence.",
+    "Cleanup continues only actual action-return/source198-store paths; other paths remain explicit boundaries."
+  ]
+}

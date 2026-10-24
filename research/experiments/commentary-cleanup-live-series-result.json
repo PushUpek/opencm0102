@@ -1,0 +1,62 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "status": "ten points completed in stated finite-input domains and explicit boundaries",
+  "points": {
+    "1": "complete_in_stated_domain",
+    "2": "complete_in_stated_domain",
+    "3": "complete_in_stated_domain",
+    "4": "complete_in_stated_domain",
+    "5": "complete_in_stated_domain",
+    "6": "complete_in_stated_domain",
+    "7": "complete_in_stated_domain",
+    "8": "complete_in_stated_domain",
+    "9": "complete_in_stated_domain",
+    "10": "complete_in_stated_domain"
+  },
+  "native_comparisons": 472780,
+  "native_RNG": 918852,
+  "native_mutations_detected": 285,
+  "live_cases": 27,
+  "live_RNG": 92,
+  "live_mutations_detected": 46,
+  "self_test_cases": 32,
+  "self_test_RNG": 32,
+  "mismatches": 0,
+  "cleanup_cases": 12,
+  "owned_list_free_events": 24,
+  "nine_argument_cases": 147,
+  "reports_sha256": {
+    "research/experiments/commentary-filter-result.json": "82ab1ba7a42a5fb1adf52be3a623c2d1ede316b07cde88a2ba9a08012d827bdf",
+    "research/experiments/commentary-weather-result.json": "fff024532ba4e31cd12e04e3afd3f9acc1f5184996a3a1435b88d3e0159925e7",
+    "research/experiments/commentary-replay-result.json": "2fbd297479895672e462fae74a9fc2e7975e3a424765d7f5359d2861e94752c2",
+    "research/experiments/commentary-run-result.json": "e39f7009ec9500c92e3c6c8b92b897bd2bbc146c0eccfef8ebe81086f924f0c6",
+    "research/experiments/action-direction-rare-result.json": "cd7d18e3eb4b2b8db5284c1779e7c926187dbe199b8f3149fe3b4afe85feb48a",
+    "research/experiments/action-assign-carrier-result.json": "03b1e7010e996e968bd90e4d0338c4e9c3e90654924be6ed47b456782e82f90c",
+    "research/experiments/action-direction-apply-result.json": "422a8ca5e01525570f0891786a4eb2705cb07549d67cd7fa7e100a01e8b0c22e",
+    "research/experiments/action-begin-phase-result.json": "75ae276cc295329bdbbda36adf6013d42c05a9b42c7a2c722333d5fce159c30e",
+    "research/experiments/decision-execution-commentary-result.json": "1b56b03137694a28bba916c0de6d739b46cf085531b6701921e5796417ba2a45",
+    "research/experiments/decision-execution-cleanup-result.json": "81f42560303231caff2b7866188e40d5bb5a080f048a3c914ec2fd6d903c37ea",
+    "research/experiments/direction-complete-live-result.json": "9072d1b5b70ddca74759db37adb505d7512a8e744aa53aebe489e1ef9970420b",
+    "research/experiments/direction-complete-tracer-self-test.json": "ff15733a490b7a7611152e9209b5e808c59b211c6a538878f3dd3fd37b6bfaef"
+  },
+  "regressions": {
+    "geometry": "passed",
+    "numeric": "passed",
+    "random": "passed",
+    "records": "passed",
+    "check_commentary_queue": "cases=6144 RNG=4575 mismatches=0",
+    "check_dispatcher_cleanup": "cases=1536 actual_releases=12264 original_RET4_SEH=1536 mismatches=0"
+  },
+  "stage5_complete": false,
+  "full_caller_complete": false,
+  "full_match_validated": false,
+  "remaining": [
+    "Actor/date helper717470 for commentary2153;96 bounded cases in isolated commentary run.",
+    "Integrate subsequent separately ported helpers into the continuous caller beyond commentary CALLs.",
+    "Live phase reset and rare discipline paths absent from this capture.",
+    "Persistent multiple-decision sequence and full-match comparison remain open."
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/summarize_commentary_series.py": "605d0add012a6d9e1bc50c0ed128239f72cabea7acb8e7d436a3a8d44abaa452"
+  }
+}

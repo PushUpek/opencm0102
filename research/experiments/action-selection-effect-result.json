@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 49152,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "player_image_checked": true,
+  "CW_TOP_stack_checked": true,
+  "RNG_calls": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "precision_sensitive_triplets": 487,
+  "command_values": 7073,
+  "special_minus_one_cases": 7395,
+  "mutations_detected": 255,
+  "checker_output": "cases=49152 changed=45147 zero_results=7242 mismatches=0",
+  "corpus_sha256": "9dbda4e8989959d8c64abaf5b4e955eefe2d6c02eadc3df31ccf8c74b99b1fbe",
+  "sources_sha256": {
+    "src/sim/numeric/action_selection_effect.odin": "6f51bbda36aa08cc6a6b6fcd668b1c7cdc5beed38b78c0345836a02c0926f534",
+    "tools/penalty_oracle/action_selection_effect.c": "22130180d856a484315f92428eee92fcbcd30dde1caef5874677f90de2d82e1f",
+    "tools/penalty_oracle/action_selection_effect_relocations.inc": "abd6d3bb5612a35358f9c4ae8387d8d57d30d7e61755080404b22dea3c630019",
+    "tools/penalty_oracle/run_action_selection_effect.py": "f00db753cac8b5f9a344ccb89e81293e908177534bcd9d2f7e659b3366bdf6e9",
+    "tools/check_action_selection_effect/main.odin": "ce67b6af3a5b7e77ad48c06dbf5ca52baa7e04a9ca19a113d713e1dc49aa3ff6",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b"
+  },
+  "limitations": [
+    "Finite normal/zero numerical domain, absolute input <=32768; no NaN/infinity/subnormal exception semantics.",
+    "Isolated actual helper and full player image; not a full selector or live capture."
+  ]
+}

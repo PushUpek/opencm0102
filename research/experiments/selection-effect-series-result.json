@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-24",
+  "series": "multi-candidate kind16 and post-selection effect",
+  "completed_subtasks": 10,
+  "stage5_complete": false,
+  "game": {
+    "pid": 208,
+    "tid": 212,
+    "hwnd": 131166,
+    "match": "St. Pauli 0-0 Man Utd",
+    "minute": 8,
+    "paused": true,
+    "debugger_detached": true
+  },
+  "regressions": {
+    "action_target_tail": {
+      "cases": 24576,
+      "RNG": 148791,
+      "mismatches": 0
+    },
+    "action_target_iterator": {
+      "cases": 4096,
+      "visits": 11470,
+      "mismatches": 0
+    }
+  },
+  "odin_packages_checked": [
+    "geometry",
+    "numeric",
+    "records"
+  ],
+  "evidence_sha256": {
+    "research/experiments/action-selection-effect-result.json": "4890c474b489d50efd1ec5cfe96a37c46af9dc4ea1fae0986a23f8023894792f",
+    "research/experiments/decision-execution-effect-result.json": "69dc4c828230ee1fe32e66a56e0e5a4782fa281da93463b88d76a50309f0664c",
+    "research/experiments/decision-execution-cell-result.json": "c07f1d8b5274b521612dc2d7929ba78a0c36ece0f8abaac5f6ecf425ec0d314a",
+    "research/experiments/selection-effect-tracer-self-test.json": "589b6eb239c76b89165b9cc3efcd3c84a1ffa950b11e4293330600a7a9bca36b",
+    "research/experiments/selection-effect-live-result.json": "e0c01cdbfe31ea3e1728f3503e9d9ee126a37795c05d716d43140232ce7c03c9",
+    "build/selection-next-prematch.png": "5fd68b7f5f8107f3a5d06c3fa485cca0560ebdb32eb832c2a5f00ed9f9d73a23",
+    "build/selection-next-paused.png": "3482164f8eecaac5efc5cfcdd611f4b6d4a146f293c023bef5b8c269490b3ca0",
+    "build/trace-selection-effect-live.jsonl": "cd403bfbd0d7ff4f47b3c25ffc7f9c409a7f4162175609cdc31054529320c2fa",
+    "build/trace-selection-effect-live.jsonl.cases.bin": "3d5e1121d07fe387f115ed8ba8be00efc2ae0c283f923f5c0b2ed8d59c33509e",
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "limitations": [
+    "Normal finite helper domain and kind16 body only; other contexts and universal selector initialization open.",
+    "Live32 validates helper alone, not full selector/candidate order or a full match.",
+    "Downstream006CFE10 and remaining action not executed by continuous oracle.",
+    "Nonzero flags live, earlier crash cause and actual81 unchanged/open."
+  ]
+}

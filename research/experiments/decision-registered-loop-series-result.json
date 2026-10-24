@@ -1,0 +1,174 @@
+{
+  "date": "2026-10-24T17:47:07.109795+00:00",
+  "completed_points": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "previous_live_still_open": true,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "continuous": {
+    "cases": 422,
+    "mismatches": 0,
+    "RNG_events": 43326,
+    "normal_counts": {
+      "entries": 51,
+      "first_visited": 51,
+      "second_visited": 33,
+      "event_cases": 12,
+      "original_loop_returns": 51,
+      "sites": {
+        "006D055F": 12
+      },
+      "codes": {
+        "1": 12
+      }
+    },
+    "registered_counts": {
+      "events": 12,
+      "admitted": 6,
+      "setters": 0,
+      "registrations": 6,
+      "iterator_steps": 21,
+      "allocations": 6,
+      "heap_calls": 6,
+      "frees": 3804,
+      "rejected": 6
+    },
+    "low_counts": {
+      "normal_entries": 51,
+      "event_calls": 75,
+      "admitted": 27,
+      "rejected": 48,
+      "rejected_nan_d5": 27
+    },
+    "recovery_counts": {
+      "first_calls": 126,
+      "second_calls": 60,
+      "first_rows_changed": 30,
+      "second_rows_changed": 21,
+      "first_hint_enabled_inputs": 36,
+      "second_hint_enabled_inputs": 27
+    },
+    "baseline_observed_identical": true,
+    "repeat_identical": true
+  },
+  "targeted_registry_cases": {
+    "existing_update": 3,
+    "severity_capped_at_100": 3,
+    "source_clamped_at_one": 3,
+    "append": 3,
+    "rejected_nan": 6
+  },
+  "mutations_detected": 245,
+  "regressions": [
+    {
+      "command": [
+        "build/check_event_registration",
+        "build/event-registration-original.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=16384 allocations=13312 frees=157696 iterator_calls=49152 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_event_registered",
+        "build/action-event-registered-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=12288 registrations=9216 allocations=9984 frees=109056 RNG=22680 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_loop_events",
+        "build/action-loop-events-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=12288 events=12546 admitted=5316 allocations=2340 frees=112932 RNG=48120 both_visited=7065 double_calls=282 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_risk_loop",
+        "build/action-risk-loop-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "risk_RNG=130827 total_RNG=180642\ncases=24576 events=3267 admitted=2436 allocations=48 frees=221232 RNG=49815 both_visited=18234 double_calls=18 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_low_event",
+        "build/action-low-event-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=24576 full_returns=15360 event_entries=6873 risk_RNG=131979 event_RNG=31539 total_RNG=163518 cross_branch_witnesses=1027 mismatches=0\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/geometry",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/numeric",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/random",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/records",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "evidence_sha256": {
+    "research/experiments/decision-execution-registered-loop-result.json": "5d0c31fbc16dd3e752ef09f5aa9d7511001b03d44c6c25c34b0ff0fba55f91ac",
+    "research/experiments/decision-execution-registered-loop-acquisition.json": "debdf029dc5ec6f03af4be5e08cb6766bbfea72717b58a7f139ac8332fe829d7",
+    "research/functions/decision-registered-loop-static.json": "e64b9c968517d1d7385cd9feb7e92531590d3b1d00de23906a07b8f5969e9a2c"
+  },
+  "limits": [
+    "Actual initialized kind16 caller with flag low byte zero, complete low-field and normal registered event paths through original callee return.",
+    "Four seeded registry nodes; first ID can update or append, partner ID is seeded; successful allocations on a private heap. Failed allocations and partial aliases excluded.",
+    "Real event helpers, registry effects, player writes, ongoing loop and RNG execute; caller/dispatcher continuation after0070EDA6 remains a harness stop.",
+    "Constructed PC24/53/64 inputs with bounded recovery and reached numeric domains; not live or full match equivalence."
+  ]
+}

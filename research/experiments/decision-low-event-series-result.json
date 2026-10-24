@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-24T17:17:05.800689+00:00",
+  "completed_points": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "previous_live_point_still_open": true,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "continuous": {
+    "cases": 416,
+    "mismatches": 0,
+    "RNG_events": 42360,
+    "low_counts": {
+      "normal_stops": 45,
+      "event_calls": 75,
+      "admitted": 27,
+      "rejected": 48,
+      "rejected_nan_d5": 27
+    },
+    "source_thresholds": {
+      "4579FFFF": {
+        "calls": 15,
+        "normal": 0,
+        "events": 15
+      },
+      "457A0000": {
+        "calls": 15,
+        "normal": 15,
+        "events": 0
+      },
+      "457A0001": {
+        "calls": 15,
+        "normal": 15,
+        "events": 0
+      },
+      "3F800000": {
+        "calls": 15,
+        "normal": 0,
+        "events": 15
+      },
+      "461C4000": {
+        "calls": 15,
+        "normal": 15,
+        "events": 0
+      },
+      "C57A0000": {
+        "calls": 15,
+        "normal": 0,
+        "events": 15
+      },
+      "00000000": {
+        "calls": 15,
+        "normal": 0,
+        "events": 15
+      },
+      "80000000": {
+        "calls": 15,
+        "normal": 0,
+        "events": 15
+      }
+    },
+    "recovery_counts": {
+      "first_calls": 120,
+      "second_calls": 54,
+      "first_rows_changed": 30,
+      "second_rows_changed": 21,
+      "first_hint_enabled_inputs": 30,
+      "second_hint_enabled_inputs": 21
+    },
+    "baseline_observed_identical": true,
+    "repeat_identical": true
+  },
+  "mutations_detected": 185,
+  "regressions": {
+    "low_event": 24576,
+    "first_risk": 24576,
+    "pair_risk": 24576,
+    "target_tail": 24576,
+    "target_iterator": 4096,
+    "selection_effect": 49152,
+    "mismatches": 0,
+    "odin_packages": [
+      "geometry",
+      "numeric",
+      "random",
+      "records"
+    ]
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "evidence_sha256": {
+    "research/experiments/decision-execution-low-event-result.json": "6065ce75701c85db44329c3d595034bec7bae78fa0cb2937d645eaf154ca02a2",
+    "research/experiments/decision-execution-low-event-acquisition.json": "59be6e821b1ae51b93ed018166a17754e82514f9216998c353eb2c6dd34777b3",
+    "research/experiments/risk-process-state-result.json": "90a95b11430f9f71017a0024e417486a23c25577fe2a8c6db0daebd26b114f70",
+    "research/functions/decision-low-event-static.json": "1e0cf06c6be6867ef632e769fdeb877e72904b8f71400cb7cc659093722f56fc"
+  },
+  "limits": [
+    "Continuous original initialized kind16 dispatcher, selector, post-selection effect, actual CALL0070EDA1, pair risk, and low-field event(code=-1,severity=0,other=null).",
+    "Low-field event uses unchanged original RET20 at006D0104; normal inputs stop at006D0107 and use a private unwind. Later event selection and normal parent/dispatcher continuation remain outside the proof.",
+    "416 constructed entries and eight source threshold/recovery/cell patterns, PC24/53/64. Not live and not a full match.",
+    "Warm recovery and bounded cold clubless/no-active-injury refresh only."
+  ]
+}

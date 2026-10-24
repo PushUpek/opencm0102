@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 24576,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "CW_TOP_unchanged": true,
+  "mutations_detected": 37,
+  "checker_output": "cases=24576 early_returns=1137 RNG=0 mismatches=0",
+  "entry": "006C87E0",
+  "exits": [
+    "006C8924",
+    "006C98AB"
+  ],
+  "corpus_sha256": "b261201ab9e707a45161bc1fa6ebfccfe780adc652e8a5e8c47ad4e9835073be",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_initialize.c": "72e91fecfa513b785455d1a26980c0fb6bbb62498b9de2adeb0a3ba25bfcc9f1",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_initialize.py": "b938d93150888c98994d4621801625fb5186ff8eb4144fba6184d9f813ef5d74",
+    "tools/check_action_target_initialize/main.odin": "62d578f35b704d0763fca46724865fc1e0d18ebfe4c46ac1f73510cef4980a1d",
+    "src/sim/geometry/action_target_initialize.odin": "13463eee92293a01512de9a9af89080080e4b52d4bdeae29dd813a084eb3169c",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e"
+  },
+  "limitations": [
+    "Actual initialization with source-present/null fallback side, raw signed pitch bytes, cached-source early return and x87 PC24/53/64.",
+    "Stops before reading the cell count at006C8924 and unwinds via original epilogue. No candidate body or full selector."
+  ]
+}

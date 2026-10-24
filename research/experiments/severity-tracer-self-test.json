@@ -1,0 +1,22 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 390,
+    "restored": 13,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 RNG=163 mismatches=0",
+  "corpus_sha256": "cf52ae07b7f5b9e3b114316443be06bad06af034f6d699028d9224d1133b89fd",
+  "sources_sha256": {
+    "tools/runtime_probe/run_severity_self_test.py": "39155f1668965053fea5bfb9511c04a98dd41a43feadab51548ad5ad8acdb922",
+    "tools/runtime_probe/trace_severity.c": "6375a8a0fb305b4f6a5ddd8a49858d628db1fb5292816f9de8a60fb8f78bd968",
+    "tools/runtime_probe/severity_live_capture.inc": "ee9e7bc8a8965432e0207e18f63a37e41553e5afc45693b9649c5a6011fd1fe3",
+    "tools/penalty_oracle/action_severity.c": "a8fec8f6c04c3eb14301dd36878dd1ca717002bf7cdaece078a3b8db8bac495d",
+    "tools/check_severity_live/main.odin": "e6590425eba08e8abb83c30dc42b5452da75aaa4d2f9db0ad7f835d22e70fd29",
+    "src/sim/geometry/action_severity.odin": "2ad523c37535df51779af1668cf4193ea3a1a6f6e48500965240d350ebde8673"
+  }
+}

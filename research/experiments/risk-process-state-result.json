@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-24T17:13:57.629037+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "process": {
+    "pid": 208,
+    "debugger_present": true,
+    "exit_code": 259,
+    "bytes": [
+      {
+        "address": 9487632,
+        "hex": "e984ad0300909090"
+      },
+      {
+        "address": 7142928,
+        "hex": "83ec18535556578b"
+      },
+      {
+        "address": 7143358,
+        "hex": "8b5c243485db0f84"
+      },
+      {
+        "address": 9490368,
+        "hex": "51568b74240c85f6"
+      },
+      {
+        "address": 7142970,
+        "hex": "50e880d123008ad8"
+      },
+      {
+        "address": 7142976,
+        "hex": "8ad883c40880fb32"
+      },
+      {
+        "address": 7142997,
+        "hex": "83c40485c074166a"
+      },
+      {
+        "address": 7143011,
+        "hex": "50e857d123008ad8"
+      },
+      {
+        "address": 7143017,
+        "hex": "8ad883c408885c24"
+      },
+      {
+        "address": 7143033,
+        "hex": "50e841d1230083c4"
+      },
+      {
+        "address": 7143039,
+        "hex": "83c4083c32884424"
+      },
+      {
+        "address": 7143057,
+        "hex": "83c40485c074146a"
+      },
+      {
+        "address": 7143071,
+        "hex": "50e81bd1230083c4"
+      },
+      {
+        "address": 7143077,
+        "hex": "83c408884424158b"
+      },
+      {
+        "address": 7143148,
+        "hex": "83c40485c07406d0"
+      },
+      {
+        "address": 7143111,
+        "hex": "85c0742e8a08c744"
+      },
+      {
+        "address": 7143287,
+        "hex": "84c074438b46698b"
+      },
+      {
+        "address": 7143306,
+        "hex": "0fbec8894c242cdb"
+      }
+    ]
+  },
+  "read_only": true,
+  "debugger_attach_attempted": false,
+  "observed_code_matches_original": true,
+  "collector_sites_checked": 17,
+  "previous_live_events": [
+    {
+      "event": "armed"
+    },
+    {
+      "event": "exception",
+      "code": 3221225477,
+      "address": 9487632,
+      "first_chance": 1,
+      "thread": 212,
+      "pending": -1
+    },
+    {
+      "event": "finished",
+      "hits": 0,
+      "restored": 17,
+      "detached": true,
+      "error": 0,
+      "skipped_contexts": 0
+    }
+  ],
+  "retry_attach_win32_error": 5,
+  "host_observation": "winedbg --auto 208 176 remains running",
+  "limits": [
+    "Debugger present and code restoration verified; exception cause and game responsiveness not established.",
+    "No debugger termination, process restart, save write or live validation performed by this diagnostic."
+  ],
+  "artifacts_sha256": {
+    "build/risk-process-state.json": "f76837ca62164fdd79b7bbe12c68f40f32e35267e93f492ee6eb61f6ef336c03",
+    "build/trace-first-risk-live.jsonl": "ce993ceef7869d4c055a6ba0d47a8f732ce2a32ed5522cb881e92ccea046d831"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/risk_process_state.c": "a9a170ed91040fe255939fe4787b8ad0cf905feeb5cc10b44aff0d9351eb369c",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/audit_risk_process_state.py": "3eeeaff5be4a5b422ff4d8a943aed3729f5adcd00279218558dec3d25346c92f"
+  }
+}

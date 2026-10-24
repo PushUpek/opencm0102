@@ -1,0 +1,156 @@
+{
+  "date": "2026-10-24T17:27:52.875406+00:00",
+  "completed_points": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "previous_live_still_open": true,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "continuous": {
+    "cases": 416,
+    "mismatches": 0,
+    "RNG_events": 42420,
+    "normal_counts": {
+      "entries": 45,
+      "first_visited": 45,
+      "second_visited": 21,
+      "event_stops": 6,
+      "original_no_event_returns": 39,
+      "sites": {
+        "006D055F": 6
+      },
+      "codes": {
+        "1": 6
+      }
+    },
+    "low_counts": {
+      "normal_entries": 45,
+      "event_calls": 75,
+      "admitted": 27,
+      "rejected": 48,
+      "rejected_nan_d5": 27
+    },
+    "recovery_counts": {
+      "first_calls": 120,
+      "second_calls": 54,
+      "first_rows_changed": 30,
+      "second_rows_changed": 21,
+      "first_hint_enabled_inputs": 30,
+      "second_hint_enabled_inputs": 21
+    },
+    "baseline_observed_identical": true,
+    "repeat_identical": true
+  },
+  "mutations_detected": 214,
+  "regressions": [
+    {
+      "command": [
+        "build/check_action_loop_correction",
+        "build/action-loop-correction-original.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=49152 other_adjusted=18432 own_adjusted=17532 severity_changed=1674 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_loop_selection",
+        "build/action-loop-selection-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=49152 events=37356 early_returns=519 double_calls=489 RNG=77052 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_loop_events",
+        "build/action-loop-events-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=12288 events=12546 admitted=5316 allocations=2340 frees=112932 RNG=48120 both_visited=7065 double_calls=282 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_risk_loop",
+        "build/action-risk-loop-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "risk_RNG=130827 total_RNG=180642\ncases=24576 events=3267 admitted=2436 allocations=48 frees=221232 RNG=49815 both_visited=18234 double_calls=18 mismatches=0\n"
+    },
+    {
+      "command": [
+        "build/check_action_low_event",
+        "build/action-low-event-original.bin",
+        "build/random-table.bin"
+      ],
+      "exit_code": 0,
+      "output": "cases=24576 full_returns=15360 event_entries=6873 risk_RNG=131979 event_RNG=31539 total_RNG=163518 cross_branch_witnesses=1027 mismatches=0\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/geometry",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/numeric",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/random",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "check",
+        "src/sim/records",
+        "-no-entry-point"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "evidence_sha256": {
+    "research/experiments/decision-execution-normal-select-result.json": "cd64676dc22fc08af56a5c4edc2bf7527ef2db6c4631a42d0d92f1357ca34bff",
+    "research/experiments/decision-execution-normal-select-acquisition.json": "465c7f4a54bf1b15081d2ef233a9bb1a10d9c2f4e0d29a2d2473deba49a1db62",
+    "research/functions/decision-normal-select-static.json": "8fea2c2ab40cdb8f081d5523a999781902550af3544e271b7f71b9d2ecf36ef8"
+  },
+  "limits": [
+    "Actual caller flag low byte zero. Continuous initialized kind16 selection, pair risk, low event and normal correction/selection loop.",
+    "Normal event CALLs are stop boundaries: arguments captured, then private unwind; no selected normal event helper or registry is executed. No-event normal path uses original RET20 at006D057D.",
+    "Low-field path still executes real negative-code event and unchanged RET20 at006D0104.",
+    "Constructed entries PC24/53/64, bounded recovery and reached numeric domains; not live or full-match equivalence."
+  ]
+}

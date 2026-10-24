@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-24",
+  "series": "initialized kind16 selector -> actual caller ->006CFE10 prefix",
+  "completed_subtasks": 10,
+  "stage5_complete": false,
+  "game": {
+    "pid": 208,
+    "tid": 212,
+    "hwnd": 131166,
+    "match": "St. Pauli 0-1 Man Utd",
+    "minute": 16,
+    "paused": true,
+    "debugger_detached": true
+  },
+  "regressions": {
+    "action_target_tail": {
+      "cases": 24576,
+      "RNG": 148791,
+      "mismatches": 0
+    },
+    "action_target_iterator": {
+      "cases": 4096,
+      "mismatches": 0
+    },
+    "action_selection_effect": {
+      "cases": 49152,
+      "mismatches": 0
+    }
+  },
+  "odin_packages_checked": [
+    "geometry",
+    "numeric",
+    "records"
+  ],
+  "evidence_sha256": {
+    "research/experiments/action-target-initialize-result.json": "6950a2b5a923b9d57cd60aeb08258f54fa6d836769d9cbbdbc3b45bf6a34e831",
+    "research/experiments/decision-execution-select-result.json": "bce6ba182d7eb36baeb0a31a8331e7b87c2f67782f9be261d3a6323d0a3d4245",
+    "research/experiments/decision-execution-severity-result.json": "4c59c33e24bd8da873ba045c543ab03fd8f315f2a0f253d516d693c96d948dad",
+    "research/experiments/severity-tracer-self-test.json": "a46c9014d83c0bbadc554f8770b06ab6f7f5112d6b6dfa1e1952284a8e7a3120",
+    "research/experiments/severity-live-result.json": "5fe788a8c0250381e2ad7f7174ecf56748777fae132a08ca39c01a1bdaa4c553",
+    "research/functions/selector-severity-static.json": "3e1b195544d0ac5afd6833534bf7599f8f402c94d99c6671962646272f16debc",
+    "build/severity-before-live.png": "3482164f8eecaac5efc5cfcdd611f4b6d4a146f293c023bef5b8c269490b3ca0",
+    "build/severity-live-paused.png": "bbaf8acedc99c2c8160ba9a7499ee1304f6d93350e028e56fa392fd0be6dd2f1",
+    "build/trace-severity-live.jsonl": "28aae1d9e4f8fbe62f7f7b8d78ac4e38a34c6c8e8d692013d0ca0ec6de80dc1f",
+    "build/trace-severity-live.jsonl.cases.bin": "fecc058df9713235c0edd07e2ba9554a7732fa1045774063a37c296bb95b31a4",
+    "build/trace-severity-live.jsonl.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "limitations": [
+    "Only present-source normal kind16 body; NULL-source initialization has separate evidence.",
+    "Continuous native callee prefix stops at006CFEAC then unwinds with original RET20; recovery/events are excluded.",
+    "Live32 validates the standalone prefix; raw second argument16 was not observed.",
+    "Entire selector live, other contexts, downstream recovery/events, earlier crash cause and active81 remain open."
+  ]
+}

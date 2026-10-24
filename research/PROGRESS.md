@@ -1,6 +1,351 @@
 # Postęp analizy CM 01/02
 
-Aktualizacja: 2026-10-24. Lista jest aktualizowana podczas pracy w tym czacie.
+Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
+
+## Seria komentarz / cleanup / kierunek live — 2026-10-25
+
+Seria 1–10 zamknięta w opisanych domenach i z jawnymi granicami.
+472780 porównań z oryginalnym x86, 918852 RNG, 0 różnic, identyczne
+powtórzenia i 285 wykrytych mutacji. Osobno live27/92 RNG i self-test32/32 RNG;
+live wykrył46 mutacji. Cztery pakiety Odin oraz regresje kolejki i cleanupu
+przeszły. Starsze sekcje poniżej opisują historyczne migawki.
+
+- [x] 1. Filtr006D60B0:196608 przypadków,5835 zmian kodu,198 zmian poprzednika.
+- [x] 2. Pogoda006D5D80:196608 przypadków,483 zmiany kodu,204804 RNG.
+- [x] 3. Rekurencyjne rodziny006D6F70:1536 przypadków,1770 wejść,24 rollbacki,
+   345 replay;96 jawnych granic kodu2153 przed717470.
+- [x] 4. Replay006D1770:384 przypadki,514170 RNG, pełne134B snapshotu.
+- [x] 5. Ciągły komentarz:422 przypadki,41754 RNG, kolejka i znaczniki.
+- [x] 6. Niezależny korpus gałęzi0070EF39:24576 przypadków,147 rzeczywistych
+   przygotowań wszystkich dziewięciu argumentów.
+- [x] 7.006F0630:3072 porównania całego64KB;006CFCD0/006EA4E0 i006BB9A0:
+   po24576 przypadków; w zastosowaniu kierunku17262 RNG.
+- [x] 8. Ciągły cleanup:422 scenariusze,12 rzeczywistych powrotów RET4 z niepustą
+   początkową listą,24 zwolnienia; kolejność, nagłówek, SEH, stos i rejestry.
+- [x] 9. Kolektor pełnego kierunku: self-test32 próbki/32 RNG,0 różnic,
+   normalny exit procesu,56/56 restore i detach.
+- [x] 10. Live:27 wywołań,92 RNG,0 różnic,46 wykrytych mutacji;56 zakresów po8B
+    zgodnych z PE, debugger=false. PC53,20 aktywnych przejść do suffixu.
+
+Gra pozostała na pauzie49min, St.Pauli0–2ManUtd. EXE i zapis niezmienione.
+[Raport zbiorczy serii](experiments/commentary-cleanup-live-series-result.json).
+Szczegóły kontraktu: [komentarz i cleanup](functions/commentary-and-dispatcher-cleanup.md).
+[Pomiar live](experiments/direction-complete-live-result.json),
+[self-test](experiments/direction-complete-tracer-self-test.json).
+Granice:717470 dla2153, późniejsze skutki callera, niewystępujący reset fazy
+w live i pełny mecz pozostają otwarte. Zamknięcie tej serii nie zamyka stage-5.
+
+## Pomiar live pierwszego ryzyka — 2026-10-25
+
+Zamknięty wcześniejszy punkt9 serii recovery/ryzyka w domenie kolektora:
+32 rzeczywiste wywołania,151 RNG,0 różnic i33 wykryte mutacje. PC53,
+31 przypadków z drugim wskaźnikiem null,1 z niezerowym; brak aktywnego
+recovery i zmian wierszy w tej próbce. Self-test oryginalnych instrukcji
+również32/0,17/17 restore i normalny exit procesu testowego.
+
+Po live:17/17 instrukcji przywróconych,detach=true,error0. Osiem bajtów
+w każdym z18 kontrolowanych miejsc zgadza się z oryginalnym PE;
+CheckRemoteDebuggerPresent=false,proces nadal działa. Samodzielne wznowienie
+z pauzy16min i ponowna pauza30min potwierdzone świeżymi obrazami gry.
+EXE i oba kontrolowane zapisy bez zmian.
+
+[Replay](experiments/first-risk-live-result.json),
+[stan procesu i dowody GUI](experiments/first-risk-live-session-result.json).
+To nie jest pomiar pełnego helpera kierunku,drugiego ryzyka ani całego callera.
+Aktualne9–10 pozostają częściowe:filtry komentarzy,ciągłe sprzątanie
+oraz live nowego kierunku wymagają dalszej pracy.
+
+## Seria 1–10 — pełny kierunek, switche, kolejka i epilog — 2026-10-25
+
+Punkty 1–8 wykonane w opisanej domenie; 9–10 częściowe. Pełny caller,
+ciągłe sprzątanie dispatchera i nowy pomiar live pozostają otwarte.
+
+- [x] 1. Power staff5C^1,5: Q96 i etapy x87, 3072/0, PC24/53/64,
+  dwa profile CRT, 12 wykrytych mutacji.
+- [x] 2. Korekty współczynnika kierunku: sędzia, kara, licznik, klub,
+  clamp i rzeczywiste zapisy binary64; porównane również bity oraz BL.
+- [x] 3. Wszystkie 20 ramion switcha006E9820 i wynik AL/wyjścia.
+- [x] 4. Energia i dyscyplina: floor/cap, byte+FF, link+1A6, aliasy i RNG.
+- [x] 5. Pełny helper do rzeczywistego RET:98304/0,218094 RNG,
+  536 mutacji, baseline/observer/repeat zgodne.
+- [x] 6. Aktywny kierunek w ciągłym replay:422/0,41613 RNG,
+  36 wywołań kierunku,3 aktywne z power,806 wykrytych mutacji.
+- [x] 7. Tablice0070F85B/0070F8B8 i argumenty kolejnych granic:
+  kontrolowany caller24576/0,36673 RNG,469 mutacji.
+  Ścieżka9-argumentowa0070EF39 nie wystąpiła w niezależnym korpusie.
+- [x] 8. Argument0: odczyt roli, pełne ważone zapytanie006C3A00
+  i przygotowanie właściwego komunikatu na obliczonym składzie.
+- [ ] 9. Komentarz006D6F70: gotowa kolejka sześciu komunikatów,
+  historia i RNG;6144/0,4575 RNG,57 mutacji. Filtry, replay,
+  rekurencja i połączenie z ciągłym callerem nadal otwarte.
+- [ ] 10. Cleanup00713CC5 i rzeczywisty epilog RET4/SEH:
+  osobny oracle1536/0,12264 zwolnienia,25 mutacji.
+  Pozostaje ciągłe połączenie ramki dispatchera i nowy pomiar live.
+
+Łącznie134054 przypadki,300955 RNG i1905 wykrytych mutacji; bez różnic.
+Regresje poprzednich trzech warstw oraz cztery pakiety Odin przeszły.
+Oryginalne EXE, kopia runtime i oba kontrolowane zapisy bez zmian.
+
+[Kontrakt i ograniczenia](functions/decision-post-direction.md),
+[raport serii](experiments/decision-post-direction-series-result.json).
+Następne: dokończenie9–10, przykład0070EF39 oraz helpery za nowymi granicami.
+
+## Seria 1–10 — prefiks kierunku, rola i kontynuacja — 2026-10-24
+
+Punkty1,3–10 wykonane; punkt2 częściowy. Pełny port006E9820 nadal otwarty.
+
+- [x] 1. Audyt006CFC60→006E9820:ABI, wyjścia, zmiany stanu i RNG;
+  osobno pełny guard006BAB90 i odczyt roli006C38C0.
+- [ ] 2. Pełny port helpera kierunku:gotowy prefiks do006E996E,
+  wczesne powroty i reset fazy; power/switch/dyscyplina nadal do przeniesienia.
+- [x] 3. Niezależny oracle prefiksu:24576/0,11442 RNG,42 mutacje;
+  495 resetów fazy i trzy precyzje x87.
+- [x] 4. Podłączenie57 rzeczywistych pustych kontekstów kierunku
+  do ciągłego callera; brak podstawianych odpowiedzi helpera.
+- [x] 5. Rola006C38C0 i dalszy routing:60 odczytów w próbie ciągłej,
+  korekty target+35 oraz zależność selection.output2→target+2B.
+- [x] 6. Kontrolowane flagi,tryb,argument0,aliasy i RNG5=0:
+  24576/0,20217 RNG,1296 zer RNG5,1788 aliasów;
+  7209 aktywnych wejść kierunku, z jawną granicą006E996E.
+- [x] 7. Ciągły replay422/0,43446 RNG;57 przejść do0070F85B;
+  36 rzeczywistych powrotów i zapisów source+198 zamiast wcześniejszych33.
+- [x] 8. Mutacje:42 prefiksu,95 kontrolowanego callera,300 ciągłego replay;
+  baseline/observer/repeat zgodne, kontrola stosu,CW/TOP i zapisów.
+- [x] 9. Regresje poprzedniego callera i helperów bez różnic;
+  audyt006D6F70 potwierdza filtry,zapis stanu,RNG i rekurencję kolejki.
+- [x] 10. Kontrakt,manifesty,TODO i granice dalszej pracy;
+  pełny stage-5,cleanup dispatchera i live pozostają otwarte.
+
+[Kontrakt](functions/decision-post-helpers.md),
+[raport serii](experiments/decision-post-helpers-series-result.json).
+Następne:pozostała część punktu2 od006E996E,switche callera
+0070F85B/0070F8B8,komentarze006D6F70 i cleanup00713CC5.
+
+## Seria 1–10 — routing po zdarzeniu i częściowe domknięcie callera — 2026-10-24
+
+Dziesięć punktów zamkniętych w opisanej domenie. Nierozpoznane helpery
+kierunku,roli i komentarza pozostają granicami;pełny caller nadal otwarty.
+
+- [x] 1. Audyt0070EDA6,ścieżki bez zwycięzcy,ogona i source+198:
+  187 instrukcji,oryginalny RET4 i niezmienione bajty MOV word16.
+- [x] 2. Signed porównanie winner.score/BP i warunkowy RNG5:
+  3 losowania,3 przejścia do zmiany stanu wybranego zawodnika.
+- [x] 3. Rzeczywiste argumenty granic006CFC60 i006C38C0:
+  57 stopów kierunku,3 stopów roli;target+198 i byte+4 zaktualizowane.
+- [x] 4. Ścieżka bez zwycięzcy:66 losowań signed source+31;
+  15 aktualizacji+1A2 i stopów przed komentarzem211D.
+- [x] 5. Osobny oracle+1A2:12288/0,256 staff bytes,16 pól,
+  PC24/53/64;stała f32 0x3F866666,zachowany produkt,floor i cap100.
+- [x] 6. Wspólny ogon:match+8EAB,liczniki+8D46/47 i zawijane
+  source+19C;24 wyniki+200 i27 wyników-200.
+- [x] 7. 33 rzeczywiste powroty callera RET4,delta stosu+8 i wykonany
+  zapis source+198=16;stop przed cleanupem dispatchera00713CC5.
+  W tej próbce początkowy word198 już wynosi16;zapis jest idempotentny.
+- [x] 8. Ciągły replay422/0,43419 RNG;298 mutacji wykrytych.
+  18 dodatkowych stopów przed komentarzem2133;baseline/observer/repeat zgodne.
+- [x] 9. Regresje:registered-loop422/0,risk-loop24576/0,
+  loop-events12288/0,low-event24576/0 i4 pakiety Odin bez ostrzeżeń.
+- [x] 10. Manifesty,kontrakt,TODO;EXE i zapisy bez zmian.
+
+[Kontrakt](functions/decision-post-route.md),
+[raport serii](experiments/decision-post-route-series-result.json).
+Następne:closure006CFC60→006E9820 i połączenie roli006C38C0;
+maszyneria komentarza006D6F70 oraz cleanup/epilog dispatchera pozostają otwarte.
+Pomiar live i szersze domeny recovery/kodów zdarzeń nadal niezaliczone.
+
+## Seria 1–10 — wykonane normalne zdarzenia i rejestr — 2026-10-24
+
+Dziesięć punktów zamkniętych w podanej domenie offline. Normalne zdarzenia
+nie są już stopami harnessu;wykonywany jest helper,rejestracja i dalsza pętla.
+
+- [x] 1. Adapter rzeczywistego ownera manager+28,surowych ID i info2D;
+  rejestr jest posiadaną strukturą,a nie przechwyconą odpowiedzią helpera.
+- [x] 2. Połączyć dispatcher→wybór→ryzyka→pełną pętlę zdarzeń;
+  126 wywołań006CFE10,75 low-event i51 normalnych powrotów.
+- [x] 3. Zastąpić stop19 normalnych CALL forwardingiem do oryginalnego
+  006D0980;w próbce12 rzeczywistych CALL,kod1,miejsce006D055F.
+- [x] 4. Rzeczywista prywatna własność,6 alokacji i3804 zwolnienia;
+  oddzielić heap dispatchera od heapu registry bez fałszowania alokacji.
+- [x] 5. Porównać aktualizacje całego składu,partnera+31,licznika/flagi,
+  stany przed/po helperach i snapshot registry po każdym zdarzeniu.
+- [x] 6. Dalszy drugi indeks:33 odwiedziny;wspólny PRNG bez resetu.
+  Wszystkie51 normalnych ścieżek wraca oryginalnym RET20 przy006D057D.
+- [x] 7. Trzy aktualizacje istniejącego wpisu:severity99→100 i clamp
+  źródła+4D do1;trzy dopisania;6 odrzuceń z ignorowanym NaN w+D5.
+- [x] 8. Ciągły oracle422/0,43326 RNG,PC24/53/64,
+  baseline/observer/repeat zgodne;245 celowych mutacji wykrytych.
+- [x] 9. Regresje:registry16384/0,registered-event12288/0,
+  loop-events12288/0,risk-loop24576/0,low-event24576/0;
+  4 pakiety Odin bez błędów i ostrzeżeń.
+- [x] 10. Manifesty,kontrakt i TODO;EXE i testowe zapisy bez zmian.
+
+[Kontrakt](functions/decision-registered-loop.md),
+[raport serii](experiments/decision-registered-loop-series-result.json).
+Następne:kontynuacja callera za0070EDA6,zapis source+198 i epilog;
+rozszerzyć pokrycie innych kodów/early returns oraz zimnego recovery.
+Pomiar live pozostaje otwarty;nie jest zastępowany wynikami offline.
+Ta seria nie zamyka całego006CFE10 ani etapu5.
+
+## Seria 1–10 — normalna pętla do pierwszego zdarzenia — 2026-10-24
+
+Dziesięć punktów zamkniętych w zakresie selekcji. Wybrane normalne zdarzenie
+jest granicą wykonania; jego skutki i rejestracja nie są jeszcze połączone.
+
+- [x] 1. Ustalić rzeczywisty piąty argument CALL0070EDA1:zero.
+  Normalna gałąź kieruje wykonanie przez006D0107 do006D01FC.
+- [x] 2. Audyt wejścia i pętli:5+92+482 instrukcje;14 instrukcji callera.
+  Odczyty signed komend16-bitowych,indeksów i wskaźnika designated.
+- [x] 3. Połączyć korekty współczynników i severity obu indeksów z
+  rzeczywistymi wynikami ryzyka,bez podawania uchwyconych locals jako wejść.
+- [x] 4. Połączyć selekcję z bieżącym PRNG i zatrzymaniem na pierwszym
+  wybranym CALL;brak wyboru prowadzi do oryginalnego RET20 przy006D057D.
+- [x] 5. Adapter końcowych graczy po006F56C0,signed komend z argumentów,
+  match+F582 i surowego trybu meczu+8EA9.
+- [x] 6. Rozszerzyć native oracle o korekty,progi,argumenty wybranego
+  zdarzenia i rzeczywisty powrót;baseline/observer/repeat zgodne.
+- [x] 7. Surowe skończone operandy+79/+D9 i dodatnie info2D w jednym
+  wzorcu:45 wejść,21 odwiedzin drugiego indeksu,6 wyborów i39 powrotów.
+  Nowe wybory dotyczą tylko kodu1 i miejsca006D055F,wszystkie indeksu0.
+- [x] 8. Ciągły replay416/0,42420 RNG,PC24/53/64;
+  wszystkie214 celowych mutacji wykryte,łącznie z korektami i granicą CALL.
+- [x] 9. Regresje:correction49152/0,selection49152/0,loop-events12288/0,
+  risk-loop24576/0,low-event24576/0;4 pakiety Odin bez błędów i ostrzeżeń.
+- [x] 10. Manifesty,kontrakt i aktualizacja TODO;EXE i zapisy bez zmian.
+
+[Kontrakt](functions/decision-normal-select.md),
+[raport serii](experiments/decision-normal-select-series-result.json).
+Następne:wykonać wybrane normalne zdarzenie wraz z rejestracją i zmianami
+stanu,następnie kontynuować pętlę. Pomiar live poprzedniej serii pozostaje
+oddzielnie otwarty;ta seria nie zamyka całego006CFE10 ani etapu5.
+
+## Seria 1–10 — ciągła gałąź zdarzenia poniżej4000 — 2026-10-24
+
+Dziesięć punktów tej serii zakończonych w opisanym zakresie offline.
+Pomiar live z poprzedniej serii nadal otwarty; nie został zaliczony zastępczo.
+
+- [x] 1. Odczytać stan izolowanego procesu208:debugger_present=true,
+  aktywny winedbg i17/17 miejsc kolektora zgodnych z oryginałem.
+  Przyczyna wyjątku i responsywność gry nadal nieustalone; bez restartu gry.
+- [x] 2. Audyt006D00DB..006D0107:19 instrukcji,ścisły próg4000,
+  rzeczywiste argumenty zdarzenia i oryginalny RET20 przy006D0104.
+- [x] 3. Adapter signed licznika meczu+F639 i flagi+8EB5.
+- [x] 4. Port dispatcher→wybór→oba ryzyka→zdarzenie(code=-1,
+  severity=0,other=null);normalne wejścia zatrzymane przed006D0107.
+- [x] 5. Ciągły oracle rzeczywistego EXE:416/0,120 wywołań ryzyka,
+  75 pełnych powrotów niskiej gałęzi i45 normalnych stopów.
+- [x] 6. Osiem wariantów+4D,w tym sąsiednie f32 wokół4000,
+  ujemne wartości i oba zera;27 odrzuceń z ignorowanym NaN w+D5.
+- [x] 7. Porównać27 przyjętych i48 odrzuconych zdarzeń,cały skład,
+  licznik,flagi,metadata,rekordy recovery,daty,argumenty i stos+24.
+- [x] 8. Wspólny PRNG:42360 losowań,4 miejsca helpera zdarzenia;
+  baseline/observer/repeat zgodne;185 celowych mutacji wykrytych.
+- [x] 9. Regresje:low-event24576/0,first/pair risk po24576/0,
+  tail24576/0,iterator4096/0,skutek49152/0;4 pakiety Odin sprawdzone.
+- [x] 10. Manifesty,kontrakt,instrukcja diagnostyki i aktualizacja TODO.
+  EXE oraz oba testowe zapisy mają niezmienione hashe.
+
+[Kontrakt](functions/decision-low-event.md),
+[raport serii](experiments/decision-low-event-series-result.json).
+Następne:pełna normalna gałąź za006D0107;osobno odblokowanie i live ryzyka,
+zimne recovery z klubem/aktywną kontuzją oraz pozostałe konteksty wyboru.
+Ta seria nie zamyka006CFE10 ani całego etapu5.
+
+## Seria 1–10 — recovery i ryzyko obu graczy — 2026-10-24
+
+Stan po uzupełnieniu2026-10-25: **10/10 w opisanej domenie**.
+Pomiar live dotyczy pierwszego ryzyka; pełny caller pozostaje otwarty.
+
+- [x] 1. Audyt wejść managera, dat, rekordów31B i kontuzji48B;
+  152 instrukcje ryzyka,60 lookup i72 hint/alignment w audycie bajtowym.
+- [x] 2. Adapter surowych wejść recovery, info2D/info34 i klas kontuzji.
+- [x] 3. Połączenie pierwszego ryzyka z rzeczywistym CALL0070EDA1.
+- [x] 4. Ciepłe rekordy, aktywne kontuzje i warunkowe hint/RNG25.
+- [x] 5. Zimny refresh clubless bez aktywnej kontuzji; normalizacja indeksu.
+  Zimny rekord z klubem lub poprawną aktywną kontuzją poza domeną portu.
+- [x] 6. Ryzyko drugiego gracza z uwzględnieniem zmian pierwszego:
+  120 pierwszych i54 drugie wywołania;30/21 zmian rekordów.
+- [x] 7. Ciągły wspólny PRNG dispatcher→wybór→ryzyko do006D00DB:
+  416/0,42208 RNG,147 wykrytych mutacji,baseline/observer/repeat zgodne.
+- [x] 8. Kolektor pierwszego ryzyka i self-test oryginalnych instrukcji:
+  32/0,32 refresh,30 hint,179 RNG;17/17 restore,detach i normalny exit fixture.
+- [x] 9. Uzupełnienie2026-10-25:32 przypadki live pierwszego ryzyka,
+  151 RNG,0 różnic,33 mutacje;17/17 restore,detach,error0.
+  Po pomiarze brak debuggera,18 zakresów bajtów zgodnych z PE,
+  działająca gra ponownie na pauzie30min. Wcześniejsza nieudana
+  próba i nieustalona przyczyna wyjątku zachowane w raporcie historycznym.
+- [x] 10. Regresje first/pair risk po24576/0,tail24576/0,
+  iterator4096/0,skutek49152/0;kontrola pakietów Odin i manifesty.
+
+[Kontrakt](functions/decision-risk.md) i
+[raport serii](experiments/decision-risk-series-result.json).
+Uzupełnienie live opisane na początku dokumentu. Nadal otwarte:szersza domena
+recovery i ciągły pomiar późniejszych gałęzi oraz helpera kierunku.
+
+## Seria 1–10 — inicjalizacja wyboru i wejście do006CFE10 — 2026-10-24
+
+Rozszerzenie poprzedniej normalnej domeny kontekstu16;pełna obsługa
+zdarzeń006CFE10 i inne konteksty wyboru pozostają otwarte.
+
+- [x] 1. Audyt inicjalizacji006C87E0..006C8924:97 instrukcji,
+  source/NULL fallback,strona,cache i oryginalny dystans awaryjny1000.0f.
+- [x] 2. Port i oracle inicjalizacji:24576/0,PC24/53/64,
+  1137 wcześniejszych powrotów,37 mutacji;surowe signed współrzędne i strony.
+- [x] 3. Zainicjalizowany selektor kontekstu16 z pełnej siatki108
+  komórek;komórka i lista kandydatów są wybierane w porcie.
+- [x] 4. Ciągły dispatcher→inicjalizacja→pętla→skutek:
+  416/0,41599 RNG,510 wykonań ciała,54 zwycięzców,82 mutacje.
+- [x] 5. Rzeczywiste argumenty CALL0070EDA1:8 instrukcji,
+  signed bajt doAX i zachowane starsze16 bitówEAX,match zeźródła+19E.
+- [x] 6. Połączyć wybór z początkiem006CFE10 do006CFEAC:
+  416/0,120 wywołań,42157 RNG,128 mutacji,416 perturbacji scratch.
+  Ciało za006CFEAC jest pomijane przy kontrolowanym odwinięciu harnessu.
+- [x] 7. Sprawdzić wspólny PRNG i rzeczywiste warunkowe rerolle:
+  558 nowych RNG,wszystkie10 miejsc prefiksu,argumenty/locals i stos+24 zgodne.
+- [x] 8. Kolektor prefiksu:self-test32/0,163 RNG,normalne zakończenie
+  fixture,przywrócone13/13 instrukcji,detach,error0.
+- [x] 9. Live St.Pauli–ManUtd:32/0,152 RNG,PC53,15 mutacji,
+  cleanup13/13,detach,error0;próbka nie obejmuje callera kontekstu16.
+  Gra na pauzie przy16 minucie,0–1.
+- [x] 10. Regresje tail24576/0,iterator4096/0,skutek49152/0,
+  kontrola pakietów Odin,manifesty i aktualizacja TODO/kontraktu.
+
+[Kontrakt i odtworzenie](functions/selector-severity.md).
+Następne:wejścia recovery/manager/date i połączenie ryzyka za006CFEAC,
+pozostałe konteksty oraz cały selektor live. To nie zamyka całego006CFE10
+ani etapu5.
+
+## Seria 1–10 — wielu kandydatów i skutek po wyborze — 2026-10-24
+
+Ta dziesiątka rozwija otwarte 3b/4b/5b poprzedniej serii, w ograniczonej
+normalnej domenie kontekstu16. Nie zamyka wszystkich rozszerzeń tych punktów.
+
+- [x] 1. Rozpoznać006F56C0:282 bajty,stałe,tabela klas komendy,
+  signed16,stos+8 i jedyny zapis do zwycięzcy+4D;bez RNG.
+- [x] 2. Port numeryczny PC24/53/64,progi9500/8750/7750,
+  komenda-1,trzy klasy pozostałych komend,zapisf32,clamp i ujemne zero.
+- [x] 3. Natywny oracle helpera:49152/0,7073 wartości komendy,
+  487 trójek zależnych odPC,255 mutacji;cały rekord,CW,TOP i stos zgodne.
+- [x] 4. Połączyć skutek z dispatcherem pierwszego kandydata:
+  52/0,4809 RNG,6 zwycięzców,107 mutacji,52 perturbacje scratch.
+- [x] 5. Złożyć pełne ciało selektora kontekstu16:factor,admission,
+  wariant,wspólna korekta,flagi,oceny,kwalifikacja i redukcja.
+- [x] 6. Pętla wielu kandydatów ze wspólnym PRNG i skutkiem po całej
+  redukcji;liczności0/1/2/5/11,odwrócona kolejność,duplikaty i pominięcia.
+- [x] 7. Ciągły oracle dispatchera z pętlą i skutkiem:416/0,
+  41599 RNG,510 wykonań ciała,54 przebiegi ze zwycięzcą,82 mutacje;
+  8 współrzędnych komórek,416 perturbacji scratch,pełne obrazy40 graczy.
+- [x] 8. Kolektor helpera:self-test32/0,29 zmian,normalne zakończenie
+  fixture,przywrócone3/3 instrukcje,detach,error0.
+- [x] 9. Samodzielny pomiar St.Pauli–ManUtd:live32/0,32 zmiany,
+  komendy-1/43,PC53,bez RNG,12 mutacji,cleanup3/3,detach,error0.
+  Gra na pauzie przy8 minucie,0–0;pełny selektor live pozostaje otwarty.
+- [x] 10. Regresje tail24576/0 i iterator4096/0,kontrola pakietów
+  Odin,manifesty i aktualizacja granic dowodu/TODO.
+
+[Kontrakt,kod i odtworzenie](functions/action-selection-effect.md).
+Następne:pozostałe konteksty i inicjalizacja006C87E0,pełny selektor live,
+a następnie dalszy006CFE10. Dawne3b/4b/5b są częściowo domknięte:
+pełna pętla i skutek są sprawdzone dla kontekstu16,pozostałe domeny nadal otwarte.
 
 ## Seria 1–10 — klasyfikacja, końcowa punktacja i wybór — 2026-10-24
 

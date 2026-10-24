@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-24T13:45:11.407530+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "mismatches": 0,
+  "RNG_calls": 0,
+  "cleanup": {
+    "event": "finished",
+    "hits": 64,
+    "restored": 3,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 changed=32 RNG=0 mismatches=0",
+  "commands": [
+    -1,
+    43
+  ],
+  "precisions": [
+    53
+  ],
+  "mutations_detected": 12,
+  "trace_sha256": "cd403bfbd0d7ff4f47b3c25ffc7f9c409a7f4162175609cdc31054529320c2fa",
+  "corpus_sha256": "3d5e1121d07fe387f115ed8ba8be00efc2ae0c283f923f5c0b2ed8d59c33509e",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_selection_effect_live.py": "79b10c4c899a330eedb9cf1d7fbe696f8d613db7dfa8ee2bab311c8ad03da021",
+    "tools/runtime_probe/trace_selection_effect.c": "dda9af3867adf4e9c403ca02b03cafc7b0ba8e235178291efdd26367e1b504d5",
+    "tools/runtime_probe/selection_effect_live_capture.inc": "a548a8e43c8d7c2c9849d26b934ac7ee38f28294fb54da7e4c4e9dfeafc2ade6",
+    "tools/check_selection_effect_live/main.odin": "32add418f542c02e22d4695262081fec12d57a7dcc2cadf50a82366eb432be79",
+    "src/sim/numeric/action_selection_effect.odin": "6f51bbda36aa08cc6a6b6fcd668b1c7cdc5beed38b78c0345836a02c0926f534"
+  },
+  "limitations": [
+    "Real helper calls only; not full selector or full match equivalence.",
+    "No additional rare branch coverage beyond the listed observed commands/precision."
+  ]
+}

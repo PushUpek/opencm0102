@@ -1,0 +1,108 @@
+{
+  "date": "2026-10-24T22:30:08.980212+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "save_sha256": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "status": "points1-8 implemented in stated domain; points9-10 partial",
+  "points": {
+    "1": "complete_in_stated_domain",
+    "2": "complete_in_stated_domain",
+    "3": "complete_in_stated_domain",
+    "4": "complete_in_stated_domain",
+    "5": "complete_in_stated_domain",
+    "6": "complete_in_stated_domain",
+    "7": "complete_in_stated_domain",
+    "8": "complete_in_stated_domain",
+    "9": "partial",
+    "10": "partial"
+  },
+  "reports": {
+    "action-direction-power": {
+      "cases": 3072,
+      "RNG_events": 0,
+      "mutations_detected": 12,
+      "report_sha256": "bd16d1e3f0f237d1fddb857bb4623ab34b5cfc046904ac7cbae1cea768605501"
+    },
+    "action-direction-complete": {
+      "cases": 98304,
+      "RNG_events": 218094,
+      "mutations_detected": 536,
+      "report_sha256": "372ca5e0a3cfd18a169777b301ee234b42b54eb85acf0818c74d3d7eef4124b4"
+    },
+    "action-post-direction": {
+      "cases": 24576,
+      "RNG_events": 36673,
+      "mutations_detected": 469,
+      "report_sha256": "927f6f246ae34a0e82aa657189be310f332f29d33dd62a222a4076a06f934a85"
+    },
+    "decision-execution-post-direction": {
+      "cases": 422,
+      "RNG_events": 41613,
+      "mutations_detected": 806,
+      "report_sha256": "96450a7744759dc1385c792be82fdf6b8c29a17ba102084cc28f6b4d881d6ce5"
+    },
+    "commentary-queue": {
+      "cases": 6144,
+      "RNG_events": 4575,
+      "mutations_detected": 57,
+      "report_sha256": "781e71a02a64ceb447c008d70df18b3bb3d9b1c227fd0d7424ce726bc5965100"
+    },
+    "dispatcher-cleanup": {
+      "cases": 1536,
+      "RNG_events": 0,
+      "mutations_detected": 25,
+      "report_sha256": "e160cdcc8702382f776489c02b159eab6bcf0cf737ab966f4ed9bb301f219b45"
+    }
+  },
+  "totals": {
+    "cases": 134054,
+    "RNG_events": 300955,
+    "mutations_detected": 1905
+  },
+  "mismatches": 0,
+  "files_sha256": {
+    "research/experiments/action-direction-power-result.json": "bd16d1e3f0f237d1fddb857bb4623ab34b5cfc046904ac7cbae1cea768605501",
+    "research/experiments/action-direction-complete-result.json": "372ca5e0a3cfd18a169777b301ee234b42b54eb85acf0818c74d3d7eef4124b4",
+    "research/experiments/action-post-direction-result.json": "927f6f246ae34a0e82aa657189be310f332f29d33dd62a222a4076a06f934a85",
+    "research/experiments/decision-execution-post-direction-result.json": "96450a7744759dc1385c792be82fdf6b8c29a17ba102084cc28f6b4d881d6ce5",
+    "research/experiments/commentary-queue-result.json": "781e71a02a64ceb447c008d70df18b3bb3d9b1c227fd0d7424ce726bc5965100",
+    "research/experiments/dispatcher-cleanup-result.json": "e160cdcc8702382f776489c02b159eab6bcf0cf737ab966f4ed9bb301f219b45",
+    "research/PROGRESS.md": "934488c3defe33ce40a2ad7bfddf2c5f54639af1e24cc08e24d154b8c3413a97",
+    "research/STAGE-5-TODO.md": "cdaa4b448742d69d86e53af8d23faa6c2e7aa45cf960ad1fdc03e5e78be9a91d",
+    "research/functions/decision-post-direction.md": "25bab3708c8b1566a260684c9b261a98b5b93d19efaa4a60ed91e8e66a7b84c5",
+    "tools/penalty_oracle/summarize_decision_post_direction.py": "6f74d80f1b31903bfc226d372f1d05eb2ef220afd4830cde8ae400993b3c460b"
+  },
+  "regressions": {
+    "previous_continuous_post_helpers": {
+      "cases": 422,
+      "RNG": 43446,
+      "mismatches": 0
+    },
+    "direction_prefix": {
+      "cases": 24576,
+      "RNG": 11442,
+      "mismatches": 0
+    },
+    "previous_controlled_post_helpers": {
+      "cases": 24576,
+      "RNG": 20217,
+      "mismatches": 0
+    }
+  },
+  "remaining": [
+    "Commentary filters006D60B0/006D5D80, replay snapshots and recursive message families.",
+    "Connect commentary and real dispatcher cleanup to the continuous caller.",
+    "Independent example for9-argument0070EF39 and later unported action helpers.",
+    "New direction-helper live acquisition remains open; separate first-risk live follow-up is available."
+  ],
+  "stage5_complete": false,
+  "full_caller_complete": false,
+  "new_live_validated": false,
+  "first_risk_live_follow_up": {
+    "report": "first-risk-live-session-result.json",
+    "sha256": "77e4f1c65048c98a7263cd6364a1489225accd8d7afeeb6417c946cdcb911bc4",
+    "cases": 32,
+    "RNG": 151,
+    "mismatches": 0
+  }
+}
