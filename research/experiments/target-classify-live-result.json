@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-24",
+  "pid": 208,
+  "tid": 212,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "mismatches": 0,
+  "accepted_live": true,
+  "diagnostic_only": false,
+  "counts": {
+    "PC53": 32,
+    "skipped": 1,
+    "RNG": 65,
+    "role_calls": 1
+  },
+  "cleanup": {
+    "event": "finished",
+    "hits": 830,
+    "restored": 10,
+    "detached": true,
+    "error": 0
+  },
+  "mutations_detected": 36,
+  "checker_output": "cases=32 RNG=65 skips=1 mismatches=0\n",
+  "trace_sha256": "4162a922b97e2f084d246e779df465f3c73167b184b6370f030459c866d8e8f3",
+  "corpus_sha256": "735bea598da978b3770b7af729eb5569cd8096f3671ed47826d1dc246a164478",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "audit_current_sources_sha256": {
+    "tools/runtime_probe/audit_target_classify_live.py": "119b2047ae0d9d44b93ad2174be1f8434fb4de7df9fa236d5b2baa6599a313b3",
+    "tools/runtime_probe/trace_target_classify.c": "f4431be2fb1bbd5635f5941ea108729929526a067ca78c82a626656466d8cd35",
+    "tools/runtime_probe/target_classify_live_capture.inc": "684a96f12d064128528ba9d16013afe15d3d893980cb54560fdec4aa0209d431",
+    "tools/check_target_classify_live/main.odin": "302517a6fdf2234dd62f3c60ac1146d6ed3d56cb85259d76ff79d1f1bed5887e",
+    "src/sim/geometry/action_target_classify.odin": "f6e3c3c0eed01b7a9f59dd2b933c29da421688e07994079dbff1de6169592788"
+  },
+  "limitations": [
+    "Only006C9613..006C978D/006C986B; classification/rejection, not complete selector. Tactical word read from actual role table."
+  ]
+}

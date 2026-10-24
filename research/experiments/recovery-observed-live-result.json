@@ -1,0 +1,85 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "live entry sequence and later aftermath, not a differential replay",
+  "hits": 110,
+  "entry_counts": {
+    "0058e340": 69,
+    "0062e700": 39,
+    "00630ee0": 1,
+    "00786090": 1
+  },
+  "chain": [
+    {
+      "sequence": 9,
+      "site": "0062e700",
+      "caller_return": "0062c8b1"
+    },
+    {
+      "sequence": 10,
+      "site": "0058e340",
+      "caller_return": "0062e7c2"
+    },
+    {
+      "sequence": 11,
+      "site": "00630ee0",
+      "caller_return": "0062e7fa"
+    },
+    {
+      "sequence": 12,
+      "site": "00786090",
+      "caller_return": "0063152a"
+    }
+  ],
+  "staff_id": 1234,
+  "reaction_type": 6,
+  "history": {
+    "record_size": 44,
+    "offset": 147216,
+    "kind": 6,
+    "snapshot_sha256": "2233d9eb62cb92cba4ae702724a834d767ec77ec71491880e61b5e9275fcc84b"
+  },
+  "aftermath": {
+    "row_index_invalidated": true,
+    "injury_record_may_have_been_reused": true
+  },
+  "queue": {
+    "counter": 31,
+    "message_type": 2001,
+    "payload_prefix_bytes_compared": 214,
+    "matches": [
+      {
+        "slot": 29,
+        "id": 30
+      }
+    ],
+    "snapshot_sha256": "07014031ac94b8e139ac9915a9ed9db1e783559f488ad3574e99abc66615b289"
+  },
+  "cleanup": {
+    "event": "finished",
+    "hits": 110,
+    "restored": 4,
+    "detached": true,
+    "error": 0
+  },
+  "self_test": {
+    "event": "finished",
+    "hits": 40,
+    "restored": 4,
+    "detached": true,
+    "error": 0
+  },
+  "trace_sha256": "ce1c8144ff9ba87d74d95e07934b0df06dedd5cd34f5118293b0ae9286da3418",
+  "aftermath_sha256": "5f7f0c45aad5f720b9254df8a4d31655ec4e29faba8eb17ab57bccce857fc804",
+  "sources_sha256": {
+    "tools/runtime_probe/trace_recovery.c": "03a8fcb3d949966e1f877d9d78f8ebe5042eef557cfd83289bc6cab055e21f84",
+    "tools/runtime_probe/recovery_event_snapshot.c": "5219eae84168541b9c2d450e2cc0bd3ade8df5f65eccb3c0f3a3f67114cc2a85",
+    "tools/runtime_probe/audit_recovery_trace.py": "c1276456939f412d449104b873332b6570ed345a4951970df6ee4909254fb691"
+  },
+  "limitations": [
+    "Only entry breakpoints; no function-exit trace or full RNG/state capture.",
+    "The archived payload was not captured at archive entry; later history content is corroboration, not byte-for-byte proof of the original argument.",
+    "Aftermath collected after user continued days; injury slot contents may be reused. Row index is invalidated; current injury bytes do not establish immediate return state.",
+    "Type6 observed; no active81 observed.62E700 skips archive for type81, so archive and81 are separate scenarios.",
+    "No complete match port or two complete match traces."
+  ]
+}

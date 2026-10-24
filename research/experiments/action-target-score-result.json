@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 24576,
+  "mismatches": 0,
+  "counts": {
+    "PC24": 8192,
+    "relation_calls": 177,
+    "zone_calls": 16383,
+    "command_changed": 177,
+    "006c9569": 24576,
+    "negative_bounds": 5628,
+    "zero_bounds": 363,
+    "refills": 6786,
+    "PC53": 8192,
+    "PC64": 8192,
+    "006c95a6": 1272,
+    "006c95af": 1272,
+    "006c95c0": 354,
+    "006c95ec": 177,
+    "006c95fa": 270
+  },
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_CW_TOP_unchanged": true,
+  "mutations_detected": 240,
+  "checker_output": "cases=24576 RNG=27921 mismatches=0",
+  "corpus_sha256": "c182e4de57a35ff956f0b65dd70f51e1a798c3adeaaff0b7ef088af7205cee79",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_score.c": "f88abcda62cf0320236bc51b301bbbf8f989db51fb7f99d18c24d5729a4b47e4",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_score.py": "34a7c756c7309c2f3b478cab4ad4bac30c5e95c621004ed65cd5d0606e71f8c7",
+    "tools/check_action_target_score/main.odin": "6340922fb3d18aa0aa05a56bc4a5b89e9748543309f6fc52b58df13973edb0ef",
+    "src/sim/numeric/action_player_factor.odin": "0128885e97930df17894af10be8940116499972b5d3c034f17cfcf4afdc25d45",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/geometry/action_target_score.odin": "640721041f9cc79c4a9ace02b79ab01986ba632e44a14bd58b370d21cabdd5d8",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9"
+  },
+  "entry": "006C955D",
+  "exits": [
+    "006C9613"
+  ],
+  "limitations": [
+    "Complete base score and conditional bonus006C955D..006C9613, PC24/53/64 and signed low-byte factor.",
+    "Actual7165B0,70DF40 and5407E0 execute; native relation fixture uses same-club class0 and an explicit signed relation word. General relation resolution is not ported.",
+    "No later action classification, final score, winner loop or downstream action."
+  ]
+}

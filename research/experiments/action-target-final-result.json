@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 24576,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_CW_TOP_unchanged": true,
+  "mutations_detected": 194,
+  "checker_output": "cases=24576 RNG=67656 score_minus20=6873 mismatches=0",
+  "entry": "0070D690",
+  "exits": [
+    "normal RET12 paths"
+  ],
+  "corpus_sha256": "6e2614c9de4162668efb90b138226f34b339fb0e9df16110f60825a5c9065b2c",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_final.c": "0b14c92dc079264dc2630e0b234d61fa95b77d86fd3597c2dee8a032cbc9a86a",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_final.py": "a3c1a2c2a132e802ed9dfd43b0dad3aa7968436753106cbf940b75d559c7288b",
+    "tools/check_action_target_final/main.odin": "936e2a5b21c0ba42435560fcb7829905f4aa353fec101468effc94f48c89752e",
+    "src/sim/geometry/action_target_final.odin": "e11863609fc779abf438e28f4a18bc4bd413b9a09954ed16a61d20c52f022b60"
+  },
+  "limitations": [
+    "Normal return paths for17 supported commands, PC24/53/64, actual role helper, ordered RNG, command and two byte outputs.",
+    "Pitch coordinates, angle0..359, runtime distance-table value explicit; carrier NULL only for commands21/37. Unsupported diagnostic/fatal branches excluded.",
+    "No full selector or match equivalence."
+  ]
+}

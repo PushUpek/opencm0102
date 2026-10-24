@@ -1,0 +1,198 @@
+{
+  "evidence": "static byte audit only; no native reaction execution or live equivalence",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "independent_decoder_matches": true,
+  "function_instruction_count": 521,
+  "category_bytes_checked": 128,
+  "category12_types": [
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "semantic_anchors_checked": 24,
+  "reaction_calls": [
+    {
+      "site": "0063101e",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "0063103f",
+      "target": "0x004cf5a0"
+    },
+    {
+      "site": "00631073",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "0063107c",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "0063108f",
+      "target": "0x008674e0"
+    },
+    {
+      "site": "006310a5",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006310ae",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006310be",
+      "target": "0x008674e0"
+    },
+    {
+      "site": "006310d4",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006310dd",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006310ed",
+      "target": "0x008674e0"
+    },
+    {
+      "site": "00631107",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "0063114d",
+      "target": "0x00547840"
+    },
+    {
+      "site": "00631161",
+      "target": "0x00547c50"
+    },
+    {
+      "site": "00631178",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "0063118f",
+      "target": "0x00547a10"
+    },
+    {
+      "site": "006311ad",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006311b6",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006311cc",
+      "target": "0x00419840"
+    },
+    {
+      "site": "006311fb",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "00631204",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "00631216",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "00631318",
+      "target": "0x00547840"
+    },
+    {
+      "site": "0063132c",
+      "target": "0x00547c50"
+    },
+    {
+      "site": "00631347",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "00631362",
+      "target": "0x00547a10"
+    },
+    {
+      "site": "006313b9",
+      "target": "0x00547810"
+    },
+    {
+      "site": "006313cd",
+      "target": "0x00547c10"
+    },
+    {
+      "site": "006313e4",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006313fa",
+      "target": "0x00547af0"
+    },
+    {
+      "site": "00631415",
+      "target": "0x00785790"
+    },
+    {
+      "site": "00631426",
+      "target": "0x00785790"
+    },
+    {
+      "site": "0063146e",
+      "target": "0x0090cfc0"
+    },
+    {
+      "site": "006314a3",
+      "target": "0x0090cfc0"
+    }
+  ],
+  "rng_call_sites": [
+    "0063101e",
+    "00631073",
+    "0063107c",
+    "006310a5",
+    "006310ae",
+    "006310d4",
+    "006310dd",
+    "00631107",
+    "00631178",
+    "006311ad",
+    "006311b6",
+    "006311fb",
+    "00631204",
+    "00631216",
+    "00631347",
+    "006313e4",
+    "0063146e",
+    "006314a3"
+  ],
+  "call_target_counts": {
+    "0x0090cfc0": 18,
+    "0x004cf5a0": 1,
+    "0x008674e0": 3,
+    "0x00547840": 2,
+    "0x00547c50": 2,
+    "0x00547a10": 2,
+    "0x00419840": 1,
+    "0x00547810": 1,
+    "0x00547c10": 1,
+    "0x00547af0": 1,
+    "0x00785790": 2
+  },
+  "sources_sha256": {
+    "research/functions/notify-message-static.json": "3c5e298d960c143b80009d7ab5df63e0dffb95885cec375aae52ae86ac297d04",
+    "tools/penalty_oracle/audit_notify_reactions.py": "9db83c6513c89ef5b23e48a2e8571debe277f6c210269f139700c7b72f821605",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090"
+  },
+  "open": [
+    "Original RNG state and trace replay",
+    "Native reaction side effects",
+    "Independent Odin reaction port",
+    "Full type81 helper graph"
+  ]
+}

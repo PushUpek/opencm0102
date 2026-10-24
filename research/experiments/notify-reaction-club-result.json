@@ -1,0 +1,80 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 7680,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "observer_matches_unobserved_original": true,
+  "static_audit": {
+    "helper_instructions": 270,
+    "independent_decoder_and_pe_bytes": true,
+    "helper_rng_sites": [
+      "00547ab2",
+      "00547b9a"
+    ],
+    "parent_instructions": 521
+  },
+  "original_constructor_setters_rng_relation_helpers": true,
+  "original_rng_table_verified": true,
+  "counts": {
+    "kind_77": 4800,
+    "effect_0": 6560,
+    "draws": 9575,
+    "source_relations_changed": 603,
+    "effect_1": 220,
+    "effect_-1": 900,
+    "kind_78": 960,
+    "kind_79": 960,
+    "kind_80": 960,
+    "zero_bound_no_advance": 171,
+    "nested_rng3": 73
+  },
+  "helper_traces": {
+    "0": 6617,
+    "12": 40,
+    "123": 60,
+    "46": 291,
+    "4": 159,
+    "1": 42,
+    "13": 66,
+    "45": 138,
+    "456": 267
+  },
+  "nested_rng_results": {
+    "0x547ab2": [
+      0,
+      1,
+      2
+    ],
+    "0x547b9a": [
+      0,
+      1,
+      2
+    ]
+  },
+  "mutations_detected": 1752,
+  "checker_output": "cases=7680 mismatches=0 draws=9575 reactions=[1920, 2880, 1481, 1280, 119]",
+  "abi_x87_seh_guards": true,
+  "corpus_sha256": "9dd47ec1df1473d04d61696a82641ba81a25133544d8988457587e067400bc13",
+  "sources_sha256": {
+    "src/sim/records/notify_reaction_club.odin": "6cf09cb600bc9b667078857c232d3b73bb764a54a96c485f2de02f4fa51ca941",
+    "src/sim/records/notify_reaction.odin": "f2048b9246986f6c45c2a6b2ec7932ca5201f78775b75319b0867bd1385aa265",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/check_notify_reaction_club/main.odin": "ecdaf8f7de256daaeda4ba022713011be3dda3c549451f5a8dd8839c6ea17b27",
+    "tools/penalty_oracle/notify_reaction_club.c": "6bede8a2b1233389d2c64386d14c8ec4019b651ffad4348ae8f96b2409332ab6",
+    "tools/penalty_oracle/notify_message_relocations.inc": "49aae2803c33c5a894c997b226d109920d95ec2f8bb14a3d13b9de3192d108ab",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/notify-message-static.json": "3c5e298d960c143b80009d7ab5df63e0dffb95885cec375aae52ae86ac297d04",
+    "research/functions/notify-relation-static.json": "1a8f4a50d0c2cc8a3c4d0e6d08c2e8273407a8aa98b69d3a89e35afb9d6a5f03"
+  },
+  "limitations": [
+    "Club present, forced route1, no nation; dispatcher capture only.",
+    "Distinct source/manager and distinct relation records; no pointer aliases between objects.",
+    "RNG in-table only; no refill. Type81, queue/expiry integration and live remain open."
+  ]
+}

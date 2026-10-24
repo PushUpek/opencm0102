@@ -1,0 +1,69 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "origin": "live queue snapshot; private normalized replay, not live function invocation",
+  "cases": 12,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "audit": {
+    "instructions": 977,
+    "relocations": 42,
+    "flag_reader_audit": {
+      "independent_decoder_matches": true,
+      "instructions": {
+        "00600a50": 164,
+        "005409b0": 44,
+        "0053b3d0": 81,
+        "005fe040": 73,
+        "0053b900": 45
+      },
+      "relocations": 58,
+      "reached_helpers": [
+        "00600A50",
+        "0053B900",
+        "005409B0",
+        "0053CA90",
+        "005FD210"
+      ],
+      "excluded_entrypoints_fatal": [
+        "0053B3D0",
+        "00540A50",
+        "005FD480",
+        "005FD6B0",
+        "diagnostics"
+      ],
+      "gate_instructions": {
+        "007875e0": 27,
+        "0053ca90": 68,
+        "005fd210": 59
+      },
+      "additional_relocations": 18
+    },
+    "snapshot_source": "Local objdump; GhidraMCP unavailable during acquisition."
+  },
+  "checker_output": "cases=12 live-derived preparation and original queue mismatches=0",
+  "snapshot_sha256": "c6148da3bf0382822b657f2e54b3fb8792557eda91bd621a7ba7bde8c0a4809e",
+  "corpus_sha256": "0e4d11686ab9e9058a6f6a84e71562d5a1422e0a75ddfb6880200d37c23bc1d0",
+  "sources_sha256": {
+    "tools/penalty_oracle/notify_queue_live_replay.c": "94f0a284a507ccb7aded7c7a39362e9c58c77bb33574b1031f4683d0afccd321",
+    "tools/penalty_oracle/run_notify_queue_live.py": "ec01bf23211a3e44382ce90ccf22661a89833a19adc9fbf658af319e736915db",
+    "tools/check_notify_queue_live/main.odin": "b8b38400452e3b75b3aab201a860fe5e8a5ddff2e42a4c81a89c19259647e5e4",
+    "src/sim/records/notify_queue.odin": "9705bcca3d7fbbbfe42fe2a185c4228150dfc00570217a8824239dae1ed54ff2",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/penalty_oracle/notify_queue_relocations.inc": "256d6405da4cdf3b07a503ca000f6b3449cb215a6615fb7528bc236feb60c4ba",
+    "tools/penalty_oracle/notify_gate_relocations.inc": "af26ca125099001420498fd4fff9f33a1a442431f3fe609d5fb7ebd928f331a4",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_notify_queue.py": "baac04244892f9a1ed7521ac7d14311be38ecba2404bc254f9d8e18d3efd779b",
+    "tools/penalty_oracle/run_notify_gate.py": "fbc9a2c6a86f99ed13c1a0a5fd17ccc4788884898f9ec759369789041e1193ce",
+    "tools/penalty_oracle/run_club_notify.py": "fb2f5ad2add1d0760caa698d70944a60af016c35a8ce81b9b682203dfca98328",
+    "research/functions/notify-queue-static.json": "8b33354e7ff6969ab0d35ae19c020ca63a5effb320d4fa89021c0837f79b200b",
+    "research/functions/notify-gate-static.json": "749ff2305d30f105745e531e9f17ccb58fe6facc880a0874e77991048e8fba87",
+    "research/functions/club-notify-static.json": "86cd8c4ae50d60754e0008958264b58597cbce4a9883ea8f54cba9646d7f5658"
+  },
+  "limitations": [
+    "Every captured message2001 and its 100-slot partition, normalized to manager16/count32 and first partition; payload preparation checked for bytes0..213.",
+    "Mode0 preserves captured message ID; mode1 clears ID to test generating a new sequence.",
+    "Does not observe expiry/history execution in the live process; no game memory writes or remote calls."
+  ]
+}

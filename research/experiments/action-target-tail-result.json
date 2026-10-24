@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 24576,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_CW_TOP_unchanged": true,
+  "mutations_detected": 217,
+  "checker_output": "cases=24576 RNG=148791 eligible=15105 changes=11676 mismatches=0",
+  "entry": "006C9613",
+  "exits": [
+    "006C986B"
+  ],
+  "RNG_sites": [
+    "0x6c9651",
+    "0x6c96bc",
+    "0x6c9729",
+    "0x6c97ad",
+    "0x6c97e1",
+    "0x6c982d",
+    "0x70d789",
+    "0x70d79c",
+    "0x70d89f",
+    "0x70da8b",
+    "0x70db63",
+    "0x70db92",
+    "0x70dd24",
+    "0x90d06e"
+  ],
+  "corpus_sha256": "4900b201d404610aa62b458d1e52b51085417c51544edb0b6a80c82cf21f9689",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_tail.c": "4e5740a1e7c787711e45a326e285072a17a3dc8d0c3c4ab92664e5a67e1a1937",
+    "tools/penalty_oracle/action_target_tail_support.inc": "774b70927a787e7273b909802e859deeb9aac95dd1b1f2406bf0e424d7f6e8b2",
+    "src/sim/geometry/action_target_classify.odin": "f6e3c3c0eed01b7a9f59dd2b933c29da421688e07994079dbff1de6169592788",
+    "src/sim/geometry/action_target_final.odin": "e11863609fc779abf438e28f4a18bc4bd413b9a09954ed16a61d20c52f022b60",
+    "src/sim/geometry/action_target_winner.odin": "4b2958e84d467adcaab7bae41435e03c2531c4195258994281882f1a5dc294c5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_tail.py": "0a651bfe11dfda73426157c97d7d427527814d274c973c6878ff9812b9af58cc",
+    "tools/check_action_target_tail/main.odin": "a06c2347a6979db77597686867d3b767548bae320687f72116d8307ea791eb59",
+    "src/sim/geometry/action_target_tail.odin": "ac805fb187e9f879bd3d48c3fe10011987f1b11b810bc488c40cf26ee5a3790a"
+  },
+  "limitations": [
+    "Continuous classification, actual0070D690, subsequent conditional RNG, eligibility and original strict winner stores. PC24/53/64.",
+    "Single candidate per fixture, finite normal helper domain, explicit runtime distance value. No actual candidate loop, factor/admission prefix or full selector."
+  ]
+}

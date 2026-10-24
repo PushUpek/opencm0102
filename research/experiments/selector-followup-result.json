@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "results": {
+    "grammar_french_metadata": {
+      "cases": 384,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 20,
+      "checker_output": "cases=384 mismatches=0 French article raw metadata",
+      "corpus_sha256": "122bee5ddd4b8fcd95c5d67a9eb9e3e7090125dbf2b7166c3232ad58e972483e"
+    },
+    "queue_alias_resize": {
+      "cases": 256,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 56,
+      "checker_output": "cases=256 mismatches=0 whole-slot alias across one guaranteed in-place resize",
+      "corpus_sha256": "8658ccbca97e1af6df4c385838611017df2616760f629143e261a2ccfba90a20"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "queue_message_alias",
+      "output": "cases=1024 mismatches=0 whole-slot message aliases without resize"
+    },
+    {
+      "checker": "queue_allocation_images_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "grammar_english",
+      "output": "cases=216 mismatches=0 English/default grammar"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_selector_followup.py": "44ec1454335484b646e76e35243458c7a4980ad94010f84f73fb47877c0e16d3",
+    "src/sim/records/grammar_french_metadata.odin": "261b133d77d91a77e258861ba5e36d424d0397d705691748a0856a01928347a0",
+    "src/sim/records/parent_event_growing_queue.odin": "deb67a7de136943bb706425c6761a2547408c6039b1544f2388db45595cd8a20",
+    "src/sim/records/grammar_english.odin": "50673722735df57abd0b1828fe38f0575451e1c1300092b8074a463057b62c10",
+    "tools/penalty_oracle/queue_heap_late.c": "50679164677981dde3748d3d6b2d0c2d0a5e9e58225c7d411f52a0af3c021ba6",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/grammar_french_metadata.c": "f58a4a788a33847f3cae79879b9cdc6ef1c8de535fa62d3b17bcf36855e024a4",
+    "tools/penalty_oracle/queue_alias_resize.c": "d38528a1fe16074e462dd072b02e7cb216cd56e0d67dfb1eb1af52c38d3090d4",
+    "tools/check_grammar_french_metadata/main.odin": "4bc692c1ff76b555fb14d07dc3d05692a6b7fe16837f76895e1a255df5aefc53",
+    "tools/check_queue_alias_resize/main.odin": "ded684b54f732c60774838b672711100a1a5c66452c498d81bb42a3f972f6bb2"
+  },
+  "limitations": [
+    "French article la/La, empty suffix, raw metadata0..5/default, ASCII names. No full entity resolver or GUI.",
+    "One successful explicitly guaranteed in-place resize with whole-slot message alias; original CRT HeapReAlloc executes and retained owner address is asserted. Preallocated OS block is larger than logical queue, so this tests address-stable resize, not moving growth. Moving/failing resize aliases and arbitrary overlaps remain open."
+  ]
+}

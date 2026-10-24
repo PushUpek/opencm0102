@@ -1,0 +1,837 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "series": "Q1-Q50",
+  "cases": 12800,
+  "mismatches": 0,
+  "completed_bounded_substeps": 50,
+  "checker_output": "cases=12800 mismatches=0 selected=22649 queue_writes=10578",
+  "repeat_identical": true,
+  "mutations_detected": 1640,
+  "real_786780_and_7863F0": true,
+  "real_785D40_classification_copy_5FD210": true,
+  "observed_unobserved_ring_message_partitions_counter_identical": true,
+  "ABI_CW_TOP_SEH_and_recipient_buffers_preserved": true,
+  "counts": {
+    "cases": 12800,
+    "selected": 22649,
+    "queue_writes": 10578,
+    "diagnostic_calls": 8600,
+    "controlled_stops": 0,
+    "deduplicated": 12071,
+    "position_wraps": 113
+  },
+  "counter_wrap_fixtures": 875,
+  "return_values": [
+    0,
+    1
+  ],
+  "staff_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "initial_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "controlled_stop_ordinals": [],
+  "scenarios": [
+    {
+      "number": 1,
+      "mode": "targeted",
+      "profile": "none_active",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 344,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 2,
+      "mode": "targeted",
+      "profile": "all_active",
+      "counts": {
+        "cases": 256,
+        "selected": 1200,
+        "queue_writes": 738,
+        "diagnostic_calls": 344,
+        "deduplicated": 462,
+        "position_wraps": 6
+      }
+    },
+    {
+      "number": 3,
+      "mode": "targeted",
+      "profile": "only_staff_0",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 45,
+        "diagnostic_calls": 344,
+        "deduplicated": 33,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 4,
+      "mode": "targeted",
+      "profile": "only_staff_1",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 48,
+        "diagnostic_calls": 344,
+        "deduplicated": 26,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 5,
+      "mode": "targeted",
+      "profile": "only_staff_2",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 42,
+        "diagnostic_calls": 344,
+        "deduplicated": 32,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 6,
+      "mode": "targeted",
+      "profile": "only_staff_3",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 37,
+        "diagnostic_calls": 344,
+        "deduplicated": 37,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 7,
+      "mode": "targeted",
+      "profile": "only_staff_4",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 45,
+        "diagnostic_calls": 344,
+        "deduplicated": 33,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 8,
+      "mode": "targeted",
+      "profile": "only_staff_5",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 48,
+        "diagnostic_calls": 344,
+        "deduplicated": 26,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 9,
+      "mode": "targeted",
+      "profile": "only_staff_6",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 42,
+        "diagnostic_calls": 344,
+        "deduplicated": 32,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 10,
+      "mode": "targeted",
+      "profile": "only_staff_7",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 37,
+        "diagnostic_calls": 344,
+        "deduplicated": 37,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 11,
+      "mode": "targeted",
+      "profile": "only_staff_8",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 45,
+        "diagnostic_calls": 344,
+        "deduplicated": 33,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 12,
+      "mode": "targeted",
+      "profile": "only_staff_9",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 48,
+        "diagnostic_calls": 344,
+        "deduplicated": 26,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 13,
+      "mode": "targeted",
+      "profile": "only_staff_10",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 42,
+        "diagnostic_calls": 344,
+        "deduplicated": 32,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 14,
+      "mode": "targeted",
+      "profile": "only_staff_11",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 37,
+        "diagnostic_calls": 344,
+        "deduplicated": 37,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 15,
+      "mode": "targeted",
+      "profile": "only_staff_12",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 45,
+        "diagnostic_calls": 344,
+        "deduplicated": 33,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 16,
+      "mode": "targeted",
+      "profile": "only_staff_13",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 48,
+        "diagnostic_calls": 344,
+        "deduplicated": 26,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 17,
+      "mode": "targeted",
+      "profile": "only_staff_14",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 42,
+        "diagnostic_calls": 344,
+        "deduplicated": 32,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 18,
+      "mode": "targeted",
+      "profile": "only_staff_15",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 37,
+        "diagnostic_calls": 344,
+        "deduplicated": 37,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 19,
+      "mode": "targeted",
+      "profile": "flag_2",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 344,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 20,
+      "mode": "targeted",
+      "profile": "flag_255",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 344,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 21,
+      "mode": "targeted",
+      "profile": "even_staff",
+      "counts": {
+        "cases": 256,
+        "selected": 608,
+        "queue_writes": 348,
+        "diagnostic_calls": 344,
+        "deduplicated": 260,
+        "position_wraps": 2
+      }
+    },
+    {
+      "number": 22,
+      "mode": "targeted",
+      "profile": "odd_staff",
+      "counts": {
+        "cases": 256,
+        "selected": 592,
+        "queue_writes": 390,
+        "diagnostic_calls": 344,
+        "deduplicated": 202,
+        "position_wraps": 4
+      }
+    },
+    {
+      "number": 23,
+      "mode": "targeted",
+      "profile": "mixed_exact_flags",
+      "counts": {
+        "cases": 256,
+        "selected": 420,
+        "queue_writes": 154,
+        "diagnostic_calls": 344,
+        "deduplicated": 266,
+        "position_wraps": 4
+      }
+    },
+    {
+      "number": 24,
+      "mode": "targeted",
+      "profile": "all_with_mixed_clubs",
+      "counts": {
+        "cases": 256,
+        "selected": 1200,
+        "queue_writes": 738,
+        "diagnostic_calls": 344,
+        "deduplicated": 462,
+        "position_wraps": 6
+      }
+    },
+    {
+      "number": 25,
+      "mode": "targeted",
+      "profile": "sweeping_flags",
+      "counts": {
+        "cases": 256,
+        "selected": 5,
+        "queue_writes": 1,
+        "diagnostic_calls": 344,
+        "deduplicated": 4,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 26,
+      "mode": "broadcast",
+      "profile": "none_active",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 0,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 27,
+      "mode": "broadcast",
+      "profile": "all_active",
+      "counts": {
+        "cases": 256,
+        "selected": 4096,
+        "queue_writes": 1851,
+        "diagnostic_calls": 0,
+        "deduplicated": 2245,
+        "position_wraps": 20
+      }
+    },
+    {
+      "number": 28,
+      "mode": "broadcast",
+      "profile": "only_staff_0",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 29,
+      "mode": "broadcast",
+      "profile": "only_staff_1",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 30,
+      "mode": "broadcast",
+      "profile": "only_staff_2",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 31,
+      "mode": "broadcast",
+      "profile": "only_staff_3",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 32,
+      "mode": "broadcast",
+      "profile": "only_staff_4",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 33,
+      "mode": "broadcast",
+      "profile": "only_staff_5",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 2
+      }
+    },
+    {
+      "number": 34,
+      "mode": "broadcast",
+      "profile": "only_staff_6",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 35,
+      "mode": "broadcast",
+      "profile": "only_staff_7",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 36,
+      "mode": "broadcast",
+      "profile": "only_staff_8",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 37,
+      "mode": "broadcast",
+      "profile": "only_staff_9",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 38,
+      "mode": "broadcast",
+      "profile": "only_staff_10",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 39,
+      "mode": "broadcast",
+      "profile": "only_staff_11",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 40,
+      "mode": "broadcast",
+      "profile": "only_staff_12",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 41,
+      "mode": "broadcast",
+      "profile": "only_staff_13",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 42,
+      "mode": "broadcast",
+      "profile": "only_staff_14",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 43,
+      "mode": "broadcast",
+      "profile": "only_staff_15",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 96,
+        "diagnostic_calls": 0,
+        "deduplicated": 160,
+        "position_wraps": 1
+      }
+    },
+    {
+      "number": 44,
+      "mode": "broadcast",
+      "profile": "flag_2",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 0,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 45,
+      "mode": "broadcast",
+      "profile": "flag_255",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "diagnostic_calls": 0,
+        "deduplicated": 0,
+        "position_wraps": 0
+      }
+    },
+    {
+      "number": 46,
+      "mode": "broadcast",
+      "profile": "even_staff",
+      "counts": {
+        "cases": 256,
+        "selected": 2048,
+        "queue_writes": 915,
+        "diagnostic_calls": 0,
+        "deduplicated": 1133,
+        "position_wraps": 8
+      }
+    },
+    {
+      "number": 47,
+      "mode": "broadcast",
+      "profile": "odd_staff",
+      "counts": {
+        "cases": 256,
+        "selected": 2048,
+        "queue_writes": 915,
+        "diagnostic_calls": 0,
+        "deduplicated": 1133,
+        "position_wraps": 11
+      }
+    },
+    {
+      "number": 48,
+      "mode": "broadcast",
+      "profile": "mixed_exact_flags",
+      "counts": {
+        "cases": 256,
+        "selected": 1024,
+        "queue_writes": 447,
+        "diagnostic_calls": 0,
+        "deduplicated": 577,
+        "position_wraps": 11
+      }
+    },
+    {
+      "number": 49,
+      "mode": "broadcast",
+      "profile": "all_with_mixed_clubs",
+      "counts": {
+        "cases": 256,
+        "selected": 4096,
+        "queue_writes": 1851,
+        "diagnostic_calls": 0,
+        "deduplicated": 2245,
+        "position_wraps": 20
+      }
+    },
+    {
+      "number": 50,
+      "mode": "broadcast",
+      "profile": "sweeping_flags",
+      "counts": {
+        "cases": 256,
+        "selected": 16,
+        "queue_writes": 6,
+        "diagnostic_calls": 0,
+        "deduplicated": 10,
+        "position_wraps": 0
+      }
+    }
+  ],
+  "corpus_sha256": "eadeb5590b256a810f0787d2a4f0271e9414017939c7d4d2fd3733071588d3c7",
+  "audit": {
+    "instructions": {
+      "007863f0": 98,
+      "00786780": 66,
+      "00785d40": 222,
+      "00786010": 39,
+      "00784eb0": 523,
+      "00785670": 92,
+      "005fd210": 59
+    },
+    "absolute_operands": 53,
+    "real3013_classification_zero_branch": true,
+    "diagnostic_boundary": "944CFF/90D130/944C9F/5E8290 adapters return0 and count calls; no real diagnostic text formatting",
+    "queue_existing_only": true
+  },
+  "limitations": [
+    "Standalone distribution of type3013, not yet composed with419840/419AD0 or reaction81.",
+    "16 valid canonical staff IDs16..31/count32, exact active byte1, two club fields with nation identity tokens.",
+    "Diagnostic formatting functions are adapters; null-target behavior verified only through guarded return, call count and message preservation.",
+    "P uses controlled785D40 success/failure returns; Q executes real785D40 in existing16x100-slot partitions.",
+    "Q uses actual5FD210 with all human9A01 flags0 and DD6BEC=0; renderer784100 trapped, not executed. No allocation/new partition/formatting/live proof."
+  ],
+  "sources_sha256": {
+    "src/sim/records/parent_event_distribution.odin": "dcfd88f731cb3642688ac937669d83b615000962d9970331e53a56b4f83473e0",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_parent_event_distribution/main.odin": "86a836cf31e8b6277fd8d392b8ef05b624d58b8310c073bbcfc3f7f34b848326",
+    "tools/penalty_oracle/parent_event_distribution.c": "88e868cad6da7e21b7d383d072ca158898d17bf31f46e2f0a3e9097c4f293876",
+    "tools/penalty_oracle/parent_event_distribution_relocations.inc": "96a41a13347377d082fa28a5897bdfbf6f0f633ff361bc1721a665e4c11e6771",
+    "tools/penalty_oracle/run_parent_event_distribution.py": "d4675c2caa13b5a8e834a1cc4b97b02a4980ba6f52c5a584c08a3a3f10ba54dc",
+    "research/functions/parent-event-distribution-static.json": "103899753de3c12ff6ead5623b6f207ca20de457e0f7d5380903498eba2db648",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_parent_event_registered.py": "fa48c91e70df8a55410df7a8958c0d8e5ba7095e815698226ccb0234e3369ba6",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860"
+  }
+}

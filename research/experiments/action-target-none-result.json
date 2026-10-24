@@ -1,0 +1,48 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 12288,
+  "mismatches": 0,
+  "end_exclusive": "0070ED8E",
+  "baseline_observed_identical": true,
+  "repeat_identical": true,
+  "counts": {
+    "rejected": 4098,
+    "0070ecb8": 12288,
+    "negative_bounds": 11370,
+    "recursive_calls": 360,
+    "zero_bounds": 2646,
+    "accepted": 8190,
+    "target_blocked": 5418,
+    "target_candidates_visited": 13068,
+    "0070ed3c": 8190,
+    "0070ed55": 8190,
+    "0090d06e": 360
+  },
+  "second_bound_range": [
+    -96630,
+    96885
+  ],
+  "mutations_detected": 53,
+  "checker_output": "cases=12288 accepted=8190 rejected=4098 adjust_branches=5850 zero_bounds=2646 RNG=variable mismatches=0",
+  "corpus_sha256": "03afbb6816a953ba917824345557e56b282a62587ca514736362820a60481bfd",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_none.c": "12de8813a48c0d36a134578f9da80f365f8a92b8a110d1df667681217b85dcfb",
+    "tools/penalty_oracle/run_action_target_none.py": "07b462753e27c070bb642b9a2f9cde0e1ec60672e29beb7a40468aff9b63025a",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/check_action_target_none/main.odin": "1b269c35d068ecdac73b0e08d6877b8b982b663080f9ab4bce2c959ec9319045",
+    "src/sim/geometry/action_target_none.odin": "c0b4734d44758163181381b6fa8768999e822b8d59ee8ed16b4105b7ac054c25",
+    "src/sim/geometry/action_random.odin": "324e7340872abce79f3f0144d98efc2380fd894eeaf741ca49a6f9e516f5c1be",
+    "tools/penalty_oracle/action_target_none_relocations.inc": "8bfda5fd0d264b32b622e4419ef1c3ba0fa1288bef5b7d0ef21ee0479a5e9965",
+    "src/sim/geometry/action_prefix.odin": "d665b5046086111ab2b58a6598578d13213f3a484a27b48a78564bba6f51e83c",
+    "src/sim/geometry/action_side_adjust.odin": "818e7b2708d07e374a34c52bc0aa5b3ee3c9956069575bcdd1b0158726be71b9",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c"
+  },
+  "limitations": [
+    "Full original006C87E0 returns no target: cached blocked source or bucket with no eligible candidates. Available candidates and rest of action are excluded.",
+    "Exact known frame bytes, registers, RNG, players/counters compared; no arbitrary scratch-register or all x87 status equivalence.",
+    "Finite source4D and established side-adjust numeric domain."
+  ]
+}

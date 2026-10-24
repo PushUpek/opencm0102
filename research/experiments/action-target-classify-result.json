@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 24576,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_CW_TOP_unchanged": true,
+  "mutations_detected": 103,
+  "checker_output": "cases=24576 RNG=50118 skips=1584 mismatches=0",
+  "entry": "006C9613",
+  "exits": [
+    "006C978D",
+    "006C986B"
+  ],
+  "corpus_sha256": "95afcdbfd92b00801a121358abded0b1454377024bee21ad6abb27f6bce93070",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_classify.c": "572325298a513746fc1d612fa23974e2a9f0e0fc4f49bfe6df231137996ad3ab",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_classify.py": "4e39e8f4849e82c92167bf70fe5688d61f16e1b3e451c4820d95470c38aef6a6",
+    "tools/check_action_target_classify/main.odin": "44160f829733c33b055e6f3209097fa7254b907ec8757dfcfe0c3b50d07092ad",
+    "src/sim/geometry/action_target_classify.odin": "f6e3c3c0eed01b7a9f59dd2b933c29da421688e07994079dbff1de6169592788"
+  },
+  "limitations": [
+    "Complete classification block and early rejection, real6F5B20/717410, PC24/53/64.",
+    "Resolved tactical word supplied to Odin; native helper reads actual fixture table. Final score0070D690 and candidate iterator not executed."
+  ]
+}

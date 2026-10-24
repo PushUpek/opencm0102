@@ -1,0 +1,21 @@
+{
+  "cases": 64,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 496,
+    "restored": 9,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=64 accepted=42 rejected=22 adjust_branches=30 zero_bounds=0 RNG=variable mismatches=0\n",
+  "trace_sha256": "a6abf46ce8e8898e05bbe99c4869b13a0316fe1166f073bd23afe60b1f47d2c9",
+  "corpus_sha256": "7401952c5b645cc8396d743168fd6524003500c1c2ecddfe31f143f43ade14ab",
+  "sources_sha256": {
+    "tools/runtime_probe/run_action_random_extended_self_test.py": "7f29ade1f4219e8d35752fc8ea972f28774ea8d53695384a71c64118273ef895",
+    "tools/runtime_probe/trace_action_random_extended.c": "92bdbcf367af8d0ad9ea74a04129b3228d34c0db830fc12ccf4edb1f82d25194",
+    "tools/runtime_probe/action_live_capture.inc": "53daadab599ffabdc8a9ae10ccf045771d2f9fd0ef0730bd19a41b82ae5b61f6",
+    "tools/check_action_random_extended_live/main.odin": "8f165bbf81cc60d030a6e92e75a9dd99dcff2cc0bfaa0750f75823e513a4195c",
+    "tools/penalty_oracle/action_random.c": "50a5120c4234cdca62f008717efd4484aea1688214406084bd30bfe4be3ffd8b"
+  }
+}

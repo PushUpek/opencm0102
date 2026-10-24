@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-24",
+  "pid": 208,
+  "tid": 212,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "mismatches": 0,
+  "accepted_live": true,
+  "diagnostic_only": false,
+  "counts": {
+    "PC53": 32,
+    "source_present": 25,
+    "relation_calls": 3,
+    "command_changed": 1,
+    "RNG": 67
+  },
+  "cleanup": {
+    "event": "finished",
+    "hits": 258,
+    "restored": 12,
+    "detached": true,
+    "error": 0
+  },
+  "mutations_detected": 40,
+  "checker_output": "cases=32 RNG=67 mismatches=0\n",
+  "trace_sha256": "e7e0dd1232fff2b78478472d443aaf2164e0bc3601bb70df1f75089c7edb81a6",
+  "corpus_sha256": "3dfb624de963bf0af0828f69a2d161dc3df4f0fa5395db4090e525184a7e60e9",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "audit_current_sources_sha256": {
+    "tools/runtime_probe/audit_target_score_live.py": "d1964140a7ad23317f64f52abe29d2e32326574d01c51618e61f5faf7d49f7d3",
+    "tools/runtime_probe/trace_target_score.c": "c363aedd5f468afddc659799d878cab2f2558edb301038c3466c5a36879846b0",
+    "tools/runtime_probe/target_score_live_capture.inc": "6388d710392781b06bb94ef3be946823549defbe653af3b7e4d1ce96c0101741",
+    "tools/check_target_score_live/main.odin": "4a8f1a3dd007cf4edc88775a3fdf5e579621843370f85e904b10af27d45e4a35",
+    "src/sim/geometry/action_target_score.odin": "640721041f9cc79c4a9ace02b79ab01986ba632e44a14bd58b370d21cabdd5d8"
+  },
+  "limitations": [
+    "Only006C955D..006C9613; base score and bonus, not final score/winner/full match. Relation is captured from actual005407E0 return when reached, not independently resolved from entity graphs."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 6144,
+  "mismatches": 0,
+  "counts": {
+    "PC24": 2048,
+    "value0": 4848,
+    "threshold_calls": 2592,
+    "role_calls": 16173,
+    "distance_calls": 2994,
+    "PC53": 2048,
+    "PC64": 2048,
+    "value1": 972,
+    "value2": 324
+  },
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_PRNG_CW_TOP_unchanged": true,
+  "mutations_detected": 60,
+  "checker_output": "cases=6144 values0/1/2=[4848, 972, 324] mismatches=0",
+  "corpus_sha256": "40da278ff2eafc31aff08b262aadeab6e5d9d8eee2ea8504d1aef6152ffeeb66",
+  "sources_sha256": {
+    "tools/penalty_oracle/run_action_target_cover.py": "b96b52924b7d7242ec8899d9fa70597a73d334764e3921a5510c8d3e7e2be842",
+    "tools/penalty_oracle/action_target_cover.c": "13fd6efe653bb3cb05ff6b1c3fb898be451a4af52336251ed821743226acbc83",
+    "tools/penalty_oracle/action_target_cover_relocations.inc": "cc5ebf82c3690810286d75bb20e9fb51a5f5d64f3ab1871bfc4fc4c251d2a131",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_action_target_cover/main.odin": "eb3defd92876fb19801d7d058cb37b7b48d5b067ae214230086112a56c51984c",
+    "src/sim/geometry/action_target_cover.odin": "43ce96ad084f637b05dda5b3dd8ee73ac3f55c7c6f90888c26192ec101bd40de",
+    "src/sim/geometry/angle_gate.odin": "0a78ae72ab14f5a4a31f4b57fbb6579b2bbe692deda9b80563d3d9e8f8ed6509",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b"
+  },
+  "limitations": [
+    "Full006CB780 and actual subordinate helpers, source present, side0/1 and reached pitch coordinates0..8/0..11.",
+    "Raw runtime goal angle word and role tables supplied as inputs. Player context pointers either same match orNULL.",
+    "Not full selector, winner or action."
+  ]
+}

@@ -1,0 +1,1040 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "series": "U1-U50",
+  "cases": 12800,
+  "mismatches": 0,
+  "completed_bounded_substeps": 50,
+  "checker_output": "cases=12800 mismatches=0 selected=22649 queue_writes=19299 allocations=17487",
+  "repeat_identical": true,
+  "mutations_detected": 1673,
+  "real3013_785D40_partition_initialization_and_copy": true,
+  "real_distributors": true,
+  "real_classification_and5FD210": true,
+  "ABI_CW_TOP_SEH_recipient_and_allocation_guards": true,
+  "observed_unobserved_full_ring_partitions_message_counter_allocations_identical": true,
+  "counts": {
+    "cases": 12800,
+    "selected": 22649,
+    "queue_writes": 19299,
+    "deduplicated": 3350,
+    "allocations": 17487,
+    "diagnostics": 8600,
+    "counter_wrap_fixtures": 875,
+    "multi_allocation_fixtures": 1884,
+    "moving_resizes": 16011,
+    "created_but_deduplicated": 608
+  },
+  "max_allocations_per_fixture": 16,
+  "old_totals": [
+    0,
+    100,
+    200,
+    800,
+    1600
+  ],
+  "allocation_sizes": [
+    22300,
+    44600,
+    66900,
+    89200,
+    111500,
+    133800,
+    156100,
+    178400,
+    200700,
+    223000,
+    245300,
+    267600,
+    289900,
+    312200,
+    334500,
+    356800,
+    379100,
+    401400,
+    423700,
+    446000,
+    468300,
+    490600
+  ],
+  "scenarios": [
+    {
+      "number": 1,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "none_active",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 2,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "all_active",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 1200,
+        "queue_writes": 1076,
+        "deduplicated": 124,
+        "allocations": 913,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 21,
+        "multi_allocation_fixtures": 164,
+        "moving_resizes": 879,
+        "created_but_deduplicated": 8
+      }
+    },
+    {
+      "number": 3,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_0",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 50,
+        "deduplicated": 28,
+        "allocations": 14,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 6,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 0,
+        "created_but_deduplicated": 1
+      }
+    },
+    {
+      "number": 4,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_1",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 55,
+        "deduplicated": 19,
+        "allocations": 52,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 36,
+        "created_but_deduplicated": 4
+      }
+    },
+    {
+      "number": 5,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_2",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 68,
+        "deduplicated": 6,
+        "allocations": 59,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 11,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 45,
+        "created_but_deduplicated": 6
+      }
+    },
+    {
+      "number": 6,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_3",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 57,
+        "deduplicated": 17,
+        "allocations": 46,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 5,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 30,
+        "created_but_deduplicated": 3
+      }
+    },
+    {
+      "number": 7,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_4",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 59,
+        "deduplicated": 19,
+        "allocations": 62,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 6,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 48,
+        "created_but_deduplicated": 6
+      }
+    },
+    {
+      "number": 8,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_5",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 64,
+        "deduplicated": 10,
+        "allocations": 59,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 43,
+        "created_but_deduplicated": 10
+      }
+    },
+    {
+      "number": 9,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_6",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 55,
+        "deduplicated": 19,
+        "allocations": 44,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 11,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 30,
+        "created_but_deduplicated": 6
+      }
+    },
+    {
+      "number": 10,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_7",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 57,
+        "deduplicated": 17,
+        "allocations": 60,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 5,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 44,
+        "created_but_deduplicated": 3
+      }
+    },
+    {
+      "number": 11,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_8",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 73,
+        "deduplicated": 5,
+        "allocations": 70,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 6,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 56,
+        "created_but_deduplicated": 5
+      }
+    },
+    {
+      "number": 12,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_9",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 61,
+        "deduplicated": 13,
+        "allocations": 58,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 42,
+        "created_but_deduplicated": 8
+      }
+    },
+    {
+      "number": 13,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_10",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 57,
+        "deduplicated": 17,
+        "allocations": 67,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 11,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 53,
+        "created_but_deduplicated": 11
+      }
+    },
+    {
+      "number": 14,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_11",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 69,
+        "deduplicated": 5,
+        "allocations": 67,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 5,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 51,
+        "created_but_deduplicated": 5
+      }
+    },
+    {
+      "number": 15,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_12",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 78,
+        "queue_writes": 67,
+        "deduplicated": 11,
+        "allocations": 62,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 6,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 48,
+        "created_but_deduplicated": 5
+      }
+    },
+    {
+      "number": 16,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_13",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 61,
+        "deduplicated": 13,
+        "allocations": 66,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 50,
+        "created_but_deduplicated": 8
+      }
+    },
+    {
+      "number": 17,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_14",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 65,
+        "deduplicated": 9,
+        "allocations": 67,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 11,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 53,
+        "created_but_deduplicated": 9
+      }
+    },
+    {
+      "number": 18,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_15",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 74,
+        "queue_writes": 63,
+        "deduplicated": 11,
+        "allocations": 60,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 5,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 44,
+        "created_but_deduplicated": 4
+      }
+    },
+    {
+      "number": 19,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "flag_2",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 20,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "flag_255",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 21,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "even_staff",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 608,
+        "queue_writes": 539,
+        "deduplicated": 69,
+        "allocations": 445,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 11,
+        "multi_allocation_fixtures": 111,
+        "moving_resizes": 421,
+        "created_but_deduplicated": 4
+      }
+    },
+    {
+      "number": 22,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "odd_staff",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 592,
+        "queue_writes": 537,
+        "deduplicated": 55,
+        "allocations": 468,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 110,
+        "moving_resizes": 442,
+        "created_but_deduplicated": 4
+      }
+    },
+    {
+      "number": 23,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "mixed_exact_flags",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 420,
+        "queue_writes": 347,
+        "deduplicated": 73,
+        "allocations": 316,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 10,
+        "multi_allocation_fixtures": 89,
+        "moving_resizes": 295,
+        "created_but_deduplicated": 4
+      }
+    },
+    {
+      "number": 24,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "all_with_mixed_clubs",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 1200,
+        "queue_writes": 1076,
+        "deduplicated": 124,
+        "allocations": 913,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 21,
+        "multi_allocation_fixtures": 164,
+        "moving_resizes": 879,
+        "created_but_deduplicated": 8
+      }
+    },
+    {
+      "number": 25,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "sweeping_flags",
+      "distribution": "targeted",
+      "counts": {
+        "cases": 256,
+        "selected": 5,
+        "queue_writes": 3,
+        "deduplicated": 2,
+        "allocations": 2,
+        "diagnostics": 344,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 1,
+        "created_but_deduplicated": 0
+      }
+    },
+    {
+      "number": 26,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "none_active",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 27,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "all_active",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 4096,
+        "queue_writes": 3584,
+        "deduplicated": 512,
+        "allocations": 3178,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 256,
+        "moving_resizes": 3126,
+        "created_but_deduplicated": 15
+      }
+    },
+    {
+      "number": 28,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_0",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 182,
+        "deduplicated": 74,
+        "allocations": 120,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 68,
+        "created_but_deduplicated": 15
+      }
+    },
+    {
+      "number": 29,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_1",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 141,
+        "deduplicated": 115,
+        "allocations": 154,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 102,
+        "created_but_deduplicated": 20
+      }
+    },
+    {
+      "number": 30,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_2",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 199,
+        "deduplicated": 57,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 23
+      }
+    },
+    {
+      "number": 31,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_3",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 204,
+        "deduplicated": 52,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 23
+      }
+    },
+    {
+      "number": 32,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_4",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 169,
+        "deduplicated": 87,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 24
+      }
+    },
+    {
+      "number": 33,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_5",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 199,
+        "deduplicated": 57,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 23
+      }
+    },
+    {
+      "number": 34,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_6",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 204,
+        "deduplicated": 52,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 23
+      }
+    },
+    {
+      "number": 35,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_7",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 169,
+        "deduplicated": 87,
+        "allocations": 188,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 136,
+        "created_but_deduplicated": 24
+      }
+    },
+    {
+      "number": 36,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_8",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 211,
+        "deduplicated": 45,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 37,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_9",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 214,
+        "deduplicated": 42,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 38,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_10",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 197,
+        "deduplicated": 59,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 39,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_11",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 211,
+        "deduplicated": 45,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 40,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_12",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 214,
+        "deduplicated": 42,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 41,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_13",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 197,
+        "deduplicated": 59,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 42,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_14",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 211,
+        "deduplicated": 45,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 43,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "only_staff_15",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 256,
+        "queue_writes": 214,
+        "deduplicated": 42,
+        "allocations": 222,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 170,
+        "created_but_deduplicated": 28
+      }
+    },
+    {
+      "number": 44,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "flag_2",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 45,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "flag_255",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 0,
+        "queue_writes": 0,
+        "deduplicated": 0,
+        "allocations": 0,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 0,
+        "multi_allocation_fixtures": 0
+      }
+    },
+    {
+      "number": 46,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "even_staff",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 2048,
+        "queue_writes": 1795,
+        "deduplicated": 253,
+        "allocations": 1572,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 256,
+        "moving_resizes": 1520,
+        "created_but_deduplicated": 15
+      }
+    },
+    {
+      "number": 47,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "odd_staff",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 2048,
+        "queue_writes": 1757,
+        "deduplicated": 291,
+        "allocations": 1606,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 256,
+        "moving_resizes": 1554,
+        "created_but_deduplicated": 20
+      }
+    },
+    {
+      "number": 48,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "mixed_exact_flags",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 1024,
+        "queue_writes": 873,
+        "deduplicated": 151,
+        "allocations": 794,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 222,
+        "moving_resizes": 742,
+        "created_but_deduplicated": 20
+      }
+    },
+    {
+      "number": 49,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "all_with_mixed_clubs",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 4096,
+        "queue_writes": 3584,
+        "deduplicated": 512,
+        "allocations": 3178,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 32,
+        "multi_allocation_fixtures": 256,
+        "moving_resizes": 3126,
+        "created_but_deduplicated": 15
+      }
+    },
+    {
+      "number": 50,
+      "old_total": null,
+      "absent_profile": "every_third",
+      "recipient_profile": "sweeping_flags",
+      "distribution": "broadcast",
+      "counts": {
+        "cases": 256,
+        "selected": 16,
+        "queue_writes": 11,
+        "deduplicated": 5,
+        "allocations": 11,
+        "diagnostics": 0,
+        "counter_wrap_fixtures": 2,
+        "multi_allocation_fixtures": 0,
+        "moving_resizes": 7,
+        "created_but_deduplicated": 2
+      }
+    }
+  ],
+  "corpus_sha256": "66037602a9a53c1e3b1ee442f7d3f127c9ad4a12ffa6b6bd79905dbd458bf8e7",
+  "audit": {
+    "instructions": {
+      "007863f0": 98,
+      "00786780": 66,
+      "00785d40": 222,
+      "00786010": 39,
+      "00784eb0": 523,
+      "00785670": 92,
+      "005fd210": 59
+    },
+    "absolute_operands": 53,
+    "real3013_classification_zero_branch": true,
+    "diagnostic_boundary": "944CFF/90D130/944C9F/5E8290 adapters return0 and count calls; no real diagnostic text formatting",
+    "queue_existing_only": false,
+    "allocator_boundary": "945667 adapter: allocate new guarded host buffer, copy old bytes, free old; fresh bytesA5. Original CRT realloc not executed."
+  },
+  "limitations": [
+    "Standalone3013 direct enqueue or distribution, not yet composed with419840/419AD0 parent and dynamic queues.",
+    "945667 realloc adapter always succeeds and moves buffer; real CRT allocator/failure path not executed. Fresh allocation bytes fixedA5.",
+    "Old capacity0/100/200/800/1600 and canonical16 staff/count32; no repeated multi-event delivery in this corpus.",
+    "Actual human9A01==0/DD6BEC==0 suppresses formatter784100; diagnostic formatting remains adapter. No live/full-match proof.",
+    "Per-partition full block FNV hash compared; all fresh slots1..99 checked bytewise in native harness and old bytes guarded outside destination."
+  ],
+  "sources_sha256": {
+    "research/functions/parent-event-distribution-static.json": "103899753de3c12ff6ead5623b6f207ca20de457e0f7d5380903498eba2db648",
+    "src/sim/records/parent_event_distribution.odin": "dcfd88f731cb3642688ac937669d83b615000962d9970331e53a56b4f83473e0",
+    "src/sim/records/parent_event_growing_queue.odin": "33271abfd563dfce4d8c6b62f8be68367b1ff30f46f83bf153680bf6cd469ec1",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_parent_event_distribution/main.odin": "86a836cf31e8b6277fd8d392b8ef05b624d58b8310c073bbcfc3f7f34b848326",
+    "tools/check_parent_event_growing_queue/main.odin": "33ee60c2a4576522548f8c2b9ac3f510adf812d0febb5d4944fb5841b393d2e0",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/parent_event_distribution.c": "88e868cad6da7e21b7d383d072ca158898d17bf31f46e2f0a3e9097c4f293876",
+    "tools/penalty_oracle/parent_event_distribution_relocations.inc": "96a41a13347377d082fa28a5897bdfbf6f0f633ff361bc1721a665e4c11e6771",
+    "tools/penalty_oracle/parent_event_growing_queue.c": "2a8530d8d882a7f199ca505737b094b88deab0d085dcebd6c4e78172df5785f3",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_parent_event_distribution.py": "d4675c2caa13b5a8e834a1cc4b97b02a4980ba6f52c5a584c08a3a3f10ba54dc",
+    "tools/penalty_oracle/run_parent_event_growing_queue.py": "10c030fb37a240f484cc67107cb309c91acd2c5db4b7d472b3966191f30b2a4a",
+    "tools/penalty_oracle/run_parent_event_registered.py": "fa48c91e70df8a55410df7a8958c0d8e5ba7095e815698226ccb0234e3369ba6"
+  }
+}

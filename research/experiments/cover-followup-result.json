@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "verified_language_operands": 1815,
+  "results": {
+    "localization_prepositions": {
+      "cases": 48,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 42,
+      "checker_output": "cases=48 profiles=3 mismatches=0 French/Italian prepositions under neutral metadata100/100",
+      "corpus_sha256": "5cec704156538660a938d1ff3ff9d1ba087008d60e389d719b61d0aaae85e04f"
+    },
+    "queue_allocator_image_sequence": {
+      "cases": 128,
+      "steps": 24,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 119,
+      "checker_output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)",
+      "corpus_sha256": "31aefded8d2d7320358fd1592303c3d65ff785036f91a2b4fffd3476b4b9e7c4"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "localization_english_multi",
+      "output": "cases=272 templates=17 languages=English/default mismatches=0"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_repeated_recovery_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "localization_translated_multi",
+      "output": "cases=48 profiles=3 mismatches=0 Italian two-argument bodies and Danish reduced argument list"
+    },
+    {
+      "checker": "localization_french_reordered",
+      "output": "cases=48 profiles=3 mismatches=0 French resource profiles with reversed argument order"
+    },
+    {
+      "checker": "queue_allocator_fill_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_cover_followup.py": "a91003d94a14f1411b43f37c1c2cafb999837de41caaac002a6e799844da09d2",
+    "src/sim/records/localization_translated_multi.odin": "1f13bd580b59e6a5d8d86d60ef118cb2c89b7daea7234d200cb2de662199508e",
+    "src/sim/records/localization_prepositions.odin": "4f7f6a83e8216013112c405653a61310d0de635c4f3a5a91f9be4719e38b3779",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/parent_event_growing_queue.odin": "f4c0abfe353023214bf14e9e82f6fa77f33e3ff979d4f20ca8ef68237c5319fb",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/queue_heap_late.c": "50679164677981dde3748d3d6b2d0c2d0a5e9e58225c7d411f52a0af3c021ba6",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_prepositions.c": "8dee9a638b0f4c8ff821f0ef9602f963b0add1ca21d00cc3cd5b441fecf3a044",
+    "tools/penalty_oracle/queue_allocator_image_sequence.c": "3af2fa59be5d8cf38ea6a06e296c2680c31f9cf9c4c133f5286337beeda6de8e",
+    "tools/check_localization_prepositions/main.odin": "2f61b8ca9e37c0b27f4cd79d77fa971718483ea4caede5d80e30ef8f266330d7",
+    "tools/check_queue_allocator_image_sequence/main.odin": "6c52e489e457c10ec0b10137a77a535e9ea959b30ae29bf68bbd4736a4c7ceaf"
+  },
+  "limitations": [
+    "French ID2 prefixes a-la/la and Italian ID4 alla, neutral metadata100/100 only; resulting marker space verified on16 name patterns per profile. Not actual entity genders or full language grammar.",
+    "Nonuniform allocator image supplied explicitly by caller; native bytes use seed+37*offset+(offset>>8),8 seeds,128x24 steps. Windows allocation contents are not assumed.",
+    "Pools and arbitrary pointer aliases remain open."
+  ]
+}

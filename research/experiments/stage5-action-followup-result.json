@@ -1,0 +1,219 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "results": {
+    "localization_translated_bodies": {
+      "cases": 432,
+      "repeat_identical": true,
+      "corpus_sha256": "0c4a3f4e4b4c466b4080ad507fa10f82093d5c20d27fc989801520c85fe4b187",
+      "mismatches": 0,
+      "mutations_detected": 24,
+      "checker_output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    "queue_alias_sequence": {
+      "cases": 128,
+      "repeat_identical": true,
+      "corpus_sha256": "7dfc60c99e2b8daa58ef64bf6f07686d4c89027fcc78ca74b7028ac8e6869806",
+      "mismatches": 0,
+      "mutations_detected": 90,
+      "checker_output": "cases=128 steps=1024 mismatches=0 (repeated targets, later loss and fresh recovery)"
+    },
+    "crt_region_recovery": {
+      "cases": 8,
+      "repeat_identical": true,
+      "corpus_sha256": "560c0bb6a5e0c70042ebe4c61ccc3f61895833eb3e59ad99b07a5a69f2477c99",
+      "validation": "original native invariants, no Odin allocator equivalence",
+      "allocations": 262144,
+      "preserved_bytes": 92143616,
+      "grow_shrink_pairs": 1024,
+      "rows": [
+        [
+          0,
+          2,
+          223,
+          8192,
+          32768,
+          30176,
+          2592,
+          2592,
+          2655,
+          7307264,
+          32768,
+          2,
+          2592,
+          2655,
+          128,
+          28544
+        ],
+        [
+          1,
+          2,
+          480,
+          8192,
+          32768,
+          20960,
+          11808,
+          11808,
+          11871,
+          15728640,
+          32768,
+          3,
+          11808,
+          11871,
+          128,
+          61440
+        ],
+        [
+          2,
+          2,
+          223,
+          4096,
+          32768,
+          13040,
+          19728,
+          19728,
+          19728,
+          7307264,
+          32768,
+          1,
+          19728,
+          19728,
+          128,
+          28544
+        ],
+        [
+          3,
+          2,
+          480,
+          4096,
+          32768,
+          12896,
+          19872,
+          19872,
+          19872,
+          15728640,
+          32768,
+          2,
+          19872,
+          19872,
+          128,
+          61440
+        ],
+        [
+          4,
+          3,
+          223,
+          8192,
+          32768,
+          17120,
+          15648,
+          15648,
+          15679,
+          7307264,
+          32768,
+          4,
+          15648,
+          15679,
+          128,
+          28544
+        ],
+        [
+          5,
+          3,
+          480,
+          8192,
+          32768,
+          14816,
+          17952,
+          17952,
+          17982,
+          15728640,
+          32768,
+          8,
+          17952,
+          17982,
+          128,
+          61440
+        ],
+        [
+          6,
+          3,
+          223,
+          4096,
+          32768,
+          12904,
+          19864,
+          19864,
+          19864,
+          7307264,
+          32768,
+          3,
+          19864,
+          19864,
+          128,
+          28544
+        ],
+        [
+          7,
+          3,
+          480,
+          4096,
+          32768,
+          12896,
+          19872,
+          19872,
+          19872,
+          15728640,
+          32768,
+          7,
+          19872,
+          19872,
+          128,
+          61440
+        ]
+      ]
+    }
+  },
+  "regressions": [
+    {
+      "checker": "grammar_english",
+      "output": "cases=216 mismatches=0 English/default grammar"
+    },
+    {
+      "checker": "localization_translated",
+      "output": "cases=144 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "localization_plain",
+      "output": "cases=96 mismatches=0; full 1024-byte buffers, English fallback"
+    },
+    {
+      "checker": "render3013_text",
+      "output": "cases=3360 mismatches=0 (native renderer+English formatter+CRT; name/GUI external)"
+    },
+    {
+      "checker": "queue_loss_sequence",
+      "output": "cases=128 steps=1024 mismatches=0 (fresh recipient pairs)"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_stage5_action_followup.py": "faa454a2ea28964d4d06d7b67f3cb3ce6a55506183c812e95348aeefc7eb3567",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/parent_event_growing_queue.odin": "e6475319f79fc7dad5392a8ec0a8cf167449935b379e6c6d27fbaad82ccc8b34",
+    "tools/penalty_oracle/crt_pool_stress.c": "8196b2497cb21b181d1c71592cadb4d46a86e9cefb4143a9a97b51ed8f9a788e",
+    "tools/penalty_oracle/queue_heap_late.c": "5124dd1cd9127f955740c183ac44454bb7946fb6a09a80ef0faf92a6fdc8a3a2",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/localization_translated_bodies.c": "a1073b40c7dcdd82e90a986625a0ddef65bfa45985fd338ddb2dbae755bab54e",
+    "tools/penalty_oracle/queue_alias_sequence.c": "fafa977fa78880b36b0153ba797cf1bc0835ea009ffc08899e427a7284d4a04d",
+    "tools/penalty_oracle/crt_region_recovery.c": "c00ca641ad4fdfc99152449b05be477ac0f94f3313d9b01a74a1181e7cd4dbbc",
+    "tools/check_localization_translated_bodies/main.odin": "58bae35bca90ac7d70c76e441776974babc52e010fcbe899c665dc7273451cef",
+    "tools/check_queue_alias_sequence/main.odin": "f8aade8576669565562f2198402e50c5ff4f7038e610aabd317f404c17ee5550"
+  },
+  "limitations": [
+    "Six one-name resource templates; translated bodies and escaped newlines added. Multilingual grammar, multi-argument bodies and GUI remain open.",
+    "Repeated recipients before buffer loss; fresh recipient pair after loss. Arbitrary aliases into lost owners are excluded.",
+    "CRT recovery uses original allocator and invariant checks, not full Odin pool model."
+  ]
+}

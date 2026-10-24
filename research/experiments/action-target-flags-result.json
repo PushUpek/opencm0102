@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 49152,
+  "mismatches": 0,
+  "counts": {
+    "PC24": 16384,
+    "flag_other": 18171,
+    "no_draw_cases": 35175,
+    "wide_calls": 1017,
+    "deep_calls": 999,
+    "006c94fb": 12852,
+    "refills": 3777,
+    "PC53": 16384,
+    "PC64": 16384,
+    "flag_one": 30981,
+    "006c9529": 2073
+  },
+  "repeat_identical": true,
+  "baseline_observed_identical": true,
+  "arena_CW_TOP_unchanged": true,
+  "mutations_detected": 104,
+  "checker_output": "cases=49152 RNG=14925 mismatches=0",
+  "corpus_sha256": "b0868ac4da3c5295a3ae889854ba6fd5b170121cd1c6f97b2ce09564da83913f",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_flags.c": "c6e51c8bdc6853786cbe50b5dd9730363927180180be1fd7907e83bae838d091",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_flags.py": "91c86193ac58898b76fa475097c0c306efd7e55990e9c0288c699978167f53b1",
+    "tools/check_action_target_flags/main.odin": "f229972c12122af284e0a27a7a0a7d2cae9e070d40ba5a26e9cce273df835c16",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/geometry/action_target_flags.odin": "5c1d33cbed3703171c46af21dbc62c7a2415740d01ca7c1b6484777f867a7d06",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9"
+  },
+  "entry": "006C949B",
+  "exits": [
+    "006C955D"
+  ],
+  "limitations": [
+    "Full flag block006C949B..006C955D, candidate side0/1,signed bytes,valid PRNG biases.",
+    "Keeper presence/position and direct role word are raw inputs; actual original helpers and RNG execute.",
+    "No winner selection or downstream action."
+  ]
+}

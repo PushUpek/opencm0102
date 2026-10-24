@@ -1,0 +1,364 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 10240,
+  "mismatches": 0,
+  "completed_bounded_substeps": 10,
+  "repeat_identical": true,
+  "observed_final_state_matches_unobserved_original": true,
+  "real_event_constructor_parameter_setter_dispatch": true,
+  "continuous_update_cases": 3072,
+  "recursive_updates": 7168,
+  "parameter_writes": 71680,
+  "rng_calls": 0,
+  "abi_x87_seh_buffers_preserved": true,
+  "audits": {
+    "event": {
+      "instructions": {
+        "004d9460": 108,
+        "0077bbe0": 41,
+        "0054a110": 5,
+        "00417c10": 16,
+        "00785790": 40,
+        "007861e0": 69,
+        "00867240": 219,
+        "00549d60": 35
+      },
+      "total_instructions": 533,
+      "callees": [
+        {
+          "site": "004d949e",
+          "target": "0x944cff"
+        },
+        {
+          "site": "004d94bb",
+          "target": "0x90d130"
+        },
+        {
+          "site": "004d94cb",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "004d94db",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "004d94fb",
+          "target": "0x77bbe0"
+        },
+        {
+          "site": "004d953d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d954b",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d955d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d956f",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9581",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9594",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95aa",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95bb",
+          "target": "0x7861e0"
+        },
+        {
+          "site": "0077bc09",
+          "target": "0x54a110"
+        },
+        {
+          "site": "0077bc3b",
+          "target": "0x417c10"
+        },
+        {
+          "site": "007857d4",
+          "target": "0x944cff"
+        },
+        {
+          "site": "007857ee",
+          "target": "0x90d130"
+        },
+        {
+          "site": "007857fe",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "0078580f",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "00786202",
+          "target": "0x944cff"
+        },
+        {
+          "site": "0078623d",
+          "target": "0x944cff"
+        },
+        {
+          "site": "00786257",
+          "target": "0x90d130"
+        },
+        {
+          "site": "00786267",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "00786278",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "007862bd",
+          "target": "0x785d40"
+        },
+        {
+          "site": "0086725e",
+          "target": "0x4cf5a0"
+        },
+        {
+          "site": "008672dc",
+          "target": "0x866f60"
+        },
+        {
+          "site": "00867300",
+          "target": "0x8c5450"
+        },
+        {
+          "site": "00867319",
+          "target": "0x4d9460"
+        },
+        {
+          "site": "0086735a",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867376",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867390",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673ac",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673c6",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673e2",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673fc",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867418",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867433",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867452",
+          "target": "0x549d60"
+        },
+        {
+          "site": "0086746c",
+          "target": "0x867240"
+        },
+        {
+          "site": "0086748b",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008674ab",
+          "target": "0x867240"
+        },
+        {
+          "site": "008674ca",
+          "target": "0x549d60"
+        }
+      ],
+      "relocations": 45,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "veto": {
+      "instructions": 287,
+      "callees": [],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "lookup": {
+      "instructions": 24,
+      "independent_decoder_and_pe_bytes": true,
+      "callees": []
+    }
+  },
+  "signed_player3f_values": 256,
+  "stale_handler_distances": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "event_constructor_date_and_zero_slots",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 2,
+      "name": "club_and_source_parameters",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 3,
+      "name": "three_name_values_and_aliases",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 4,
+      "name": "prior_flags_parameter",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 5,
+      "name": "signed_player3f_parameter",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0,
+        "parameter7_true": 504
+      }
+    },
+    {
+      "number": 6,
+      "name": "dispatcher_without_handler",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 7,
+      "name": "dispatcher_stale_handler_near_boundary",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 8,
+      "name": "continuous_update_flag40_absent",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 9,
+      "name": "continuous_update_wrong_record_type",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 0,
+        "cleanup_calls": 0
+      }
+    },
+    {
+      "number": 10,
+      "name": "recursive_flag_cleanup_order",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "parameter_writes": 7168,
+        "recursive_updates": 7168,
+        "cleanup_calls": 7168
+      }
+    }
+  ],
+  "mutations_detected": 436,
+  "checker_output": "cases=10240 mismatches=0 events=10240 recursive_updates=7168",
+  "corpus_sha256": "31c93222f44e6c43d39a023608956b4d2d48deaff4b9c319b8e79f9ab3bf4e26",
+  "sources_sha256": {
+    "src/sim/records/player_update_event.odin": "a9d867357cf81e2cdc5f3ef97f3d99af8ab883b34050e571a3ec0178206dd450",
+    "src/sim/records/player_record_gate.odin": "1ad05a4704a7bdf6e7348dda32293380339762fcfcede8b9d208db6a84ff4c11",
+    "tools/check_player_update_event/main.odin": "bea274823781047f20cbb293065c04f38630f7b5dccd0ad73e47a25a1bd3c716",
+    "tools/penalty_oracle/player_update_event.c": "7957744b1f840bc37d08354a3650cbee91339dd17164b8fe06236cef2fb9728e",
+    "tools/penalty_oracle/player_update_event_relocations.inc": "090a7a048c6e9cd3ceff8bf13b0c784f53669da1457ab3bfe0852d37b48df2fb",
+    "tools/penalty_oracle/run_player_update_event.py": "22b93b36616b2bc72e7bf92b6a83758d62c6fc31b30d7419e174551346444b3e",
+    "research/functions/player-update-event-static.json": "028eaab474610cff9f04b73cf3474a58fae8d6ba225728bb8c6239b45a33815b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/player_record_gate_relocations.inc": "2678b9d48c61174e52d270f56a2958e728a909c923a9438d1663b0dc64f5e356",
+    "tools/penalty_oracle/player_veto_relocations.inc": "aa39b98a64f9dc1131563bc99162edd90c9304df51aa6937db7aab56f6db7b83",
+    "tools/penalty_oracle/notify_active_player_relocations.inc": "b91784b2fdf57782a0c1691d164d803f9545513bad0238772bf46396c8f12e23",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_player_update_veto.py": "98457aad5cc115528af0810287f20a2ccc1a0a34f9abd93165849f5fad154dd2",
+    "tools/penalty_oracle/run_notify_reaction_batch.py": "39e39cd2792bda75b9c10c66f779d356e374417abf97bd8080f59d2102f79182"
+  },
+  "limitations": [
+    "Only valid non-null player/source/club/name inputs; error logging paths are forbidden.",
+    "Dispatcher handler absent or stale; current handler785D40, downstream00419840 and delivery not covered.",
+    "Continuous original updater enters at867240; Odin composes real gate/event and tail from8672F8, not the entire guard prefix.",
+    "Nonzero flags use clubCF==source to pass original veto; recursion terminates at cleared4E.bit8.",
+    "Separate source/player/club/aux records; names may alias, wider partial overlaps untested.",
+    "No reaction/queue/expiry integration or live/full-match equivalence."
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 12800,
+  "mismatches": 0,
+  "completed_bounded_substeps": 50,
+  "repeat_identical": true,
+  "production_reaction81_uses_full_player_update": true,
+  "actual_nested_BC0_dispatcher_and_queue": true,
+  "outer_reaction_notification_dispatch_is_capture_boundary": true,
+  "intermediate_method_players_mapping_gate_cache_events_compared": true,
+  "observed_unobserved_full_player_ring_rng_relations_message_cache_identical": true,
+  "ABI_x87_SEH_and_neighbor_guards_preserved": true,
+  "counts": {
+    "cases": 12800,
+    "draws": 93032,
+    "method_calls": 17958,
+    "nested_events": 2013,
+    "actual_queue_writes": 467
+  },
+  "max_draws": 12,
+  "refill_sites": [
+    6492190,
+    6492275,
+    6492284,
+    6492325,
+    6492334,
+    6492372,
+    6492381,
+    6492536,
+    6492667,
+    6492676,
+    6492694
+  ],
+  "attribute_choices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "event_method_positions": [
+    0,
+    1,
+    2
+  ],
+  "mutations_detected": 3349,
+  "mutation_checker_selects_changed_fixture": true,
+  "checker_output": "cases=12800 mismatches=0 draws=93032 removed_flags=17958",
+  "audits": {
+    "relations": {
+      "helper_instructions": 270,
+      "independent_decoder_and_pe_bytes": true,
+      "helper_rng_sites": [
+        "00547ab2",
+        "00547b9a"
+      ],
+      "parent_instructions": 521
+    },
+    "player": {
+      "instructions": 279,
+      "relocations": 19,
+      "independent_decoder_and_pe_bytes": true,
+      "full_player_update_graph_ported": false
+    },
+    "lookup": {
+      "instructions": 24,
+      "independent_decoder_and_pe_bytes": true,
+      "callees": []
+    },
+    "event": {
+      "instructions": {
+        "004d9460": 108,
+        "0077bbe0": 41,
+        "0054a110": 5,
+        "00417c10": 16,
+        "00785790": 40,
+        "007861e0": 69,
+        "00867240": 219,
+        "00549d60": 35
+      },
+      "total_instructions": 533,
+      "callees": [
+        {
+          "site": "004d949e",
+          "target": "0x944cff"
+        },
+        {
+          "site": "004d94bb",
+          "target": "0x90d130"
+        },
+        {
+          "site": "004d94cb",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "004d94db",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "004d94fb",
+          "target": "0x77bbe0"
+        },
+        {
+          "site": "004d953d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d954b",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d955d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d956f",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9581",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9594",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95aa",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95bb",
+          "target": "0x7861e0"
+        },
+        {
+          "site": "0077bc09",
+          "target": "0x54a110"
+        },
+        {
+          "site": "0077bc3b",
+          "target": "0x417c10"
+        },
+        {
+          "site": "007857d4",
+          "target": "0x944cff"
+        },
+        {
+          "site": "007857ee",
+          "target": "0x90d130"
+        },
+        {
+          "site": "007857fe",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "0078580f",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "00786202",
+          "target": "0x944cff"
+        },
+        {
+          "site": "0078623d",
+          "target": "0x944cff"
+        },
+        {
+          "site": "00786257",
+          "target": "0x90d130"
+        },
+        {
+          "site": "00786267",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "00786278",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "007862bd",
+          "target": "0x785d40"
+        },
+        {
+          "site": "0086725e",
+          "target": "0x4cf5a0"
+        },
+        {
+          "site": "008672dc",
+          "target": "0x866f60"
+        },
+        {
+          "site": "00867300",
+          "target": "0x8c5450"
+        },
+        {
+          "site": "00867319",
+          "target": "0x4d9460"
+        },
+        {
+          "site": "0086735a",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867376",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867390",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673ac",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673c6",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673e2",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673fc",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867418",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867433",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867452",
+          "target": "0x549d60"
+        },
+        {
+          "site": "0086746c",
+          "target": "0x867240"
+        },
+        {
+          "site": "0086748b",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008674ab",
+          "target": "0x867240"
+        },
+        {
+          "site": "008674ca",
+          "target": "0x549d60"
+        }
+      ],
+      "relocations": 45,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "gate": {
+      "instructions": {
+        "008c5450": 38,
+        "004cca30": 25,
+        "0068d1b0": 9
+      },
+      "callees": [
+        {
+          "site": "008c546d",
+          "target": "0x4cca30"
+        },
+        {
+          "site": "004cca44",
+          "target": "0x68d1b0"
+        },
+        {
+          "site": "004cca5e",
+          "target": "0x68d1b0"
+        }
+      ],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "veto": {
+      "instructions": 287,
+      "callees": [],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "queue": {
+      "instructions": 977,
+      "relocations": 42,
+      "flag_reader_audit": {
+        "independent_decoder_matches": true,
+        "instructions": {
+          "00600a50": 164,
+          "005409b0": 44,
+          "0053b3d0": 81,
+          "005fe040": 73,
+          "0053b900": 45
+        },
+        "relocations": 58,
+        "reached_helpers": [
+          "00600A50",
+          "0053B900",
+          "005409B0",
+          "0053CA90",
+          "005FD210"
+        ],
+        "excluded_entrypoints_fatal": [
+          "0053B3D0",
+          "00540A50",
+          "005FD480",
+          "005FD6B0",
+          "diagnostics"
+        ],
+        "gate_instructions": {
+          "007875e0": 27,
+          "0053ca90": 68,
+          "005fd210": 59
+        },
+        "additional_relocations": 18
+      },
+      "snapshot_source": "Local objdump; GhidraMCP unavailable during acquisition."
+    }
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "eligible_full_updater_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1051,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 2,
+      "name": "eligible_full_updater_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1573,
+        "method_calls": 235,
+        "nested_events": 235,
+        "actual_queue_writes": 0,
+        "event_at_method_0": 235
+      }
+    },
+    {
+      "number": 3,
+      "name": "eligible_full_updater_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1575,
+        "method_calls": 230,
+        "nested_events": 230,
+        "actual_queue_writes": 0,
+        "event_at_method_0": 230
+      }
+    },
+    {
+      "number": 4,
+      "name": "eligible_full_updater_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2095,
+        "method_calls": 464,
+        "nested_events": 211,
+        "actual_queue_writes": 0,
+        "event_at_method_1": 199,
+        "event_at_method_0": 12
+      }
+    },
+    {
+      "number": 5,
+      "name": "eligible_full_updater_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1572,
+        "method_calls": 229,
+        "nested_events": 229,
+        "actual_queue_writes": 0,
+        "event_at_method_0": 229
+      }
+    },
+    {
+      "number": 6,
+      "name": "eligible_full_updater_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2086,
+        "method_calls": 458,
+        "nested_events": 221,
+        "actual_queue_writes": 0,
+        "event_at_method_1": 79,
+        "event_at_method_0": 142
+      }
+    },
+    {
+      "number": 7,
+      "name": "eligible_full_updater_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2085,
+        "method_calls": 447,
+        "nested_events": 214,
+        "actual_queue_writes": 0,
+        "event_at_method_1": 82,
+        "event_at_method_0": 132
+      }
+    },
+    {
+      "number": 8,
+      "name": "eligible_full_updater_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2596,
+        "method_calls": 698,
+        "nested_events": 206,
+        "actual_queue_writes": 0,
+        "event_at_method_2": 75,
+        "event_at_method_1": 117,
+        "event_at_method_0": 14
+      }
+    },
+    {
+      "number": 9,
+      "name": "type5_early_exit_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1051,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 10,
+      "name": "type5_early_exit_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1576,
+        "method_calls": 237,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 11,
+      "name": "type5_early_exit_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1579,
+        "method_calls": 233,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 12,
+      "name": "type5_early_exit_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2088,
+        "method_calls": 455,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 13,
+      "name": "type5_early_exit_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1573,
+        "method_calls": 222,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 14,
+      "name": "type5_early_exit_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2083,
+        "method_calls": 456,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 15,
+      "name": "type5_early_exit_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2091,
+        "method_calls": 466,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 16,
+      "name": "type5_early_exit_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2600,
+        "method_calls": 689,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 17,
+      "name": "player4E_early_exit_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1055,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 18,
+      "name": "player4E_early_exit_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1575,
+        "method_calls": 237,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 19,
+      "name": "player4E_early_exit_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1574,
+        "method_calls": 233,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 20,
+      "name": "player4E_early_exit_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2090,
+        "method_calls": 463,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 21,
+      "name": "player4E_early_exit_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1573,
+        "method_calls": 232,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 22,
+      "name": "player4E_early_exit_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2089,
+        "method_calls": 451,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 23,
+      "name": "player4E_early_exit_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2081,
+        "method_calls": 460,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 24,
+      "name": "player4E_early_exit_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2606,
+        "method_calls": 689,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 25,
+      "name": "player49_early_exit_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1061,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 26,
+      "name": "player49_early_exit_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1581,
+        "method_calls": 236,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 27,
+      "name": "player49_early_exit_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1571,
+        "method_calls": 225,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 28,
+      "name": "player49_early_exit_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2092,
+        "method_calls": 460,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 29,
+      "name": "player49_early_exit_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1578,
+        "method_calls": 232,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 30,
+      "name": "player49_early_exit_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2090,
+        "method_calls": 468,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 31,
+      "name": "player49_early_exit_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2094,
+        "method_calls": 451,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 32,
+      "name": "player49_early_exit_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2603,
+        "method_calls": 685,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 33,
+      "name": "player4F_guard_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1051,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 34,
+      "name": "player4F_guard_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1570,
+        "method_calls": 226,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 35,
+      "name": "player4F_guard_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1570,
+        "method_calls": 216,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 36,
+      "name": "player4F_guard_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2082,
+        "method_calls": 466,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 37,
+      "name": "player4F_guard_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1584,
+        "method_calls": 226,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 38,
+      "name": "player4F_guard_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2087,
+        "method_calls": 467,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 39,
+      "name": "player4F_guard_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2084,
+        "method_calls": 457,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 40,
+      "name": "player4F_guard_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2607,
+        "method_calls": 685,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 41,
+      "name": "record_gate_hit_flags_none",
+      "counts": {
+        "cases": 256,
+        "draws": 1052,
+        "method_calls": 0,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 42,
+      "name": "record_gate_hit_flags_20000",
+      "counts": {
+        "cases": 256,
+        "draws": 1576,
+        "method_calls": 223,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 43,
+      "name": "record_gate_hit_flags_20",
+      "counts": {
+        "cases": 256,
+        "draws": 1570,
+        "method_calls": 222,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 44,
+      "name": "record_gate_hit_flags_20020",
+      "counts": {
+        "cases": 256,
+        "draws": 2084,
+        "method_calls": 464,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 45,
+      "name": "record_gate_hit_flags_40",
+      "counts": {
+        "cases": 256,
+        "draws": 1573,
+        "method_calls": 223,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 46,
+      "name": "record_gate_hit_flags_20040",
+      "counts": {
+        "cases": 256,
+        "draws": 2090,
+        "method_calls": 457,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 47,
+      "name": "record_gate_hit_flags_60",
+      "counts": {
+        "cases": 256,
+        "draws": 2086,
+        "method_calls": 461,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 48,
+      "name": "record_gate_hit_flags_20060",
+      "counts": {
+        "cases": 256,
+        "draws": 2605,
+        "method_calls": 680,
+        "nested_events": 0,
+        "actual_queue_writes": 0
+      }
+    },
+    {
+      "number": 49,
+      "name": "active_nested_queue_and_rng_refill",
+      "counts": {
+        "cases": 256,
+        "draws": 2586,
+        "method_calls": 713,
+        "nested_events": 225,
+        "actual_queue_writes": 225,
+        "event_at_method_1": 125,
+        "refills": 214,
+        "event_at_method_0": 100
+      }
+    },
+    {
+      "number": 50,
+      "name": "active_nested_queue_player_equals_aux",
+      "counts": {
+        "cases": 256,
+        "draws": 2588,
+        "method_calls": 731,
+        "nested_events": 242,
+        "actual_queue_writes": 242,
+        "event_at_method_1": 146,
+        "refills": 216,
+        "event_at_method_0": 96
+      }
+    }
+  ],
+  "corpus_sha256": "4cb5f12d30a51c44ca38aa6ea20de191ea48f76357fb4d82257e1258d29673c4",
+  "sources_sha256": {
+    "src/sim/records/notify_reaction_full.odin": "66b787e79dcbd7fdc184b0c742f77ceaed83db5d3b51f1d791a47cdee506b6bf",
+    "src/sim/records/notify_reaction_active.odin": "09721ac4f71727ee3e0d1631b5f7fffc9c958466262a68a7cfada0212dc5ab94",
+    "src/sim/records/player_update_full.odin": "461d1b7bd18f1b6ccbba954e63a8521c75470638a714457902cbd2f74a8bdebf",
+    "src/sim/records/player_update_event.odin": "a9d867357cf81e2cdc5f3ef97f3d99af8ab883b34050e571a3ec0178206dd450",
+    "src/sim/records/player_event_post.odin": "1d712d823a8c7d3e95aafcdb78b312d9fa20bfdc8efb11558a98b7221252a5f4",
+    "src/sim/records/player_event_queue.odin": "25b0e5ba604902a5cc6e96e9c7770d5caa1f5b9f984770dfc79c28c82f8f7c95",
+    "src/sim/records/player_update_veto.odin": "27e15396d970e48015d3cbdbcf33026493c048f4796d8be2193db6977ce94a2f",
+    "src/sim/records/player_record_gate.odin": "1ad05a4704a7bdf6e7348dda32293380339762fcfcede8b9d208db6a84ff4c11",
+    "src/sim/records/notify_queue.odin": "9705bcca3d7fbbbfe42fe2a185c4228150dfc00570217a8824239dae1ed54ff2",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090",
+    "tools/check_notify_reaction_full/main.odin": "67d6f365a280fbf4c1515c120b2c61bbb94554dda400eb58c6af04054aea2bcf",
+    "tools/penalty_oracle/notify_reaction_full.c": "a9681c2cb4dcac99b9184566b5e10ed722c0da199a0cdcadb4bdc14a93044f20",
+    "tools/penalty_oracle/run_notify_reaction_full.py": "35d3b6e92367c8b3b38dfcd205e9042afeed5d958b41602b71d9fbb64c78fb06",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/notify_message_relocations.inc": "49aae2803c33c5a894c997b226d109920d95ec2f8bb14a3d13b9de3192d108ab",
+    "tools/penalty_oracle/notify_active_player_relocations.inc": "b91784b2fdf57782a0c1691d164d803f9545513bad0238772bf46396c8f12e23",
+    "tools/penalty_oracle/player_update_event_relocations.inc": "090a7a048c6e9cd3ceff8bf13b0c784f53669da1457ab3bfe0852d37b48df2fb",
+    "tools/penalty_oracle/player_record_gate_relocations.inc": "2678b9d48c61174e52d270f56a2958e728a909c923a9438d1663b0dc64f5e356",
+    "tools/penalty_oracle/player_veto_relocations.inc": "aa39b98a64f9dc1131563bc99162edd90c9304df51aa6937db7aab56f6db7b83",
+    "tools/penalty_oracle/notify_queue_relocations.inc": "256d6405da4cdf3b07a503ca000f6b3449cb215a6615fb7528bc236feb60c4ba",
+    "tools/penalty_oracle/notify_gate_relocations.inc": "af26ca125099001420498fd4fff9f33a1a442431f3fe609d5fb7ebd928f331a4",
+    "research/functions/notify-active-player-static.json": "30f2abe603e2749b526e1817b2e5e848ed60eb92711fa1ffd701bbd3befad4d1",
+    "research/functions/player-update-event-static.json": "028eaab474610cff9f04b73cf3474a58fae8d6ba225728bb8c6239b45a33815b"
+  },
+  "limitations": [
+    "Six updater guard/gate families times eight reaction-mask subsets, plus refill/active-queue and auxiliary alias domains.",
+    "Canonical source/player IDs0..7 and stable lookup mapping; separate source/manager; optional player==source61.",
+    "GlobalAD9C6C=null: parent00419840 event-context path not covered.",
+    "Count32/managerID0 stale for primary48 domains; count16/managerID0 active and existing100-slot ring for final2 domains.",
+    "Actual nestedBC0 queue writes; final outer reaction message only prepared/captured, not dispatched into another queue.",
+    "No allocation/new partitions, complete expiry/outer-reaction delivery chain, broader overlaps or live/full-match evidence."
+  ]
+}

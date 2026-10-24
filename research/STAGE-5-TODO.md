@@ -1,8 +1,453 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
-Stan: 2026-10-21. Zakres i bramka wynikają z [punktu 5 planu](PLAN.md).
+Stan: 2026-10-24. Zakres i bramka wynikają z [punktu 5 planu](PLAN.md).
 Ta lista dotyczy całego etapu; krótsze serie wykonawcze są w
 [PROGRESS.md](PROGRESS.md). Zamknięcie serii nie zamyka etapu.
+
+## Seria 1–10 — klasyfikacja, końcowa punktacja i wybór — 2026-10-24
+
+To jest stan zleconej dziesiątki. Zaliczone podpunkty mają ograniczony,
+jawny kontrakt; otwarte rozszerzenia poniżej nie są zaliczone jako wykonane.
+
+- [x] 1. Klasyfikacja006C9613..006C978D i odrzucenie006C986B:
+  24576/0,50118 RNG,1584 odrzucenia,103 mutacje,PC24/53/64.
+- [x] 2a. Normalne ścieżki0070D690 dla17 komend:24576/0,
+  67656 RNG,194 mutacje;komenda i oba bajty wyjściowe zgodne.
+- [ ] 2b. Diagnostyczne/fatalne ścieżki helpera poza przyjętą domeną.
+- [x] 3a. Sterowanie rzeczywistą pętlą:4096/0,11470 wizyt,
+  4817 dopuszczeń do ciała,880 wejść w diagnostykęNULL,28 mutacji.
+- [ ] 3b. Pełne ciało selektora dla wielu kandydatów w jednym przebiegu;
+  test sterowania pętlą pomija punktację przez jawny adapter ciała.
+- [x] 4a. Ciągła klasyfikacja→0070D690→losowania→kwalifikacja→zwycięzca:
+  24576/0,148791 RNG,15105 kwalifikacji,11676 zmian,217 mutacji.
+- [ ] 4b. Złożyć pełny selektor z inicjalizacją,wszystkimi kandydatami
+  i skutkiem po wyborze006F56C0;obecny tail ma jednego kandydata.
+- [x] 5a. Dispatcher do wyniku wyboru w006C9889:52/0,4809 RNG,
+  6 wybranych celów,106 mutacji,52 perturbacje scratch.
+- [ ] 5b. Skutek po wyborze006F56C0,dalsza akcja i pełny006CFE10.
+- [x] 6a. Nowy kolektor klasyfikacji:self-test32/0,62 RNG,5 odrzuceń;
+  liveHSV–Man Utd32/0,65 RNG,1 odrzucenie,36 mutacji.
+  Przywrócono10/10 instrukcji,odłączono debugger,error0.
+- [ ] 6b. Live całego selektora,kolejności kandydatów i końcowego zwycięzcy.
+- [x] 7a. Kolejna próba flag live:5/0,cover0/flag0,cleanup7/7,error0.
+  SparingHSV–Man Utd zakończony1–1;osobny obserwator wyjątków odłączony.
+- [ ] 7b. Brakujące niezerowe gałęzie flag live i przyczyna wcześniejszej awarii.
+- [x] 8a. Francuski przedrostekla/La z surowymi metadanymi0..5/default,
+  także kodowaniem w starszych bajtach:384/0,20 mutacji.
+- [ ] 8b. Pełna gramatyka,resolver rzeczywistych encji i konstrukcjaGUI.
+- [x] 9a. Alias całego slotu przez jedną udaną realokację zachowującą
+  adres:256/0,56 mutacji;oryginalnyCRT,retencja adresu sprawdzana.
+  BlokOS jest większy od logicznej kolejki;nie jest to test przenoszącego wzrostu.
+- [ ] 9b. Aliasy po przeniesieniu bufora,błędzie realokacji,dowolne
+  nakładanie pamięci oraz pełne pule i dalszy rodzic.
+- [ ] 10. Rzeczywisty event81:0 kandydatów w668 aktywnych rekordach
+  po sparingu.Manager z nowego śladu212 trafień,cleanup4/4,error0;
+  pełny event nadal nie wystąpił.
+
+[Kontrakt i raporty](functions/action-target-tail.md).
+Najbliższe:pełna pętla z ciałem dla wielu kandydatów,skutek006F56C0,
+dalszy006CFE10 i kolektor całego wyboru. Ta seria nie zamyka etapu5.
+
+## Seria 1–5 — punktacja celu i próba po meczu — 2026-10-24
+
+- [x] 1a. Blok006C955D..006C9613:24576/0,PC24/53/64,
+  27921 RNG,240 mutacji; baseline,arena,CW i TOP zgodne.
+- [x] 1b. Redukcja zwycięzcy006C983C..006C986B:1024 sekwencje,
+  32768 kroków/0,84 mutacje; remis zachowuje wcześniejszego gracza.
+- [x] 1c. Dispatcher do006C9613:52/0,4770 RNG,75 mutacji,
+  52 perturbacje scratch. Nie wybiera jeszcze rzeczywistego zwycięzcy.
+- [ ] 1d. Klasyfikacja od006C9613,końcowa punktacja0070D690,
+  rzeczywista pętla kandydatów i pełny selektor.
+- [x] 2a. Kolektor punktacji:self-test32/0,104 RNG; live32/0,67 RNG,
+  3 wywołania relacji i1 zmiana komendy;12/12 instrukcji przywróconych,
+  debugger odłączony,error0. Relacja live jest obserwowanym wejściem.
+- [x] 2b. Samodzielne zakończenie sparingu4–1 i przejście do28 lipca.
+  Osobny obserwator wyjątków zakończył się z żywym procesem,error0;
+  wcześniejsze zamknięcie nie powtórzyło się w tej próbie.
+- [ ] 2c. Przyczyna poprzedniego zakończenia oraz brakujące gałęzie flag live.
+- [x] 3a. Surowe nazwyFF/FF w9 językach:576/0,72 mutacje;
+  odwzorowane dosłowne klamry po placeholderze,regresje zgodne.
+- [ ] 3b. Pozostałe metadane,pełna gramatyka encji,resolver i GUI.
+- [x] 4a. Alias wiadomości do całego slotu istniejącej kolejki:
+  1024/0,126 mutacji; sprawdzany pełny obraz partycji i źródła.
+- [ ] 4b. Aliasy przy zmianie rozmiaru,dowolne nakładanie pamięci,
+  pełne pule Odin i dalsze ścieżki rodzica.
+- [ ] 5. Aktywna81:brak kandydatów także po dalszym przewinięciu kariery;
+  bieżący skan i cleanup śladu zapisane w raporcie autonomicznym.
+
+[Kontrakt i odtworzenie](functions/action-target-score.md).
+Najbliższe:klasyfikacja i końcowa punktacja od006C9613;pełny selektor
+oraz rzeczywisty event81 nadal nie są zamknięte.
+
+## Seria 1–6 — flagi celu i samodzielne sterowanie — 2026-10-24
+
+- [x] 1a. Pełny blok006C949B..006C955D:49152/0,PC24/53/64,
+  14925 RNG,104 mutacje;baseline,arena,CW i TOP zgodne.
+- [ ] 1b. Dalsza punktacja od006C955D,pętla i zwycięzca.
+- [x] 2a. Dispatcher→wspólna korekta→flagi:52/0,4764 RNG,
+  66 mutacji,52 perturbacje scratch.6 wejść zcover2;nie pełny selektor.
+- [ ] 2b. Rzeczywisty wybrany cel,dalsza akcja i pełne006CFE10.
+- [x] 3a. Samodzielne wznowienie/pauza potwierdzone obrazem gry;
+  po restarcie samodzielne wczytanie zapisu,dobór11 i kick-off sparingu.
+- [x] 3b. Self-test flag32/0,35 RNG,7/7 przywróconych instrukcji,
+  odłączenie,error0 i poprawne dalsze zakończenie fixture.
+- [x] 3c. Nowy live w sparinguFC Bayern–Man Utd:32/0,10 RNG,
+  49 mutacji,7/7 przywróconych instrukcji,odłączenie,error0.
+  TylkoPC53,cover0 i wynikflag0;pełny selektor nadal otwarty.
+- [ ] 3d. Pierwsza próba25/0 zakończona przy90min,error8,restored0:
+  wyłącznie diagnostyka.Przyczyna nieustalona,nie oznaczona jako naprawiona.
+- [x] 4a. FR/IT:neutralne100/100 i surowe nazwyFF/FF (-1/255):
+  144/0,60 mutacji i zgodne poprzednie regresje.
+- [ ] 4b. Pozostałe metadane,pełna gramatyka encji,resolver i GUI.
+- [x] 5a. Osobny obraz każdej próby alokacji:3072/0,119 mutacji,
+  dwie fale utraty/odzyskania i zgodne poprzednie warianty.
+- [ ] 5b. Pełne pule Odin,dowolne aliasy,dalsze ścieżki rodzica.
+- [ ] 6. Aktywna81:skany po restarcie0/516 i po przygotowaniu meczu0/618,
+  15893staff,pool2800;manager z bieżącego śladu,cleanup4/4,error0.
+
+[Kontrakt i ograniczenia](functions/action-target-flags.md).
+Najbliższe:dalsza punktacja od006C955D,brakujące gałęzie flag live
+i diagnostyka zakończenia poprzedniej gry.
+
+## Seria 1–6 — pełne006CB780 i wspólna korekta — 2026-10-24
+
+- [x] 1a. Pełne006CB780:6144/0,PC24/53/64,wyniki0/1/2,60 mutacji;
+  arena,PRNG,CW i TOP bez zmian.
+- [ ] 1b. Flagi006C949B..006C955D,dalsza punktacja,pętla i zwycięzca.
+- [x] 2a. Dispatcher→006CB780→skan własnej strony do006C949B:
+  52/0,4764 RNG,62 mutacje i52 perturbacje scratch.
+- [ ] 2b. Rzeczywisty wybrany cel,dalsza akcja i pełne006CFE10.
+- [x] 3a. Kolektor helpera:self-test32/0,wszystkie3 wyjścia i punkty helperów,
+  7/7 instrukcji przywróconych,odłączenie,error0.
+- [x] 3b. Rzeczywisty live32/0:6 callerów,w tym4 wywołania006C8CFE,
+  4 progi,9 wywołań roli,5 odległości,22 mutacje,PRNG bez zmian.
+  7/7 instrukcji przywróconych,debugger odłączony,error0.
+- [ ] 3c. Wartości1/2 nie wystąpiły live;dalsze flagi i pełny selektor otwarte.
+- [x] 4a. Francuskie/włoskie przyimki przy neutralnych metadanych100/100:
+  48/0,42 mutacje;pozostałe metadane i pełna gramatyka nadal otwarte.
+- [ ] 4b. Rzeczywiste metadane encji,pozostałe profile,resolver i GUI.
+- [x] 5a. Jawny niejednorodny obraz świeżej alokacji:3072/0,119 mutacji,
+  dwie fale utraty/odzyskania;regresje dotychczasowych filli zgodne.
+- [ ] 5b. Pełne pule Odin,dowolne aliasy i dalsze ścieżki rodzica.
+- [ ] 6. Aktywna81 live:nadal0 kandydatów w654 aktywnych rekordach.
+
+[Kontrakt,raporty i odtworzenie](functions/action-target-cover.md).
+Najbliższe:flagi od006C949B;uzupełnić live niezerowych wyników helpera.
+
+## Seria 1–6 — wariant RNG(4), rodzaj akcji live i pamięć kolejki — 2026-10-24
+
+- [x] 1a. Dopuszczony kandydat→RNG(4)→trzy bajty sterujące006C8CCC:
+  12288/0,32049 RNG,wszystkie4 warianty,131 mutacji.
+- [ ] 1b. Wspólna korekta006C8CCC,zależność006CB780,punktacja,pętla i zwycięzca.
+- [x] 2a. Ciągły dispatcher→wariant:52/0,4764 RNG,59 mutacji.
+- [ ] 2b. Rzeczywisty wybrany cel,dalsza akcja i pełne006CFE10.
+- [x] 3a. Live32/0:18 akcji16 i14 akcji15,wszystkie4 warianty,
+  3 granice0,143 mutacje.7/7 instrukcji przywróconych,odłączenie,error0.
+- [ ] 3b. Live wspólnych korekt,wyboru zwycięzcy i dalszych skutków.
+- [x] 4a. Francuskie profile z odwróconą kolejnością nazwLDB(1,0):48/0,
+  42 mutacje,pełny bufor/wskaźnik,puste/długie/narodowe nazwy.
+- [ ] 4b. Pozostałe profile,pełna gramatyka,resolver nazw i konstrukcja GUI.
+- [x] 5a. Jawna zawartość świeżej alokacji:8 wartości,3072/0,119 mutacji;
+  względemA5 różne liczniki w128 krokach i hashe w2688.
+- [ ] 5b. Niejednorodne bufory,pełne pule Odin,dowolne aliasy i dalsze ścieżki rodzica.
+- [ ] 6. Aktywna81 live:nadal0 kandydatów w654 aktywnych rekordach.
+
+[Kontrakt,raporty i odtworzenie](functions/action-target-variant.md).
+Następny krok:wspólny blok006C8CCC i jego zależność006CB780.
+
+## Seria 1–6 — bramka kandydata, nowy mecz live i tłumaczenia — 2026-10-24
+
+- [x] 1a. Selektor rodzaju16 i bramka006C8D8F: niezależnie73728/0,
+  ciągły006C87E0→bramka12288/0,28488 RNG,107 mutacji.
+- [ ] 1b. RNG(4) w006C8DEC,dalsza punktacja,pętla i wybór zwycięzcy.
+- [x] 2a. Dispatcher→aktualizacja graczy→bramka:52/0,15 ocen,
+  6 przejść/9 odrzuceń,4758 RNG,52 mutacje.
+- [ ] 2b. Ciągła akcja po rzeczywistym wybraniu celu i pełne006CFE10.
+- [x] 3a. Nowy mecz:32/0,14 przejść/18 odrzuceń,21 mutacji;
+  5/5 instrukcji przywróconych,debugger odłączony,error0.
+  Wspólna gałąź15/16/103; rodzaj callera nie był zapisywany.
+- [ ] 3b. Live pełnego selektora i akcji,identyfikacja rodzaju i brakujące gałęzie.
+- [x] 4a. Włoskie teksty dwuargumentowe i duński pomijający argument:
+  48/0,42 mutacje,puste/długie/narodowe nazwy,bajty i wskaźnik wyniku.
+- [ ] 4b. Pozostałe profile,pełna gramatyka,resolver nazw i konstrukcja GUI.
+- [x] 5a. Dwie fale utraty i odzyskania kolejki:128×24=3072/0,
+  119 mutacji,kontrola utraconych ownerów i ponowne użycie partycji.
+- [ ] 5b. Pełny model pul Odin,dowolne wskaźnikowe aliasy i dalsze ścieżki rodzica.
+- [ ] 6. Aktywna81 live:ponownie0 kandydatów,tym razem654 aktywne rekordy.
+
+[Kontrakt,raporty i odtworzenie](functions/action-target-admission.md).
+Następny krok:przyjęty kandydat→RNG(4) w006C8DEC. Nie jest to jeszcze pełny wybór celu.
+
+## Seria 1–6 — współczynnik kandydata,32 live i pełny tekst English — 2026-10-24
+
+- [x] 1a. Pierwszy współczynnik dostępnego kandydata006C8964..006C8B3C:
+  12288/0 wPC24/53/64,16200 RNG,62 mutacje;471 rodzin zależnych od PC.
+- [ ] 1b. Selekcja rodzaju akcji od006C8B3C, dalsza punktacja i wybór zwycięzcy.
+- [x] 2a. Dispatcher→akcja→współczynnik:52/0,15 wywołań,4743 RNG,42 mutacje.
+  Odwinięcie harnessu doED8E nie jest prawdziwym wyborem celu.
+- [ ] 2b. Ciągła ścieżka z wybranym celem i pełnym006CFE10.
+- [x] 3a.32 rzeczywiste oceny kandydatów/64 RNG/13 źródeł, replay32/0,
+  44 mutacje.7/7 instrukcji przywróconych; debugger odłączony,error0.
+- [ ] 3b. Live pełnego wyboru celu i dalszej akcji; brakujące odrzucenia/korekty.
+- [x] 4a. Wszystkie17 obecnych szablonówEnglish/default:272/0 z gramatyką,
+  pełnym buforem i zwracanym wskaźnikiem; ciągły renderer8192/0, razem83 mutacje.
+- [ ] 4b. Inne języki, szersze nazwy i stany wejściowe, resolver i konstrukcja GUI.
+- [x] 5a. Stare partycje używane po odzyskaniu bufora:128×12=1536/0,
+  102 mutacje; hash i własność utraconego ownera zachowane.
+- [ ] 5b. Pełny model pul Odin, dowolne wskaźnikowe aliasy i dalsze ścieżki rodzica.
+- [ ] 6. Aktywna81 live:nadal0 kandydatów w671 aktywnych rekordach.
+
+[Kontrakt i raporty](functions/action-target-factor.md).
+Następna granica:selektor od006C8B3C. Stage-5 nadal otwarty.
+
+## Seria 1–6 — brak celu, druga połowa i tłumaczenia — 2026-10-24
+
+- [x] 1a. Akcja do0070ED8E z pełnym006C87E0 dla braku celu:12288/0,
+  13068 odwiedzonych kandydatów odrzuconych przez warunki wejściowe,53 mutacje.
+- [ ] 1b. Punktacja dostępnych kandydatów006C87E0 i dalsza akcja.
+- [x] 2a. Ciągły dispatcher z pustym kubełkiem celu:52/0,4713 RNG,28 mutacji.
+- [ ] 2b. Integracja ścieżek z wybranym celem i pełnym006CFE10.
+- [x] 3a. Druga połowa:1 rzeczywiste wywołanie, replay1/0 i ujemna granica-50.
+  Kolektor zakończony;9/9 instrukcji przywróconych, debugger odłączony.
+- [ ] 3b. Live odrzucenia/korekta strony/zagnieżdżenia oraz nowy helper doED8E.
+- [x] 4a. Sześć jednoargumentowych szablonów w9 tłumaczeniach:432/0;
+  ciągły renderer+lookup+tekst:162/0. Razem48 mutacji i identyczne powtórzenia.
+- [ ] 4b. Wieloargumentowe treści, pełna gramatyka wielojęzyczna i GUI.
+- [x] 5a. Powtarzani odbiorcy, późna utrata i świeże odzyskanie kolejki:1024/0,
+  90 mutacji. CRT:8 native workloadów,262144 alokacje,1024 pary grow/shrink.
+- [ ] 5b. Pełny model pul Odin, dowolne aliasy i dalsze ścieżki pełnego rodzica.
+- [ ] 6. Aktywna81 live:ponowne skany przed/po drugiej połowie bez kandydatów.
+
+[Kontrakt, odtworzenie i ograniczenia](functions/stage5-action-followup.md).
+To postęp w sześciu zakresach; pełne domeny i stage-5 nadal otwarte.
+
+## Seria 1–5 — akcja do0070ED5F i pomiar live — 2026-10-24
+
+- [x] 1. Port kolejnych dwóch losowań akcji:12288/0,29001 zdarzeń RNG,
+  trzy precyzje x87,51 mutacji; koniec przed006C87E0.
+- [x] 2. Dispatcher z rozszerzoną akcją:52/0,4713 zdarzeń RNG,
+  identyczne powtórzenia i27 wykrytych mutacji.
+- [x] 3. Rzeczywisty mecz:8 wejść akcji,24 losowania, replay8/0,
+  232 wykryte mutacje;9 instrukcji przywróconych, debugger odłączony.
+- [ ] 4. Aktywna reakcja81 live:0 kandydatów w671 aktywnych rekordach.
+  Użytkownik ma tylko obecną karierę; nie modyfikowano jej w celu wymuszenia zdarzenia.
+- [x] 5a. Angielska gramatyka:216/0; cztery nagłówki w9 tłumaczeniach:144/0.
+- [ ] 5b. Pełna gramatyka wielojęzyczna, pozostałe treści3013 i GUI.
+
+[Kontrakt, dowody i ograniczenia](functions/action-random-stage.md).
+Pełna akcja i zamknięcie stage-5 nadal otwarte.
+
+## Pełny419840 po utracie bufora — 2026-10-24
+
+- [x] Nowi odbiorcy drugiej wysyłki:960/0 pełnego rodzica z odzyskaniem
+  przez oryginalny CRT. Alokacja błędna1..8, pięć początkowych pojemności.
+- [x] Istniejący odbiorca:960/0 stanów przed rzeczywistymC0000005 pod785F43;
+  adres odczytu porównany, ograniczony do nieprzydzielonego zakresu<64KiB.
+- [x] Wiadomości/kolejka/diagnostyka oraz wcześniejsze RNG/x87/relacje/lista/data
+  porównane; stare utracone alokacje pozostają żywe i zachowują hash.
+- [x]1920/0, identyczne powtórzenia,281mutacji wykrytych i7świeżych regresji.
+- [ ] Dowolne aliasy/powtórzenia rodzica i duże przesunięcia od zerowej bazy.
+  Przy większych przesunięciach nie można zakładać, że odczyt wywoła wyjątek.
+
+[Kontrakt i granice](functions/parent-event-native-recovery.md),
+[raport](experiments/parent-event-native-recovery-result.json).
+
+## Nowa seria1–5 — renderer, pule i zdarzenie live — 2026-10-24
+
+- [x] Zgodność EXE otwartego w Ghidrze `/older/cm0102.exe` z `game/cm0102.exe`:
+  SHA-256 `0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86`.
+  Ghidra12.1.4/MCP7 na8089: dekompilacja działa. Starsza informacja o błędzie
+  SleighLanguageDescription opisuje poprzednią konfigurację.
+- [x] 1a. Oryginalny419C60/785830:16384/0 wyboru szablonu i odsyłaczy,
+  w tym brak wywołania formattera dla nieobsługiwanych rodzajów.
+- [ ] 1b. Pełna odmiana gramatyczna, zasoby innych języków i konstrukcja GUI.
+- [x] 1c.96/0 pełnych buforów dla6 angielskich szablonów bez odmiany oraz
+  3360/0 ciągłych419C60→66F4E0→CRT, z porównaniem tekstu i odsyłaczy.
+  Lookup nazwy i konstrukcja GUI pozostają granicami; inne języki/odmiana otwarte.
+- [x] 2a. CRT2/3:24 przebiegi fragmentacji, do16384 bloków;165888 początkowych
+  bloków i26977536 zachowanych bajtów.8 profili inicjalizacji,3 faktyczne błędy
+  OS i kontrola cleanup. Oryginalny memmove wymagał dodatkowych47 relokacji.
+- [x] 2b.8 oryginalnych przebiegów błędów reserve/commit po rozgrzaniu puli,
+  po32768 bloków, powrót do heap i kontrola całej zawartości.
+- [ ] 2c. Pełny model alokatora pul Odin i szersze sekwencje błędów.
+- [x] 3a.128 sekwencji po8 wysyłek:1024 kroki,256 kroków z utratą bufora,
+  odzyskiwanie przez nowe partycje, zachowane stare alokacje/hashe/metadane.
+- [x] 3b. Kanoniczny pełny419840:druga wysyłka odzyskuje bufor lub odczytuje
+  nieprzydzielony adres<64KiB;1920/0.
+- [ ] 3c. Szersze aliasy, powtórzenia i adresy zależne od mapowania.
+- [x] 4a. Rzeczywisty expiry→historia→reakcja6→786090/2001:110 wejść,
+  zgodny214-bajtowy payload w slocie29/ID30; indeks kontuzji unieważniony,
+  wpis historii44 bajty rodzaju6. Cleanup4/4 i odłączenie potwierdzone.
+- [ ] 4b. Aktywna81 live, wejścia/wyjścia/RNG i replay całego zdarzenia.
+  Typ81 pomija archiwizację w62E700; wymaga osobnego scenariusza.
+- [ ] 5. Pełny mecz:brak zintegrowanego silnika i dwóch pełnych śladów.
+  OtwarteM1–M10 są zależnościami implementacji, nie samym zadaniem pomiarowym.
+
+Nowe korpusy:20000/0, identyczne powtórzenia,394 wykryte mutacje,
+7 świeżych regresji i records check; osobno8 native workloadów błędów regionów. To postęp w pięciu zakresach, nie pięć
+zamkniętych punktów. [Zakres](functions/stage5-render-pools.md),
+[raport korpusów](experiments/stage5-render-pools-result.json),
+[dowód live i ograniczenia](experiments/recovery-observed-live-result.json).
+
+## Zlecone punkty1–5 — odbiór ograniczonych domen — 2026-10-23
+
+- [x] **1. Druga wysyłka po utracie bufora.**640/0:320 ponownych alokacji
+  przezrealloc(NULL),320 odczytówNULL+214 pod785F43. Własność starego bufora,
+  częściowy stan przed wyjątkiem i oba kolejne wywołania porównane.
+- [x] **2. Pełny419840 z realCRT.**19200/0 w domenachV/W; oba korpusy
+  identyczne z wcześniejszym adapterem. Dodatkowe9600/0 z błędem kolejki
+  oraz prawdziwym tekstem diagnostyki. Real944CF1/lista i945667/kolejka.
+- [x] **3.784100 i diagnostyka.**4096/0 z włączonym postprocessorem3013.
+  Korekta nazwy:784100 jest handlerem akcji, jego selektor782B70 zwraca0
+  dla3013.256/0 real splitpath/version/sprintf plus integracja z pełnym
+  rodzicem; adapterem pozostaje wyłącznie pokazanie okna5E8290.
+- [x] **4. CRT2/3: domena sukcesu.**450/0, oryginalna inicjalizacja pul,
+  malloc/realloc/free/memcpy; przejścia mały/duży blok i zachowanie bajtów.
+- [x] **5. Reakcja81, expiry i próby live.**12800/0 aktywnej81 wraz z
+  końcową wysyłką i wspólną kolejką;2624/0 expiry/historia/queue z realCRT.
+  Świeży snapshot gry:6 wiadomości2001,12 zgodnych prywatnych replayów.
+
+Wynik zbiorczy:49666/0, identyczne powtórzenia,1115 wykrytych mutacji,
+28 świeżych regresji bez różnic. Odbiór dotyczy jawnych domen, nie całych
+klas zachowań. Otwarte dalej:
+
+- [ ] Pełna treść/nagłówek3013 w419C60 i lokalizacja. Nie jest to784100.
+- [ ] Presja pamięci/fragmentacja i błędy inicjalizacji/regionów CRT2/3.
+- [ ] Szersze aliasy/sekwencje wielu błędów i odzyskań oraz pełny parent po
+  utracie bufora z kolejnymi odbiorcami; obecny błąd pełnego419840 to broadcast.
+- [ ] Ślad wykonania expiry/history/reakcji81 live. Snapshot+replay nie dowodzi
+  wykonania całego zdarzenia w grze; nie zamyka też bramki pełnego meczu.
+
+[Kontrakty1–5 i narzędzia](functions/stage5-next-five.md),
+[raport zbiorczy](experiments/stage5-next-five-result.json).
+
+## Późniejsze błędy CRT i rodzic419AD0 — 2026-10-23
+
+- [x] Real786780/7863F0→785D40→CRT mode0: udane powiększenia i błędy
+  alokacji1..16, istniejące partycje, counter/ID wrap, dedup i unread.
+  1360 kombinacji ×8 fixture =10880/0;90488 zapisów i7888 późnych błędów.
+- [x] Real419AD0 do powrotu, z pierwszą nieudaną dystrybucją oraz drugą
+  trasą bez enqueue:4080/0;1920 drugich tras po błędzie (640 NULL,1280
+  bez pasujących odbiorców). Wcześniejsze zapisy pozostają zachowane.
+- [x] Port parent_event_followup_queue, dokładna wiadomość/metadane/journal;
+  dodatkowo uzupełnione zerowanie globalB67A34 przez NULL-target7863F0,
+  w tym40 przypadków bez błędu alokacji.
+- [x] Dwa powtórzenia identyczne;1849+1235=3084 wykryte mutacje;
+  25 świeżych korpusów regresji bez różnic i records check poprawny.
+- [ ] Druga trasa wybierająca odbiorcę po utracie bufora: osobno istniejąca
+  i nowa partycja, ponowna alokacja i własność poprzedniego bufora.
+- [ ] Pełny419840 z błędami i udanymi alokacjami oryginalnego CRT;
+  potem formatter/diagnostic text, CRT2/3, reakcja81/expiry/live i mecz.
+
+To dwa kontrakty, a1360+510 to kombinacje testowe, nie1870 ukończonych
+punktów planu. Failures są wstrzyknięte na Windows API; udane wywołania
+wykonują realHeapAlloc/HeapReAlloc, nowe bajty są jawnie seedowaneA5.
+Stage5 i punkt10 pozostają otwarte. [Kontrakt](functions/queue-heap-late.md),
+[raport](experiments/queue-heap-late-result.json).
+
+## CRT i błędy kolejki — partia „kolejne1000” — 2026-10-23
+
+Zakres tej partii to dwa kontrakty.1000 oznacza kombinacje testowe CRT,
+nie1000 ukończonych punktów planu. Etap5 i punkt10 pozostają otwarte.
+
+- [x] Oryginalne944E46/944CF1/945667/9452CA/94895B w CRT mode0:
+  malloc/new/realloc, wyrównanie, granice rozmiaru, handler i własność bufora.
+  1000 domen ×8 fixture =8000/0;1052 wykryte mutacje.
+- [x] Real785D40→CRT przy błędzie pierwszej alokacji, także786780/7863F0:
+  1920/0,281 mutacji; metadane/NULL/message/counter/global zgodne.
+  Stary bufor pozostaje własnością callera mimo utraty wskaźnika przez kolejkę.
+- [x] Jawny buffer_lost i skutek zerowania globalnej flagi w porcie;
+  1920 sprawdzeń odrzucenia ponownego wejścia do modelu.
+- [x] Powtórzenia obu korpusów identyczne;23 świeże regresje bez różnic.
+- [ ] Błąd późniejszej alokacji po wcześniejszych zapisach oraz propagacja
+  przez419AD0/419840. Potem udana integracja rodzica z oryginalnym CRT.
+- [ ] Formatter784100 i rzeczywiste formatowanie diagnostyki; CRT2/3,
+  reakcja81/expiry/live oraz bramka pełnego meczu nadal otwarte.
+
+Błędy OS są wstrzyknięte na granicy HeapAlloc/HeapReAlloc. Nie doprowadzamy
+systemu do braku pamięci. Powtórne wejście odrzuca API modelu; nie przypisujemy
+tej dodatkowej bramki oryginalnej grze. V/W zachowują poprzednie ograniczenia.
+[Kontrakt](functions/crt-heap.md), [raport](experiments/crt-heap-result.json).
+
+## Seria C1–C10:008C5450 i lista rekordów — 2026-10-23
+
+Pełny gate008C5450, lookup004CCA30, iterator0068D1B0 i ciągły caller
+z dopasowaniem. Dalszy004D9460 i00419840 nadal otwarte.
+
+- [x] C1. Brak bitu40: bez lookupu i zmiany kursora.
+- [x] C2. Null list: miss czyści wyłącznie bit40.
+- [x] C3. Pusta lista: reset kursora i wywołanie iteratora.
+- [x] C4. Null payload: koniec wyszukiwania mimo następnika.
+- [x] C5. Niepasujące ID/typy rekordów: pełne przejście i miss.
+- [x] C6. Pierwsze/środkowe/ostatnie dopasowanie typu2.
+- [x] C7. Duplikaty ID: pierwsze pasujące ID+typ2 wygrywa.
+- [x] C8. Opcjonalne wyjście i rzeczywisty adres club+index*581.
+- [x] C9. Reset/pominięcie kursora, nieliniowe łańcuchy i zachowanie innych bitów.
+- [x] C10. Metoda→update→veto→008C5450→lookup/iterator→cleanup po guardzie4F.
+
+Wynik:10240/0,4352 trafienia,22914 wywołań iteratora; identyczne
+powtórzenie i1078 mutacji. Port gate/listy, oryginalny ciągły caller w oracle.
+[Kontrakt i ograniczenia](functions/player-record-gate.md).
+
+## Seria B1–B10: pełny helper00866F60 — 2026-10-23
+
+Port całego helpera i ciągła ścieżka metody gracza poza type5;
+00419840 i pełna aktualizacja po wszystkich strażnikach pozostają otwarte.
+
+- [x] B1. Wczesne wyjścia CF/D3==source oraz flags==0.
+- [x] B2. Signed porównania i modulo256 w wyniku bajtowym.
+- [x] B3. Morale i signed progi5750/7250 pola source61+B.
+- [x] B4. Zliczanie siedmiu grup flag i kary zależne od count.
+- [x] B5. Source59<15 i player4E bit1.
+- [x] B6. Progi25/18 dla grup1000002/20020/200.
+- [x] B7. Flaga4, source57>15 i source5B<10.
+- [x] B8. Grupy2808/82200 oraz player40 bit8.
+- [x] B9. Flagi1/10/100 i końcowy próg morale.
+- [x] B10. Rzeczywiste008674E0→00867240→00866F60→00549D60 poza type5.
+
+Wynik:20480/0, w tym2048 ciągłego callera; wszystkie11 true exits i false,
+count0..7,255 score bytes; identyczne powtórzenie i684 mutacje.
+[Kontrakt i ograniczenia](functions/player-update-veto.md).
+
+## Seria A1–A10 aktywnej reakcji81 — 2026-10-23
+
+Domena: globalAD9C6C=null, player+35 low6bits=5, rzeczywiste metody
+usuwania flag i ich osiągalne helpery. Nie jest to pełny graf przeliczenia gracza.
+
+- [x] A1. Flaga20000: porównanie RNG i oryginalna metoda usunięcia.
+- [x] A2. Flaga20: porównanie RNG i oryginalna metoda usunięcia.
+- [x] A3. Flaga40: porównanie RNG i oryginalna metoda usunięcia.
+- [x] A4. Wspólne flagi, kolejność wywołań i czyszczenie wpisów pomocniczych.
+- [x] A5. Morale: signed +15 i ograniczenia -100/100, także bez usuniętej flagi.
+- [x] A6. Rzeczywiste helpery relacji managera w aktywnej reakcji81.
+- [x] A7. Signed próg source61+B i korekta limitu RNG o5.
+- [x] A8. Cztery warianty zmian atrybutów i signed granice1/20.
+- [x] A9. Source61==player: alias morale i atrybutu pomocniczego.
+- [x] A10. Długa sekwencja RNG i odnowienie kursora na różnych wywołaniach.
+
+Wynik:10240/0,76190 RNG,7946 usuniętych flag, max12 draw/call,
+refill na11 miejscach; identyczne powtórzenie i5397 mutacji.
+[Kontrakt i ograniczenia](functions/notify-reaction-active.md).
+
+## Seria 10 podpunktów reakcji — 2026-10-23
+
+Domena każdego punktu jest porównywana z oryginalnym00630EE0; nie zamyka
+pełnej kategorii12 ani integracji z kolejką.
+
+- [x] R1. Współdzielony rekord relacji przy różnych source/manager.
+- [x] R2. Source==manager, dodatni efekt i skutki na wspólnym rekordzie.
+- [x] R3. Source==manager, ujemny efekt i strażnik00547AF0.
+- [x] R4. Odnowienie RNG przy pierwszym losowaniu kategorii12.
+- [x] R5. Odnowienie RNG przy losowaniu relacji w00631347/006313E4.
+- [x] R6. Odnowienie RNG w zagnieżdżonym helperze pełnej listy.
+- [x] R7. Typ81: rzeczywisty resolver odrzuca source.id>=count.
+- [x] R8. Typ81: rzeczywisty resolver odrzuca ujemny indeks mapowania.
+- [x] R9. Typ81: rzeczywisty resolver znajduje gracza, brak source+61.
+- [x] R10. Typ81: gracz i source+61 obecne, brak source club.
+
+Wynik:10240/0,16881 RNG, identyczne powtórzenie,2062 mutacje.
+Rzeczywiste aliasy/CRT/resolver, zgodny obserwowany i nieobserwowany oryginał.
+[Zakres i ograniczenia](functions/notify-reaction-batch.md).
 
 ## Najbliższa seria wykonawcza — 2026-10-21
 
@@ -318,9 +763,156 @@ rzadkiej gałęzi live nie daje trafień. Brak trafień pozostawia lukę otwart�
     246 zmian flagi źródła i 82 rodzica; 320 mutacji wykrytych. Oryginalne
     helpery/odczyt, dispatcher obserwatorem.
     [Zakres](functions/notify-alternate-message.md).
-  - [ ] 00786090 → 007861E0 → 00785D40: rzeczywisty zapis wiadomości
-    dla trasy wygaśnięcia 0; złożenie z 00630EE0 i wygaśnięciem/historią.
+  - [x] Istniejąca 100-slotowa kolejka trasy 0: oryginalny dispatcher,
+    writer, klasyfikacja i kopia 223 bajtów; 4096 / 0 różnic, 3000 zapisów,
+    1096 duplikatów, 30 zawinięć i 56 mutacji wykrytych. Prywatny bufor,
+    bez stubów osiągniętych helperów. [Zakres](functions/notify-queue.md).
+  - [x] Tworzenie/rozrost partycji: 1024 / 0 różnic, 96 mutacji; prawdziwy
+    oryginalny writer i żądanie alokacji, adapter CRT malloc/copy/free.
+    Postprocessing 2001: 4096 / 0 różnic, 4500 realnych wywołań, 72 mutacje;
+    renderer zwraca0 dla tego ID, bez szablonu tekstu.
+    [Zakres integracji](functions/notify-expiry-integration.md).
+  - [x] Przygotowanie → rzeczywista kolejka: 4096 / 0 różnic, 56 mutacji.
+    Wygaśnięcie → historia → powiadomienie: 4096 / 0 różnic, 1928 archiwizacji,
+    2048 unieważnień i 964 powiadomienia; 192 mutacje. Oryginalny RET8,
+    kolejność sprawdzona przed unieważnieniem, direct manager/istniejąca kolejka.
+  - [x] Live-derived przygotowanie i kolejka: 6 wiadomości2001, dwa warianty
+    first=1/extra=0 zgodne z wygaśnięciem; 12 / 0 różnic, powtórzenie identyczne.
+    Porównano payload0..213 oraz pełny zapis/stan kolejki w prywatnym oracle.
+  - [x] Ciągłe expiry/historia z nową partycją: 4096 / 0 różnic,
+    964 alokacje, 484 kopie i 480 pominięć przy ID wrap0; poprzednia
+    partycja zachowana, cały nowy blok zgodny, 272 mutacje wykryte.
+    [Zakres](functions/recovery-expiry-delivery-create.md).
+  - [x] Ciągłe expiry/historia z parent/alternate i rzeczywistym routingiem:
+    2624 / 0 różnic, 386 przygotowanych wiadomości, z czego309 bez zapisu
+    i alokacji przy braku bezpośredniego menedżera źródła. 77 alokacji kontrolnych,
+    wszystkie flagi/odbiorcy/payloady zgodne, 464 mutacje wykryte.
+    [Zakres](functions/recovery-expiry-routed.md).
+  - [ ] Pełny live trace kolejności historia → queue → invalidation oraz
+    szersze kombinacje grafów/aliasów nie zostały jeszcze zweryfikowane.
   - [ ] Kategoria zdarzenia 12 w 00630EE0: RNG/reakcje dla typów 77..81.
+    - [x] Kontrakt statyczny: first0/nonzero, signed AX, stride31/79,
+      18 miejsc RNG, warunki relacji i pominięcia dispatchera81.
+      521 instrukcji/128 kategorii/24 kotwice sprawdzone z EXE.
+      [Kontrakt](functions/notify-reactions.md).
+    - [x] Oracle/port77–80 bez source club/nation:3072/0,3189 RNG,
+      pełne obie tabele i wiadomość, zgodny obserwowany/nieobserwowany
+      oryginał, identyczne powtórzenie,750 mutacji. Oryginalny RNG bez refill.
+      [Wynik](experiments/notify-reaction-result.json).
+    - [x] Rozszerzenie77–80 o obecny klub i rzeczywiste helpery relacji:
+      7680/0,9575 RNG,603 zmiany list,73 zagnieżdżone RNG(3),171 RNG(0)
+      bez przesunięcia. Zgodny obserwowany/nieobserwowany oryginał,
+      powtórzenie identyczne,1752 mutacje. Osobne obiekty i rekordy relacji.
+      [Kontrakt](functions/notify-reaction-club.md).
+    - [x] Seria R1–R10: wspólne rekordy/source==manager, refill RNG na
+      pięciu miejscach wywołania oraz rzeczywisty resolver i cztery fallbacki81.
+      10240/0,16881 RNG,2062 mutacje. [Kontrakt](functions/notify-reaction-batch.md).
+    - [x] Seria A1–A10: aktywna81 dla player-type5, globalAD9C6C=null,
+      rzeczywiste metody usuwania flag/cleanup/relacji, morale i atrybuty,
+      alias player==source61, refill RNG. 10240/0,76190 RNG,5397 mutacji.
+      [Kontrakt](functions/notify-reaction-active.md).
+    - [x] Seria B1–B10: pełny00866F60 i ciągły caller metody poza type5
+      do dalszego guarda4F. 20480/0,684 mutacje, wszystkie wyjścia helpera.
+      [Kontrakt](functions/player-update-veto.md).
+    - [x] Seria C1–C10: pełny008C5450/004CCA30/0068D1B0, rzeczywiste listy
+      i side effects; caller po4F kończy na gate(hit).10240/0,1078 mutacji.
+      [Kontrakt](functions/player-record-gate.md).
+    - [x] Seria D1–D10: normalny004D9460 z rzeczywistym konstruktorem,
+      datą/siedmioma parametrami i dispatch bez aktywnego handlera;
+      continuous867240 po gate miss, ogon i siedem rekurencyjnych cleanupów.
+      10240/0,3072 continuous,7168 recursive updates,436 mutacji.
+      Port gate/event/tail od8672F8; natywny caller obejmuje wcześniejsze guardy,
+      których pełna produkcyjna integracja pozostaje otwarta.
+      [Kontrakt](functions/player-update-event.md).
+    - [x] Seria E1–E10: rzeczywisty004D9460→aktywny785D40→ring dla BC0,
+      classification/copy, sequence wrap/duplicate, unread/overwrite, wrap99,
+      start100/200 i pełny natywny updater z siedmioma recursive cleanupami.
+      10240/0,6208 copies,4032 duplicates,691 mutacji. Managerflag0/word0;
+      produkcyjna kompozycja gate/event/ring/tail od8672F8.
+      [Kontrakt](functions/player-event-queue.md).
+    - [x] Seria F1–F10: aktywne784100/782B70 dla BC0, cały word DD6BEC,
+      rzeczywiste manager flags, dwa kluby/alias, duplicate i wrap, pełny caller.
+      10240/0,8764 renderer calls,739 mutacji. Renderer0/callback null;
+      downstream00419840 nie jest osiągany w tej domenie BC0.
+      0053B900 porównuje ID klubu, nie zawodnika.
+      [Kontrakt](functions/player-event-post.md).
+    - [x] G1–G10: pełny resolver/cache prefiksu867240 i low6-bit type guards.
+    - [x] G11–G20: source/club/player guards, rzeczywisty veto i CF bypass.
+    - [x] G21–G30: D3/4F guards i pełna kompozycja record gate hit/miss/cursor.
+    - [x] G31–G40: tail,128 recursive subsets i rzeczywiste mask-removal methods.
+    - [x] G41–G50: cleanup także po early exit, obie schedule pairs,
+      aktywny postprocessor i siedem recursive cleanupów przed outer20.
+      Łącznie12800/0,5120 events,17280 lookups,8064 cleanups,1117 mutacji;
+      produkcyjny pełny normalny prefiks/updater i metoda8674E0.
+      [Kontrakt i50 domen](functions/player-update-full.md).
+    - [x] H1–H8: reakcja81 z normalnym pełnym updaterem ×8 subsetów flag.
+    - [x] H9–H16: ta sama kompozycja z resolved type5 early exit.
+    - [x] H17–H24: kompozycja z4E.bit8 absent.
+    - [x] H25–H32: kompozycja z49 nonzero.
+    - [x] H33–H40: kompozycja z4F highbits70.
+    - [x] H41–H48: kompozycja z prawidłowym rekordem type2 w gate.
+    - [x] H49/H50: rzeczywisty nestedBC0 queue, refill i player==source61.
+      12800/0,93032 RNG,17958 metod,2013 events,467 real queue writes,
+      3349 mutacji. Migawki po każdej metodzie; rodzic AD9C6C=null,
+      końcowa wiadomość reakcji przechwycona przed outer dispatcherem.
+      [Kontrakt i50 domen](functions/notify-reaction-full.md).
+    - [x] I1–I50: guardy i prefiks00419840 do0041994E, source61+B/+9/+D,
+      idempotencja flagi, alias i refill w trzech losowaniach41; PC24/53/64.
+      38400/0,101376 RNG,1198 mutacji; dokładne f80 i EDX:EAX ftol.
+      [Kontrakt i50 domen](functions/parent-event-prefix.md).
+    - [x] J1–J50:0041994E..004199FB,10 topologii rosteru ×5 układów relacji;
+      oryginalne547AF0/600A50/RNG, współdzielone bloki, signed bounds i refill.
+      12800/0,548391 RNG,111078 relacji,1364 mutacje. Polityka(club,1,1,0,0),
+      club ID0/manager15 lub16; adapter fragmentu, nie pełne ABI rodzica.
+      [Kontrakt i50 domen](functions/parent-event-club.md).
+    - [x] K1–K50: kompozycja I+J od oryginalnego wejścia00419840 do4199FB,
+      wspólny generator, guardy/alias/powtórne wejście, PC24/53/64.
+      9600/0,274845 RNG,54306 relacji,2129 mutacji; refill we wszystkich6 miejscach.
+      ABI do checkpointu sprawdzone; daty/lista/419AD0 nadal niewykonane.
+      [Kontrakt i50 domen](functions/parent-event-combined.md).
+    - [x] L1–L50: dodatni54C5B0,10 lat ×5 dni, aliasy/cold/warm/wrap;
+      12800/0,432 mutacje. [Kontrakt](functions/parent-event-date.md).
+    - [x] M1–M50: kompozycja przez daty/czas/listę68D0D0/68CFC0,
+      9600/0,280845 RNG,4200 appendów,1800 node-allocation failures,
+      2123 mutacje. Refill wszystkich8 miejsc, payload12, listy0..4 węzły,
+      route1/2/4. Alokator jest adapterem WindowsHeap, a419AD0 granicą capture.
+      [Kontrakt i50 domen](functions/parent-event-registered.md).
+    - [x] N1–N50: rzeczywisty419AD0/77BBE0/785790,222-bajtowe3013,
+      próg7500, signed argumenty, równe/różne/null targets.12800/0,500 mutacji.
+      [Kontrakt](functions/parent-event-followup.md).
+    - [x] O1–O50:419840 → rzeczywisty419AD0,9600/0,6654 downstream attempts,
+      2373 mutacje. Auxiliary osobno, bo source alias nakłada słowa na name pointers.
+      Granica786780/7863F0, bez queue delivery.
+      [Kontrakt](functions/parent-event-complete.md).
+    - [x] P1–P50: rzeczywiste786780/7863F0 selection;12800/0,
+      kontrolowane stop ordinals1..16,1640 mutacji. Bez efektów785D40.
+    - [x] Q1–Q50: real785D40/classification/copy/5FD210,16x100 existing ring,
+      12800/0,10578 real writes,12071 dedup,1640 mutacji. Formatowanie pominięte
+      przez rzeczywiste zerowe human flags; diagnostyka adapterem.
+      [Kontrakt100 domen](functions/parent-event-distribution.md).
+    - [x] R1–R50/S1–S50:419840/419AD0 → dystrybutor → wspólny existing ring,
+      19200/0,21564 real writes,8649 dedup,3202 mutacje. Dwa wywołania
+      zachowują message ID/counter/positions/previous;507 double-write partitions.
+      [Kontrakt100 domen](functions/parent-event-delivered.md).
+    - [x] T1–T50/U1–U50: real3013 new partitions,25600/0,28063 alokacji,
+      29412 writes,3346 mutacji. Udany realloc adapter przenosi stare bajty;
+      do16 nowych partycji w jednym distribution. Formatter niewykonany.
+      [Kontrakt100 domen](functions/parent-event-growing-queue.md).
+    - [x] V1–V50/W1–W50: rodzic z rosnącym ringiem,19200/0,
+      26382 writes,21819 nowych partycji,3270 mutacji.858 partycji utworzonych
+      w drugim wywołaniu i1890 użyć nowych partycji po pierwszym;
+      kolejność allocation/start/size i wspólny message/counter zachowane.
+      [Kontrakt100 domen](functions/parent-event-grown.md).
+    - [ ] Formatter784100/diagnostyka,
+      CRT realloc/failure; inne partycje/parent-club,
+      CRT allocator/ujemne daty,
+      payload-allocation failure i spięcie
+      niepustego parent context AD9C6C z reakcją81; dostarczenie final
+      outer reaction notification; alokacja/partycje w kompozycji BC0
+      i inne typy zdarzeń z niepustym rendererem/callbackiem,
+      częściowo nakładające się rekordy i szersze aliasy aktywnej81,
+      ciągła integracja reakcji z kolejką/expiry i dowód live.
+
     Sama decyzja polityki lub gotowy payload nie jest dodanym powiadomieniem.
   - [ ] Złożenie dat/liczników/wygaśnięcia/ogólnego ogona;
     potem query/cache klubowe i uporządkowane RNG w ciągłym odświeżaniu.
@@ -701,9 +1293,8 @@ ani zgodny końcowy wynik meczu nie zastępują tej bramki.
 
 ## Najbliższy krok i zasady postępu
 
-Wykonywać najbliższą serię z początku dokumentu: aktywne live korekt
-dystansu → zależność `00600A50` → kolejny blok → ciągła integracja → live
-→ granica wykonania akcji. Starsze opisy powyżej dokumentują kolejne etapy
+Kontynuować od `006C949B`: flagi, dalsza
+punktacja i wybór celu → integracja z dispatcherem → live ścieżki → dalsza akcja. Pozostałe otwarte zakresy są w najnowszej serii1–6. Starsze opisy powyżej dokumentują kolejne etapy
 prac; bieżący zakres i kolejność określa ta seria oraz aktualny PROGRESS.
 Prace nad M1–M9 będą się częściowo przeplatać; numeracja określa rezultaty,
 a nie obowiązek ukończenia wszystkich funkcji jednego obszaru przed kolejnym.

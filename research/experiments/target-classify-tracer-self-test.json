@@ -1,0 +1,20 @@
+{
+  "cases": 32,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 264,
+    "restored": 10,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 RNG=62 skips=5 mismatches=0\n",
+  "corpus_sha256": "032e9c5db4c334cc9d64f02e7672bcc9474853a4f64a15bcf5ab346aa58881f7",
+  "sources_sha256": {
+    "tools/runtime_probe/run_target_classify_self_test.py": "72558311a310458f8c960a9329fbb0e5d6c277a37fd92b3fb6382f1f4d6a6654",
+    "tools/runtime_probe/trace_target_classify.c": "f4431be2fb1bbd5635f5941ea108729929526a067ca78c82a626656466d8cd35",
+    "tools/runtime_probe/target_classify_live_capture.inc": "684a96f12d064128528ba9d16013afe15d3d893980cb54560fdec4aa0209d431",
+    "tools/penalty_oracle/action_target_classify.c": "572325298a513746fc1d612fa23974e2a9f0e0fc4f49bfe6df231137996ad3ab",
+    "tools/check_target_classify_live/main.odin": "302517a6fdf2234dd62f3c60ac1146d6ed3d56cb85259d76ff79d1f1bed5887e"
+  }
+}

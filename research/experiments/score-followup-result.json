@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "verified_language_operands": 1815,
+  "results": {
+    "localization_raw_languages": {
+      "cases": 576,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 72,
+      "checker_output": "cases=576 languages=9 mismatches=0 raw-name FF/FF",
+      "corpus_sha256": "75698a5a6197713a41275cd40e920a719aae2bb0902a7fcaba728f16ab07bee2"
+    },
+    "queue_message_alias": {
+      "cases": 1024,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 126,
+      "checker_output": "cases=1024 mismatches=0 whole-slot message aliases without resize",
+      "corpus_sha256": "e3ad5ea7b2a85221c72db72f6c28f122f7d24e2a4c9bf1f5804a8f423e49748c"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "localization_raw_names",
+      "output": "cases=144 profiles=3 mismatches=0 neutral100/100 and raw-name FF/FF"
+    },
+    {
+      "checker": "queue_allocation_images_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "localization_prepositions",
+      "output": "cases=48 profiles=3 mismatches=0 French/Italian prepositions under neutral metadata100/100"
+    },
+    {
+      "checker": "localization_english_multi",
+      "output": "cases=272 templates=17 languages=English/default mismatches=0"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_repeated_recovery_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "localization_translated_multi",
+      "output": "cases=48 profiles=3 mismatches=0 Italian two-argument bodies and Danish reduced argument list"
+    },
+    {
+      "checker": "localization_french_reordered",
+      "output": "cases=48 profiles=3 mismatches=0 French resource profiles with reversed argument order"
+    },
+    {
+      "checker": "queue_allocator_fill_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_allocator_image_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_score_followup.py": "4d2ba313511eeb931b222ff0179a8783df41799954878bb54b5d3fc4aebb6e5e",
+    "src/sim/records/localization_raw_names.odin": "f7a3572b2a1c222d1a0fbc57f06ee54681154d6141345090fcff6ef45bad8de7",
+    "src/sim/records/localization_translated_multi.odin": "adaad78ae8dad453a0ccbeb8a4b2aec1724a1fbbb8af68e836242edf5e011e37",
+    "src/sim/records/localization_prepositions.odin": "ee68b2685302860850d92b7a1c2f3c04c6919bc4ee1af822725d52d9256babbf",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/parent_event_growing_queue.odin": "21914ab3f6dc3a58ac66f5e3f4870be7b6879f256f390d1e2d4cb16208cf1ab4",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/queue_heap_late.c": "50679164677981dde3748d3d6b2d0c2d0a5e9e58225c7d411f52a0af3c021ba6",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_raw_languages.c": "4ceeb62541898f13416eb0b51a8d30050adc1883a4caabfdc2f64e36a819dde1",
+    "tools/penalty_oracle/queue_message_alias.c": "4465feff60eb9d19add5294bcc4d4be4266e125bc19c3f6ec9b7b99d6a0de1fa",
+    "tools/check_localization_raw_languages/main.odin": "4d1a933d1f91ebc01637db98f36465cfffb00da07ce1e9ec804ea8d9009d6077",
+    "tools/check_queue_message_alias/main.odin": "e9360cab702f7de96062018582e0312663ba0e11f45499b635e8366a48d8c06f"
+  },
+  "limitations": [
+    "Raw-name FF/FF bypass in9 LDB languages,2 templates,16 names and2 FF encodings. Literal braces immediately after a raw-name placeholder are preserved like the original. Other entity metadata, resolver and full GUI remain open.",
+    "Whole223-byte live queue-slot alias only; targeted/broadcast/NULL-target,existing16 partitions,no resize. Arbitrary overlapping byte aliases,relocating/lost buffers and full pools remain open."
+  ]
+}

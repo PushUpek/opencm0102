@@ -1,0 +1,222 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 20480,
+  "mismatches": 0,
+  "completed_bounded_substeps": 10,
+  "continuous_caller_cases": 2048,
+  "repeat_identical": true,
+  "observed_final_state_matches_unobserved_original": true,
+  "native_internal_score_count_exit_compared": true,
+  "exit_counts": {
+    "0": 10235,
+    "11": 2430,
+    "1": 1839,
+    "2": 626,
+    "3": 1093,
+    "4": 534,
+    "9": 1127,
+    "6": 216,
+    "5": 810,
+    "7": 383,
+    "8": 512,
+    "10": 675
+  },
+  "score_values": 255,
+  "flag_counts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "abi_x87_seh_buffers_preserved": true,
+  "rng_calls": 0,
+  "audits": {
+    "veto": {
+      "instructions": 287,
+      "callees": [],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "caller": {
+      "instructions": 279,
+      "relocations": 19,
+      "independent_decoder_and_pe_bytes": true,
+      "reached_player_update_domain": "player+35 low6bits=5; real lookup and AE1080 cache, then original early return",
+      "full_player_update_graph_ported": false
+    },
+    "lookup": {
+      "instructions": 24,
+      "independent_decoder_and_pe_bytes": true,
+      "callees": []
+    }
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "entry_self_or_zero_flags",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 0,
+        "saw_score": 0,
+        "exit_0": 2048
+      }
+    },
+    {
+      "number": 2,
+      "name": "signed_wrapping_score",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 477,
+        "saw_score": 2048,
+        "exit_0": 1571,
+        "exit_11": 477
+      }
+    },
+    {
+      "number": 3,
+      "name": "morale_and_aux_thresholds",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 484,
+        "saw_score": 2048,
+        "exit_0": 1564,
+        "exit_11": 484
+      }
+    },
+    {
+      "number": 4,
+      "name": "seven_flag_groups_and_count_penalties",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1795,
+        "saw_score": 2032,
+        "exit_0": 253,
+        "exit_1": 656,
+        "exit_2": 181,
+        "exit_3": 326,
+        "exit_11": 50,
+        "exit_4": 210,
+        "exit_9": 293,
+        "exit_6": 8,
+        "exit_5": 42,
+        "exit_7": 29
+      }
+    },
+    {
+      "number": 5,
+      "name": "source59_player4e_guard",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1028,
+        "saw_score": 2048,
+        "exit_0": 1020,
+        "exit_1": 615,
+        "exit_11": 413
+      }
+    },
+    {
+      "number": 6,
+      "name": "score25_score18_flag_groups",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1130,
+        "saw_score": 2048,
+        "exit_0": 918,
+        "exit_4": 205,
+        "exit_3": 426,
+        "exit_2": 272,
+        "exit_11": 223,
+        "exit_7": 4
+      }
+    },
+    {
+      "number": 7,
+      "name": "flag4_source_attributes",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1066,
+        "saw_score": 2048,
+        "exit_0": 982,
+        "exit_5": 768,
+        "exit_11": 298
+      }
+    },
+    {
+      "number": 8,
+      "name": "grouped_flags_player40",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 833,
+        "saw_score": 2048,
+        "exit_6": 191,
+        "exit_11": 344,
+        "exit_0": 1215,
+        "exit_7": 298
+      }
+    },
+    {
+      "number": 9,
+      "name": "unconditional_flags_final_morale",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1651,
+        "saw_score": 2048,
+        "exit_8": 512,
+        "exit_9": 512,
+        "exit_10": 512,
+        "exit_0": 397,
+        "exit_11": 115
+      }
+    },
+    {
+      "number": 10,
+      "name": "continuous_remove_update_veto_cleanup",
+      "counts": {
+        "cases": 2048,
+        "vetoes": 1781,
+        "saw_score": 1928,
+        "exit_4": 119,
+        "first_schedule_pair_only": 683,
+        "exit_9": 322,
+        "exit_1": 568,
+        "exit_3": 341,
+        "exit_7": 52,
+        "exit_6": 17,
+        "exit_0": 267,
+        "exit_2": 173,
+        "exit_10": 163,
+        "exit_11": 26
+      }
+    }
+  ],
+  "mutations_detected": 684,
+  "checker_output": "cases=20480 mismatches=0 vetoes=10245 continuous_parent=2048",
+  "corpus_sha256": "95a4de8ed60bf0b9460bd2112898093690b4a86fdc7c709ef91000badf4463f9",
+  "sources_sha256": {
+    "src/sim/records/player_update_veto.odin": "27e15396d970e48015d3cbdbcf33026493c048f4796d8be2193db6977ce94a2f",
+    "tools/check_player_update_veto/main.odin": "279906e28bea10b355f6c8306dbbf814b0fb1d7748acb8321bdf6b967ce67269",
+    "tools/penalty_oracle/player_update_veto.c": "f0b033282f69471861a8d565d85a187d977d8b96b56841d8efdda5ec62d52a8e",
+    "tools/penalty_oracle/player_veto_relocations.inc": "aa39b98a64f9dc1131563bc99162edd90c9304df51aa6937db7aab56f6db7b83",
+    "tools/penalty_oracle/notify_active_player_relocations.inc": "b91784b2fdf57782a0c1691d164d803f9545513bad0238772bf46396c8f12e23",
+    "tools/penalty_oracle/run_player_update_veto.py": "98457aad5cc115528af0810287f20a2ccc1a0a34f9abd93165849f5fad154dd2",
+    "tools/penalty_oracle/run_notify_reaction_active.py": "3f254a692b6e5727fdfbce53593a4b69e5a862ef258dd70d826164754b51a872",
+    "tools/penalty_oracle/run_notify_reaction_batch.py": "39e39cd2792bda75b9c10c66f779d356e374417abf97bd8080f59d2102f79182",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/player-update-veto-static.json": "7c16b092aa87140c92d26b598ffd7c47acd9a09d2fb127fdbe19889376b74486",
+    "research/functions/notify-active-player-static.json": "30f2abe603e2749b526e1817b2e5e848ed60eb92711fa1ffd701bbd3befad4d1",
+    "research/functions/notify-player-resolver-static.json": "9ad021f75a42aec627242d857e7d064d2813488ce4e847dc241fde02721162ce"
+  },
+  "limitations": [
+    "Canonical present source/player/club and nonnegative source IDs.",
+    "Continuous caller uses non-type5, player4E bit8 set, player49=0, player4F highbits70.",
+    "Helper may veto; helper=false reaches the subsequent4F guard and returns.",
+    "Full updater past all guards, event00419840, reaction/queue/expiry/live composition remain open."
+  ]
+}

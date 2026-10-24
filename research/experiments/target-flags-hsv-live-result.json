@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-24",
+  "pid": 208,
+  "tid": 212,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 5,
+  "mismatches": 0,
+  "accepted_live": true,
+  "diagnostic_only": false,
+  "counts": {
+    "PC53": 5,
+    "cover0": 5,
+    "ahead1": 3,
+    "flag0": 5,
+    "RNG": 0,
+    "ahead3": 1,
+    "ahead5": 1
+  },
+  "cleanup": {
+    "event": "finished",
+    "hits": 10,
+    "restored": 7,
+    "detached": true,
+    "error": 0
+  },
+  "mutations_detected": 21,
+  "checker_output": "cases=5 RNG=0 mismatches=0\n",
+  "trace_sha256": "847d12a6ac642ba0edfec3c60e5ea1215d8c25f307bf591e9b95793e757f2632",
+  "corpus_sha256": "5988355cfa0b623c1c725f8845a382cdf94448c3affc2e897603a9a4105f9971",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "audit_current_sources_sha256": {
+    "tools/runtime_probe/audit_target_flags_live.py": "03c0348d1182427b779c40b8856f7c1399b64f3dc37931552abf5ff78b6b2e7f",
+    "tools/runtime_probe/trace_target_flags.c": "ec1a27a9c1d5d12c85fc98669a166759790f8019e98260b0629994c87f6f8246",
+    "tools/runtime_probe/target_flags_live_capture.inc": "17cfd308414d4cf74e2d824b7300c21c22ad40eec098d1d2b430a14e8fe13a75",
+    "tools/check_target_flags_live/main.odin": "baed48acd13ccfbe5d07fcc541ac602d76af05f245a2e94d6655f5f70542aa83",
+    "src/sim/geometry/action_target_flags.odin": "5c1d33cbed3703171c46af21dbc62c7a2415740d01ca7c1b6484777f867a7d06"
+  },
+  "limitations": [
+    "Only006C949B..006C955D; no scoring/winner/full match equivalence."
+  ]
+}

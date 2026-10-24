@@ -1,0 +1,418 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 10240,
+  "mismatches": 0,
+  "completed_bounded_substeps": 10,
+  "repeat_identical": true,
+  "observed_and_unobserved_ring_player_and_metadata_identical": true,
+  "real_event_constructor_classification_dispatch_writer_copy": true,
+  "counts": {
+    "copies": 6208,
+    "duplicates": 4032,
+    "counter_wraps": 4096,
+    "ring_wraps": 1074,
+    "recursive_updates": 7168
+  },
+  "native_full_updater_cases": 1024,
+  "all_other_299_slots_and_15_partitions_preserved": true,
+  "ABI_x87_SEH_preserved": true,
+  "rng_calls": 0,
+  "partition_bases": [
+    0,
+    100,
+    200
+  ],
+  "positions": 100,
+  "audits": {
+    "event": {
+      "instructions": {
+        "004d9460": 108,
+        "0077bbe0": 41,
+        "0054a110": 5,
+        "00417c10": 16,
+        "00785790": 40,
+        "007861e0": 69,
+        "00867240": 219,
+        "00549d60": 35
+      },
+      "total_instructions": 533,
+      "callees": [
+        {
+          "site": "004d949e",
+          "target": "0x944cff"
+        },
+        {
+          "site": "004d94bb",
+          "target": "0x90d130"
+        },
+        {
+          "site": "004d94cb",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "004d94db",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "004d94fb",
+          "target": "0x77bbe0"
+        },
+        {
+          "site": "004d953d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d954b",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d955d",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d956f",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9581",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d9594",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95aa",
+          "target": "0x785790"
+        },
+        {
+          "site": "004d95bb",
+          "target": "0x7861e0"
+        },
+        {
+          "site": "0077bc09",
+          "target": "0x54a110"
+        },
+        {
+          "site": "0077bc3b",
+          "target": "0x417c10"
+        },
+        {
+          "site": "007857d4",
+          "target": "0x944cff"
+        },
+        {
+          "site": "007857ee",
+          "target": "0x90d130"
+        },
+        {
+          "site": "007857fe",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "0078580f",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "00786202",
+          "target": "0x944cff"
+        },
+        {
+          "site": "0078623d",
+          "target": "0x944cff"
+        },
+        {
+          "site": "00786257",
+          "target": "0x90d130"
+        },
+        {
+          "site": "00786267",
+          "target": "0x944c9f"
+        },
+        {
+          "site": "00786278",
+          "target": "0x5e8290"
+        },
+        {
+          "site": "007862bd",
+          "target": "0x785d40"
+        },
+        {
+          "site": "0086725e",
+          "target": "0x4cf5a0"
+        },
+        {
+          "site": "008672dc",
+          "target": "0x866f60"
+        },
+        {
+          "site": "00867300",
+          "target": "0x8c5450"
+        },
+        {
+          "site": "00867319",
+          "target": "0x4d9460"
+        },
+        {
+          "site": "0086735a",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867376",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867390",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673ac",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673c6",
+          "target": "0x867240"
+        },
+        {
+          "site": "008673e2",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008673fc",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867418",
+          "target": "0x549d60"
+        },
+        {
+          "site": "00867433",
+          "target": "0x867240"
+        },
+        {
+          "site": "00867452",
+          "target": "0x549d60"
+        },
+        {
+          "site": "0086746c",
+          "target": "0x867240"
+        },
+        {
+          "site": "0086748b",
+          "target": "0x549d60"
+        },
+        {
+          "site": "008674ab",
+          "target": "0x867240"
+        },
+        {
+          "site": "008674ca",
+          "target": "0x549d60"
+        }
+      ],
+      "relocations": 45,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "queue": {
+      "instructions": 977,
+      "relocations": 42,
+      "flag_reader_audit": {
+        "independent_decoder_matches": true,
+        "instructions": {
+          "00600a50": 164,
+          "005409b0": 44,
+          "0053b3d0": 81,
+          "005fe040": 73,
+          "0053b900": 45
+        },
+        "relocations": 58,
+        "reached_helpers": [
+          "00600A50",
+          "0053B900",
+          "005409B0",
+          "0053CA90",
+          "005FD210"
+        ],
+        "excluded_entrypoints_fatal": [
+          "0053B3D0",
+          "00540A50",
+          "005FD480",
+          "005FD6B0",
+          "diagnostics"
+        ],
+        "gate_instructions": {
+          "007875e0": 27,
+          "0053ca90": 68,
+          "005fd210": 59
+        },
+        "additional_relocations": 18
+      },
+      "snapshot_source": "Local objdump; GhidraMCP unavailable during acquisition.",
+      "independent_PE_bytes_checked": true
+    }
+  },
+  "mutations_detected": 691,
+  "checker_output": "cases=10240 mismatches=0 events=10240 recursive_updates=7168",
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "active_receiver_equal_count_minus_16",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 524,
+        "duplicates": 500,
+        "counter_wraps": 342,
+        "ring_wraps": 5
+      }
+    },
+    {
+      "number": 2,
+      "name": "real_BC0_classification_and_copy",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 524,
+        "duplicates": 500,
+        "counter_wraps": 341,
+        "ring_wraps": 5
+      }
+    },
+    {
+      "number": 3,
+      "name": "constructed_name_alias_values_delivered",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 524,
+        "duplicates": 500,
+        "counter_wraps": 341,
+        "ring_wraps": 5
+      }
+    },
+    {
+      "number": 4,
+      "name": "sequence_counter_wrap",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 524,
+        "duplicates": 500,
+        "counter_wraps": 1024,
+        "ring_wraps": 5
+      }
+    },
+    {
+      "number": 5,
+      "name": "previous_sequence_duplicate_suppresses_copy",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 0,
+        "duplicates": 1024,
+        "counter_wraps": 341,
+        "ring_wraps": 0
+      }
+    },
+    {
+      "number": 6,
+      "name": "overwrite_unread_destination",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 1024,
+        "duplicates": 0,
+        "counter_wraps": 341,
+        "ring_wraps": 10
+      }
+    },
+    {
+      "number": 7,
+      "name": "overwrite_nonzero_destination_marker",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 1024,
+        "duplicates": 0,
+        "counter_wraps": 342,
+        "ring_wraps": 10
+      }
+    },
+    {
+      "number": 8,
+      "name": "ring_wrap_at_99",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 1024,
+        "duplicates": 0,
+        "counter_wraps": 341,
+        "ring_wraps": 1024
+      }
+    },
+    {
+      "number": 9,
+      "name": "nonzero_partition_base",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 0,
+        "copies": 516,
+        "duplicates": 508,
+        "counter_wraps": 341,
+        "ring_wraps": 5
+      }
+    },
+    {
+      "number": 10,
+      "name": "continuous_updater_event_ring_and_recursive_cleanup",
+      "counts": {
+        "cases": 1024,
+        "events": 1024,
+        "recursive_updates": 7168,
+        "copies": 524,
+        "duplicates": 500,
+        "counter_wraps": 342,
+        "ring_wraps": 5
+      }
+    }
+  ],
+  "corpus_sha256": "9bd3efb9ec1d54ff1e707c918c9c7e6bcae2305e213be42404d0a4ce46f9ddee",
+  "sources_sha256": {
+    "src/sim/records/player_event_queue.odin": "25b0e5ba604902a5cc6e96e9c7770d5caa1f5b9f984770dfc79c28c82f8f7c95",
+    "src/sim/records/player_update_event.odin": "a9d867357cf81e2cdc5f3ef97f3d99af8ab883b34050e571a3ec0178206dd450",
+    "src/sim/records/player_record_gate.odin": "1ad05a4704a7bdf6e7348dda32293380339762fcfcede8b9d208db6a84ff4c11",
+    "src/sim/records/notify_queue.odin": "9705bcca3d7fbbbfe42fe2a185c4228150dfc00570217a8824239dae1ed54ff2",
+    "src/sim/records/recovery_refresh.odin": "8392adde3ec725cec4231a13fb368a7fc80977604450ee48b97db0a54806bdc0",
+    "tools/check_player_event_queue/main.odin": "d560da61caa9541b97daedc1879cb1c0740976ba545ccee2edf63a1f2babf548",
+    "tools/penalty_oracle/player_event_queue.c": "493ee7ea6835c53984f96cee3f8c5fc909ce2dd61f12627bcd37eae18c32fb20",
+    "tools/penalty_oracle/run_player_event_queue.py": "ae3f68e7e84833060745352a7230e105d622836f48d8bede94ef310824364597",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/run_player_update_event.py": "22b93b36616b2bc72e7bf92b6a83758d62c6fc31b30d7419e174551346444b3e",
+    "tools/penalty_oracle/run_notify_queue.py": "baac04244892f9a1ed7521ac7d14311be38ecba2404bc254f9d8e18d3efd779b",
+    "tools/penalty_oracle/player_update_event_relocations.inc": "090a7a048c6e9cd3ceff8bf13b0c784f53669da1457ab3bfe0852d37b48df2fb",
+    "tools/penalty_oracle/player_record_gate_relocations.inc": "2678b9d48c61174e52d270f56a2958e728a909c923a9438d1663b0dc64f5e356",
+    "tools/penalty_oracle/player_veto_relocations.inc": "aa39b98a64f9dc1131563bc99162edd90c9304df51aa6937db7aab56f6db7b83",
+    "tools/penalty_oracle/notify_active_player_relocations.inc": "b91784b2fdf57782a0c1691d164d803f9545513bad0238772bf46396c8f12e23",
+    "tools/penalty_oracle/notify_queue_relocations.inc": "256d6405da4cdf3b07a503ca000f6b3449cb215a6615fb7528bc236feb60c4ba",
+    "tools/penalty_oracle/notify_gate_relocations.inc": "af26ca125099001420498fd4fff9f33a1a442431f3fe609d5fb7ebd928f331a4",
+    "research/functions/player-update-event-static.json": "028eaab474610cff9f04b73cf3474a58fae8d6ba225728bb8c6239b45a33815b",
+    "research/functions/notify-queue-static.json": "8b33354e7ff6969ab0d35ae19c020ca63a5effb320d4fa89021c0837f79b200b"
+  },
+  "limitations": [
+    "Valid non-null input records; existing100-slot partitions in300-slot allocation; receiver IDs0..7/count16.",
+    "Actual manager flag reader returns0; formatting word0. Active formatting784100 and downstream00419840 remain open.",
+    "No allocation/new partitions, wider source/player overlaps or reaction/expiry integration.",
+    "Production updater composition begins at8672F8; native E10 starts full867240. No full guard-prefix production port.",
+    "Original file privately mapped; no live game or full-match equivalence."
+  ]
+}

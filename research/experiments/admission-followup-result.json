@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "verified_language_operands": 1815,
+  "results": {
+    "localization_translated_multi": {
+      "cases": 48,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 42,
+      "checker_output": "cases=48 profiles=3 mismatches=0 Italian two-argument bodies and Danish reduced argument list",
+      "corpus_sha256": "9b42f26a1f9b0eb62c393cbf943175a03e9311fd98cd81b0b4b950810cae5527"
+    },
+    "queue_repeated_recovery_sequence": {
+      "cases": 128,
+      "steps": 24,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 119,
+      "checker_output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)",
+      "corpus_sha256": "c4481e468f6356c6ba18e9cc0748f541b3186e88fbeaf065159ceb43b4818bc7"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "localization_english_multi",
+      "output": "cases=272 templates=17 languages=English/default mismatches=0"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_admission_followup.py": "f71bda869af6fc61acb45f3be04bd148fe6259f7ab7e1fc369cb7e0800f07387",
+    "src/sim/records/localization_translated_multi.odin": "1f13bd580b59e6a5d8d86d60ef118cb2c89b7daea7234d200cb2de662199508e",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/parent_event_growing_queue.odin": "e6475319f79fc7dad5392a8ec0a8cf167449935b379e6c6d27fbaad82ccc8b34",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/queue_heap_late.c": "5124dd1cd9127f955740c183ac44454bb7946fb6a09a80ef0faf92a6fdc8a3a2",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_translated_multi.c": "6f202602c44ca52a7163588e4dee2ff259597b9537a5c16172e92b5392b69ea6",
+    "tools/penalty_oracle/queue_repeated_recovery_sequence.c": "3076110d46d3c2b047bf0ed9f35de8e0d14e3a03a234071ac7bdf7ece7a866be",
+    "tools/check_localization_translated_multi/main.odin": "e377c7174c65275e85cfb0c96d6be2ec5a8f721c68ba1caee5d33dfc4246a23b",
+    "tools/check_queue_repeated_recovery_sequence/main.odin": "6080ef75dbb3db462417c5800e4018f28a645eac51c0f921e1cfba7522dae5a1"
+  },
+  "limitations": [
+    "Three exact resource profiles: Italian IDs4 keys9885A4/988698 and Danish ID6 key988310. Braced translated grammar not ported. Byte strings, empty/63-byte/Latin names; no UTF-8 conversion or GUI.",
+    "Original formatter includes full native language grammar in its fallback preparation. Odin only models the selected non-braced resource profiles.",
+    "Two loss waves at steps6/14, recovery and old-partition reuse,128x24 steps. A5 fresh buffer, native owner/leak checks; not full Odin allocator or arbitrary aliases."
+  ]
+}

@@ -1,0 +1,55 @@
+/* Real 007139CB call into 0070EC80. Stop at ED1F, unwind only to the
+ * caller's post-call boundary; never execute the rest of the action. */
+#define late_setup base_late_setup
+#define late_begin base_late_begin
+#define late_fixture base_late_fixture
+#include "decision_late_step.inc"
+#undef late_setup
+#undef late_begin
+#undef late_fixture
+__attribute__((used)) static uint32_t exec_called,exec_continuation,exec_delta,exec_argument,exec_side_calls,exec_entry_sp,exec_regs[4],exec_entry_ebx;
+__attribute__((used)) static unsigned char exec_frame[56];
+__attribute__((used)) static void *exec_entry_trampoline,*exec_epilogue,*exec_side_entry;
+static unsigned exec_entry_patch;
+__attribute__((naked)) static void exec_entry_observer(void){__asm__ volatile(
+ "movl $1,_exec_called\n movl %esp,_exec_entry_sp\n movl %ebx,_exec_entry_ebx\n movl 4(%esp),%eax\n movl %eax,_exec_argument\n"
+ "movl $0x7139cb,_late_exit\n movl $-4,_late_delta\n movl %eax,_late_argument\n leal 4(%esp),%eax\n movl %eax,_late_exit_sp\n jmp *_exec_entry_trampoline");}
+__attribute__((naked)) static void exec_normal(void){__asm__ volatile(
+ "movl $1,_exec_continuation\n movl %ebx,_exec_regs\n movl %ebp,_exec_regs+4\n movl %edi,_exec_regs+8\n movl %esi,_exec_regs+12\n"
+ "pushal\n leal 32(%esp),%esi\n movl %esi,%eax\n subl _exec_entry_sp,%eax\n movl %eax,_exec_delta\n movl $_exec_frame,%edi\n movl $56,%ecx\n rep movsb\n popal\n jmp *_exec_epilogue");}
+__attribute__((naked)) static void exec_done(void){__asm__ volatile(
+ "cmpl $0,_exec_continuation\n jne 1f\n pushl %eax\n leal 4(%esp),%eax\n subl _exec_entry_sp,%eax\n movl %eax,_exec_delta\n popl %eax\n 1: ret");}
+__attribute__((naked)) static void exec_observe_side(void){__asm__ volatile("pushfl\n incl _exec_side_calls\n popfl\n jmp *_exec_side_entry");}
+static void late_setup(void){
+ base_late_setup();memcpy(va(0x7139cb),(unsigned char[]){0x8b,0xce,0xe8,0xae,0xb2},5);
+ apply_extra(0x716495,0x9688a8);exec_epilogue=va(0x710260);exec_side_entry=va(0x6bb950);
+ exec_entry_trampoline=entry_hook(0x70ec80,(unsigned char[]){0x83,0xec,0x28,0x53,0x55},5,exec_entry_observer);exec_entry_patch=patch_count-1;
+ late_stop(0x70ed5f,(unsigned char[]){0x8d,0x44,0x24,0x2c,0x8d},exec_normal);
+ late_stop(0x7139d2,(unsigned char[]){0x66,0xc7,0x86,0x98,0x01},exec_done);
+ call_hook(0x70ecb8,0x90cfc0,observe_tactic_rng);call_hook(0x70ed3c,0x90cfc0,observe_tactic_rng);call_hook(0x70ed55,0x90cfc0,observe_tactic_rng);call_hook(0x70ed04,0x6bb950,exec_observe_side);
+}
+static void late_begin(unsigned pass){
+ base_late_begin(pass);exec_called=exec_continuation=exec_delta=exec_argument=exec_side_calls=exec_entry_sp=exec_entry_ebx=0;memset(exec_regs,0,16);memset(exec_frame,0,56);
+ Patch *p=patches+exec_entry_patch;memcpy(p->site,p->after,p->length);FlushInstructionCache(GetCurrentProcess(),p->site,p->length);
+}
+static void late_fixture(unsigned v,unsigned id,unsigned char *subject,unsigned char *meta){
+ base_late_fixture(v,id,subject,meta);
+ int16_t f13a=(int16_t)(v*1973),f19c=(int16_t)(v*379);memcpy(subject+0x13a,&f13a,2);memcpy(subject+0x19c,&f19c,2);arena[0x8ea9]=(unsigned char)(v*17);arena[0x8d46]=arena[0x8d47]=255;
+ for(unsigned i=0;i<40;i++){
+  unsigned char *p=arena+0x4796+i*446;putfloat(p+0x1a2,(float)((v+i)%100)/2.0f);
+  uint32_t record=get32(p+0x69);if(record){if(record<(uint32_t)arena||record+110>(uint32_t)arena+1048576)die("execution record");((unsigned char*)record)[0x5d]=(unsigned char)(v+i*17);}
+ }
+}
+static void exec_write(FILE *out){uint32_t metadata[]={exec_called,exec_continuation,exec_delta,exec_argument,exec_regs[0],exec_regs[1],exec_regs[2],exec_regs[3],exec_side_calls,(uint32_t)arena[0x8d46]|((uint32_t)arena[0x8d47]<<8),exec_entry_ebx,1};fwrite(metadata,4,12,out);fwrite(exec_frame,56,1,out);}
+static void exec_verify(unsigned pass){
+ static uint32_t saved[8];static unsigned char saved_frame[56];
+ uint32_t current[]={exec_called,exec_continuation,exec_delta,exec_argument,exec_regs[0],exec_regs[1],exec_regs[2],exec_regs[3]};
+ if(!pass){memcpy(saved,current,sizeof(saved));memcpy(saved_frame,exec_frame,56);return;}
+ for(unsigned i=0;i<8;i++){uint32_t mask=(pass==2&&i==4)?255:UINT32_MAX;if((saved[i]^current[i])&mask)die("execution prefix boundary changed");}
+ if(pass==1&&memcmp(saved_frame,exec_frame,56))die("execution prefix frame changed");
+ if(exec_called){
+  if(exec_continuation&&exec_delta!=(uint32_t)-56)die("prefix physical stack");
+  if(!exec_continuation&&exec_delta!=8)die("prefix return stack");
+  if(exec_side_calls!=(exec_continuation&&((exec_argument&255)!=0)))die("prefix helper calls");
+ }
+}

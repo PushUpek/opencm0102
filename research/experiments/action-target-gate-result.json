@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 73728,
+  "mismatches": 0,
+  "counts": {
+    "PC24": 24576,
+    "rejected": 50345,
+    "zero_bounds": 10428,
+    "refills": 6444,
+    "accepted": 23383,
+    "PC53": 24576,
+    "PC64": 24576
+  },
+  "repeat_identical": true,
+  "mutations_detected": 84,
+  "checker_output": "cases=73728 accepted=23383 rejected=50345 zero_bounds=10428 mismatches=0",
+  "corpus_sha256": "ed8b750bea1a1b244b9a2c955aa765dabd3ea0b0c6edfde775956143653e65d9",
+  "factor_corpus_sha256": "6a8f7b35086ed2e74e5ae38e2a744607cfeb860429e2846864eaa5c99b9276eb",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_gate.c": "1d0dcb30b0632805c760af15ab1174d43e95c91eb7d800e0edd8e538019df003",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_gate.py": "5163081e7804ef13dbfdfd8ea2b2025669dd5db7fff3f5c844bda7bb59b9b1b0",
+    "tools/check_action_target_gate/main.odin": "54a1a100083104552d509de2bfd8f6e6db93e5c33b7c82a1b4ecfef00ff8c22e",
+    "src/sim/numeric/action_target_gate.odin": "2a6560f0c249c954553f42a1d1c46dcd52f1bd67bde1251543c239b27b0548d6",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/geometry/action_target_gate.odin": "37045966102dd49310b371b407e3717741cfa6743bcff51b0df9bb8a5cc70eef",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9"
+  },
+  "entry": "006C8D8F",
+  "exits": [
+    "006C8DE5",
+    "006C986B"
+  ],
+  "limitations": [
+    "Independent original block with captured prior factor/distance and explicit base3/5/10; role selection and dispatcher not included.",
+    "Actual original PRNG and __ftol execute; acceptance is only this gate, never winner selection.",
+    "Accepted path stops before action-choice RNG(4); rejected path stops before candidate iteration.",
+    "No live coverage claimed."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "verified_language_operands": 1815,
+  "results": {
+    "localization_raw_names": {
+      "cases": 144,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 60,
+      "checker_output": "cases=144 profiles=3 mismatches=0 neutral100/100 and raw-name FF/FF",
+      "corpus_sha256": "d32082afcb86102b0f4ad619eee6bb99e14c2ffed96b9e00f326d6278e18bbc2"
+    },
+    "queue_allocation_images_sequence": {
+      "cases": 128,
+      "steps": 24,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 119,
+      "checker_output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)",
+      "corpus_sha256": "35ad006f64ba29f8de5821611f385ce9a364796889a15f11fec422b2e96e546f"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "localization_prepositions",
+      "output": "cases=48 profiles=3 mismatches=0 French/Italian prepositions under neutral metadata100/100"
+    },
+    {
+      "checker": "localization_english_multi",
+      "output": "cases=272 templates=17 languages=English/default mismatches=0"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_repeated_recovery_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "localization_translated_multi",
+      "output": "cases=48 profiles=3 mismatches=0 Italian two-argument bodies and Danish reduced argument list"
+    },
+    {
+      "checker": "localization_french_reordered",
+      "output": "cases=48 profiles=3 mismatches=0 French resource profiles with reversed argument order"
+    },
+    {
+      "checker": "queue_allocator_fill_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_allocator_image_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_flags_followup.py": "099cf4d44669b687480c833c0db895fe5669bd4408900c30d185e2556a9ec09e",
+    "src/sim/records/localization_translated_multi.odin": "1f13bd580b59e6a5d8d86d60ef118cb2c89b7daea7234d200cb2de662199508e",
+    "src/sim/records/localization_prepositions.odin": "5787333b5d042dda5c656dca58ffabe7e6cadd92c15d9db1699eee198e5d5638",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/parent_event_growing_queue.odin": "1a57662128aee40de9dd95d8fe9ad00c0540c5ac603e5bdde199a81919f5697c",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/queue_heap_late.c": "50679164677981dde3748d3d6b2d0c2d0a5e9e58225c7d411f52a0af3c021ba6",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_raw_names.c": "b1b3e85fc3955eb27dc63df77d1cfe1c536dffa64fef53ab08160e94fe1c125e",
+    "tools/penalty_oracle/queue_allocation_images_sequence.c": "c0b040051837a7c13e2d4418d5c11e3eb70900923666ae2d3ae3a532df82456c",
+    "tools/check_localization_raw_names/main.odin": "db76b1dcc970f67af8cc323fb8fd7427ed98233e94853a02118e3d1399c370ee",
+    "tools/check_queue_allocation_images_sequence/main.odin": "1fcbbe3f9cc052d77b2b7fc8d744af89aa5ee988a897296b3611ef4707073290"
+  },
+  "limitations": [
+    "French/Italian FF/FF bypasses grammar; only neutral100/100 and literal -1/255 byte encodings are modeled. Other metadata and entity resolver remain open.",
+    "Nonuniform allocator image supplied explicitly by caller; native bytes use seed+step*17+allocation_ordinal*23+37*offset+(offset>>8),8 seeds,128x24 steps. Windows allocation contents are not assumed.",
+    "Pools and arbitrary pointer aliases remain open.",
+    "Only allocator API comments changed after validation; behavior and corpus unchanged."
+  ]
+}

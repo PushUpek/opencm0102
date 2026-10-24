@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "verified_original_templates": 17,
+  "results": {
+    "localization_english_multi": {
+      "cases": 272,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 48,
+      "checker_output": "cases=272 templates=17 languages=English/default mismatches=0",
+      "corpus_sha256": "f1092cb77790483038d374858e23964944e3533a1f58be6742c49755caf12aa8"
+    },
+    "render3013_english_multi": {
+      "cases": 8192,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 35,
+      "checker_output": "cases=8192 mismatches=0 (all17 English templates; native renderer+formatter+grammar; supplied Player/Club/Nation names and GUI external)",
+      "corpus_sha256": "2d013f95ac3f0f6f4767881341abd12b9cc1375c58683242158409784d80bf02"
+    },
+    "queue_recovered_alias_sequence": {
+      "cases": 128,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 102,
+      "checker_output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)",
+      "corpus_sha256": "5c257a49209ace92d053ec9aa891e89d4f09c0312d40eb8f6fb5dafdc9b686db"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "grammar_english",
+      "output": "cases=216 mismatches=0 English/default grammar"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "render3013_translated",
+      "output": "cases=162 mismatches=0 (native renderer+resource lookup+translated formatter; name/GUI and file/allocation adapters external)"
+    },
+    {
+      "checker": "queue_alias_sequence",
+      "output": "cases=128 steps=1024 mismatches=0 (repeated targets, later loss and fresh recovery)"
+    },
+    {
+      "checker": "action_target_none",
+      "output": "cases=12288 accepted=8190 rejected=4098 adjust_branches=5850 zero_bounds=2646 RNG=variable mismatches=0"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_target_factor_followup.py": "b473a3d1ff6d2484bb34aa8834dd2902297d8428adcdba44e76f9bbc4cce3bd0",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/localization_english_multi.odin": "562839809c744aae7504539e8a861230658be04fd1955a1443b422be740b8ff1",
+    "src/sim/records/render3013_english.odin": "a48a20a28ae3c649b5201e4d5360c24e555014f7c988d596fbdb1faf9c6fd869",
+    "src/sim/records/grammar_english.odin": "50673722735df57abd0b1828fe38f0575451e1c1300092b8074a463057b62c10",
+    "src/sim/records/render3013.odin": "2cd0022af91b737fcaaf4c37834d91235d4131443bc288f76ef3cba2f822b37f",
+    "src/sim/records/parent_event_growing_queue.odin": "e6475319f79fc7dad5392a8ec0a8cf167449935b379e6c6d27fbaad82ccc8b34",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/render3013.c": "b5630a048948404597501146657f5212a45f62fa91496c276cb09ae185f7279b",
+    "tools/penalty_oracle/queue_heap_late.c": "5124dd1cd9127f955740c183ac44454bb7946fb6a09a80ef0faf92a6fdc8a3a2",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_english_multi.c": "59c88c95c50afebd45973ab23e326e5b00542536d40aeee6e82c6ce6d57d177c",
+    "tools/penalty_oracle/render3013_english_multi.c": "fa554e4665d044e318599663d4636e1b5e644f413e1f99c9cd2427b3308afc17",
+    "tools/penalty_oracle/queue_recovered_alias_sequence.c": "26f24bb4e3670f4d57980c4eb79a25616c2c2f14cbd1dfdb3b2c741ee18d36ed",
+    "tools/check_localization_english_multi/main.odin": "f0fd4ff2b263b6e89e80764a7e7e7361f44020d576e5e190f9dca40f17e3b19b",
+    "tools/check_render3013_english_multi/main.odin": "c6ad946e580dd9fd7943b0fcf77688de6404b0135f44e9e4a831021a22edd4f5",
+    "tools/check_queue_recovered_alias_sequence/main.odin": "0e4b28bf51d5fea6febca4b874a6d828e054cc82ffe9e78e2cbede2b1799b2d8"
+  },
+  "limitations": [
+    "All17 current English/default3013 templates, up to3 string arguments, grammar metadata100/100. Not full multilingual grammar or GUI.",
+    "Direct formatter compares1024 raw bytes, length and returned pointer offset. Continuous renderer compares visible string+NUL copied to anA5-filled GUI boundary buffer; stale formatter bytes afterNUL are not GUI text.",
+    "Renderer name resolver supplied Player/Club/Nation; same Club across identities does not prove first/second-club argument identity in a real career.",
+    "Recovered queue reuses retained old partition indices in anA5-initialized fresh allocation; does not generalize to arbitrary pointers or allocator contents. No full Odin pool model."
+  ]
+}

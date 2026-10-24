@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-24",
+  "pid": 316,
+  "tid": 320,
+  "cases": 0,
+  "live_validated": false,
+  "status": "historical empty observation window; superseded by successful32-case live capture",
+  "cleanup": {
+    "event": "finished",
+    "hits": 0,
+    "restored": 7,
+    "detached": true,
+    "error": 0
+  },
+  "trace_sha256": "9f8bbc85548f97ca919db4ef2f803aa7c9c5876a88935afa04f553765041199f",
+  "source_hashes": {
+    "tools/runtime_probe/trace_target_cover.c": "2a820db30619ef5af757cc5c9b826fc5a7c34dea7c428d999ad8a7eb33b82ee4",
+    "tools/runtime_probe/target_cover_live_capture.inc": "2d38c4f5ec2730fb64f99edc6d7c4f792aee81b6d4ef1139eb043b823e3ac78b",
+    "tools/check_target_cover_live/main.odin": "940d817dd7ae02785446af86e383705dba0e3ee5d80e21c468f1f4a8f947fc4d",
+    "src/sim/geometry/action_target_cover.odin": "43ce96ad084f637b05dda5b3dd8ee73ac3f55c7c6f90888c26192ec101bd40de"
+  },
+  "scope": "No live equivalence claim. Collector self-test separately covers all three exits and helper points.",
+  "superseded_by": "research/experiments/target-cover-live-result.json",
+  "trace_path": "build/trace-target-cover-live-empty-attempt.jsonl"
+}

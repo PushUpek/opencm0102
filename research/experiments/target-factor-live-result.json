@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-24",
+  "cases": 32,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "corpus_sha256": "34324ca52d1e386add2c6a93925ba0351a624a7686400659113d383590725715",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "trace_sha256": "7776ac3ab9d65982db2955186a3b62fbd664bd08d95fdc3482d4b42f8c79b3c2",
+  "cleanup": {
+    "event": "finished",
+    "hits": 272,
+    "restored": 7,
+    "detached": true,
+    "error": 0
+  },
+  "counts": {
+    "PC53": 32,
+    "phase0": 18,
+    "flags_calls": 39,
+    "clamped": 2,
+    "006c8a66": 32,
+    "negative": 0,
+    "zero": 0,
+    "006c8a7c": 32,
+    "phase1": 8,
+    "phase3": 6
+  },
+  "distinct_sources": 13,
+  "mutations_detected": 44,
+  "checker_output": "cases=32 RNG=64 clamped=2 mismatches=0\n",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_target_factor_live.py": "4847869bd6f30a49a6f4995eadf96493819912ff2fd44b444b04714e1d3ad109",
+    "tools/runtime_probe/trace_target_factor.c": "dfa9b719f7060f98017260f5d61582c060ff19e6d8a375d4809783676046713c",
+    "tools/runtime_probe/target_factor_live_capture.inc": "3eda4995f956360a44c7af094a3e65d9a3e68639ce3bdd624fa0e7476dfd9fb4",
+    "tools/check_target_factor_live/main.odin": "333611a1bbf9691edd32a2a648840e9abe0391677d6855f98c3b7d6ced6d54e0",
+    "src/sim/geometry/action_target_factor.odin": "a34de5527dad43ab149f5776790387da32a4ea8528cf977fc1c23ce6271f2e80",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c"
+  },
+  "limitations": [
+    "Eligible candidate006C8964..006C8B3C only; no full helper winner, dispatcher or match replay.",
+    "Source pointers and raw relationship pointers preserved; selected flags/role-table bytes are read at the held start event.",
+    "Global RNG/flags breakpoints armed only inside a captured factor; breakpoint timing and concurrent state outside held events remain outside equivalence claims."
+  ]
+}

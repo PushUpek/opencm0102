@@ -1,0 +1,723 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 38400,
+  "mismatches": 0,
+  "logical_fixtures": 12800,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "completed_bounded_substeps": 50,
+  "repeat_identical": true,
+  "exact_pre_ftol_f80_and_full_ftol_results_compared": true,
+  "real_RNG_CRT_and_ftol": true,
+  "observed_unobserved_source_aux_flags_RNG_identical": true,
+  "ABI_x87_CW_TOP_SEH_and_guards_preserved": true,
+  "full_419840_helper_ported": false,
+  "counts": {
+    "cases": 38400,
+    "updates": 33792,
+    "draws": 101376,
+    "repeated_calls": 1536
+  },
+  "integer_precision_differences": 2892,
+  "extended_precision_differences": 11008,
+  "refill_sites": [
+    4298929,
+    4298982,
+    4299035
+  ],
+  "mutations_detected": 1198,
+  "checker_output": "cases=38400 mismatches=0 updates=33792 draws=101376",
+  "audit": {
+    "instructions": {
+      "00419840": 206,
+      "0054a110": 5,
+      "00945640": 15
+    },
+    "relocations": 9,
+    "independent_decoder_PE_and_constants": true,
+    "checkpoint": "0041994E \u2192 original00419AB9 epilogue",
+    "full_helper_executed": false
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "null_source",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 2,
+      "name": "null_auxiliary",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 3,
+      "name": "id_equals_count",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 4,
+      "name": "id_above_count",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 5,
+      "name": "already_handled_bit",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 6,
+      "name": "already_handled_all_bits",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 0,
+        "draws": 0,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 7,
+      "name": "zero_initial_flag",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 8,
+      "name": "other_even_flag_bits",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 9,
+      "name": "three_signed_words_0",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 10,
+      "name": "three_signed_words_1",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 11,
+      "name": "three_signed_words_-1",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 12,
+      "name": "three_signed_words_2",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 13,
+      "name": "three_signed_words_-2",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 14,
+      "name": "three_signed_words_3",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 15,
+      "name": "three_signed_words_-3",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 16,
+      "name": "three_signed_words_99",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 17,
+      "name": "three_signed_words_-99",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 18,
+      "name": "three_signed_words_100",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 19,
+      "name": "three_signed_words_-100",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 20,
+      "name": "three_signed_words_5750",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 21,
+      "name": "three_signed_words_5751",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 22,
+      "name": "three_signed_words_7249",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 23,
+      "name": "three_signed_words_7250",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 24,
+      "name": "three_signed_words_7251",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 25,
+      "name": "three_signed_words_9000",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 26,
+      "name": "three_signed_words_9850",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 27,
+      "name": "three_signed_words_10000",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 28,
+      "name": "three_signed_words_-5750",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 29,
+      "name": "three_signed_words_-7250",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 30,
+      "name": "three_signed_words_-10000",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 31,
+      "name": "three_signed_words_-32768",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 32,
+      "name": "three_signed_words_32767",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 33,
+      "name": "three_signed_words_32766",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 34,
+      "name": "three_signed_words_-32767",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 35,
+      "name": "three_signed_words_16384",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 36,
+      "name": "three_signed_words_-16384",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 37,
+      "name": "three_signed_words_255",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 38,
+      "name": "three_signed_words_-255",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 39,
+      "name": "refill_at_first_draw",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "refills": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 40,
+      "name": "refill_at_second_draw",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "refills": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 41,
+      "name": "refill_at_third_draw",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "refills": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 42,
+      "name": "zero_bias",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 43,
+      "name": "maximum_bias",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 44,
+      "name": "wrapping_CRT_refill",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "refills": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 45,
+      "name": "auxiliary_aliases_source",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 46,
+      "name": "repeat_is_idempotent",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 47,
+      "name": "repeat_with_auxiliary_alias",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 768,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 48,
+      "name": "preserve_high_flag_bit",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 49,
+      "name": "all_source_flag_rows",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    },
+    {
+      "number": 50,
+      "name": "mixed_signed_word_sweep",
+      "counts": {
+        "cases": 768,
+        "precision_24": 256,
+        "updates": 768,
+        "draws": 2304,
+        "repeated_calls": 0,
+        "precision_53": 256,
+        "precision_64": 256
+      }
+    }
+  ],
+  "corpus_sha256": "bf98e086d38513ba2d2a85165f1c369a1b4db3af092658cafc5ed70d29b360ef",
+  "sources_sha256": {
+    "src/sim/records/parent_event_prefix.odin": "3aaec2d6a8a4eade6dee2735f66e581d12ab7b13ea99a7959e759590ade4fcfb",
+    "src/sim/numeric/parent_event_decay.odin": "1556e9711e56ded122b16d38339c7f4c0c9130d2a8ecdc81ca9aad48b0e0580c",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/check_parent_event_prefix/main.odin": "f970d7d790ebfa8af268faeedd014e6e61e1a55c0aee284d7926f5070decc146",
+    "tools/penalty_oracle/parent_event_prefix.c": "8c64288753839550fb76238998f2539386185e8e7385281563cd83380397e92a",
+    "tools/penalty_oracle/parent_event_prefix_relocations.inc": "67ef51d02385dfeecda8bc83927cdcad9ed6bfec2b9b3669fafe613112e86e4c",
+    "tools/penalty_oracle/run_parent_event_prefix.py": "93c84d9002010611bf0e26db53fa4f9d11e55ab54f0356ee04b0011676bf9472",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/parent-event-prefix-static.json": "397b42ea378703966e7500c800879d304d1ece2901a07a8eade0a51da75bec32"
+  },
+  "limitations": [
+    "Prefix00419840..0041994E only; private JMP returns via original00419AB9 epilogue.",
+    "Club relations/policy, date/list allocation,00419AD0 and complete parent-reaction continuation remain open.",
+    "Canonical nonnegative source IDs0..7, valid source61 records or source61==source alias; no arbitrary overlapping words.",
+    "Nearest-even x87 PC24/53/64, masked exceptions; real ftol truncates and restores CW.",
+    "No outer-message dispatch/expiry composition or live/full-match equivalence."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "cases": 32,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 128,
+    "restored": 5,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 accepted=12 rejected=20 zero_bounds=0 mismatches=0\n",
+  "corpus_sha256": "02ca63876fd7a31d675403b17b81183086f93e4be4c01b2d186644c1f0c73905",
+  "sources_sha256": {
+    "tools/runtime_probe/run_target_gate_self_test.py": "8b01295951bdcd0ac5b51b2d02ee4f93ebb05351768e0d15eaad32a24ae61636",
+    "tools/runtime_probe/trace_target_gate.c": "e8b37fd87c85a7344c2261b4d6ef4057e3eee219b62b200c950eb4a2e5791f03",
+    "tools/runtime_probe/target_gate_live_capture.inc": "734eacdcfc0da54962bdafa3326b937188db059b49a0fb87c81cec2ea927e95d",
+    "tools/penalty_oracle/action_target_gate.c": "1d0dcb30b0632805c760af15ab1174d43e95c91eb7d800e0edd8e538019df003",
+    "tools/check_target_gate_live/main.odin": "49a64da4f7296b04530f6c4aa218797fba9a62051368f26b14c7d2dab15207f3"
+  }
+}

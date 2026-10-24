@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-24",
+  "pid": 208,
+  "game_date_observed": "2001-07-28 AM",
+  "match_result_observed": "FC Bayern 4-1 Man Utd, full time 92",
+  "exit_watch": [
+    {
+      "event": "armed",
+      "pid": 208,
+      "software_breakpoints": 0
+    },
+    {
+      "event": "finished",
+      "process_exited": false,
+      "exit_code": 259,
+      "detached": true,
+      "error": 0
+    }
+  ],
+  "exit_watch_self_test": [
+    {
+      "event": "armed",
+      "pid": 720,
+      "software_breakpoints": 0
+    },
+    {
+      "event": "exception",
+      "code": 2147483651,
+      "address": 2079646328,
+      "first_chance": 1
+    },
+    {
+      "event": "exception",
+      "code": 3762438722,
+      "address": 2063899695,
+      "first_chance": 1
+    },
+    {
+      "event": "process_exit",
+      "code": 0
+    },
+    {
+      "event": "finished",
+      "process_exited": true,
+      "exit_code": 0,
+      "detached": false,
+      "error": 0
+    }
+  ],
+  "recovery_trace_cleanup": {
+    "event": "finished",
+    "hits": 9,
+    "restored": 4,
+    "detached": true,
+    "error": 0
+  },
+  "active81": {
+    "pid": 208,
+    "manager": 51649000,
+    "staff_count": 15893,
+    "pool_capacity": 2800,
+    "global_ad9c6c": 51573480,
+    "candidates": [],
+    "active_records": 674,
+    "candidate_count": 0
+  },
+  "manager_provenance": "actual 0062E700 ECX=51649000 in score-series-recovery-trace.jsonl, same PID208",
+  "limitations": [
+    "Previous game exit cause remains unknown; this run did not reproduce it.",
+    "No active type81 candidate; actual event validation remains open.",
+    "Exit watch bounded to 300 seconds; full-time GUI and subsequent career progression separately observed."
+  ],
+  "evidence_sha256": {
+    "tools/runtime_probe/watch_game_exit.c": "eaab23f90ea104d7de1ed340bc3973b950fa9060a3418ab6e80c4fa54cf33015",
+    "build/score-series-exit-watch.jsonl": "dd4ea16ded5fdb3d5fc2b2aec73a85a20c46df7296b4c34d50a817b38e9950d1",
+    "build/watch-game-exit-self.jsonl": "d4518311c607a1b9506e4e9e2ebff5b06eb7ecd73c8fc7d1cc3febf3a80e668a",
+    "build/score-series-recovery-trace.jsonl": "88e5232ed6b78c9bea937f04ad746cd2f8a0c72b67ebdcabf02e9f7732250fd6",
+    "build/score-series-active81-final.json": "da5f27dfb66e9a031d14b9eb00bb9604597ce05ee0106708bfbd2cb8751160a7",
+    "build/score-series-after-watch.png": "edcb4ba1cdbb40c7a409c2d1eb2eacec36310164b42734976b9da97d55914699",
+    "build/score-series-next-day.png": "a46fe7b68d43a9ebdc616052801ef8e4d5626bd821fcc6375857e6e4f6ba38c1",
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 1,
+  "mismatches": 0,
+  "replay_repeat_identical": true,
+  "counts": {
+    "accepted": 1,
+    "side_helper_calls": 0,
+    "0070ecb8": 1,
+    "nested": 0,
+    "negative": 1,
+    "zero": 1,
+    "0070ed3c": 1,
+    "0070ed55": 1
+  },
+  "mutations_detected": 29,
+  "checker_output": "cases=1 accepted=1 rejected=0 adjust_branches=0 zero_bounds=1 RNG=variable mismatches=0\n",
+  "cleanup": {
+    "event": "finished",
+    "hits": 44987,
+    "restored": 9,
+    "detached": true,
+    "error": 0
+  },
+  "corpus_sha256": "ce7684000b66ee1988522a3e1920d02f52a2dbd40099584aa99b3b42452a5e1b",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "trace_sha256": "68481b0e44f5e0f51fe91c73423d5e2efe0b50165023e72a175110e41ce9c15e",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_action_random_extended_live.py": "5ea042c1f3a9eb763ca7212e4a53dda72fd5d60d04845d18bc3fb46071503d74",
+    "tools/runtime_probe/trace_action_random_extended.c": "92bdbcf367af8d0ad9ea74a04129b3228d34c0db830fc12ccf4edb1f82d25194",
+    "tools/runtime_probe/action_live_capture.inc": "53daadab599ffabdc8a9ae10ccf045771d2f9fd0ef0730bd19a41b82ae5b61f6",
+    "tools/check_action_random_extended_live/main.odin": "8f165bbf81cc60d030a6e92e75a9dd99dcff2cc0bfaa0750f75823e513a4195c",
+    "src/sim/geometry/action_random.odin": "324e7340872abce79f3f0144d98efc2380fd894eeaf741ca49a6f9e516f5c1be",
+    "src/sim/geometry/action_prefix.odin": "d665b5046086111ab2b58a6598578d13213f3a484a27b48a78564bba6f51e83c",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c"
+  },
+  "limitations": [
+    "Live action entry0070EC80 to0070ED5F only; no full dispatcher/live continuous match comparison.",
+    "Coverage is reported from actual samples; unobserved side-adjust, rejection or nested paths remain live gaps.",
+    "Only initialized frame bytes and low byteEBX compared; arbitrary inherited highEBX and scratch registers are not fabricated.",
+    "Software breakpoints alter timing; reads at held debug events do not prove all-process atomicity between events."
+  ]
+}

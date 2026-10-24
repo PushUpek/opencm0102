@@ -420,3 +420,29 @@ identity and cleanup, and reports observed sides/results/net changes. Calls are
 replayed independently: intervening unported dispatcher work is not a simulated
 sequence. See `research/functions/role-cache-step.md` and
 `research/structures/spatial-step-trace-v2.md` for the boundary and contract.
+
+## Flag block and autonomous match control
+
+`trace_target_flags.c` captures006C949B..006C955D and scoped RNG/geometry
+helpers. Run `run_target_flags_self_test.py` before a new collection.
+The832-byte live rows include raw inputs, output flag, ordered RNG and states.
+`audit_target_flags_live.py --pid PID --tid TID` accepts only7/7 restored
+instructions,error0 and successful detach. `--diagnostic --trace PATH` writes
+an explicitly unaccepted report for a process that exited before cleanup.
+The collector now logs forwarded exceptions and process exit codes.
+
+The first live attempt ended near90min with process exit and unknown cause.
+A new friendly collected32/0 with clean detach and continued live GUI.
+See `research/functions/action-target-flags.md` and the autonomous-match-control
+report for screenshots and bounds. Always refresh current game identities;
+GUI coordinates are observations, not a reusable blind action sequence.
+
+## Candidate classification observation
+
+`trace_target_classify.c` observes006C9613..006C978D or rejection006C986B.
+Run `run_target_classify_self_test.py` with `PYTHONPATH=tools/penalty_oracle`
+before collecting. It validates10 restored instructions and child completion.
+The842-byte rows include raw candidate/context,role word,conditional nested RNG,
+score and command. `audit_target_classify_live.py --pid PID --tid TID` accepts
+only a clean10/10 restoration and detach. This is classification,not full
+selector or final winner observation. See `research/functions/action-target-tail.md`.

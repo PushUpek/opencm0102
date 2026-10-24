@@ -1,0 +1,962 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 9600,
+  "logical_fixtures": 3200,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "mismatches": 0,
+  "completed_bounded_substeps": 50,
+  "repeat_identical": true,
+  "checker_output": "cases=9600 mismatches=0 draws=274845 relation_calls=54306 policy_calls=5400",
+  "real_original_entry_to_checkpoint": true,
+  "original_41994E_unpatched": true,
+  "full_helper_ported": false,
+  "real_relations_policy_RNG_CRT_ftol": true,
+  "exact_pre_ftol_f80_and_full_integer_results_compared": true,
+  "observed_unobserved_people_aux_flags_relations_RNG_identical": true,
+  "ABI_stack_x87_CW_TOP_SEH_and_guards_preserved": true,
+  "counts": {
+    "cases": 9600,
+    "updates": 6000,
+    "draws": 274845,
+    "relation_calls": 54306,
+    "policy_calls": 5400,
+    "repeated_calls": 1200,
+    "refills": 1200,
+    "zero_bound_calls": 26382
+  },
+  "draw_sites": {
+    "004198b1": 6000,
+    "004198e6": 6000,
+    "0041991b": 6000,
+    "00547b9a": 3894,
+    "004199ae": 156375,
+    "004199bf": 96576
+  },
+  "refill_sites": [
+    "004198b1",
+    "004198e6",
+    "0041991b",
+    "004199ae",
+    "004199bf",
+    "00547b9a"
+  ],
+  "bounds": [
+    -128,
+    -64,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    5,
+    12,
+    41,
+    64,
+    127
+  ],
+  "integer_precision_differences": 1723,
+  "extended_precision_differences": 2000,
+  "mutations_detected": 2129,
+  "audit": {
+    "prefix": {
+      "instructions": {
+        "00419840": 206,
+        "0054a110": 5,
+        "00945640": 15
+      },
+      "relocations": 9,
+      "independent_decoder_PE_and_constants": true,
+      "full_helper_executed": false
+    },
+    "club_instructions": {
+      "0041994e": 60,
+      "00547af0": 95,
+      "00600a50": 164,
+      "0053b900": 45,
+      "005409b0": 44
+    },
+    "checkpoint": "4199FB private JMP to original419AB9 epilogue; original41994E unpatched",
+    "full_419840_executed": false
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "topology": "no_club",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 2,
+      "topology": "no_club",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 3,
+      "topology": "no_club",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 4,
+      "topology": "no_club",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 5,
+      "topology": "no_club",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 6,
+      "topology": "empty_roster",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 7,
+      "topology": "empty_roster",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 8,
+      "topology": "empty_roster",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 9,
+      "topology": "empty_roster",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 546,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 10,
+      "topology": "empty_roster",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 399,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 11,
+      "topology": "self_only_roster",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 12,
+      "topology": "self_only_roster",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 13,
+      "topology": "self_only_roster",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 360,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 14,
+      "topology": "self_only_roster",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 546,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 15,
+      "topology": "self_only_roster",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 399,
+        "relation_calls": 312,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64
+      }
+    },
+    {
+      "number": 16,
+      "topology": "one_player_each_position",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 552,
+        "relation_calls": 348,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 18
+      }
+    },
+    {
+      "number": 17,
+      "topology": "one_player_each_position",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 558,
+        "relation_calls": 345,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 18
+      }
+    },
+    {
+      "number": 18,
+      "topology": "one_player_each_position",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 552,
+        "relation_calls": 339,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 21
+      }
+    },
+    {
+      "number": 19,
+      "topology": "one_player_each_position",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 765,
+        "relation_calls": 345,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 21
+      }
+    },
+    {
+      "number": 20,
+      "topology": "one_player_each_position",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 603,
+        "relation_calls": 351,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 18
+      }
+    },
+    {
+      "number": 21,
+      "topology": "eight_identity_cycle",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8640,
+        "relation_calls": 1545,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 804
+      }
+    },
+    {
+      "number": 22,
+      "topology": "eight_identity_cycle",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8616,
+        "relation_calls": 1488,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 786
+      }
+    },
+    {
+      "number": 23,
+      "topology": "eight_identity_cycle",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8646,
+        "relation_calls": 1488,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 777
+      }
+    },
+    {
+      "number": 24,
+      "topology": "eight_identity_cycle",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 9066,
+        "relation_calls": 1491,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 789
+      }
+    },
+    {
+      "number": 25,
+      "topology": "eight_identity_cycle",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8856,
+        "relation_calls": 1527,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 780
+      }
+    },
+    {
+      "number": 26,
+      "topology": "repeated_single_player",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10011,
+        "relation_calls": 2088,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1014
+      }
+    },
+    {
+      "number": 27,
+      "topology": "repeated_single_player",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 9972,
+        "relation_calls": 2058,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1044
+      }
+    },
+    {
+      "number": 28,
+      "topology": "repeated_single_player",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10020,
+        "relation_calls": 2049,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1047
+      }
+    },
+    {
+      "number": 29,
+      "topology": "repeated_single_player",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10302,
+        "relation_calls": 2061,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1047
+      }
+    },
+    {
+      "number": 30,
+      "topology": "repeated_single_player",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10080,
+        "relation_calls": 2025,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1029
+      }
+    },
+    {
+      "number": 31,
+      "topology": "alternating_two_players",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10146,
+        "relation_calls": 2010,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1242
+      }
+    },
+    {
+      "number": 32,
+      "topology": "alternating_two_players",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10146,
+        "relation_calls": 2061,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1245
+      }
+    },
+    {
+      "number": 33,
+      "topology": "alternating_two_players",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10053,
+        "relation_calls": 2079,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1215
+      }
+    },
+    {
+      "number": 34,
+      "topology": "alternating_two_players",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10437,
+        "relation_calls": 2112,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1266
+      }
+    },
+    {
+      "number": 35,
+      "topology": "alternating_two_players",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 10254,
+        "relation_calls": 2040,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 1251
+      }
+    },
+    {
+      "number": 36,
+      "topology": "mixed_null_self_other",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7923,
+        "relation_calls": 1470,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 717
+      }
+    },
+    {
+      "number": 37,
+      "topology": "mixed_null_self_other",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7839,
+        "relation_calls": 1386,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 756
+      }
+    },
+    {
+      "number": 38,
+      "topology": "mixed_null_self_other",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7857,
+        "relation_calls": 1428,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 726
+      }
+    },
+    {
+      "number": 39,
+      "topology": "mixed_null_self_other",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8277,
+        "relation_calls": 1407,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 711
+      }
+    },
+    {
+      "number": 40,
+      "topology": "mixed_null_self_other",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8028,
+        "relation_calls": 1359,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "zero_bound_calls": 708
+      }
+    },
+    {
+      "number": 41,
+      "topology": "mixed_with_refill",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 42,
+      "topology": "mixed_with_refill",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 43,
+      "topology": "mixed_with_refill",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 44,
+      "topology": "mixed_with_refill",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8484,
+        "relation_calls": 1440,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 729
+      }
+    },
+    {
+      "number": 45,
+      "topology": "mixed_with_refill",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8208,
+        "relation_calls": 1392,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 744
+      }
+    },
+    {
+      "number": 46,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "empty",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 47,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 48,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 7974,
+        "relation_calls": 1434,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 732
+      }
+    },
+    {
+      "number": 49,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8193,
+        "relation_calls": 1428,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 741
+      }
+    },
+    {
+      "number": 50,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 192,
+        "precision_24": 64,
+        "draws": 8067,
+        "relation_calls": 1422,
+        "policy_calls": 120,
+        "updates": 120,
+        "repeated_calls": 24,
+        "precision_53": 64,
+        "precision_64": 64,
+        "refills": 120,
+        "zero_bound_calls": 726
+      }
+    }
+  ],
+  "corpus_sha256": "b0b50e2cea70d6a48ddf114024a8c69825fb91ae03013ac4fa80bb2b4768fe7b",
+  "sources_sha256": {
+    "src/sim/records/parent_event_combined.odin": "a12e22c25e82804964d38ab8601aa08f4b0ff5b5d64102fecf6b6da0852aa18d",
+    "src/sim/records/parent_event_prefix.odin": "3aaec2d6a8a4eade6dee2735f66e581d12ab7b13ea99a7959e759590ade4fcfb",
+    "src/sim/records/parent_event_club.odin": "e29e59ea34297bf00efec01c27576c8f4d1a0b1953c59aadc0cd3b76a9217244",
+    "src/sim/numeric/parent_event_decay.odin": "1556e9711e56ded122b16d38339c7f4c0c9130d2a8ecdc81ca9aad48b0e0580c",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "tools/check_parent_event_combined/main.odin": "17ce13768775f2cdbfbc3f5c9131873b638f4f3409ed6d94bfee906b9d739a33",
+    "tools/penalty_oracle/parent_event_combined.c": "1f699f4a29be2565cbe1184559b863ed660404445fb32615d4e3a4c95efa21f4",
+    "tools/penalty_oracle/run_parent_event_combined.py": "1093a4c3eeed952c19bb4436131298a51bd8313e00021b92df76be0bb54b19fe",
+    "tools/penalty_oracle/run_parent_event_prefix.py": "93c84d9002010611bf0e26db53fa4f9d11e55ab54f0356ee04b0011676bf9472",
+    "tools/penalty_oracle/run_parent_event_club.py": "1eaa9c44fedd2b793aaa0c2e9dfbf97e83c35ba3b2bb4857c85bc42694f143c6",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/parent_event_prefix_relocations.inc": "67ef51d02385dfeecda8bc83927cdcad9ed6bfec2b9b3669fafe613112e86e4c",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/parent-event-prefix-static.json": "397b42ea378703966e7500c800879d304d1ece2901a07a8eade0a51da75bec32",
+    "research/functions/parent-event-club-static.json": "5e5d9b2ba93ba80f49180080b004be12bcea809633aede67ee0d721fcd72d810"
+  },
+  "limitations": [
+    "Original419840 through4199FB only; private JMP to original epilogue419AB9 before dates/list.",
+    "Each50 domain:64 logical cases x3 precisions, guards/source alias/repeated calls; not50 main stage5 milestones.",
+    "Canonical sourceID0, count32 except early count guards; clubID0, policy manager15/16, partitions8/32.",
+    "No other parent-policy partitions, date/list/419AD0, parent-reaction/outer-dispatch/expiry/live proof."
+  ]
+}

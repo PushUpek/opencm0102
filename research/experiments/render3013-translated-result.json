@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "cases": 162,
+  "languages": 9,
+  "templates": 6,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations_detected": 24,
+  "checker_output": "cases=162 mismatches=0 (native renderer+resource lookup+translated formatter; name/GUI and file/allocation adapters external)",
+  "corpus_sha256": "d10db9c665c0c6bf8638f3908dadc5bc15945b08a02c758e87e0c255ac2e478a",
+  "sources_sha256": {
+    "tools/penalty_oracle/run_render3013_translated.py": "524da8da4656f1096930e30ce9d2bd8049ce20ef846c4016451b83fdc5007cb9",
+    "tools/penalty_oracle/render3013_translated.c": "481edbfc5059bb13ff6eaa7e57ae9ae6b2ac27f1babf0a79580019e26db02605",
+    "tools/penalty_oracle/render3013.c": "b5630a048948404597501146657f5212a45f62fa91496c276cb09ae185f7279b",
+    "tools/penalty_oracle/render3013_relocations.inc": "61fc3ea28b50097b63901bded71dfc9289d5da8c26cbeb202a3f81edd48e348e",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/check_render3013_translated/main.odin": "19a9129d2a1ab89d7e4912319ae05f92806ad70504be02dcf458b15870a9d982",
+    "src/sim/records/render3013_translated.odin": "5f14107e06270082492aa535ee76e9ad33bda36cf25570a64fe465f53a773fd1",
+    "src/sim/records/render3013.odin": "2cd0022af91b737fcaaf4c37834d91235d4131443bc288f76ef3cba2f822b37f",
+    "src/sim/records/localization_plain.odin": "c6d4cc9e5f01bde6160ae6a31d060f6f2422aa204c107e8657211d74f91dcea4",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab"
+  },
+  "limitations": [
+    "Three selected render plans per each of six one-name templates and nine resource languages.",
+    "Name resolution and GUI text/link constructors are capture adapters; file I/O and allocation host adapters.",
+    "Multi-argument templates and full multilingual grammar remain open."
+  ]
+}

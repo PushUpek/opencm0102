@@ -1,0 +1,223 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 10240,
+  "mismatches": 0,
+  "completed_bounded_substeps": 10,
+  "repeat_identical": true,
+  "observed_final_state_matches_unobserved_original": true,
+  "real_gate_lookup_iterator": true,
+  "native_continuous_method_cases": 1024,
+  "caller_is_not_a_complete_production_method_port": true,
+  "abi_x87_seh_buffers_preserved": true,
+  "rng_calls": 0,
+  "club_tokens": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "audits": {
+    "gate": {
+      "instructions": {
+        "008c5450": 38,
+        "004cca30": 25,
+        "0068d1b0": 9
+      },
+      "callees": [
+        {
+          "site": "008c546d",
+          "target": "0x4cca30"
+        },
+        {
+          "site": "004cca44",
+          "target": "0x68d1b0"
+        },
+        {
+          "site": "004cca5e",
+          "target": "0x68d1b0"
+        }
+      ],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "veto": {
+      "instructions": 287,
+      "callees": [],
+      "relocations": 2,
+      "independent_decoder_and_pe_bytes": true
+    },
+    "player": {
+      "instructions": 279,
+      "relocations": 19,
+      "independent_decoder_and_pe_bytes": true,
+      "full_player_update_graph_ported": false
+    },
+    "player_lookup": {
+      "instructions": 24,
+      "independent_decoder_and_pe_bytes": true,
+      "callees": []
+    }
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "flag40_absent",
+      "counts": {
+        "cases": 1024,
+        "hits": 0,
+        "lookup_calls": 0,
+        "iterator_calls": 0,
+        "flag40_cleared": 0,
+        "cursor_changed": 0,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 2,
+      "name": "null_list",
+      "counts": {
+        "cases": 1024,
+        "hits": 0,
+        "lookup_calls": 1024,
+        "iterator_calls": 0,
+        "flag40_cleared": 1024,
+        "cursor_changed": 0,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 3,
+      "name": "empty_list",
+      "counts": {
+        "cases": 1024,
+        "hits": 0,
+        "lookup_calls": 1024,
+        "iterator_calls": 1024,
+        "flag40_cleared": 1024,
+        "cursor_changed": 910,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 4,
+      "name": "null_payload_stops_traversal",
+      "counts": {
+        "cases": 1024,
+        "hits": 0,
+        "lookup_calls": 1024,
+        "iterator_calls": 2560,
+        "flag40_cleared": 1024,
+        "cursor_changed": 903,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 5,
+      "name": "wrong_ids_or_types",
+      "counts": {
+        "cases": 1024,
+        "hits": 0,
+        "lookup_calls": 1024,
+        "iterator_calls": 5632,
+        "flag40_cleared": 1024,
+        "cursor_changed": 911,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 6,
+      "name": "first_middle_last_match",
+      "counts": {
+        "cases": 1024,
+        "hits": 1024,
+        "lookup_calls": 1024,
+        "iterator_calls": 2902,
+        "flag40_cleared": 0,
+        "cursor_changed": 955,
+        "output_written": 512
+      }
+    },
+    {
+      "number": 7,
+      "name": "first_duplicate_id_type2",
+      "counts": {
+        "cases": 1024,
+        "hits": 1024,
+        "lookup_calls": 1024,
+        "iterator_calls": 2817,
+        "flag40_cleared": 0,
+        "cursor_changed": 903,
+        "output_written": 512
+      }
+    },
+    {
+      "number": 8,
+      "name": "optional_output_and_club_stride",
+      "counts": {
+        "cases": 1024,
+        "hits": 1024,
+        "lookup_calls": 1024,
+        "iterator_calls": 2903,
+        "flag40_cleared": 0,
+        "cursor_changed": 956,
+        "output_written": 512
+      }
+    },
+    {
+      "number": 9,
+      "name": "cursor_reset_and_other_bits",
+      "counts": {
+        "cases": 1024,
+        "hits": 256,
+        "lookup_calls": 512,
+        "iterator_calls": 2177,
+        "flag40_cleared": 256,
+        "cursor_changed": 465,
+        "output_written": 0
+      }
+    },
+    {
+      "number": 10,
+      "name": "continuous_method_after_guard4f",
+      "counts": {
+        "cases": 1024,
+        "hits": 1024,
+        "lookup_calls": 1024,
+        "iterator_calls": 2899,
+        "flag40_cleared": 0,
+        "cursor_changed": 949,
+        "output_written": 0,
+        "first_schedule_pair_only": 341
+      }
+    }
+  ],
+  "mutations_detected": 1078,
+  "checker_output": "cases=10240 mismatches=0 hits=4352 iterator_calls=22914",
+  "corpus_sha256": "9e948fef5c37b37e15d5d15d3618bd39baea03532b60f48c326ff292c395ed53",
+  "sources_sha256": {
+    "src/sim/records/player_record_gate.odin": "1ad05a4704a7bdf6e7348dda32293380339762fcfcede8b9d208db6a84ff4c11",
+    "tools/check_player_record_gate/main.odin": "6a7cdb202e57dfdca88002d020e687f27e68fe98848a6c97978dea390148ea51",
+    "tools/penalty_oracle/player_record_gate.c": "2792c0ca648637efe790575305533b940fbb5ca4fbeb5220447d25b78fc10fb5",
+    "tools/penalty_oracle/player_record_gate_relocations.inc": "2678b9d48c61174e52d270f56a2958e728a909c923a9438d1663b0dc64f5e356",
+    "tools/penalty_oracle/player_veto_relocations.inc": "aa39b98a64f9dc1131563bc99162edd90c9304df51aa6937db7aab56f6db7b83",
+    "tools/penalty_oracle/notify_active_player_relocations.inc": "b91784b2fdf57782a0c1691d164d803f9545513bad0238772bf46396c8f12e23",
+    "tools/penalty_oracle/run_player_record_gate.py": "3fe0f67a5d4cde3bf1895dd84be52ecae375556971211acdefa082554be0e7e4",
+    "tools/penalty_oracle/run_player_update_veto.py": "98457aad5cc115528af0810287f20a2ccc1a0a34f9abd93165849f5fad154dd2",
+    "tools/penalty_oracle/run_notify_reaction_active.py": "3f254a692b6e5727fdfbce53593a4b69e5a862ef258dd70d826164754b51a872",
+    "tools/penalty_oracle/run_notify_reaction_batch.py": "39e39cd2792bda75b9c10c66f779d356e374417abf97bd8080f59d2102f79182",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "research/functions/player-record-gate-static.json": "5296ee908317aaedadc6b0f40f7190b0889b6888304de6a44aec211ea6d7d65a",
+    "research/functions/player-update-veto-static.json": "7c16b092aa87140c92d26b598ffd7c47acd9a09d2fb127fdbe19889376b74486",
+    "research/functions/notify-active-player-static.json": "30f2abe603e2749b526e1817b2e5e848ed60eb92711fa1ffd701bbd3befad4d1",
+    "research/functions/notify-player-resolver-static.json": "9ad021f75a42aec627242d857e7d064d2813488ce4e847dc241fde02721162ce"
+  },
+  "limitations": [
+    "Eight source/player slots, four club rows, at most eight acyclic list nodes/records.",
+    "Standalone gate and complete lookup/iterator ported; native caller checks only the defined guard domain.",
+    "Caller removes20 to zero flags, veto=false,4F highbits0, gate finds a type2 record and returns1.",
+    "Full updater past gate miss,004D9460,event00419840,reaction/queue/expiry/live integration remain open."
+  ]
+}

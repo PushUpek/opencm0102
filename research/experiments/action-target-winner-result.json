@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "sequences": 1024,
+  "steps": 32768,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "CW_TOP_unchanged": true,
+  "mutations_detected": 84,
+  "checker_output": "cases=1024 steps=32768 changes=3450 ties=8957 mismatches=0",
+  "entry": "006C983C",
+  "exit": "006C986B",
+  "corpus_sha256": "be352abc33dff8d9c3d745f85756823402c9e22be99cf092b305506bb41ea1cb",
+  "sources_sha256": {
+    "tools/penalty_oracle/action_target_winner.c": "a83d405239978554d1ebc9d38a8821c786acd0acede78114a7e08c1a73074fa2",
+    "tools/penalty_oracle/action_target_factor_support.inc": "fe53804b71ab073550778f5d5a62d68e721cc876ae512f6cbe2c9fc936868c76",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_action_target_winner.py": "8c2d0262fbccd4d5b6b4aae2cf13737e2aa59a7518e0ba2930408ff6e736486d",
+    "tools/check_action_target_winner/main.odin": "9676bc9bc8cd0e0877b2fe9e6076c40485cfa74d0eac88afc5215fea61b5ba68",
+    "src/sim/geometry/action_target_winner.odin": "4b2958e84d467adcaab7bae41435e03c2531c4195258994281882f1a5dc294c5"
+  },
+  "limitations": [
+    "Actual original strict signed16 reduction only,32 ordered supplied final scores per sequence.",
+    "Eligibility,actual candidate iterator and final-score helper0070D690 are not executed. This does not complete full target selection or full match equivalence."
+  ]
+}

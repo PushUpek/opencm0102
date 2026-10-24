@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-24",
+  "pid": 316,
+  "tid": 320,
+  "verified_module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32,
+  "mismatches": 0,
+  "counts": {
+    "PC53": 32,
+    "value0": 32,
+    "threshold_calls": 4,
+    "role_calls": 9,
+    "distance_calls": 5
+  },
+  "callers": {
+    "00711041": 12,
+    "006C8CFE": 4,
+    "006C6F02": 7,
+    "006C6B0E": 2,
+    "006BC446": 2,
+    "006BC8AB": 5
+  },
+  "PRNG_unchanged": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 82,
+    "restored": 7,
+    "detached": true,
+    "error": 0
+  },
+  "repeat_replay_identical": true,
+  "mutations_detected": 22,
+  "checker_output": "cases=32 values0/1/2=[32, 0, 0] mismatches=0\n",
+  "trace_sha256": "fd1df8a10c43ad1db67b7bc83003bbf0bbe3e2bc68f811cf2744493c9a7698d3",
+  "corpus_sha256": "b3c3990eaa534a9f49a78142a47870ed722136faa852a0c979368d40112ea19d",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_target_cover_live.py": "d7111a23c168a1fb8351283a2fc9406f3d971412ec190d716702de11190162a2",
+    "tools/runtime_probe/trace_target_cover.c": "2a820db30619ef5af757cc5c9b826fc5a7c34dea7c428d999ad8a7eb33b82ee4",
+    "tools/runtime_probe/target_cover_live_capture.inc": "2d38c4f5ec2730fb64f99edc6d7c4f792aee81b6d4ef1139eb043b823e3ac78b",
+    "tools/check_target_cover_live/main.odin": "940d817dd7ae02785446af86e383705dba0e3ee5d80e21c468f1f4a8f947fc4d",
+    "src/sim/geometry/action_target_cover.odin": "43ce96ad084f637b05dda5b3dd8ee73ac3f55c7c6f90888c26192ec101bd40de",
+    "src/sim/geometry/angle_gate.odin": "0a78ae72ab14f5a4a31f4b57fbb6579b2bbe692deda9b80563d3d9e8f8ed6509",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b"
+  },
+  "limitations": [
+    "Full helper006CB780, actual source/roster/role tables and selected runtime goal angle, finite pitch domain. Not full winner selection.",
+    "Reached player context pointers must beNULL or the observed match. Out-of-domain entries are skipped before activation.",
+    "Original epilogue selected by native branch is observed before restoring saved registers; AL return value follows verified exit0/1/2.",
+    "Seven breakpoints restored and debugger detached; source PRNG state unchanged per recorded invocation."
+  ]
+}

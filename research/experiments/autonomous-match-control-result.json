@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-24",
+  "method": "game-only CGWindow capture, visually inspected screens, verified WinAPI PID/HWND/title and SendInput",
+  "bottle": "cm-analysis",
+  "initial_process": {
+    "pid": 316,
+    "tid": 320,
+    "hwnd": 131172,
+    "window_id": 75367
+  },
+  "recovered_process": {
+    "pid": 208,
+    "tid": 212,
+    "hwnd": 131166,
+    "window_id": 85223
+  },
+  "completed": [
+    "resume/pause existing match",
+    "backup test.sav before recovery",
+    "load test.sav in hash-verified runtime copy",
+    "advance career to26July2001 friendly",
+    "select11 healthy players using visible squad controls",
+    "kick off FC Bayern-Man Utd",
+    "clean flags collection32/0 and verified alive paused game"
+  ],
+  "current_screen": "18min paused tactics after Roy Keane injury",
+  "first_attempt": "process exited near90min,unknown cause,diagnostic only",
+  "original_save_unchanged": true,
+  "screenshots_sha256": {
+    "build/match-control-before.png": "3e55996c9ff8d95cd28a27deb206900bca6c48e59f1d217df269730d20733595",
+    "build/match-control-running.png": "ee9e6ae6bf0fa5738cc69401cc590262fe046d448becfb3bb9ae1138d82e89d2",
+    "build/match-control-paused.png": "b194692ca97eae61e0bac5d3b27d9ce0e882f887612e657f2bbdadc1161fcb01",
+    "build/recovery-career.png": "2aa0da35783d7b05d77d97e7221aa004c4f1d1877c441e6d4ad9334ede47a5dd",
+    "build/recovery-eleven-selected.png": "7717ba346098273aecbcf37f6658bc017c93c9fb15b4df2d6febc9c474a54b0f",
+    "build/recovery-match-start-screen.png": "26fd30c9a2cb9d4ad233945ced43667180a11e07bb94b5b41ddb54089304a61f",
+    "build/recovery-match-kicked-off.png": "183436767b10b6931de2a2341e7fea9c848f4a9bb323f078066ba4f791b017df",
+    "build/recovery-match-paused-after-flags.png": "3b6c2052f590ba00c8ec2982917b74d3372488dd62aa641c4f0e2f455158658f"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/game_input.c": "4a29d347ec8a90f4fcd573edf79a6526ec3e47e567827172179d8229077531e1",
+    "tools/runtime_probe/game_windows.swift": "70e956c7bce90daf429ca777fa2c082b86b7b1f7ac5811100bcc557cbb36ceca",
+    "tools/runtime_probe/window_probe.c": "070d41a5fd747b7fd3c121c243d9e226e68ba0fe9e97afb26783e5fd0accf1ea"
+  },
+  "limitations": [
+    "Real host mouse/focus is used. Coordinates and identities are only observations, not reusable navigation.",
+    "Previous game exit cause unknown; successful second collection is not a crash fix.",
+    "No save overwritten; advanced recovery career remains in RAM."
+  ]
+}

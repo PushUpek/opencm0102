@@ -1,0 +1,85 @@
+/* Real 007139CB call into 0070EC80. Stop at ED1F, unwind only to the
+ * caller's post-call boundary; never execute the rest of the action. */
+#define late_setup base_late_setup
+#define late_begin base_late_begin
+#define late_fixture base_late_fixture
+#include "decision_late_step.inc"
+#undef late_setup
+#undef late_begin
+#undef late_fixture
+__attribute__((used)) static uint32_t exec_called,exec_continuation,exec_delta,exec_argument,exec_side_calls,exec_entry_sp,exec_regs[4],exec_entry_ebx;
+__attribute__((used)) static unsigned char exec_frame[56];
+__attribute__((used)) static void *exec_entry_trampoline,*exec_epilogue,*exec_side_entry;
+static unsigned exec_entry_patch;
+__attribute__((naked)) static void exec_entry_observer(void){__asm__ volatile(
+ "movl $1,_exec_called\n movl %esp,_exec_entry_sp\n movl %ebx,_exec_entry_ebx\n movl 4(%esp),%eax\n movl %eax,_exec_argument\n"
+ "movl $0x7139cb,_late_exit\n movl $-4,_late_delta\n movl %eax,_late_argument\n leal 4(%esp),%eax\n movl %eax,_late_exit_sp\n jmp *_exec_entry_trampoline");}
+__attribute__((naked)) static void exec_normal(void){__asm__ volatile(
+ "movl $1,_exec_continuation\n movl %ebx,_exec_regs\n movl %ebp,_exec_regs+4\n movl %edi,_exec_regs+8\n movl %esi,_exec_regs+12\n"
+ "pushal\n leal 32(%esp),%esi\n movl %esi,%eax\n subl _exec_entry_sp,%eax\n movl %eax,_exec_delta\n movl $_exec_frame,%edi\n movl $56,%ecx\n rep movsb\n popal\n jmp *_exec_epilogue");}
+__attribute__((naked)) static void exec_done(void){__asm__ volatile(
+ "cmpl $0,_exec_continuation\n jne 1f\n pushl %eax\n leal 4(%esp),%eax\n subl _exec_entry_sp,%eax\n movl %eax,_exec_delta\n popl %eax\n 1: ret");}
+__attribute__((naked)) static void exec_observe_side(void){__asm__ volatile("pushfl\n incl _exec_side_calls\n popfl\n jmp *_exec_side_entry");}
+__attribute__((used)) static uint32_t variant_value,variant_commands;
+__attribute__((used)) static void *variant_resume;
+__attribute__((naked)) static void variant_stop(void){__asm__ volatile("movl %eax,_variant_value\n pushal\n movl 0x31(%esp),%eax\n andl $0xffffff,%eax\n movl %eax,_variant_commands\n popal\n jmp *_exec_factor_epilogue");}
+__attribute__((used)) static uint32_t admission_base,admission_threshold,admission_bound,admission_result,admission_accepted;
+__attribute__((used)) static void *admission_resume,*admission_reject_resume,*admission_base_resume,*admission_rng_resume;
+__attribute__((naked)) static void admission_base_observer(void){__asm__ volatile("movl %eax,_admission_base\n jmp *_admission_base_resume");}
+__attribute__((naked)) static void admission_rng_observer(void){__asm__ volatile("movl %eax,_admission_result\n pushl %eax\n movl 4(%esp),%eax\n movl %eax,_admission_bound\n popl %eax\n jmp *_admission_rng_resume");}
+__attribute__((naked)) static void admission_accept(void){__asm__ volatile("pushal\n movl 0x34(%esp),%eax\n movl %eax,_admission_threshold\n movl $1,_admission_accepted\n popal\n pushl $4\n movb $0x21,0x17(%esp)\n jmp *_variant_resume");}
+__attribute__((naked)) static void admission_reject(void){__asm__ volatile("pushal\n movl 0x34(%esp),%eax\n movl %eax,_admission_threshold\n movl $0,_admission_accepted\n popal\n movl 0x3c(%esp),%edi\n movl 0x40(%esp),%ebx\n jmp *_admission_reject_resume");}
+__attribute__((used)) static uint32_t exec_factor,exec_distance,exec_factor_hit,exec_flags_calls;
+__attribute__((used)) static void*exec_factor_epilogue,*exec_flags_entry;
+__attribute__((naked)) static void exec_factor_stop(void){__asm__ volatile("pushal\n movl 0x3c(%esp),%eax\n movl %eax,_exec_factor\n movl 0x48(%esp),%eax\n movl %eax,_exec_distance\n incl _exec_factor_hit\n popal\n movsbl 0x258(%esp),%eax\n jmp *_admission_resume");}
+__attribute__((naked)) static void exec_flags_observer(void){__asm__ volatile("pushfl\n incl _exec_flags_calls\n popfl\n jmp *_exec_flags_entry");}
+static void late_setup(void){
+ base_late_setup();const uint32_t target_relocs[][2]={
+#include "action_target_factor_relocations.inc"
+};for(unsigned j=0;j<sizeof(target_relocs)/sizeof(*target_relocs);j++)apply_extra(target_relocs[j][0],target_relocs[j][1]);memcpy(va(0x7139cb),(unsigned char[]){0x8b,0xce,0xe8,0xae,0xb2},5);
+ apply_extra(0x716495,0x9688a8);exec_epilogue=va(0x710260);exec_side_entry=va(0x6bb950);
+ exec_factor_epilogue=va(0x6c98ab);
+ variant_resume=va(0x6c8dec);apply_extra(0x6c8e00,0x6c9c70);for(unsigned j=0;j<4;j++){uint32_t addr=0x6c9c70+j*4;put32(va(addr),(uint32_t)va(get32(va(addr))));}
+ late_stop(0x6c8ccc,(unsigned char[]){0x85,0xed,0x0f,0x84,0xc7},variant_stop);call_hook(0x6c8dec,0x90cfc0,observe_tactic_rng);
+ admission_resume=va(0x6c8b44);admission_reject_resume=va(0x6c9873);
+ apply_extra(0x6c8b54,0x6c9c0c);apply_extra(0x6c8b5b,0x6c9be8);
+ for(unsigned j=0;j<9;j++){uint32_t addr=0x6c9be8+j*4;put32(va(addr),(uint32_t)va(get32(va(addr))));}
+ late_stop(0x6c8de5,(unsigned char[]){0x6a,4,0xc6,0x44,0x24},admission_accept);
+ late_stop(0x6c986b,(unsigned char[]){0x8b,0x7c,0x24,0x3c,0x8b},admission_reject);
+ admission_base_resume=entry_hook(0x6c8d8f,(unsigned char[]){0x8a,0x8e,0x0a,1,0,0},6,admission_base_observer);
+ admission_rng_resume=entry_hook(0x6c8dcb,(unsigned char[]){0x89,0x44,0x24,0x24,0x83,0xc4,4},7,admission_rng_observer);
+ call_hook(0x6c8dc6,0x90cfc0,observe_tactic_rng);
+exec_flags_entry=va(0x7163c0);late_stop(0x6c8b3c,(unsigned char[]){0x0f,0xbe,0x84,0x24,0x58},exec_factor_stop);
+ exec_entry_trampoline=entry_hook(0x70ec80,(unsigned char[]){0x83,0xec,0x28,0x53,0x55},5,exec_entry_observer);exec_entry_patch=patch_count-1;
+ late_stop(0x70ed8e,(unsigned char[]){0x8b,0x8e,0x9e,0x01,0x00},exec_normal);
+ late_stop(0x7139d2,(unsigned char[]){0x66,0xc7,0x86,0x98,0x01},exec_done);
+ call_hook(0x70ecb8,0x90cfc0,observe_tactic_rng);call_hook(0x70ed3c,0x90cfc0,observe_tactic_rng);call_hook(0x70ed55,0x90cfc0,observe_tactic_rng);call_hook(0x70ed04,0x6bb950,exec_observe_side);call_hook(0x6c8a66,0x90cfc0,observe_tactic_rng);call_hook(0x6c8a7c,0x90cfc0,observe_tactic_rng);
+ const unsigned sites[]={0x6c897b,0x6c89c0,0x6c89da};for(unsigned j=0;j<3;j++)call_hook(sites[j],0x7163c0,exec_flags_observer);
+}
+static void late_begin(unsigned pass){
+ base_late_begin(pass);variant_value=variant_commands=0;admission_base=admission_threshold=admission_bound=admission_result=admission_accepted=0;exec_factor=exec_distance=exec_factor_hit=exec_flags_calls=0;exec_called=exec_continuation=exec_delta=exec_argument=exec_side_calls=exec_entry_sp=exec_entry_ebx=0;memset(exec_regs,0,16);memset(exec_frame,0,56);
+ Patch *p=patches+exec_entry_patch;memcpy(p->site,p->after,p->length);FlushInstructionCache(GetCurrentProcess(),p->site,p->length);
+}
+static void late_fixture(unsigned v,unsigned id,unsigned char *subject,unsigned char *meta){
+ base_late_fixture(v,id,subject,meta);arena[0x8ea7]=arena[0x8ea8]=0;arena[0x215e +0x58]=arena[0x215e +0x59]=0;
+ unsigned target_side=subject[0x27]==0;unsigned char*candidate=arena+0x4796+target_side*20*446;candidate[0x10a]=candidate[0x10d]=v%2?100:0;candidate[0x199]=v%3==1?1:0;candidate[0x2b]=0;candidate[0x27]=target_side;candidate[0x19]=0;candidate[0x24]=(unsigned char)(v*53);candidate[0x106]=(unsigned char)(v*17);put32(candidate+0x19e,(uint32_t)arena);putfloat(candidate+0x75,1.0f);putfloat(candidate+0x4d,5000.0f);put32(candidate+0x1a6,v%4&1?(uint32_t)subject:0);put32(candidate+0x1aa,v%4&2?(uint32_t)subject:0);put32(arena+0x215e +target_side*44,(uint32_t)candidate);arena[0x215e +0x58+target_side]=1;
+ int16_t f13a=(int16_t)(v*1973),f19c=(int16_t)(v*379);memcpy(subject+0x13a,&f13a,2);memcpy(subject+0x19c,&f19c,2);arena[0x8ea9]=(unsigned char)(v*17);arena[0x8d46]=arena[0x8d47]=255;
+ for(unsigned i=0;i<40;i++){
+  unsigned char *p=arena+0x4796+i*446;putfloat(p+0x1a2,(float)((v+i)%100)/2.0f);
+  uint32_t record=get32(p+0x69);if(record){if(record<(uint32_t)arena||record+110>(uint32_t)arena+1048576)die("execution record");((unsigned char*)record)[0x5d]=(unsigned char)(v+i*17);}
+ }
+}
+static void exec_write(FILE *out){uint32_t metadata[]={exec_called,exec_continuation,exec_delta,exec_argument,exec_regs[0],exec_regs[1],exec_regs[2],exec_regs[3],exec_side_calls,(uint32_t)arena[0x8d46]|((uint32_t)arena[0x8d47]<<8),exec_entry_ebx,1};fwrite(metadata,4,12,out);fwrite(exec_frame,56,1,out);uint32_t factor[]={exec_factor,exec_distance,exec_factor_hit,exec_flags_calls};fwrite(factor,4,4,out);uint32_t admission[]={admission_base&65535,admission_threshold,admission_bound,admission_result,admission_accepted};fwrite(admission,4,5,out);uint32_t variant[]={variant_value,variant_commands};fwrite(variant,4,2,out);}
+static void exec_verify(unsigned pass){
+ static uint32_t factor_saved[3];uint32_t factor_now[]={exec_factor,exec_distance,exec_factor_hit};if(!pass)memcpy(factor_saved,factor_now,12);else if(memcmp(factor_saved,factor_now,12))die("factor observer changed result");
+ static uint32_t saved[8];static unsigned char saved_frame[56];
+ uint32_t current[]={exec_called,exec_continuation,exec_delta,exec_argument,exec_regs[0],exec_regs[1],exec_regs[2],exec_regs[3]};
+ if(!pass){memcpy(saved,current,sizeof(saved));memcpy(saved_frame,exec_frame,56);return;}
+ for(unsigned i=0;i<8;i++){uint32_t mask=(pass==2&&i==4)?255:UINT32_MAX;if((saved[i]^current[i])&mask)die("execution prefix boundary changed");}
+ if(pass==1&&memcmp(saved_frame,exec_frame,56))die("execution prefix frame changed");
+ if(exec_called){
+  if(exec_continuation&&exec_delta!=(uint32_t)-56)die("prefix physical stack");
+  if(!exec_continuation&&exec_delta!=8)die("prefix return stack");
+  if(exec_side_calls!=(exec_continuation&&((exec_argument&255)!=0)))die("prefix helper calls");
+ }
+}

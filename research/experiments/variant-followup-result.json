@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-24",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "verified_language_operands": 1815,
+  "allocator_fill_sensitivity": {
+    "partition_count_steps": 128,
+    "hash_steps": 2688
+  },
+  "results": {
+    "localization_french_reordered": {
+      "cases": 48,
+      "steps": null,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 42,
+      "checker_output": "cases=48 profiles=3 mismatches=0 French resource profiles with reversed argument order",
+      "corpus_sha256": "7b3568a9dbb205d106cd9f0d9764fbd023f8136f796ddf4ca9c9893bebdf1e6c"
+    },
+    "queue_allocator_fill_sequence": {
+      "cases": 128,
+      "steps": 24,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 119,
+      "checker_output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)",
+      "corpus_sha256": "2cad1d0d91f34cd10dc231dd556b4cf53d3f2701f77e43ca7f6ac76d3d67c26c"
+    }
+  },
+  "regressions": [
+    {
+      "checker": "localization_english_multi",
+      "output": "cases=272 templates=17 languages=English/default mismatches=0"
+    },
+    {
+      "checker": "localization_translated_bodies",
+      "output": "cases=432 languages=9 mismatches=0 resource lookup+translated headlines"
+    },
+    {
+      "checker": "queue_recovered_alias_sequence",
+      "output": "cases=128 steps=1536 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "queue_repeated_recovery_sequence",
+      "output": "cases=128 steps=3072 mismatches=0 (old partitions reused after fresh recovery)"
+    },
+    {
+      "checker": "localization_translated_multi",
+      "output": "cases=48 profiles=3 mismatches=0 Italian two-argument bodies and Danish reduced argument list"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/run_variant_followup.py": "1a1e484fd5ef6cbaef622941ff330673d98367d4eeed690297a80ab9a3023f1b",
+    "src/sim/records/localization_translated_multi.odin": "1f13bd580b59e6a5d8d86d60ef118cb2c89b7daea7234d200cb2de662199508e",
+    "src/sim/records/language_ldb.odin": "d69b23027e1acde7eea1b3243290b2af4b3027254ed7272db29fe76c60866eab",
+    "src/sim/records/localization_3013_templates.odin": "b28b0b9936cd032273bfc5984930c67a24966658e3be0c766f5dc074661d6c6c",
+    "src/sim/records/parent_event_growing_queue.odin": "a7d315135c53d702f7975e0e203a5a0db96755172819fd14fe91ad69f9f531df",
+    "tools/penalty_oracle/grammar_languages_relocations.inc": "99f51829dcd95914363d9df37416fde1a3ecc5e05973cf3f11f5063b893af1e9",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/queue_heap_late.c": "1e07d27e63fb9e51ebf649827bc1ea0af351154f942ea1929c171733110525fb",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/localization_french_reordered.c": "883aef3d87cb18d508fadf7b6c767224ed85956680c5ae4872bc519a8cbcf51f",
+    "tools/penalty_oracle/queue_allocator_fill_sequence.c": "b467aa35f1220474a59775a00cad6d1f96ff569959f185566a1cab332f7a4310",
+    "tools/check_localization_french_reordered/main.odin": "71a88fa8af1516ae5cdb8d9d755e425938080b9613f165bb08b3079b410d85a1",
+    "tools/check_queue_allocator_fill_sequence/main.odin": "5c8f0f1ff5cb4d50202c2409cbfe532096ac5319ca1b413e22c455298c425a5b"
+  },
+  "limitations": [
+    "Three French ID2 profiles:9887BC/9888B4/988A88, resource argument order1,0. Braced translated grammar not ported. Byte strings, empty/63-byte/Latin names; no UTF-8 conversion or GUI.",
+    "Original formatter includes full native language grammar in its fallback preparation. Odin only models the selected non-braced resource profiles.",
+    "Two loss waves at steps6/14, recovery and old-partition reuse,128x24 steps. Eight explicit allocator fill bytes, native owner/leak checks; not full Odin allocator or arbitrary aliases."
+  ]
+}

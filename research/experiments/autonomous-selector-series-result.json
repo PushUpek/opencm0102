@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-24",
+  "pid": 208,
+  "tid": 212,
+  "hwnd": 131166,
+  "match": "HSV 1-1 Man Utd",
+  "full_time_observed": 92,
+  "completed": [
+    "visually verified replacement of unavailable midfielders",
+    "kick-off, pause/resume and restart second half via verified game HWND",
+    "classification live32/0,cleanup10/10",
+    "additional flags live5/0,cleanup7/7",
+    "full time and continued career with alive process",
+    "exception-only watch finished alive,error0",
+    "recovery trace212 hits,cleanup4/4,detached,error0"
+  ],
+  "active81": {
+    "pid": 208,
+    "manager": 51649000,
+    "staff_count": 15893,
+    "pool_capacity": 2800,
+    "global_ad9c6c": 51573480,
+    "candidates": [],
+    "active_records": 668,
+    "candidate_count": 0
+  },
+  "manager_provenance": "Actual0062E700 ECX in same-process selector-series-recovery-trace.jsonl",
+  "recovery_cleanup": {
+    "event": "finished",
+    "hits": 212,
+    "restored": 4,
+    "detached": true,
+    "error": 0
+  },
+  "exception_watch": [
+    {
+      "event": "armed",
+      "pid": 208,
+      "software_breakpoints": 0
+    },
+    {
+      "event": "finished",
+      "process_exited": false,
+      "exit_code": 259,
+      "detached": true,
+      "error": 0
+    }
+  ],
+  "limitations": [
+    "Previous crash cause not identified or fixed; no exception or exit observed in this bounded watch.",
+    "Type81 candidate count remains0; actual event replay not possible from this snapshot.",
+    "Full selector live and full006CFE10 remain open."
+  ],
+  "evidence_sha256": {
+    "build/selector-series-recovery-trace.jsonl": "e7f39ebaa7ff1e12667cc5f013bc157fa0febfc8d5640fd1db9085b1e6ba6b71",
+    "build/selector-series-exit-watch.jsonl": "dd4ea16ded5fdb3d5fc2b2aec73a85a20c46df7296b4c34d50a817b38e9950d1",
+    "build/selector-series-active81.json": "87c1390699d338f4dde2e3d6b7914959fa98fceae0498cfc3772818ad08f1405",
+    "build/selector-series-squad-adjusted.png": "5776916b028be39741ae7b4c12e47202f0b2460eca61ca94d9c377b32f576f21",
+    "build/selector-series-match-started.png": "170e7705b007eb3ee3d92e2e58d1fde08b6cb68cc1ab149e95c8741a6606e228",
+    "build/selector-series-after-classify.png": "23b64c8a9345ef3e3861528ff9e80bb13e9aafcb35489562a1b2f0d3807dd0eb",
+    "build/selector-series-watch-progress.png": "1aaf23d6b708cced1dbd7c5bd7fd1a3a30f94fb6bbefc4a96e81999086462a9f",
+    "build/selector-series-career-final.png": "ea4f60121400fb2c96ad9407eac544184d16e85537ebf766fb55a31512006c4e",
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "game_date_observed": "2001-07-30 EVE"
+}

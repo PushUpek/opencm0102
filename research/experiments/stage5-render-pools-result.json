@@ -1,0 +1,261 @@
+{
+  "native_region_workloads": {
+    "cases": 8,
+    "validation": "native invariant checks; no Odin allocator comparison",
+    "repeat_identical": true,
+    "sha256": "b0cb553d1ac697a7e9a910faf133dbb004043c525c920fa9462c8e168b8edd78",
+    "live_blocks_per_case": 32768,
+    "bytes_checked": 92143616,
+    "controlled_OS_failures": 229480,
+    "rows": [
+      [
+        0,
+        2,
+        223,
+        8192,
+        32768,
+        17408,
+        15360,
+        15360,
+        15423,
+        7307264,
+        32768,
+        1
+      ],
+      [
+        1,
+        2,
+        480,
+        8192,
+        32768,
+        8192,
+        24576,
+        24576,
+        24639,
+        15728640,
+        32768,
+        1
+      ],
+      [
+        2,
+        2,
+        223,
+        4096,
+        32768,
+        272,
+        32496,
+        32496,
+        32496,
+        7307264,
+        32768,
+        1
+      ],
+      [
+        3,
+        2,
+        480,
+        4096,
+        32768,
+        128,
+        32640,
+        32640,
+        32640,
+        15728640,
+        32768,
+        1
+      ],
+      [
+        4,
+        3,
+        223,
+        8192,
+        32768,
+        4352,
+        28416,
+        28416,
+        28447,
+        7307264,
+        32768,
+        1
+      ],
+      [
+        5,
+        3,
+        480,
+        8192,
+        32768,
+        2048,
+        30720,
+        30720,
+        30750,
+        15728640,
+        32768,
+        1
+      ],
+      [
+        6,
+        3,
+        223,
+        4096,
+        32768,
+        136,
+        32632,
+        32632,
+        32632,
+        7307264,
+        32768,
+        1
+      ],
+      [
+        7,
+        3,
+        480,
+        4096,
+        32768,
+        128,
+        32640,
+        32640,
+        32640,
+        15728640,
+        32768,
+        1
+      ]
+    ]
+  },
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "bounded_results": {
+    "render3013": {
+      "cases": 16384,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 112,
+      "checker_output": "cases=16384 mismatches=0 (template/link plan; localization external)",
+      "sha256": "92d913f320b274888d1f04fc0fbd74ef5c833516617c21d1931b5f8e37032c75",
+      "template_counts": {
+        "0098811c": 1024,
+        "009887bc": 768,
+        "009881d4": 512,
+        "009888b4": 768,
+        "00988170": 1280,
+        "009881a0": 256,
+        "00988990": 768,
+        "00000000": 8192,
+        "00988208": 1024,
+        "00988ccc": 384,
+        "00988a88": 96,
+        "00988b9c": 288,
+        "00988248": 256,
+        "00988310": 256,
+        "009883e0": 256,
+        "00988698": 128,
+        "009884cc": 32,
+        "009885a4": 96
+      }
+    },
+    "crt_pool_stress": {
+      "cases": 32,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 72,
+      "checker_output": "cases=32 mismatches=0; native byte preservation and ownership guards passed",
+      "sha256": "49c2ecec6a1b26953cd3f2e76bea8841a209a3fe32aed74788af8f700e28a36b",
+      "initial_blocks": 165888,
+      "preserved_bytes": 26977536,
+      "init_failures": 3
+    },
+    "queue_loss_sequence": {
+      "cases": 128,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 96,
+      "checker_output": "cases=128 steps=1024 mismatches=0 (fresh recipient pairs)",
+      "sha256": "2a5ce54ef0c372123beefb6339d448e9d965e45846e1e932054d19af00e20fe5",
+      "steps": 1024,
+      "failed_steps": 256
+    },
+    "localization_plain": {
+      "cases": 96,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 48,
+      "checker_output": "cases=96 mismatches=0; full 1024-byte buffers, English fallback",
+      "sha256": "7ad25b35f51cf7acf0a56d9f064c2c348507ee6ab813343b894164d333de489c"
+    },
+    "render3013_text": {
+      "cases": 3360,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutations_detected": 66,
+      "checker_output": "cases=3360 mismatches=0 (native renderer+English formatter+CRT; name/GUI external)",
+      "sha256": "75db58075a61a17763d7db2dbe5c0ac1895faeca9352c258298721ea04a64511"
+    }
+  },
+  "total_cases": 20000,
+  "mismatches": 0,
+  "mutations_detected": 394,
+  "regressions": [
+    {
+      "checker": "crt_small",
+      "output": "cases=450 modes=2,3 mismatches=0"
+    },
+    {
+      "checker": "crt_heap",
+      "output": "cases=8000 domains=1000 mismatches=0"
+    },
+    {
+      "checker": "queue_after_loss",
+      "output": "cases=640 recovery=320 faults=320 mismatches=0"
+    },
+    {
+      "checker": "parent_event_native_failure",
+      "output": "cases=9600 mismatches=0 draws=450660 relation_calls=84780 policy_calls=9600 queue_writes=90027"
+    },
+    {
+      "checker": "notify_queue_post_3013",
+      "output": "cases=4096 original3013 action handler mismatches=0"
+    },
+    {
+      "checker": "notify_reaction_delivered",
+      "output": "cases=12800 mismatches=0 draws=93032 removed_flags=17958"
+    },
+    {
+      "checker": "recovery_expiry_routed",
+      "output": "cases=2624 continuous expiry/parent-alternate/routing mismatches=0"
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/render3013.c": "b5630a048948404597501146657f5212a45f62fa91496c276cb09ae185f7279b",
+    "tools/penalty_oracle/crt_pool_stress.c": "8196b2497cb21b181d1c71592cadb4d46a86e9cefb4143a9a97b51ed8f9a788e",
+    "tools/penalty_oracle/queue_loss_sequence.c": "d9b1e80c1aa9db6d436eee94619dbd23c36fbe289b305d2728a84d866bea399b",
+    "tools/penalty_oracle/localization_plain.c": "b1e4013665308d871501fabfb697de977f1555985969eca2c743aa0bedb43450",
+    "tools/penalty_oracle/render3013_text.c": "e96d3e05edcfb49883d9cb2c67de7e0a8bb3b07af0bd1c46fa952be4b84c44e5",
+    "tools/check_render3013/main.odin": "010effcb03e5e8d83e5feda18a0acaba3e8c2c7007e21769cd099673e679295f",
+    "tools/check_crt_pool_stress/main.odin": "a646adb39e3de816cb37339c7823e940b55e5bd6217428e8377633d470a8a47c",
+    "tools/check_queue_loss_sequence/main.odin": "bf699ded9313dad2189367b94022f9c89c016781ee0bbc5f0ff6c792923e901c",
+    "tools/check_localization_plain/main.odin": "b5ed00804ff7138dfbe6278cd7539fc0e3aa4080ec1047f609f7695897d88c76",
+    "tools/check_render3013_text/main.odin": "912d7d55eb39c5c355aee9fbadf93fa3c07e4e0a1c7e63edd0ce5d47a456bd80",
+    "src/sim/records/render3013.odin": "2cd0022af91b737fcaaf4c37834d91235d4131443bc288f76ef3cba2f822b37f",
+    "src/sim/records/crt_heap.odin": "30bacb9935adb076f5e892f9f520ded9a9f049aa6e0543c8a4003ef510c5fa38",
+    "src/sim/records/parent_event_growing_queue.odin": "e6475319f79fc7dad5392a8ec0a8cf167449935b379e6c6d27fbaad82ccc8b34",
+    "tools/penalty_oracle/render3013_relocations.inc": "61fc3ea28b50097b63901bded71dfc9289d5da8c26cbeb202a3f81edd48e348e",
+    "tools/penalty_oracle/crt_small_relocations.inc": "6fe65a112dc4021c49bc3e24f7691b8ee698b2f98041653c5ec3bcec5ada72ef",
+    "tools/penalty_oracle/crt_memcpy_relocations.inc": "75e7561819cc70448389b0f781efbad2289651d8161a75723097936ceea72f3e",
+    "tools/penalty_oracle/crt_memmove_relocations.inc": "790a04f8f8004894ee38b57369a0124923e7f2fec2a206542b470fed6ffd5e80",
+    "tools/penalty_oracle/queue_heap_late.c": "5124dd1cd9127f955740c183ac44454bb7946fb6a09a80ef0faf92a6fdc8a3a2",
+    "tools/penalty_oracle/crt_heap.c": "171b5cfdb7b10a1b3e8b7f885ae0943e7ad9339ea9c77de8117ba15a415a8b3f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_stage5_render_pools.py": "84afbb002066ffb730bea71359384469a79f719b2083a534b3b77cbca63d2f3d",
+    "tools/runtime_probe/trace_recovery.c": "03a8fcb3d949966e1f877d9d78f8ebe5042eef557cfd83289bc6cab055e21f84",
+    "tools/penalty_oracle/crt_region_failure.c": "bee27ffae3e09740e4fbfc929d5b0abaff369dbf0686b0c39686f4ee36ea11a7",
+    "tools/penalty_oracle/localization_relocations.inc": "9d33ade35a94db08ced0c8932941c161618d9187f7b39d38da937204162ffe83",
+    "tools/penalty_oracle/render3013_format_calls.inc": "6b170c518a767a1b6760ad872092b0d4d9b6d734e80ab6003a7ab76ef1c74781",
+    "tools/penalty_oracle/diagnostic_text_relocations.inc": "eebd2e45120747fea908f69dfa04af29977cbbf52dede089a4aa2b1218e90c25",
+    "src/sim/records/localization_plain.odin": "c6d4cc9e5f01bde6160ae6a31d060f6f2422aa204c107e8657211d74f91dcea4"
+  },
+  "limitations": [
+    "419C60 and785830 run natively; name resolution, localization66F4E0 and GUI text/link construction are capture boundaries. Six plain English fallback templates also have96 full-buffer cases and3360 continuous renderer/formatter cases. Grammatical braces and translated resource expansion remain open.",
+    "CRT:24 successful multi-block fragmentation workloads and8 fresh init failure profiles. No complete allocator implementation; Eight native workloads now cover reserve/commit failure after pool use with heap fallback and byte guards; a full Odin pool implementation remains open.",
+    "Queue:128 eight-step sequences, new distinct recipient pairs, controlled OS failures, A5 fresh memory; retained leaked owners checked. No full parent continuation or arbitrary alias sequences.",
+    "Live trace and full-match acceptance are separate; none of these corpus results closes them."
+  ]
+}

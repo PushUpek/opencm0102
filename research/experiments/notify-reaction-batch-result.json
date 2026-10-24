@@ -1,0 +1,212 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 10240,
+  "mismatches": 0,
+  "completed_bounded_substeps": 10,
+  "repeat_identical": true,
+  "observer_matches_unobserved_original": true,
+  "original_rng_crt_resolver_relation_helpers": true,
+  "original_rng_table_verified": true,
+  "abi_x87_seh_and_buffers_preserved": true,
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "shared_relation_record",
+      "counts": {
+        "cases": 1024,
+        "draws": 1272,
+        "helper_trace_0": 864,
+        "effect_0": 855,
+        "source_relation_changes": 73,
+        "manager_relation_changes": 73,
+        "helper_trace_12": 3,
+        "effect_1": 34,
+        "helper_trace_13": 18,
+        "nested_rng3": 11,
+        "helper_trace_1": 11,
+        "helper_trace_4": 42,
+        "effect_-1": 135,
+        "helper_trace_46": 74,
+        "zero_bound_no_advance": 25,
+        "helper_trace_456": 10,
+        "helper_trace_123": 2
+      }
+    },
+    {
+      "number": 2,
+      "name": "source_equals_manager_positive",
+      "counts": {
+        "cases": 1024,
+        "draws": 2144,
+        "helper_trace_13": 630,
+        "effect_1": 1024,
+        "source_relation_changes": 844,
+        "manager_relation_changes": 844,
+        "nested_rng3": 96,
+        "helper_trace_123": 343,
+        "helper_trace_1": 35,
+        "helper_trace_12": 16
+      }
+    },
+    {
+      "number": 3,
+      "name": "source_equals_manager_negative_guard",
+      "counts": {
+        "cases": 1024,
+        "draws": 2048,
+        "helper_trace_46": 717,
+        "effect_-1": 1024,
+        "source_relation_changes": 307,
+        "manager_relation_changes": 307,
+        "helper_trace_456": 307
+      }
+    },
+    {
+      "number": 4,
+      "name": "initial_rng_refill",
+      "counts": {
+        "cases": 1024,
+        "draws": 2151,
+        "helper_trace_13": 144,
+        "effect_1": 288,
+        "source_relation_changes": 805,
+        "manager_relation_changes": 0,
+        "refill_0063101e": 1024,
+        "helper_trace_123": 144,
+        "nested_rng3": 103,
+        "helper_trace_46": 405,
+        "effect_-1": 736,
+        "helper_trace_456": 331
+      }
+    },
+    {
+      "number": 5,
+      "name": "outer_relation_rng_refill",
+      "counts": {
+        "cases": 1024,
+        "draws": 2150,
+        "helper_trace_13": 512,
+        "effect_1": 512,
+        "source_relation_changes": 871,
+        "manager_relation_changes": 0,
+        "refill_00631347": 512,
+        "helper_trace_46": 256,
+        "effect_-1": 512,
+        "refill_006313e4": 512,
+        "helper_trace_456": 256,
+        "nested_rng3": 102
+      }
+    },
+    {
+      "number": 6,
+      "name": "nested_relation_rng_refill",
+      "counts": {
+        "cases": 1024,
+        "draws": 3020,
+        "helper_trace_13": 512,
+        "effect_1": 512,
+        "source_relation_changes": 972,
+        "manager_relation_changes": 0,
+        "refill_00547ab2": 512,
+        "nested_rng3": 972,
+        "helper_trace_46": 512,
+        "effect_-1": 512,
+        "refill_00547b9a": 460
+      }
+    },
+    {
+      "number": 7,
+      "name": "type81_source_id_count_rejection",
+      "counts": {
+        "cases": 1024,
+        "draws": 1024,
+        "helper_trace_0": 1024,
+        "effect_1": 1024,
+        "source_relation_changes": 0,
+        "manager_relation_changes": 0
+      }
+    },
+    {
+      "number": 8,
+      "name": "type81_negative_mapping",
+      "counts": {
+        "cases": 1024,
+        "draws": 1024,
+        "helper_trace_0": 1024,
+        "effect_1": 1024,
+        "source_relation_changes": 0,
+        "manager_relation_changes": 0
+      }
+    },
+    {
+      "number": 9,
+      "name": "type81_resolved_without_source61",
+      "counts": {
+        "cases": 1024,
+        "draws": 1024,
+        "helper_trace_0": 1024,
+        "effect_1": 1024,
+        "source_relation_changes": 0,
+        "manager_relation_changes": 0
+      }
+    },
+    {
+      "number": 10,
+      "name": "type81_resolved_without_club",
+      "counts": {
+        "cases": 1024,
+        "draws": 1024,
+        "helper_trace_0": 1024,
+        "effect_1": 1024,
+        "source_relation_changes": 0,
+        "manager_relation_changes": 0
+      }
+    }
+  ],
+  "static_audit": {
+    "relations": {
+      "helper_instructions": 270,
+      "independent_decoder_and_pe_bytes": true,
+      "helper_rng_sites": [
+        "00547ab2",
+        "00547b9a"
+      ],
+      "parent_instructions": 521
+    },
+    "lookup": {
+      "instructions": 24,
+      "independent_decoder_and_pe_bytes": true,
+      "callees": []
+    }
+  },
+  "mutations_detected": 2062,
+  "checker_output": "cases=10240 mismatches=0 draws=16881 reactions=[240, 7312, 371, 2304, 13]",
+  "corpus_sha256": "b9f639375440fb6973766b022c01889af90ef7773654a36786c062e7f3cb30ad",
+  "sources_sha256": {
+    "src/sim/records/notify_reaction_alias.odin": "8bdb571da10328e664dcb6893c31a3a60ed823658d5ee4b98f989f75fbffbec7",
+    "src/sim/records/notify_reaction_fallback.odin": "a9842c56c073647bcc91496686a7606421916aa607b9f35efcd8ca0bd0c942a0",
+    "src/sim/records/notify_reaction_club.odin": "6cf09cb600bc9b667078857c232d3b73bb764a54a96c485f2de02f4fa51ca941",
+    "src/sim/records/notify_reaction.odin": "f2048b9246986f6c45c2a6b2ec7932ca5201f78775b75319b0867bd1385aa265",
+    "src/sim/records/notify_message.odin": "b311205be4d485979f36cf781eaecd2352277f5b9e79d5ad3389815700a54090",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "tools/check_notify_reaction_batch/main.odin": "e40194c87e0a2981bb04a7646da5047d0fd417ab103e1ca23e92704a87fc4f7a",
+    "tools/penalty_oracle/notify_reaction_batch.c": "2ef4ab4670a5b0ed729fe2ff03b385854caa964ceffe8d068e7398dc82e17397",
+    "tools/penalty_oracle/notify_message_relocations.inc": "49aae2803c33c5a894c997b226d109920d95ec2f8bb14a3d13b9de3192d108ab",
+    "tools/penalty_oracle/run_notify_reaction_batch.py": "39e39cd2792bda75b9c10c66f779d356e374417abf97bd8080f59d2102f79182",
+    "tools/penalty_oracle/run_notify_reaction_club.py": "8c4b7e4b83bc161c75029514cd60946f663dc2cfd3d7d35e639184322fcaa860",
+    "tools/penalty_oracle/run_notify_message.py": "88cebdfd291e85ada0aa5608ba1bdb14ac4cb5e3dfa9ff2c27ce244d4c790a5e",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/notify-message-static.json": "3c5e298d960c143b80009d7ab5df63e0dffb95885cec375aae52ae86ac297d04",
+    "research/functions/notify-relation-static.json": "1a8f4a50d0c2cc8a3c4d0e6d08c2e8273407a8aa98b69d3a89e35afb9d6a5f03",
+    "research/functions/notify-player-resolver-static.json": "9ad021f75a42aec627242d857e7d064d2813488ce4e847dc241fde02721162ce"
+  },
+  "limitations": [
+    "Forced route1, no nation, dispatcher capture only; no queue insertion.",
+    "Type81 fallback branches only; full player reaction remains open.",
+    "Exact same or distinct relation blocks; partial-overlap aliases are outside scope.",
+    "RNG refill uses explicit CRT state; clock-dependent initial seeding not tested."
+  ]
+}

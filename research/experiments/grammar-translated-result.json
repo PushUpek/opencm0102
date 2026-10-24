@@ -1,0 +1,54 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "language_ldb_sha256": "7f6fcec87709fc0072e05a44fa7f781978f2abd247630e1d977f74ecac449b59",
+  "results": {
+    "grammar_english": {
+      "cases": 216,
+      "mismatches": 0,
+      "fresh_original_identical": true,
+      "mutations_detected": 9,
+      "checker_output": "cases=216 mismatches=0 English/default grammar",
+      "corpus_sha256": "cf1a09fe70c6f16fa9fab8ba86c1f3c30443bd6f36aae272538d734c877f6336"
+    },
+    "localization_translated": {
+      "cases": 144,
+      "mismatches": 0,
+      "fresh_original_identical": true,
+      "mutations_detected": 9,
+      "checker_output": "cases=144 languages=9 mismatches=0 resource lookup+translated headlines",
+      "corpus_sha256": "8b659d95ea2f10340b1b43923ea1ca0f54b79043a7b61b2622e29d567c2d2431"
+    },
+    "localization_plain": {
+      "cases": 96,
+      "mismatches": 0,
+      "fresh_original_identical": true,
+      "mutations_detected": 0,
+      "checker_output": "cases=96 mismatches=0; full 1024-byte buffers, English fallback",
+      "corpus_sha256": "7ad25b35f51cf7acf0a56d9f064c2c348507ee6ab813343b894164d333de489c"
+    },
+    "render3013_text": {
+      "cases": 3360,
+      "mismatches": 0,
+      "fresh_original_identical": true,
+      "mutations_detected": 0,
+      "checker_output": "cases=3360 mismatches=0 (native renderer+English formatter+CRT; name/GUI external)",
+      "corpus_sha256": "75db58075a61a17763d7db2dbe5c0ac1895faeca9352c258298721ea04a64511"
+    }
+  },
+  "sources_sha256": {
+    "tools/penalty_oracle/run_grammar_translated.py": "c3536ce84721ae99c7fc292dd09763eab1c30e624c85c30eec71ff86aabf16fe",
+    "src/sim/records/grammar_english.odin": "50673722735df57abd0b1828fe38f0575451e1c1300092b8074a463057b62c10",
+    "src/sim/records/language_ldb.odin": "ecdd5b7360ee49ccf83254c21472f7fbdad40712302f9b60e4c75d36df337c86",
+    "tools/penalty_oracle/grammar_english.c": "a4a1c2f227ae598ad4e59bbd9889f7b9afa439e72d9f4ed306488765e23be3f1",
+    "tools/penalty_oracle/grammar_english_relocations.inc": "ff38f5346d0448d2813dbbd651c86fd01190d2b2dc95a419e58069f56615ec03",
+    "tools/penalty_oracle/localization_translated.c": "1d9fa648e5f14eee90316d8290025d8971f10cf2290b88d09215c46f85be4dd0",
+    "tools/penalty_oracle/localization_lookup_relocations.inc": "90e700307a0b358880af4ba27531fd51840ff7ec48e3faf3e5f8cc41a6edf2c6",
+    "tools/penalty_oracle/localization_relocations.inc": "759f9f14dc87e013b78a4d3b5e192919b0b90a8d52d0973b3c6c67f441c8e523",
+    "tools/check_grammar_english/main.odin": "111a32258e67f0ebcad573eff17f6f026b0545a914be08e5fc05a05e8a2678ce",
+    "tools/check_localization_translated/main.odin": "b21f8e65edce115e5a53e3bbab8165c350ce8dd5abcd3c79f5252d6de4bcb461"
+  },
+  "limitations": [
+    "English ASCII upper/article/possessive and default language only; not full multilingual grammar.",
+    "Nine resource language IDs 2..10; four single-name headlines only. Original lookup and formatting, host file/allocation adapters; no GUI equivalence."
+  ]
+}

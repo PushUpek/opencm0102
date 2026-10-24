@@ -1,0 +1,25 @@
+{
+  "cases": 32,
+  "values": {
+    "0": 20,
+    "1": 9,
+    "2": 3
+  },
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 244,
+    "restored": 7,
+    "detached": true,
+    "error": 0
+  },
+  "checker_output": "cases=32 values0/1/2=[20, 9, 3] mismatches=0\n",
+  "corpus_sha256": "e387fd0e6694c1acb11de6bb615d8eaa39e4f6dfaf5c68669912b9eceb0c415e",
+  "sources_sha256": {
+    "tools/runtime_probe/run_target_cover_self_test.py": "cf17b2ec7eab3c4e4e2c708bee356c3a5d0e941da6cad5b36961009fb64fdb95",
+    "tools/runtime_probe/trace_target_cover.c": "2a820db30619ef5af757cc5c9b826fc5a7c34dea7c428d999ad8a7eb33b82ee4",
+    "tools/runtime_probe/target_cover_live_capture.inc": "2d38c4f5ec2730fb64f99edc6d7c4f792aee81b6d4ef1139eb043b823e3ac78b",
+    "tools/penalty_oracle/action_target_cover.c": "13fd6efe653bb3cb05ff6b1c3fb898be451a4af52336251ed821743226acbc83",
+    "tools/check_target_cover_live/main.odin": "940d817dd7ae02785446af86e383705dba0e3ee5d80e21c468f1f4a8f947fc4d"
+  }
+}

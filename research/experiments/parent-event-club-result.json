@@ -1,0 +1,819 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 12800,
+  "mismatches": 0,
+  "completed_bounded_substeps": 50,
+  "repeat_identical": true,
+  "checker_output": "cases=12800 mismatches=0 draws=548391 relation_calls=111078 policy_calls=11520",
+  "instruction_audit": {
+    "0041994e": 60,
+    "00547af0": 95,
+    "00600a50": 164,
+    "0053b900": 45,
+    "005409b0": 44
+  },
+  "real_547AF0_600A50_and_RNG_CRT": true,
+  "observed_unobserved_relation_blocks_RNG_identical": true,
+  "stack_x87_CW_TOP_SEH_and_input_guards_preserved": true,
+  "max_draws": 105,
+  "max_relation_calls": 53,
+  "draw_sites": {
+    "00547b9a": 7971,
+    "004199ae": 333630,
+    "004199bf": 206790
+  },
+  "refill_sites": [
+    "004199ae",
+    "004199bf",
+    "00547b9a"
+  ],
+  "bounds": [
+    -128,
+    -64,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    5,
+    12,
+    64,
+    127
+  ],
+  "replacement_choices": [
+    0,
+    1,
+    2
+  ],
+  "mutations_detected": 1364,
+  "counts": {
+    "cases": 12800,
+    "draws": 548391,
+    "relation_calls": 111078,
+    "policy_calls": 11520,
+    "changed_blocks": 21969,
+    "refills": 2560,
+    "zero_bound_calls": 47107
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "topology": "no_club",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "policy_result_0": 256,
+        "changed_blocks": 0
+      }
+    },
+    {
+      "number": 2,
+      "topology": "no_club",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "policy_result_0": 256,
+        "changed_blocks": 0
+      }
+    },
+    {
+      "number": 3,
+      "topology": "no_club",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "policy_result_0": 256,
+        "changed_blocks": 0
+      }
+    },
+    {
+      "number": 4,
+      "topology": "no_club",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "policy_result_0": 256,
+        "changed_blocks": 0
+      }
+    },
+    {
+      "number": 5,
+      "topology": "no_club",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 0,
+        "policy_calls": 0,
+        "policy_result_0": 256,
+        "changed_blocks": 0
+      }
+    },
+    {
+      "number": 6,
+      "topology": "empty_roster",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 7,
+      "topology": "empty_roster",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 8,
+      "topology": "empty_roster",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 9,
+      "topology": "empty_roster",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 382,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 10,
+      "topology": "empty_roster",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 80,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 237,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 11,
+      "topology": "self_only_roster",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 12,
+      "topology": "self_only_roster",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 13,
+      "topology": "self_only_roster",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 0,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 14,
+      "topology": "self_only_roster",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 382,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 382,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 15,
+      "topology": "self_only_roster",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 80,
+        "relation_calls": 704,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 237,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 16,
+      "topology": "one_player_each_position",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 416,
+        "relation_calls": 756,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 429,
+        "policy_result_1": 64,
+        "zero_bound_calls": 34
+      }
+    },
+    {
+      "number": 17,
+      "topology": "one_player_each_position",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 414,
+        "relation_calls": 765,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 435,
+        "policy_result_1": 64,
+        "zero_bound_calls": 34
+      }
+    },
+    {
+      "number": 18,
+      "topology": "one_player_each_position",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 409,
+        "relation_calls": 758,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "policy_result_1": 64,
+        "zero_bound_calls": 36
+      }
+    },
+    {
+      "number": 19,
+      "topology": "one_player_each_position",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 862,
+        "relation_calls": 772,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 441,
+        "policy_result_1": 64,
+        "zero_bound_calls": 38
+      }
+    },
+    {
+      "number": 20,
+      "topology": "one_player_each_position",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 505,
+        "relation_calls": 765,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 275,
+        "policy_result_1": 64,
+        "zero_bound_calls": 34
+      }
+    },
+    {
+      "number": 21,
+      "topology": "eight_identity_cycle",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 17768,
+        "relation_calls": 3333,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1039,
+        "zero_bound_calls": 1514,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 22,
+      "topology": "eight_identity_cycle",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 17749,
+        "relation_calls": 3316,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1028,
+        "zero_bound_calls": 1511,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 23,
+      "topology": "eight_identity_cycle",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 17735,
+        "relation_calls": 3337,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "zero_bound_calls": 1502,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 24,
+      "topology": "eight_identity_cycle",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 18798,
+        "relation_calls": 3306,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1026,
+        "zero_bound_calls": 1502,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 25,
+      "topology": "eight_identity_cycle",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 18155,
+        "relation_calls": 3295,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 675,
+        "zero_bound_calls": 1498,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 26,
+      "topology": "repeated_single_player",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 20600,
+        "relation_calls": 3713,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 504,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1777
+      }
+    },
+    {
+      "number": 27,
+      "topology": "repeated_single_player",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 20691,
+        "relation_calls": 3741,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 501,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1759
+      }
+    },
+    {
+      "number": 28,
+      "topology": "repeated_single_player",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 20663,
+        "relation_calls": 3749,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1772
+      }
+    },
+    {
+      "number": 29,
+      "topology": "repeated_single_player",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 21179,
+        "relation_calls": 3746,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 506,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1765
+      }
+    },
+    {
+      "number": 30,
+      "topology": "repeated_single_player",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 20797,
+        "relation_calls": 3777,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 330,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1774
+      }
+    },
+    {
+      "number": 31,
+      "topology": "alternating_two_players",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 20663,
+        "relation_calls": 3755,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 616,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1902
+      }
+    },
+    {
+      "number": 32,
+      "topology": "alternating_two_players",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 20626,
+        "relation_calls": 3803,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 618,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1913
+      }
+    },
+    {
+      "number": 33,
+      "topology": "alternating_two_players",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 20674,
+        "relation_calls": 3792,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1920
+      }
+    },
+    {
+      "number": 34,
+      "topology": "alternating_two_players",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 21294,
+        "relation_calls": 3787,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 614,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1923
+      }
+    },
+    {
+      "number": 35,
+      "topology": "alternating_two_players",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 20828,
+        "relation_calls": 3787,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 416,
+        "policy_result_1": 64,
+        "zero_bound_calls": 1923
+      }
+    },
+    {
+      "number": 36,
+      "topology": "mixed_null_self_other",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 16104,
+        "relation_calls": 3087,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1021,
+        "zero_bound_calls": 1375,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 37,
+      "topology": "mixed_null_self_other",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16091,
+        "relation_calls": 3102,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1015,
+        "zero_bound_calls": 1384,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 38,
+      "topology": "mixed_null_self_other",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16038,
+        "relation_calls": 3043,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "zero_bound_calls": 1364,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 39,
+      "topology": "mixed_null_self_other",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 17090,
+        "relation_calls": 3095,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1033,
+        "zero_bound_calls": 1368,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 40,
+      "topology": "mixed_null_self_other",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 16496,
+        "relation_calls": 3050,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 661,
+        "zero_bound_calls": 1375,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 41,
+      "topology": "mixed_with_refill",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1043,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 42,
+      "topology": "mixed_with_refill",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1043,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 43,
+      "topology": "mixed_with_refill",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 44,
+      "topology": "mixed_with_refill",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 17321,
+        "relation_calls": 3092,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 1110,
+        "refills": 256,
+        "zero_bound_calls": 1393,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 45,
+      "topology": "mixed_with_refill",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 16687,
+        "relation_calls": 3084,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 718,
+        "refills": 256,
+        "zero_bound_calls": 1415,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 46,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "empty",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 256,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 47,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "positive_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 256,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 48,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "negative_source_slot",
+      "counts": {
+        "cases": 256,
+        "draws": 16299,
+        "relation_calls": 3059,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 128,
+        "refills": 256,
+        "zero_bound_calls": 1410,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 49,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "full_other_targets",
+      "counts": {
+        "cases": 256,
+        "draws": 16592,
+        "relation_calls": 3049,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 256,
+        "refills": 256,
+        "zero_bound_calls": 1420,
+        "policy_result_1": 64
+      }
+    },
+    {
+      "number": 50,
+      "topology": "shared_relation_blocks_with_refill",
+      "relations": "mixed_identity_slots",
+      "counts": {
+        "cases": 256,
+        "draws": 16428,
+        "relation_calls": 3029,
+        "policy_calls": 256,
+        "policy_result_0": 192,
+        "changed_blocks": 186,
+        "refills": 256,
+        "zero_bound_calls": 1422,
+        "policy_result_1": 64
+      }
+    }
+  ],
+  "corpus_sha256": "1b32da13c0d7a449800c456f7ccd90c61b19f7562c5fe70fbcd9dc34882424cd",
+  "sources_sha256": {
+    "src/sim/records/parent_event_club.odin": "e29e59ea34297bf00efec01c27576c8f4d1a0b1953c59aadc0cd3b76a9217244",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "tools/check_parent_event_club/main.odin": "0c2d119af38daf48fbec8c31e07ad914829e62f1386788a345c1badc7ca76b5e",
+    "tools/penalty_oracle/parent_event_club.c": "de934ad6004085291af2dd896f455535ffb52453353774c8e9e2b28deec331d2",
+    "tools/penalty_oracle/run_parent_event_club.py": "1eaa9c44fedd2b793aaa0c2e9dfbf97e83c35ba3b2bb4857c85bc42694f143c6",
+    "tools/penalty_oracle/club_notify_relocations.inc": "20c7b2858a334a63597252220f7b83208318bc66013ee42c28df36f90c8ccfbc",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "research/functions/parent-event-club-static.json": "5e5d9b2ba93ba80f49180080b004be12bcea809633aede67ee0d721fcd72d810"
+  },
+  "limitations": [
+    "Only original41994E..4199FB fragment executed via register/stack adapter and private RET checkpoint.",
+    "No complete419840 ABI or combined numeric-prefix/club proof; dates/list/419AD0 remain open.",
+    "Club ID0, globals count32/partitions8,32; canonical manager0/source1/manager2, manager IDs15/16. Policy arguments(club,1,1,0,0).",
+    "No parent-club traversal, arbitrary overlapping memory, outer dispatcher/expiry/live/full-match proof."
+  ]
+}
