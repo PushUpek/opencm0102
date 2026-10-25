@@ -1,0 +1,29 @@
+{
+  "format": "cm-g1-compare-v1",
+  "date": "2026-10-25T21:35+01:00",
+  "status": "scenario_mismatch",
+  "live": {
+    "source": "live-memory",
+    "start_unit": 363,
+    "end_unit": 373,
+    "object": "0x05964040"
+  },
+  "port": {
+    "fixture_sha256": "f7d0a50b71c4798b9f47170d6f2213272cde575970f71e6495385094ed4e28d6",
+    "captured_clock": 990,
+    "score": [
+      2,
+      1
+    ],
+    "rows": 4,
+    "boundary": "006cfe10"
+  },
+  "first_divergence": {
+    "seq": 0,
+    "field": "unit/scenario",
+    "live": 363,
+    "port": 0,
+    "reason": "different match state: test.sav kickoff vs corpus case20 (clock 990, score 2-1)"
+  },
+  "conclusion": "Option 1 produced a valid port slice, but it cannot be compared to the test.sav live trace without a same-state fixture. Point 3 remains blocked on same-state capture or pointer relocation."
+}
