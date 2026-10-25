@@ -1,0 +1,18 @@
+{
+  "format": "cm-default-predicates-v1",
+  "date": "2026-10-26T00:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": {"006CB910": 22, "006CB930": 36, "006C4180": 37, "00713D90": 250},
+  "checker": "tools/check_default_predicates",
+  "cases": 8,
+  "mismatches": 0,
+  "make_target": "make default-predicates",
+  "ported": [
+    "central-lane predicate",
+    "own-third predicate",
+    "lane delta against +0x8EB0/+0x8EAF",
+    "position relation: angle delta threshold, table distance vs goal path"
+  ],
+  "bounds": {"angle_table": "outside table -> ok=false", "distance_table": "outside 9x12 -> ok=false"},
+  "next": "wire these into the default prologue together with 006C2BE0/00715F50"
+}
