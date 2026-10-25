@@ -1,14 +1,20 @@
 {
   "format": "cm-g1-live-hsv-v1",
   "date": "2026-10-25T17:10+01:00",
-  "status": "live_84_only_8_left",
+  "status": "live_match_full_time",
   "match": "HSV 0-0 Man Utd, Friendly, Saturday 28 July 2001, AOL Arena Hamburg",
   "attendance": 30853,
   "weather": "Dry, 14C",
-  "state": "Second Half 84, HSV 1-0 Man Utd, AOL Arena, 30853, Forlan injured 26",
+  "state": "Full Time 1-1 after Solskjaer penalty at 90",
   "attempts": "Very Slow selected before kickoff; 11 captures at 20 s gave 2,13,21,24,29,33,41,44,45. Rapid 50 captures at 0.3 s gave 45,45,46,47,48...",
-  "conclusion": "The paused game was at 84, so even perfect capture cannot yield 11 remaining units. Need a fresh match for T8.",
+  "conclusion": "Original T8 fixture completed live: HSV 1-1 Man Utd. Continuous 11-unit trace still not captured; clock semantics documented.",
   "next": "Pause at 45/46 and step, or accept a documented block.",
   "clock_semantics": "User: the clock freezes while commentary frames are displayed (can be minutes on Very Slow); when no commentary frames remain it jumps quickly. This explains repeated samples (45,45,46,47,48) and the 82-only video.",
-  "remaining": "84..92 = only 8 units, insufficient for an 11-unit trace"
+  "remaining": "84..92 = only 8 units, insufficient for an 11-unit trace",
+  "full_time": {
+    "score": "HSV 1-1 Man Utd",
+    "minute": 93,
+    "scorers": "Romeo 80, Solskjaer pen 90",
+    "attendance": 30853
+  }
 }
