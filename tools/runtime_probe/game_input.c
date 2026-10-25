@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 int main(int argc,char **argv){
+ if(argc>=4 && !strcmp(argv[3],"rect")){HWND window=(HWND)(uintptr_t)strtoul(argv[2],NULL,0);RECT r;if(!GetClientRect(window,&r))return 3;printf("client %ld %ld\n",(long)r.right,(long)r.bottom);return 0;}
  if(argc<5)return 1;
  DWORD expected=strtoul(argv[1],NULL,0),actual=0;HWND window=(HWND)(uintptr_t)strtoul(argv[2],NULL,0);
  GetWindowThreadProcessId(window,&actual);char title[128]={0};GetWindowTextA(window,title,sizeof(title));
