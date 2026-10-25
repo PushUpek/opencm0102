@@ -25,3 +25,14 @@ ball_player_loop :: proc(input: Player_Loop_Input) -> Player_Loop_Result {
 	}
 	return out
 }
+
+// Apply the selected 007160D0 calls: add the draw value to player+0x2B.
+apply_player_loop :: proc(arena: []u8, loop: Player_Loop_Result) -> (applied: int, ok: bool) {
+	for i in 0..<40 {
+		if !loop.moved[i] {continue}
+		at := PLAYERS + i*STRIDE
+		if !player_busy_add(arena, at, u8(loop.value[i])) {return applied, false}
+		applied += 1
+	}
+	return applied, true
+}
