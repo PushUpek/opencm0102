@@ -1,0 +1,32 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "seed_offset": 0,
+  "checker_output": "cases=422 action_prefix_calls=78 missing_record_rejections=78 RNG=31017 mismatches=0",
+  "boundaries": {
+    "0x0": 350,
+    "0x7100ce": 15,
+    "0x71024e": 12,
+    "0x70ef76": 9,
+    "0x70fc7b": 36
+  },
+  "repeat_identical": true,
+  "mutation_classes": [
+    "boundary",
+    "player",
+    "world",
+    "PRNG",
+    "draw-count"
+  ],
+  "corpus_sha256": "36a5f11ce32c93b6237bd04819a7567ddfad04522c3f3e631233b4d703c80d36",
+  "oracle_sha256": "5dd434e1f503702ff94dcfa8498ab6752b0ac4ce293603a5906c8287cadeee83",
+  "sources_sha256": {
+    "src/sim/geometry/decision_execution_follow.odin": "e32d471cfab168780ccde25aa53d22aa5ebfe45b8685b8be9ec29fd25a167ce1",
+    "tools/penalty_oracle/prepare_decision_follow.py": "76d3c236f9e3ee73ca5595a09b1b6976fd5f44e3b721238fce07e41552332bca",
+    "tools/penalty_oracle/run_decision_follow.py": "17689a1dc217fc402880b6de91031f358d92b29d50c018f6ba179c1791c3d2f9",
+    "build/check_decision_execution_follow_sources/main.odin": "ad30b1333983988c6f3fd835a65bf96fe25b194180928a9b817778991cce2df5"
+  },
+  "limitations": [
+    "Synthetic raw initial states; not a full match proof.",
+    "Phase coverage requires a separate reached path."
+  ]
+}

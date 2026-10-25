@@ -1,0 +1,42 @@
+{
+  "status": "failed_live_game_exception",
+  "user_confirmed_not_closed": true,
+  "exceptions": [
+    {
+      "event": "exception",
+      "code": 3221225477,
+      "address": 9487632,
+      "first_chance": 1,
+      "thread": 212,
+      "pending": -1
+    }
+  ],
+  "cleanup": {
+    "event": "finished",
+    "hits": 944,
+    "restored": 56,
+    "detached": true,
+    "error": 0,
+    "skipped_contexts": 0
+  },
+  "coverage": {
+    "event": "coverage",
+    "seen": 40,
+    "phase_resets": 0,
+    "discipline_changes": 0,
+    "filtered": 32
+  },
+  "trace_sha256": "de4d06a9a36e59f3f21f345b5ae4761b1c4b59bacf50572603f599c2fa47854b",
+  "protected_files_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "cause": "unresolved; exception occurred before debugger detach",
+  "limitations": [
+    "Original trace lacks exception parameters, page protection and faulting thread registers.",
+    "Successful restoration and detach do not prove target process health.",
+    "game-autonomous-recovery.log predates this run and is not evidence for this crash."
+  ]
+}

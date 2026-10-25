@@ -2,6 +2,52 @@
 
 Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## Ponowienie serii actor / helpery / live — 2026-10-25
+
+Bieżąca seria 1–10 nie jest jeszcze zamknięta. Odróżniamy połączenie
+kontrolowanego suffixu od przejścia przez pełny dispatcher.
+
+- [x] 1. Analiza00717470: kod, daty, rejestr i rzeczywiste wejścia graczy.
+- [x] 2. Port helpera:12288 przypadków,4863 RNG,0 różnic.
+- [x] 3. Rekurencja2153:1536 przypadków,1809 wejść,42495 RNG,0 granic actor.
+- [x] 4. Carrier006F0630 po rzeczywistym komentarzu w dispatcherze:
+  422 przypadki,41826 RNG;18 nowych rzeczywistych powrotów po0070FBD8.
+- [ ] 5. Apply006CFCD0/006EA4E0:390 wywołań w połączonym kontrolowanym
+  suffixie; dojście przez selekcję pełnego dispatchera pozostaje otwarte.
+- [ ] 6. Phase006BB9A0:12 wywołań w kontrolowanym suffixie; wspólny ogon
+  jest połączony, ale brakuje przejścia przez selekcję pełnego dispatchera.
+- [x] 7. Kontynuacja18 ścieżek przez pełny006F4920, dalszy kod callera,
+  rzeczywisty RET4 i cleanup. Łącznie30 ścieżek cleanup:18 nowych z pustą
+  listą,12 wcześniejszych z niepustą;24 zwolnienia. Pozostałe18 ścieżek
+  carrier kończy się jawnie przed006CD770 na0070FC7B. Rzadki dodatkowy
+  komentarz0070FF2C nie wystąpił w korpusie i pozostaje granicą.
+  Osobny pełny port006F4920:12288 przypadków,33855 RNG,0 różnic.
+- [ ] 8. Trwały stan:48 sekwencji po32 komentarze,42668 RNG,0 różnic;
+  pełne sekwencje selekcji i wykonania decyzji meczowych pozostają otwarte.
+- [ ] 9. Trzy ponowione próby live bez wyjątku:77 zaobserwowanych
+  wywołań,24 zachowane próbki,80 RNG,0 różnic; każda próba wykrywa46
+  mutacji i potwierdza57 zakresów PE, brak debuggera i żywy proces.
+  Mecz FC Bayern–Man Utd doszedł do93min,2–1. Sprawdzono reakcję GUI
+  po zakończeniu. Brak resetów fazy i zmian dyscypliny w próbkach;
+  rozszerzenie tego rzadkiego pokrycia pozostaje otwarte.
+- [x] 10. Regresje, raporty i następna granica: sześć powtarzalnych korpusów,
+  31142 przypadki,171932 RNG,0 różnic,33 wykryte mutacje. W tym mutacje
+  rzeczywistego RET4, cleanupu, świata i PRNG nowej gałęzi. Cztery pakiety
+  Odin przechodzą check. Starsze regresje:12288 przypadków bez różnic
+  (carrier, komentarze, kolejka i cleanup),12264 zwolnienia w cleanupie.
+
+Kolektor przy zatrzymaniu najpierw uzyskuje zdarzenie debuggera; przywraca
+instrukcje zatrzymanego celu i opróżnia kolejkę zdarzeń przed odłączeniem.
+Test normalny:16 próbek/28 RNG; przerwanie w trakcie pracy:4 próbki/2 RNG.
+Oba bez wyjątków i różnic, z56/56 restore, detach i normalnym exit fixture.
+Udana próba świeżej gry nie ustala przyczyny wcześniejszej awarii: zmienił
+się też kolektor. Hipoteza wpływu uśpienia pozostaje niepotwierdzona.
+
+Raporty: [seria offline](experiments/actor-follow-retry-series.json),
+[trzy próby live](experiments/direction-coverage-retry-session.json),
+[test zatrzymania](experiments/direction-coverage-tracer-active-stop.json).
+Szczegóły: [actor i połączenia](functions/commentary-actor-and-follow.md).
+
 ## Seria komentarz / cleanup / kierunek live — 2026-10-25
 
 Seria 1–10 zamknięta w opisanych domenach i z jawnymi granicami.
@@ -3697,3 +3743,17 @@ po trzecim punkcie;licznik0/3.
 Test podłączenia/odłączenia do nowej izolowanej kopii (bez uzbrajania):
 0 przechwyconych wywołań, poprawne odłączenie, siedem instrukcji bez zmian
 i ta sama tożsamość procesu. [Raport](experiments/decision-idle-smoke-result.json).
+
+## 2026-10-25 — przerwana próba direction coverage
+
+Użytkownik potwierdził, że nie zamknął gry. Kolektor zapisał first-chance
+`0xC0000005` przy `0090C510` w wątku 212, przed odłączeniem debuggera.
+Przywrócenie 56/56 instrukcji i `error: 0` dotyczy sprzątania kolektora;
+nie potwierdza poprawnej pracy gry. Proces następnie zniknął.
+Raport: `research/experiments/direction-coverage-live-crash.json`.
+
+Przyczyna pozostaje otwarta. Starszy log uruchomienia nie jest dowodem
+dla tej próby. Rozszerzono diagnostykę o parametry wyjątku, ochronę
+strony, rejestry, stos i licznik wyjątków. Kolejne kroki: sprawdzić
+bezpieczne zatrzymanie pomiaru i odtworzyć awarię z pełną diagnostyką.
+Ta próba nie zalicza punktu live ani poprawki awarii gry.

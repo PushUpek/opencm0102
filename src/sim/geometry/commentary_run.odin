@@ -3,14 +3,15 @@ import r "../random"
 
 Commentary_Dictionary :: struct {definitions:[677]Commentary_Definition,weights:[677][]i16}
 Commentary_Message :: struct {code:i16,player,side,other,other_side:u8,extra:u32}
+Commentary_Actor_Context :: struct {actors:[40]Commentary_Actor_Input,marks:[2][677]u32}
 Commentary_Run_Input :: struct {
  queue:Commentary_Queue_Input,message:Commentary_Message,dictionary:^Commentary_Dictionary,
  x,y:i8,match_side:u8,weather:u32,pitch:u8,timed_minute:i16,timed_side:u8,
- replay:^Commentary_Replay_Input,
+ replay:^Commentary_Replay_Input,actor_context:^Commentary_Actor_Context,
 }
 Commentary_Run_Result :: struct {
  queue:[0x2d6c]u8,random:r.State,draws:[dynamic]r.Draw_Record,
- entries:[dynamic]Commentary_Message,marks:[dynamic]u32,codes:[dynamic]i16,calls,rollbacks,replays:u32,boundary:u32,
+ entries:[dynamic]Commentary_Message,marks:[dynamic]u32,codes:[dynamic]i16,calls,rollbacks,replays,actor_calls,actor_queries:u32,boundary:u32,
 }
 @(private)
 commentary_run_inner :: proc(i:^Commentary_Run_Input,o:^Commentary_Run_Result,m:Commentary_Message,kinds:^([677]u8),table:[]i32,depth:int)->bool {
@@ -44,8 +45,17 @@ commentary_run_inner :: proc(i:^Commentary_Run_Input,o:^Commentary_Run_Result,m:
   copy(o.queue[at:at+134],replay.snapshot[:]);o.random=replay.random;append(&o.draws,..replay.draws[:]);delete(replay.draws);o.replays+=1
  }
  if !q.finished{return true}
- // 2153 enters an actor/date helper not yet part of this closure.
- if message.code==0x2153{o.boundary=0x6d7649;return true}
+ // Compatibility boundary is retained only when raw actor context is absent.
+ if message.code==0x2153{
+  if i.actor_context==nil{o.boundary=0x6d7649;return true}
+  if message.side>1||message.player>=20{return false};index:=int(message.side)*20+int(message.player)
+  actor_codes:=[2]i16{0x219f,0x21a0};for code in actor_codes{
+   a:=i.actor_context.actors[index];a.code=code;a.clock=i.queue.clock;a.random=o.random;a.precision=i.queue.precision;a.marked=i.actor_context.marks[message.side][int(code)-0x1f40]
+   off:=u32(4*(int(code)+1000*int(message.side))-0x7ae2);for mark in o.marks{if mark==off{a.marked=1}}
+   actor,valid:=commentary_actor(a,table);if !valid{return false};o.random=actor.random;append(&o.draws,..actor.draws.records[:actor.draws.count]);o.actor_calls+=1;o.actor_queries+=actor.queries
+   if actor.value{next:=Commentary_Message{code=code,player=message.player,side=message.side,other=255,other_side=255};if !commentary_run_inner(i,o,next,kinds,table,depth+1){return false};break}
+  }
+ }
  if message.code==0x21bf||message.code==0x21c0{return true}
  if o.queue[5]==0||o.queue[4]==0||commentary_word(o.queue[:],10)!=commentary_word(o.queue[:],8){return true}
  code:=message.code

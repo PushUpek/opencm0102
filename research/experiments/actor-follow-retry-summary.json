@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-25T08:33:54.311664+00:00",
+  "cases": 31142,
+  "RNG": 171932,
+  "mutations_detected": 33,
+  "mismatches": 0,
+  "reports": {
+    "research/experiments/commentary-actor-retry-result.json": {
+      "sha256": "12b9fcb9a6158842bed7a05f829d0fc5477caaba669afe1f49dcce741830fc8b",
+      "statistics": {
+        "cases": 12288,
+        "accepted": 1791,
+        "flags": 45,
+        "queries": 948,
+        "RNG": 4863,
+        "mismatches": 0
+      },
+      "mutations": 8
+    },
+    "research/experiments/commentary-actor-run-retry-result.json": {
+      "sha256": "f2301a4f0adcf568c8c5ae015a62fca4677f5703549b2563700e6b4f53f0362b",
+      "statistics": {
+        "cases": 1536,
+        "calls": 1809,
+        "rollbacks": 24,
+        "replays": 351,
+        "actor_boundaries": 0,
+        "RNG": 42495,
+        "mismatches": 0
+      },
+      "mutations": 3
+    },
+    "research/experiments/action-follow-helpers-retry-result.json": {
+      "sha256": "070cd18166fc8e3b80410b825359949f72abc6165596a994f70438fde971c303",
+      "statistics": {
+        "cases": 3072,
+        "returns": 555,
+        "carrier": 363,
+        "apply_or_phase": 402,
+        "RNG": 6225,
+        "mismatches": 0
+      },
+      "mutations": 4
+    },
+    "research/experiments/decision-execution-carrier-retry-result.json": {
+      "sha256": "ed647e652c30003278f2938773806ba866a3d9537adc5dd95928789c328e248b",
+      "statistics": {
+        "cases": 422,
+        "action_prefix_calls": 81,
+        "missing_record_rejections": 81,
+        "RNG": 41826,
+        "mismatches": 0,
+        "cleanup_cases": 30,
+        "owned_free_events": 24,
+        "carrier_cleanup_cases": 18
+      },
+      "mutations": 8
+    },
+    "research/experiments/commentary-sequence-retry-result.json": {
+      "sha256": "35a53ed78b0803df3a1f80594b1b5eb6254d290d39b0d02f6d5cf40b9369535c",
+      "statistics": {
+        "cases": 1536,
+        "calls": 1578,
+        "rollbacks": 3,
+        "replays": 359,
+        "actor_boundaries": 0,
+        "RNG": 42668,
+        "mismatches": 0
+      },
+      "mutations": 3
+    },
+    "research/experiments/action-carrier-angle-retry-result.json": {
+      "sha256": "69357768c753955e8475dd7bc459312d88335f3a718a69344a481b2706a3cd19",
+      "statistics": {
+        "cases": 12288,
+        "RNG": 33855,
+        "mismatches": 0
+      },
+      "mutations": 7
+    }
+  },
+  "completed_short_series_points": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    10
+  ],
+  "partial_short_series_points": [
+    5,
+    6,
+    8,
+    9
+  ],
+  "limitations": [
+    "Apply/phase are validated in controlled caller suffix; full dispatcher selection coverage remains open.",
+    "Carrier replay closes18 new actual RET4/cleanup paths; ball helper70FC7B and optional commentary70FF2C remain boundaries.",
+    "Persistent sequences cover commentary, not the full match decision engine.",
+    "Live samples did not include rare phase resets or discipline changes."
+  ]
+}

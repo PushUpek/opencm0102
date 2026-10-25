@@ -1,0 +1,106 @@
+{
+  "fresh_game_process": {
+    "wine_pid": 204,
+    "main_thread": 208,
+    "host_pid": 7075,
+    "bottle": "cm-analysis",
+    "launcher_pid": 6972
+  },
+  "idle_sleep_assertions_used": true,
+  "live_trials": [
+    {
+      "report": "research/experiments/direction-coverage-retry-live-result.json",
+      "sha256": "7e3689bf4cd71569ed60ddaa498531621b2b2e0727475ee60a47aa91ba0912cc",
+      "cases": 8,
+      "RNG": 29,
+      "coverage": {
+        "event": "coverage",
+        "seen": 19,
+        "phase_resets": 0,
+        "discipline_changes": 0,
+        "filtered": 11
+      },
+      "cleanup": {
+        "event": "finished",
+        "hits": 386,
+        "restored": 56,
+        "detached": true,
+        "error": 0,
+        "skipped_contexts": 0,
+        "exceptions_seen": 0
+      },
+      "mutations_detected": 46
+    },
+    {
+      "report": "research/experiments/direction-coverage-retry2-live-result.json",
+      "sha256": "4d208b26b2fd18b03677a8304a24f754e1fdc2a50b53e3adf0d0860ec7a1928d",
+      "cases": 8,
+      "RNG": 27,
+      "coverage": {
+        "event": "coverage",
+        "seen": 11,
+        "phase_resets": 0,
+        "discipline_changes": 0,
+        "filtered": 3
+      },
+      "cleanup": {
+        "event": "finished",
+        "hits": 256,
+        "restored": 56,
+        "detached": true,
+        "error": 0,
+        "skipped_contexts": 0,
+        "exceptions_seen": 0
+      },
+      "mutations_detected": 46
+    },
+    {
+      "report": "research/experiments/direction-coverage-retry3-live-result.json",
+      "sha256": "97e46b831150b7ae3504b6ba17c0aa694e28873e9a6914d6cb9e223ba3cfc7e5",
+      "cases": 8,
+      "RNG": 24,
+      "coverage": {
+        "event": "coverage",
+        "seen": 47,
+        "phase_resets": 0,
+        "discipline_changes": 0,
+        "filtered": 39
+      },
+      "cleanup": {
+        "event": "finished",
+        "hits": 972,
+        "restored": 56,
+        "detached": true,
+        "error": 0,
+        "skipped_contexts": 0,
+        "exceptions_seen": 0
+      },
+      "mutations_detected": 46
+    }
+  ],
+  "total_seen": 77,
+  "total_retained": 24,
+  "total_RNG": 80,
+  "exceptions": 0,
+  "final_visual_state": {
+    "minute": 93,
+    "score": "FC Bayern2-1Man Utd",
+    "match_completed": true,
+    "GUI_responded_to_match_stats_click": true,
+    "screenshot_path": "build/game-retry-final-stats.png",
+    "screenshot_sha256": "a1e6cbef78031545bf0a9d55ae9a7951eeb9c8149702624407f34be82981a565"
+  },
+  "game_launch_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "conclusion": "Crash did not recur in three trials of the fresh game process.",
+  "limitations": [
+    "Fresh launch and debugger shutdown implementation both changed; no causal conclusion about sleep is established.",
+    "This is original-game stability and sampled helper replay, not complete match equivalence of the port.",
+    "No rare phase reset or discipline transition was captured."
+  ]
+}

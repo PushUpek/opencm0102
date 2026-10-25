@@ -1,0 +1,497 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "scope": "Complete006CFC60/006E9820 observed invocations, raw input reconstruction",
+  "cases": 8,
+  "RNG": 29,
+  "mismatches": 0,
+  "checker_output": "cases=8 suffix=6 phase_resets=0 RNG=29 mismatches=0",
+  "commands": {
+    "34": 3,
+    "42": 1,
+    "21": 4
+  },
+  "precisions": [
+    53
+  ],
+  "mutations_detected": 46,
+  "mutation_classes": [
+    "output-state-15",
+    "output-state-16",
+    "output-state-17",
+    "output-state-18",
+    "output-state-19",
+    "output-state-20",
+    "output-state-21",
+    "output-state-22",
+    "output-state-23",
+    "output-state-24",
+    "output-state-25",
+    "output-state-26",
+    "CW",
+    "TOP",
+    "player-0-0",
+    "player-0-20",
+    "player-0-36",
+    "player-0-39",
+    "player-0-49",
+    "player-0-258",
+    "player-0-259",
+    "player-0-418",
+    "player-1-0",
+    "player-1-20",
+    "player-1-36",
+    "player-1-39",
+    "player-1-49",
+    "player-1-258",
+    "player-1-259",
+    "player-1-418",
+    "match-0",
+    "match-18266",
+    "match-18273",
+    "match-36560",
+    "match-62906",
+    "match-65535",
+    "RNG-0",
+    "RNG-4",
+    "RNG-8",
+    "RNG-12",
+    "RNG-16",
+    "RNG-20",
+    "RNG-24",
+    "RNG-28",
+    "RNG-32",
+    "RNG-36"
+  ],
+  "cleanup": {
+    "event": "finished",
+    "hits": 386,
+    "restored": 56,
+    "detached": true,
+    "error": 0,
+    "skipped_contexts": 0,
+    "exceptions_seen": 0
+  },
+  "post_process": {
+    "pid": 204,
+    "debugger_present": false,
+    "exit_code": 259,
+    "bytes": [
+      {
+        "address": 9487632,
+        "hex": "e984ad0300909090"
+      },
+      {
+        "address": 7142496,
+        "hex": "8b44241c8b542418"
+      },
+      {
+        "address": 7142542,
+        "hex": "c21c009090909090"
+      },
+      {
+        "address": 9490368,
+        "hex": "51568b74240c85f6"
+      },
+      {
+        "address": 7248005,
+        "hex": "83c40485c0751266"
+      },
+      {
+        "address": 7248142,
+        "hex": "83c40485c0751166"
+      },
+      {
+        "address": 7248219,
+        "hex": "83c40485c0740c5f"
+      },
+      {
+        "address": 7248337,
+        "hex": "8b6c244483c40485"
+      },
+      {
+        "address": 7248533,
+        "hex": "8bc8b899999999f7"
+      },
+      {
+        "address": 7248583,
+        "hex": "8944242c83c404db"
+      },
+      {
+        "address": 7248737,
+        "hex": "8944241c83c404db"
+      },
+      {
+        "address": 7248955,
+        "hex": "83c40485c00f8460"
+      },
+      {
+        "address": 7248982,
+        "hex": "8a0e040402c88b44"
+      },
+      {
+        "address": 7249037,
+        "hex": "83c40485c00f840e"
+      },
+      {
+        "address": 7249064,
+        "hex": "83c4040403e93606"
+      },
+      {
+        "address": 7249121,
+        "hex": "83c40485c00f84ba"
+      },
+      {
+        "address": 7249151,
+        "hex": "8a0e02c3040983c4"
+      },
+      {
+        "address": 7249253,
+        "hex": "83c40485c00f8436"
+      },
+      {
+        "address": 7249286,
+        "hex": "83c40485c0752433"
+      },
+      {
+        "address": 7249309,
+        "hex": "8a0e8b54243c02c3"
+      },
+      {
+        "address": 7249374,
+        "hex": "83c40485c0752f8b"
+      },
+      {
+        "address": 7249417,
+        "hex": "83c40485c00f8492"
+      },
+      {
+        "address": 7249444,
+        "hex": "8a0e8b54243c02c3"
+      },
+      {
+        "address": 7249532,
+        "hex": "83c40485c00f841f"
+      },
+      {
+        "address": 7249559,
+        "hex": "8a0e8b54243c02c3"
+      },
+      {
+        "address": 7249650,
+        "hex": "83c40485c00f84a9"
+      },
+      {
+        "address": 7249680,
+        "hex": "8a0e02c3040383c4"
+      },
+      {
+        "address": 7249731,
+        "hex": "83c40485c00f8458"
+      },
+      {
+        "address": 7249782,
+        "hex": "83c40485c00f8425"
+      },
+      {
+        "address": 7249809,
+        "hex": "8a0e02c3041483c4"
+      },
+      {
+        "address": 7249860,
+        "hex": "83c40485c00f84d7"
+      },
+      {
+        "address": 7249887,
+        "hex": "8a0e8b54243c02c3"
+      },
+      {
+        "address": 7249939,
+        "hex": "83c40485c00f8488"
+      },
+      {
+        "address": 7249969,
+        "hex": "8a0e02c3041483c4"
+      },
+      {
+        "address": 7250020,
+        "hex": "83c40485c00f8437"
+      },
+      {
+        "address": 7250047,
+        "hex": "8a0e02c3041283c4"
+      },
+      {
+        "address": 7250093,
+        "hex": "83c40485c0742980"
+      },
+      {
+        "address": 7250130,
+        "hex": "83c40485c00f85c9"
+      },
+      {
+        "address": 7250177,
+        "hex": "83c40485c00f859a"
+      },
+      {
+        "address": 7250204,
+        "hex": "6a058bd8e89b2e22"
+      },
+      {
+        "address": 7250213,
+        "hex": "8a5424308a0e02d8"
+      },
+      {
+        "address": 7250317,
+        "hex": "83c40485c00f850e"
+      },
+      {
+        "address": 7250342,
+        "hex": "8a0e83c404fec002"
+      },
+      {
+        "address": 7250386,
+        "hex": "83c40485c00f85c9"
+      },
+      {
+        "address": 7250413,
+        "hex": "8a0e83c404fec002"
+      },
+      {
+        "address": 7250457,
+        "hex": "83c40485c00f8582"
+      },
+      {
+        "address": 7250484,
+        "hex": "8a0e8b54243c83c4"
+      },
+      {
+        "address": 7250589,
+        "hex": "83c40485c0742f8b"
+      },
+      {
+        "address": 7250632,
+        "hex": "83c40485c00f85d3"
+      },
+      {
+        "address": 7250659,
+        "hex": "83c404fec08a0e02"
+      },
+      {
+        "address": 7250715,
+        "hex": "83c40485c00f8580"
+      },
+      {
+        "address": 7250742,
+        "hex": "8a0e040202c88b44"
+      },
+      {
+        "address": 7250791,
+        "hex": "83c40485c0753833"
+      },
+      {
+        "address": 7250814,
+        "hex": "8a0e83c404fec002"
+      },
+      {
+        "address": 7250849,
+        "hex": "83c40488068b4424"
+      },
+      {
+        "address": 7431544,
+        "hex": "0fbed383c4043bc2"
+      },
+      {
+        "address": 9490547,
+        "hex": "8bc8b86766666683"
+      }
+    ]
+  },
+  "instruction_ranges_verified": 57,
+  "coverage": {
+    "event": "coverage",
+    "seen": 19,
+    "phase_resets": 0,
+    "discipline_changes": 0,
+    "filtered": 11
+  },
+  "all_recorded_bytes_match_original_PE": true,
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/test-before-autonomous-recovery.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "trace_sha256": "87cec0bee8ac60aabe0190b90d45a757ac9b90a3f1d60d40d08827fd346840a5",
+  "corpus_sha256": "795a9ec452fc897d1f53c0340a03b9e7e43614832c03e46e9994572f7070d712",
+  "table_sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+  "sources_sha256": {
+    "tools/runtime_probe/audit_direction_coverage_live.py": "134379b18cf92543f769eafa134e0228d006ca0f8801c2a04a6292d3092528c6",
+    "tools/runtime_probe/prepare_direction_coverage.py": "e6b96d2805604071647b2d32719279d6668239a2f529a9ccb65f5a1631ea20f0",
+    "tools/runtime_probe/prepare_direction_collector.py": "b14b0a0edef5984536dfd3729c0f3d37eeb87be483f69ecb1dd70d507f2140e5",
+    "tools/runtime_probe/trace_first_risk.c": "4010cc560d9308a94a84bd65ab2d7f06fac5c8fcd8a6f21e833606c9912df938",
+    "tools/runtime_probe/direction_complete_live_capture.inc": "c9580a2c518cb516949d204a81859813e72045adca2e56d62120cd4659ce3c04",
+    "tools/check_direction_complete_live/main.odin": "5a6444d562fad4b039c2a7a63461f6f9218d3bae3cc2c9ae4a525e361d1d274d",
+    "src/sim/geometry/action_severity.odin": "2ad523c37535df51779af1668cf4193ea3a1a6f6e48500965240d350ebde8673",
+    "src/sim/geometry/shot_score.odin": "a45a6b600912f1ff50b68563011d421af7d8b348d87b41ed097e3e895fc80206",
+    "src/sim/geometry/action_post_phase_resume.odin": "74dc8f3f34da63d1c14856971eec8d5fadfb0c291ee822cc012180615213e39a",
+    "src/sim/geometry/choice_neighbor_step.odin": "2959e77e71b4cea9bdf7a2a1e82b2e9f1a76ef60af19967632c667b3fb51a955",
+    "src/sim/geometry/action_direction_prefix.odin": "23ba020b8a5be17e7e8a8fd10c48cd0dfc2e801b89c79f6232da1d9df982a0f7",
+    "src/sim/geometry/decision_action_score.odin": "29d6d0982cab0ea8a1e70bc700f990176ccec433823910360c66c0d4614a5cfd",
+    "src/sim/geometry/action_target_admission.odin": "c933d6bef6d3ef425a485fdf1a4077fc06be73558e7fadd461874fb8d7e5885b",
+    "src/sim/geometry/action_post_follow_helpers.odin": "2926b671adb3ae9680d1bfdc7d7ad1bb383e5bd35850e673a5fbc76031843888",
+    "src/sim/geometry/decision_late_gate.odin": "70cdec0ae5844e9cbcac860af6cf60e0e9c28d2896b29a5b84168fc5fdb55afe",
+    "src/sim/geometry/action_loop_events.odin": "f5ce0b4fb9192be80c6151f73e614cb5e9014cf565dd6fc42cee7002318da4d4",
+    "src/sim/geometry/choice_caller.odin": "a56be88f77c7a3f3bb957316730d756d039fd5f8b52f998f0dfb44361ba65069",
+    "src/sim/geometry/choice_final.odin": "29bd24451b2f535033ff799e7938f1f3e5dc094547a3908b463bb2c6b64e9839",
+    "src/sim/geometry/choice_lane_adjust.odin": "9b035253601e31b21c3cafd1e9ecbf4a364f280546b2412078ed9af1dd67fcc6",
+    "src/sim/geometry/decision_execution_cell.odin": "22c3e04430845b3cffe4943d7cae6885a8d8e6dad92667d0f4a440e2301791e1",
+    "src/sim/geometry/action_target_final.odin": "e11863609fc779abf438e28f4a18bc4bd413b9a09954ed16a61d20c52f022b60",
+    "src/sim/geometry/action_target_select_cell.odin": "681bbbcfd85ab3a5920dc5ca0cc3141935a496593328d4eb4a3c7e9b66d091b7",
+    "src/sim/geometry/action_post_direction.odin": "73969f898d51be9cf051455186aa4d4138e65f0c43add5e7d5a5130522807cc0",
+    "src/sim/geometry/action_target_tail.odin": "ac805fb187e9f879bd3d48c3fe10011987f1b11b810bc488c40cf26ee5a3790a",
+    "src/sim/geometry/shot_selection.odin": "1a939b7a7deb2d29f4b38e40a0eca7f44649f233b512d0ee85e800f7008be88b",
+    "src/sim/geometry/choice_route_adjust.odin": "8049211630ba9aa7050e471a35663f108be80cc6d331c47af951792e1209b256",
+    "src/sim/geometry/decision_branch_step.odin": "0e97e20fbc37c320bf6f68b5f249ba80f85da22a0a2ebc199d0575da31c3ba4f",
+    "src/sim/geometry/action_post_helpers.odin": "f2d5c3e7196d4901b7ff45fa839824f157ba38c81f3b52ad34e5f82c5c09a60d",
+    "src/sim/geometry/action_target_gate.odin": "37045966102dd49310b371b407e3717741cfa6743bcff51b0df9bb8a5cc70eef",
+    "src/sim/geometry/action_target_cover.odin": "43ce96ad084f637b05dda5b3dd8ee73ac3f55c7c6f90888c26192ec101bd40de",
+    "src/sim/geometry/action_target_flags.odin": "5c1d33cbed3703171c46af21dbc62c7a2415740d01ca7c1b6484777f867a7d06",
+    "src/sim/geometry/choice_pressure_adjust.odin": "2a45709a01b9033561c22afac015d8d888ce8d1c91b38b4da6d5a58ac3991903",
+    "src/sim/geometry/action_low_event.odin": "9786cb770efa71e05e839b71f4d64bae20e81e28b1fe02c2f77aec3ed5c730ee",
+    "src/sim/geometry/decision_execution_score.odin": "3b50ddb32cf312dd21ad7c264a439e94e8136efebdae6c507906c3b14b000c3f",
+    "src/sim/geometry/decision_dispatcher_cleanup.odin": "0c4f4c7355a12e9620d8909ce88bc4049420a13369a27474b076fe4c995a3f78",
+    "src/sim/geometry/forward_guards.odin": "564666d50bf6b1a427166a6e713b3be3855f11b5e4caa3bf361451a2028fa720",
+    "src/sim/geometry/action_assign_carrier.odin": "1e4c57cc4543f4baf1f598e0a9a50c6b7095a38bb2cccc787fe6673785b67d19",
+    "src/sim/geometry/action_direction.odin": "cd479156c2d8ff136bca20c0120b7f8e834dc2b0037da0f0f523a313bef18801",
+    "src/sim/geometry/decision_choice_followup.odin": "7e572a87513113c9843db75b4234bf098400f33117eb9985f63adc1cffb90212",
+    "src/sim/geometry/choice_attribute_gate.odin": "4590139cef66adc22d4ad5f38c7623ae3e5219b290f2e3d9b4c07f0c9ee4757f",
+    "src/sim/geometry/decision_execution_carrier.odin": "2023e5870aec52bc4f27790ca9ad6da85d3119fb1bafc2dd6e68d2557d038a4d",
+    "src/sim/geometry/commentary_filters.odin": "9e84d2d0cda906b4b847ca393dbe66c8d4f1a14fa5f2401f164abf04a14a28d5",
+    "src/sim/geometry/role_cache_step.odin": "a9de328914bb0074340dc7cdf9005611e1b8cab832a05ab2d3404693e538f4ae",
+    "src/sim/geometry/spatial_preparation.odin": "0a7a6e21fc96a09a1576a36440ebfda3e5fdc29a0c768c50a41bdf160b4a88ea",
+    "src/sim/geometry/decision_execution_target_none.odin": "22b482d91541f07e4a7479ee0feb4653daf793651e8839bad726f574244a8a9e",
+    "src/sim/geometry/commentary_actor.odin": "bfe787ddf1c790d0862886011a466ec67776710e883f30b2a272b6473177c305",
+    "src/sim/geometry/decision_execution_admission.odin": "1826d328cfdcfeefed3f9f9f3f550faa1eaaa0afd8955b26ff12b83f23fef4ca",
+    "src/sim/geometry/action_target_none.odin": "c0b4734d44758163181381b6fa8768999e822b8d59ee8ed16b4105b7ac054c25",
+    "src/sim/geometry/choice_density_adjust.odin": "376690d25bfadf7389dcae27506431f14622b70f5ffa16527be14d59138e7a19",
+    "src/sim/geometry/decision_execution_select.odin": "1d3963a403d5fc9c0ca2a8e36e738972d600ca42c3adaea88d7e64272fee841d",
+    "src/sim/geometry/pressure.odin": "a1ad14626d0d6e83d70e25ed6b413456053599c95f1b6be5a844c207bb5293f9",
+    "src/sim/geometry/choice_near_adjust.odin": "cb2a231042362fac82f462db75f8715b67b928fb3c0ef385e91f4b128c3e4872",
+    "src/sim/geometry/action_random.odin": "324e7340872abce79f3f0144d98efc2380fd894eeaf741ca49a6f9e516f5c1be",
+    "src/sim/geometry/decision_late_step.odin": "eed39f5a038b4e2dc9735cd4d62cd9f65d41b29fce5b13beb0374f3e79a076bd",
+    "src/sim/geometry/decision_execution_effect.odin": "7aa0f65fec534481db4eafb9e03bdb9f37fbd3ad95ab214e7e9f05f90c0a9988",
+    "src/sim/geometry/decision_execution_factor.odin": "2d7d12b22507a62342c628cfdbfec319169cc703666085fa39aa3eefe429a831",
+    "src/sim/geometry/action_target_iterator.odin": "3af767f6a3e6e7f42ebb0a37eb456abe054618a62376421bf64b430223d95479",
+    "src/sim/geometry/commentary_run.odin": "3cfc75e7a09cfaf3cdde847e8aab5554cf08d380e61fba7b1b3e3804ad41f176",
+    "src/sim/geometry/decision_execution_commentary.odin": "93a031a0bb77f1ca5e6e4bfaa3a0a6fb3846abfa0d2d66d1d9100abb500694d8",
+    "src/sim/geometry/position_predicates.odin": "0422920c571c1df2074130adfc0e3570b30ca758105eda18a03b1068bd9e4cfc",
+    "src/sim/geometry/decision_execution_severity.odin": "b40be83af54e87662a748472f5b165b2223dbe9cf7e4bc3323d94eb6b98b4a36",
+    "src/sim/geometry/decision_execution_prefix.odin": "3594792a9afb168abb280648fe74d5558f52118806e00abac920fd2a9f4465ec",
+    "src/sim/geometry/action_first_risk.odin": "49c4002b4cdd21ed32f5d326a86a4dc20e256bb9646a69eb372f0e2e8c4ab56d",
+    "src/sim/geometry/decision_execution_tail.odin": "f9f188d675d7612054b9a8ed12ece9dde7f5bcdf370697ba3fd3ea599526df0a",
+    "src/sim/geometry/goal_predicate.odin": "179c2c6ad11199018298cda43ff127bb01913d02af3343db57ffebc4803af191",
+    "src/sim/geometry/choice_action_adjust.odin": "29a93545bf3287b30c780a91f674bc14017d3a3dd9ebd92555fb45e21c832117",
+    "src/sim/geometry/angle_corridor.odin": "6a2687dfb5c511a17810852b39e9c9b8e663e3b9199361fce1310522f2b74ccf",
+    "src/sim/geometry/action_direction_apply.odin": "d9523fa83ec488474057ea7e0a7b8ad50dd383d6366e5c13b888d2eb000ccb99",
+    "src/sim/geometry/decision_execution_risk.odin": "b1f444ce4cfd6d11475b838955edb820114d508838e354635f2860876068233b",
+    "src/sim/geometry/decision_execution_registered_loop.odin": "34bf965d2a55dd8d3c66f31e1f40cec5835122d0f0b29ba8e81809c8cb960f1b",
+    "src/sim/geometry/action_target_factor.odin": "a34de5527dad43ab149f5776790387da32a4ea8528cf977fc1c23ce6271f2e80",
+    "src/sim/geometry/action_post_route.odin": "84d35a29e8e40ddb756984544e7dd32a58f1efa12eac284ec6c2ff93303c5eff",
+    "src/sim/geometry/choice_manager_context.odin": "692e6af48287ce8d27f79c0f05d3da6d83876b0ff473e7c59cbdcea26e789437",
+    "src/sim/geometry/commentary_queue.odin": "6f9d3c94de1e41e25d11580fdbdcdade9d0cb45d92c0f038967f0080232e4a1b",
+    "src/sim/geometry/decision_execution_flags.odin": "5836044a9c39e057e650b706611cd43baf7e1268150987b184755e6e11e0436f",
+    "src/sim/geometry/action_single_event.odin": "3cc4871308673692e532d9c89ba8d8cafb14f3b961e43748142d6761292fae7a",
+    "src/sim/geometry/decision_execution_post_helpers.odin": "d0d08950024f77c12b74304417ad6b872584abaa37a0108a8794ef635cbbac81",
+    "src/sim/geometry/choice_tactic_one.odin": "6d197c131edf5639990566f0744197182143b5fd31c9ed346bbf9e8f13b6f7af",
+    "src/sim/geometry/action_direction_complete.odin": "58ee5f2154005fd7694d6205f6b694b3123092c7408a8fbc2e85b9972f7f24df",
+    "src/sim/geometry/decision_step.odin": "fbca2eab68a136e3a2455291cb2eabb5412dbe7d28669e4b2cf23213be1ce921",
+    "src/sim/geometry/action_target_score.odin": "640721041f9cc79c4a9ace02b79ab01986ba632e44a14bd58b370d21cabdd5d8",
+    "src/sim/geometry/choice_position_adjust.odin": "2836863ae9f5273f4eccfe22f732a4ddac61887f40f1c05a7ecc736827f5ba25",
+    "src/sim/geometry/decision_execution_post_route.odin": "56300e61ffce419ca4b422bec55e9e1ada4afcd7f90c5c4cdf1be13080f1d2d9",
+    "src/sim/geometry/record_lookup.odin": "49aebc8bc9794ec9de304f4bd9dd95dffe439de894655882c4ae7499cca5bf8a",
+    "src/sim/geometry/choice_action_select.odin": "b68670d4ba317d090c634847b6287e90e44cbbd432b4329d3d78c592389ec84c",
+    "src/sim/geometry/neighbor_choice.odin": "f821af621c2d8e0554892960e97708648ddb7ebd1351b3c1d3b151318305fb44",
+    "src/sim/geometry/decision_execution_low_event.odin": "4e3db82f85b1a6d1c7a4ad4cf45138c614f872e603921fe4f539691875fd1ed3",
+    "src/sim/geometry/choice_goal_adjust.odin": "31441181cc75fe64f450c6828ec095acba467e48eef666d1f0e1bd3e0361d136",
+    "src/sim/geometry/action_carrier_angle.odin": "9304489dcd5c3ead14f3fb94d5b73f0f9ec1971b88c8a4311edd3679a2d13b7a",
+    "src/sim/geometry/score_context.odin": "f76e7941e7d169794f39b276e2298d9626edc33cc5d68f134d0e93f259505c8c",
+    "src/sim/geometry/decision_tactic_gate.odin": "d63a2f2c3f7b52449ea9f39175c12c2d260e8ccdad4a0d859135d3b0495dba1d",
+    "src/sim/geometry/action_side_adjust.odin": "818e7b2708d07e374a34c52bc0aa5b3ee3c9956069575bcdd1b0158726be71b9",
+    "src/sim/geometry/nearest_candidate.odin": "d227834c70559b6733db78ec128343066dfd03a9fadd5f653c43ef21eb250985",
+    "src/sim/geometry/action_single_selection.odin": "016ab053e012fed43053d13b78942bfe3d44f33c7866faf9222ba8198adacead",
+    "src/sim/geometry/decision_execution_follow.odin": "7a2571155f70daf264bd00632251741334da3ffcf59d06e09bd774db961465f8",
+    "src/sim/geometry/action_event.odin": "9d07b1b34213f2df5fa2f02f8dba6f8a522c7aefd38a7d014f3a403eeee73f55",
+    "src/sim/geometry/action_target_variant.odin": "e95a7d106981327473a27856bc2ffc54cec8a1fdc8f31313322404c3f6efb18e",
+    "src/sim/geometry/decision_execution_variant.odin": "42469b2951dc3e96563d8ee14ef981971067afba647dfceec4eac1784ad931bd",
+    "src/sim/geometry/action_target_winner.odin": "4b2958e84d467adcaab7bae41435e03c2531c4195258994281882f1a5dc294c5",
+    "src/sim/geometry/corridor.odin": "82f1fb415253e8505f2be236298b03855605a5e6e27fff84b7d0e8940119975b",
+    "src/sim/geometry/action_target_select.odin": "3b1f9ecf46af19e7884c07c1b9c920abc162c28db1b794ebad1b5e66373b275d",
+    "src/sim/geometry/tactical_flags.odin": "43bf5fca64bd182e24ded2cb5d00e8e6c3812320920a659a988e147e955dc561",
+    "src/sim/geometry/decision_execution_normal_select.odin": "7ddd4e8c38a872cc66170262247db79c1a824abddae06a6885770c442efe34fb",
+    "src/sim/geometry/keeper_lookup.odin": "24e871466c9ee7e32c0b79b5edc1b21f9bb1c2560ec77047fecdcdb053d2e4d3",
+    "src/sim/geometry/action_risk_loop.odin": "5df19ed18fb4fc75eea3aaaa731bad937877068afa835729c59b796fae4eaf77",
+    "src/sim/geometry/decision_execution_post_direction.odin": "2fc29e02e5e4e343b9c4c5b770f9bed9b782ac49a27050eb211d438fbee0e223",
+    "src/sim/geometry/choice_initial.odin": "88f729035382d0d19e970e13b1ad467df29b3e89dd99084bf45a7e77df264ae2",
+    "src/sim/geometry/minimum_distance.odin": "8727d3736e97e2d7771a9413b72a30e0ee0c4826bd14d1ef03b61ee089f6b2de",
+    "src/sim/geometry/action_pair_risk.odin": "c286a21298132e95282d7124bef4c58e1b99225c9255612cb8e0fac5006c58c8",
+    "src/sim/geometry/action_loop_correction.odin": "096ea08c0cddf6f4fd6ca8c69236f318390f8231375875c24b9351da43c8c573",
+    "src/sim/geometry/choice_cross_adjust.odin": "9f0fea8a4e9a5b547cdff74f8c30aaf4e392e4cf8a7468f73d022c77576aa091",
+    "src/sim/geometry/angle_gate.odin": "0a78ae72ab14f5a4a31f4b57fbb6579b2bbe692deda9b80563d3d9e8f8ed6509",
+    "src/sim/geometry/shot_base.odin": "df395dfd917204065ed019b84e34af6ac1cd190cba47eccac01ce21219f5fad1",
+    "src/sim/geometry/decision_score_margin.odin": "af8d417e94d76ccd4569825753224701bbf89490c4998db775c686f8bc91d5c1",
+    "src/sim/geometry/commentary_replay.odin": "77a6ddd462c49a929c897d401231100dc4d119d6dd55d6e023adc6622de45529",
+    "src/sim/geometry/choice_selector_adjust.odin": "0931eb17f1f0c4609490575df79ea1c2f92a679ed3b9905d4b01ffb2811dd727",
+    "src/sim/geometry/decision_execution_random.odin": "7531f660a39b25bb1016cf7bf17b42fcca016974a4d75aa82d8a2fb0ad9252b2",
+    "src/sim/geometry/action_loop_selection.odin": "a6d6599cd961659192e5ce36e2a847c3da4fbb50ad5a6c7b4658ca1d9285d3e6",
+    "src/sim/geometry/decision_distance_adjust.odin": "17954cdfa69189206796a71a3c2872a36b90b7a263ce0bbc6750307d4bb19f44",
+    "src/sim/geometry/decision_execution_common.odin": "070ef3936ba2541f0ecfca6a1dd3bd57b0f6c75bbe8950609ed90690e8b9eca5",
+    "src/sim/geometry/decision_execution_cleanup.odin": "3965c53e997aa4c32d963fdcb2f92b1d20471e7ae9832b3c8f6efabcd5d62c9d",
+    "src/sim/geometry/decision_normal_continuation.odin": "7a21af45392f7dcb946116ec0c65b9c8164bb799b21985b2ca8e8ca2e95df5ee",
+    "src/sim/geometry/action_target_initialize.odin": "13463eee92293a01512de9a9af89080080e4b52d4bdeae29dd813a084eb3169c",
+    "src/sim/geometry/action_prefix.odin": "d665b5046086111ab2b58a6598578d13213f3a484a27b48a78564bba6f51e83c",
+    "src/sim/geometry/choice_reduction.odin": "3fe9ffb0a1bc434215f7ed0aec17682ec1694ee2eae7d3154dfed062b1f85975",
+    "src/sim/geometry/choice_box_adjust.odin": "d9e6c4f603093735683a6d829e1b4be26e159ca1a57c89d5c53453d58cf2c65f",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/geometry/action_target_classify.odin": "f6e3c3c0eed01b7a9f59dd2b933c29da421688e07994079dbff1de6169592788",
+    "src/sim/numeric/action_post_energy.odin": "f5274571a61fedd85a7eae370e0bf17aefde8f3af8ee88dd01df1d6d3888bf82",
+    "src/sim/numeric/choice_action_limits.odin": "6d22c990a59e3bb9d746c55da2629347eaa19b3034fcdbe1c991517ae9ef1319",
+    "src/sim/numeric/action_direction_power.odin": "698ea424316bd6fc7ec7a2dcc40f7522d3258be2337c8845ce08deaa3a28f1d5",
+    "src/sim/numeric/action_event_threshold.odin": "fdfc1d7a16acda90dbe0cb8d2db8f4cfd1303af0dcbe0e7aa43056e54ffd1f02",
+    "src/sim/numeric/choice_pressure_values.odin": "55fce752b1b799db2fa7828c4878378dd6730cd848e2cc6caf7a823b332a3cff",
+    "src/sim/numeric/action_target_gate.odin": "2a6560f0c249c954553f42a1d1c46dcd52f1bd67bde1251543c239b27b0548d6",
+    "src/sim/numeric/angle_threshold.odin": "3f0fc2709caac5fb6470f5d09e1cd6deca454b9e88f9784e9febe5d4c9e6217d",
+    "src/sim/numeric/action_direction_values.odin": "da5e7fd43861bf48f317febb92e6ea58c6ace8685201f19c6694f6551be058a3",
+    "src/sim/numeric/decision_distance_cube.odin": "fde8ed68c0e7d3d04c273590138cc98356ac7eb5981ab9e639110607525e8f76",
+    "src/sim/numeric/action_player_factor.odin": "0128885e97930df17894af10be8940116499972b5d3c034f17cfcf4afdc25d45",
+    "src/sim/numeric/recovery_clubless.odin": "79b6442b24304837b1bf02da5410a5d1df96b0cdf976d6fa0521c6e1c49cf36f",
+    "src/sim/numeric/neighbor_score.odin": "5d6fb8a3e796a4f061ef9a8eb730269fb9c43160f71ccf466bfa6a31f9b7ed6c",
+    "src/sim/numeric/choice_selector_score.odin": "6105d9a26fc1ecf5fc1bc8a7daced6b9112778c2157be4c3a5c27a5a8f3e9d30",
+    "src/sim/numeric/choice_near_adjust.odin": "a942519a4eafff75b30cfbe7ca652c6b5fb192d48ffea1c453d336aa3b95c489",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/choice_position.odin": "152338ff0eb65516cbfff025c306b5927580bf69ad735ffd361148cf20a64565",
+    "src/sim/numeric/action_target_factor.odin": "35ef6a700673b6d735792e169ed757a23fb4935bb6184757a18f3938a3dc473e",
+    "src/sim/numeric/choice_tactic_one.odin": "6fe0c7e683a858dba438b0738790051f3baa7dd6d405e779ffad9392f4916f8d",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b",
+    "src/sim/numeric/shot_corrections.odin": "72bc794648d22a102e2d1654181b092a8c0a176748c4074a66bb1bd629980199",
+    "src/sim/numeric/choice_distance_adjust.odin": "88f0b6ccbc926303c2a2af651d006f1d8b39d1fa0a54860527cf44f94989b82c",
+    "src/sim/numeric/action_threshold.odin": "329c305d40cec1a58df7dbce7a8a127669e5a5fdc76642932b1dc408be874260",
+    "src/sim/numeric/decision_arithmetic.odin": "ae2cdd0049aa66ac94f00db52b912578449151375f3ffa1b5000fc48947dce1b",
+    "src/sim/numeric/parent_event_decay.odin": "1556e9711e56ded122b16d38339c7f4c0c9130d2a8ecdc81ca9aad48b0e0580c",
+    "src/sim/numeric/choice_manager.odin": "5531ac41548b3e45ea0e755f0c89ba19270e08642624cc346b2eeff4d64025e6",
+    "src/sim/numeric/action_selection_effect.odin": "6f51bbda36aa08cc6a6b6fcd668b1c7cdc5beed38b78c0345836a02c0926f534",
+    "src/sim/numeric/choice_initial.odin": "167707805159005a6201590d1303bd9e769ca902870936950ee459b6acee6e01",
+    "src/sim/numeric/truncated_ratio.odin": "3ba0782efc85379adb0bfc0602024c488ce02e4a8a879a14cc8a0dc650f78cd9",
+    "src/sim/numeric/action_loop_correction.odin": "51895cc293b7a5f52ce8512c28a9b96c9719c3475507763a9ce838280da170b7",
+    "src/sim/numeric/choice_cross_adjust.odin": "7f9aeb114b0807997a85e7fb6daac15ced9f28c69de0eca05cf7a1b028a76cab",
+    "src/sim/numeric/shot_base.odin": "1667f11944fbad6d9dc0b32c4c77e1dbeaa60dfe8eae9b8a9204b2cce493f2fe",
+    "src/sim/numeric/dyadic.odin": "92dc0778ff90921fea3912d2b5ecd95390b27bc4b86ba7721cc29c6eaa029273",
+    "src/sim/numeric/choice_box_adjust.odin": "04400207f1a283bd31bc4e1613896da401f7a98e2b9a859f3e3308314ab5c34e",
+    "src/sim/numeric/choice_power.odin": "9695dedcc1c03e12ee7c66e0a0673309c306be6616e8118653efd2f6b815c4a1",
+    "src/sim/random/stream.odin": "0a2654e3a7441b23bd2ee55f4d5017553321ecb419ed9e562a9d484264963eb9",
+    "src/sim/random/traced.odin": "b2e2a2621dc5dc5f1cf4e510c3ab9da1ad12432f52d713d90411610e5ff56a9c"
+  },
+  "limitations": [
+    "One fresh game process; no complete caller or full match equivalence.",
+    "Rare phase/discipline coverage is reported explicitly; a successful sample does not establish the earlier crash cause."
+  ]
+}

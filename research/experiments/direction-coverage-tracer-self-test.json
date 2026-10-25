@@ -1,0 +1,38 @@
+{
+  "stop_while_active": false,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 16,
+  "normal_child_exit": true,
+  "cleanup": {
+    "event": "finished",
+    "hits": 954,
+    "restored": 56,
+    "detached": true,
+    "error": 0,
+    "skipped_contexts": 0,
+    "exceptions_seen": 0
+  },
+  "coverage": {
+    "event": "coverage",
+    "seen": 135,
+    "phase_resets": 21,
+    "discipline_changes": 3,
+    "filtered": 119
+  },
+  "checker_output": [
+    "cases=16 suffix=11 phase_resets=8 RNG=28 mismatches=0",
+    ""
+  ],
+  "corpus_sha256": "13e806c18541693bc5b0ec72af03584582747ef62104dbc1961d3a2a3fc1ada7",
+  "sources_sha256": {
+    "tools/runtime_probe/trace_first_risk.c": "4010cc560d9308a94a84bd65ab2d7f06fac5c8fcd8a6f21e833606c9912df938",
+    "tools/runtime_probe/run_direction_coverage_self_test.py": "308090a53865ea58ff027097912495cc3f41d1234b96748b389ad7de241f7f7c",
+    "tools/runtime_probe/prepare_direction_coverage.py": "e6b96d2805604071647b2d32719279d6668239a2f529a9ccb65f5a1631ea20f0",
+    "tools/runtime_probe/prepare_direction_collector.py": "b14b0a0edef5984536dfd3729c0f3d37eeb87be483f69ecb1dd70d507f2140e5",
+    "tools/runtime_probe/direction_complete_live_capture.inc": "c9580a2c518cb516949d204a81859813e72045adca2e56d62120cd4659ce3c04",
+    "tools/penalty_oracle/action_direction_complete.c": "5932cc80a97740883f2ed618bd78cbadf25f3e549899b3f2647f08e7a730c925",
+    "tools/check_direction_complete_live/main.odin": "5a6444d562fad4b039c2a7a63461f6f9218d3bae3cc2c9ae4a525e361d1d274d",
+    "tools/penalty_oracle/action_direction_complete_relocations.inc": "7930dad70569ecc6364fa03e9a0ba8409bfb06d5250097f2ccd5c6c5055e18ec",
+    "src/sim/geometry/action_direction_complete.odin": "58ee5f2154005fd7694d6205f6b694b3123092c7408a8fbc2e85b9972f7f24df"
+  }
+}
