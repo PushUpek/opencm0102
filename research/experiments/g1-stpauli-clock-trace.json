@@ -1,0 +1,97 @@
+{
+  "format": "cm-live-clock-trace-v1",
+  "date": "2026-10-25T17:05+01:00",
+  "match": "St. Pauli 0-0 Man Utd, Friendly, Monday 30 July 2001, Wilhelm-Koch-Stadion Hamburg",
+  "source": {
+    "video": "build/stpauli2.mov",
+    "fps": 10,
+    "width": 3024,
+    "height": 1964,
+    "crop": "180x160+1440+210"
+  },
+  "units": 13,
+  "first": 33,
+  "last": 45,
+  "samples": [
+    {
+      "minute": 33,
+      "frame": 1,
+      "t_seconds": 0.1,
+      "image": "experiments/g1-stpauli/clock-33.png"
+    },
+    {
+      "minute": 34,
+      "frame": 125,
+      "t_seconds": 12.5,
+      "image": "experiments/g1-stpauli/clock-34.png"
+    },
+    {
+      "minute": 35,
+      "frame": 130,
+      "t_seconds": 13.0,
+      "image": "experiments/g1-stpauli/clock-35.png"
+    },
+    {
+      "minute": 36,
+      "frame": 136,
+      "t_seconds": 13.6,
+      "image": "experiments/g1-stpauli/clock-36.png"
+    },
+    {
+      "minute": 37,
+      "frame": 141,
+      "t_seconds": 14.1,
+      "image": "experiments/g1-stpauli/clock-37.png"
+    },
+    {
+      "minute": 38,
+      "frame": 147,
+      "t_seconds": 14.7,
+      "image": "experiments/g1-stpauli/clock-38.png"
+    },
+    {
+      "minute": 39,
+      "frame": 152,
+      "t_seconds": 15.2,
+      "image": "experiments/g1-stpauli/clock-39.png"
+    },
+    {
+      "minute": 40,
+      "frame": 158,
+      "t_seconds": 15.8,
+      "image": "experiments/g1-stpauli/clock-40.png"
+    },
+    {
+      "minute": 41,
+      "frame": 294,
+      "t_seconds": 29.4,
+      "image": "experiments/g1-stpauli/clock-41.png"
+    },
+    {
+      "minute": 42,
+      "frame": 299,
+      "t_seconds": 29.9,
+      "image": "experiments/g1-stpauli/clock-42.png"
+    },
+    {
+      "minute": 43,
+      "frame": 305,
+      "t_seconds": 30.5,
+      "image": "experiments/g1-stpauli/clock-43.png"
+    },
+    {
+      "minute": 44,
+      "frame": 310,
+      "t_seconds": 31.0,
+      "image": "experiments/g1-stpauli/clock-44.png"
+    },
+    {
+      "minute": 45,
+      "frame": 316,
+      "t_seconds": 31.6,
+      "image": "experiments/g1-stpauli/clock-45.png"
+    }
+  ],
+  "scope": "Visual clock only, 13 consecutive in-game minutes. No memory or RNG values were read.",
+  "note": "Frames chosen one per unique clock hash; the video is 10 fps, so the trace has 0.1 s granularity."
+}
