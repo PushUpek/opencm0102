@@ -1,0 +1,39 @@
+{
+  "format": "cm-macos-cu-game-control-v1",
+  "date": "2026-10-25T15:30+01:00",
+  "plugin": "dsh-macos-computer-use 0.3.2",
+  "permissions": {
+    "accessibility": true,
+    "screen_recording": true
+  },
+  "ax": "AX app \"Championship Manager 01/02\" not found; CrossOver AX tree exposes only CrossOver UI, not the Wine game surface.",
+  "ocr": {
+    "app": "cm0102.exe",
+    "result": "ok",
+    "example": "Resume at center_screen [731,176]; clock 84; full HUD text readable"
+  },
+  "clicks": [
+    {
+      "tool": "macos_input_click app=cm0102.exe",
+      "result": "posted 1x left click to pid 7075 at (731,176)",
+      "effect": "Resume unchanged"
+    },
+    {
+      "tool": "macos_input_click window_id=88472 local(45,143)",
+      "result": "posted to 7075:88472:686:33:800:628",
+      "effect": "Resume unchanged"
+    },
+    {
+      "tool": "Swift CGEvent down/up 150ms at (731,176)",
+      "result": "exit 0",
+      "effect": "Resume unchanged"
+    },
+    {
+      "tool": "game_input.exe Win32 click 45 115",
+      "result": "hung; killed",
+      "effect": "no input delivered"
+    }
+  ],
+  "conclusion": "macos-cu is excellent for observing the Wine game (OCR + window bounds), but native CGEvent clicks were not accepted by the game. Win32 SendInput remains the intended path; it hung in this state. T8 continuous trace remains blocked.",
+  "next": "Use macos-cu OCR for exact controls, and either fix Win32 input hang or attach an in-process probe."
+}
