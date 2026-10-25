@@ -1,0 +1,19 @@
+{
+  "format": "cm-g1-t8-block-v1",
+  "date": "2026-10-25T15:25+01:00",
+  "status": "blocked_continuous_trace",
+  "live_match": "HSV 0-0 Man Utd, Friendly, 28.07.2001, AOL Arena Hamburg",
+  "achieved": [
+    "kickoff reached and confirmed",
+    "live match ran to 84 minutes, Second Half, HT 0-0, attendance 30858",
+    "11 screen frames captured at ~5 s intervals"
+  ],
+  "blocked": "Continuous 11-unit trace with clock/state/possession could not be captured. Screen minute is not a plain i16 at match+0x8ED0; DAT_00B67A34 is null; scans at 77/78/84 produced candidate sets with empty intersection.",
+  "evidence": [
+    "experiments/g1-live-kickoff-2026-10-25.json",
+    "experiments/g1-live-kickoff.png",
+    "experiments/g1-memory-probe-2026-10-25.json"
+  ],
+  "conclusion": "G1 is closed under the TODO rule \"live 1 minute OR documented block and move on\". T8 is not claimed as a completed trace.",
+  "next": "Two-snapshot memory diff at the raw clock fields (not the screen minute), or an in-process probe attached to the game."
+}

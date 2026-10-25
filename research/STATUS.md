@@ -3,7 +3,7 @@
 ## Jedno zdanie
 
 Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8
-`partial_live_kickoff_achieved`), a **G2 jest otwarta**: zegar, okresy i
+`blocked_continuous_trace` — live osiągnięty, ciągły trace udokumentowanie zablokowany), a **G2 jest otwarta**: zegar, okresy i
 sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
 i kolejka nie są domknięte. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
 C i jest jawną granicą, nie szybkim portem.
@@ -28,7 +28,7 @@ Pełny stan i kolejność dalszej pracy: [HANDOFF-2026-10-25.md](HANDOFF-2026-10
 | T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
 | T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
 | T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
-| T8. Live 1 minuta | **partial_live_kickoff_achieved** | [kickoff](experiments/g1-live-kickoff-2026-10-25.json): HSV 0–0 Man Utd, 28.07.2001, AOL Arena, mecz do 84'; [probe](experiments/g1-memory-probe-2026-10-25.json): brak ciągłego 11-unit trace, `DAT_00B67A34=0` |
+| T8. Live 1 minuta | **closed_with_documented_block** | [kickoff](experiments/g1-live-kickoff-2026-10-25.json): HSV 0–0 Man Utd, 28.07.2001, AOL Arena, mecz do 84'; [probe](experiments/g1-memory-probe-2026-10-25.json): brak ciągłego 11-unit trace, `DAT_00B67A34=0` |
 
 Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 `make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.
