@@ -84,7 +84,10 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **G3: `006CD770`** (wynik akcji/położenie piłki) sportowane z granicami
   `0070A910`/`0070C040` i `006CD490` — `check_action_result`: **8/8**
   (`make action-result`); następstwo `006CD490` też sportowane —
-  `check_action_follow`: **9/9** (`make action-follow`).
+  `check_action_follow`: **9/9** (`make action-follow`); łańcuch
+  `006CD770`→`006CD490` z posiadaniem i stanami —
+  `check_action_chain`: **5/5** (`make action-chain`); `006C38F0`
+  (drugi word roli) sportowane.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

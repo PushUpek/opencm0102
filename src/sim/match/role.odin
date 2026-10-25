@@ -84,3 +84,18 @@ role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextle
 	signed := i32(transmute(i8)total)
 	return signed / 3, true
 }
+
+// 006C38F0: the same slot lookup as role_query but from the secondary table
+// pointers at match+0x8EC4 / +0x8EC8. Returns 0 for slots outside 0..10.
+role_query_secondary :: proc(arena: []u8, match_at: int, player_at: int) -> u16 {
+	if player_at < 0 || player_at+0x28 >= len(arena) {return 0}
+	slot := i8(arena[player_at+0x19])
+	if slot < 0 || int(slot) >= ROLE_SLOT_LIMIT {return 0}
+	side := i8(arena[player_at+0x27])
+	table_pointer := read_u32(arena, match_at+0x8EC4+int(side)*4)
+	if table_pointer < FIXTURE_BASE {return 0}
+	table := int(table_pointer - FIXTURE_BASE)
+	at := table+int(slot)*2
+	if at < 0 || at+2 > len(arena) {return 0}
+	return read_u16(arena, at)
+}

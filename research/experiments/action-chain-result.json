@@ -1,0 +1,17 @@
+{
+  "format": "cm-action-chain-v1",
+  "date": "2026-10-26T02:30+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": {"006C38F0": 42, "chain": ["006CD770", "006CD490"]},
+  "checker": "tools/check_action_chain",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make action-chain",
+  "ported": [
+    "secondary role word from match+0x8EC4",
+    "action_result -> action_follow possession release and state transitions",
+    "state gate continuity",
+    "forced x branch feeding the follow-up state 2"
+  ],
+  "limits": "unit-level continuity only; C9 (queue + five continuous minutes) still requires the loop and the dispatcher body"
+}
