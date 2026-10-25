@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full carrier-release commentary-gate trace-selftest trace-compare
+        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full player-busy carrier-release commentary-gate trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -114,3 +114,6 @@ ball-place-rng:
 
 ball-player-loop-rng:
 	$(ODIN) run tools/check_ball_player_loop_rng -o:speed
+
+player-busy:
+	$(ODIN) run tools/check_player_busy -o:speed
