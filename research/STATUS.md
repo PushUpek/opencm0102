@@ -110,6 +110,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006CFDA0`/`006C2A40`** (flaga strony i komórka siatki dla zawodnika,
   wejście `00714D40`) sportowane — `check_selection_helpers`: **11/11**
   (`make selection-helpers`).
+- **`006F46B0`** (siatka zajętości, wejście `00714D40`) sportowane —
+  `check_grid_move`: **6/6** (`make grid-move`); ścieżki fatalne zwracają
+  `fatal=true` zamiast kończyć proces.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
