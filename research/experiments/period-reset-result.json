@@ -1,0 +1,24 @@
+{
+  "format": "cm-period-reset-v1",
+  "date": "2026-10-25T23:20+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CE460",
+  "size": 1373,
+  "checker": "tools/check_period_reset",
+  "cases": 8,
+  "mismatches": 0,
+  "make_target": "make period-reset",
+  "ported": [
+    "class byte from +0x8ED4 (495/990/other)",
+    "rng(7), rng(7), rng(5) and the conditional second rng(5)",
+    "float targets +0xF628/+0xF62C/+0xF630",
+    "per-side byte and u16 aggregation over 20 players",
+    "rating trunc((+0x35 + 500)/1000) clamped to 1..10 at +0x1B",
+    "final 006CE9C0 percentage pass"
+  ],
+  "bounds": {
+    "rng": "injected; must mirror 0090CFC0",
+    "precision": "binary64 for percentages; integer sums exact"
+  },
+  "next": "006F5810 player resets, then apply Period_Effects in match_step"
+}
