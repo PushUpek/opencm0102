@@ -1,0 +1,9 @@
+{
+  "format": "cm-g2-debugger-attempt-v1",
+  "date": "2026-10-25T17:45+01:00",
+  "status": "attach_hangs",
+  "command": "winedbg --gdb 292 with break *0x006B98C0, continue, info registers ecx",
+  "result": "winedbg did not produce output within 25 s; killed. No ECX/this captured.",
+  "conclusion": "Breakpoint route not available in this environment as-is; T8 memory JSONL remains blocked.",
+  "next": "Try a native debugger (lldb) against the Wine process, or a patched logging build of the game."
+}
