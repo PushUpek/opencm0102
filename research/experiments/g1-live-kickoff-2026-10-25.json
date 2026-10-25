@@ -1,0 +1,34 @@
+{
+  "format": "cm-g1-live-kickoff-v1",
+  "date": "2026-10-25T14:35+01:00",
+  "status": "partial_live_kickoff_achieved",
+  "match": "HSV 0-0 Man Utd, Friendly, Saturday 28 July 2001, AOL Arena Hamburg",
+  "kickoff": "1st minute, First Half, 0-0, possession 62/38, commentary \"Ujfalusi hits it forward to Rahn\"",
+  "reached_clock": 54,
+  "half": "Second Half",
+  "ht_score": "0-0",
+  "score": "0-0",
+  "possession": "72/28",
+  "attendance": 30858,
+  "samples": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    5,
+    6,
+    6,
+    8,
+    15,
+    16
+  ],
+  "sample_note": "11 frames captured at ~5s intervals; the game ran faster than real time, so the clocks are not consecutive. No memory-level trace.",
+  "trace_complete": false,
+  "comparison": "Port slice-v1 starts at clock 0 and records 1 decision; the live match starts at 1 and was sampled only by screen OCR. No row-by-row comparison is claimed.",
+  "next": "Read the live clock/state from process memory (DAT_00b67a34 is null; memory scan needed) and capture 11 consecutive units.",
+  "screenshots": [
+    "build/live-clocks.png",
+    "research/experiments/g1-live-kickoff.png"
+  ]
+}
