@@ -17,6 +17,12 @@ dotyka pamięci meczu.
 Test: `tools/check_group_pressure` — **6/6** (brak, 3<6, 10, rola 1,
 dwa sloty, wartość 6).
 
+## Odczyt z areny
+
+`group_pressure_arena` czyta 20 markerów `+0x6A87+i*0x1BE`, wartości
+`+0x6B71+i*0x1BE` i role z wejścia; nie woła `cm_role_query`.
+Test: `tools/check_group_pressure_arena` — **3/3** (brak, 10, rola 1).
+
 ## Granice
 
 - Brak oracle; to tylko prefiks `006C3AA0`.

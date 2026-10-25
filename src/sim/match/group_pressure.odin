@@ -20,3 +20,18 @@ group_pressure_max :: proc(input: Group_Pressure_Input) -> u8 {
 	}
 	return out
 }
+
+// Arena reader for the 006C3AA0 prefix. Roles are still supplied by the
+// caller (cm_role_query is not re-executed here); markers/values come from
+// the match buffer at +0x6A87/+0x6B71 with stride 0x1BE.
+group_pressure_arena :: proc(arena: []u8, roles: [20]u32) -> (out: u8, ok: bool) {
+	if len(arena) < 0x8acd {return 0, false}
+	input: Group_Pressure_Input
+	for i in 0..<20 {
+		at := 0x6a87 + i*0x1be
+		input.present[i] = i8(arena[at]) >= 0
+		input.value[i] = arena[0x6b71+i*0x1be]
+		input.role[i] = roles[i]
+	}
+	return group_pressure_max(input), true
+}
