@@ -319,7 +319,7 @@ DoD:
 ## 4. Tor C — pętla i dispatcher (G2)
 
 ### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
-**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — w toku: port zegara `006B9E72..006B9EF3` gotowy, `006BD930`/kolejka otwarte
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — otwarte (2026-10-26): zegar gotowy, `006BD930` sportowane w T10, kolejka i 55 jednostek nadal brak
 
 Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
 łańcucha.
@@ -340,33 +340,41 @@ DoD:
 - [ ] każdy stub ma adres, powód i wpis w raporcie.
 
 ### T10. Przejścia okresów `006BD930`
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ] — w toku: half-time/full-time, 10/10 testów; 1155/1320 i skutki otwarte
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [x] — kontrola sportowana 2026-10-26; efekty częściowo (`006CE460`/`006CE9C0`), `006BE120`/`006F5810` jako granice
 
 Po co: bez przerwy i drugiej połowy nie ma pełnego meczu; dotąd
 zaobserwowano dwa przejścia.
 
 Kroki:
-- [ ] Port wszystkich gałęzi osiągalnych w 90 min: wznowienie, przerwa,
+- [x] Port wszystkich gałęzi osiągalnych w 90 min: wznowienie, przerwa,
       koniec regulaminowy; dogrywka/karne za flagą, jeśli scenariusz ją włączy.
-- [ ] Stałe 495/990/1155/1320, porównania ze znakiem, semantyka pauzy.
-- [ ] Oracle/replay przejść; test obu połówek i przerwy.
-- [ ] Raport `experiments/period-transitions-result.json`.
+      (`period.odin`, `check_period` 25/25, 2026-10-26)
+- [x] Stałe 495/990/1155/1320, porównania ze znakiem, semantyka pauzy.
+- [ ] Oracle/replay przejść; test obu połówek i przerwy. (jest checker
+      statyczny, nie ma oracle)
+- [x] Raport: [g2-period-result.json](experiments/g2-period-result.json),
+      [period-reset-result.json](experiments/period-reset-result.json),
+      [team-stats-result.json](experiments/team-stats-result.json).
 
 DoD:
 - [ ] przerwa i wznowienie działają w przebiegu 990 jednostek;
-- [ ] brak nieportowanej gałęzi okresu w scenariuszu;
+      (kontrola gotowa, `Period_Effects` nie są jeszcze wykonywane w `match_step`)
+- [x] brak nieportowanej gałęzi okresu w scenariuszu;
 - [ ] stan po wznowieniu zgodny z live.
 
 ### T11. Dispatcher `007109F0` i selekcja `007103E0` — bez „controlled suffix”
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** L · **Stan:** [ ]
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** L · **Stan:** [ ] — częściowo
+(2026-10-26): prolog `00710ABD..00711046`, `006C2BE0`, `006CB700`,
+`006FA250`, `00715F50` i `006BBA80` sportowane; ciało defaultu
+`00710ABD..00713CC5` i pełne `007103E0` nadal otwarte.
 
 Po co: dispatcher ma 59 miejsc RNG i 20 callees; 80% callees istnieje, ale
 sam nie jest portem. To wąskie gardło integracji.
 
 Kroki:
-- [ ] Port wszystkich wczesnych wyjść `007109F0` i brakujących callees:
-      `006C2BE0`, `006CB700`, `006FA250`, `00715F50` (lub stub z dowodem,
-      że gałąź nieosiągalna w scenariuszu).
+- [x] Port wszystkich wczesnych wyjść `007109F0` i brakujących callees:
+      `006C2BE0`, `006CB700` (`count_ahead`), `006FA250`, `00715F50`
+      (wszystkie z checkerami, 2026-10-26); `006BBA80` dodatkowo.
 - [ ] Port brakujących callees `007103E0`: `006BCE20`, `00713FC0`, `00714D40`.
 - [ ] Usunąć z `run_match_slice` obejście „controlled suffix”; akcja musi
       wejść przez rzeczywisty dispatcher.
@@ -384,29 +392,36 @@ DoD:
 ## 5. Tor D — wynik akcji i posiadanie (G3)
 
 ### T12. `006CD770` — analiza i pierwsza klasa wyniku
-**Brama:** G3 · **Zależy:** T11 · **Rozmiar:** L · **Stan:** [ ]
+**Brama:** G3 · **Zależy:** T11 · **Rozmiar:** L · **Stan:** [ ] — częściowo
+(2026-10-26): `006CD770` i `006CD490` sportowane (`check_action_result` 8/8,
+`check_action_follow` 9/9, `check_action_chain` 5/5); bramkarz
+`0070A910`/`0070C040` jako jawna granica.
 
 Po co: bieżący port kończy się na `0070FC7B`, **przed** skutkiem akcji.
 Bez `006CD770` M5 nie ruszy.
 
 Kroki:
-- [ ] Analiza statyczna `006CD770` (19 dalszych call sites): klasy wyników,
+- [x] Analiza statyczna `006CD770` (19 dalszych call sites): klasy wyników,
       zapisy stanu, RNG, warunki.
-- [ ] Wybrać najprostszą gałąź osiągalną w scenariuszu (np. podanie bez
-      pojedynku); opisać kontrakt i granice.
+- [x] Wybrać najprostszą gałąź osiągalną w scenariuszu (np. podanie bez
+      pojedynku); opisać kontrakt i granice. ([action-result-006cd770.md](functions/action-result-006cd770.md))
 - [ ] Oracle dla tej gałęzi na rzeczywistych wejściach; port + integracja.
 - [ ] Zapisy: posiadanie `+F582`, pozycje, kolejka, RNG; porównanie
-      z live.
-- [ ] Raport `experiments/outcome-pass-result.json`.
+      z live. (port i checker są, brak porównania z live)
+- [x] Raport: [action-result-result.json](experiments/action-result-result.json),
+      [action-follow-result.json](experiments/action-follow-result.json),
+      [action-chain-result.json](experiments/action-chain-result.json).
 
 DoD:
 - [ ] ≥10 zakończonych akcji jednej klasy w 5 min;
 - [ ] stan po akcji zgodny z live dla zmapowanych pól;
-- [ ] nieportowane klasy wyniku jawnie wypisane;
-- [ ] M5 częściowo odblokowane.
+- [x] nieportowane klasy wyniku jawnie wypisane (bramkarz `0070A910`/`0070C040`);
+- [x] M5 częściowo odblokowane (wynik akcji + następstwo sportowane).
 
 ### T13. Posiadanie, kolejka następnej akcji i 5 minut ciągłe
-**Brama:** G3 · **Zależy:** T12 · **Rozmiar:** M/L · **Stan:** [ ]
+**Brama:** G3 · **Zależy:** T12 · **Rozmiar:** M/L · **Stan:** [ ] — częściowo
+(2026-10-26): ciągłość posiadania i przejść stanów sprawdzona na poziomie
+jednostki (`check_action_chain` 5/5); brak pętli 55 jednostek.
 
 Po co: pojedyncza akcja to jeszcze nie mecz; potrzebny jest następny krok
 bez ręcznego resetu.
@@ -569,3 +584,30 @@ Po sesji 5 wchodzimy w T6 (stan meczu) — to najdłuższe zadanie toru B.
 4. Przeliczyć ocenę M1–M10; zapisać nowy `AUDIT-<data>.md` tylko jeśli
    zmiana jest ≥3 pkt.
 5. Zaktualizować to TODO: odhaczyć, przenieść następne zadanie do „w toku”.
+
+
+---
+
+## 13. Dziennik sesji 2026-10-25/26 (G2/G3)
+
+15 commitów od `899d2df` do `3c025e5`, 12 nowych checkerów, `make audit`
+21/21 po każdym commicie. Pełna ocena:
+[GATE-ASSESSMENT-2026-10-26.md](GATE-ASSESSMENT-2026-10-26.md).
+
+| commit | co |
+|---|---|
+| `855bb11` | `006FA250` + `006BB9A0` (`check_boundary_effect` 16/16) |
+| `a86ff42` | `006EA760` + brama/licznik (`check_player_lookup` 20/20) |
+| `a881f4a` | `006BD930` decyzje 990/1155/1320 (`check_period` 25/25) |
+| `760a007` | `006CE9C0` procenty (`check_team_stats` 7/7) |
+| `533a313` | `006CE460` reset okresu (`check_period_reset` 8/8) |
+| `a19f702` | `00715F50` + `006C38C0` (`check_role` 10/10) |
+| `5c7637f` | poprawka indeksu `tactic_cell` + `005B5270` (`check_tactic_cell` 4/4) |
+| `a698445` | `006C2BE0` + filtry (`check_tactic_resolve` 11/11) |
+| `0827671` | predykaty defaultu (`check_default_predicates` 8/8) |
+| `3ccbd3a` | `006BBA80` (`check_last_event` 9/9) |
+| `ddbb513` | prolog `00710ABD..00711046` (`check_default_prologue` 5/5) |
+| `889adf0` | `006CD770` (`check_action_result` 8/8) |
+| `1858c97` | `006CD490` (`check_action_follow` 9/9) |
+| `9355605` | `006C38F0` + chain test (`check_action_chain` 5/5) |
+| `3c025e5` | ocena bram G2/G3 |
