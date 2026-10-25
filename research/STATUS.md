@@ -81,6 +81,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **prolog defaultu `00710ABD..00711046`** sportowany (cell/lane,
   odległość tabelowa, `006CB700`) — `check_default_prologue`: **5/5**
   (`make default-prologue`); granica przesunięta na `cm_goal_predicate`.
+- **G3: `006CD770`** (wynik akcji/położenie piłki) sportowane z granicami
+  `0070A910`/`0070C040` i `006CD490` — `check_action_result`: **8/8**
+  (`make action-result`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

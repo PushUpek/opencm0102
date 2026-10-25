@@ -1,0 +1,27 @@
+{
+  "format": "cm-action-result-v1",
+  "date": "2026-10-26T02:00+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CD770",
+  "size": 685,
+  "checker": "tools/check_action_result",
+  "cases": 8,
+  "mismatches": 0,
+  "make_target": "make action-result",
+  "ported": [
+    "carrier release via carrier_release",
+    "ball x/y and side byte",
+    "target draw and spread draws including the forced x=9/-1 branch",
+    "angle table update with same-cell reuse",
+    "0x8EA9 draw and 0x8EAB target",
+    "0x8D46 counter with opposite-slot decay",
+    "two-pass 007160D0 player busy loop",
+    "keeper branch selection"
+  ],
+  "boundaries": [
+    {"address": "0070A910", "size": 5911, "reported_as": "keeper_branch 1"},
+    {"address": "0070C040", "size": 5093, "reported_as": "keeper_branch 2"},
+    {"address": "006CD490", "size": 346, "reported_as": "boundary 0x006CD490"}
+  ],
+  "next": "006CD490 and the keeper bodies, then possession/queue continuity (C9)"
+}
