@@ -1,0 +1,17 @@
+{
+  "format": "cm-selection-target-v1",
+  "date": "2026-10-26T09:00+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00713FC0",
+  "ported_bytes": "target-cell block",
+  "checker": "tools/check_selection_target",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make selection-target",
+  "ported": [
+    "006C2BE0 + role_adjust base cell",
+    "005B5270 bit 0x400000000 gate",
+    "role 0x80 overrides for side 0/1 and the 0x800 override"
+  ],
+  "outside": "0x9766/0x800000 gate and the y-adjust block"
+}
