@@ -53,7 +53,7 @@ int main(int argc, char **argv) {
                     if (sel != 0 && !rd(p, sel, &probe_byte, 1)) continue;
                     printf("obj=0x%08lx clock=%d period=%d state=%u side=%u ball=%u,%u score=%u-%u club=0x%08x players=0x%08x sel=0x%08x\n",
                            (unsigned long)obj, clock, period, st, side, bx, by, sh, sa, club, players, sel);
-                    if (++found >= 20) { free(buf); CloseHandle(p); return 0; }
+                    if (++found >= 400) { free(buf); CloseHandle(p); return 0; }
                 }
                 off += chunk;
             }
