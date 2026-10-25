@@ -1,0 +1,17 @@
+{
+  "format": "cm-g2-lldb-connect-v1",
+  "date": "2026-10-25T18:20+01:00",
+  "status": "connected_but_not_stoppable",
+  "steps": [
+    "DevToolsSecurity enabled",
+    "taskgated restarted",
+    "debugserver --attach=69738 listens on 12345-12350",
+    "lldb process connect succeeds",
+    "process status: Process 0 running",
+    "process interrupt: Process must be launched",
+    "register read: process not stopped",
+    "kill -STOP 69738 does not stop target; game runs in a Wine child"
+  ],
+  "result": "No registers/ECX/this; attach is incomplete.",
+  "next": "full Xcode/reboot or Wine-native debugger; host wrapper is not the Windows game process."
+}
