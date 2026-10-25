@@ -1,0 +1,17 @@
+{
+  "format": "cm-selection-effort-v1",
+  "date": "2026-10-26T09:15+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00713FC0",
+  "ported_bytes": "local_221 + 0x9766 gate",
+  "checker": "tools/check_selection_effort",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make selection-effort",
+  "ported": [
+    "effort 0x10/0x12/0x14/0 from the 0x200/8/4 role bits",
+    "0x9766 bit 0x1000 gate selection",
+    "tactic-bits 0x800000 path selection"
+  ],
+  "outside": ["LAB_007146c7 rng(effort) branch", "LAB_007146e2 y-adjust block"]
+}

@@ -147,6 +147,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00713FC0`** — komórka docelowa sportowana (`006C2BE0` + `role_adjust`,
   bit `0x400000000`, korekty ról `0x80`/`0x800`) —
   `check_selection_target`: **6/6** (`make selection-target`).
+- **`00713FC0`** — `local_221` (`0x10`/`0x12`/`0x14`/`0`) i brama
+  `+0x9766`/`0x800000` sportowane — `check_selection_effort`: **5/5**
+  (`make selection-effort`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
