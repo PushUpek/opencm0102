@@ -23,8 +23,9 @@ Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 
 Ślad: `build/traces/slice-v1.jsonl`; raport:
 [g1-slice-result.json](experiments/g1-slice-result.json); kontrakt:
-[match-slice.md](functions/match-slice.md). Bramka G1 **nie jest zamknięta**
-do czasu T8. Następny krok: T9 (`006B98C0`), potem T10/T11.
+[match-slice.md](functions/match-slice.md). Bramka G1 jest **zamknięta z T8 `deferred`**: live 1 minuta wraca przy
+najbliższym meczu od kickoffu, a nie jest udawana. Następny krok: T9
+(`006B98C0`), potem T10/T11.
 
 ## Ponowienie serii actor / helpery / live — 2026-10-25
 

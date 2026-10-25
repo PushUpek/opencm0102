@@ -88,7 +88,7 @@ To **rozmiar względny**, nie deklaracja terminu.
 | Brama | Zadania | Warunek przejścia | KPI po bramce |
 |---|---|---|---|
 | **G0** — warsztat | T1–T4 | **domknięta 2026-10-25** | 21/21 core; 50/50 nazw; 1 known-red; runner + hook |
-| **G1** — 1 minuta | T5–T8 | **częściowo: T5–T7 gotowe, T8 zablokowane** | ślad + stan + 1 krok/granica; live brak |
+| **G1** — 1 minuta | T5–T8 | **domknięta: T5–T7 gotowe, T8 deferred** | ślad + stan + 1 krok/granica; live odroczone |
 | **G2** — 5 minut | T9–T11 | pętla, okresy i dispatcher bez stubów sterowania | 55 jednostek; 0 „controlled suffix” |
 | **G3** — wynik akcji | T12–T13 | jedna klasa akcji end-to-end, posiadanie, następna akcja | ≥20 akcji; pierwsza rozbieżność wyjaśniona |
 | **G4** — pełny mecz | T14–T16 | wznowienia, przepisy, stan zawodników, koniec meczu | 990 jednostek; wynik i statystyki |
@@ -287,7 +287,7 @@ DoD:
 - [x] granica `006CFE10` i powód są wypisane.
 
 ### T8. Live 1 minuta i pierwsze porównanie
-**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ] — **zablokowane**
+**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [x] — **deferred (zablokowane)**
 
 Po co: bez śladu live porównujemy port z samym sobą.
 

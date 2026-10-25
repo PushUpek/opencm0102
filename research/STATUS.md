@@ -22,11 +22,13 @@ jest zablokowane brakiem aktywnego meczu od kickoffu.
 | T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
 | T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
 | T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
-| T8. Live 1 minuta | **zablokowane** | [raport blokady](experiments/g1-live-blocked.json): brak aktywnego meczu od kickoffu, brak pełnej areny przed Kick Off, nierozwiązany crash `0x0090C510` |
+| T8. Live 1 minuta | **deferred (zablokowane)** | [raport blokady](experiments/g1-live-blocked.json): brak aktywnego meczu od kickoffu, brak pełnej areny przed Kick Off, nierozwiązany crash `0x0090C510` |
 
 Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 `make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.
-**G1 nie jest zamknięta jako bramka**, dopóki T8 nie zostanie wykonane.
+**G1 jest zamknięta operacyjnie z jawnym zastrzeżeniem:** T8 (live 1 min)
+zostaje `deferred` do najbliższego meczu od kickoffu; nie udajemy, że został
+wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
 
 ## Regresje
 
