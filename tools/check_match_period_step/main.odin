@@ -64,6 +64,10 @@ main :: proc() {
 		if !r.period_called || r.period_kind != .ExtraTime || r.period_code != 3 || s.period != 1320 || s.clock != 1155 {
 			fmt.eprintf("extra-time step got %v period=%d clock=%d\n", r, s.period, s.clock);os.exit(3)
 		}
+		meta := int(m.read_u32(s.fixture.arena[:], 0x4792) - m.FIXTURE_BASE)
+		if s.fixture.arena[meta+0x47] != s.fixture.arena[0xf5bd] || s.fixture.arena[meta+0x48] != s.fixture.arena[0xf5f3] {
+			fmt.eprintf("extra-time score copy missing\n");os.exit(3)
+		}
 		free(s);cases += 1
 	}
 	{
