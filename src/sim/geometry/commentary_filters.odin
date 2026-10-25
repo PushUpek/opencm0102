@@ -7,6 +7,15 @@ Commentary_Filter_Input :: struct {
  random:r.State,precision:r.Precision,
 }
 Commentary_Filter_Result :: struct {incoming,previous:[14]u8,value:i16,random:r.State,draws:r.Draw_Trace}
+
+// Exact 006CB960 helper used by 007103E0: two disjoint pitch bands.
+commentary_gate_006cb960 :: proc(a, b, c: i8) -> bool {
+	if a == 1 {
+		return b > 1 && b < 7 && c > 9 && c < 12
+	}
+	return b > 1 && b < 7 && c >= 0 && c < 2
+}
+
 @(private)
 commentary_filter_draw :: proc(o:^Commentary_Filter_Result,table:[]i32,p:r.Precision,bound:i32,site:u32)->(i32,bool){return r.bounded_traced(&o.random,table,bound,p,&o.draws,site)}
 @(private)
