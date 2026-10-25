@@ -141,3 +141,25 @@ period_from_state :: proc(s: ^Match_State) -> Period_State {
 		away = i8(a[0xf5f3]),
 	}
 }
+
+// Score copies performed by 006BD930:
+//   period 990  -> meta+0x43/+0x44
+//   period 495  -> meta+0x45/+0x46
+//   period 1155/1320 -> meta+0x47/+0x48
+// The score bytes are match+0xF5BD/+0xF5F3. Returns false on bad pointers.
+copy_period_scores :: proc(arena: []u8, period: i16) -> bool {
+	pointer := read_u32(arena, 0x4792)
+	if pointer < FIXTURE_BASE {return false}
+	at := int(pointer - FIXTURE_BASE)
+	if at < 0 || at+0x49 > ARENA_LEN {return false}
+	base := 0
+	switch period {
+	case 990: base = 0x43
+	case 495: base = 0x45
+	case 1155, 1320: base = 0x47
+	case: return false
+	}
+	arena[at+base] = arena[0xf5bd]
+	arena[at+base+1] = arena[0xf5f3]
+	return true
+}

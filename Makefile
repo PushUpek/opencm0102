@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full ball-full-rng ball-fixture ball-full-fixture player-busy apply-player-loop carrier-release commentary-gate trace-selftest trace-compare
+        fixture state slice clock clock-advance period period-step period-scores candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full ball-full-rng ball-fixture ball-full-fixture player-busy apply-player-loop carrier-release commentary-gate trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -129,3 +129,6 @@ ball-fixture:
 
 ball-full-fixture:
 	$(ODIN) run tools/run_match_full -o:speed -- build/fixtures/match-snapshot-v1.bin build/random-table.bin
+
+period-scores:
+	$(ODIN) run tools/check_period_scores -o:speed
