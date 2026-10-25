@@ -16,6 +16,17 @@ Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 - Brak oracle dla tego fragmentu; to port statyczny, nie deklaracja zgodności.
   Następne: `006BD930`, kolejka aktywnych, `007103E0`.
 
+## G2 — przejścia okresów (T10, w toku) — 2026-10-25
+
+- `src/sim/match/period.odin`: half-time `495 → 990/495/state 8` i
+  full-time `990 → 0/state 8`; `+8EB7` przesuwa próg; period 0/1 → kod 4;
+  `+8EB2=5` → 0; 1155/1320 → jawne `Unported(006BDFE5)`.
+- `tools/check_period`: **9/9**; `make period` zapisuje
+  [raport](experiments/g2-period-result.json).
+- Kontrakt: [match-period-port.md](functions/match-period-port.md).
+- Brak oracle; `006CE460`, kopie wyników do `meta+43..48`, resety 40
+  zawodników i gałęzie dogrywki/karnych pozostają otwarte.
+
 ## G1 — ślad, stan i pierwszy krok decyzji — 2026-10-25
 
 - T5: `match-trace-v1` (JSONL, nagłówek + wiersze, biała lista pól)

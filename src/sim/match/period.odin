@@ -1,0 +1,136 @@
+package match
+
+// Static port of the normal period transitions in 006BD930.
+// Half-time:  period 495, clock > 495 + +8EB7  -> code 1, period 990, clock 495.
+// Full-time:  period 990, clock > 990 + +8EB7  -> code 4, period 0.
+// Extra time (1155/1320) and the score-dependent extra-time/penalty branches
+// are explicit boundaries: no effect is invented for them.
+
+Period_Kind :: enum {
+	None,
+	HalfTime,
+	FullTime,
+	Unported,
+}
+
+Period_State :: struct {
+	period, clock: i16,
+	period_byte: i8,
+	state: i8, // +8EB2
+	flag_1a8: i8,
+	side: i8,
+	next_side: i8,
+	meta_flags: u16,
+	home, away, previous_home, previous_away: i8,
+}
+
+Period_Result :: struct {
+	kind: Period_Kind,
+	code: u8,
+	period, clock: i16,
+	state: i8,
+	side: i8,
+	period_byte: i8,
+	address: u32,
+	reason: string,
+}
+
+period_transition :: proc(p: ^Period_State) -> Period_Result {
+	if p.state == 5 {
+		return {kind = .None, code = 0, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+	}
+	switch p.period {
+	case 0, 1:
+		return {kind = .None, code = 4, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+	case 495:
+		if i32(p.clock) <= i32(p.period_byte) + 495 {
+			return {kind = .None, code = 0, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+		}
+		return {
+			kind = .HalfTime,
+			code = 1,
+			period = 990,
+			clock = 495,
+			state = 8,
+			side = p.next_side,
+			period_byte = 0,
+			address = 0x006bde5c,
+			reason = "half-time: 006CE460(0x3DE) and player resets are not executed",
+		}
+	case 990:
+		if i32(p.clock) <= i32(p.period_byte) + 990 {
+			return {kind = .None, code = 0, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+		}
+		return {
+			kind = .FullTime,
+			code = 4,
+			period = 0,
+			clock = p.clock,
+			state = 8,
+			side = p.side,
+			period_byte = 0,
+			address = 0x006bde5c,
+			reason = "full-time: score copy, player resets and 006CE460(0) are not executed",
+		}
+	case 1155:
+		return {
+			kind = .Unported,
+			code = 0,
+			period = p.period,
+			clock = p.clock,
+			state = p.state,
+			side = p.side,
+			period_byte = p.period_byte,
+			address = 0x006bdfe5,
+			reason = "extra-time first half branch is not ported",
+		}
+	case 1320:
+		return {
+			kind = .Unported,
+			code = 0,
+			period = p.period,
+			clock = p.clock,
+			state = p.state,
+			side = p.side,
+			period_byte = p.period_byte,
+			address = 0x006bdfe5,
+			reason = "penalty branch is not ported",
+		}
+	}
+	return {
+		kind = .Unported,
+		code = 0,
+		period = p.period,
+		clock = p.clock,
+		state = p.state,
+		side = p.side,
+		period_byte = p.period_byte,
+		address = 0x006bde5c,
+		reason = "period value outside the ported branches",
+	}
+}
+
+@(private)
+period_meta_flags :: proc(a: []u8) -> u16 {
+	pointer := read_u32(a, 0x4792)
+	if pointer < FIXTURE_BASE {return 0}
+	at := int(pointer - FIXTURE_BASE)
+	if at+0x3a > ARENA_LEN {return 0}
+	return read_u16(a, at+0x38)
+}
+
+period_from_state :: proc(s: ^Match_State) -> Period_State {
+	a := s.fixture.arena[:]
+	return Period_State{
+		period = i16(read_u16(a, 0x8ed4)),
+		clock = s.clock,
+		period_byte = i8(a[0x8eb7]),
+		state = i8(a[0x8eb2]),
+		flag_1a8 = i8(a[0x1a8]),
+		side = i8(a[0x8eae]),
+		next_side = i8(a[0x8eb6]),
+		meta_flags = period_meta_flags(a),
+		home = i8(a[0xf5bd]),
+		away = i8(a[0xf5f3]),
+	}
+}

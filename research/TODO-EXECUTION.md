@@ -340,7 +340,7 @@ DoD:
 - [ ] każdy stub ma adres, powód i wpis w raporcie.
 
 ### T10. Przejścia okresów `006BD930`
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ]
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ] — w toku: half-time/full-time, 9/9 testów; 1155/1320 i skutki otwarte
 
 Po co: bez przerwy i drugiej połowy nie ma pełnego meczu; dotąd
 zaobserwowano dwa przejścia.
