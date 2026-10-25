@@ -1,0 +1,15 @@
+{
+  "format": "cm-g2-match-candidate-v1",
+  "date": "2026-10-25T18:40+01:00",
+  "status": "candidate_0x015172D4",
+  "game": "Nottingham Forest 1-0 Man Utd, 17.07.2001, live ~19",
+  "fields": {
+    "clock": 210,
+    "period": 1,
+    "state": 0,
+    "side": 0,
+    "score": "0-1 (fields may be away-home)"
+  },
+  "note": "clock 210/11=19.09 matches the HUD ~19; candidate found by scanning clock/period and readable +0x4792/+0x19. Clock was static during a commentary frame, so movement verification is pending.",
+  "next": "Keep the match running until the commentary frame clears; re-read 0x015172D4 and check clock increases."
+}

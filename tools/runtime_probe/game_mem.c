@@ -8,7 +8,7 @@ int main(int argc,char**argv){
  HANDLE p=OpenProcess(PROCESS_VM_READ|PROCESS_QUERY_INFORMATION,FALSE,pid);
  if(!p){fprintf(stderr,"OpenProcess %lu\n",GetLastError());return 2;}
  uint32_t ptr=0;SIZE_T got=0;
- if(!ReadProcessMemory(p,(LPCVOID)0x00b67a50,&ptr,4,&got)||got!=4){fprintf(stderr,"match ptr read failed\n");return 3;}
+ if(argc>=3){ptr=(uint32_t)strtoul(argv[2],NULL,0);} else if(!ReadProcessMemory(p,(LPCVOID)0x00b67a50,&ptr,4,&got)||got!=4){fprintf(stderr,"match ptr read failed\n");return 3;}
  printf("match_ptr=0x%08x\n",ptr);
  if(ptr){
   int16_t clock=0,period=0;uint8_t state=0,side=0;uint8_t home=0,away=0;
