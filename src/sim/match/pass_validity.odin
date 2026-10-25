@@ -9,8 +9,8 @@ package match
 
 Pass_Validity_Input :: struct {
 	same_cell: bool,
-	choice_distance: i32, // cm_choice_caller_006cb6c0(target, '4', lane)
-	player_distance: i32, // cm_choice_caller_006cb6c0(player cell)
+	choice_angle: i32, // cm_choice_caller_006cb6c0(target, '4', lane)
+	player_angle: i32, // cm_choice_caller_006cb6c0(player cell)
 	field_10c: i8,
 	path_distance: f32, // 006CC4E0(target, '4', lane)
 	table_distance: f32, // DAT_00A15E44[(dy+dx*9)*4]
@@ -18,7 +18,7 @@ Pass_Validity_Input :: struct {
 
 pass_validity :: proc(input: Pass_Validity_Input) -> bool {
 	if input.same_cell {return true}
-	delta := input.choice_distance - input.player_distance
+	delta := input.choice_angle - input.player_angle
 	if delta < 0 {delta = -delta}
 	if delta >= i32(input.field_10c) + 10 {return false}
 	return input.path_distance >= input.table_distance
