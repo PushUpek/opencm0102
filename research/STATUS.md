@@ -135,6 +135,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   (`make selection-entry2`).
 - **`006C30E0`** (najbliższy zawodnik strony) sportowane —
   `check_nearest_player`: **6/6** (`make nearest-player`).
+- **builder `arena_state`/`arena_cells`** (Role_State i komórki sąsiadów
+  z areny) — `check_arena_state`: **5/5** (`make arena-state`); wejście pod
+  `neighbor_choice_zero` i dispatcher.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

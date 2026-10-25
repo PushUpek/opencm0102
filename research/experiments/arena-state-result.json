@@ -1,0 +1,17 @@
+{
+  "format": "cm-arena-state-v1",
+  "date": "2026-10-26T08:15+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "builder": "state_from_arena",
+  "checker": "tools/check_arena_state",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make arena-state",
+  "ported": [
+    "40 players with side/slot/alternate/field/busy/x/y/has_match",
+    "tactics tables from match+0x8EBC/+0x8EC0",
+    "108 cells per side with count and player indices from grid pointers",
+    "rejection of count>11, invalid pointers and missing tactic tables"
+  ],
+  "use": "neighbor_choice_zero input and future dispatcher blocks"
+}
