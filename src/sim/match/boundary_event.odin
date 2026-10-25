@@ -1,9 +1,10 @@
 package match
 
-// High-level control flow of 006FA250 after the boundary call. Side effects
-// (commentary queue, 006BB9A0, field writes) are represented by the enum; the
-// caller performs them. This keeps the branch order testable without porting
-// the 132 KB 006FAD40 itself.
+// Earlier reduced branch summary of 006FA250. Superseded by
+// boundary_effect.odin, which ports the same function completely. Known gaps
+// here: the commentary-8 branch falls through to selection in the original, and
+// the selection gate also requires match+0x8EB2 == 0 and a non-zero commit flag.
+// Kept only for the existing branch-order check.
 
 Boundary_Event :: enum u8 {
 	None,

@@ -50,11 +50,21 @@ artefakty T5–T7 są gotowe i powtarzalne.
   i full-time (990 → 0/state 8); `tools/check_period`: **10/10**; `check_match_period_step`: **4/4**; `check_clock_advance`: **3/3**; `check_loop_control`: **3/3** (55 ticków/54 jednostki; dispatch to granica); `check_candidate_eligible`: **8/8**; `check_dispatch_first`: **8/8**; `check_dispatch_state`: **9/9** (router stanów + default); `check_dispatch_case8`: **3/3** (stan 8, fallthrough); `check_dispatch_default`: **5/5** (pierwszy branch defaultu); `check_cleanup_entry`: **3/3** (busy +1, granica `006FAD40`); `check_pass_target`: **8/8** (bramki `00700420`); `check_pass_validity`: **5/5** (walidacja `00713D90`); `check_accept_ball`: **6/6** (posiadanie po `006FA250`); `check_path_distance`: **5/5** (`006CC4E0`); `check_choice_angle`: **4/4** (`006CB6C0`); `check_match_tables`: **5/5** (realne tabele z EXE); `check_table_distance`: **4/4** (`00700420`); `check_player_side`: **3/3** (`00714D30`); `check_ball_cell`: **4/4** (clamp `006C2BE0`); `check_tactic_cell`: **3/3** (nibble `006C2BE0`); `check_tactic_side`: **7/7** (cVar9); `check_tactic_lookup`: **2/2** (złożenie); `check_boundary_reaction`: **5/5** (stan 7 + pola); `check_selection_trigger`: **5/5** (wejście `007103E0`); `check_boundary_event`: **5/5** (gałęzie); live clock JSONL 13 wierszy; `check_dispatch_case2`: **25/25** (stan 2, gałąź bez wyboru); `check_dispatch_case3`: **23/23** (stan 3, gałąź bez wyboru); `check_dispatch_case4`: **23/23** (stan 4, gałąź bez wyboru); `check_dispatch_case5`: **201/201** (stan 5, RNG(100)); `check_dispatch_case6`: **6/6** (stan 6, fallback); `check_dispatch_case7`: **6/6** (stan 7, bez RNG); `check_dispatch_second`: **8/8**; `check_dispatch_third`: **8/8**; `check_dispatch_tail`: **9/9**; `check_active_queue`: **7/7**; `check_queue_walk`: **7/7**; `check_ball_out`: **8/8**; `check_carrier_release`: **4/4**; `check_apply_ball_out`: **4/4**; `check_ball_place`: **5/5**; `check_apply_ball_place`: **3/3**; `check_ball_after_action`: **3/3**; `check_ball_jitter`: **5/5**; `check_ball_jitter_place`: **3/3**; `check_ball_player_loop`: **4/4**; `check_ball_full`: **3/3**; `check_ball_jitter_rng`: **20/20**; `check_ball_place_rng`: **20/20**; `check_ball_player_loop_rng`: **20/20**; `check_player_busy`: **4/4**; `check_apply_player_loop`: **3/3**; `check_ball_full_rng`: **20/20**; `make ball-fixture`: subject 0, place state 3, boundary `0070C040`; `make ball-full-fixture`: arena state 3, applied 0, boundary `0070C040`; `check_commentary_gate`: **8/8**;
   `make period` → [raport](experiments/g2-period-result.json);
   kontrakt: [match-period-port.md](functions/match-period-port.md);
-- **G2 nie jest zamknięta:** brak pełnego defaultu `00710ABD`, `006FA250`/
+- **006FA250 sportowane w pełni** (kontrola przepływu + wszystkie zapisy,
+  `006BB9A0` jako `commentary_slot_write`); granice: `006FAD40`, wybór
+  zawodnika `006CFD70`→`006EA760`, komentarz `006D6F70`, selekcja
+  `007103E0` — [kontrakt](functions/dispatcher-006fa250.md),
+  [raport](experiments/boundary-effect-result.json), `make boundary-effect`
+  **16/16**. Korekty: roll = `rng(int(2*d*d))` (nie `int(d)`), `rng(0)` bez
+  losowania, gałąź commentary-8 wpada w selekcję, licznik `0x8D46` czyta
+  przeciwną stronę.
+- **G2 nie jest zamknięta:** brak pełnego defaultu `00710ABD`,
   `006FAD40`, gałęzi choice/near-goal, `00700BD0`/`00702050`/`00713CBE`,
   `006CE460` i pełnego `007103E0`. Przegląd: [g2-dispatch-coverage](experiments/g2-dispatch-coverage-2026-10-25.json).
-- **następne:** dokończyć default/`006FA250` albo przejść do `0070C040`;
-  T8 wymaga diffu snapshotów, nie skanu ekranowej minuty.
+- **następne:** `006EA760` (1 017 B, wybór zawodnika) albo `006BD930`
+  (okresy); `006FA250` jest wołane przez dispatcher `007109F0` z gałęzi
+  `'4'`/`'6'`/`'Z'`/`'7'`, ale ślad zatrzyma się na granicy `006FAD40`,
+  dopóki ta funkcja nie ma portu.
 
 ## Regresje
 

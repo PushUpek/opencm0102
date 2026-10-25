@@ -1,10 +1,13 @@
 package match
 
-// Boundary-success reaction from 006FA250: after FUN_006fad40 returns true and
-// param_1 != '6', find the player at the target cell, roll
-// rng(int(cm_distance(player, 4, lane))) where lane is 11 for side 0 else 0.
-// A non-zero roll queues commentary 0x1F78, sets match+8EB2 = 7 and
-// match+8EAE = (player.side == 0), then returns.
+// Reduced state-7 branch of 006FA250. The authoritative port (all branches,
+// fallthrough and 006BB9A0) is boundary_effect.odin; this helper stays only for
+// the two isolated checks it already covers.
+//
+// Correction (2026-10-25, disassembly): the roll bound is
+// rng(int(2 * distance * distance)), not rng(int(distance)) — the original
+// computes cm_distance twice, FMULs the results and doubles the product before
+// __ftol. A zero bound performs no draw (FUN_0090cfc0 returns 0 for rng(0)).
 
 Boundary_Reaction :: struct {
 	triggered: bool,
@@ -18,8 +21,11 @@ Boundary_Reaction :: struct {
 boundary_reaction :: proc(distance_table: []f32, player_x, player_y, side: i8, roll: proc "contextless" (int) -> int) -> Boundary_Reaction {
 	lane: i8 = 0
 	if side == 0 {lane = 11}
-	dist := path_distance(distance_table, player_x, player_y, 4, lane)
-	r := roll(int(dist))
+	dist, ok := table_distance(distance_table, player_x, player_y, 4, lane)
+	if !ok {return {distance = dist}}
+	bound := int(f64(dist) * f64(dist) * 2.0) // __ftol of 2*d*d
+	r := 0
+	if bound != 0 {r = roll(bound)}
 	if r == 0 {return {triggered = false, distance = dist, roll = r}}
 	return {
 		triggered = true,

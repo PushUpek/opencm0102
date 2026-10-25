@@ -1,27 +1,107 @@
 # `006FA250` — efekt po granicy (T11)
 
-Data: 2026-10-25. Źródło: dekompilacja 3425 B.
+Data: 2026-10-25 (port pełny), wcześniejszy szkic tego samego dnia.
 
-## Struktura
+## Funkcja
 
-- `+0x2B += 1`;
-- `006FAD40(this, +0x102, +0x103, param_1, ...)` — granica;
-- jeśli sukces i `param_1 != '6'`:
-  - znajdź zawodnika przy `+0x103`;
-  - `cm_distance(player, 4, lane)` i `rng(int(distance))`;
-  - niezerowy roll → commentary `0x1F78`, liczniki `+F5CA`, stan **7**,
-    `match+8EAE = (side==0)`, `+F582=0`, return;
-  - inaczej `006BB9A0(..., 8)`.
-- na końcu: jeśli `param_2+0x2B==0`, `rng(0x50)` vs `+0x105*+0x107`
-  → `007103E0(param_2)`.
+- `006FA250`, 576 B, jeden caller (`007109F0`, dispatcher), `__thiscall`;
+- argumenty: `this` (kontekst akcji), `param_1` (kod akcji, `'6'` = 0x36),
+  `param_2` (akcja), `param_3` (flaga commit, przekazywana przez `&` do
+  `006FAD40`), `param_4`, `param_5` (float);
+- wywołuje `006FAD40` (21 308 B) — to jest granica, nie część portu.
+
+## Mapa gałęzi (z disassembly, nie z dekompilatora)
+
+```text
+this+0x2b += 1
+ok = 006FAD40(this, this+0x102, this+0x103, param_1, &param_3, param_2, ...)
+if not ok: return
+
+if param_1 != 0x36:
+    player = 006CFD70(match, this+0x27, this+0x103, param_5, NULL)
+    if player:
+        lane = player+0x27 == 0 ? 11 : 0
+        d    = cm_distance(player, 4, lane)          # 006F09B0
+        d2   = cm_distance(player, 4, lane)          # drugie wywołanie
+        roll = rng(int(2*d*d2))                      # FMUL + FADD ST0,ST0 + __ftol
+        if roll != 0:
+            commentary 0x1F78 (006D6F70)
+            match[0xF5CA + side*0x36] += 1
+            player[0x13] += 1
+            this[0x01] -= 1
+            match[0x8EA7] = player[0x102]
+            match[0x8EA8] = player[0x103]
+            match[0x8EB2] = 7
+            match[0x8EAE] = (side == 0)
+            match[0xF582..0xF585] = 0
+            return
+        else:
+            006BB9A0(match, 0xFFFF, player, 0, 0, 8, x, y, 0xFF, 0xFF)
+            # brak return — wpada w blok niżej
+
+if match[0x8EB2] == 0 and param_3 != 0:
+    match[0xF57A] = param_2
+    match[0x8EAB] = this+0x27
+    if side != 0xFF:
+        match[0x8D46 + side] += 1
+        v = match[0x8D46 + (side == 0 ? 1 : 0)]
+        if v > 0: match[0x8D46 + (side == 0 ? 1 : 0)] = v - 10
+    if param_2 and param_2[0x2b] == 0:
+        product = (i8)param_2[0x105] * (i8)param_2[0x107]
+        roll = rng(0x50)
+        if product > roll: 007103E0(param_2)
+```
+
+Uwagi do wcześniejszego szkicu:
+
+- **roll to `rng(int(2*d*d))`, nie `rng(int(d))`** — disassembly ma dwa
+  `cm_distance`, `FMUL` i `FADD ST0,ST0` przed `__ftol`; dekompilator tego
+  nie pokazywał. Stary `boundary_reaction.odin` używał `int(d)`.
+- `rng(0)` zwraca 0 **bez losowania** (`FUN_0090cfc0`: pierwsza instrukcja
+  `if (param_1 == 0) return 0`), więc zerowy dystans nie zużywa RNG.
+- gałąź `006BB9A0` **nie kończy** funkcji — po niej działa blok selekcji;
+  `boundary_event.odin` modelował te gałęzie jako rozłączne.
+- licznik `0x8D46`: zapis na `+side`, odczyt i ewentualne `-10` na
+  `+(side == 0 ? 1 : 0)` (przeciwna strona), nie na tym samym bajcie.
 
 ## Port
 
-- [boundary_reaction](../src/sim/match/boundary_reaction.odin): stan 7, **3/3**;
-- [selection_trigger](../src/sim/match/selection_trigger.odin): wejście `007103E0`, **5/5**.
+- [boundary_effect.odin](../src/sim/match/boundary_effect.odin):
+  pełna kontrola przepływu i wszystkie zapisy pól;
+- `006BB9A0` jest sportowany jako `commentary_slot_write` (105 B, zapis tylko
+  gdy `match+0x4761 == 0`);
+- wskaźniki modelowane jako id: `match+0xF57A` = `action_id`,
+  `match+0x4761` = `player_id` — jawne, nie udawane;
+- [check_boundary_effect](../tools/check_boundary_effect/main.odin):
+  **16/16**, `make boundary-effect`.
 
-## Granice
+## Jawne granice (dostarczane przez wołającego)
 
-- commentary/counters/`006BB9A0` poza portem;
-- brak oracle; RNG wstrzykiwany.
-- pełny `006FA250` nie jest domknięty.
+| Adres | Rozmiar | Co jest dostarczane | Czego nie ma |
+|---|---|---|---|
+| `006FAD40` | 21 308 B | `boundary_ok`, `commit` po zapisie przez `&param_3` | cała egzekucja akcji |
+| `006CFD70` → `006EA760` | 34 B → 1 017 B | `player_found` + dane zawodnika | wybór zawodnika przy celi (14 callees, RNG) |
+| `006D6F70` | — | żądanie komentarza `0x1F78` | kolejka/tekst |
+| `007103E0` | 1 547 B | `selection` | wykonanie selekcji |
+
+## Gdzie funkcja siedzi w przepływie
+
+- `007109F0` (dispatcher) woła ją z gałęzi stanów: `'4'` (`00710B7C`),
+  `'6'` (`00710C4F`), `'Z'`/0x5A (`00710D0C`), `'7'` (`00710E0A`) i dalej;
+- tylko gałąź `'6'` pomija reakcję na zawodnika; pozostałe wchodzą w blok
+  `param_1 != 0x36`;
+- efekt zależy od `006FAD40`, więc ślad zatrzyma się na tej granicy, dopóki
+  nie ma jej portu (albo jawnego wejścia w `run_match_slice`).
+
+## Czego ten port nie robi
+
+- nie jest jeszcze wołany przez dispatcher — `run_match_slice` kończy się na
+  `006CFE10` wewnątrz `006FAD40`, przed efektem;
+- nie portuje `006EA760` (następny naturalny klocek, jeśli chcemy usunąć
+  granicę wyboru zawodnika);
+- nie portuje `006FAD40` (jawne 21 KB i 59 callees — nie w tej bramce).
+
+## Następny krok
+
+1. `006EA760` (1 017 B, 14 callees) — usunięcie granicy wyboru zawodnika;
+2. albo `006BD930` (okresy) i domknięcie C6.

@@ -1,0 +1,61 @@
+{
+  "format": "cm-boundary-effect-v1",
+  "date": "2026-10-25T22:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006FA250",
+  "size": 576,
+  "callers": ["007109F0"],
+  "status": "ported_with_explicit_boundaries",
+  "checker": "tools/check_boundary_effect",
+  "cases": 16,
+  "mismatches": 0,
+  "make_target": "make boundary-effect",
+  "ported": [
+    "busy increment on the action context (+0x2b)",
+    "param_1 == 0x36 gate",
+    "player reaction branch: lane from player+0x27, int(2*d*d) bound, rng(0) without a draw",
+    "state 7 writes: +0xF5CA side counter, player+0x13, this+0x01, 0x8EA7/0x8EA8, 0x8EB2, 0x8EAE, 0xF582",
+    "006BB9A0 commentary-slot write (commentary_slot_write)",
+    "fallthrough block: 0xF57A action id, 0x8EAB side, 0x8D46 per-side counter with opposite-slot decay",
+    "selection: product > roll and 007103E0 request"
+  ],
+  "boundaries": [
+    {
+      "address": "006FAD40",
+      "size": 21308,
+      "supplied": ["boundary_ok", "commit after &param_3"],
+      "missing": "full action execution"
+    },
+    {
+      "address": "006CFD70",
+      "size": 34,
+      "note": "thunk to 006EA760",
+      "callee": {"address": "006EA760", "size": 1017, "callees": 14},
+      "supplied": ["player_found", "player fields"],
+      "missing": "player-at-cell selection with RNG"
+    },
+    {
+      "address": "006D6F70",
+      "supplied": ["commentary_1f78 flag"],
+      "missing": "commentary queue and text"
+    },
+    {
+      "address": "007103E0",
+      "size": 1547,
+      "supplied": ["selection flag"],
+      "missing": "selection execution"
+    }
+  ],
+  "corrections": [
+    "reaction bound is int(2*d*d), not int(d): disassembly shows two cm_distance calls, FMUL and FADD ST0,ST0 before __ftol",
+    "rng(0) returns 0 without advancing the cursor, so a zero bound performs no draw",
+    "the commentary-8 branch falls through to the selection block; boundary_event.odin treated the branches as exclusive",
+    "0x8D46 write uses +side, the read/decay uses +(side == 0 ? 1 : 0), i.e. the opposite side for side 0/1"
+  ],
+  "reachability": "called by dispatcher 007109F0 from state branches 0x34, 0x36, 0x5A, 0x37; a real trace stops at the 006FAD40 boundary until that function is ported, so it is not yet wired into run_match_slice",
+  "verification": [
+    "odin check src/sim/match",
+    "odin run tools/check_boundary_effect",
+    "odin run tools/check_boundary_reaction (5/5, unchanged expectations)"
+  ]
+}
