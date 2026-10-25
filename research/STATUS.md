@@ -88,6 +88,9 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 ## Live
 
 - proces gry żyje (CrossOver/wine, kopia `build/runtime-game`);
+- **sterowanie grą działa** po nadaniu uprawnień macOS: `screencapture` i
+  `SendInput`; dotarto do `Next Match: HSV (Away)` i ekranu wyboru składu,
+  ale nie do kickoffu (kontuzjowani w XI) — [raport](experiments/g1-live-control-progress.json);
 - EXE i zapis zgodne z manifestem (`0c78e7da…`, `f24ab61a…`);
 - ostatni pełny pomiar: 77 wywołań, 80 RNG, 0 różnic;
 - wcześniejszy crash `0xC0000005 @ 0x0090C510` — przyczyna otwarta;

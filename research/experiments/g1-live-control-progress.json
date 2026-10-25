@@ -1,0 +1,53 @@
+{
+  "format": "cm-live-control-session-v1",
+  "date": "2026-10-25",
+  "status": "control_working_kickoff_not_reached",
+  "permissions": {
+    "screencapture": true,
+    "sendinput": true
+  },
+  "process": {
+    "wine_pid": 204,
+    "host_pid": 7075,
+    "hwnd": 131166,
+    "title": "Championship Manager 01/02"
+  },
+  "reached": [
+    "news screen 28.7.01",
+    "Continue advanced to Manchester United team selection",
+    "Next Match: HSV (Away), 28 July, Friendly, AOL Arena Hamburg, dry 28C, pitch normal",
+    "team selection message: Silvestre injured and unavailable"
+  ],
+  "blocked_by": [
+    "selected XI still contains injured G. Neville and R. Ferdinand",
+    "player assignment via click/drag opened the player profile instead of replacing the slot",
+    "kickoff not reached; no 1-minute live trace"
+  ],
+  "screenshots": [
+    {
+      "path": "build/live-control/next-match.png",
+      "sha256": "5047f3b1670989f6aad232b86c2aac64d73a4deb70564169f4f513103004fb42",
+      "bytes": 837188
+    },
+    {
+      "path": "build/live-control/team-select.png",
+      "sha256": "1c7486ac7dbaa0efe97138b2a9ec11d29fab05ad9e6bf60e17d1015ebd00a624",
+      "bytes": 807282
+    },
+    {
+      "path": "build/live-control/team-selection-message.png",
+      "sha256": "624d66e5cefe3e7d621bdc9c49d42409e2c9e819d25ea3f1b91639dcd6285f3c",
+      "bytes": 863443
+    }
+  ],
+  "commands": [
+    "build/game_input.exe 204 131166 click <x> <y>",
+    "build/game_input.exe 204 131166 key 0x20 (space added to allowed keys)"
+  ],
+  "next": [
+    "clear or repair the XI (replace injured G. Neville/Ferdinand/Silvestre)",
+    "kick off HSV v Man Utd",
+    "record 11 clock units and compare with build/traces/slice-v1.jsonl"
+  ],
+  "note": "Screen capture and SendInput now work after the user granted macOS permissions. This is progress on T8, not completion: no kickoff and no live trace yet."
+}
