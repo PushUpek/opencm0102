@@ -12,7 +12,7 @@ int main(int argc,char**argv){
  printf("match_ptr=0x%08x\n",ptr);
  if(ptr){
   int16_t clock=0,period=0;uint8_t state=0,side=0;uint8_t home=0,away=0;
-  ReadProcessMemory(p,(LPCVOID)(uintptr_t)(ptr+0x8ed0),&clock,2,&got);
+  if(!ReadProcessMemory(p,(LPCVOID)(uintptr_t)(ptr+0x8ed0),&clock,2,&got)||got!=2){printf("read +8ED0 failed\n");CloseHandle(p);return 4;}
   ReadProcessMemory(p,(LPCVOID)(uintptr_t)(ptr+0x8ed4),&period,2,&got);
   ReadProcessMemory(p,(LPCVOID)(uintptr_t)(ptr+0x8eb2),&state,1,&got);
   ReadProcessMemory(p,(LPCVOID)(uintptr_t)(ptr+0x8eae),&side,1,&got);
