@@ -28,7 +28,7 @@ Pełny stan i kolejność dalszej pracy: [HANDOFF-2026-10-25.md](HANDOFF-2026-10
 | T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
 | T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
 | T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
-| T8. Live 1 minuta | **11 kolejnych unitów z pamięci** | [trace](experiments/g1-stpauli-clock-trace.json): **13 kolejnych jednostek 33–45** (wizualnie); [trace](experiments/g1-live-memory-11units-2026-10-25.jsonl): 363–373, clock/period/state/score/RNG; brak pozycji, posiadania i compare |
+| T8. Live 1 minuta | **11 kolejnych unitów z pamięci** | [trace](experiments/g1-stpauli-clock-trace.json): **13 kolejnych jednostek 33–45** (wizualnie); [trace](experiments/g1-live-memory-11units-2026-10-25.jsonl): 363–373, clock/period/state/score/RNG; pozycje i posiadanie dodane; **compare partial** — inny stan (korpus case20 vs live kickoff), live dump ma 176 zerowych stron |
 
 Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 `make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.

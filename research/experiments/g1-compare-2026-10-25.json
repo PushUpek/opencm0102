@@ -1,7 +1,7 @@
 {
   "format": "cm-g1-compare-v1",
   "date": "2026-10-25T21:35+01:00",
-  "status": "scenario_mismatch",
+  "status": "partial_blocked_same_state",
   "live": {
     "source": "live-memory",
     "start_unit": 363,
@@ -25,5 +25,6 @@
     "port": 0,
     "reason": "different match state: test.sav kickoff vs corpus case20 (clock 990, score 2-1)"
   },
-  "conclusion": "Option 1 produced a valid port slice, but it cannot be compared to the test.sav live trace without a same-state fixture. Point 3 remains blocked on same-state capture or pointer relocation."
+  "conclusion": "Point 3 is partial: slice from existing corpus is valid but scenario differs; live kickoff dump is not contiguous and needs a multi-region relocator. Same-state corpus is required to finish.",
+  "live_dump": "build/live-kickoff.bin: 1 MiB from 0x05B0F440, 176 zero-filled pages (non-contiguous)"
 }
