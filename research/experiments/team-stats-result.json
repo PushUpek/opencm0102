@@ -1,0 +1,24 @@
+{
+  "format": "cm-team-stats-v1",
+  "date": "2026-10-25T23:10+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CE9C0",
+  "size": 455,
+  "caller": "006CE460",
+  "checker": "tools/check_team_stats",
+  "cases": 7,
+  "mismatches": 0,
+  "make_target": "make team-stats",
+  "ported": [
+    "three percentage pairs per class index",
+    "six-sum total row with numerator +0x8F2A + +0x8F02 + +0x8F52",
+    "50/50 fallback when the denominator is <= 0",
+    "100-complement bytes",
+    "classes {class, 3, 4} without deduplication"
+  ],
+  "bounds": {
+    "class": "0..4, otherwise rejected (original would read past the table)",
+    "precision": "binary64 instead of x87 extended; exact on the checker cases"
+  },
+  "next": "006CE460 aggregation, then 006F5810 player resets; those remain the period effect boundaries"
+}
