@@ -1,0 +1,14 @@
+{
+  "format": "cm-g2-lldb-attempt-v1",
+  "date": "2026-10-25T17:50+01:00",
+  "status": "attach_failed",
+  "pids": [
+    18817,
+    18859,
+    18875
+  ],
+  "command": "lldb -p <pid> -o \"process status\" -o quit",
+  "result": "error: attach failed: lost connection for all three host PIDs",
+  "note": "18817 is CrossOver Menu Helper, 18859 winewrapper, 18875 explorer; the Windows game PID is 292 inside Wine. lldb cannot attach to these host processes (SIP/Rosetta/permissions).",
+  "next": "winedbg with a working command channel, or a patched logging build; lldb route closed."
+}
