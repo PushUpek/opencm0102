@@ -31,7 +31,7 @@ int main(int argc, char **argv) {
                 for (size_t i = 0; i + 8 < chunk; i += 2) {
                     int16_t clock = *(int16_t *)(buf + i);
                     int16_t period = *(int16_t *)(buf + i + 4);
-                    if (clock < 1 || clock > 10 || period != 1) continue;
+                    if (clock < 1 || clock > 600 || period != 1) continue;
                     uintptr_t caddr = base + off + i;
                     uintptr_t obj = caddr - 0x8ed0;
                     unsigned char st = 0, side = 0, bx = 0, by = 0, sh = 0, sa = 0;
