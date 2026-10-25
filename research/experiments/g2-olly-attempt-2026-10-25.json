@@ -1,0 +1,15 @@
+{
+  "format": "cm-g2-olly-attempt-v1",
+  "date": "2026-10-25T18:55+01:00",
+  "status": "breakpoint_set_guard_page",
+  "olly": "OllyDbg - cm0102.exe, window 92814, host pid 58220",
+  "steps": [
+    "Ctrl+G 006B98C0 (clipboard paste)",
+    "F2 set breakpoint (red at 006B98C0)",
+    "F9 run",
+    "stopped on guarded memory page at 7FB41D78 win32u",
+    "F9 / Shift+F9 -> Running, no hit at 006B98C0"
+  ],
+  "blocker": "Olly keeps stopping on a guarded-page exception in win32u; execution does not reach 006B98C0.",
+  "next": "Pass the guard-page exception (Shift+F9 until 006B98C0) or set a hardware execution breakpoint; then read ECX."
+}
