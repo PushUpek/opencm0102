@@ -9,10 +9,10 @@ w [backlogu](BACKLOG-STAGE5.md). Każda pozycja ma zadanie T# i bramkę.
 | # | Co | Zadanie | Brama | Źródło / stan |
 |---|---|---|---|---|
 | C0 | Czerwony `decision-follow case=63` — utrzymać jako regresję do czasu portu `006CD770` | T1, T12 | G0/G3 | [raport](experiments/decision-follow-case63-failure.json); `known-red`, nie regresja seed-0 |
-| C1 | Scenariusz referencyjny + ślad `match-trace-v1` + comparator pierwszej różnicy | T5 | G1 | [M1](STAGE-5-TODO.md#L1561); brak pełnego śladu meczu |
-| C2 | Stan meczu z migawki bez GUI (M2), jawny raport pól | T6 | G1 | [M2](STAGE-5-TODO.md#L1578); są adaptery, brak złożenia |
-| C3 | 11 jednostek zegara i pierwszy pionowy przebieg ze stubami | T7 | G1 | brak programu rozgrywającego choćby minutę |
-| C4 | Live 1 minuta i pierwsze porównanie | T8 | G1 | 77 wywołań / 80 RNG to za mało |
+| C1 | Scenariusz referencyjny + ślad `match-trace-v1` + comparator pierwszej różnicy | T5 | G1 | **zrobione**: [format](structures/match-trace-v1.md), comparator 6/6 mutacji; brak pełnego śladu meczu |
+| C2 | Stan meczu z migawki bez GUI (M2), jawny raport pól | T6 | G1 | **zrobione w wariancie migawki decyzyjnej**: [match-slice](functions/match-slice.md); brak areny przed Kick Off |
+| C3 | 11 jednostek zegara i pierwszy pionowy przebieg ze stubami | T7 | G1 | **zrobione jako jawna granica**: 1 krok decyzji + `006CFE10`; 11 jednostek wymaga C5 |
+| C4 | Live 1 minuta i pierwsze porównanie | T8 | G1 | **zablokowane**: [raport](experiments/g1-live-blocked.json); brak aktywnego meczu i areny przed Kick Off |
 | C5 | Pętla `006B98C0`: zegar, kolejki, gałąź okresu | T9 | G2 | 9/50 bezpośrednich callees w `src/` |
 | C6 | Przejścia okresów `006BD930`: przerwa, wznowienie, koniec | T10 | G2 | [M3](STAGE-5-TODO.md#L1592); dwa zaobserwowane przejścia |
 | C7 | Dispatcher `007109F0` + selekcja `007103E0` bez „controlled suffix” | T11 | G2 | 20 callees, 59 miejsc RNG; [M4](STAGE-5-TODO.md#L1602) |

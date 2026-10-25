@@ -88,7 +88,7 @@ To **rozmiar względny**, nie deklaracja terminu.
 | Brama | Zadania | Warunek przejścia | KPI po bramce |
 |---|---|---|---|
 | **G0** — warsztat | T1–T4 | **domknięta 2026-10-25** | 21/21 core; 50/50 nazw; 1 known-red; runner + hook |
-| **G1** — 1 minuta | T5–T8 | ślad v1 + stan z migawki + 11 jednostek lub jawna granica + live 1 min | 11 jednostek; 1 porównanie live |
+| **G1** — 1 minuta | T5–T8 | **częściowo: T5–T7 gotowe, T8 zablokowane** | ślad + stan + 1 krok/granica; live brak |
 | **G2** — 5 minut | T9–T11 | pętla, okresy i dispatcher bez stubów sterowania | 55 jednostek; 0 „controlled suffix” |
 | **G3** — wynik akcji | T12–T13 | jedna klasa akcji end-to-end, posiadanie, następna akcja | ≥20 akcji; pierwsza rozbieżność wyjaśniona |
 | **G4** — pełny mecz | T14–T16 | wznowienia, przepisy, stan zawodników, koniec meczu | 990 jednostek; wynik i statystyki |
@@ -210,85 +210,90 @@ DoD:
 ## 3. Tor B — pionowy przekrój (G1)
 
 ### T5. Format śladu v1 i comparator pierwszej różnicy
-**Brama:** G1 · **Zależy:** T4 · **Rozmiar:** M · **Stan:** [ ]
+**Brama:** G1 · **Zależy:** T4 · **Rozmiar:** M · **Stan:** [x]
 
 Po co: bez wspólnego formatu każde porównanie jest ad-hoc; M1 i M10
 wymagają tego samego mechanizmu.
 
 Kroki:
-- [ ] `research/structures/match-trace-v1.md`: nagłówek
+- [x] `research/structures/match-trace-v1.md`: nagłówek
       (`format`, `exe_sha256`, `scenario_sha256`, `seed`, `initial_rng`,
       `start_clock`) i wiersze JSONL:
       `seq, clock_unit, minute, period, kind, actor, action, event_code,
       rng_before, rng_after, state_delta, unported`.
-- [ ] Biała lista pól `state_delta` **wyłącznie z istniejących kontraktów**
+- [x] Biała lista pól `state_delta` **wyłącznie z istniejących kontraktów**
       (zegar `+8ED0/+8ED2/+8ED4`, wynik, posiadanie `+F582`, pozycje
       `+102/+103`, ogon kolejki); brak zgadywanych pól.
-- [ ] `tools/trace/compare_trace.py`: pierwsza różnica
+- [x] `tools/trace/compare_trace.py`: pierwsza różnica
       `(seq, clock_unit, kind, field)`, tryby `--strict` i
       `--until-first-unported`, kody 0/2/3.
-- [ ] Self-test: dwie identyczne ślady = 0; mutacje zegara, wyniku,
+- [x] Self-test: dwie identyczne ślady = 0; mutacje zegara, wyniku,
       posiadania, RNG, kolejności zdarzeń i flagi `unported` wykryte
       dokładnie w zmienionym wierszu.
 
 DoD:
-- [ ] dokument ma przykład nagłówka i 3 wierszy;
-- [ ] comparator wykrywa 6/6 klas mutacji;
-- [ ] ślad jest czytelny bez Ghidry (nazwy pól z kontraktów).
+- [x] dokument ma przykład nagłówka i 3 wierszy;
+- [x] comparator wykrywa 6/6 klas mutacji;
+- [x] ślad jest czytelny bez Ghidry (nazwy pól z kontraktów).
 
 ### T6. Minimalny stan meczu bez GUI (M2)
-**Brama:** G1 · **Zależy:** T5 (miękko) · **Rozmiar:** L · **Stan:** [ ]
+**Brama:** G1 · **Zależy:** T5 (miękko) · **Rozmiar:** L · **Stan:** [x] w wariancie migawki decyzyjnej
 
 Po co: są adaptery i migawki, ale nie ma programu, który z tych samych
 wejść tworzy stan meczu.
 
 Kroki:
-- [ ] Nowy pakiet `src/sim/match`: `state.odin`, `scenario.odin`,
-      `digest.odin`; zero raylib.
-- [ ] Adapter z zapisanej migawki przed Kick Off (istniejące
-      `Choice_Caller_Input`, rekordy zewnętrzne, taktyki, pogoda, pitch).
-      Jawnie oznaczyć: to **adapter migawki**, nie port tworzenia meczu.
-- [ ] `Match_Init_Report`: pola odczytane, brakujące, nieznane.
-      Brak pola = błąd, nie zero.
-- [ ] `tests/fixtures/pre-kickoff-v1.json` (manifest: hash, scenariusz,
-      drużyny, taktyki, pogoda) + generator. Jeśli fixture zawiera dane gry,
-      trzymać binarium poza git, w repo tylko manifest i generator.
-- [ ] `tools/run_match_state`: wypisuje digest; dwa uruchomienia identyczne.
+- [x] Nowy pakiet `src/sim/match`: `state.odin`, `scenario.odin`,
+      `loop.odin`; zero raylib.
+- [x] Adapter z zapisanej migawki decyzyjnej (nie przed Kick Off):
+      udało się użyć tylko 1 MiB areny z case 20; jawnie oznaczono to jako
+      adapter migawki, nie port tworzenia meczu. Brak areny przed Kick Off
+      jest luką T8, nie ukrytym założeniem.
+- [x] `Match_Init_Report`: 40/22/216/2/96, `missing=0`, błędny wskaźnik =
+      błąd, nie zero.
+- [x] `tests/fixtures/match-snapshot-v1.json` + generator
+      `tools/match_fixture/extract.py`; binarium w `build/` (poza git).
+- [x] `tools/run_match_state`: digest `0x711c178d…` identyczny w dwóch
+      wczytaniach.
 
 DoD:
-- [ ] stan powstaje z fixture bez GUI;
-- [ ] digest stabilny między uruchomieniami;
-- [ ] raport pokrycia pól: `read / missing / unsupported`;
-- [ ] `odin check` zielony, brak nowych zależności.
+- [x] stan powstaje z fixture bez GUI;
+- [x] digest stabilny między uruchomieniami;
+- [x] raport pokrycia pól: `missing=0`; brak areny przed Kick Off jawnie
+      odnotowany;
+- [x] `odin check` zielony, brak nowych zależności.
 
 ### T7. Szkielet pętli i 11 jednostek (1 minuta)
-**Brama:** G1 · **Zależy:** T6 · **Rozmiar:** M · **Stan:** [ ]
+**Brama:** G1 · **Zależy:** T6 · **Rozmiar:** M · **Stan:** [x] w wariancie „jawna granica”
 
 Po co: pierwszy przebieg, który łączy stan → pętlę → decyzję → akcję.
 Ma się zatrzymać na pierwszej nieportowanej gałęzi, nie ją udawać.
 
 Kroki:
-- [ ] `src/sim/match/loop.odin`: `Step_Result{Advanced, Unported{addr}, Ended}`;
+- [x] `src/sim/match/loop.odin`: `Match_Step_Result` z `boundary/reason`;
       budżet jednostek, licznik zdarzeń, hook na ślad.
-- [ ] Podłączyć istniejące porty w miejscach, gdzie już są:
-      `decision_step`, `decision_choice_followup`, `action_prefix`,
-      `decision_execution_*`; reszta = `Unported`.
-- [ ] `tools/run_match_slice --fixture ... --units 11 --trace out.jsonl`.
-- [ ] Ślad: 11 jednostek zegara **albo** stop na pierwszej granicy; każda
-      granica z adresem i stosem wywołań.
-- [ ] Raport `experiments/slice-1min-result.json`: jednostki, zdarzenia,
-      RNG, granice, hash.
+- [x] Podłączono realne `decision_choice_step` (007110BB → 006C6A30);
+      action execution = jawna granica `006CFE10`.
+- [x] `tools/run_match_slice <fixture> <table> <trace> <report>`.
+- [x] Ślad: 1 jednostka, potem stop na pierwszej granicy `006CFE10`;
+      11 jednostek zablokowane przez brak pętli `006B98C0`.
+- [x] Raport `experiments/g1-slice-result.json`: jednostka, decyzja,
+      56 losowań, RNG, granica, hash.
 
 DoD:
-- [ ] program uruchamia się z fixture i kończy kodem 0 lub 3 (jawna granica);
-- [ ] ślad przechodzi walidację comparatora;
-- [ ] raport nie zawiera „kontynuacji” po nieportowanej gałęzi;
-- [ ] liczba granic i ich adresy są wypisane.
+- [x] program uruchamia się z fixture i kończy kodem 0 z jawną granicą;
+- [x] ślad przechodzi walidację comparatora (4 wiersze, 6/6 mutacji);
+- [x] raport nie zawiera „kontynuacji” po nieportowanej gałęzi;
+- [x] granica `006CFE10` i powód są wypisane.
 
 ### T8. Live 1 minuta i pierwsze porównanie
-**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ]
+**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ] — **zablokowane**
 
 Po co: bez śladu live porównujemy port z samym sobą.
+
+**Blokada (2026-10-25):** gra jest po meczu (93 min, 2–1), nie ma aktywnego
+kickoffu; brak pełnej areny przed Kick Off; crash `0x0090C510` nierozwiązany.
+Raport: `experiments/g1-live-blocked.json`.
 
 Kroki:
 - [ ] Rozszerzyć runtime probe o zapis 11 jednostek: zegar, zdarzenia, RNG,

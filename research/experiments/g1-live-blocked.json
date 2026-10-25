@@ -1,0 +1,45 @@
+{
+  "format": "cm-g1-live-block-v1",
+  "status": "blocked",
+  "date": "2026-10-25",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "requested": "T8: live 1 minute (11 clock units) and first comparison",
+  "blockers": [
+    {
+      "id": "no_active_match",
+      "evidence": [
+        "process 7075 build/runtime-game/cm0102.exe is alive",
+        "last live session research/experiments/direction-coverage-retry-session.json (09:33) reports FC Bayern-Man Utd at 93 min, 2-1",
+        "no kickoff was performed after that session"
+      ],
+      "impact": "cannot record 11 units of an in-play match"
+    },
+    {
+      "id": "no_full_arena_pre_kickoff_capture",
+      "evidence": [
+        "the only 1 MiB arena available is the decision-case snapshot in build/fixtures/match-snapshot-v1.bin (captured clock 990)",
+        "build/live-match-prefix.bin is 49 KiB at the original match-object base, not the fixture arena"
+      ],
+      "impact": "the slice uses a decision-case snapshot, not a pre-kickoff state"
+    },
+    {
+      "id": "live_probe_crash_unresolved",
+      "evidence": [
+        "research/experiments/direction-coverage-live-crash.json: 0xC0000005 @ 0x0090C510, thread 212"
+      ],
+      "impact": "attaching a 1-minute recorder without a safe-stop procedure is not accepted"
+    }
+  ],
+  "prepared": [
+    "trace format cm-match-trace-v1",
+    "comparator tools/trace/compare_trace.py",
+    "slice trace build/traces/slice-v1.jsonl",
+    "first boundary 006cfe10"
+  ],
+  "next_steps": [
+    "start a fresh match to kickoff and pause at minute 0",
+    "record 11 clock units with the existing tracer family, then convert to cm-match-trace-v1",
+    "compare with build/traces/slice-v1.jsonl; first difference is expected at the 006cfe10 boundary until action execution is ported"
+  ],
+  "conclusion": "T8 is not closed. G1 is therefore not fully closed, although T5-T7 produced working artefacts."
+}

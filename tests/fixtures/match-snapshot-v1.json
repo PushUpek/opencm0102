@@ -1,0 +1,45 @@
+{
+  "format": "cm-match-fixture-v1",
+  "created": "2026-10-25",
+  "source": {
+    "corpus": "build/evidence-g0/decision-follow-seed0-pass-f178.bin",
+    "corpus_sha256": "f1781702e6eca4a86c56eeac2b28b9e6536b034c7cdccd1b8ad629bbf8b36b0e",
+    "case": 20,
+    "row_offset": 23201184,
+    "input_offset": 23201216,
+    "frame_offset": 24249792
+  },
+  "fixture": {
+    "path": "build/fixtures/match-snapshot-v1.bin",
+    "bytes": 1049472,
+    "sha256": "f7d0a50b71c4798b9f47170d6f2213272cde575970f71e6495385094ed4e28d6",
+    "magic": "CMM1",
+    "version": 1,
+    "header_len": 96,
+    "frame_len": 768,
+    "arena_len": 1048576
+  },
+  "fields": {
+    "subject": 0,
+    "subject_pointer": "0x20004796",
+    "precision": 24,
+    "cached": 0,
+    "clock": 990,
+    "period": 1,
+    "score": [
+      2,
+      1
+    ],
+    "possession": "0x20004796",
+    "random": {
+      "crt": 9562822,
+      "index": 7950,
+      "bias": 17
+    }
+  },
+  "notes": [
+    "Decision-case snapshot from the original match, not a pre-kickoff replay.",
+    "The arena uses fixture base 0x20000000 and the validated full-fixture layout.",
+    "Binary fixture stays out of git; regenerate with tools/match_fixture/extract.py."
+  ]
+}

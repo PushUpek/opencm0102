@@ -1,0 +1,18 @@
+{
+  "format": "cm-g1-slice-v1",
+  "fixture": "build/fixtures/match-snapshot-v1.bin",
+  "fixture_sha256": "f7d0a50b71c4798b9f47170d6f2213272cde575970f71e6495385094ed4e28d6",
+  "trace": "build/traces/slice-v1.jsonl",
+  "rows": 4,
+  "state": {"players": 40, "cells": 216, "clubs": 2, "entries": 96, "missing": 0},
+  "slice_clock": 1,
+  "captured_clock": 990,
+  "period": 1,
+  "score": [2, 1],
+  "possession": "0x20004796",
+  "random_before": {"crt": 9562822, "index": 7950, "bias": 17},
+  "random_after": {"crt": 9562822, "index": 7979, "bias": 17},
+  "decision": {"called": true, "exit_id": 0, "winner": 0, "score": -3017, "draws": 56},
+  "boundary": {"address": "006cfe10", "reason": "action execution and the next scheduler step are not ported"},
+  "note": "One real decision/choice step from a captured decision-case snapshot. The next scheduler and action execution are explicitly unported; no trace rows follow the boundary."
+}

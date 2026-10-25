@@ -2,6 +2,30 @@
 
 Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## G1 — ślad, stan i pierwszy krok decyzji — 2026-10-25
+
+- T5: `match-trace-v1` (JSONL, nagłówek + wiersze, biała lista pól)
+  i `tools/trace/compare_trace.py`; self-test wykrywa 6/6 mutacji
+  (zegar, wynik, posiadanie, RNG, kolejność, `unported`). Ślad portu kończy
+  się na pierwszej nieportowanej gałęzi.
+- T6: nowy pakiet `src/sim/match` (`state.odin`, `scenario.odin`, `loop.odin`);
+  fixture CMM1 z case 20 korpusu seed-0: 40 zawodników, 22 taktyki, 216
+  komórek, 2 kluby, 96 wpisów, PRNG `(9562822,7950,17)`, precision 24,
+  `missing=0`. Dwa wczytania dają ten sam digest `0x711c178d…`.
+  To migawka decyzyjna z 90. minuty, **nie** stan przed Kick Off.
+- T7: `tools/run_match_slice` wykonuje realny `decision_choice_step`
+  (007110BB → 006C6A30): `exit_id=0`, 56 losowań, posiadanie bez zmian;
+  po 1 jednostce jawna granica `006CFE10` i **zero wierszy po granicy**.
+  11 jednostek jest zablokowane brakiem pętli `006B98C0`.
+- T8: zablokowane. Gra jest po meczu (93 min, 2–1), brak aktywnego kickoffu;
+  brak pełnej areny przed Kick Off; crash `0x0090C510` nierozwiązany.
+  [Raport blokady](experiments/g1-live-blocked.json).
+
+Ślad: `build/traces/slice-v1.jsonl`; raport:
+[g1-slice-result.json](experiments/g1-slice-result.json); kontrakt:
+[match-slice.md](functions/match-slice.md). Bramka G1 **nie jest zamknięta**
+do czasu T8. Następny krok: T9 (`006B98C0`), potem T10/T11.
+
 ## Ponowienie serii actor / helpery / live — 2026-10-25
 
 Bieżąca seria 1–10 nie jest jeszcze zamknięta. Odróżniamy połączenie

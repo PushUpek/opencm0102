@@ -2,8 +2,9 @@
 
 ## Jedno zdanie
 
-Etap 5 jest na **~30%**; bramka **G0 (warsztat) jest domknięta**, a następny
-krok to **G1/T5** — format śladu i comparator pierwszej różnicy.
+Etap 5 jest na **~30%**; **G0 jest domknięta**, a **G1 jest częściowo
+domknięta**: T5–T7 dają ślad, stan i pierwszy krok decyzji, T8 (live 1 minuta)
+jest zablokowane brakiem aktywnego meczu od kickoffu.
 
 ## G0 — warsztat (domknięta 2026-10-25)
 
@@ -13,6 +14,19 @@ krok to **G1/T5** — format śladu i comparator pierwszej różnicy.
 | T2. Runner regresji | **domknięte** | [checks.json](../tools/audit/checks.json), [run_checks.py](../tools/audit/run_checks.py), `make audit`; 21/21 core, 1 slow, 1 known-red; [raport](experiments/regression-20261025-110137.json) |
 | T3. Ghidra jako baza wiedzy | **domknięte z fallbackiem** | 50/50 nazw i tagów, [plan](ghidra-engine-annotations.json), [skrypt](../tools/ghidra/apply_annotations.py), [raport](experiments/g0-ghidra-annotations-result.json); dekompilator GUI nadal zepsuty → headless 12.2 |
 | T4. Triage i STATUS | **domknięte** | [critical path](CRITICAL-PATH.md) (15 pozycji), [backlog](BACKLOG-STAGE5.md), ten plik |
+
+## G1 — pionowy przekrój (częściowo, 2026-10-25)
+
+| Zadanie | Stan | Dowód |
+|---|---|---|
+| T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
+| T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
+| T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
+| T8. Live 1 minuta | **zablokowane** | [raport blokady](experiments/g1-live-blocked.json): brak aktywnego meczu od kickoffu, brak pełnej areny przed Kick Off, nierozwiązany crash `0x0090C510` |
+
+Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
+`make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.
+**G1 nie jest zamknięta jako bramka**, dopóki T8 nie zostanie wykonane.
 
 ## Regresje
 
@@ -30,10 +44,10 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 
 | Brama | Stan | Następne |
 |---|---|---|
-| M1 ślad | ~65% | T5: `match-trace-v1` + comparator |
-| M2 stan | ~40% | T6: pakiet `src/sim/match` z migawki |
+| M1 ślad | ~72% | format i comparator gotowe; brak śladu pełnego meczu i live |
+| M2 stan | ~48% | adapter stanu z migawki; brak stanu przed Kick Off |
 | M3 zegar/okresy | ~20% | T9/T10 |
-| M4 decyzje/posiadanie | ~48% | T7/T11; granica `0070FC7B` przed `006CD770` |
+| M4 decyzje/posiadanie | ~50% | pierwszy krok decyzji; granica `006CFE10` przed wykonaniem akcji |
 | M5 wynik akcji | ~12% | T12/T13 |
 | M6 przepisy | ~8% | T14 |
 | M7 stan zawodnika | ~45% | T15 |
@@ -75,9 +89,10 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 
 ## Następne zadania
 
-1. **T5** — `research/structures/match-trace-v1.md` + `tools/trace/compare_trace.py`.
-2. **T6** — `src/sim/match` (stan z migawki, `Match_Init_Report`).
-3. **T7** — `tools/run_match_slice`, 11 jednostek lub jawna granica.
+1. **T8** — po rozpoczęciu nowego meczu nagrać 11 jednostek live i porównać
+   z `build/traces/slice-v1.jsonl`; pierwsza różnica będzie na `006CFE10`.
+2. **T9** — pętla `006B98C0`: zegar, kolejki aktywnych, gałąź okresu.
+3. **T10/T11** — przejścia `006BD930` i dispatcher `007109F0` bez obejść.
 
 ## Linki
 

@@ -2,9 +2,10 @@ ODIN ?= /opt/homebrew/bin/odin
 PYTHON ?= python3
 
 PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
-           src/sim/records src/legacy/date src/legacy/match src/legacy/tactics
+           src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
-.PHONY: audit audit-all audit-known-red check annotations install-hooks
+.PHONY: audit audit-all audit-known-red check annotations install-hooks \
+        fixture state slice trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -24,3 +25,19 @@ annotations:
 install-hooks:
 	git config core.hooksPath tools/audit/hooks
 	@echo "hooks installed: tools/audit/hooks/pre-commit"
+
+fixture:
+	$(PYTHON) tools/match_fixture/extract.py --corpus build/evidence-g0/decision-follow-seed0-pass-f178.bin --case 20
+
+state:
+	$(ODIN) run tools/run_match_state -o:speed -- build/fixtures/match-snapshot-v1.bin build/random-table.bin
+
+slice:
+	mkdir -p build/traces
+	$(ODIN) run tools/run_match_slice -o:speed -- build/fixtures/match-snapshot-v1.bin build/random-table.bin build/traces/slice-v1.jsonl research/experiments/g1-slice-result.json
+
+trace-selftest:
+	$(PYTHON) tools/trace/compare_trace.py --selftest
+
+trace-compare:
+	$(PYTHON) tools/trace/compare_trace.py build/traces/slice-v1.jsonl build/traces/slice-v1.jsonl --until-first-unported
