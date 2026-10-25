@@ -2,9 +2,9 @@
 
 ## Jedno zdanie
 
-Etap 5 jest na **~30%**; **G0 jest domknięta**, a **G1 jest częściowo
-domknięta**: T5–T7 dają ślad, stan i pierwszy krok decyzji, T8 (live 1 minuta)
-jest zablokowane brakiem aktywnego meczu od kickoffu.
+Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8 `deferred`),
+a **G2 jest w toku**: port zegara pętli gotowy, następne `006BD930`.
+Dekompilator Ghidry działa po restarcie.
 
 ## G0 — warsztat (domknięta 2026-10-25)
 
@@ -12,10 +12,10 @@ jest zablokowane brakiem aktywnego meczu od kickoffu.
 |---|---|---|
 | T1. Czerwony `decision-follow case=63` | **domknięte jako `known-red`** | [raport](experiments/decision-follow-case63-failure.json); pełny korpus `ee5a…` w `build/evidence-g0/`; port daje `outgoing argc=9`, oryginał `0`; seed 0/1/COVER przechodzą |
 | T2. Runner regresji | **domknięte** | [checks.json](../tools/audit/checks.json), [run_checks.py](../tools/audit/run_checks.py), `make audit`; 21/21 core, 1 slow, 1 known-red; [raport](experiments/regression-20261025-110137.json) |
-| T3. Ghidra jako baza wiedzy | **domknięte z fallbackiem** | 50/50 nazw i tagów, [plan](ghidra-engine-annotations.json), [skrypt](../tools/ghidra/apply_annotations.py), [raport](experiments/g0-ghidra-annotations-result.json); dekompilator GUI nadal zepsuty → headless 12.2 |
+| T3. Ghidra jako baza wiedzy | **domknięte** | 50/50 nazw i tagów, [plan](ghidra-engine-annotations.json), [skrypt](../tools/ghidra/apply_annotations.py), [raport](experiments/g0-ghidra-annotations-result.json); dekompilator **działa po restarcie** ([raport](experiments/ghidra-decompiler-restart-result.json)) |
 | T4. Triage i STATUS | **domknięte** | [critical path](CRITICAL-PATH.md) (15 pozycji), [backlog](BACKLOG-STAGE5.md), ten plik |
 
-## G1 — pionowy przekrój (częściowo, 2026-10-25)
+## G1 — pionowy przekrój (zamknięta z T8 deferred, 2026-10-25)
 
 | Zadanie | Stan | Dowód |
 |---|---|---|
@@ -29,6 +29,16 @@ Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 **G1 jest zamknięta operacyjnie z jawnym zastrzeżeniem:** T8 (live 1 min)
 zostaje `deferred` do najbliższego meczu od kickoffu; nie udajemy, że został
 wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
+
+## G2 — pętla i dispatcher (w toku, 2026-10-25)
+
+- `src/sim/match/clock.odin`: statyczny port fragmentu zegara `006B9E72..006B9EF3`
+  (`+8ED2`, `+8ED0`, `+F638*11`, `+8EBB`, `006BD930`);
+- `tools/check_clock`: 6/6 przypadków, `make clock`;
+- `tools/run_match_clock`: fixture ma `sched=0`, więc pierwszy tick dochodzi
+  do `period`, drugi do `scheduled_end` — migawka nie jest normalnym zegarem;
+- kontrakt: [match-clock-port.md](functions/match-clock-port.md);
+- **następne:** `006BD930`, kolejka aktywnych, `007103E0`.
 
 ## Regresje
 
@@ -69,9 +79,10 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 
 - program: `cm0102.exe` (`/older/cm0102.exe`), 9 286 funkcji;
 - **50/328** funkcji silnika ma nazwę, tag i plate comment; 0 kolizji;
-- dekompilator MCP: **nadal zepsuty** (`Decompilation did not complete`);
-  disassembly, xrefs, nazwy i tagi działają;
-- fallback: headless Ghidra 12.2 na kopii read-only;
+- dekompilator MCP: **działa po restarcie Ghidry** (2026-10-25); sprawdzone
+  `006CFE10`, `006B98C0`, `006BD930`, `007103E0`, `007109F0`, `006CD770`;
+  disassembly, xrefs, nazwy i tagi również działają;
+- fallback headless nie jest już potrzebny do dekompilacji;
 - archiwum przed zmianami: `build/ghidra-cm-pre-g0.gar` (103 MB).
 
 ## Live

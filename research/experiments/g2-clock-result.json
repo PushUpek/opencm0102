@@ -1,0 +1,10 @@
+{
+  "format": "cm-g2-clock-v1",
+  "start": {"unit": 0, "sub": 0, "sched": 0, "flag_1a8": 0, "flag_8ebb": 0},
+  "ticks": [{"tick": 0, "unit": 1, "kind": "period", "address": "006bd930"},{"tick": 1, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 2, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 3, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 4, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 5, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 6, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 7, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 8, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 9, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 10, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"},{"tick": 11, "unit": 1, "kind": "scheduled_end", "address": "006b9eb5"}],
+  "units": 1,
+  "first_boundary_tick": 1,
+  "boundary_address": "006b9eb5",
+  "boundary_kind": "scheduled_end",
+  "note": "Clock arithmetic only. 006BD930 and 006CE460 are explicit unported boundaries; no period transition is claimed. The captured fixture has sched=0, so it stops at the first scheduled check."
+}

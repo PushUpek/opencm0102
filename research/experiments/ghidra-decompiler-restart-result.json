@@ -1,0 +1,38 @@
+{
+  "format": "cm-ghidra-decompiler-restart-v1",
+  "date": "2026-10-25",
+  "status": "decompiler_working",
+  "action": [
+    "save_all_programs: /older/cm0102.exe unchanged",
+    "killed GUI process 81630",
+    "relaunched ghidraRun cm.gpr",
+    "MCP /check_connection ok"
+  ],
+  "tests": [
+    {
+      "function": "006CFE10",
+      "result": "decompiled"
+    },
+    {
+      "function": "006B98C0",
+      "result": "decompiled"
+    },
+    {
+      "function": "006BD930",
+      "result": "decompiled"
+    },
+    {
+      "function": "007103E0",
+      "result": "decompiled"
+    },
+    {
+      "function": "007109F0",
+      "result": "decompiled"
+    },
+    {
+      "function": "006CD770",
+      "result": "decompiled"
+    }
+  ],
+  "note": "The earlier failures were a wedged decompiler process, not a language variant problem. Restart restored decompilation; disassembly, names and tags were unaffected."
+}

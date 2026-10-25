@@ -13,7 +13,7 @@ w [backlogu](BACKLOG-STAGE5.md). Każda pozycja ma zadanie T# i bramkę.
 | C2 | Stan meczu z migawki bez GUI (M2), jawny raport pól | T6 | G1 | **zrobione w wariancie migawki decyzyjnej**: [match-slice](functions/match-slice.md); brak areny przed Kick Off |
 | C3 | 11 jednostek zegara i pierwszy pionowy przebieg ze stubami | T7 | G1 | **zrobione jako jawna granica**: 1 krok decyzji + `006CFE10`; 11 jednostek wymaga C5 |
 | C4 | Live 1 minuta i pierwsze porównanie | T8 | G1 | **deferred**: [raport](experiments/g1-live-blocked.json); brak aktywnego meczu i areny przed Kick Off |
-| C5 | Pętla `006B98C0`: zegar, kolejki, gałąź okresu | T9 | G2 | 9/50 bezpośrednich callees w `src/` |
+| C5 | Pętla `006B98C0`: zegar, kolejki, gałąź okresu | T9 | G2 | **w toku**: port zegara `006B9E72..006B9EF3` + 6 testów; `006BD930` i kolejka otwarte |
 | C6 | Przejścia okresów `006BD930`: przerwa, wznowienie, koniec | T10 | G2 | [M3](STAGE-5-TODO.md#L1592); dwa zaobserwowane przejścia |
 | C7 | Dispatcher `007109F0` + selekcja `007103E0` bez „controlled suffix” | T11 | G2 | 20 callees, 59 miejsc RNG; [M4](STAGE-5-TODO.md#L1602) |
 | C8 | Wynik akcji `006CD770` — pierwsza klasa (podanie) | T12 | G3 | 19 call sites; port kończy się na `0070FC7B` **przed** skutkiem |

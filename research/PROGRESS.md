@@ -2,6 +2,20 @@
 
 Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 
+## G2 — zegar pętli meczu (T9, w toku) — 2026-10-25
+
+- Dekompilator Ghidry działa po restarcie GUI; uzyskano C dla `006B98C0`,
+  `006BD930`, `007103E0`, `007109F0` i `006CD770`.
+- `src/sim/match/clock.odin`: statyczny port `006B9E72..006B9EF3`:
+  inkrement `+8ED2`, warunek `+1A8`, budget, `+F638*11 < +8ED0`,
+  `+8EBB → 006CE460(0x3DE)`, inkrement `+8ED0`, `006BD930`.
+- `tools/check_clock`: 6/6 przypadków; `make clock`.
+  `sub=-1` → pierwszy tick `none`, 12 ticków → 11 jednostek.
+- `tools/run_match_clock` na fixture: `sched=0`, więc pierwszy tick `period`,
+  drugi `scheduled_end` (`006B9EB5`) — migawka nie jest normalnym zegarem.
+- Brak oracle dla tego fragmentu; to port statyczny, nie deklaracja zgodności.
+  Następne: `006BD930`, kolejka aktywnych, `007103E0`.
+
 ## G1 — ślad, stan i pierwszy krok decyzji — 2026-10-25
 
 - T5: `match-trace-v1` (JSONL, nagłówek + wiersze, biała lista pól)

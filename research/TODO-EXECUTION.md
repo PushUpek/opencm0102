@@ -316,7 +316,7 @@ DoD:
 ## 4. Tor C — pętla i dispatcher (G2)
 
 ### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
-**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ]
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — w toku: port zegara `006B9E72..006B9EF3` gotowy, `006BD930`/kolejka otwarte
 
 Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
 łańcucha.
