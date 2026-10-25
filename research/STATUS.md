@@ -107,6 +107,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `check_difficulty`: **9/9** (`make difficulty`).
 - **`006F55C0`** (energia/kondycja z `auxiliary_rolls` i `pow`) sportowane —
   `check_energy`: **5/5** (`make energy`).
+- **`006CFDA0`/`006C2A40`** (flaga strony i komórka siatki dla zawodnika,
+  wejście `00714D40`) sportowane — `check_selection_helpers`: **11/11**
+  (`make selection-helpers`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
