@@ -8,9 +8,10 @@ int main(int argc,char**argv){
  HANDLE p=OpenProcess(PROCESS_VM_READ|PROCESS_QUERY_INFORMATION,FALSE,pid);
  if(!p){fprintf(stderr,"OpenProcess %lu\n",GetLastError());return 2;}
  FILE*f=fopen(argv[4],"wb");if(!f){fprintf(stderr,"open out\\n");return 3;}
- unsigned char*b=malloc(1<<20);int total=0;
- while(total<n){int chunk=n-total;if(chunk>(1<<20))chunk=1<<20;SIZE_T g=0;
-  if(!ReadProcessMemory(p,(LPCVOID)(a+total),b,chunk,&g)||g==0){fprintf(stderr,"read fail at %d\\n",total);fclose(f);return 4;}
-  fwrite(b,1,g,f);total+=g;}
+ unsigned char*b=malloc(4096);int total=0,bad=0;
+ while(total<n){int chunk=n-total;if(chunk>4096)chunk=4096;SIZE_T g=0;
+  if(!ReadProcessMemory(p,(LPCVOID)(a+total),b,chunk,&g)||g==0){memset(b,0,chunk);fwrite(b,1,chunk,f);bad++;}
+  else {fwrite(b,1,g,f);} total+=chunk;}
+ if(bad)fprintf(stderr,"zero-filled pages: %d\n",bad);
  fclose(f);printf("wrote %d bytes from 0x%08lx to %s\\n",total,(unsigned long)a,argv[4]);CloseHandle(p);return 0;
 }
