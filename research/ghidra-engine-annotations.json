@@ -1,0 +1,1024 @@
+{
+  "format": "cm-ghidra-annotations-v1",
+  "program": "cm0102.exe",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "created": "2026-10-25",
+  "entries": [
+    {
+      "address": "006cfe10",
+      "old": "FUN_006cfe10",
+      "name": "cm_action_entry",
+      "files": [
+        "src/sim/geometry/action_first_risk.odin",
+        "src/sim/geometry/action_pair_risk.odin",
+        "src/sim/geometry/action_risk_loop.odin",
+        "src/sim/geometry/action_severity.odin",
+        "src/sim/geometry/action_single_event.odin",
+        "src/sim/geometry/decision_execution_severity.odin"
+      ],
+      "contract": "research/functions/action-first-risk.md",
+      "comment": "Odin port: src/sim/geometry/action_first_risk.odin, src/sim/geometry/action_pair_risk.odin, src/sim/geometry/action_risk_loop.odin, src/sim/geometry/action_severity.odin, src/sim/geometry/action_single_event.odin, src/sim/geometry/decision_execution_severity.odin.\nAlgorithm: patrz research/functions/action-first-risk.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [],
+      "applied_at": "2026-10-25T12:01:54+0100"
+    },
+    {
+      "address": "006c6a30",
+      "old": "FUN_006c6a30",
+      "name": "cm_choice_caller",
+      "files": [
+        "src/sim/geometry/choice_caller.odin",
+        "src/sim/geometry/decision_execution_carrier.odin",
+        "src/sim/geometry/neighbor_choice.odin",
+        "src/sim/geometry/position_predicates.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/choice_caller.odin, src/sim/geometry/decision_execution_carrier.odin, src/sim/geometry/neighbor_choice.odin, src/sim/geometry/position_predicates.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_choice_caller' \u2014 main part 'cm_choice_caller' is not PascalCase. Expected: CmChoiceCaller",
+        "Function name 'cm_choice_caller' \u2014 main part 'cm_choice_caller' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:54+0100"
+    },
+    {
+      "address": "00600a50",
+      "old": "FUN_00600a50",
+      "name": "cm_club_notify_dispatch",
+      "files": [
+        "src/sim/records/club_notify.odin",
+        "src/sim/records/decision_eligibility.odin",
+        "src/sim/records/external_lookup.odin"
+      ],
+      "contract": "research/functions/club-notify.md",
+      "comment": "Odin port: src/sim/records/club_notify.odin, src/sim/records/decision_eligibility.odin, src/sim/records/external_lookup.odin.\nAlgorithm: patrz research/functions/club-notify.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_club_notify_dispatch' \u2014 main part 'cm_club_notify_dispatch' is not PascalCase. Expected: CmClubNotifyDispatch",
+        "Function name 'cm_club_notify_dispatch' \u2014 main part 'cm_club_notify_dispatch' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006c38c0",
+      "old": "FUN_006c38c0",
+      "name": "cm_role_query",
+      "files": [
+        "src/sim/geometry/action_post_direction.odin",
+        "src/sim/geometry/action_post_helpers.odin",
+        "src/sim/geometry/action_post_phase_resume.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_post_direction.odin, src/sim/geometry/action_post_helpers.odin, src/sim/geometry/action_post_phase_resume.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_role_query' \u2014 main part 'cm_role_query' is not PascalCase. Expected: CmRoleQuery",
+        "Function name 'cm_role_query' \u2014 main part 'cm_role_query' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006e9820",
+      "old": "FUN_006e9820",
+      "name": "cm_action_direction",
+      "files": [
+        "src/sim/geometry/action_direction_complete.odin",
+        "src/sim/geometry/action_direction_prefix.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_direction_complete.odin, src/sim/geometry/action_direction_prefix.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_direction' \u2014 main part 'cm_action_direction' is not PascalCase. Expected: CmActionDirection",
+        "Function name 'cm_action_direction' \u2014 main part 'cm_action_direction' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006bcbd0",
+      "old": "FUN_006bcbd0",
+      "name": "cm_pressure",
+      "files": [
+        "src/sim/geometry/pressure.odin",
+        "src/sim/numeric/truncated_ratio.odin"
+      ],
+      "contract": "research/functions/pressure.md",
+      "comment": "Odin port: src/sim/geometry/pressure.odin, src/sim/numeric/truncated_ratio.odin.\nAlgorithm: patrz research/functions/pressure.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_pressure' \u2014 main part 'cm_pressure' is not PascalCase. Expected: CmPressure",
+        "Function name 'cm_pressure' \u2014 main part 'cm_pressure' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006ce110",
+      "old": "FUN_006ce110",
+      "name": "cm_keeper_lookup",
+      "files": [
+        "src/sim/geometry/keeper_lookup.odin",
+        "src/sim/geometry/role_cache_step.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/keeper_lookup.odin, src/sim/geometry/role_cache_step.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_keeper_lookup' \u2014 main part 'cm_keeper_lookup' is not PascalCase. Expected: CmKeeperLookup",
+        "Function name 'cm_keeper_lookup' \u2014 main part 'cm_keeper_lookup' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006d0980",
+      "old": "FUN_006d0980",
+      "name": "cm_action_low_event",
+      "files": [
+        "src/sim/geometry/action_low_event.odin",
+        "src/sim/geometry/action_single_selection.odin"
+      ],
+      "contract": "research/functions/action-low-event.md",
+      "comment": "Odin port: src/sim/geometry/action_low_event.odin, src/sim/geometry/action_single_selection.odin.\nAlgorithm: patrz research/functions/action-low-event.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_low_event' \u2014 main part 'cm_action_low_event' is not PascalCase. Expected: CmActionLowEvent",
+        "Function name 'cm_action_low_event' \u2014 main part 'cm_action_low_event' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006f9f90",
+      "old": "FUN_006f9f90",
+      "name": "cm_angle_gate",
+      "files": [
+        "src/sim/geometry/angle_gate.odin",
+        "src/sim/geometry/choice_caller.odin"
+      ],
+      "contract": "research/functions/angle-gate.md",
+      "comment": "Odin port: src/sim/geometry/angle_gate.odin, src/sim/geometry/choice_caller.odin.\nAlgorithm: patrz research/functions/angle-gate.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_angle_gate' \u2014 main part 'cm_angle_gate' is not PascalCase. Expected: CmAngleGate",
+        "Function name 'cm_angle_gate' \u2014 main part 'cm_angle_gate' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "0062e700",
+      "old": "FUN_0062e700",
+      "name": "cm_recovery_expiry",
+      "files": [
+        "src/sim/records/recovery_expiry.odin",
+        "src/sim/records/recovery_partition.odin"
+      ],
+      "contract": "research/functions/recovery-expiry.md",
+      "comment": "Odin port: src/sim/records/recovery_expiry.odin, src/sim/records/recovery_partition.odin.\nAlgorithm: patrz research/functions/recovery-expiry.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_recovery_expiry' \u2014 main part 'cm_recovery_expiry' is not PascalCase. Expected: CmRecoveryExpiry",
+        "Function name 'cm_recovery_expiry' \u2014 main part 'cm_recovery_expiry' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "0068d1b0",
+      "old": "FUN_0068d1b0",
+      "name": "cm_event_registry",
+      "files": [
+        "src/sim/records/event_registry.odin",
+        "src/sim/records/player_record_gate.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/event_registry.odin, src/sim/records/player_record_gate.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_event_registry' \u2014 main part 'cm_event_registry' is not PascalCase. Expected: CmEventRegistry",
+        "Function name 'cm_event_registry' \u2014 main part 'cm_event_registry' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:55+0100"
+    },
+    {
+      "address": "006c87e0",
+      "old": "FUN_006c87e0",
+      "name": "cm_action_target_none",
+      "files": [
+        "src/sim/geometry/action_target_none.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_target_none.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_target_none' \u2014 main part 'cm_action_target_none' is not PascalCase. Expected: CmActionTargetNone",
+        "Function name 'cm_action_target_none' \u2014 main part 'cm_action_target_none' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006d60b0",
+      "old": "FUN_006d60b0",
+      "name": "cm_commentary_filters",
+      "files": [
+        "src/sim/geometry/commentary_filters.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/commentary_filters.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_commentary_filters' \u2014 main part 'cm_commentary_filters' is not PascalCase. Expected: CmCommentaryFilters",
+        "Function name 'cm_commentary_filters' \u2014 main part 'cm_commentary_filters' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006d6f70",
+      "old": "FUN_006d6f70",
+      "name": "cm_commentary_queue",
+      "files": [
+        "src/sim/geometry/commentary_queue.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/commentary_queue.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_commentary_queue' \u2014 main part 'cm_commentary_queue' is not PascalCase. Expected: CmCommentaryQueue",
+        "Function name 'cm_commentary_queue' \u2014 main part 'cm_commentary_queue' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "0062c680",
+      "old": "FUN_0062c680",
+      "name": "cm_recovery_refresh",
+      "files": [
+        "src/sim/records/recovery_refresh.odin"
+      ],
+      "contract": "research/functions/recovery-refresh.md",
+      "comment": "Odin port: src/sim/records/recovery_refresh.odin.\nAlgorithm: patrz research/functions/recovery-refresh.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_recovery_refresh' \u2014 main part 'cm_recovery_refresh' is not PascalCase. Expected: CmRecoveryRefresh",
+        "Function name 'cm_recovery_refresh' \u2014 main part 'cm_recovery_refresh' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006bce80",
+      "old": "FUN_006bce80",
+      "name": "cm_neighbor_choice",
+      "files": [
+        "src/sim/geometry/neighbor_choice.odin"
+      ],
+      "contract": "research/functions/neighbor-choice.md",
+      "comment": "Odin port: src/sim/geometry/neighbor_choice.odin.\nAlgorithm: patrz research/functions/neighbor-choice.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_neighbor_choice' \u2014 main part 'cm_neighbor_choice' is not PascalCase. Expected: CmNeighborChoice",
+        "Function name 'cm_neighbor_choice' \u2014 main part 'cm_neighbor_choice' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006d1770",
+      "old": "FUN_006d1770",
+      "name": "cm_commentary_replay",
+      "files": [
+        "src/sim/geometry/commentary_replay.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/commentary_replay.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_commentary_replay' \u2014 main part 'cm_commentary_replay' is not PascalCase. Expected: CmCommentaryReplay",
+        "Function name 'cm_commentary_replay' \u2014 main part 'cm_commentary_replay' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006cbc00",
+      "old": "FUN_006cbc00",
+      "name": "cm_angle_corridor",
+      "files": [
+        "src/sim/geometry/angle_corridor.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/angle_corridor.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_angle_corridor' \u2014 main part 'cm_angle_corridor' is not PascalCase. Expected: CmAngleCorridor",
+        "Function name 'cm_angle_corridor' \u2014 main part 'cm_angle_corridor' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006cc070",
+      "old": "FUN_006cc070",
+      "name": "cm_corridor",
+      "files": [
+        "src/sim/geometry/corridor.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/corridor.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_corridor' \u2014 main part 'cm_corridor' is not PascalCase. Expected: CmCorridor",
+        "Function name 'cm_corridor' \u2014 main part 'cm_corridor' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006ea4e0",
+      "old": "FUN_006ea4e0",
+      "name": "cm_action_direction_apply",
+      "files": [
+        "src/sim/geometry/action_direction_apply.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_direction_apply.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_direction_apply' \u2014 main part 'cm_action_direction_apply' is not PascalCase. Expected: CmActionDirectionApply",
+        "Function name 'cm_action_direction_apply' \u2014 main part 'cm_action_direction_apply' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006ebd70",
+      "old": "FUN_006ebd70",
+      "name": "cm_refresh_source",
+      "files": [
+        "src/sim/penalty/refresh_source.odin"
+      ],
+      "contract": "research/functions/refresh-source.md",
+      "comment": "Odin port: src/sim/penalty/refresh_source.odin.\nAlgorithm: patrz research/functions/refresh-source.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_refresh_source' \u2014 main part 'cm_refresh_source' is not PascalCase. Expected: CmRefreshSource",
+        "Function name 'cm_refresh_source' \u2014 main part 'cm_refresh_source' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:56+0100"
+    },
+    {
+      "address": "006cb780",
+      "old": "FUN_006cb780",
+      "name": "cm_goal_predicate",
+      "files": [
+        "src/sim/geometry/goal_predicate.odin"
+      ],
+      "contract": "research/functions/goal-predicate.md",
+      "comment": "Odin port: src/sim/geometry/goal_predicate.odin.\nAlgorithm: patrz research/functions/goal-predicate.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_goal_predicate' \u2014 main part 'cm_goal_predicate' is not PascalCase. Expected: CmGoalPredicate",
+        "Function name 'cm_goal_predicate' \u2014 main part 'cm_goal_predicate' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "0062be00",
+      "old": "FUN_0062be00",
+      "name": "cm_event_registry_0062be00",
+      "files": [
+        "src/sim/records/event_registry.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/event_registry.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_event_registry_0062be00' \u2014 main part 'cm_event_registry_0062be00' is not PascalCase. Expected: CmEventRegistry0062be00",
+        "Function name 'cm_event_registry_0062be00' \u2014 main part 'cm_event_registry_0062be00' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006f44a0",
+      "old": "FUN_006f44a0",
+      "name": "cm_auxiliary_rolls",
+      "files": [
+        "src/sim/penalty/auxiliary_rolls.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/penalty/auxiliary_rolls.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_auxiliary_rolls' \u2014 main part 'cm_auxiliary_rolls' is not PascalCase. Expected: CmAuxiliaryRolls",
+        "Function name 'cm_auxiliary_rolls' \u2014 main part 'cm_auxiliary_rolls' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006ce310",
+      "old": "FUN_006ce310",
+      "name": "cm_score_context",
+      "files": [
+        "src/sim/geometry/score_context.odin"
+      ],
+      "contract": "research/functions/score-context.md",
+      "comment": "Odin port: src/sim/geometry/score_context.odin.\nAlgorithm: patrz research/functions/score-context.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_score_context' \u2014 main part 'cm_score_context' is not PascalCase. Expected: CmScoreContext",
+        "Function name 'cm_score_context' \u2014 main part 'cm_score_context' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006cb9b0",
+      "old": "FUN_006cb9b0",
+      "name": "cm_angle_gate_006cb9b0",
+      "files": [
+        "src/sim/geometry/angle_gate.odin"
+      ],
+      "contract": "research/functions/angle-gate.md",
+      "comment": "Odin port: src/sim/geometry/angle_gate.odin.\nAlgorithm: patrz research/functions/angle-gate.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_angle_gate_006cb9b0' \u2014 main part 'cm_angle_gate_006cb9b0' is not PascalCase. Expected: CmAngleGate006cb9b0",
+        "Function name 'cm_angle_gate_006cb9b0' \u2014 main part 'cm_angle_gate_006cb9b0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006f56c0",
+      "old": "FUN_006f56c0",
+      "name": "cm_action_selection_effect",
+      "files": [
+        "src/sim/numeric/action_selection_effect.odin"
+      ],
+      "contract": "research/functions/action-selection-effect.md",
+      "comment": "Odin port: src/sim/numeric/action_selection_effect.odin.\nAlgorithm: patrz research/functions/action-selection-effect.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_selection_effect' \u2014 main part 'cm_action_selection_effect' is not PascalCase. Expected: CmActionSelectionEffect",
+        "Function name 'cm_action_selection_effect' \u2014 main part 'cm_action_selection_effect' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006bd5b0",
+      "old": "FUN_006bd5b0",
+      "name": "cm_forward_guards",
+      "files": [
+        "src/sim/geometry/forward_guards.odin"
+      ],
+      "contract": "research/functions/forward-guards.md",
+      "comment": "Odin port: src/sim/geometry/forward_guards.odin.\nAlgorithm: patrz research/functions/forward-guards.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_forward_guards' \u2014 main part 'cm_forward_guards' is not PascalCase. Expected: CmForwardGuards",
+        "Function name 'cm_forward_guards' \u2014 main part 'cm_forward_guards' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006cbad0",
+      "old": "FUN_006cbad0",
+      "name": "cm_forward_guards_006cbad0",
+      "files": [
+        "src/sim/geometry/forward_guards.odin"
+      ],
+      "contract": "research/functions/forward-guards.md",
+      "comment": "Odin port: src/sim/geometry/forward_guards.odin.\nAlgorithm: patrz research/functions/forward-guards.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_forward_guards_006cbad0' \u2014 main part 'cm_forward_guards_006cbad0' is not PascalCase. Expected: CmForwardGuards006cbad0",
+        "Function name 'cm_forward_guards_006cbad0' \u2014 main part 'cm_forward_guards_006cbad0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "0068d0d0",
+      "old": "FUN_0068d0d0",
+      "name": "cm_event_registry_0068d0d0",
+      "files": [
+        "src/sim/records/event_registry.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/event_registry.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_event_registry_0068d0d0' \u2014 main part 'cm_event_registry_0068d0d0' is not PascalCase. Expected: CmEventRegistry0068d0d0",
+        "Function name 'cm_event_registry_0068d0d0' \u2014 main part 'cm_event_registry_0068d0d0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006c3010",
+      "old": "FUN_006c3010",
+      "name": "cm_nearest_candidate",
+      "files": [
+        "src/sim/geometry/nearest_candidate.odin"
+      ],
+      "contract": "research/functions/nearest-candidate.md",
+      "comment": "Odin port: src/sim/geometry/nearest_candidate.odin.\nAlgorithm: patrz research/functions/nearest-candidate.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_nearest_candidate' \u2014 main part 'cm_nearest_candidate' is not PascalCase. Expected: CmNearestCandidate",
+        "Function name 'cm_nearest_candidate' \u2014 main part 'cm_nearest_candidate' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:57+0100"
+    },
+    {
+      "address": "006cd3d0",
+      "old": "FUN_006cd3d0",
+      "name": "cm_corridor_006cd3d0",
+      "files": [
+        "src/sim/geometry/corridor.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/corridor.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_corridor_006cd3d0' \u2014 main part 'cm_corridor_006cd3d0' is not PascalCase. Expected: CmCorridor006cd3d0",
+        "Function name 'cm_corridor_006cd3d0' \u2014 main part 'cm_corridor_006cd3d0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "0062ed70",
+      "old": "FUN_0062ed70",
+      "name": "cm_recovery_refresh_0062ed70",
+      "files": [
+        "src/sim/records/recovery_refresh.odin"
+      ],
+      "contract": "research/functions/recovery-refresh.md",
+      "comment": "Odin port: src/sim/records/recovery_refresh.odin.\nAlgorithm: patrz research/functions/recovery-refresh.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_recovery_refresh_0062ed70' \u2014 main part 'cm_recovery_refresh_0062ed70' is not PascalCase. Expected: CmRecoveryRefresh0062ed70",
+        "Function name 'cm_recovery_refresh_0062ed70' \u2014 main part 'cm_recovery_refresh_0062ed70' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006c3950",
+      "old": "FUN_006c3950",
+      "name": "cm_minimum_distance",
+      "files": [
+        "src/sim/geometry/minimum_distance.odin"
+      ],
+      "contract": "research/functions/minimum-distance.md",
+      "comment": "Odin port: src/sim/geometry/minimum_distance.odin.\nAlgorithm: patrz research/functions/minimum-distance.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_minimum_distance' \u2014 main part 'cm_minimum_distance' is not PascalCase. Expected: CmMinimumDistance",
+        "Function name 'cm_minimum_distance' \u2014 main part 'cm_minimum_distance' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006cd330",
+      "old": "FUN_006cd330",
+      "name": "cm_angle_corridor_006cd330",
+      "files": [
+        "src/sim/geometry/angle_corridor.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/angle_corridor.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_angle_corridor_006cd330' \u2014 main part 'cm_angle_corridor_006cd330' is not PascalCase. Expected: CmAngleCorridor006cd330",
+        "Function name 'cm_angle_corridor_006cd330' \u2014 main part 'cm_angle_corridor_006cd330' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006c3a00",
+      "old": "FUN_006c3a00",
+      "name": "cm_spatial_preparation",
+      "files": [
+        "src/sim/geometry/spatial_preparation.odin"
+      ],
+      "contract": "research/functions/spatial-preparation.md",
+      "comment": "Odin port: src/sim/geometry/spatial_preparation.odin.\nAlgorithm: patrz research/functions/spatial-preparation.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_spatial_preparation' \u2014 main part 'cm_spatial_preparation' is not PascalCase. Expected: CmSpatialPreparation",
+        "Function name 'cm_spatial_preparation' \u2014 main part 'cm_spatial_preparation' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006d42a0",
+      "old": "FUN_006d42a0",
+      "name": "cm_decision_eligibility",
+      "files": [
+        "src/sim/records/decision_eligibility.odin"
+      ],
+      "contract": "research/functions/decision-eligibility.md",
+      "comment": "Odin port: src/sim/records/decision_eligibility.odin.\nAlgorithm: patrz research/functions/decision-eligibility.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_decision_eligibility' \u2014 main part 'cm_decision_eligibility' is not PascalCase. Expected: CmDecisionEligibility",
+        "Function name 'cm_decision_eligibility' \u2014 main part 'cm_decision_eligibility' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006f4650",
+      "old": "FUN_006f4650",
+      "name": "cm_angle_gate_006f4650",
+      "files": [
+        "src/sim/geometry/angle_gate.odin"
+      ],
+      "contract": "research/functions/angle-gate.md",
+      "comment": "Odin port: src/sim/geometry/angle_gate.odin.\nAlgorithm: patrz research/functions/angle-gate.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_angle_gate_006f4650' \u2014 main part 'cm_angle_gate_006f4650' is not PascalCase. Expected: CmAngleGate006f4650",
+        "Function name 'cm_angle_gate_006f4650' \u2014 main part 'cm_angle_gate_006f4650' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006f5b20",
+      "old": "FUN_006f5b20",
+      "name": "cm_position_predicates",
+      "files": [
+        "src/sim/geometry/position_predicates.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/position_predicates.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_position_predicates' \u2014 main part 'cm_position_predicates' is not PascalCase. Expected: CmPositionPredicates",
+        "Function name 'cm_position_predicates' \u2014 main part 'cm_position_predicates' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006bb950",
+      "old": "FUN_006bb950",
+      "name": "cm_action_side_adjust",
+      "files": [
+        "src/sim/geometry/action_side_adjust.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_side_adjust.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_side_adjust' \u2014 main part 'cm_action_side_adjust' is not PascalCase. Expected: CmActionSideAdjust",
+        "Function name 'cm_action_side_adjust' \u2014 main part 'cm_action_side_adjust' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "0062ece0",
+      "old": "FUN_0062ece0",
+      "name": "cm_recovery_refresh_0062ece0",
+      "files": [
+        "src/sim/records/recovery_refresh.odin"
+      ],
+      "contract": "research/functions/recovery-refresh.md",
+      "comment": "Odin port: src/sim/records/recovery_refresh.odin.\nAlgorithm: patrz research/functions/recovery-refresh.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_recovery_refresh_0062ece0' \u2014 main part 'cm_recovery_refresh_0062ece0' is not PascalCase. Expected: CmRecoveryRefresh0062ece0",
+        "Function name 'cm_recovery_refresh_0062ece0' \u2014 main part 'cm_recovery_refresh_0062ece0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:58+0100"
+    },
+    {
+      "address": "006cb960",
+      "old": "FUN_006cb960",
+      "name": "cm_commentary_filters_006cb960",
+      "files": [
+        "src/sim/geometry/commentary_filters.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/commentary_filters.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_commentary_filters_006cb960' \u2014 main part 'cm_commentary_filters_006cb960' is not PascalCase. Expected: CmCommentaryFilters006cb960",
+        "Function name 'cm_commentary_filters_006cb960' \u2014 main part 'cm_commentary_filters_006cb960' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "0068cfc0",
+      "old": "FUN_0068cfc0",
+      "name": "cm_event_registry_0068cfc0",
+      "files": [
+        "src/sim/records/event_registry.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/event_registry.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_event_registry_0068cfc0' \u2014 main part 'cm_event_registry_0068cfc0' is not PascalCase. Expected: CmEventRegistry0068cfc0",
+        "Function name 'cm_event_registry_0068cfc0' \u2014 main part 'cm_event_registry_0068cfc0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "006cb6c0",
+      "old": "FUN_006cb6c0",
+      "name": "cm_choice_caller_006cb6c0",
+      "files": [
+        "src/sim/geometry/choice_caller.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/choice_caller.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_choice_caller_006cb6c0' \u2014 main part 'cm_choice_caller_006cb6c0' is not PascalCase. Expected: CmChoiceCaller006cb6c0",
+        "Function name 'cm_choice_caller_006cb6c0' \u2014 main part 'cm_choice_caller_006cb6c0' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "006f09b0",
+      "old": "FUN_006f09b0",
+      "name": "cm_distance",
+      "files": [
+        "src/sim/geometry/distance.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/distance.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_distance' \u2014 main part 'cm_distance' is not PascalCase. Expected: CmDistance",
+        "Function name 'cm_distance' \u2014 main part 'cm_distance' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "0068d040",
+      "old": "FUN_0068d040",
+      "name": "cm_owned_list",
+      "files": [
+        "src/sim/records/owned_list.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/owned_list.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_owned_list' \u2014 main part 'cm_owned_list' is not PascalCase. Expected: CmOwnedList",
+        "Function name 'cm_owned_list' \u2014 main part 'cm_owned_list' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "006cfc60",
+      "old": "FUN_006cfc60",
+      "name": "cm_action_direction_prefix",
+      "files": [
+        "src/sim/geometry/action_direction_prefix.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_direction_prefix.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_direction_prefix' \u2014 main part 'cm_action_direction_prefix' is not PascalCase. Expected: CmActionDirectionPrefix",
+        "Function name 'cm_action_direction_prefix' \u2014 main part 'cm_action_direction_prefix' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "006cb650",
+      "old": "FUN_006cb650",
+      "name": "cm_action_post_helpers",
+      "files": [
+        "src/sim/geometry/action_post_helpers.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/geometry/action_post_helpers.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_action_post_helpers' \u2014 main part 'cm_action_post_helpers' is not PascalCase. Expected: CmActionPostHelpers",
+        "Function name 'cm_action_post_helpers' \u2014 main part 'cm_action_post_helpers' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "006e1cd0",
+      "old": "FUN_006e1cd0",
+      "name": "cm_record_lookup",
+      "files": [
+        "src/sim/geometry/record_lookup.odin"
+      ],
+      "contract": "research/functions/record-lookup.md",
+      "comment": "Odin port: src/sim/geometry/record_lookup.odin.\nAlgorithm: patrz research/functions/record-lookup.md.\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_record_lookup' \u2014 main part 'cm_record_lookup' is not PascalCase. Expected: CmRecordLookup",
+        "Function name 'cm_record_lookup' \u2014 main part 'cm_record_lookup' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    },
+    {
+      "address": "0062ec00",
+      "old": "FUN_0062ec00",
+      "name": "cm_injury_class",
+      "files": [
+        "src/sim/records/injury_class.odin"
+      ],
+      "contract": "research/functions/ (brak dedykowanego kontraktu)",
+      "comment": "Odin port: src/sim/records/injury_class.odin.\nAlgorithm: patrz research/functions/ (brak dedykowanego kontraktu).\nParameters: patrz kontrakt portu.\nReturns: patrz kontrakt portu.\nAudit: 2026-10-25, G0/T3.",
+      "tags": [
+        "ported",
+        "stage5"
+      ],
+      "status": "success",
+      "warnings": [
+        "Function name 'cm_injury_class' \u2014 main part 'cm_injury_class' is not PascalCase. Expected: CmInjuryClass",
+        "Function name 'cm_injury_class' \u2014 main part 'cm_injury_class' contains underscores. Use PascalCase after the module prefix."
+      ],
+      "applied_at": "2026-10-25T12:01:59+0100"
+    }
+  ]
+}

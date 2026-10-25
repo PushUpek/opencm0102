@@ -1,0 +1,90 @@
+{
+  "format": "cm-decision-follow-case63-v1",
+  "status": "known_red",
+  "date": "2026-10-25",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "case": 63,
+  "corpus": {
+    "path": "build/evidence-g0/decision-follow-original-1020.bin",
+    "size": 489108256,
+    "sha256": "ee5a7e9b158cb3e8e1295d34003985b1d9cdf3d44851a1179b12c493e43d0f63"
+  },
+  "checker": {
+    "path": "build/evidence-g0/check-decision-follow-1020",
+    "sha256": "1e42458ec80e86f1ed6a3dfbfc4f14bb74d9975aab4436ab1da25c5eb3309efb"
+  },
+  "expected": {
+    "outgoing_argc": 0,
+    "post_argc": 0,
+    "called": true,
+    "boundary": 0,
+    "source198_stored": true
+  },
+  "actual": {
+    "outgoing_argc": 9,
+    "post_argc": 0,
+    "called": true,
+    "boundary": 0,
+    "source198_stored": true,
+    "helpers_outgoing_argc": 9
+  },
+  "first_failure": "decision-execution-commentary mismatch case=63 outgoing argc",
+  "reproduction": {
+    "command": "build/evidence-g0/check-decision-follow-1020 build/evidence-g0/decision-follow-original-1020.bin build/random-table.bin execute",
+    "exit_code": 3
+  },
+  "attempts": [
+    {
+      "parameters": "seed=0 (default)",
+      "corpus_sha256": "f1781702e6eca4a86c56eeac2b28b9e6536b034c7cdccd1b8ad629bbf8b36b0e",
+      "result": "pass",
+      "cases": 422,
+      "mismatches": 0,
+      "RNG": 41856
+    },
+    {
+      "parameters": "seed=1",
+      "corpus_sha256": "f1781702e6eca4a86c56eeac2b28b9e6536b034c7cdccd1b8ad629bbf8b36b0e",
+      "result": "pass",
+      "cases": 422,
+      "mismatches": 0,
+      "RNG": 41856
+    },
+    {
+      "parameters": "CM_FOLLOW_COVER=1, seed=0",
+      "corpus_sha256": "36a5f11ce32c93b6237bd04819a7567ddfad04522c3f3e631233b4d703c80d36",
+      "result": "pass",
+      "cases": 422,
+      "mismatches": 0,
+      "RNG": 31017
+    },
+    {
+      "parameters": "unknown (preserved 2026-10-25 10:20 corpus)",
+      "corpus_sha256": "ee5a7e9b158cb3e8e1295d34003985b1d9cdf3d44851a1179b12c493e43d0f63",
+      "result": "fail",
+      "cases": 422,
+      "mismatch_case": 63
+    }
+  ],
+  "diagnosis": {
+    "location": "src/sim/geometry/action_post_direction.odin:102 (0x70ef39, 9 outgoing args) and src/sim/geometry/decision_execution_follow.odin:27-28",
+    "observation": "The port takes the 9-argument route at 0x70ef39 and keeps helpers.outgoing_argc=9. The preserved original case expects no outgoing call (dx=0) although post_stage.called=true, boundary=0 and source198_stored=true. The follow stage only clears outgoing_argc when apply or carrier was called, so the stale 9 survives.",
+    "hypothesis": "The preserved input reaches a route that the current follow adapter does not model (likely the unresolved 006CD770 outcome path); the port chooses 0x70ef39 where the original does not. This is a real semantic divergence on that input class, not a build or fixture-format error.",
+    "not_a_regression": "Current seed=0, seed=1 and COVER corpora pass with 0 mismatches; the failure is reproducible only on the preserved corpus."
+  },
+  "impact": {
+    "current_core": "none: the failing corpus is not part of the regenerated seed-0 suite",
+    "known_red": "must not be silently skipped; T12/T13 must use it as a regression when 006CD770 is ported"
+  },
+  "next_steps": [
+    "Port/analyse 006CD770 and the route that decides between no outgoing call and 0x70ef39.",
+    "Add case 63 as a permanent known-red entry in tools/audit/checks.json (done).",
+    "Re-run after T12: the test should become green or get a documented new expectation."
+  ],
+  "artifacts": {
+    "backup_dir": "build/evidence-g0",
+    "backup_manifest": "build/evidence-g0/SHA256SUMS",
+    "instrumented_checker": "build/check63-src",
+    "old_report": "build/evidence-g0/decision-follow-dispatcher-result.json"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "format": "cm-ghidra-annotations-result-v1",
+  "date": "2026-10-25",
+  "status": "applied",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "plan": "research/ghidra-engine-annotations.json",
+  "plan_sha256": "c5dba5635547714eb82c02b5c2189476ce60ef854673abb95178c3b2245766d3",
+  "archive": "build/ghidra-cm-pre-g0.gar",
+  "archive_bytes": 107705953,
+  "counts": {
+    "entries": 50,
+    "renamed": 50,
+    "failed": 0,
+    "named_engine": 50,
+    "tags": 50,
+    "contract_links": 23
+  },
+  "decompiler": {
+    "state": "broken_in_gui",
+    "tested": [
+      "006CFE10",
+      "00401000",
+      "0054DB50",
+      "009469FA",
+      "entry",
+      "00717470"
+    ],
+    "error": "Decompilation did not complete",
+    "attempts": [
+      "killed decompile child pid 81731",
+      "saved, closed and reopened /older/cm0102.exe"
+    ],
+    "fallback": "headless Ghidra 12.2 on read-only /tmp copy via tools/ghidra/CMReadDecompile.java",
+    "disassembly": "working"
+  },
+  "warnings_note": "Plugin naming policy expects PascalCase; project convention cm_* kept. Plate-comment style warnings recorded per entry.",
+  "names": [
+    {
+      "address": "006cfe10",
+      "name": "cm_action_entry"
+    },
+    {
+      "address": "006c6a30",
+      "name": "cm_choice_caller"
+    },
+    {
+      "address": "00600a50",
+      "name": "cm_club_notify_dispatch"
+    },
+    {
+      "address": "006c38c0",
+      "name": "cm_role_query"
+    },
+    {
+      "address": "006e9820",
+      "name": "cm_action_direction"
+    },
+    {
+      "address": "006bcbd0",
+      "name": "cm_pressure"
+    },
+    {
+      "address": "006ce110",
+      "name": "cm_keeper_lookup"
+    },
+    {
+      "address": "006d0980",
+      "name": "cm_action_low_event"
+    },
+    {
+      "address": "006f9f90",
+      "name": "cm_angle_gate"
+    },
+    {
+      "address": "0062e700",
+      "name": "cm_recovery_expiry"
+    },
+    {
+      "address": "0068d1b0",
+      "name": "cm_event_registry"
+    },
+    {
+      "address": "006c87e0",
+      "name": "cm_action_target_none"
+    },
+    {
+      "address": "006d60b0",
+      "name": "cm_commentary_filters"
+    },
+    {
+      "address": "006d6f70",
+      "name": "cm_commentary_queue"
+    },
+    {
+      "address": "0062c680",
+      "name": "cm_recovery_refresh"
+    },
+    {
+      "address": "006bce80",
+      "name": "cm_neighbor_choice"
+    },
+    {
+      "address": "006d1770",
+      "name": "cm_commentary_replay"
+    },
+    {
+      "address": "006cbc00",
+      "name": "cm_angle_corridor"
+    },
+    {
+      "address": "006cc070",
+      "name": "cm_corridor"
+    },
+    {
+      "address": "006ea4e0",
+      "name": "cm_action_direction_apply"
+    },
+    {
+      "address": "006ebd70",
+      "name": "cm_refresh_source"
+    },
+    {
+      "address": "006cb780",
+      "name": "cm_goal_predicate"
+    },
+    {
+      "address": "0062be00",
+      "name": "cm_event_registry_0062be00"
+    },
+    {
+      "address": "006f44a0",
+      "name": "cm_auxiliary_rolls"
+    },
+    {
+      "address": "006ce310",
+      "name": "cm_score_context"
+    },
+    {
+      "address": "006cb9b0",
+      "name": "cm_angle_gate_006cb9b0"
+    },
+    {
+      "address": "006f56c0",
+      "name": "cm_action_selection_effect"
+    },
+    {
+      "address": "006bd5b0",
+      "name": "cm_forward_guards"
+    },
+    {
+      "address": "006cbad0",
+      "name": "cm_forward_guards_006cbad0"
+    },
+    {
+      "address": "0068d0d0",
+      "name": "cm_event_registry_0068d0d0"
+    },
+    {
+      "address": "006c3010",
+      "name": "cm_nearest_candidate"
+    },
+    {
+      "address": "006cd3d0",
+      "name": "cm_corridor_006cd3d0"
+    },
+    {
+      "address": "0062ed70",
+      "name": "cm_recovery_refresh_0062ed70"
+    },
+    {
+      "address": "006c3950",
+      "name": "cm_minimum_distance"
+    },
+    {
+      "address": "006cd330",
+      "name": "cm_angle_corridor_006cd330"
+    },
+    {
+      "address": "006c3a00",
+      "name": "cm_spatial_preparation"
+    },
+    {
+      "address": "006d42a0",
+      "name": "cm_decision_eligibility"
+    },
+    {
+      "address": "006f4650",
+      "name": "cm_angle_gate_006f4650"
+    },
+    {
+      "address": "006f5b20",
+      "name": "cm_position_predicates"
+    },
+    {
+      "address": "006bb950",
+      "name": "cm_action_side_adjust"
+    },
+    {
+      "address": "0062ece0",
+      "name": "cm_recovery_refresh_0062ece0"
+    },
+    {
+      "address": "006cb960",
+      "name": "cm_commentary_filters_006cb960"
+    },
+    {
+      "address": "0068cfc0",
+      "name": "cm_event_registry_0068cfc0"
+    },
+    {
+      "address": "006cb6c0",
+      "name": "cm_choice_caller_006cb6c0"
+    },
+    {
+      "address": "006f09b0",
+      "name": "cm_distance"
+    },
+    {
+      "address": "0068d040",
+      "name": "cm_owned_list"
+    },
+    {
+      "address": "006cfc60",
+      "name": "cm_action_direction_prefix"
+    },
+    {
+      "address": "006cb650",
+      "name": "cm_action_post_helpers"
+    },
+    {
+      "address": "006e1cd0",
+      "name": "cm_record_lookup"
+    },
+    {
+      "address": "0062ec00",
+      "name": "cm_injury_class"
+    }
+  ]
+}

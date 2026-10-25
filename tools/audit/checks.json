@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "checks": [
+    {
+      "id": "action_event",
+      "checker": "tools/check_action_event",
+      "corpus": "build/action-event-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=24576 .*mismatches=0",
+      "report": "research/experiments/action-event-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_event_registered",
+      "checker": "tools/check_action_event_registered",
+      "corpus": "build/action-event-registered-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-event-registered-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_direction",
+      "checker": "tools/check_action_direction",
+      "corpus": "build/action-direction-original.bin",
+      "args": [],
+      "expect": "cases=196608 mismatches=0",
+      "report": "research/experiments/action-direction-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_direction_apply",
+      "checker": "tools/check_action_direction_apply",
+      "corpus": "build/action-direction-apply-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-direction-apply-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_direction_complete",
+      "checker": "tools/check_action_direction_complete",
+      "corpus": "build/action-direction-complete-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-direction-complete-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_carrier_angle",
+      "checker": "tools/check_action_carrier_angle",
+      "corpus": "build/action-carrier-angle-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-carrier-angle-retry-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_target_final",
+      "checker": "tools/check_action_target_final",
+      "corpus": "build/action-target-final-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-target-final-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_target_gate",
+      "checker": "tools/check_action_target_gate",
+      "corpus": "build/action-target-gate-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-target-gate-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "action_target_tail",
+      "checker": "tools/check_action_target_tail",
+      "corpus": "build/action-target-tail-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/action-target-tail-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "choice_caller",
+      "checker": "tools/check_choice_caller",
+      "corpus": "build/choice-caller-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/choice-caller-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "commentary_actor",
+      "checker": "tools/check_commentary_actor",
+      "corpus": "build/commentary-actor-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=12288 .*mismatches=0",
+      "report": "research/experiments/commentary-actor-retry-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "commentary_sequence",
+      "checker": "tools/check_commentary_sequence",
+      "corpus": "build/commentary-sequence-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=1536 .*mismatches=0",
+      "report": "research/experiments/commentary-sequence-retry-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "decision_step",
+      "checker": "tools/check_decision_step",
+      "corpus": "build/decision-step-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/decision-step-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "decision_execution_post_helpers",
+      "checker": "tools/check_decision_execution_post_helpers",
+      "corpus": "build/decision-execution-post-helpers-original.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/decision-execution-post-helpers-result.json",
+      "profile": "slow",
+      "reason": "Build z ~26k linii przekracza 5 min; profil slow, nie blokuje core."
+    },
+    {
+      "id": "refresh_caller",
+      "checker": "tools/check_refresh_caller",
+      "corpus": "build/refresh-caller.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "98304",
+      "report": "research/experiments/refresh-caller-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "penalty",
+      "checker": "tools/check_penalty",
+      "corpus": "build/penalty-oracle.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/penalty-full-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "pitch_distance",
+      "checker": "tools/check_pitch_distance",
+      "corpus": "build/pitch-distance-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/pitch-distance-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "minimum_distance",
+      "checker": "tools/check_minimum_distance",
+      "corpus": "build/minimum-distance-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/minimum-distance-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "nearest_candidate",
+      "checker": "tools/check_nearest_candidate",
+      "corpus": "build/nearest-candidate-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/nearest-candidate-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "recovery_partition",
+      "checker": "tools/check_recovery_partition",
+      "corpus": "build/recovery-partition-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/recovery-partition-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "injury_history",
+      "checker": "tools/check_injury_history",
+      "corpus": "build/injury-history-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/injury-history-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "notify_reaction_full",
+      "checker": "tools/check_notify_reaction_full",
+      "corpus": "build/notify-reaction-full-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "report": "research/experiments/notify-reaction-full-result.json",
+      "profile": "core"
+    },
+    {
+      "id": "decision_follow_case63",
+      "checker": "build/evidence-g0/check-decision-follow-1020",
+      "binary": true,
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "mismatches=0",
+      "report": "research/experiments/decision-follow-case63-failure.json",
+      "profile": "known-red",
+      "known_red": true,
+      "reason": "Zachowany korpus ee5a7e9b; port daje outgoing argc 9 zamiast 0. Bie\u017c\u0105ce seed 0/1/COVER przechodz\u0105; dok\u0142adne parametry generacji korpusu nieodtworzone."
+    }
+  ]
+}

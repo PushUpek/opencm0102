@@ -1,0 +1,563 @@
+# TODO wykonawcze — od klocków do pierwszego meczu
+
+Data: 2026-10-25. Podstawa: commit `b777771` + stan drzewa roboczego.
+Powiązane: [audyt](AUDIT-2026-10-25.md), [bramki etapu 5](STAGE-5-TODO.md#L1559),
+[plan](PLAN.md).
+
+Ten dokument **nie zastępuje** `STAGE-5-TODO.md` (96 otwartych pozycji).
+Jest listą 17 zadań, które prowadzą do M10 w kolejności zależności.
+Reszta otwartych pozycji trafia do backlogu i **nie jest robiona** przed
+bramką G3 — chyba że konkretna bramka jest przez nią zablokowana.
+
+Zasada nadrzędna: **każde zadanie kończy się artefaktem, nie kolejnym
+raportem z 100 tys. przypadków.** Artefakt = kod + ślad + raport + wpis
+w `STATUS.md`.
+
+**Jeśli masz jedną sesję:** zrób T1. **Jeśli masz tydzień:** T1–T3 i pierwsze
+11 jednostek z T7. **Jeśli masz miesiąc:** domknij G0 i G1 — dopiero wtedy
+wiadomo, ile realnie kosztuje reszta.
+
+### Skrót — 17 zadań
+
+| # | Zadanie | Brama | Rozmiar | Zależy |
+|---|---|---|---|---|
+| T1 | Czerwony `decision-follow case=63` | G0 | M | — |
+| T2 | Runner regresji i manifest | G0 | M | T1 |
+| T3 | Ghidra: dekompilator + nazwy | G0 | M | — |
+| T4 | Triage zakresu i `STATUS.md` | G0 | S | — |
+| T5 | Ślad `match-trace-v1` + comparator | G1 | M | T4 |
+| T6 | Minimalny stan meczu bez GUI | G1 | L | T5 |
+| T7 | Szkielet pętli i 11 jednostek | G1 | M | T6 |
+| T8 | Live 1 minuta i porównanie | G1 | M | T7 |
+| T9 | Pętla `006B98C0` (5 min) | G2 | L | T7/T8 |
+| T10 | Okresy `006BD930` | G2 | M | T9 |
+| T11 | Dispatcher `007109F0` + selekcja | G2 | L | T9 |
+| T12 | `006CD770` + pierwsza klasa wyniku | G3 | L | T11 |
+| T13 | Posiadanie, kolejka, 5 min ciągłe | G3 | M/L | T12 |
+| T14 | Wznowienia i przepisy (M6) | G4 | L | T13 |
+| T15 | Stan zawodnika w pętli (M7) | G4 | M/L | T13 |
+| T16 | Koniec meczu (M8), 990 jednostek | G4 | M | T14/T15 |
+| T17 | Dwa pełne mecze (M10) | G5 | L | T16 |
+
+---
+
+## 0. Zasady prowadzenia
+
+1. **Jedno zadanie w toku.** Następne zaczyna się po spełnieniu DoD
+   poprzedniego, chyba że jest jawnie oznaczone jako równoległe (tor A).
+2. **Nieudany przebieg też jest artefaktem.** Każdy czerwony test zapisuje
+   seed, hash korpusu, pierwszy różniący się wiersz i komendę odtworzenia.
+   Brak raportu z porażki jest błędem procesu, nie „brakiem wyniku”.
+3. **Stub nie kłamie.** Nieportowana gałąź zwraca `Unported{address}`,
+   zatrzymuje ślad i trafia do raportu. Nie wolno jej kontynuować
+   wymyślonym wynikiem ani zerem.
+4. **Scenariusz rządzi zakresem.** Portujemy to, co osiąga scenariusz
+   referencyjny, nie cały graf „na zapas”. Każda pominięta gałąź jest
+   jawnie wypisana.
+5. **Procent tylko przy bramkach.** Nie podnosimy oceny etapu po commicie
+   ani po korpusie helpera; przeliczamy ją po przejściu bramki G1–G5.
+
+### Decyzje do potwierdzenia przez właściciela projektu
+
+| # | Decyzja | Rekomendacja |
+|---|---|---|
+| D1 | Czy dopuszczamy pionowy przekrój ze stubami? | **Tak**, pod zasadą 3. Bez tego nie zmierzymy kosztu integracji. |
+| D2 | Czy zamrażamy zakres poboczny do G3? | **Tak**: pule 419840, lokalizacja/GUI, active81 live, rzadkie aliasy. |
+| D3 | Czy Ghidra ma być źródłem prawdy? | **Tak**: nazwy, komentarze i tagi dla portowanych funkcji, eksport w repo. |
+| D4 | Czy live jest główną walidacją? | **Nie**: live = okresowa kontrola (1 min), główna walidacja = oracle + ślad. |
+
+### Wspólna definicja ukończenia (DoD) każdego zadania
+
+- [ ] kod w `src/sim/match` (lub wskazanym pakiecie), bez raylib i bez GUI;
+- [ ] `odin check` wszystkich pakietów zielony;
+- [ ] nowy checker/oracle albo rozszerzenie istniejącego — z liczbą przypadków,
+      RNG i jawną listą niepokrytych gałęzi;
+- [ ] raport w `research/experiments/` (także dla przebiegu nieudanego);
+- [ ] wpis w `research/STATUS.md` (zakres, wynik, następny krok);
+- [ ] brak nowych zależności pobocznych (pule, GUI, lokalizacja).
+
+### Rozmiary
+
+`S` = 1 sesja (~2–3 h), `M` = 2–4 sesje, `L` = 1–2 tygodnie.
+To **rozmiar względny**, nie deklaracja terminu.
+
+---
+
+## 1. Bramki i kolejność
+
+| Brama | Zadania | Warunek przejścia | KPI po bramce |
+|---|---|---|---|
+| **G0** — warsztat | T1–T4 | **domknięta 2026-10-25** | 21/21 core; 50/50 nazw; 1 known-red; runner + hook |
+| **G1** — 1 minuta | T5–T8 | ślad v1 + stan z migawki + 11 jednostek lub jawna granica + live 1 min | 11 jednostek; 1 porównanie live |
+| **G2** — 5 minut | T9–T11 | pętla, okresy i dispatcher bez stubów sterowania | 55 jednostek; 0 „controlled suffix” |
+| **G3** — wynik akcji | T12–T13 | jedna klasa akcji end-to-end, posiadanie, następna akcja | ≥20 akcji; pierwsza rozbieżność wyjaśniona |
+| **G4** — pełny mecz | T14–T16 | wznowienia, przepisy, stan zawodników, koniec meczu | 990 jednostek; wynik i statystyki |
+| **G5** — M10 | T17 | dwa pełne mecze, dwa ślady, wyjaśnione rozbieżności | 2×990 jednostek |
+
+Równoległe tory: **A (T1–T4)** może iść przed/podczas **B (T5–T8)**.
+Od T9 tor jest serialny. T3 i T4 nie blokują T5.
+
+---
+
+## 2. Tor A — warsztat (G0)
+
+### T1. Czerwony `decision-follow case=63` i porządek w drzewie
+**Brama:** G0 · **Zależy:** — · **Rozmiar:** M · **Stan:** [x] — domknięte jako `known-red`
+
+Po co: obecny stan nie odtwarza ostatniego raportu; nie wiadomo, czy to
+regresja portu, czy dryf fixture. Bez tego każda dalsza zmiana jest
+nieufna.
+
+Kroki:
+- [x] Zapisać stan: `git status --porcelain=v1 > build/git-status-2026-10-25.txt`;
+      sklasyfikować 5 zmodyfikowanych i 47 nieśledzonych plików.
+- [x] Odtworzyć przebieg: seed 0 i seed 1 dają `f1781702…`/0 różnic;
+      `CM_FOLLOW_COVER=1` daje `36a5f11c…`/0 różnic. Zachowany korpus
+      `ee5a7e9b…` nie odtwarza się z bieżącego runnera.
+- [x] Zachować pełny korpus (466 MB) + checker + instrumentowany wariant
+      w `build/evidence-g0/`; redukcja do 64 wierszy nie była potrzebna do
+      diagnozy (case 63 odtwarza się deterministycznie).
+- [x] Zbadać przyczynę: 006CFE10→…→`action_post_direction:102` ustawia
+      `outgoing_argc=9` dla `0x70ef39`, a `decision_execution_follow` nie
+      czyści go, gdy apply/carrier nie zostały wywołane. Oryginał oczekuje 0.
+      To realna rozbieżność na zachowanym wejściu, nie błąd formatu.
+- [x] Zdecydować: `known-red` (bez fałszywej poprawki). Raport:
+      `research/experiments/decision-follow-case63-failure.json`; wpis
+      w `tools/audit/checks.json` z `known_red: true`.
+- [x] Pociąć zmianę na logiczne commity (G0/tooling, raport, dokumentacja).
+
+DoD:
+- [x] `case=63` jawnie `known-red` z zachowanym repro;
+- [x] raport istnieje także dla przebiegu nieudanego;
+- [x] `git status` po commitach bez nieopisanych plików;
+- [x] hash EXE `0c78e7da…` i zapisu `f24ab61a…` bez zmian.
+
+### T2. Runner regresji, manifest i pre-commit
+**Brama:** G0 · **Zależy:** T1 (miękko) · **Rozmiar:** M · **Stan:** [x] — 21 core + 1 slow + 1 known-red
+
+Po co: 327 checkerów nie ma jednego uruchomienia; regresje są niewidoczne,
+a raporty powstają tylko po sukcesie.
+
+Kroki:
+- [x] `tools/audit/checks.json`: 21 pozycji „core” + 1 „slow” + 1 „known-red”;
+      `id`, checker, korpus, tabela, oczekiwany wzorzec, raport, `known_red`.
+- [x] `tools/audit/run_checks.py`: przebudowa z `tools/check_*`, timeout,
+      stdout/stderr, raport `regression-<data>.json`, exit≠0 przy
+      nieoczekiwanym. `decision_execution_post_helpers` dostał brakujący
+      `fixture.odin`; jego build >5 min → profil `slow`.
+- [x] Tryby `--profile core|slow|known-red|all`, `--list`, `--only <id>`,
+      `--no-build`, `--hash`; brak automatycznego „poprawiania” oczekiwań.
+- [x] `make audit`, `make check`, `make install-hooks`; hook
+      `tools/audit/hooks/pre-commit`: `odin check` + core.
+- [x] Test odporności: podmieniony bajt w `pitch-distance` →
+      `geometry mismatch mode=2 x=8 y=11 tx=6 ty=11`, exit 3.
+
+DoD:
+- [x] jedna komenda daje deterministyczny wynik;
+- [x] 21/21 core zielone; `known-red` osobno z linkiem;
+- [x] raport zawiera per-check status, czas, hash korpusu i komendę;
+- [x] podmieniony korpus jest wykryty jako różnica.
+
+### T3. Ghidra jako baza wiedzy, nie tylko disassembler
+**Brama:** G0 · **Zależy:** — · **Rozmiar:** M · **Stan:** [x] — 50/50 nazw, fallback headless
+
+Po co: 9 286 funkcji, **0 nazwanych funkcji silnika**, 0 tagów; cała wiedza
+jest w 175 Markdownach. Dekompilator MCP był zawieszony; fallback opisany
+w [tools/ghidra/README.md](../tools/ghidra/README.md).
+
+Kroki:
+- [x] Spróbować naprawić dekompilator: kill procesu `decompile`, zapis,
+      close/open programu — **bez efektu**. Standardem jest headless 12.2
+      read-only; MCP służy do disassembly, nazw, tagów i xrefs.
+- [x] Archiwum projektu: `build/ghidra-cm-pre-g0.gar` (103 MB); obecne
+      annotacje w `research/ghidra_*.json` zachowane.
+- [x] Konwencja `cm_<obszar>_<rola>`; przy adresach współdzielonych przez
+      kilka plików nazwa ma sufiks adresu. Tagi `ported`, `stage5`.
+- [x] 50/50 funkcji z `src/` ma nazwę i plate comment; 0 kolizji;
+      50/50 ma tagi; 23 z 50 mają link do dedykowanego kontraktu.
+- [x] `tools/ghidra/apply_annotations.py` + plan
+      `research/ghidra-engine-annotations.json`; wynik
+      `research/experiments/g0-ghidra-annotations-result.json`.
+- [x] `find_functions?name_pattern=cm_` → 50 funkcji.
+
+DoD:
+- [x] 50 funkcji silnika ma nazwę i tag; 0 kolizji;
+- [x] dekompilacja GUI nie działa, ale fallback headless jest opisany i użyty;
+- [x] annotacje są w repo i odtwarzalne skryptem;
+- [x] gra i oryginalny EXE nietknięte (hash `0c78e7da…`).
+
+### T4. Triage zakresu i `STATUS.md`
+**Brama:** G0 · **Zależy:** — · **Rozmiar:** S · **Stan:** [x]
+
+Po co: 96 otwartych pozycji miesza critical path z pobocznymi; brak jednej
+strony stanu.
+
+Kroki:
+- [x] `research/CRITICAL-PATH.md` (15 pozycji C0–C15) i
+      `research/BACKLOG-STAGE5.md` (grupy B1–B6, zasada powrotu).
+- [x] `research/STATUS.md`: bramki, regresje, pokrycie, Ghidra, live,
+      znana czerwień, następne zadania.
+- [x] W nagłówku `STAGE-5-TODO.md` link do tego TODO i do `STATUS.md`.
+- [x] Backlog zamrożony: data 2026-10-25, warunek odmrożenia G3.
+
+DoD:
+- [x] critical path na jednej stronie, każda pozycja ma zadanie T#;
+- [x] backlog ma jawne kryterium powrotu;
+- [x] `STATUS.md` aktualizowany ręcznie w 5 min (na razie).
+
+---
+
+## 3. Tor B — pionowy przekrój (G1)
+
+### T5. Format śladu v1 i comparator pierwszej różnicy
+**Brama:** G1 · **Zależy:** T4 · **Rozmiar:** M · **Stan:** [ ]
+
+Po co: bez wspólnego formatu każde porównanie jest ad-hoc; M1 i M10
+wymagają tego samego mechanizmu.
+
+Kroki:
+- [ ] `research/structures/match-trace-v1.md`: nagłówek
+      (`format`, `exe_sha256`, `scenario_sha256`, `seed`, `initial_rng`,
+      `start_clock`) i wiersze JSONL:
+      `seq, clock_unit, minute, period, kind, actor, action, event_code,
+      rng_before, rng_after, state_delta, unported`.
+- [ ] Biała lista pól `state_delta` **wyłącznie z istniejących kontraktów**
+      (zegar `+8ED0/+8ED2/+8ED4`, wynik, posiadanie `+F582`, pozycje
+      `+102/+103`, ogon kolejki); brak zgadywanych pól.
+- [ ] `tools/trace/compare_trace.py`: pierwsza różnica
+      `(seq, clock_unit, kind, field)`, tryby `--strict` i
+      `--until-first-unported`, kody 0/2/3.
+- [ ] Self-test: dwie identyczne ślady = 0; mutacje zegara, wyniku,
+      posiadania, RNG, kolejności zdarzeń i flagi `unported` wykryte
+      dokładnie w zmienionym wierszu.
+
+DoD:
+- [ ] dokument ma przykład nagłówka i 3 wierszy;
+- [ ] comparator wykrywa 6/6 klas mutacji;
+- [ ] ślad jest czytelny bez Ghidry (nazwy pól z kontraktów).
+
+### T6. Minimalny stan meczu bez GUI (M2)
+**Brama:** G1 · **Zależy:** T5 (miękko) · **Rozmiar:** L · **Stan:** [ ]
+
+Po co: są adaptery i migawki, ale nie ma programu, który z tych samych
+wejść tworzy stan meczu.
+
+Kroki:
+- [ ] Nowy pakiet `src/sim/match`: `state.odin`, `scenario.odin`,
+      `digest.odin`; zero raylib.
+- [ ] Adapter z zapisanej migawki przed Kick Off (istniejące
+      `Choice_Caller_Input`, rekordy zewnętrzne, taktyki, pogoda, pitch).
+      Jawnie oznaczyć: to **adapter migawki**, nie port tworzenia meczu.
+- [ ] `Match_Init_Report`: pola odczytane, brakujące, nieznane.
+      Brak pola = błąd, nie zero.
+- [ ] `tests/fixtures/pre-kickoff-v1.json` (manifest: hash, scenariusz,
+      drużyny, taktyki, pogoda) + generator. Jeśli fixture zawiera dane gry,
+      trzymać binarium poza git, w repo tylko manifest i generator.
+- [ ] `tools/run_match_state`: wypisuje digest; dwa uruchomienia identyczne.
+
+DoD:
+- [ ] stan powstaje z fixture bez GUI;
+- [ ] digest stabilny między uruchomieniami;
+- [ ] raport pokrycia pól: `read / missing / unsupported`;
+- [ ] `odin check` zielony, brak nowych zależności.
+
+### T7. Szkielet pętli i 11 jednostek (1 minuta)
+**Brama:** G1 · **Zależy:** T6 · **Rozmiar:** M · **Stan:** [ ]
+
+Po co: pierwszy przebieg, który łączy stan → pętlę → decyzję → akcję.
+Ma się zatrzymać na pierwszej nieportowanej gałęzi, nie ją udawać.
+
+Kroki:
+- [ ] `src/sim/match/loop.odin`: `Step_Result{Advanced, Unported{addr}, Ended}`;
+      budżet jednostek, licznik zdarzeń, hook na ślad.
+- [ ] Podłączyć istniejące porty w miejscach, gdzie już są:
+      `decision_step`, `decision_choice_followup`, `action_prefix`,
+      `decision_execution_*`; reszta = `Unported`.
+- [ ] `tools/run_match_slice --fixture ... --units 11 --trace out.jsonl`.
+- [ ] Ślad: 11 jednostek zegara **albo** stop na pierwszej granicy; każda
+      granica z adresem i stosem wywołań.
+- [ ] Raport `experiments/slice-1min-result.json`: jednostki, zdarzenia,
+      RNG, granice, hash.
+
+DoD:
+- [ ] program uruchamia się z fixture i kończy kodem 0 lub 3 (jawna granica);
+- [ ] ślad przechodzi walidację comparatora;
+- [ ] raport nie zawiera „kontynuacji” po nieportowanej gałęzi;
+- [ ] liczba granic i ich adresy są wypisane.
+
+### T8. Live 1 minuta i pierwsze porównanie
+**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ]
+
+Po co: bez śladu live porównujemy port z samym sobą.
+
+Kroki:
+- [ ] Rozszerzyć runtime probe o zapis 11 jednostek: zegar, zdarzenia, RNG,
+      wynik, posiadanie, pozycje; JSONL w formacie v1.
+- [ ] Uruchomić świeży mecz (ta sama migawka/taktyki), nagrać 1 minutę.
+- [ ] Porównać z `run_match_slice`; zapisać pierwszy rozjazd.
+- [ ] Jeśli wystąpi crash (jak `0x0090C510`): zapisać parametry wyjątku,
+      rejestry, ochronę strony i **nie kontynuować** do czasu wyjaśnienia.
+- [ ] Raport `experiments/slice-1min-compare.json`.
+
+DoD:
+- [ ] pierwszy rozjazd wskazany (adres/zdarzenie/pole) albo port zatrzymuje
+      się wcześniej na jawnej granicy;
+- [ ] RNG i zegar porównane co jednostkę;
+- [ ] hash EXE i zapisu bez zmian;
+- [ ] wniosek: która gałąź jest następna do portu (wejście do T9).
+
+---
+
+## 4. Tor C — pętla i dispatcher (G2)
+
+### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ]
+
+Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
+łańcucha.
+
+Kroki:
+- [ ] Inwentarz `functions/match-loop.md`: 50 callees, klasy
+      (sterowanie, czas, kolejka, zdarzenie, rekordy, GUI). Oznaczyć te,
+      które są potrzebne w 5-minutowym scenariuszu.
+- [ ] Port sterowania: `+8ED0/+8ED2/+8ED4`, kolejki aktywnych zawodników,
+      gałąź `006BD930`, warunki zdarzeń `006F6C00`/`006C9CD0`.
+- [ ] Stuby tylko dla zdarzeń/helperów pobocznych; każdy `Unported`.
+- [ ] Oracle/ślad: porównanie liczników i gałęzi na jednostkę (live 5 min).
+- [ ] Raport pokrycia callees pętli: 18% → ≥60%.
+
+DoD:
+- [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**;
+- [ ] licznik zegara i kolejki zgodne z live co jednostkę;
+- [ ] każdy stub ma adres, powód i wpis w raporcie.
+
+### T10. Przejścia okresów `006BD930`
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ]
+
+Po co: bez przerwy i drugiej połowy nie ma pełnego meczu; dotąd
+zaobserwowano dwa przejścia.
+
+Kroki:
+- [ ] Port wszystkich gałęzi osiągalnych w 90 min: wznowienie, przerwa,
+      koniec regulaminowy; dogrywka/karne za flagą, jeśli scenariusz ją włączy.
+- [ ] Stałe 495/990/1155/1320, porównania ze znakiem, semantyka pauzy.
+- [ ] Oracle/replay przejść; test obu połówek i przerwy.
+- [ ] Raport `experiments/period-transitions-result.json`.
+
+DoD:
+- [ ] przerwa i wznowienie działają w przebiegu 990 jednostek;
+- [ ] brak nieportowanej gałęzi okresu w scenariuszu;
+- [ ] stan po wznowieniu zgodny z live.
+
+### T11. Dispatcher `007109F0` i selekcja `007103E0` — bez „controlled suffix”
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** L · **Stan:** [ ]
+
+Po co: dispatcher ma 59 miejsc RNG i 20 callees; 80% callees istnieje, ale
+sam nie jest portem. To wąskie gardło integracji.
+
+Kroki:
+- [ ] Port wszystkich wczesnych wyjść `007109F0` i brakujących callees:
+      `006C2BE0`, `006CB700`, `006FA250`, `00715F50` (lub stub z dowodem,
+      że gałąź nieosiągalna w scenariuszu).
+- [ ] Port brakujących callees `007103E0`: `006BCE20`, `00713FC0`, `00714D40`.
+- [ ] Usunąć z `run_match_slice` obejście „controlled suffix”; akcja musi
+      wejść przez rzeczywisty dispatcher.
+- [ ] Raport pokrycia gałęzi: ile różnych ścieżek dispatchera osiągnięto
+      w 5 min, ile pozostało.
+
+DoD:
+- [ ] 5-minutowy ślad przechodzi przez rzeczywisty dispatcher;
+- [ ] 0 „controlled suffix” w kodzie ścieżki;
+- [ ] lista nieosiągniętych gałęzi jest jawna;
+- [ ] RNG dispatchera zgodne z live co miejsce.
+
+---
+
+## 5. Tor D — wynik akcji i posiadanie (G3)
+
+### T12. `006CD770` — analiza i pierwsza klasa wyniku
+**Brama:** G3 · **Zależy:** T11 · **Rozmiar:** L · **Stan:** [ ]
+
+Po co: bieżący port kończy się na `0070FC7B`, **przed** skutkiem akcji.
+Bez `006CD770` M5 nie ruszy.
+
+Kroki:
+- [ ] Analiza statyczna `006CD770` (19 dalszych call sites): klasy wyników,
+      zapisy stanu, RNG, warunki.
+- [ ] Wybrać najprostszą gałąź osiągalną w scenariuszu (np. podanie bez
+      pojedynku); opisać kontrakt i granice.
+- [ ] Oracle dla tej gałęzi na rzeczywistych wejściach; port + integracja.
+- [ ] Zapisy: posiadanie `+F582`, pozycje, kolejka, RNG; porównanie
+      z live.
+- [ ] Raport `experiments/outcome-pass-result.json`.
+
+DoD:
+- [ ] ≥10 zakończonych akcji jednej klasy w 5 min;
+- [ ] stan po akcji zgodny z live dla zmapowanych pól;
+- [ ] nieportowane klasy wyniku jawnie wypisane;
+- [ ] M5 częściowo odblokowane.
+
+### T13. Posiadanie, kolejka następnej akcji i 5 minut ciągłe
+**Brama:** G3 · **Zależy:** T12 · **Rozmiar:** M/L · **Stan:** [ ]
+
+Po co: pojedyncza akcja to jeszcze nie mecz; potrzebny jest następny krok
+bez ręcznego resetu.
+
+Kroki:
+- [ ] Po wyniku: aktualizacja posiadacza, kolejki i następnej decyzji.
+- [ ] 5 minut ciągłego przebiegu bez resetu RNG i bez podmiany stanu.
+- [ ] Dodać drugą klasę akcji (pojedynek albo strzał) tylko jeśli pierwsza
+      jest stabilna.
+- [ ] Raport `experiments/slice-5min-result.json` z pierwszą rozbieżnością.
+
+DoD:
+- [ ] 55 jednostek ciągłych, ≥20 akcji;
+- [ ] brak ręcznych resetów między akcjami;
+- [ ] pierwsza rozbieżność wyjaśniona przed rozszerzeniem klas;
+- [ ] brama G3 zamknięta.
+
+---
+
+## 6. Tor E — przepisy i pełny mecz (G4)
+
+### T14. Wznowienia i przepisy (M6)
+**Brama:** G4 · **Zależy:** T13 · **Rozmiar:** L · **Stan:** [ ]
+
+Kroki:
+- [ ] Aut, rzut rożny, wybicie od bramki, wolny, karny, spalony — w kolejności
+      występowania w scenariuszu.
+- [ ] Faule, kartki, wykluczenia, kontuzje; wykorzystać istniejące porty
+      recovery/notify.
+- [ ] Celowany oracle dla każdej ścieżki; jawne granice.
+- [ ] Raport `experiments/restarts-rules-result.json`.
+
+DoD:
+- [ ] co najmniej 3 klasy wznowień + faul/kartka w przebiegu;
+- [ ] stan po wznowieniu zgodny z live;
+- [ ] lista niepokrytych przepisów jawna.
+
+### T15. Stan zawodników w pętli (M7) i połowa
+**Brama:** G4 · **Zależy:** T13 · **Rozmiar:** M/L · **Stan:** [ ]
+
+Kroki:
+- [ ] Zmęczenie, kondycja, oceny i modyfikatory aktualizowane w pętli,
+      nie tylko w izolowanym callerze.
+- [ ] Zmiany/pozycje: moment zastosowania i ograniczenia; jeśli scenariusz
+      nie ma zmian, jawna granica.
+- [ ] Digest stanu przed/po każdej jednostce; porównanie z live.
+- [ ] Przebieg 495 jednostek (połowa).
+
+DoD:
+- [ ] połowa meczu bez nieportowanej gałęzi stanu zawodnika;
+- [ ] oceny/zmęczenie porównane w punktach kontrolnych;
+- [ ] M7 w pętli, nie tylko helper.
+
+### T16. Zakończenie meczu i pełne 990 jednostek (M8)
+**Brama:** G4 · **Zależy:** T14/T15 · **Rozmiar:** M · **Stan:** [ ]
+
+Kroki:
+- [ ] Koniec meczu: wynik, statystyki, oceny, aktualizacje zawodników,
+      rekord meczu.
+- [ ] Granica przekazania do etapu 6 (co dokładnie wychodzi z meczu).
+- [ ] Pełny przebieg 990 jednostek + dogrywka, jeśli scenariusz ją uruchamia.
+- [ ] Raport `experiments/full-match-1-result.json`.
+
+DoD:
+- [ ] pełny mecz kończy się poprawnie;
+- [ ] końcowy stan i statystyki zgodne z live;
+- [ ] M8 domknięte w domenie;
+- [ ] brama G4 zamknięta.
+
+---
+
+## 7. Tor F — odbiór M10 (G5)
+
+### T17. Dwa pełne mecze i raport rozbieżności
+**Brama:** G5 · **Zależy:** T16 · **Rozmiar:** L · **Stan:** [ ]
+
+Kroki:
+- [ ] Scenariusz A: zwykły mecz ligowy z bramkami i przerwą.
+- [ ] Scenariusz B: inny przebieg — kartka/czerwona, karny albo inna pogoda.
+- [ ] Dwa pełne ślady, porównanie pierwszej różnicy; każdą wyjaśnić przed
+      rozszerzeniem zakresu.
+- [ ] Manifest scenariuszy, wyniki regresji, jawna lista niepokrytych
+      warunków.
+- [ ] Raport `experiments/stage5-m10-result.json`.
+
+DoD:
+- [ ] dwa mecze 990 jednostek, dwa ślady, 0 niejawnych rozbieżności;
+- [ ] pierwsze rozbieżności wyjaśnione i usunięte;
+- [ ] lista niepokrytych warunków opublikowana;
+- [ ] M10 zamknięte **zgodnie z definicją z PLAN.md**, bez testów
+      statystycznych jako zamiennika.
+
+---
+
+## 8. Backlog zamrożony do G3
+
+Nie robić przed G3, chyba że bramka jest zablokowana i istnieje pisemne
+uzasadnienie w `BACKLOG-STAGE5.md`:
+
+- pełny model alokatora pul 419840 i rzadkie błędy CRT2/3;
+- lokalizacja 3013, gramatyka/odmiana, resolver nazw, GUI;
+- aktywna reakcja 81 live (0 kandydatów);
+- rzadkie aliasy wskaźników i duże przesunięcia od zerowej bazy;
+- kolejne tysiące kombinacji już zielonych helperów;
+- zapis/odczyt save, dzień i sezon (etap 6);
+- ray lib i jakikolwiek interfejs.
+
+---
+
+## 9. KPI i przeliczenie postępu
+
+| KPI | Dziś | G1 | G2 | G3 | G4 | G5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Jednostki zegara w śladzie | 0 | 11 | 55 | 55 | 990 | 2×990 |
+| Miejsca RNG w `src/` | 21% | 30% | 45% | 60% | 80% | ≥90% |
+| Callees pętli `006B98C0` | 18% | 30% | 60% | 80% | 95% | 100% |
+| Funkcje silnika z nazwą w Ghidrze | 0/328 | 50 | 100 | 150 | 220 | 328 |
+| Długość śladu live | 77 wywołań | 1 min | 5 min | 5 min | połowa | 2 mecze |
+| Znane czerwone regresje | 1 | 0 | 0 | 0 | 0 | 0 |
+
+Procent etapu przeliczamy **tylko po bramce**, według wag M1–M10
+z [audytu](AUDIT-2026-10-25.md#L182). Nie podnosimy go za commit ani za
+liczbę przypadków.
+
+---
+
+## 10. Pierwsze pięć sesji
+
+| Sesja | Zadanie | Konkretny efekt |
+|---|---|---|
+| 1 | T1 | `case=63` odtworzony, mały fixture, raport porażki, decyzja fix/revert |
+| 2 | T2 (start) | `checks.json` z 20 pozycjami, runner `--profile core` |
+| 3 | T2 (koniec) + T4 | runner zielony, `STATUS.md` i `CRITICAL-PATH.md` |
+| 4 | T3 | 50 nazw w Ghidrze, eksport annotacji, decyzja o dekompilatorze |
+| 5 | T5 | format `match-trace-v1` + comparator z 6 klasami mutacji |
+
+Po sesji 5 wchodzimy w T6 (stan meczu) — to najdłuższe zadanie toru B.
+
+---
+
+## 11. Czego świadomie nie robimy
+
+- nie portujemy callees „na zapas”, jeśli scenariusz ich nie osiąga;
+- nie dodajemy przypadków do zielonego helpera, jeśli nie jest na ścieżce
+  bramki;
+- nie piszemy GUI, dopóki M10 nie jest zamknięte;
+- nie deklarujemy „0 różnic”, jeśli przebieg się zatrzymał;
+- nie zapisujemy raportu bez informacji o niepokrytych gałęziach;
+- nie mieszamy danych z gry do repo bez manifestu i zgody;
+- nie przeliczamy procentu poza bramkami.
+
+---
+
+## 12. Przegląd po każdej bramce
+
+1. Uruchomić `make audit`; zapisać raport.
+2. Zaktualizować `STATUS.md` i jeden akapit w `PROGRESS.md` (bez przepisywania
+   historii).
+3. Sprawdzić KPI z §9; jeśli któryś spadł — wyjaśnić przed dalszą pracą.
+4. Przeliczyć ocenę M1–M10; zapisać nowy `AUDIT-<data>.md` tylko jeśli
+   zmiana jest ≥3 pkt.
+5. Zaktualizować to TODO: odhaczyć, przenieść następne zadanie do „w toku”.

@@ -1,0 +1,823 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-25T10:51:38.832435+00:00",
+  "profile": "core",
+  "only": [],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "42d8f7de294af9ceb3dcecc4e4c168e4d906297479b61bb8e85f5180b914911f",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.15.1",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 18,
+    "known_red": 0,
+    "fail": 3,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 1
+  },
+  "results": [
+    {
+      "id": "action_event",
+      "checker": "tools/check_action_event",
+      "corpus": "build/action-event-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=24576 .*mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-event-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_event",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_event",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.774
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=24576 entries=14787 setters=4448 RNG=46399 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.085,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_event",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-event-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "5a5f840cae904b6d148226e3263050f9b4b565026fa6b191901959a97ac0cbb6"
+    },
+    {
+      "id": "action_event_registered",
+      "checker": "tools/check_action_event_registered",
+      "corpus": "build/action-event-registered-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-event-registered-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_event_registered",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_event_registered",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.771
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=12288 registrations=9216 allocations=9984 frees=109056 RNG=22680 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.188,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_event_registered",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-event-registered-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "45555bcf134226bf26a36d2a1c029c0bb779bbdb527ed18e5ce7800823d9bd02"
+    },
+    {
+      "id": "action_direction",
+      "checker": "tools/check_action_direction",
+      "corpus": "build/action-direction-original.bin",
+      "args": [],
+      "expect": "cases=196608 mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-direction-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_direction",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.438
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.217,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-direction-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "3576f8993bdf2b7299c3a9f2f5344d582ae085b21f82790b6391dc9ccb72f8dc"
+    },
+    {
+      "id": "action_direction_apply",
+      "checker": "tools/check_action_direction_apply",
+      "corpus": "build/action-direction-apply-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-direction-apply-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_direction_apply",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction_apply",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.567
+      },
+      "status": "fail",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.166,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction_apply",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-direction-apply-original.bin"
+      ],
+      "matched": false,
+      "corpus_sha256": "9fdace02bca0df892c13fed58059a9327cda36b0987f3793da4e416f25e6ed00"
+    },
+    {
+      "id": "action_direction_complete",
+      "checker": "tools/check_action_direction_complete",
+      "corpus": "build/action-direction-complete-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-direction-complete-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_direction_complete",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction_complete",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.881
+      },
+      "status": "fail",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.165,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_direction_complete",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-direction-complete-original.bin"
+      ],
+      "matched": false,
+      "corpus_sha256": "fb6fc7a94b80a916e5b778aaf9d70f45f02c1e7f5a64a8d583c0748a2fca1b84"
+    },
+    {
+      "id": "action_carrier_angle",
+      "checker": "tools/check_action_carrier_angle",
+      "corpus": "build/action-carrier-angle-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-carrier-angle-retry-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_carrier_angle",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_carrier_angle",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.488
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=12288 RNG=33855 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.189,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_carrier_angle",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-carrier-angle-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "9f6d43c758ad5d89dec67027c9d13032a93526772198ea076cb2e56123f9a20c"
+    },
+    {
+      "id": "action_target_final",
+      "checker": "tools/check_action_target_final",
+      "corpus": "build/action-target-final-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-target-final-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_target_final",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_final",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.549
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=24576 RNG=67656 score_minus20=6873 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.187,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_final",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-target-final-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "6e2614c9de4162668efb90b138226f34b339fb0e9df16110f60825a5c9065b2c"
+    },
+    {
+      "id": "action_target_gate",
+      "checker": "tools/check_action_target_gate",
+      "corpus": "build/action-target-gate-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-target-gate-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_target_gate",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_gate",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.58
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=73728 accepted=23383 rejected=50345 zero_bounds=10428 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.178,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_gate",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-target-gate-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "ed8b750bea1a1b244b9a2c955aa765dabd3ea0b0c6edfde775956143653e65d9"
+    },
+    {
+      "id": "action_target_tail",
+      "checker": "tools/check_action_target_tail",
+      "corpus": "build/action-target-tail-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/action-target-tail-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_target_tail",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_tail",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.743
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=24576 RNG=148791 eligible=15105 changes=11676 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.208,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_target_tail",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-target-tail-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "4900b201d404610aa62b458d1e52b51085417c51544edb0b6a80c82cf21f9689"
+    },
+    {
+      "id": "choice_caller",
+      "checker": "tools/check_choice_caller",
+      "corpus": "build/choice-caller-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/choice-caller-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_choice_caller",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/choice_caller",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.975
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=3492 RNG_events=58347 numeric_events=86943 mismatches=0 (independent full caller; bounded fixture domain)\n",
+      "stderr": "",
+      "seconds": 1.328,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/choice_caller",
+        "/Users/pushupek/Side Projects/cm-01-02/build/choice-caller-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "719352089e27323a40c93bbc70a6a790133f7eefa71629c7e7902f6db11a445b"
+    },
+    {
+      "id": "commentary_actor",
+      "checker": "tools/check_commentary_actor",
+      "corpus": "build/commentary-actor-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=12288 .*mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/commentary-actor-retry-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_commentary_actor",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_actor",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.679
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=12288 accepted=1791 flags=45 queries=948 RNG=4863 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.211,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_actor",
+        "/Users/pushupek/Side Projects/cm-01-02/build/commentary-actor-retry-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "d71903ca17d9fa0739329eb4f14cf685330d6398fa82b0568e92bd76b911afd0"
+    },
+    {
+      "id": "commentary_sequence",
+      "checker": "tools/check_commentary_sequence",
+      "corpus": "build/commentary-sequence-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=1536 .*mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/commentary-sequence-retry-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_commentary_sequence",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_sequence",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.805
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=1536 calls=1578 rollbacks=3 replays=359 actor_boundaries=0 RNG=42668 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.321,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_sequence",
+        "/Users/pushupek/Side Projects/cm-01-02/build/commentary-sequence-retry-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "c0dedd6dc16a62a65dd2940f39be391d5f70c13fda1b0d497047a31a907421fd"
+    },
+    {
+      "id": "decision_step",
+      "checker": "tools/check_decision_step",
+      "corpus": "build/decision-step-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/decision-step-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_step",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/decision_step",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.553
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=3072 mismatches=0 normal=2778 mode4=294 draws=1245 recursive=474\n",
+      "stderr": "",
+      "seconds": 0.199,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/decision_step",
+        "/Users/pushupek/Side Projects/cm-01-02/build/decision-step-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "6d93a2b04af24e83a00007762644032c0242220939da657c17183d366da7bde2"
+    },
+    {
+      "id": "decision_execution_post_helpers",
+      "checker": "tools/check_decision_execution_post_helpers",
+      "corpus": "build/decision-execution-post-helpers-original.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/decision-execution-post-helpers-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/decision_execution_post_helpers",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(27:9) Error: Undeclared name: Full_Fixture \n\tworld:Full_Fixture \n\t      ^~~~~~~~~~~^ \n/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(29:3) Error: Undeclared name: full_fixture \n\tfull_fixture(&world,input,header[:],int(u32le(row[4:])) ... \n\t^~~~~~~~~~~^ \n/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(29:16) Error: Cannot address value 'world' as it has not got a determined type yet \n\t... fixture(&world,input,header[:],int(u32le(row[4:]))*3+(precision ... \n\t            ^~~~~^ \n\tSuggestion: Add an explicit type to the declaration of 'world' rather than relying on type inference \n",
+        "seconds": 0.066
+      },
+      "status": "build_failed",
+      "exit": null,
+      "stdout": "",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(27:9) Error: Undeclared name: Full_Fixture \n\tworld:Full_Fixture \n\t      ^~~~~~~~~~~^ \n/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(29:3) Error: Undeclared name: full_fixture \n\tfull_fixture(&world,input,header[:],int(u32le(row[4:])) ... \n\t^~~~~~~~~~~^ \n/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_post_helpers/main.odin(29:16) Error: Cannot address value 'world' as it has not got a determined type yet \n\t... fixture(&world,input,header[:],int(u32le(row[4:]))*3+(precision ... \n\t            ^~~~~^ \n\tSuggestion: Add an explicit type to the declaration of 'world' rather than relying on type inference \n"
+    },
+    {
+      "id": "refresh_caller",
+      "checker": "tools/check_refresh_caller",
+      "corpus": "build/refresh-caller.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/refresh-caller-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_refresh_caller",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/refresh_caller",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 19.478
+      },
+      "status": "fail",
+      "exit": 0,
+      "stdout": "98304\n",
+      "stderr": "",
+      "seconds": 1.864,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/refresh_caller",
+        "/Users/pushupek/Side Projects/cm-01-02/build/refresh-caller.bin",
+        "build/random-table.bin"
+      ],
+      "matched": false,
+      "corpus_sha256": "77a4b5da0981dbb30e033ad68a7c2cd384bc90bc02986c292bd859efd2dc9373"
+    },
+    {
+      "id": "penalty",
+      "checker": "tools/check_penalty",
+      "corpus": "build/penalty-oracle.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/penalty-full-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_penalty",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/penalty",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.562
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "precision=24 cases=1310720 mismatches=0\nprecision=53 cases=1310720 mismatches=0\nprecision=64 cases=1310720 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.12,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/penalty",
+        "/Users/pushupek/Side Projects/cm-01-02/build/penalty-oracle.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "d9e8031f76dae78d1bf74b6968842ca6645fcf9a62ecdfaccf5c1d2ea9cf994d"
+    },
+    {
+      "id": "pitch_distance",
+      "checker": "tools/check_pitch_distance",
+      "corpus": "build/pitch-distance-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/pitch-distance-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_pitch_distance",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/pitch_distance",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.585
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "comparisons=34992 rejected=982 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.172,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/pitch_distance",
+        "/Users/pushupek/Side Projects/cm-01-02/build/pitch-distance-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "70b8e364fd0955d1e1e8b9bfe25c8185f52f275e465aefb2dd0a04fecf44ff30"
+    },
+    {
+      "id": "minimum_distance",
+      "checker": "tools/check_minimum_distance",
+      "corpus": "build/minimum-distance-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/minimum-distance-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_minimum_distance",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/minimum_distance",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.662
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "comparisons=2519424 rejected=982 skipped=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.286,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/minimum_distance",
+        "/Users/pushupek/Side Projects/cm-01-02/build/minimum-distance-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "78934d4236c1db12cab4083aa8504bb6f20b1de8409305d2916351c0bbf7e6a6"
+    },
+    {
+      "id": "nearest_candidate",
+      "checker": "tools/check_nearest_candidate",
+      "corpus": "build/nearest-candidate-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/nearest-candidate-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_nearest_candidate",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/nearest_candidate",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.58
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "comparisons=839808 rejected=1473 skipped=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.188,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/nearest_candidate",
+        "/Users/pushupek/Side Projects/cm-01-02/build/nearest-candidate-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "cf7716db56b2db37e93ffc4b3edba56c2077334d7122bc2d17bd14f987029494"
+    },
+    {
+      "id": "recovery_partition",
+      "checker": "tools/check_recovery_partition",
+      "corpus": "build/recovery-partition-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/recovery-partition-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_recovery_partition",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/recovery_partition",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.578
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=65536 partition/expiry-boundary mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.171,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/recovery_partition",
+        "/Users/pushupek/Side Projects/cm-01-02/build/recovery-partition-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "3f3609eac92dc857bc3a2b1535d6c4a2f6b07e1ed64fd5e59fd43498a032bb8c"
+    },
+    {
+      "id": "injury_history",
+      "checker": "tools/check_injury_history",
+      "corpus": "build/injury-history-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/injury-history-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_injury_history",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/injury_history",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.755
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=1024 history metadata/file mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.174,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/injury_history",
+        "/Users/pushupek/Side Projects/cm-01-02/build/injury-history-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "62381361a9ecd8b26c38b4834369c41a3970729f581cc8103774629d8e9213e9"
+    },
+    {
+      "id": "notify_reaction_full",
+      "checker": "tools/check_notify_reaction_full",
+      "corpus": "build/notify-reaction-full-original.bin",
+      "args": [],
+      "expect": "mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/notify-reaction-full-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_notify_reaction_full",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/notify_reaction_full",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.114
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=12800 mismatches=0 draws=93032 removed_flags=17958\n",
+      "stderr": "",
+      "seconds": 0.257,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/notify_reaction_full",
+        "/Users/pushupek/Side Projects/cm-01-02/build/notify-reaction-full-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "4cb5f12d30a51c44ca38aa6ea20de191ea48f76357fb4d82257e1258d29673c4"
+    }
+  ]
+}
