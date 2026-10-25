@@ -175,6 +175,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("a", nargs="?")
     ap.add_argument("b", nargs="?")
+    ap.add_argument("--strict", action="store_true", help="compare every row (default)")
     ap.add_argument("--until-first-unported", action="store_true")
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--json", action="store_true")

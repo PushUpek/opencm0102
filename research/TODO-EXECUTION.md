@@ -219,13 +219,13 @@ Kroki:
 - [x] `research/structures/match-trace-v1.md`: nagłówek
       (`format`, `exe_sha256`, `scenario_sha256`, `seed`, `initial_rng`,
       `start_clock`) i wiersze JSONL:
-      `seq, clock_unit, minute, period, kind, actor, action, event_code,
-      rng_before, rng_after, state_delta, unported`.
+      `seq, unit, minute, period, kind, actor, action, event,
+      rng, delta, unported`.
 - [x] Biała lista pól `state_delta` **wyłącznie z istniejących kontraktów**
       (zegar `+8ED0/+8ED2/+8ED4`, wynik, posiadanie `+F582`, pozycje
       `+102/+103`, ogon kolejki); brak zgadywanych pól.
 - [x] `tools/trace/compare_trace.py`: pierwsza różnica
-      `(seq, clock_unit, kind, field)`, tryby `--strict` i
+      `(seq, unit, kind, field)`, tryby `--strict` (domyślny) i
       `--until-first-unported`, kody 0/2/3.
 - [x] Self-test: dwie identyczne ślady = 0; mutacje zegara, wyniku,
       posiadania, RNG, kolejności zdarzeń i flagi `unported` wykryte
