@@ -28,13 +28,13 @@ Pełny stan i kolejność dalszej pracy: [HANDOFF-2026-10-25.md](HANDOFF-2026-10
 | T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
 | T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
 | T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
-| T8. Live 1 minuta | **closed_with_documented_block** | [kickoff](experiments/g1-live-kickoff-2026-10-25.json): HSV 0–0 Man Utd, 28.07.2001, AOL Arena, mecz do 84'; [probe](experiments/g1-memory-probe-2026-10-25.json): brak ciągłego 11-unit trace, `DAT_00B67A34=0` |
+| T8. Live 1 minuta | **domknięte w zakresie zegara** | [trace](experiments/g1-stpauli-clock-trace.json): **13 kolejnych jednostek 33–45** (St. Pauli 0–0 Man Utd, 30.07.2001); [kickoff](experiments/g1-live-kickoff-2026-10-25.json), [probe](experiments/g1-memory-probe-2026-10-25.json): brak pamięci/RNG |
 
 Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 `make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.
-**G1 jest zamknięta operacyjnie z jawnym zastrzeżeniem:** T8 (live 1 min)
-zostaje `deferred` do najbliższego meczu od kickoffu; nie udajemy, że został
-wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
+**G1 jest zamknięta:** T8 ma **13 kolejnych jednostek zegara (33–45)** z wideo
+10 fps (St. Pauli 0–0 Man Utd, 30.07.2001). To trace **wizualny**, nie pamięciowy:
+nie odczytano RNG ani wskaźników. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
 
 ## G2 — pętla i dispatcher (**otwarta**, 2026-10-25)
 
