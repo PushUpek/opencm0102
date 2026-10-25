@@ -1,0 +1,37 @@
+package main
+
+import "core:fmt"
+import "core:os"
+
+import m "../../src/sim/match"
+
+put32 :: proc(a: []u8, at: int, v: u32) {for i in 0..<4 {a[at+i] = u8(v>>uint(i*8))}}
+
+main :: proc() {
+	a: [m.ARENA_LEN]u8
+	player := m.PLAYERS
+	match_at := 0x9000
+	put32(a[:], player+0x19e, u32(m.FIXTURE_BASE + match_at))
+	table := make([]i16, 407*2);defer delete(table)
+	cases := 0
+	{
+		r := m.ball_after_action(a[:], player, {x = 4, y = 5, side = 0, old_x = 4, old_y = 5, old_angle = 0, draw_state = 0, angle_table = table})
+		if !r.ok || r.out.result.handled {os.exit(3)}
+		if a[match_at+0x8ea7] != 4 || a[match_at+0x8ea8] != 5 || a[match_at+0x8ea9] != 0 {os.exit(3)}
+		if a[match_at+0x8eae] != 0xff {os.exit(3)}
+		cases += 1
+	}
+	{
+		a[match_at+0x8eb2] = 0;a[match_at+0x8eae] = 0;a[match_at+0xf582] = 1
+		r := m.ball_after_action(a[:], player, {x = 4, y = -1, side = 0, old_x = 4, old_y = 5, old_angle = 0, draw_state = 0, angle_table = table})
+		if !r.ok || !r.out.result.handled || a[match_at+0x8eb2] != 3 || a[match_at+0x8eae] != 1 {os.exit(3)}
+		cases += 1
+	}
+	{
+		a[match_at+0x8eb2] = 3;a[match_at+0x8eae] = 1;a[match_at+0xf582] = 1
+		r := m.ball_after_action(a[:], player, {x = 4, y = -1, side = 0, old_x = 4, old_y = 5, old_angle = 0, draw_state = 3, angle_table = table})
+		if !r.ok || a[match_at+0x8eb2] != 3 || a[match_at+0x8eae] != 0 || a[match_at+0xf582] != 1 {os.exit(3)}
+		cases += 1
+	}
+	fmt.printf("cases=%d mismatches=0\n", cases)
+}

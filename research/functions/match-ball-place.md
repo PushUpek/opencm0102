@@ -21,6 +21,16 @@ Efekt:
 Test: `tools/check_ball_place` — **5/5** (ten sam punkt, `dx=1`, `dy=1`,
 licznik side 0, licznik side 1).
 
+## Zastosowanie w arenie
+
+`apply_ball_place` zapisuje `+8EA7/+8EA8/+8EA9/+8EAA/+8EAB`, kąt
+`+8ED8/+8ED9` i liczniki `+8D46/+8D47`. `ball_after_action` dokłada
+`apply_ball_out` z `param_1 = side`; przy `state == 0` ball-out czyści
+stronę i zwalnia nosiciela, więc wynik może różnić się od zapisu place.
+
+Test: `tools/check_ball_after_action` — **3/3** (in-play czyści stronę,
+wyjście górą daje state 3/side 1, aktywny stan nie jest czyszczony).
+
 ## Granice
 
 - Brak oracle; to podzbiór, nie pełny `006CD770`.
