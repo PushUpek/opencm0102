@@ -1,0 +1,11 @@
+{
+  "format": "cm-ghidra-006fad40-v1",
+  "date": "2026-10-25T15:15+01:00",
+  "address": "006FAD40",
+  "status": "not_ported",
+  "decompiled_bytes": 132736,
+  "sha256": "79ce792799deadfa4f4192624331df9d3425ae10a2cebe4a9c6d5ac7916b064d",
+  "warning": "Ghidra: Exceeded maximum restarts with more pending",
+  "reason": "Function is ~132 KB of decompiled C with many RNG/loop branches; not a small boundary. 006FA250 calls it on every cleanup, so it remains a named Unported boundary.",
+  "note": "MCP works again (program=cm0102.exe). The function was decompiled read-only; no code was ported."
+}
