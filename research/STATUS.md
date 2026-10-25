@@ -88,6 +88,10 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `006CD770`→`006CD490` z posiadaniem i stanami —
   `check_action_chain`: **5/5** (`make action-chain`); `006C38F0`
   (drugi word roli) sportowane.
+- **`006BCE20`** (kwalifikacja kandydata `007103E0`) z `006F4600`/`005B57C0`
+  sportowane — `check_candidate_gate`: **8/8** (`make candidate-gate`);
+  poprawiona konwencja `match+0xF582`/`+0xF57A` na wskaźniki gry
+  (`check_player_lookup` nadal 20/20).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

@@ -72,8 +72,9 @@ niezgodności Y slot jest czyszczony (`0x4761`, `0x475F`, `0x4765`, `0x4769`,
 
 - [player_lookup.odin](../src/sim/match/player_lookup.odin):
   `player_lookup`, `commentary_gate`, `count_ahead`;
-- referencje zawodników modelowane jako offsety w arenie (`0` = NULL),
-  spójnie z `match+0x4761` i `match+0xF582`;
+- własny slot `match+0x4761` modelowany jako offset w arenie;
+  `match+0xF582` (posiadanie) to **wskaźnik gry** (`FIXTURE_BASE`) —
+  poprawione 2026-10-26 w `commentary_gate`;
 - [check_player_lookup](../tools/check_player_lookup/main.odin): **20/20**,
   `make player-lookup`.
 

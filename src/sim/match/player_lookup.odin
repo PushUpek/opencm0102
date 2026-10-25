@@ -54,8 +54,10 @@ commentary_gate :: proc(match: []u8) -> (blocked: bool, ok: bool) {
 	if pending+0x103 >= len(match) {return true, false}
 	side := i8(match[pending+0x27])
 	if side == 0 {return true, true}
-	possession := int(read_u32(match, LOOKUP_POSSESSION))
-	if possession == 0 {return false, true}
+	possession_pointer := read_u32(match, LOOKUP_POSSESSION)
+	if possession_pointer == 0 {return false, true}
+	if possession_pointer < FIXTURE_BASE {return true, false}
+	possession := int(possession_pointer-FIXTURE_BASE)
 	if possession+0x27 >= len(match) {return true, false}
 	if i8(match[possession+0x27]) != 0 {return true, true}
 	ball_y := i8(match[LOOKUP_BALL_Y])

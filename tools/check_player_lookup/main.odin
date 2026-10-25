@@ -189,7 +189,7 @@ main :: proc() {
 	pending = u32(m.player_at(1, 0))
 	put_u32_at(m.LOOKUP_PENDING, pending)
 	set_player(1, 0, 4, 5, 0, false)
-	poss := u32(m.player_at(1, 1))
+	poss := u32(m.FIXTURE_BASE)+u32(m.player_at(1, 1))
 	put_u32_at(m.LOOKUP_POSSESSION, poss)
 	set_player(1, 1, 4, 5, 0, false)
 	r = run(0, 5, 9)
@@ -206,7 +206,7 @@ main :: proc() {
 	arena[m.LOOKUP_PENDING_Y] = 3
 	arena[m.LOOKUP_BALL_Y] = 6
 	set_player(1, 0, 4, 5, 0, false)
-	poss = u32(m.player_at(0, 8))
+	poss = u32(m.FIXTURE_BASE)+u32(m.player_at(0, 8))
 	put_u32_at(m.LOOKUP_POSSESSION, poss)
 	rng_values[0] = 1
 	rng_values[1] = 50

@@ -1,0 +1,16 @@
+{
+  "format": "cm-candidate-gate-v1",
+  "date": "2026-10-26T03:00+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": {"006BCE20": 95, "006F4600": 66, "005B57C0": 15},
+  "checker": "tools/check_candidate_gate",
+  "cases": 8,
+  "mismatches": 0,
+  "make_target": "make candidate-gate",
+  "ported": [
+    "same-cell, busy>=2, carrier and last-action rejections",
+    "006F4600 with 005B57C0 byte and the +0x108/+0x10A selection by bit 1",
+    "match state gate"
+  ],
+  "fix": "match+0xF582 / +0xF57A are FIXTURE_BASE pointers; commentary_gate in player_lookup was corrected and its checker updated (20/20)"
+}
