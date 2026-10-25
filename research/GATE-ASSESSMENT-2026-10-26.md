@@ -1,0 +1,82 @@
+# Ocena bram po sesji 2026-10-25/26 (G2/G3)
+
+Data: 2026-10-26. Zakres: sesja od commita `899d2df` do `9355605`.
+
+## W skrócie
+
+- **14 commitów**, **12 nowych checkerów** (wszystkie zielone), `make audit`
+  **21/21** po każdym commicie.
+- **G2 nadal otwarta.** Domknięte duże klocki okresów, wyboru zawodnika,
+  efektu po granicy i prologu defaultu; brakuje ciała `00710ABD` i kilku
+  dużych funkcji dispatcherа.
+- **G3 rozpoczęta.** `006CD770` i `006CD490` sportowane z granicami;
+  ciągłość posiadania/stanów sprawdzona na poziomie jednostki, ale nie
+  w pętli 5 minut.
+
+## Co dokładnie przybyło
+
+| klocek | rozmiar | checker | wynik |
+|---|---|---|---|
+| `006FA250` efekt po granicy + `006BB9A0` | 576 B + 105 B | `check_boundary_effect` | 16/16 |
+| `006EA760` wybór zawodnika + `006BAB90`/`006CB700` | 1 017 B | `check_player_lookup` | 20/20 |
+| `006BD930` decyzje okresów (990/1155/1320) | 2 025 B | `check_period` | 25/25 |
+| `006CE460` reset okresu | 1 373 B | `check_period_reset` | 8/8 |
+| `006CE9C0` procenty statystyk | 455 B | `check_team_stats` | 7/7 |
+| `00715F50` + `006C38C0` rola/kierunek | 379 B + 42 B | `check_role` | 10/10 |
+| `006C2BE0` komórka taktyki + filtry | 1 016 B | `check_tactic_resolve` | 11/11 |
+| `006CB910/930/4180/713D90` predykaty | 345 B | `check_default_predicates` | 8/8 |
+| `006BBA80` selektor zdarzenia | 211 B | `check_last_event` | 9/9 |
+| prolog `00710ABD..00711046` | — | `check_default_prologue` | 5/5 |
+| `006CD770` wynik akcji | 685 B | `check_action_result` | 8/8 |
+| `006CD490` następstwo akcji | 346 B | `check_action_follow` | 9/9 |
+| łańcuch + `006C38F0` | 42 B | `check_action_chain` | 5/5 |
+| poprawka indeksu `tactic_cell` + `005B5270` | 22 B | `check_tactic_cell` | 4/4 |
+
+## G2 — dlaczego nadal otwarta
+
+Kryterium bramy: pętla, okresy i dispatcher **bez stubów sterowania**,
+55 jednostek, 0 „controlled suffix”.
+
+- okresy: **kontrola sportowana** (`006BD930`), efekty okresu częściowo
+  (`006CE460`/`006CE9C0`), `006F5810` świadomie odłożone (zależy od
+  globalów dat/kontraktów, etap 6);
+- dispatcher: sportowany tylko prolog defaultu do `00711046`; **ciało
+  `00710ABD..00713CC5` (3 359 instrukcji, 50 miejsc RNG) nie jest
+  sportowane**, `007103E0` (1 547 B) tylko częściowo, `00700BD0` (5 135 B)
+  i `00702050` (34 115 B) to granice;
+- pętla `006B98C0`: 9/50 callees (18%), `006FAD40` (21 308 B) pozostaje
+  terminalną granicą egzekucji akcji;
+- **55 jednostek nie zostało uruchomione** — ślad zatrzymuje się na
+  `006CFE10`/`006FAD40`.
+
+## G3 — co jest, a czego nie ma
+
+Kryterium: jedna klasa akcji end-to-end, ≥20 akcji, posiadanie, następna
+akcja, pierwsza rozbieżność wyjaśniona.
+
+Jest:
+
+- `006CD770`: położenie piłki, kąt, licznik `0x8D46`, pętla 40 zawodników,
+  gałąź bramkarza jako `keeper_branch`;
+- `006CD490`: przejścia stanów 2/3/4 i żądania komentarza `0x1F75/76/77`;
+- łańcuch `006CD770`→`006CD490` z release posiadania — `check_action_chain`.
+
+Brakuje:
+
+- wykonania 20 akcji w pętli (wymaga ciała dispatcherа i `006CD490` w śladzie);
+- `0070A910`/`0070C040` (progi bramkarza, 5–6 KB każdy);
+- kolejki następnej akcji i 5 ciągłych minut (C9).
+
+## Następna kolejność (najkrótsza droga)
+
+1. **`00710ABD` ciało** — port etapami z granicą na kolejnym nieportowanym
+   adresie; to odblokowuje 55 jednostek i G3.
+2. `007103E0` (selekcja), `00700BD0` (strzał), `00702050` (commit).
+3. `0070A910`/`0070C040` (bramkarz) albo jawne granice w śladzie.
+4. `006F5810` po udostępnieniu dat/kontraktów.
+5. 55 jednostek + 20 akcji + G3.
+
+## Czego ta sesja nie zmienia
+
+G0 ✅ i G1 ✅ (T8 deferred) bez zmian; M1–M10 bez podnoszenia procentów
+(zasada: procent tylko przy przejściu bramy).

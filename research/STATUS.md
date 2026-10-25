@@ -163,10 +163,14 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 
 ## Następne zadania
 
-1. **T8** — po rozpoczęciu nowego meczu nagrać 11 jednostek live i porównać
-   z `build/traces/slice-v1.jsonl`; pierwsza różnica będzie na `006CFE10`.
-2. **T9** — pętla `006B98C0`: zegar, kolejki aktywnych, gałąź okresu.
-3. **T10/T11** — przejścia `006BD930` i dispatcher `007109F0` bez obejść.
+1. **Ciało defaultu `00710ABD..00713CC5`** (3 359 instrukcji) — port etapami
+   z granicą na kolejnym nieportowanym adresie; odblokowuje 55 jednostek.
+2. `007103E0` (pełne ciało), `00700BD0` (strzał), `00702050` (commit).
+3. `0070A910`/`0070C040` (bramkarz) albo jawne granice w śladzie.
+4. `006F5810` — dopiero gdy daty/kontrakty będą dostępne (etap 6).
+5. **55 jednostek** + 20 akcji end-to-end + C9 (kolejka, 5 minut).
+
+Ocena sesji: [GATE-ASSESSMENT-2026-10-26.md](GATE-ASSESSMENT-2026-10-26.md).
 
 ## Linki
 
