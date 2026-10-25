@@ -100,6 +100,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `check_player_list`: **4/4** (`make player-list`).
 - **`006BBE40`** (korekta pozycji piłki + `006CD490`) sportowane —
   `check_ball_adjust`: **9/9** (`make ball-adjust`).
+- **`007103E0`** (reakcja bez piłki/selekcja) sportowane z granicami
+  `00714D40`/`00713FC0`/`007109F0` — `check_off_ball`: **7/7**
+  (`make off-ball`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
@@ -143,7 +146,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **15/51 (29%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`.
+- `006B98C0` (pętla): **16/51 (31%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`.
 
 ## Ghidra
 

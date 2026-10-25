@@ -1,0 +1,21 @@
+{
+  "format": "cm-off-ball-v1",
+  "date": "2026-10-26T04:30+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "007103E0",
+  "size": 1547,
+  "checker": "tools/check_off_ball",
+  "cases": 7,
+  "mismatches": 0,
+  "make_target": "make off-ball",
+  "ported": [
+    "B1 loose-ball draw order rng(0x41), rng(10)",
+    "B2 side/commentary gate with rng(0x14), +0x35 and +0x4D effects",
+    "B3 deep-cell distance and conditional rng(10)",
+    "B4 busy path",
+    "B5 direct/fallback selection",
+    "candidate scan with 006BCE20 and rng(900)"
+  ],
+  "boundaries": ["00714D40", "00713FC0", "007109F0"],
+  "loop_coverage": "16/51 callees (31%)"
+}
