@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock period trace-selftest trace-compare
+        fixture state slice clock period period-step trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -48,3 +48,6 @@ clock:
 
 period:
 	$(ODIN) run tools/check_period -o:speed -- research/experiments/g2-period-result.json
+
+period-step:
+	$(ODIN) run tools/check_match_period_step -o:speed -- build/fixtures/match-snapshot-v1.bin build/random-table.bin

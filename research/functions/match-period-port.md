@@ -17,7 +17,8 @@ Data: 2026-10-25. Źródło: dekompilacja `006BD930` (Ghidra 12.2).
 | `+8ED4 = 1320` | — | `Unported` (`006BDFE5`) |
 | inne | — | `Unported` (`006BDE5C`) |
 
-Kod: `src/sim/match/period.odin`. Testy: `tools/check_period` — **10/10**.
+Kod: `src/sim/match/period.odin`. Testy: `tools/check_period` — **10/10**; integracja z `match_step`:
+`tools/check_match_period_step` — **4/4** (half-time, full-time, extra-time end, penalties boundary).
 Raport: `make period` → `research/experiments/g2-period-result.json`.
 
 ## Czego nie ma

@@ -13,14 +13,31 @@ Match_Step_Result :: struct {
 	draws: int,
 	boundary: u32,
 	reason: string,
+	period_called: bool,
+	period_kind: Period_Kind,
+	period_code: u8,
 }
 
 match_step :: proc(s: ^Match_State, table: []i32) -> Match_Step_Result {
-	if s.clock >= 495 && s.period == 1 {
-		return Match_Step_Result{boundary = 0x006bd930, reason = "period transition not ported"}
-	}
-	if s.clock >= 990 {
-		return Match_Step_Result{boundary = 0x006bd930, reason = "full-time transition not ported"}
+	if s.clock >= 495 {
+		p := period_from_state(s)
+		pr := period_transition(&p)
+		switch pr.kind {
+		case .HalfTime, .FullTime, .ExtraTime:
+			s.period = pr.period
+			s.clock = pr.clock
+			s.model.state = pr.state
+			return Match_Step_Result{
+				period_called = true,
+				period_kind = pr.kind,
+				period_code = pr.code,
+				boundary = 0,
+				reason = pr.reason,
+			}
+		case .Unported:
+			return Match_Step_Result{period_called = true, period_kind = .Unported, boundary = pr.address, reason = pr.reason}
+		case .None:
+		}
 	}
 
 	subject := s.model.subject
