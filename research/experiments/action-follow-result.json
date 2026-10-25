@@ -1,0 +1,20 @@
+{
+  "format": "cm-action-follow-v1",
+  "date": "2026-10-26T02:15+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CD490",
+  "size": 346,
+  "checker": "tools/check_action_follow",
+  "cases": 9,
+  "mismatches": 0,
+  "make_target": "make action-follow",
+  "ported": [
+    "state gate returning 1",
+    "side clear and carrier release",
+    "y<0 and y>=12 state/side/commentary mapping",
+    "x outside 0..8 -> state 2 with side from param_1",
+    "in-range cell returns 0 without changes"
+  ],
+  "boundaries": [{"address": "006D6F70", "reported_as": "commentary request"}],
+  "next": "C9 possession/queue continuity; keeper bodies remain"
+}
