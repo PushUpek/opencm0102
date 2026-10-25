@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue commentary-gate trace-selftest trace-compare
+        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk commentary-gate trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -75,3 +75,6 @@ dispatch-tail:
 
 active-queue:
 	$(ODIN) run tools/check_active_queue -o:speed
+
+queue-walk:
+	$(ODIN) run tools/check_queue_walk -o:speed
