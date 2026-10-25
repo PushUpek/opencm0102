@@ -1,0 +1,18 @@
+{
+  "format": "cm-player-list-v1",
+  "date": "2026-10-26T03:50+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006BD760",
+  "size": 221,
+  "checker": "tools/check_player_list",
+  "cases": 4,
+  "mismatches": 0,
+  "make_target": "make player-list",
+  "ported": [
+    "rng(2) side ordering per index",
+    "slot>=0 eligibility",
+    "FIXTURE_BASE pointers at match+0x8F7E and count at match+0x8EB8"
+  ],
+  "boundaries": ["00945333 qsort", "DAT_00B67A64 global write"],
+  "loop_coverage": "14/51 callees (27%)"
+}
