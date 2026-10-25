@@ -80,3 +80,26 @@ Brakuje:
 
 G0 ✅ i G1 ✅ (T8 deferred) bez zmian; M1–M10 bez podnoszenia procentów
 (zasada: procent tylko przy przejściu bramy).
+
+
+---
+
+## Aktualizacja po rundzie 24/24 (2026-10-26)
+
+- **30 commitów** od `899d2df`, **24 nowe checkery** (wszystkie zielone);
+  `make audit` 21/21.
+- Doszły: `006D4A20` (poziom trudności), `006F55C0` (energia), `007164B0`
+  (losowanie progu), `006F46B0` (siatka zajętości), `006D0F80` (najlepszy
+  zawodnik), `007160F0` (zawodnik po rekordzie rejestru),
+  `006CFDA0`/`006C2A40` (pomocniki wejścia `00714D40`).
+- **Pętla `006B98C0`: 20/50 ported (40%)**, 2 partial, 7 granic błędów —
+  [inwentarz](functions/match-loop-inventory.md),
+  [raport pokrycia](experiments/loop-coverage-2026-10-26.json).
+  Wcześniejsze „19/51” liczyło funkcje spoza listy callees; poprawione.
+- **T8/T9 oznaczenia poprawione** w [TODO-EXECUTION](TODO-EXECUTION.md):
+  T8 ma odhaczone artefakty live (11 jednostek = 1 minuta, compare, crash),
+  otwarte zostaje porównanie port↔live; T9 ma inwentarz i raport pokrycia,
+  a port sterowania jest jawnie częściowy (brak `006F6C00`/`006C9CD0`).
+- **Nadal brak**: 55 jednostek, 20 akcji, ciało `00710ABD..00713CC5`,
+  `00700BD0`, `00702050`, `006F09F0`, bramkarz `0070A910`/`0070C040`.
+  G2 i G3 pozostają otwarte — bez podnoszenia procentów bram.
