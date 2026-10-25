@@ -24,14 +24,6 @@ last_event_code :: proc(match: []u8, rng: proc "contextless" (int) -> int) -> (c
 		if in_zone {return 2, true}
 	}
 	if rng(200) == 0 {return 2, true}
-	put_u16(match, 0x475F, 0xFFFF)
-	put_u32(match, 0x4761, 0)
-	put_u32(match, 0x4765, 0)
-	match[0x4769] = 0
-	match[0x475A] = 0
-	match[0x475B] = 0xFF
-	match[0x475C] = 0xFF
-	match[0x475D] = 0xFF
-	match[0x475E] = 0xFF
+	clear_commentary_slot(match)
 	return 1, true
 }

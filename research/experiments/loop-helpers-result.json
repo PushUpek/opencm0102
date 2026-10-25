@@ -1,0 +1,16 @@
+{
+  "format": "cm-loop-helpers-v1",
+  "date": "2026-10-26T03:20+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": {"00714D00": 46, "006BBA10": 61, "006BD6B0": 165},
+  "checker": "tools/check_loop_helpers",
+  "cases": 8,
+  "mismatches": 0,
+  "make_target": "make loop-helpers",
+  "ported": [
+    "opposite-third predicate from match+0x8EA8",
+    "commentary slot clear (reused by 006BBA80)",
+    "weighted 6x9 grid pressure with rng(15) and match+6+side flag"
+  ],
+  "loop_coverage": "12/51 callees (24%)"
+}
