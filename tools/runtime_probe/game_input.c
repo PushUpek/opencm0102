@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 int main(int argc,char **argv){
+ if(argc>=3 && !strcmp(argv[3],"find")){HWND h=FindWindowA(NULL,"Championship Manager 01/02");DWORD pid=0;if(h)GetWindowThreadProcessId(h,&pid);printf("hwnd=%lu pid=%lu\n",(unsigned long)(uintptr_t)h,(unsigned long)pid);return 0;}
  if(argc>=4 && !strcmp(argv[3],"rect")){HWND window=(HWND)(uintptr_t)strtoul(argv[2],NULL,0);RECT r;if(!GetClientRect(window,&r))return 3;printf("client %ld %ld\n",(long)r.right,(long)r.bottom);return 0;}
  if(argc<5)return 1;
  DWORD expected=strtoul(argv[1],NULL,0),actual=0;HWND window=(HWND)(uintptr_t)strtoul(argv[2],NULL,0);

@@ -1,0 +1,25 @@
+{
+  "format": "cm-game-input-restart-v1",
+  "date": "2026-10-25T15:56+01:00",
+  "status": "input_works",
+  "window": {
+    "cgwindow": 91662,
+    "hwnd": 131172,
+    "windows_pid": 292,
+    "client": [
+      800,
+      600
+    ],
+    "bounds": [
+      609,
+      109,
+      800,
+      628
+    ]
+  },
+  "command": "wine --bottle cm-analysis --no-update --no-gui build/game_input.exe 292 131172 click 35 130",
+  "evidence": "Click at client (35,130) changed the selected news item from \"Board hope...\" to \"2001/02 Premier League fixture list decided\" \u2014 Win32 input delivered.",
+  "cg_event": "macos-cu CGEvent clicks still did not change the screen; Win32 SendInput does.",
+  "game_state": "est test News, Saturday 14.7.01 AM, no match active",
+  "next": "Advance to the 28.07 friendly (HSV) or load a pre-match save, then record 11 units."
+}
