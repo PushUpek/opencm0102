@@ -53,22 +53,26 @@ Ball_After_Action :: struct {
 	ok: bool,
 }
 
-apply_ball_place :: proc(arena: []u8, player_at: int, input: Ball_Place_Input) -> (Ball_Place_Result, bool) {
+apply_ball_place_result :: proc(arena: []u8, player_at: int, r: Ball_Place_Result, extra: u8) -> bool {
 	pointer := read_u32(arena, player_at+0x19e)
-	if pointer < FIXTURE_BASE {return {}, false}
+	if pointer < FIXTURE_BASE {return false}
 	at := int(pointer - FIXTURE_BASE)
-	if at < 0 || at+0x8eb8 > ARENA_LEN {return {}, false}
-	r := ball_place_deterministic(input)
+	if at < 0 || at+0x8eb8 > ARENA_LEN {return false}
 	arena[at+0x8ea7] = u8(r.x)
 	arena[at+0x8ea8] = u8(r.y)
 	arena[at+0x8ea9] = r.state
-	arena[at+0x8eaa] = 0
+	arena[at+0x8eaa] = extra
 	arena[at+0x8eab] = u8(r.side)
 	arena[at+0x8ed8] = u8(u16(r.angle))
 	arena[at+0x8ed9] = u8(u16(r.angle)>>8)
 	arena[at+0x8d46] = u8(r.counter[0])
 	arena[at+0x8d47] = u8(r.counter[1])
-	return r, true
+	return true
+}
+
+apply_ball_place :: proc(arena: []u8, player_at: int, input: Ball_Place_Input) -> (Ball_Place_Result, bool) {
+	r := ball_place_deterministic(input)
+	return r, apply_ball_place_result(arena, player_at, r, 0)
 }
 
 ball_after_action :: proc(arena: []u8, player_at: int, input: Ball_Place_Input) -> Ball_After_Action {
