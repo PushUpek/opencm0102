@@ -24,5 +24,10 @@ main :: proc() {
 		r := m.boundary_reaction(table[:], 8, 11, 1, proc "contextless" (d: int) -> int {return 2})
 		if !r.triggered || r.state != 7 || r.match_side {os.exit(3)};cases += 1
 	}
+	{
+		c := u8(2);apps := u8(5);busy := i8(3)
+		m.boundary_counters(&c, &apps, &busy)
+		if c != 3 || apps != 6 || busy != 2 {os.exit(3)};cases += 1
+	}
 	fmt.printf("cases=%d mismatches=0\n", cases)
 }

@@ -11,10 +11,10 @@ Po sukcesie `006FAD40` i `param_1 != '6'`:
 - `r = rng(int(dist))` (`0090CFC0`);
 - `r != 0` → `state=7`, `match_side = (side == 0)`, ball = player cell.
 
-Test: `tools/check_boundary_reaction` — **3/3** na prawdziwej tabeli.
+Test: `tools/check_boundary_reaction` — **4/4** na prawdziwej tabeli.
 Kontrakt: [match-table-distance.md](match-table-distance.md), [path_distance](../src/sim/match/path_distance.odin).
 
 ## Granice
 
 - Brak oracle; `rng` jest wstrzykiwany.
-- Pominięte: commentary 0x1F78, liczniki `+F5CA`, `006BB9A0` i dalsze gałęzie.
+- Pominięte: commentary 0x1F78, `006BB9A0` i dalsze gałęzie. Liczniki `+F5CA`/`player+0x13`/`this+1` są w `boundary_counters`.

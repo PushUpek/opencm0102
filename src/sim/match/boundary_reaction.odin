@@ -31,3 +31,13 @@ boundary_reaction :: proc(distance_table: []f32, player_x, player_y, side: i8, r
 		distance = dist,
 	}
 }
+
+// Counters written by the state-7 branch of 006FA250:
+//   match+0xF5CA + side*0x36 += 1
+//   player+0x13 += 1
+//   this+1 -= 1
+boundary_counters :: proc(counter: ^u8, player_apps: ^u8, busy: ^i8) {
+	counter^ += 1
+	player_apps^ += 1
+	busy^ -= 1
+}
