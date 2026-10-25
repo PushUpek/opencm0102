@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance period period-step candidate trace-selftest trace-compare
+        fixture state slice clock clock-advance period period-step candidate dispatch-first trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -57,3 +57,6 @@ clock-advance:
 
 candidate:
 	$(ODIN) run tools/check_candidate_eligible -o:speed
+
+dispatch-first:
+	$(ODIN) run tools/check_dispatch_first -o:speed
