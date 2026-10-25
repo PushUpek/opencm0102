@@ -1,0 +1,19 @@
+{
+  "format": "cm-attempt-roll-v1",
+  "date": "2026-10-26T05:45+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "007164B0",
+  "size": 224,
+  "checker": "tools/check_attempt_roll",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make attempt-roll",
+  "ported": [
+    "pow(field,2.0) truncation and the +0x1A6 target selection",
+    "case-0 bound 110 - i8(value)",
+    "four division bounds 400000/2000000/4000000/8000000",
+    "out-of-range param returns 0 without a draw"
+  ],
+  "bounds": {"zero value": "ok=false", "pow": "binary64 approximation"},
+  "loop_coverage": "19/51 callees (37%)"
+}

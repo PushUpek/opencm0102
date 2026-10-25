@@ -113,6 +113,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006F46B0`** (siatka zajętości, wejście `00714D40`) sportowane —
   `check_grid_move`: **6/6** (`make grid-move`); ścieżki fatalne zwracają
   `fatal=true` zamiast kończyć proces.
+- **`007164B0`** (losowanie progu `pow(x,2)` + 4 progi dzielenia)
+  sportowane — `check_attempt_roll`: **6/6** (`make attempt-roll`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
@@ -156,7 +158,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **18/51 (35%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`.
+- `006B98C0` (pętla): **19/51 (37%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`, `007164B0`.
 
 ## Ghidra
 
