@@ -3,6 +3,7 @@
   "date": "2026-10-25T17:40+01:00",
   "global_addr": "00B67A50",
   "value": "0x0576C968",
-  "status": "rejected",
-  "note": "ReadProcessMemory at B67A50+8ED0 succeeds but fields are garbage; B67A50 is not the match object for this path."
+  "status": "plausible_needs_kickoff",
+  "note": "tasklist shows cm0102.exe PID 268 (not 292). game_mem 268 reads B67A50=0x05A88C08, clock=0 period=0 at the 17.7 fixtures screen (no active match). This is consistent with a match object before kickoff; verify at kickoff (clock 0..3, period 1).",
+  "windows_pid": 268
 }
