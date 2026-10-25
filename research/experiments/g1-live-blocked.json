@@ -1,6 +1,6 @@
 {
   "format": "cm-g1-live-block-v1",
-  "status": "blocked",
+  "status": "deferred_control_available_kickoff_not_reached",
   "date": "2026-10-25",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "requested": "T8: live 1 minute (11 clock units) and first comparison",
@@ -37,9 +37,10 @@
     "first boundary 006cfe10"
   ],
   "next_steps": [
-    "start a fresh match to kickoff and pause at minute 0",
-    "record 11 clock units with the existing tracer family, then convert to cm-match-trace-v1",
-    "compare with build/traces/slice-v1.jsonl; first difference is expected at the 006cfe10 boundary until action execution is ported"
+    "repair the XI (injured G. Neville/Ferdinand/Silvestre) or load a save with a valid XI",
+    "kick off HSV v Man Utd",
+    "record 11 clock units and compare with build/traces/slice-v1.jsonl"
   ],
-  "conclusion": "T8 is not closed. G1 is therefore not fully closed, although T5-T7 produced working artefacts."
+  "conclusion": "T8 is not closed. G1 is therefore not fully closed, although T5-T7 produced working artefacts.",
+  "control_progress": "research/experiments/g1-live-control-progress.json"
 }

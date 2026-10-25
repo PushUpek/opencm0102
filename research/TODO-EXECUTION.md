@@ -291,8 +291,11 @@ DoD:
 
 Po co: bez śladu live porównujemy port z samym sobą.
 
-**Blokada (2026-10-25):** gra jest po meczu (93 min, 2–1), nie ma aktywnego
-kickoffu; brak pełnej areny przed Kick Off; crash `0x0090C510` nierozwiązany.
+**Stan (2026-10-25):** uprawnienia macOS do sterowania grą są włączone;
+`screencapture` i `SendInput` działają. Dotarto do `Next Match: HSV (Away)`
+i ekranu wyboru składu, ale nie do kickoffu — XI zawiera kontuzjowanych
+G. Neville’a i R. Ferdinanda, a podmiana slotu nie zadziałała. To `deferred`,
+nie zamknięte.
 Raport: `experiments/g1-live-blocked.json`.
 
 Kroki:

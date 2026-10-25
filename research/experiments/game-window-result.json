@@ -1,88 +1,110 @@
 {
-  "date": "2026-10-20T15:10:12.427685+00:00",
+  "date": "2026-10-25T11:51:43.973742+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "method": "WinAPI visible windows filtered by verified test-game PID; client-area GDI capture",
   "probe": {
-    "pid": 340,
+    "pid": 204,
     "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
     "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
-    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed 12345 -nonetwork",
+    "command_line": "\"Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe\" -windowed -seed12345 -nonetwork",
     "random": {
-      "crt": 3106056556,
-      "bias": 14626,
-      "cursor_va": 11184876,
+      "crt": 3275543439,
+      "bias": 17212,
+      "cursor_va": 11310716,
       "last_va": 11354416
     },
     "threads": [
       {
-        "tid": 344,
-        "eip": 2142510456,
+        "tid": 208,
+        "eip": 2079643184,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": [
           {
-            "offset": 40,
-            "value": 6870362
+            "offset": 0,
+            "value": 9728681
           },
           {
-            "offset": 516,
+            "offset": 24,
+            "value": 7740252
+          },
+          {
+            "offset": 168,
+            "value": 9728729
+          },
+          {
+            "offset": 232,
+            "value": 5633841
+          },
+          {
+            "offset": 608,
+            "value": 7753682
+          },
+          {
+            "offset": 636,
             "value": 6172755
           },
           {
-            "offset": 528,
-            "value": 6172755
+            "offset": 656,
+            "value": 6172863
           },
           {
-            "offset": 616,
-            "value": 6194866
+            "offset": 712,
+            "value": 5633534
           },
           {
-            "offset": 620,
-            "value": 6194663
+            "offset": 716,
+            "value": 7902083
           },
           {
-            "offset": 704,
-            "value": 8560765
+            "offset": 720,
+            "value": 7902915
           },
           {
-            "offset": 748,
-            "value": 8563088
+            "offset": 732,
+            "value": 8534320
           },
           {
-            "offset": 912,
-            "value": 9733171
+            "offset": 760,
+            "value": 8375625
           },
           {
-            "offset": 940,
-            "value": 9732948
+            "offset": 804,
+            "value": 9720624
           },
           {
-            "offset": 972,
-            "value": 5997924
+            "offset": 864,
+            "value": 9207720
+          },
+          {
+            "offset": 896,
+            "value": 5046400
+          },
+          {
+            "offset": 904,
+            "value": 6294507
+          },
+          {
+            "offset": 948,
+            "value": 9793019
+          },
+          {
+            "offset": 960,
+            "value": 5036563
+          },
+          {
+            "offset": 988,
+            "value": 5021210
           },
           {
             "offset": 1020,
-            "value": 8024949
+            "value": 6584512
           }
         ]
       },
       {
-        "tid": 352,
+        "tid": 280,
         "eip": 2079645824,
-        "x87_control_word": 639,
-        "stack_readable": true,
-        "stack_code_candidates": []
-      },
-      {
-        "tid": 360,
-        "eip": 2124441823,
-        "x87_control_word": 639,
-        "stack_readable": false,
-        "stack_code_candidates": []
-      },
-      {
-        "tid": 364,
-        "eip": 2079641808,
         "x87_control_word": 639,
         "stack_readable": true,
         "stack_code_candidates": []
@@ -90,10 +112,10 @@
     ]
   },
   "result": {
-    "pid": 340,
+    "pid": 204,
     "windows": [
       {
-        "handle": 131172,
+        "handle": 131166,
         "title": "Championship Manager 01/02",
         "width": 800,
         "height": 600,
