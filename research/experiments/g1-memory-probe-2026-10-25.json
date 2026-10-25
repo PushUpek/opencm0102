@@ -1,0 +1,32 @@
+{
+  "format": "cm-g1-memory-probe-v1",
+  "date": "2026-10-25T14:45+01:00",
+  "status": "no_match_pointer_confirmed",
+  "global_pointer": {
+    "address": "0x00B67A34",
+    "value": 0
+  },
+  "scans": [
+    {
+      "clock": 54,
+      "candidates": 1099,
+      "filtered": 2,
+      "note": "queue-pointer filter; both false (period 0, score 0-0 but unrelated memory)"
+    },
+    {
+      "clock": 73,
+      "candidates": 1,
+      "filtered": 1,
+      "note": "role-pointer filter; state/side invalid after filter, false"
+    },
+    {
+      "clock": 77,
+      "candidates": 27,
+      "filtered": 27,
+      "note": "meta-pointer filter; all candidates look like text/random data, none has valid carrier/second pointers"
+    }
+  ],
+  "conclusion": "The live clock is visible on screen, but the match object was not identified in process memory. DAT_00b67a34 is null; the scanned candidates are not the match struct.",
+  "next": "Use a two-snapshot address diff (77 -> 78) or enumerate the game process/heap instead of scanning all readable memory.",
+  "note": "Probe is read-only; the game was paused at 77 minutes for the stable 77 scan."
+}
