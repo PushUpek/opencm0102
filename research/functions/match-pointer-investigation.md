@@ -16,3 +16,18 @@ Nie znamy globalnego wskaźnika meczu. `game_mem` oparty na `0xB67A34` jest **b�
 
 - breakpoint w `006B98C0` i odczyt `param_1` (this) z rejestru ECX;
 - albo skan pamięci po strukturze: `i16 clock 0..600`, `i16 period 1..4` pod `+0x8ED0`.
+
+## Nowy trop (2026-10-25)
+
+`005CCCD0` tworzy `DAT_00B67A50 = FUN_006b3c10(...)` i woła
+`FUN_006B4360(DAT_00B67A50)`. To **nie** `00B67A34`.
+
+Odczyt w live Bolton 3':
+
+```text
+B67A50 = 0x0576C968
++8ED0  = 28928 (śmieci)
+```
+
+Czyli albo to wrapper, albo wskaźnik jest nieaktualny dla tej ścieżki.
+Nie uznaję go za zweryfikowany.
