@@ -1,0 +1,35 @@
+{
+  "format": "cm-player-lookup-v1",
+  "date": "2026-10-25T22:50+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006EA760",
+  "size": 1017,
+  "caller": "006CFD70",
+  "checker": "tools/check_player_lookup",
+  "cases": 20,
+  "mismatches": 0,
+  "make_target": "make player-lookup",
+  "ported": [
+    "commentary gate 006BAB90 including slot clear",
+    "side 0/1 signed boundary guards",
+    "ahead count 006CB700 with param_3 = 0",
+    "outside-record random check at match+0xF5B6",
+    "20-candidate loop with four threshold cases per side",
+    "exclude-player branch: 006F5B20 box predicate and candidate distance vs rng(4)+1",
+    "accumulator match+0xF5BA with -75/-25/-15/+15"
+  ],
+  "rng_bounds": [3, 18, 100, 4, "6*v+500", "v*v*v+25", "other_byte+25"],
+  "boundaries": [
+    {"what": "RNG 0090CFC0", "supplied": "rng proc", "missing": "draw order and state"},
+    {"what": "match+0xF5B6 record", "supplied": ["other_present", "other_byte"], "missing": "pointer to an object outside the arena"},
+    {"what": "match+0x4796 == 0", "supplied": "not reproduced", "missing": "fatal path, unreachable with a valid arena"}
+  ],
+  "findings": [
+    "distance in the exclude branch is measured from the candidate to (4, lane), not from the excluded player",
+    "side 1 applies -15 at both threshold cases; side 0 applies -25 at boundary-2 and -15 at boundary-1",
+    "v^3 is pow(v, 3.0) as proven by the 006C76A1 site (100*base^3, not 100*3^base); byte-sized v keeps the cube exact in binary64",
+    "rng(0) performs no draw",
+    "the ahead-count 006CB700 runs only when param_4 is non-null; with a null exclude the original skips it and goes straight to the outside-record check"
+  ],
+  "reachability": "006FA250 -> 006CFD70 -> 006EA760; the returned player feeds the state-7 reaction. Still not wired into a trace because 006FAD40 remains the boundary before 006FA250 runs."
+}

@@ -80,7 +80,7 @@ Uwagi do wcześniejszego szkicu:
 | Adres | Rozmiar | Co jest dostarczane | Czego nie ma |
 |---|---|---|---|
 | `006FAD40` | 21 308 B | `boundary_ok`, `commit` po zapisie przez `&param_3` | cała egzekucja akcji |
-| `006CFD70` → `006EA760` | 34 B → 1 017 B | `player_found` + dane zawodnika | wybór zawodnika przy celi (14 callees, RNG) |
+| `006CFD70` → `006EA760` | 34 B → 1 017 B | **port**: [player_lookup](player-lookup-006ea760.md), 20/20 | brak — granica usunięta |
 | `006D6F70` | — | żądanie komentarza `0x1F78` | kolejka/tekst |
 | `007103E0` | 1 547 B | `selection` | wykonanie selekcji |
 
@@ -97,11 +97,12 @@ Uwagi do wcześniejszego szkicu:
 
 - nie jest jeszcze wołany przez dispatcher — `run_match_slice` kończy się na
   `006CFE10` wewnątrz `006FAD40`, przed efektem;
-- nie portuje `006EA760` (następny naturalny klocek, jeśli chcemy usunąć
-  granicę wyboru zawodnika);
+- `006EA760` jest sportowane osobno jako [player_lookup](player-lookup-006ea760.md);
+  `player_found` można teraz liczyć tym portem zamiast wstrzykiwać;
 - nie portuje `006FAD40` (jawne 21 KB i 59 callees — nie w tej bramce).
 
 ## Następny krok
 
-1. `006EA760` (1 017 B, 14 callees) — usunięcie granicy wyboru zawodnika;
-2. albo `006BD930` (okresy) i domknięcie C6.
+1. `006BD930` (okresy) — domknięcie C6;
+2. wpięcie `player_lookup` w `boundary_effect` (zamiast injected
+   `player_found`) przy pierwszym śladzie, który przejdzie `006FAD40`.

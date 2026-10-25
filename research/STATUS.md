@@ -51,9 +51,11 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `make period` → [raport](experiments/g2-period-result.json);
   kontrakt: [match-period-port.md](functions/match-period-port.md);
 - **006FA250 sportowane w pełni** (kontrola przepływu + wszystkie zapisy,
-  `006BB9A0` jako `commentary_slot_write`); granice: `006FAD40`, wybór
-  zawodnika `006CFD70`→`006EA760`, komentarz `006D6F70`, selekcja
-  `007103E0` — [kontrakt](functions/dispatcher-006fa250.md),
+  `006BB9A0` jako `commentary_slot_write`); granice: `006FAD40`, komentarz
+  `006D6F70`, selekcja `007103E0`; wybór zawodnika `006CFD70`→`006EA760`
+  jest sportowany osobno (**20/20**,
+  [kontrakt](functions/player-lookup-006ea760.md), `make player-lookup`) —
+  [kontrakt](functions/dispatcher-006fa250.md),
   [raport](experiments/boundary-effect-result.json), `make boundary-effect`
   **16/16**. Korekty: roll = `rng(int(2*d*d))` (nie `int(d)`), `rng(0)` bez
   losowania, gałąź commentary-8 wpada w selekcję, licznik `0x8D46` czyta
@@ -61,10 +63,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **G2 nie jest zamknięta:** brak pełnego defaultu `00710ABD`,
   `006FAD40`, gałęzi choice/near-goal, `00700BD0`/`00702050`/`00713CBE`,
   `006CE460` i pełnego `007103E0`. Przegląd: [g2-dispatch-coverage](experiments/g2-dispatch-coverage-2026-10-25.json).
-- **następne:** `006EA760` (1 017 B, wybór zawodnika) albo `006BD930`
-  (okresy); `006FA250` jest wołane przez dispatcher `007109F0` z gałęzi
-  `'4'`/`'6'`/`'Z'`/`'7'`, ale ślad zatrzyma się na granicy `006FAD40`,
-  dopóki ta funkcja nie ma portu.
+- **następne:** `006BD930` (okresy) i domknięcie C6; `006FA250` jest wołane
+  przez dispatcher `007109F0` z gałęzi `'4'`/`'6'`/`'Z'`/`'7'`, ale ślad
+  zatrzyma się na granicy `006FAD40`, dopóki ta funkcja nie ma portu.
 
 ## Regresje
 
