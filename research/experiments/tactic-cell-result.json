@@ -1,0 +1,17 @@
+{
+  "format": "cm-tactic-cell-v1",
+  "date": "2026-10-25T23:55+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "functions": {"006C2BE0": 1016, "005B5270": 22},
+  "fix": {
+    "what": "tactic cell index",
+    "was": "(x + (cVar9 + slot*2)*9 + y) * 0x0C",
+    "now": "(x + (cVar9 + slot*2)*9) * 0x0C + y",
+    "evidence": "disassembly 006C2D03..006C2D35: multiply by 12 before adding y"
+  },
+  "checker": "tools/check_tactic_cell",
+  "cases": 4,
+  "mismatches": 0,
+  "ported": ["low/high nibble read", "clamp 0..8 / 0..11", "tactic_bits 8-byte role bitfield"],
+  "next": "full 006C2BE0 with 00716270/00716310/00717410; default branch 00710ABD"
+}
