@@ -33,7 +33,7 @@ int main(int argc,char **argv){
   if(SendInput(1,&event,sizeof(event))!=1)return 14;
   event.ki.dwFlags=KEYEVENTF_UNICODE|KEYEVENTF_KEYUP;if(SendInput(1,&event,sizeof(event))!=1)return 15;Sleep(120);
  }
- }else if(!strcmp(argv[3],"key") && argc==5){unsigned key=strtoul(argv[4],NULL,0);if(key!=VK_ESCAPE&&key!=VK_RETURN&&key!=VK_TAB&&key!=VK_SPACE)return 5;
+ }else if(!strcmp(argv[3],"key") && argc==5){unsigned key=strtoul(argv[4],NULL,0);if(key!=VK_ESCAPE&&key!=VK_RETURN&&key!=VK_TAB&&key!=VK_SPACE&&key!=VK_DELETE)return 5;
  if(!SetForegroundWindow(window) && GetForegroundWindow()!=window)return 8;
  INPUT event={0};event.type=INPUT_KEYBOARD;event.ki.wVk=key;
  if(SendInput(1,&event,sizeof(event))!=1)return 6;

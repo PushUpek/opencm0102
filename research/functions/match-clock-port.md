@@ -42,6 +42,16 @@ Nie przeniesiono: `006BD930`, `006CE460`, pętli aktywnych zawodników,
   dowód, że fixture decyzyjny z 90. minuty nie nadaje się do 1 minuty od
   kickoffu.
 
+## Kompozycja z okresami
+
+`advance_clock(clock, period, ticks)` łączy ticki zegara z portem okresów:
+- 12 ticków od `sub=-1` → 11 jednostek, 11 wywołań okresu, brak przejścia;
+- `unit=495` → half-time (period 990, clock 495, state 8);
+- `unit=990` → full-time (period 0, state 8).
+
+Test: `tools/check_clock_advance` — **3/3**. Zatrzymuje się na pierwszym
+rzeczywistym przejściu albo `Unported`; nie wymyśla skutków.
+
 ## Ograniczenia
 
 - Brak oracle dla tego fragmentu: testy sprawdzają arytmetykę i gałęzie

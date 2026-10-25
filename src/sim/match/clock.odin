@@ -79,3 +79,45 @@ clock_from_state :: proc(s: ^Match_State) -> Clock_State {
 		flag_8ebb = i8(a[0x8ebb]),
 	}
 }
+
+// Compose the clock ticks with the ported period transitions. The caller owns
+// both states; this stops at the first real period transition or unported
+// boundary and never invents a period effect.
+Clock_Advance :: struct {
+	ticks, units, period_calls: int,
+	kind: Period_Kind,
+	address: u32,
+	reason: string,
+}
+
+advance_clock :: proc(c: ^Clock_State, p: ^Period_State, ticks: int) -> Clock_Advance {
+	out := Clock_Advance{}
+	for _ in 0..<ticks {
+		r := clock_tick(c)
+		out.ticks += 1
+		out.units = int(c.unit)
+		if r.kind != .Period {continue}
+		p.clock = c.unit
+		pr := period_transition(p)
+		out.period_calls += 1
+		switch pr.kind {
+		case .HalfTime, .FullTime, .ExtraTime:
+			p.period = pr.period
+			p.clock = pr.clock
+			p.state = pr.state
+			p.side = pr.side
+			p.period_byte = pr.period_byte
+			out.kind = pr.kind
+			out.address = pr.address
+			out.reason = pr.reason
+			return out
+		case .Unported:
+			out.kind = .Unported
+			out.address = pr.address
+			out.reason = pr.reason
+			return out
+		case .None:
+		}
+	}
+	return out
+}
