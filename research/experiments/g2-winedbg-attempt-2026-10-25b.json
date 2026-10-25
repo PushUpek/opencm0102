@@ -1,14 +1,14 @@
 {
   "format": "cm-g2-winedbg-attempt-v2",
   "date": "2026-10-25T18:27+01:00",
-  "status": "no_pty",
+  "status": "server_options_unsupported",
   "windows_pid": 272,
-  "finding": "winedbg 292 failed with \"Can't attach process 0124: error 87\" because the current game PID is 272 (found with game_input find). With 272 winedbg --gdb hangs; script/python pty allocation fails with \"out of pty devices\".",
+  "finding": "CrossOver winedbg usage has no --no-start/--port options; passing them exits 255 before any listener. Both 64-bit and syswow64 winedbg give \"Can't attach process 0110: error 5\" for Windows PID 272.",
   "commands": [
     "wine --bottle cm01-02 winedbg 292",
     "wine --bottle cm01-02 winedbg --gdb 272",
     "script -q /dev/null ..."
   ],
   "result": "No WineDbg prompt; no ECX/this.",
-  "next": "Free pty devices / reboot, or use a Wine build with a non-interactive command channel."
+  "next": "Newer Wine winedbg with --no-start/--port, or a pty-capable --gdb proxy; this build lacks server mode."
 }
