@@ -1,0 +1,54 @@
+{
+  "format": "cm-gate-assessment-v1",
+  "date": "2026-10-25T15:05+01:00",
+  "g1": {
+    "status": "closed_with_T8_live_partial",
+    "evidence": [
+      "experiments/g1-slice-result.json",
+      "experiments/g1-live-kickoff-2026-10-25.json",
+      "experiments/g1-memory-probe-2026-10-25.json"
+    ],
+    "t8": "partial_live_kickoff_achieved: kickoff and live match (84 min, 0-0) proven; no continuous 11-unit trace; memory pointer not found"
+  },
+  "g2": {
+    "status": "open",
+    "ported": [
+      "clock",
+      "period",
+      "match_step integration",
+      "dispatcher states 2-8 (partial arms)",
+      "default first branch",
+      "cleanup busy +1",
+      "queue container/walk",
+      "ball model with RNG",
+      "candidate/commentary gates"
+    ],
+    "missing": [
+      "full default body 00710ABD",
+      "006FA250 / 006FAD40",
+      "choice/near-goal arms",
+      "00700BD0 / 00702050 / 00713CBE",
+      "006CE460",
+      "007103E0 full body",
+      "active queue growth into dispatch"
+    ],
+    "note": "Six dispatcher cases plus state 8 fallthrough and default first branch are ported; G2 boundary \"no control stubs\" is not met."
+  },
+  "g3": {
+    "status": "partial",
+    "ported": [
+      "006CD770 modelled chain with RNG",
+      "ball-out/carrier release",
+      "007160D0 busy"
+    ],
+    "missing": [
+      "0070C040/0070A910 keeper/thresholds",
+      "full player effects",
+      "possession/queue continuity"
+    ]
+  },
+  "next": [
+    "finish T11 default/006FA250 or move to T12 keeper",
+    "T8 memory diff with paused 77/78/84 snapshots"
+  ]
+}

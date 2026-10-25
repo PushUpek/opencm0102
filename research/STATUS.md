@@ -2,9 +2,11 @@
 
 ## Jedno zdanie
 
-Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8 `deferred`),
-a **G2 jest w toku**: port zegara pętli gotowy, następne `006BD930`.
-Dekompilator Ghidry działa po restarcie.
+Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8
+`partial_live_kickoff_achieved`), a **G2 jest otwarta**: zegar, okresy i
+sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
+i kolejka nie są domknięte. Ghidra MCP chwilowo nie odpowiada; dekompilacje
+są w `/tmp`.
 
 ## G0 — warsztat (domknięta 2026-10-25)
 
@@ -22,7 +24,7 @@ Dekompilator Ghidry działa po restarcie.
 | T5. `match-trace-v1` + comparator | **domknięte** | [format](structures/match-trace-v1.md), [comparator](../tools/trace/compare_trace.py); 6/6 mutacji |
 | T6. Stan meczu z fixture | **domknięte** | [src/sim/match](../src/sim/match/state.odin), [manifest](../tests/fixtures/match-snapshot-v1.json); 40 zawodników, 216 komórek, 2 kluby, 96 wpisów, `missing=0`; digest powtarzalny |
 | T7. Szkielet pętli + 1 krok | **domknięte w wariancie „jawna granica”** | [slice tool](../tools/run_match_slice/main.odin), [trace](../experiments/g1-slice-result.json); 1 jednostka, decyzja + 56 losowań, granica `006CFE10`; brak wierszy po granicy |
-| T8. Live 1 minuta | **deferred (zablokowane)** | [raport blokady](experiments/g1-live-blocked.json): brak aktywnego meczu od kickoffu, brak pełnej areny przed Kick Off, nierozwiązany crash `0x0090C510` |
+| T8. Live 1 minuta | **partial_live_kickoff_achieved** | [kickoff](experiments/g1-live-kickoff-2026-10-25.json): HSV 0–0 Man Utd, 28.07.2001, AOL Arena, mecz do 84'; [probe](experiments/g1-memory-probe-2026-10-25.json): brak ciągłego 11-unit trace, `DAT_00B67A34=0` |
 
 Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 `make fixture/state/slice/trace-selftest/trace-compare` odtwarzają wszystko.
@@ -30,7 +32,7 @@ Kontrakt przekroju: [match-slice.md](functions/match-slice.md).
 zostaje `deferred` do najbliższego meczu od kickoffu; nie udajemy, że został
 wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
 
-## G2 — pętla i dispatcher (w toku, 2026-10-25)
+## G2 — pętla i dispatcher (**otwarta**, 2026-10-25)
 
 - `src/sim/match/clock.odin`: statyczny port fragmentu zegara `006B9E72..006B9EF3`
   (`+8ED2`, `+8ED0`, `+F638*11`, `+8EBB`, `006BD930`);
@@ -42,7 +44,11 @@ wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
   i full-time (990 → 0/state 8); `tools/check_period`: **10/10**; `check_match_period_step`: **4/4**; `check_clock_advance`: **3/3**; `check_candidate_eligible`: **8/8**; `check_dispatch_first`: **8/8**; `check_dispatch_state`: **8/8** (router stanów); `check_dispatch_case8`: **3/3** (stan 8, fallthrough); `check_dispatch_default`: **5/5** (pierwszy branch defaultu); `check_cleanup_entry`: **3/3** (busy +1, granica `006FAD40`); `check_dispatch_case2`: **25/25** (stan 2, gałąź bez wyboru); `check_dispatch_case3`: **23/23** (stan 3, gałąź bez wyboru); `check_dispatch_case4`: **23/23** (stan 4, gałąź bez wyboru); `check_dispatch_case5`: **201/201** (stan 5, RNG(100)); `check_dispatch_case6`: **6/6** (stan 6, fallback); `check_dispatch_case7`: **6/6** (stan 7, bez RNG); `check_dispatch_second`: **8/8**; `check_dispatch_third`: **8/8**; `check_dispatch_tail`: **9/9**; `check_active_queue`: **7/7**; `check_queue_walk`: **7/7**; `check_ball_out`: **8/8**; `check_carrier_release`: **4/4**; `check_apply_ball_out`: **4/4**; `check_ball_place`: **5/5**; `check_apply_ball_place`: **3/3**; `check_ball_after_action`: **3/3**; `check_ball_jitter`: **5/5**; `check_ball_jitter_place`: **3/3**; `check_ball_player_loop`: **4/4**; `check_ball_full`: **3/3**; `check_ball_jitter_rng`: **20/20**; `check_ball_place_rng`: **20/20**; `check_ball_player_loop_rng`: **20/20**; `check_player_busy`: **4/4**; `check_apply_player_loop`: **3/3**; `check_ball_full_rng`: **20/20**; `make ball-fixture`: subject 0, place state 3, boundary `0070C040`; `make ball-full-fixture`: arena state 3, applied 0, boundary `0070C040`; `check_commentary_gate`: **8/8**;
   `make period` → [raport](experiments/g2-period-result.json);
   kontrakt: [match-period-port.md](functions/match-period-port.md);
-- **następne:** gałęzie 1155/1320, `006CE460`, kolejka aktywnych, `007103E0`.
+- **G2 nie jest zamknięta:** brak pełnego defaultu `00710ABD`, `006FA250`/
+  `006FAD40`, gałęzi choice/near-goal, `00700BD0`/`00702050`/`00713CBE`,
+  `006CE460` i pełnego `007103E0`. Przegląd: [g2-dispatch-coverage](experiments/g2-dispatch-coverage-2026-10-25.json).
+- **następne:** dokończyć default/`006FA250` albo przejść do `0070C040`;
+  T8 wymaga diffu snapshotów, nie skanu ekranowej minuty.
 
 ## Regresje
 
