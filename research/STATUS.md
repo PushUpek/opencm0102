@@ -76,6 +76,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **predykaty defaultu** (`006CB910`, `006CB930`, `006C4180`, `00713D90`)
   sportowane — `check_default_predicates`: **8/8**
   (`make default-predicates`).
+- **`006BBA80`** (selektor ostatniego zdarzenia, RNG 200) sportowane —
+  `check_last_event`: **9/9** (`make last-event`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
