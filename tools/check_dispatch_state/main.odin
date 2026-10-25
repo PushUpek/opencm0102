@@ -25,8 +25,14 @@ main :: proc() {
 	}
 	{
 		s := r.seed_explicit(0)
-		got := m.dispatch_state(&s, table[:], .Bits_24, {match_state = 1})
-		if got.kind != .Unported || got.boundary != 0x710abd {os.exit(3)}
+		got := m.dispatch_state(&s, table[:], .Bits_24, {match_state = 0, param1 = 4, side = 0})
+		if got.kind != .Default || got.boundary != 0x71101c {os.exit(3)}
+		cases += 1
+	}
+	{
+		s := r.seed_explicit(0)
+		got := m.dispatch_state(&s, table[:], .Bits_24, {match_state = 1, param1 = 3})
+		if got.kind != .Default || got.boundary != 0x710abd {os.exit(3)}
 		cases += 1
 	}
 	fmt.printf("cases=%d mismatches=0\n", cases)
