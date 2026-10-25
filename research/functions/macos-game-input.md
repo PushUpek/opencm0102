@@ -32,6 +32,16 @@ wine --bottle cm-analysis --no-update --no-gui \
   build/game_input.exe 292 131172 click 45 115
 ```
 
+## Tactics / Team Selection (2026-10-25)
+
+- `Tactics → Set To Default → 4-4-2 Defensive` działa (hover + klik), ale
+  ustawia tylko formację; na boisku zostają Barthez i Wes Brown.
+- Klik w puste **DR** otwiera dialog **„Defender Centre Right”** z
+  instrukcjami, nie listę zawodników.
+- **Edit** ma Undo/Copy/Copy All/Paste/Reflect/Show Runs — brak wyboru XI.
+- To blokuje T8: Team Selection wymaga 11 outfield, a nie znaleziono flow
+  przypisania.
+
 ## Ograniczenia
 
 - Współrzędne client zależą od aktualnego `bounds`; po każdym ruchu okna
