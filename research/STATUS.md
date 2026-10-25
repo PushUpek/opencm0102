@@ -150,6 +150,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00713FC0`** — `local_221` (`0x10`/`0x12`/`0x14`/`0`) i brama
   `+0x9766`/`0x800000` sportowane — `check_selection_effort`: **5/5**
   (`make selection-effort`).
+- **`00713FC0`** — korekty `y` (C7/E2, `count_ahead`, `lane_delta`) i krok
+  pasa sportowane — `check_selection_y`: **6/6** (`make selection-y`);
+  ścieżka `+0x1AA == 0` domknięta między komórką docelową a ogonem.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
