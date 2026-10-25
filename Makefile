@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance loop-control period period-step period-scores candidate dispatch-first dispatch-second dispatch-third dispatch-tail dispatch-state dispatch-case2 dispatch-case3 dispatch-case4 dispatch-case5 dispatch-case6 dispatch-case7 dispatch-case8 dispatch-default cleanup-entry pass-target pass-validity path-distance choice-angle match-tables table-distance player-side ball-cell tactic-cell tactic-side tactic-lookup boundary-reaction selection-trigger boundary-event boundary-effect player-lookup team-stats period-reset role tactic-resolve default-predicates last-event default-prologue action-result action-follow action-chain candidate-gate loop-helpers extreme-players player-list live-clock-jsonl accept-ball active-queue queue-walk group-pressure group-pressure-arena ball-out ball-out-apply ball-place apply-ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full ball-full-rng ball-fixture ball-full-fixture player-busy apply-player-loop penalty-prefix penalty-fixture carrier-release commentary-gate trace-selftest trace-compare
+        fixture state slice clock clock-advance loop-control period period-step period-scores candidate dispatch-first dispatch-second dispatch-third dispatch-tail dispatch-state dispatch-case2 dispatch-case3 dispatch-case4 dispatch-case5 dispatch-case6 dispatch-case7 dispatch-case8 dispatch-default cleanup-entry pass-target pass-validity path-distance choice-angle match-tables table-distance player-side ball-cell tactic-cell tactic-side tactic-lookup boundary-reaction selection-trigger boundary-event boundary-effect player-lookup team-stats period-reset role tactic-resolve default-predicates last-event default-prologue action-result action-follow action-chain candidate-gate loop-helpers extreme-players player-list ball-adjust live-clock-jsonl accept-ball active-queue queue-walk group-pressure group-pressure-arena ball-out ball-out-apply ball-place apply-ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full ball-full-rng ball-fixture ball-full-fixture player-busy apply-player-loop penalty-prefix penalty-fixture carrier-release commentary-gate trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -273,6 +273,9 @@ extreme-players:
 
 player-list:
 	$(ODIN) run tools/check_player_list -o:speed
+
+ball-adjust:
+	$(ODIN) run tools/check_ball_adjust -o:speed
 
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
