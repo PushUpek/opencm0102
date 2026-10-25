@@ -1,0 +1,9 @@
+{
+  "format": "cm-g2-memory-probe-v1",
+  "date": "2026-10-25T17:30+01:00",
+  "status": "match_pointer_not_found",
+  "game": "Bolton 0-0 Man Utd, 18.08.2001, Premier Division, live at 3",
+  "probe": "game_mem 292: 0x00B67A34 = 0. Reading base+0xB67A34 (double-based) gives an unaligned non-pointer word and garbage clock/period.",
+  "conclusion": "The documented match pointer at 0x00B67A34 is not populated in this launch; no RNG/possession JSONL possible without locating the real match object.",
+  "next": "Scan writable memory for clock/period structure or use a debugger breakpoint, not a fixed global."
+}
