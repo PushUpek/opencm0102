@@ -56,9 +56,6 @@ def main() -> int:
     entries = [e for e in plan["entries"] if not args.only or e["address"] in args.only]
     done = skipped = failed = 0
     for e in entries:
-        if e.get("status") == "success" and not args.force:
-            skipped += 1
-            continue
         addr, desired = e["address"], e["name"]
         try:
             current = get_function(addr)

@@ -34,6 +34,11 @@ make install-hooks         # git hooks -> tools/audit/hooks
 - `profile` is `core`, `slow` or `known-red`.
 - `known_red: true` makes a failing run expected. It is still recorded, never
   skipped silently.
+- The known-red corpus is a preserved 466 MB artefact in `build/evidence-g0/`
+  (gitignored). On a fresh clone the check reports
+  `skipped_known_red_artifact`, not a failure; see the case-63 report.
+- The `slow` profile rebuilds `decision_execution_post_helpers` (>5 min); it is
+  not part of `make audit`.
 
 ## Rules
 

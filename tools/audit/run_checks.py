@@ -103,14 +103,14 @@ def main() -> int:
             "reason": c.get("reason"),
         }
         if not checker.exists():
-            row.update(status="missing_checker", exit=None, stdout="", stderr="")
+            row.update(status="skipped_known_red_artifact" if known_red else "missing_checker", exit=None, stdout="", stderr="")
             results.append(row)
-            print(f'FAIL {cid:40s} missing checker {checker}')
+            print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing checker {checker}')
             continue
         if not corpus.exists():
-            row.update(status="missing_corpus", exit=None, stdout="", stderr="")
+            row.update(status="skipped_known_red_artifact" if known_red else "missing_corpus", exit=None, stdout="", stderr="")
             results.append(row)
-            print(f'FAIL {cid:40s} missing corpus {corpus}')
+            print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing corpus {corpus}')
             continue
 
         bin_path = BIN_DIR / cid
@@ -158,7 +158,7 @@ def main() -> int:
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out_path = args.out or ROOT / f"research/experiments/regression-{stamp}.json"
-    summary = {s: sum(1 for r in results if r["status"] == s) for s in ("pass", "known_red", "fail", "missing_checker", "missing_corpus", "build_failed")}
+    summary = {s: sum(1 for r in results if r["status"] == s) for s in ("pass", "known_red", "fail", "missing_checker", "missing_corpus", "build_failed", "skipped_known_red_artifact")}
     report = {
         "format": "cm-regression-v1",
         "date": datetime.now(timezone.utc).isoformat(),
