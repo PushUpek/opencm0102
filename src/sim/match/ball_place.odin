@@ -77,3 +77,12 @@ ball_after_action :: proc(arena: []u8, player_at: int, input: Ball_Place_Input) 
 	out := apply_ball_out(arena, player_at, Ball_Out_Input{x = r.x, y = r.y, state = i8(r.state), side = r.side, param_1 = r.side})
 	return {place = r, out = out, ok = out.ok}
 }
+
+// Compose the jitter prefix with the deterministic placement and ball-out.
+ball_after_action_jitter :: proc(arena: []u8, player_at: int, jitter: Ball_Jitter_Input, base: Ball_Place_Input) -> Ball_After_Action {
+	j := ball_jitter(jitter)
+	place := base
+	place.x = j.x
+	place.y = j.y
+	return ball_after_action(arena, player_at, place)
+}

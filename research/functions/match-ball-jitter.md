@@ -20,6 +20,16 @@ Losowania są **wejściem** w kolejności; port nie tyka RNG.
 Test: `tools/check_ball_jitter` — **5/5** (brak jittera, wymuszony x=-1/x=9,
 jedno przejście, pętla y=12→11).
 
+## Złożenie z ustawieniem
+
+`ball_after_action_jitter` podstawia wynik jittera do `ball_after_action`:
+- brak jittera → in-play, strona czyszczona przez ball-out;
+- `x<2` → `x=-1`, czyli **poza 0..8**, stąd ball-out daje state 2/side 1
+  (nie state 3, bo to gałąź `y<0`);
+- pętla `y=12→11` → z powrotem in-play.
+
+Test: `tools/check_ball_jitter_place` — **3/3**.
+
 ## Granice
 
 - Brak oracle; testy syntetyczne.
