@@ -120,6 +120,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`007160F0`** (zawodnik przeciwnej strony po rekordzie rejestru) sportowane
   z wstrzykiwanym `registry_base` — `check_find_role_player`: **6/6**
   (`make find-role-player`).
+- **`00714D40`** — prefiks wejścia sportowany (ścieżka `-1` z `rng(0x14)`,
+  bit 4, rola, ścieżka offside `006C2A40` + `006F46B0`) z granicą
+  `006F09F0`; `check_selection_entry`: **5/5** (`make selection-entry`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
