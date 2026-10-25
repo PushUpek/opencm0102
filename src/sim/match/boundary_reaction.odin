@@ -41,3 +41,30 @@ boundary_counters :: proc(counter: ^u8, player_apps: ^u8, busy: ^i8) {
 	player_apps^ += 1
 	busy^ -= 1
 }
+
+// Full state-7 side effects of 006FA250, minus the commentary queue/006BB9A0
+// calls (the caller performs them using the returned commentary code).
+Boundary_State7 :: struct {
+	commentary: u16,
+	ball_x, ball_y: i8,
+	state: u8,
+	match_side: bool,
+	f582: u32,
+}
+
+boundary_state7_apply :: proc(match: []u8, player: []u8, side: u8, x, y: i8) -> (effects: Boundary_State7, ok: bool) {
+	if len(match) < 0xF586 || len(player) < 0x104 {return {}, false}
+	counter_at := 0xF5CA + int(side)*0x36
+	if counter_at >= len(match) {return {}, false}
+	match[counter_at] += 1
+	player[0x13] += 1
+	match[0x8EA7] = u8(x)
+	match[0x8EA8] = u8(y)
+	match[0x8EB2] = 7
+	match[0x8EAE] = side == 0 ? 1 : 0
+	match[0xF582] = 0
+	match[0xF583] = 0
+	match[0xF584] = 0
+	match[0xF585] = 0
+	return {commentary = 0x1F78, ball_x = x, ball_y = y, state = 7, match_side = side == 0, f582 = 0}, true
+}

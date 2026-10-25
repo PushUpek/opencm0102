@@ -29,5 +29,14 @@ main :: proc() {
 		m.boundary_counters(&c, &apps, &busy)
 		if c != 3 || apps != 6 || busy != 2 {os.exit(3)};cases += 1
 	}
+	{
+		match := make([]u8, 0x10000);defer delete(match)
+		player := make([]u8, 0x200);defer delete(player)
+		match[0xF5CA] = 2;player[0x13] = 5
+		e, ok := m.boundary_state7_apply(match, player, 0, 4, 5)
+		if !ok || e.commentary != 0x1F78 || e.state != 7 || !e.match_side || e.f582 != 0 {os.exit(3)}
+		if match[0xF5CA] != 3 || player[0x13] != 6 || match[0x8EA7] != 4 || match[0x8EA8] != 5 || match[0x8EB2] != 7 || match[0x8EAE] != 1 {os.exit(3)}
+		cases += 1
+	}
 	fmt.printf("cases=%d mismatches=0\n", cases)
 }
