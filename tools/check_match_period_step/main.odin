@@ -43,6 +43,10 @@ main :: proc() {
 		if !r.period_called || r.period_kind != .FullTime || r.period_code != 4 || s.period != 0 {
 			fmt.eprintf("full-time step got %v period=%d\n", r, s.period);os.exit(3)
 		}
+		meta := int(m.read_u32(s.fixture.arena[:], 0x4792) - m.FIXTURE_BASE)
+		if s.fixture.arena[meta+0x43] != s.fixture.arena[0xf5bd] || s.fixture.arena[meta+0x44] != s.fixture.arena[0xf5f3] {
+			fmt.eprintf("full-time score copy missing\n");os.exit(3)
+		}
 		free(s);cases += 1
 	}
 	{

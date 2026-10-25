@@ -16,6 +16,12 @@ Port: `copy_period_scores` w `src/sim/match/period.odin`.
 Test: `tools/check_period_scores` — **6/6** (cztery okresy, nieznany period,
 zły wskaźnik meta).
 
+## Integracja
+
+`match_step` wywołuje `copy_period_scores` dla half-time/full-time/extra-time
+przed aktualizacją `period`. Test `check_match_period_step` sprawdza teraz
+także `meta+0x43/+0x44` po full-time — **4/4**.
+
 ## Granice
 
 - Brak oracle; to tylko kopie bajtów.

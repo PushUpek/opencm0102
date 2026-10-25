@@ -24,6 +24,7 @@ match_step :: proc(s: ^Match_State, table: []i32) -> Match_Step_Result {
 		pr := period_transition(&p)
 		switch pr.kind {
 		case .HalfTime, .FullTime, .ExtraTime:
+			_ = copy_period_scores(s.fixture.arena[:], p.period)
 			s.period = pr.period
 			s.clock = pr.clock
 			s.model.state = pr.state
