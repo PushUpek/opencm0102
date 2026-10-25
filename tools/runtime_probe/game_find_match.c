@@ -42,8 +42,17 @@ int main(int argc, char **argv) {
                     if (!rd(p, obj + 0xf5bd, &sh, 1)) continue;
                     if (!rd(p, obj + 0xf5f3, &sa, 1)) continue;
                     if (st > 8 || side > 1 || bx > 8 || by > 11 || sh > 20 || sa > 20) continue;
-                    printf("obj=0x%08lx clock=%d period=%d state=%u side=%u ball=%u,%u score=%u-%u\n",
-                           (unsigned long)obj, clock, period, st, side, bx, by, sh, sa);
+                    uint32_t club = 0, players = 0, sel = 0;
+                    if (!rd(p, obj + 0x4792, &club, 4) || club < 0x10000 || club > 0x7fff0000) continue;
+                    if (!rd(p, obj + 0x19, &players, 4) || players < 0x10000 || players > 0x7fff0000) continue;
+                    if (!rd(p, obj + 0xf57a, &sel, 4)) continue;
+                    if (sel != 0 && (sel < 0x10000 || sel > 0x7fff0000)) continue;
+                    unsigned char probe_byte = 0;
+                    if (!rd(p, club, &probe_byte, 1)) continue;
+                    if (!rd(p, players, &probe_byte, 1)) continue;
+                    if (sel != 0 && !rd(p, sel, &probe_byte, 1)) continue;
+                    printf("obj=0x%08lx clock=%d period=%d state=%u side=%u ball=%u,%u score=%u-%u club=0x%08x players=0x%08x sel=0x%08x\n",
+                           (unsigned long)obj, clock, period, st, side, bx, by, sh, sa, club, players, sel);
                     if (++found >= 20) { free(buf); CloseHandle(p); return 0; }
                 }
                 off += chunk;

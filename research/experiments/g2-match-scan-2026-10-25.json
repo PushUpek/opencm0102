@@ -1,16 +1,17 @@
 {
   "format": "cm-g2-match-scan-v1",
   "date": "2026-10-25T17:35+01:00",
-  "status": "candidates_only",
+  "status": "filtered_candidates_only",
   "game": "Bolton 0-0 Man Utd, 18.08.2001, live 3 paused",
   "method": "scan writable memory for i16 clock 1..10, i16 period=1 at +4, then validate +8EB2/+8EAE/+8EA7/+8EA8/+F5BD/+F5F3",
   "candidates": [
-    "0x00AD955C",
-    "0x00AD9E30",
-    "0x00ADA578",
-    "0x00ADA5B8",
-    "0x00ADA6D0"
+    "0x015248B4",
+    "0x0154A434",
+    "0x0154A93C",
+    "0x0154B4BC",
+    "0x0154C084"
   ],
-  "note": "Several low-region and 0x00ADxxxx candidates pass; none verified as the real match object.",
-  "next": "Resume, rescan, keep candidates whose clock increments; then read score/possession/RNG."
+  "note": "Pointer readability still passes by chance; no candidate verified by clock movement. 0x00B67A34 remains 0.",
+  "next": "Resume, rescan, keep candidates whose clock increments; then read score/possession/RNG.",
+  "filter": "clock 1..10, period 1, state/side/ball/score ranges, +0x4792/+0x19/+0xF57A pointers must be in range AND readable"
 }
