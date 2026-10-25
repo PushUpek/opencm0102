@@ -1,0 +1,18 @@
+{
+  "format": "cm-match-tables-v1",
+  "distance": {
+    "path": "tests/fixtures/distance-table-v1.bin",
+    "address": "0x00A15E44",
+    "count": 108,
+    "element": "f32le",
+    "sha256": "898bbb4699c000e6f06cba789acc493c22e53a309d88c61896b39ca8f8c66a57"
+  },
+  "angles": {
+    "path": "tests/fixtures/choice-angle-table-v1.bin",
+    "address": "0x00B67C30",
+    "count": 407,
+    "element": "i16le",
+    "sha256": "0154c3b19f379dd323ea52ba25a482329cfbca488027021850338e5cec340019"
+  },
+  "source": "Ghidra MCP read_memory on cm0102.exe, 2026-10-25"
+}
