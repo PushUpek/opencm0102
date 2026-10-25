@@ -105,6 +105,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   (`make off-ball`).
 - **`006D4A20`** (poziom trudności z `0079CE10` jako granicą) sportowane —
   `check_difficulty`: **9/9** (`make difficulty`).
+- **`006F55C0`** (energia/kondycja z `auxiliary_rolls` i `pow`) sportowane —
+  `check_energy`: **5/5** (`make energy`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
@@ -148,7 +150,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **17/51 (33%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`.
+- `006B98C0` (pętla): **18/51 (35%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`.
 
 ## Ghidra
 
