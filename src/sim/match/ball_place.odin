@@ -86,3 +86,36 @@ ball_after_action_jitter :: proc(arena: []u8, player_at: int, jitter: Ball_Jitte
 	place.y = j.y
 	return ball_after_action(arena, player_at, place)
 }
+
+// Full modelled pipeline of 006CD770 minus the real RNG/007160D0 effects:
+// optional carrier release, jitter, deterministic placement, ball-out and the
+// per-player selection loop. Each sub-step is a verified port; this function
+// only fixes their order.
+Ball_Full_Result :: struct {
+	release_called: bool,
+	release_ok: bool,
+	place: Ball_Place_Result,
+	out: Ball_Out_Apply,
+	loop: Player_Loop_Result,
+	ok: bool,
+}
+
+ball_full_action :: proc(arena: []u8, player_at: int, carrier_present: bool, jitter: Ball_Jitter_Input, base: Ball_Place_Input, loop_input: Player_Loop_Input) -> Ball_Full_Result {
+	out := Ball_Full_Result{}
+	if carrier_present {
+		out.release_called = true
+		out.release_ok = carrier_release(arena, player_at)
+		if !out.release_ok {return out}
+	}
+	j := ball_jitter(jitter)
+	place_input := base
+	place_input.x = j.x
+	place_input.y = j.y
+	placed, ok := apply_ball_place(arena, player_at, place_input)
+	if !ok {return out}
+	out.place = placed
+	out.out = apply_ball_out(arena, player_at, Ball_Out_Input{x = placed.x, y = placed.y, state = i8(placed.state), side = placed.side, param_1 = placed.side})
+	out.loop = ball_player_loop(loop_input)
+	out.ok = out.out.ok
+	return out
+}
