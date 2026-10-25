@@ -5,7 +5,7 @@
 Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8
 `blocked_continuous_trace` — live osiągnięty, ciągły trace udokumentowanie zablokowany), a **G2 jest otwarta**: zegar, okresy i
 sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
-i kolejka nie są domknięte. macos-cu: OCR/AXRaise działają, ale CGEvent/Win32 clicks nie docierają; restart gry przez wine nie utworzył okna; po restarcie użytkownika **Win32 input działa** (`HWND 131172`, PID 292) — [raport](experiments/game-input-restart-2026-10-25.json); doszedłem do 26.7 Team Selection/Tactics, XI puste — [postęp](experiments/game-input-progress-2026-10-25.json); druga próba live zablokowana na pustej XI — [raport](experiments/g1-live-restart-2026-10-25b.json); klik w puste DR otwiera instrukcje, nie listę zawodników — [raport](experiments/g1-live-team-selection-2026-10-25.json). Pomocniki: `tools/macos/`. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
+i kolejka nie są domknięte. macos-cu: OCR/AXRaise działają, ale CGEvent/Win32 clicks nie docierają; restart gry przez wine nie utworzył okna; po restarcie użytkownika **Win32 input działa** (`HWND 131172`, PID 292) — [raport](experiments/game-input-restart-2026-10-25.json); doszedłem do 26.7 Team Selection/Tactics, XI puste — [postęp](experiments/game-input-progress-2026-10-25.json); druga próba live zablokowana na pustej XI — [raport](experiments/g1-live-restart-2026-10-25b.json); klik w puste DR otwiera instrukcje, a Edit nie ma wyboru zawodników — [raport](experiments/g1-live-team-selection-2026-10-25b.json). Pomocniki: `tools/macos/`. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
 C i jest jawną granicą, nie szybkim portem.
 
 ## Handoff
