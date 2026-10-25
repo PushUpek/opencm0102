@@ -31,6 +31,12 @@ stronę i zwalnia nosiciela, więc wynik może różnić się od zapisu place.
 Test: `tools/check_ball_after_action` — **3/3** (in-play czyści stronę,
 wyjście górą daje state 3/side 1, aktywny stan nie jest czyszczony).
 
+## Zapis areny
+
+`apply_ball_place_result` zapisuje `x/y/state/extra/side`, kąt i liczniki;
+`apply_ball_place` woła go z `extra=0`. Test `tools/check_apply_ball_place`
+— **3/3** (pełny zapis z `extra=9`, zły wskaźnik, ujemny offset).
+
 ## Granice
 
 - Brak oracle; to podzbiór, nie pełny `006CD770`.
