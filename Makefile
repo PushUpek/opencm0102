@@ -5,7 +5,7 @@ PACKAGES = src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check annotations install-hooks \
-        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply carrier-release commentary-gate trace-selftest trace-compare
+        fixture state slice clock clock-advance period period-step candidate dispatch-first dispatch-second dispatch-third dispatch-tail active-queue queue-walk ball-out ball-out-apply ball-place carrier-release commentary-gate trace-selftest trace-compare
 
 audit:
 	$(PYTHON) tools/audit/run_checks.py --profile core --hash
@@ -87,3 +87,6 @@ carrier-release:
 
 ball-out-apply:
 	$(ODIN) run tools/check_apply_ball_out -o:speed
+
+ball-place:
+	$(ODIN) run tools/check_ball_place -o:speed
