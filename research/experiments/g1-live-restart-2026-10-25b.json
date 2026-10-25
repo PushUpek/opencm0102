@@ -1,0 +1,24 @@
+{
+  "format": "cm-g1-live-restart-v1",
+  "date": "2026-10-25T16:20+01:00",
+  "status": "blocked_empty_xi",
+  "instance": {
+    "hwnd": 131172,
+    "pid": 292,
+    "cgwindow": 91662,
+    "client": [
+      800,
+      600
+    ]
+  },
+  "progress": "14.7.01 -> 18.7 European fixtures -> 21.7 news -> 26.7 Friendlies (FC Bayern v Man Utd) -> Team Selection/Tactics",
+  "input": "Win32 SendInput works; CGEvent does not. Continue at client (45,115) advanced days.",
+  "blocker": "Team Selection says no outfield players selected; Tactics is empty; checkbox clicks did not visibly select Brown/May.",
+  "evidence": [
+    "experiments/game-input-restart-2026-10-25.json",
+    "experiments/game-input-progress-2026-10-25.json",
+    "functions/macos-game-input.md"
+  ],
+  "conclusion": "No new continuous 11-unit trace. G1 remains closed under the documented-block rule; this attempt is recorded as a second, failed live path.",
+  "next": "Populate XI in Tactics/Team Selection or load a pre-match save, then kick off."
+}
