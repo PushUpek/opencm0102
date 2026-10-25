@@ -21,7 +21,7 @@ Aktualizacja: 2026-10-25. Lista jest aktualizowana podczas pracy w tym czacie.
 - `src/sim/match/period.odin`: half-time `495 → 990/495/state 8` i
   full-time `990 → 0/state 8`; `+8EB7` przesuwa próg; period 0/1 → kod 4;
   `+8EB2=5` → 0; 1155/1320 → jawne `Unported(006BDFE5)`.
-- `tools/check_period`: **9/9**; `make period` zapisuje
+- `tools/check_period`: **10/10**; `make period` zapisuje
   [raport](experiments/g2-period-result.json).
 - Kontrakt: [match-period-port.md](functions/match-period-port.md).
 - Brak oracle; `006CE460`, kopie wyników do `meta+43..48`, resety 40

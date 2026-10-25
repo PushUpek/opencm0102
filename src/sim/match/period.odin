@@ -10,6 +10,7 @@ Period_Kind :: enum {
 	None,
 	HalfTime,
 	FullTime,
+	ExtraTime,
 	Unported,
 }
 
@@ -73,18 +74,24 @@ period_transition :: proc(p: ^Period_State) -> Period_Result {
 			reason = "full-time: score copy, player resets and 006CE460(0) are not executed",
 		}
 	case 1155:
+		if i32(p.clock) <= i32(p.period_byte) + 1155 {
+			return {kind = .None, code = 0, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+		}
 		return {
-			kind = .Unported,
-			code = 0,
-			period = p.period,
-			clock = p.clock,
-			state = p.state,
-			side = p.side,
-			period_byte = p.period_byte,
+			kind = .ExtraTime,
+			code = 3,
+			period = 1320,
+			clock = 1155,
+			state = 8,
+			side = p.next_side,
+			period_byte = 0,
 			address = 0x006bdfe5,
-			reason = "extra-time first half branch is not ported",
+			reason = "end of extra-time first half: 0x20F3 commentary and 006CE460(1) are not executed",
 		}
 	case 1320:
+		if p.flag_1a8 == 0 && i32(p.clock) <= i32(p.period_byte) + 1320 {
+			return {kind = .None, code = 0, period = p.period, clock = p.clock, state = p.state, side = p.side, period_byte = p.period_byte}
+		}
 		return {
 			kind = .Unported,
 			code = 0,
@@ -94,7 +101,7 @@ period_transition :: proc(p: ^Period_State) -> Period_Result {
 			side = p.side,
 			period_byte = p.period_byte,
 			address = 0x006bdfe5,
-			reason = "penalty branch is not ported",
+			reason = "penalty branch and score-dependent extra-time effects are not ported",
 		}
 	}
 	return {

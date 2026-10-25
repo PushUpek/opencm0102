@@ -12,11 +12,12 @@ Data: 2026-10-25. Źródło: dekompilacja `006BD930` (Ghidra 12.2).
 | `+8ED4 = 495` | `clock > +8EB7 + 495` | **half-time**: kod 1, period 990, clock 495, state 8, strona `+8EB6`, period_byte 0 |
 | `+8ED4 = 990` | `clock <= +8EB7 + 990` | kod 0 |
 | `+8ED4 = 990` | `clock > +8EB7 + 990` | **full-time**: kod 4, period 0, state 8, period_byte 0 |
-| `+8ED4 = 1155` | — | `Unported` (`006BDFE5`) |
+| `+8ED4 = 1155` | `clock <= +8EB7 + 1155` | kod 0 |
+| `+8ED4 = 1155` | `clock > +8EB7 + 1155` | **koniec 1. połowy dogrywki**: kod 3, period 1320, clock 1155, state 8, strona `+8EB6` |
 | `+8ED4 = 1320` | — | `Unported` (`006BDFE5`) |
 | inne | — | `Unported` (`006BDE5C`) |
 
-Kod: `src/sim/match/period.odin`. Testy: `tools/check_period` — **9/9**.
+Kod: `src/sim/match/period.odin`. Testy: `tools/check_period` — **10/10**.
 Raport: `make period` → `research/experiments/g2-period-result.json`.
 
 ## Czego nie ma
