@@ -18,18 +18,13 @@ int main(int argc,char**argv){
      int16_t period;memcpy(&period,buf+i+4,2);
      if(period!=990 && period!=495 && period!=0)continue;
      uint32_t base=(uint32_t)(uintptr_t)mbi.BaseAddress+i-0x8ed0;
-     uint32_t meta=0;ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0x4792),&meta,4,NULL);
-     if(meta<0x00100000 || meta>0x7fffffff)continue;
-     uint8_t qcount=0;ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0x8eb8),&qcount,1,NULL);
-     if(qcount>22)continue;
      uint8_t state=0,home=0,away=0,side=0;
      ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0x8eb2),&state,1,NULL);
      ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0x8eae),&side,1,NULL);
      ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0xf5bd),&home,1,NULL);
      ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0xf5f3),&away,1,NULL);
-     if(state>8 || (side!=0 && side!=1 && side!=255))continue;
      uint32_t carrier=0,second=0;ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0xf582),&carrier,4,NULL);ReadProcessMemory(p,(LPCVOID)(uintptr_t)(base+0x8f7a),&second,4,NULL);
-     printf("base=0x%08x meta=0x%08x q=%u carrier=0x%08x second=0x%08x state=%u side=%u score=%u-%u\n",base,meta,qcount,carrier,second,state,side,home,away);
+     printf("base=0x%08x state=%u side=%u score=%u-%u\n",base,state,side,home,away);
      found++;
     }
    }
