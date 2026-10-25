@@ -5,7 +5,7 @@
 Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8
 `blocked_continuous_trace` — live osiągnięty, ciągły trace udokumentowanie zablokowany), a **G2 jest otwarta**: zegar, okresy i
 sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
-i kolejka nie są domknięte. macos-cu: OCR gry działa, ale CGEvent nie dociera do Wine; Win32 `game_input` zawiesza się. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
+i kolejka nie są domknięte. macos-cu: OCR i AXRaise działają, ale CGEvent/Win32 clicks nie docierają do Wine; `game_input` zawiesza się. Pomocniki: `tools/macos/`. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
 C i jest jawną granicą, nie szybkim portem.
 
 ## Handoff

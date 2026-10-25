@@ -35,5 +35,11 @@
     }
   ],
   "conclusion": "macos-cu is excellent for observing the Wine game (OCR + window bounds), but native CGEvent clicks were not accepted by the game. Win32 SendInput remains the intended path; it hung in this state. T8 continuous trace remains blocked.",
-  "next": "Use macos-cu OCR for exact controls, and either fix Win32 input hang or attach an in-process probe."
+  "next": "Use macos-cu OCR for exact controls, and either fix Win32 input hang or attach an in-process probe.",
+  "ax_raise": "First AXUIElementPerformAction(kAXRaiseAction) for pid 7075 returned \"raised 1\"; later attempt returned ax err -25204. Window is occluded by Harness/Safari/Ghidra in z-order.",
+  "occlusion": "macos_shot windows lists game 88472 under the Harness/Safari/Ghidra windows; hiding those apps exposed the game capture (1600x1256), but clicks still did not toggle Resume.",
+  "helpers": [
+    "tools/macos/raise_game.swift",
+    "tools/macos/click_hold.swift"
+  ]
 }
