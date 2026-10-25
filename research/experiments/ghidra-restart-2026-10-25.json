@@ -1,0 +1,12 @@
+{
+  "format": "cm-ghidra-restart-2026-10-25",
+  "date": "2026-10-25T15:10+01:00",
+  "status": "mcp_up_program_not_loaded",
+  "gui": "ghidraRun cm.gpr started; Java PID 30104",
+  "mcp": "http://127.0.0.1:8089/check_connection -> ok, server_kind=gui, version=7.0.0",
+  "open_project": "POST /open_project with cm.gpr returned {\"success\":true,\"project\":\"cm\",\"headless\":true}",
+  "open_program": "POST /open_program /cm0102.exe -> {\"error\":\"No project open. Call /open_project first.\"}",
+  "disassemble": "disassemble_function 006FAD40 -> {\"error\":\"No program loaded.\"}",
+  "conclusion": "Ghidra GUI/MCP are running, but the program is not loaded in the MCP context; no new decompilation was possible. Cached /tmp decompilations remain usable.",
+  "next": "Load cm0102.exe in the Ghidra GUI (or fix the MCP project/program context), then retry 006FAD40."
+}

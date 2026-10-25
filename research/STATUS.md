@@ -5,8 +5,8 @@
 Etap 5 jest na **~30%**; **G0 i G1 są domknięte** (G1 z T8
 `partial_live_kickoff_achieved`), a **G2 jest otwarta**: zegar, okresy i
 sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
-i kolejka nie są domknięte. Ghidra MCP chwilowo nie odpowiada; dekompilacje
-są w `/tmp`.
+i kolejka nie są domknięte. Ghidra MCP wstał po restarcie, ale **program nie jest załadowany**
+(`No program loaded`); dekompilacje są w `/tmp`.
 
 ## G0 — warsztat (domknięta 2026-10-25)
 
