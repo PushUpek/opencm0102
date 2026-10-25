@@ -94,6 +94,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   (`check_player_lookup` nadal 20/20).
 - **małe callees pętli** `00714D00`/`006BBA10`/`006BD6B0` sportowane —
   `check_loop_helpers`: **8/8** (`make loop-helpers`).
+- **`006CD660`** (skrajni zawodnicy obu stron) sportowane —
+  `check_extreme_players`: **6/6** (`make extreme-players`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
@@ -137,7 +139,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **12/51 (24%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`.
+- `006B98C0` (pętla): **13/51 (25%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`.
 
 ## Ghidra
 
