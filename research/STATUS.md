@@ -39,7 +39,7 @@ wykonany. Wszystkie artefakty T5–T7 są gotowe i powtarzalne.
   do `period`, drugi do `scheduled_end` — migawka nie jest normalnym zegarem;
 - kontrakt: [match-clock-port.md](functions/match-clock-port.md);
 - `src/sim/match/period.odin`: normalne half-time (495 → 990/495/state 8)
-  i full-time (990 → 0/state 8); `tools/check_period`: **10/10**; `check_match_period_step`: **4/4**; `check_clock_advance`: **3/3**;
+  i full-time (990 → 0/state 8); `tools/check_period`: **10/10**; `check_match_period_step`: **4/4**; `check_clock_advance`: **3/3**; `check_candidate_eligible`: **8/8**;
   `make period` → [raport](experiments/g2-period-result.json);
   kontrakt: [match-period-port.md](functions/match-period-port.md);
 - **następne:** gałęzie 1155/1320, `006CE460`, kolejka aktywnych, `007103E0`.
