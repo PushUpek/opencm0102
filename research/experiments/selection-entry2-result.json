@@ -1,0 +1,18 @@
+{
+  "format": "cm-selection-entry2-v1",
+  "date": "2026-10-26T07:45+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00713FC0",
+  "ported_bytes": "entry prefix",
+  "checker": "tools/check_selection_entry2",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make selection-entry2",
+  "ported": [
+    "005B57C0 bit-4 flag and 0xFFFF state",
+    "+0x8EA9/+0x8EAE branch matrix with rng(0x14) and 006CFDA0",
+    "offside path 006C2A40 + 006F46B0 with state 0x68",
+    "distance gate with table_distance <= 2.0"
+  ],
+  "boundaries": ["006F09F0", "006BCE80 cm_neighbor_choice", "007143A7"]
+}

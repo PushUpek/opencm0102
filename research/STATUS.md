@@ -129,6 +129,10 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `check_selection_helpers2`: **8/8** (`make selection-helpers2`).
 - **`006CF750`** (akumulator statystyk okresu/stref) sportowane —
   `check_accumulate`: **8/8** (`make accumulate`).
+- **`00713FC0`** — prefiks wejścia sportowany (macierz `+0x8EA9/+0x8EAE`,
+  `rng(0x14)`, ścieżka offside, brama dystansu `<= 2.0`) z granicami
+  `006F09F0`/`006BCE80`/`007143A7`; `check_selection_entry2`: **6/6**
+  (`make selection-entry2`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
