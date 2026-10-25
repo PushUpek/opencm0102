@@ -1,0 +1,17 @@
+{
+  "format": "cm-selection-tail-v1",
+  "date": "2026-10-26T08:45+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00713FC0",
+  "ported_bytes": "LAB_00714928 tail (+0x1AA == 0 path)",
+  "checker": "tools/check_selection_tail",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make selection-tail",
+  "ported": [
+    "goal_side_offset gate with rng(offset*5)/rng(3) and the 0x6B step",
+    "on-target role/coarse branches to 0x76 and neighbor 0x6A/0x69",
+    "off-target trunc(f32[+0xE1]+10.0) draw and the 0x68 paths"
+  ],
+  "boundaries": ["006F09F0", "006BCE80 param 4"]
+}

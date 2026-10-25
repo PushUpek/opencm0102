@@ -140,6 +140,10 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `neighbor_choice_zero` i dispatcher.
 - **`neighbor_from_arena`** — wejście `006BCE80` z areny (ścieżka flags-0)
   — `check_neighbor_arena`: **4/4** (`make neighbor-arena`).
+- **`00713FC0`** — ogon decyzyjny (`+0x1AA == 0`) sportowany: stany
+  `0x6B`/`0x76`/`0x6A`/`0x69`/`0x68`, `+0x35 += 7`, granice
+  `006F09F0`/`006BCE80`; `check_selection_tail`: **6/6**
+  (`make selection-tail`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
