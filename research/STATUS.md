@@ -125,6 +125,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `006F09F0`; `check_selection_entry`: **5/5** (`make selection-entry`).
 - **`006F0630`** (przekazanie posiadania, G3/C9) sportowane —
   `check_set_carrier`: **6/6** (`make set-carrier`).
+- **`006C4130`/`006CD5F0`/`006F5B80`** (pomocniki `00713FC0`) sportowane —
+  `check_selection_helpers2`: **8/8** (`make selection-helpers2`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
