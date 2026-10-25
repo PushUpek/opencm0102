@@ -20,7 +20,7 @@ zły wskaźnik meta).
 
 `match_step` wywołuje `copy_period_scores` dla half-time/full-time/extra-time
 przed aktualizacją `period`. Test `check_match_period_step` sprawdza teraz
-także `meta+0x43/+0x44` po full-time — **4/4**.
+także `meta+0x43/+0x44` po full-time i `meta+0x45/+0x46` po half-time — **4/4**.
 
 ## Granice
 

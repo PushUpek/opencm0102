@@ -30,6 +30,10 @@ main :: proc() {
 		if !r.period_called || r.period_kind != .HalfTime || r.period_code != 1 || s.period != 990 || s.clock != 495 {
 			fmt.eprintf("half-time step got %v period=%d clock=%d\n", r, s.period, s.clock);os.exit(3)
 		}
+		meta := int(m.read_u32(s.fixture.arena[:], 0x4792) - m.FIXTURE_BASE)
+		if s.fixture.arena[meta+0x45] != s.fixture.arena[0xf5bd] || s.fixture.arena[meta+0x46] != s.fixture.arena[0xf5f3] {
+			fmt.eprintf("half-time score copy missing\n");os.exit(3)
+		}
 		free(s);cases += 1
 	}
 	{
