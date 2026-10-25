@@ -287,52 +287,65 @@ DoD:
 - [x] granica `006CFE10` i powód są wypisane.
 
 ### T8. Live 1 minuta i pierwsze porównanie
-**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [x] — **deferred (zablokowane)**
+**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ] — **deferred (zablokowane)**; artefakty live są, brak porównania port↔live
 
 Po co: bez śladu live porównujemy port z samym sobą.
 
-**Stan (2026-10-25):** uprawnienia macOS do sterowania grą są włączone;
-`screencapture` i `SendInput` działają. Dotarto do `Next Match: HSV (Away)`
-i ekranu wyboru składu, ale nie do kickoffu — XI zawiera kontuzjowanych
-G. Neville’a i R. Ferdinanda, a podmiana slotu nie zadziałała. To `deferred`,
+**Stan (2026-10-26):** uprawnienia macOS działają i mecze **wystartowały**:
+FC Bayern 0-0 Man Utd i HSV 1-1 Man Utd
+([raport](experiments/g1-live-bayern-2026-10-25.json),
+[raport](experiments/g1-live-hsv-2026-10-25.json)). Z żywej pamięci nagrano
+11 kolejnych jednostek 363–373 (klatka 33'), z RNG, wynikiem, posiadaniem
+i pozycjami. Porównanie z portem jest **partial**: inny scenariusz, a port
+zatrzymuje się na `006CFE10`
+([g1-compare](experiments/g1-compare-2026-10-25.json)). To `deferred`,
 nie zamknięte.
-Raport: `experiments/g1-live-blocked.json`.
 
 Kroki:
-- [ ] Rozszerzyć runtime probe o zapis 11 jednostek: zegar, zdarzenia, RNG,
+- [x] Rozszerzyć runtime probe o zapis 11 jednostek: zegar, zdarzenia, RNG,
       wynik, posiadanie, pozycje; JSONL w formacie v1.
-- [ ] Uruchomić świeży mecz (ta sama migawka/taktyki), nagrać 1 minutę.
-- [ ] Porównać z `run_match_slice`; zapisać pierwszy rozjazd.
-- [ ] Jeśli wystąpi crash (jak `0x0090C510`): zapisać parametry wyjątku,
+      ([g1-live-memory-11units-2026-10-25.jsonl](experiments/g1-live-memory-11units-2026-10-25.jsonl), jednostki 363–373)
+- [x] Uruchomić świeży mecz (ta sama migawka/taktyki), nagrać 1 minutę.
+      (11 kolejnych jednostek = 1 minuta zegara, klatka 33')
+- [x] Porównać z `run_match_slice`; zapisać pierwszy rozjazd.
+      ([g1-compare-2026-10-25.json](experiments/g1-compare-2026-10-25.json) — rozjazd
+      `unit/scenario`, port staje na `006CFE10`)
+- [x] Jeśli wystąpi crash (jak `0x0090C510`): zapisać parametry wyjątku,
       rejestry, ochronę strony i **nie kontynuować** do czasu wyjaśnienia.
-- [ ] Raport `experiments/slice-1min-compare.json`.
+      ([direction-coverage-live-crash.json](experiments/direction-coverage-live-crash.json))
+- [x] Raport: [g1-compare-2026-10-25.json](experiments/g1-compare-2026-10-25.json)
+      (nazwa inna niż planowana, `slice-1min-compare.json` nie powstał).
 
 DoD:
-- [ ] pierwszy rozjazd wskazany (adres/zdarzenie/pole) albo port zatrzymuje
-      się wcześniej na jawnej granicy;
-- [ ] RNG i zegar porównane co jednostkę;
-- [ ] hash EXE i zapisu bez zmian;
-- [ ] wniosek: która gałąź jest następna do portu (wejście do T9).
+- [x] pierwszy rozjazd wskazany (adres/zdarzenie/pole) albo port zatrzymuje
+      się wcześniej na jawnej granicy. (scenariusz; port staje na `006CFE10`)
+- [ ] RNG i zegar porównane co jednostkę. (live RNG/clock jest, brak
+      porównania port↔live)
+- [x] hash EXE i zapisu bez zmian.
+- [x] wniosek: która gałąź jest następna do portu (wejście do T9) —
+      `006CFE10`/akcja, potem pętla.
 
 ---
 
 ## 4. Tor C — pętla i dispatcher (G2)
 
 ### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
-**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — otwarte (2026-10-26): zegar gotowy, `006BD930` sportowane w T10, kolejka i 55 jednostek nadal brak
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — częściowo (2026-10-26): zegar, kolejki i `006BD930` sportowane; inwentarz 18/50 ported (36%), brak 55 jednostek i `006F6C00`/`006C9CD0`
 
 Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
 łańcucha.
 
 Kroki:
-- [ ] Inwentarz `functions/match-loop.md`: 50 callees, klasy
-      (sterowanie, czas, kolejka, zdarzenie, rekordy, GUI). Oznaczyć te,
-      które są potrzebne w 5-minutowym scenariuszu.
+- [x] Inwentarz: [match-loop-inventory.md](functions/match-loop-inventory.md)
+      — 50 callees z rozmiarami i statusem (port/partial/granica/brak).
 - [ ] Port sterowania: `+8ED0/+8ED2/+8ED4`, kolejki aktywnych zawodników,
       gałąź `006BD930`, warunki zdarzeń `006F6C00`/`006C9CD0`.
+      **Częściowo:** zegar (`clock.odin`, 6/6), kolejki (`active_queue` 7/7,
+      `queue_walk` 7/7), `006BD930` (25/25); **brak** `006F6C00`/`006C9CD0`.
 - [ ] Stuby tylko dla zdarzeń/helperów pobocznych; każdy `Unported`.
 - [ ] Oracle/ślad: porównanie liczników i gałęzi na jednostkę (live 5 min).
-- [ ] Raport pokrycia callees pętli: 18% → ≥60%.
+- [x] Raport pokrycia callees pętli: [loop-coverage-2026-10-26.json](experiments/loop-coverage-2026-10-26.json)
+      — **18/50 (36%)**; próg ≥60% nieosiągnięty.
 
 DoD:
 - [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**;

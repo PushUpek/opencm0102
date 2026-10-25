@@ -158,7 +158,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **19/51 (37%)** — dodane `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`, `007164B0`.
+- `006B98C0` (pętla): **18/50 (36%)** ported, 2 partial, 7 granic błędów — [inwentarz](functions/match-loop-inventory.md); wcześniejsze „19/51” liczyło funkcje spoza listy callees. Dodane w sesji: `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`, `007164B0`, `006F46B0`.
 
 ## Ghidra
 
