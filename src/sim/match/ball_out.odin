@@ -42,3 +42,29 @@ ball_out_decision :: proc(input: Ball_Out_Input) -> Ball_Out_Result {
 	out.commentary = 0x1f76
 	return out
 }
+
+// Apply the 006CD490 ordering: clear side and release the carrier before the
+// coordinate decision, then write the resulting state/side. In-play returns
+// handled=false but still leaves the side cleared and the carrier released.
+Ball_Out_Apply :: struct {
+	result: Ball_Out_Result,
+	ok: bool,
+}
+
+apply_ball_out :: proc(arena: []u8, player_at: int, input: Ball_Out_Input) -> Ball_Out_Apply {
+	result := ball_out_decision(input)
+	ok := true
+	pointer := read_u32(arena, player_at+0x19e)
+	if pointer < FIXTURE_BASE {return {result = result, ok = false}}
+	at := int(pointer - FIXTURE_BASE)
+	if at < 0 || at+0x8eb8 > ARENA_LEN {return {result = result, ok = false}}
+	if input.state == 0 {
+		arena[at+0x8eae] = 0xff
+		ok = carrier_release(arena, player_at)
+	}
+	if result.handled {
+		arena[at+0x8eb2] = u8(result.state)
+		arena[at+0x8eae] = u8(result.side)
+	}
+	return {result = result, ok = ok}
+}

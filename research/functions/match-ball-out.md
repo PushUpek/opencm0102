@@ -21,6 +21,13 @@ Dla `state != 0` funkcja zwraca 1 bez zmian.
 Test: `tools/check_ball_out` — **8/8** (in-play, góra/dół dla obu `param1`,
 lewo/prawo, już aktywne).
 
+## Zastosowanie (kolejność 006CD490)
+
+`apply_ball_out` najpierw czyści stronę i zwalnia nosiciela (`carrier_release`),
+potem zapisuje wynikowy `state`/`side`. **Nawet przy `handled=false`**
+(in-play) strona zostaje wyczyszczona, a nosiciel zwolniony — tak jak w
+oryginale. Test: `tools/check_apply_ball_out` — **4/4**.
+
 ## Granice
 
 - Brak oracle; decyzja jest czysta, skutki kolejki/komentarza poza portem.
