@@ -8,6 +8,10 @@ sześć stanów dispatcherа są portowane częściowo, ale default/`006FA250`
 i kolejka nie są domknięte. Ghidra MCP **działa** (`program=cm0102.exe`); `006FAD40` ma ~132 KB
 C i jest jawną granicą, nie szybkim portem.
 
+## Handoff
+
+Pełny stan i kolejność dalszej pracy: [HANDOFF-2026-10-25.md](HANDOFF-2026-10-25.md).
+
 ## G0 — warsztat (domknięta 2026-10-25)
 
 | Zadanie | Stan | Dowód |
