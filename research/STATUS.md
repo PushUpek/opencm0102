@@ -75,7 +75,9 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
 
 - 18/86 funkcji z RNG w `src/` (21%), 273/1285 miejsc RNG (21%);
 - `006CFE10`: 7/8 bezpośrednich callees (88%);
-- `007109F0`: 16/20 (80%), ale sam dispatcher nie jest portem;
+- `007109F0`: 16/20 w zredukowanym zestawie zależności; pełny inwentarz
+  to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
+  dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
 - `006B98C0` (pętla): **9/50 (18%)**.
 
