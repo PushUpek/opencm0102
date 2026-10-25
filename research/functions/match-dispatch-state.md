@@ -14,12 +14,13 @@ Data: 2026-10-25. Źródło: [mapa](dispatcher-007109f0-map.md) + porty case 2�
 | 5 | `dispatch_case5` |
 | 6 | `dispatch_case6` |
 | 7 | `dispatch_case7` |
-| 8/default | `Unported(0x710ABD)` |
+| 8 | `dispatch_case8` → `Unported(0x710ABD)` (fallthrough) |
+| default (0,1,9..) | `Unported(0x710ABD)` |
 
 To **router**, nie pełny dispatcher: każdy case nadal ma własne granice
 (`006FA250`/`00713CBE`) i gałęzie `choice_found`/near-goal jako `Unported`.
 
-Test: `tools/check_dispatch_state` — **7/7** (sześć stanów + default).
+Test: `tools/check_dispatch_state` — **8/8** (stany 2–8 + default).
 
 ## Granice
 

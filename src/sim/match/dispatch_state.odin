@@ -6,7 +6,7 @@ import r "../random"
 // explicit Unported boundary to 00710ABD; it is not routed to a case.
 
 Dispatcher_Kind :: enum {
-	Case2, Case3, Case4, Case5, Case6, Case7, Unported,
+	Case2, Case3, Case4, Case5, Case6, Case7, Case8, Unported,
 }
 
 Dispatcher_Input :: struct {
@@ -26,6 +26,7 @@ Dispatcher_Result :: struct {
 	case5: Case5_Result,
 	case6: Case6_Result,
 	case7: Case7_Result,
+	case8: Case8_Result,
 	boundary: u32,
 	ok: bool,
 }
@@ -61,6 +62,11 @@ dispatch_state :: proc(state: ^r.State, table: []i32, precision: r.Precision, in
 		out := Dispatcher_Result{kind = .Case7}
 		out.case7 = dispatch_case7({match_state = 7, side = input.side, choice_found = input.choice_found, lane_side0 = input.lane_side0, lane_side1 = input.lane_side1})
 		out.ok = out.case7.ok
+		return out
+	case 8:
+		out := Dispatcher_Result{kind = .Case8}
+		out.case8 = dispatch_case8(8)
+		out.boundary = out.case8.boundary
 		return out
 	}
 	return {kind = .Unported, boundary = 0x710abd}
