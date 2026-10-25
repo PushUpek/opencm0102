@@ -10,61 +10,173 @@ fail :: proc(name: string, got, want: m.Period_Result) {
 	os.exit(3)
 }
 
+check :: proc(name: string, got: m.Period_Result, want_kind: m.Period_Kind, want_code: u8, want_period, want_clock: i16, want_state: i8) {
+	if got.kind != want_kind || got.code != want_code || got.period != want_period || got.clock != want_clock || got.state != want_state {
+		fail(name, got, {kind = want_kind, code = want_code, period = want_period, clock = want_clock, state = want_state})
+	}
+}
+
 main :: proc() {
 	cases := 0
+	// Half-time: 495 -> 990, clock 495, side from +8EB6.
 	{
-		r := m.period_transition(&m.Period_State{period = 495, clock = 496, state = 0, next_side = 1, side = 0})
-		if r.kind != .HalfTime || r.code != 1 || r.period != 990 || r.clock != 495 || r.state != 8 || r.side != 1 {fail("half-time", r, {kind = .HalfTime, code = 1, period = 990, clock = 495, state = 8, side = 1})}
+		r := m.period_transition(&m.Period_State{period = 495, clock = 496, state = 0, next_side = 1, side = 0, has_possession = true})
+		check("half-time", r, .HalfTime, 1, 990, 495, 8)
+		if r.side != 1 || r.effects.commentary != 0x20F1 || r.effects.period_reset != 990 || !r.effects.period_reset_called || r.effects.player_resets != 40 || r.effects.reset_arg != 0 || !r.effects.possession_release || r.effects.next_side_after != 0 {fail("half-time effects", r, {})}
 		cases += 1
 	}
 	{
 		r := m.period_transition(&m.Period_State{period = 495, clock = 495, state = 0})
-		if r.kind != .None || r.code != 0 {fail("half-time not yet", r, {kind = .None, code = 0})}
+		check("half-time not yet", r, .None, 0, 495, 495, 0)
 		cases += 1
 	}
+	// 990 without extra-time flag: full time, no marker.
 	{
 		r := m.period_transition(&m.Period_State{period = 990, clock = 991, state = 0})
-		if r.kind != .FullTime || r.code != 4 || r.period != 0 || r.state != 8 {fail("full-time", r, {kind = .FullTime, code = 4, period = 0, state = 8})}
+		check("full-time", r, .FullTime, 4, 0, 991, 8)
+		if r.effects.marker != 0 || r.effects.ratings_updates != 2 || r.effects.player_resets != 40 || r.effects.period_reset != 0 {fail("full-time effects", r, {})}
 		cases += 1
 	}
 	{
 		r := m.period_transition(&m.Period_State{period = 990, clock = 990, state = 0})
-		if r.kind != .None || r.code != 0 {fail("full-time not yet", r, {kind = .None, code = 0})}
+		check("full-time not yet", r, .None, 0, 990, 990, 0)
 		cases += 1
 	}
 	{
 		r := m.period_transition(&m.Period_State{period = 0, clock = 10, state = 0})
-		if r.kind != .None || r.code != 4 {fail("period 0", r, {kind = .None, code = 4})}
+		check("period 0", r, .None, 4, 0, 10, 0)
 		cases += 1
 	}
 	{
 		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, period_byte = 5, state = 0})
-		if r.kind != .FullTime || r.code != 4 {fail("period byte", r, {kind = .FullTime, code = 4})}
+		check("period byte", r, .FullTime, 4, 0, 1000, 8)
+		cases += 1
+	}
+	// 990 draw with flags bit 2 and no handicap: extra time.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, next_side = 1, home = 1, away = 1, cvar1 = -1, meta_flags = 2})
+		check("extra time draw", r, .ExtraTime, 2, 1155, 990, 8)
+		if r.side != 1 || r.effects.commentary != 0x20F2 || r.effects.period_reset != 990 || !r.effects.period_reset_called || r.effects.next_side_after != 0 {fail("extra time effects", r, {})}
+		cases += 1
+	}
+	// 990 win with flags bit 2: full time.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 2, away = 1, cvar1 = -1, meta_flags = 2})
+		check("extra time not needed", r, .FullTime, 4, 0, 1000, 8)
+		cases += 1
+	}
+	// Handicap path: unequal scores end the match.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 1, away = 0, cvar1 = 1, score_c = 0, meta_flags = 2})
+		check("handicap unequal", r, .FullTime, 4, 0, 1000, 8)
+		cases += 1
+	}
+	// Handicap path: equal scores continue when flags bit 4 is set.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 0, away = 0, cvar1 = 1, score_c = 1, meta_flags = 2 | 4})
+		check("handicap equal", r, .ExtraTime, 2, 1155, 990, 8)
+		cases += 1
+	}
+	// Handicap path: bit 0x4000 also allows extra time.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 0, away = 1, cvar1 = 1, score_c = 0, meta_flags = 2 | 0x4000})
+		check("handicap 4000", r, .ExtraTime, 2, 1155, 990, 8)
+		cases += 1
+	}
+	// Marker 4: flags bit 1 with equal handicap-adjusted score.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 2, away = 1, cvar1 = -1, score_c = 0, meta_flags = 1})
+		check("marker 4", r, .FullTime, 4, 0, 1000, 8)
+		if r.effects.marker != 4 || r.effects.ratings_updates != 0 {fail("marker 4 effects", r, {})}
+		cases += 1
+	}
+	// Marker 1: flags bit 0x20.
+	{
+		r := m.period_transition(&m.Period_State{period = 990, clock = 1000, state = 0, home = 2, away = 1, cvar1 = -1, score_c = 0, meta_flags = 0x20})
+		check("marker 1", r, .FullTime, 4, 0, 1000, 8)
+		if r.effects.marker != 1 || r.effects.ratings_updates != 0 {fail("marker 1 effects", r, {})}
+		cases += 1
+	}
+	// 1155 flag +0x1A8 ends the match before the clock check.
+	{
+		r := m.period_transition(&m.Period_State{period = 1155, clock = 1155, state = 0, flag_1a8 = 1})
+		check("extra time flag", r, .FullTime, 4, 1, 1155, 8)
+		if r.effects.player_resets != 40 || r.effects.reset_arg != 1 || r.effects.period_reset != 1 || r.effects.ratings_updates != 2 {fail("extra time flag effects", r, {})}
 		cases += 1
 	}
 	{
 		r := m.period_transition(&m.Period_State{period = 1155, clock = 1155, state = 0})
-		if r.kind != .None || r.code != 0 {fail("extra time not yet", r, {kind = .None, code = 0})}
+		check("extra time not yet", r, .None, 0, 1155, 1155, 0)
 		cases += 1
 	}
 	{
-		r := m.period_transition(&m.Period_State{period = 1155, clock = 1156, state = 0, next_side = 1, side = 0})
-		if r.kind != .ExtraTime || r.code != 3 || r.period != 1320 || r.clock != 1155 || r.state != 8 || r.side != 1 {fail("extra time end", r, {kind = .ExtraTime, code = 3, period = 1320, clock = 1155, state = 8, side = 1})}
+		r := m.period_transition(&m.Period_State{period = 1155, clock = 1156, state = 0, next_side = 1, side = 0, has_possession = true})
+		check("extra time end", r, .ExtraTime, 3, 1320, 1155, 8)
+		if r.side != 1 || r.effects.commentary != 0x20F3 || !r.effects.possession_release || r.effects.next_side_after != 0 {fail("extra time end effects", r, {})}
 		cases += 1
 	}
+	// 1320 marker 4: level after extra time, no score difference.
 	{
-		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0})
-		if r.kind != .Unported || r.address != 0x006bdfe5 {fail("penalties", r, {kind = .Unported, address = 0x006bdfe5})}
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0, home = 1, away = 1, cvar1 = -1, meta_flags = 0x21, score_90_home = 1, score_90_away = 1})
+		check("1320 marker 4", r, .FullTime, 4, 1, 1400, 8)
+		if r.effects.marker != 4 || r.effects.ratings_updates != 0 || r.effects.period_reset != 1 || r.effects.player_resets != 40 {fail("1320 marker 4 effects", r, {})}
 		cases += 1
 	}
+	// 1320 marker 1: flags bit 0x20.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0, home = 1, away = 1, cvar1 = -1, meta_flags = 0x20, score_90_home = 1, score_90_away = 1})
+		check("1320 marker 1", r, .FullTime, 4, 1, 1400, 8)
+		if r.effects.marker != 1 || r.effects.ratings_updates != 0 {fail("1320 marker 1 effects", r, {})}
+		cases += 1
+	}
+	// 1320 handicap path with bit 0x4000 cleared.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0, home = 2, away = 1, cvar1 = 0, score_c = 1, meta_flags = 0x21, score_90_home = 2, score_90_away = 1})
+		check("1320 handicap", r, .FullTime, 4, 1, 1400, 8)
+		if r.effects.marker != 4 {fail("1320 handicap marker", r, {})}
+		cases += 1
+	}
+	// 1320 handicap path with bit 0x4000 set: away must equal cvar1.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0, home = 2, away = 0, cvar1 = 0, score_c = 2, meta_flags = 0x4001, score_90_home = 2, score_90_away = 0})
+		check("1320 4000", r, .FullTime, 4, 1, 1400, 8)
+		if r.effects.marker != 4 {fail("1320 4000 marker", r, {})}
+		cases += 1
+	}
+	// 1320 score changed during extra time: ratings update, no marker.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1400, state = 0, home = 1, away = 0, cvar1 = -1, meta_flags = 0x21, score_90_home = 0, score_90_away = 0})
+		check("1320 diff", r, .FullTime, 4, 1, 1400, 8)
+		if r.effects.marker != 0 || r.effects.ratings_updates != 2 {fail("1320 diff effects", r, {})}
+		cases += 1
+	}
+	// 1320 flag +0x1A8 ends the match before the clock check.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1320, state = 0, flag_1a8 = 1})
+		check("1320 flag", r, .FullTime, 4, 1, 1320, 8)
+		cases += 1
+	}
+	// 1320 not yet.
+	{
+		r := m.period_transition(&m.Period_State{period = 1320, clock = 1320, state = 0})
+		check("1320 not yet", r, .None, 0, 1320, 1320, 0)
+		cases += 1
+	}
+	// Period outside the four handled values reaches the error call.
+	{
+		r := m.period_transition(&m.Period_State{period = 600, clock = 900, state = 0})
+		if r.kind != .Unported || r.address != 0x00944c9f {fail("outside branches", r, {kind = .Unported, address = 0x00944c9f})}
+		cases += 1
+	}
+	// State 5 blocks every transition.
 	{
 		r := m.period_transition(&m.Period_State{period = 495, clock = 500, state = 5})
-		if r.kind != .None || r.code != 0 {fail("state 5", r, {kind = .None, code = 0})}
+		check("state 5", r, .None, 0, 495, 500, 5)
 		cases += 1
 	}
 	fmt.printf("cases=%d mismatches=0\n", cases)
 	if len(os.args) == 2 {
-		report := "{\n  \"format\": \"cm-g2-period-v1\",\n  \"cases\": 10,\n  \"mismatches\": 0,\n  \"branches\": [\"state=5\", \"period 0/1\", \"495 half-time\", \"990 full-time\", \"period_byte\", \"1155 extra-time end\", \"1320 unported\"],\n  \"source\": \"006BD930\",\n  \"note\": \"Static port of normal half-time, full-time and extra-time-first-half end.  Commentary, 006CE460, score copies and player resets are explicit boundaries.\"\n}\n"
+		report := "{\n  \"format\": \"cm-g2-period-v1\",\n  \"cases\": 25,\n  \"mismatches\": 0,\n  \"branches\": [\"state=5\", \"period 0/1\", \"495 half-time\", \"990 full-time\", \"990 extra time (flagsbit2, handicap, 0x4000)\", \"990 markers 4/1\", \"1155 flag +0x1A8\", \"1155 extra-time end\", \"1320 marker 4/1\", \"1320 handicap 0x4000\", \"1320 score difference\", \"1320 flag +0x1A8\", \"outside branches\"],\n  \"source\": \"006BD930\",\n  \"note\": \"Full control flow of 006BD930. 006BE120, 006CE460, 40x006F5810, 006D6F70 and 006F0970 are returned as Period_Effects, not executed.\"\n}\n"
 		if err := os.write_entire_file(os.args[1], report); err != nil {
 			fmt.eprintf("write report: %v\n", err)
 			os.exit(2)

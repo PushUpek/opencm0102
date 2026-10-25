@@ -78,8 +78,12 @@ main :: proc() {
 		s.fixture.arena[0x8eb7] = 0
 		s.fixture.arena[0x8eb2] = 0
 		r := m.match_step(s, table[:])
-		if !r.period_called || r.period_kind != .Unported || r.boundary != 0x006bdfe5 {
-			fmt.eprintf("penalty step got %v\n", r);os.exit(3)
+		if !r.period_called || r.period_kind != .FullTime || r.period_code != 4 || s.period != 1 {
+			fmt.eprintf("extra-time end step got %v period=%d\n", r, s.period);os.exit(3)
+		}
+		meta := int(m.read_u32(s.fixture.arena[:], 0x4792) - m.FIXTURE_BASE)
+		if s.fixture.arena[meta+0x47] != s.fixture.arena[0xf5bd] || s.fixture.arena[meta+0x48] != s.fixture.arena[0xf5f3] {
+			fmt.eprintf("extra-time end score copy missing\n");os.exit(3)
 		}
 		free(s);cases += 1
 	}

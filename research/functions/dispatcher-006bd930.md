@@ -1,15 +1,11 @@
-# `006BD930` — okresy (szkic, 2026-10-25)
+# `006BD930` — okresy (T10)
 
-Źródło: dekompilacja 12 077 B.
+Pełny kontrakt i mapa gałęzi: [match-period-port.md](match-period-port.md).
+Kod: [period.odin](../src/sim/match/period.odin). Testy: `make period`
+(**25/25**) i `check_match_period_step` (**4/4**).
 
-## Stałe
-
-- `0x1EF` = 495 — pierwsza połowa (friendly/league marker),
-- `0x3DE` = 990 — druga połowa,
-- halftime: `FUN_006CE460(this, 0x3DE)`, `+8EB2 = 8`, `+1CA = 0`;
-- koniec: period 0, `+1CA = 0`, `+8EB2 = 8`.
-
-## Status
-
-To **szkic**, nie port. Brakuje pełnych gałęzi `+0x4792`, `+0xF582`,
-`006BE120`, `006F5810`. Nie deklaruję G2 done.
+Skrót: 495 half-time, 990 full-time/dogrywka (flagi `+0x38 & 2`,
+handicap `+0x4B`/`+0x4C`), 1155 koniec 1. połowy dogrywki albo full-time
+przy `+0x1A8`, 1320 koniec dogrywki ze znacznikiem `+0x8EB3` (4/1) albo
+`006BE120`. Skutki wracają w `Period_Effects`; `006CE460`, `006BE120`,
+40× `006F5810` i `006F0970` pozostają jawnymi granicami.
