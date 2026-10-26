@@ -30,6 +30,7 @@ final_commentary :: proc(
 	match_at: int,
 	actor_at: int,
 	candidate_at: int,
+	code: u16,
 	state: u16,
 	param: i8,
 	rng: proc "contextless" (int) -> int,
@@ -41,7 +42,7 @@ final_commentary :: proc(
 	if param < 2 || rng(5) == 0 {
 		if param >= -1 {
 			out.queued = true
-			out.code = state
+			out.code = code
 			out.first_2e = i8(arena[actor_at+0x2E])
 			out.second_2e = i8(arena[candidate_at+0x2E])
 			out.side = i8(arena[actor_at+0x27])
@@ -53,7 +54,7 @@ final_commentary :: proc(
 	if i32(count) < i32(rng(3))+2 {
 		if param >= -1 {
 			out.queued = true
-			out.code = state
+			out.code = code
 			out.first_2e = i8(arena[actor_at+0x2E])
 			out.second_2e = i8(arena[candidate_at+0x2E])
 			out.side = i8(arena[actor_at+0x27])

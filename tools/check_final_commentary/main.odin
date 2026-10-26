@@ -52,7 +52,7 @@ main :: proc() {
 	reset(5)
 	draws[0] = 1 // rng(5)
 	draws[1] = 0 // rng(3)
-	out := m.final_commentary(arena, 0, A, C, 0x60, 5, rng)
+	out := m.final_commentary(arena, 0, A, C, 0x20E2, 0x60, 5, rng)
 	expect(out.ok && out.queued && out.code == 0x210C && out.param_after == -0x32, "case1 0x210C")
 	expect(out.first_2e == -1 && out.second_2e == -1 && out.boundary == 0x006D6F70, "case1 params")
 	cases += 1
@@ -61,26 +61,26 @@ main :: proc() {
 	reset(0)
 	draws[0] = 1
 	draws[1] = 0
-	out = m.final_commentary(arena, 0, A, C, 0x60, 5, rng)
-	expect(out.ok && out.queued && out.code == 0x60 && out.param_after == 5, "case2 state code")
+	out = m.final_commentary(arena, 0, A, C, 0x20E2, 0x60, 5, rng)
+	expect(out.ok && out.queued && out.code == 0x20E2 && out.param_after == 5, "case2 state code")
 	expect(out.first_2e == 7 && out.second_2e == 9 && out.side == 0, "case2 bytes")
 	cases += 1
 
 	// 3. param_1 < 2 goes straight to the queue.
 	reset(5)
-	out = m.final_commentary(arena, 0, A, C, 0x5F, 1, rng)
-	expect(out.ok && out.queued && out.code == 0x5F, "case3 param 1")
+	out = m.final_commentary(arena, 0, A, C, 0x2108, 0x5F, 1, rng)
+	expect(out.ok && out.queued && out.code == 0x2108, "case3 param 1")
 	cases += 1
 
 	// 4. param_1 -2 skips the queue.
 	reset(0)
-	out = m.final_commentary(arena, 0, A, C, 0x60, -2, rng)
+	out = m.final_commentary(arena, 0, A, C, 0x20E2, 0x60, -2, rng)
 	expect(out.ok && !out.queued, "case4 no queue")
 	cases += 1
 
 	// 5. Missing candidate.
 	reset(0)
-	bad := m.final_commentary(arena, 0, A, 0, 0x60, 1, rng)
+	bad := m.final_commentary(arena, 0, A, 0, 0x20E2, 0x60, 1, rng)
 	expect(!bad.ok, "case5 candidate")
 	cases += 1
 

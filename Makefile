@@ -394,6 +394,9 @@ final-commentary:
 queue-entry:
 	$(ODIN) run tools/check_queue_entry -o:speed
 
+emit-action:
+	$(ODIN) run tools/check_emit_action -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 
