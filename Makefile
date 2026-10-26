@@ -367,6 +367,9 @@ find-role-match:
 y-bounds:
 	$(ODIN) run tools/check_y_bounds -o:speed
 
+condition-prefix:
+	$(ODIN) run tools/check_condition_prefix -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

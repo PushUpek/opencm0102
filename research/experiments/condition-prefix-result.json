@@ -1,0 +1,19 @@
+{
+  "format": "cm-condition-prefix-v1",
+  "date": "2026-10-26T12:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006F4AA0",
+  "ported_bytes": "condition prefix",
+  "checker": "tools/check_condition_prefix",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make condition-prefix",
+  "ported": [
+    "busy decay",
+    "energy *0.85 with the club floor and the 100 cap",
+    "hidden ftol block ((x-0x203A)*0.96+8250)",
+    "condition floors 0x14/0x1A9/0x177 and the +5 ratio bonus"
+  ],
+  "boundary": "0x006F4C62 role-dependent rest",
+  "loop_coverage": "25/50 callees (50%)"
+}

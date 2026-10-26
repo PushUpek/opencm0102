@@ -45,7 +45,7 @@ Data: 2026-10-26. Źródło: Ghidra MCP (`get_functions`), rozmiary z EXE.
 | `006BD930` | `FUN_006bd930` | 2025 | port |
 | `006D6F70` | `cm_commentary_queue` | 2293 | port (kolejka jako żądanie) |
 | `006D1CC0` | `FUN_006d1cc0` | 2534 | brak |
-| `006F4AA0` | `FUN_006f4aa0` | 2836 | brak |
+| `006F4AA0` | `FUN_006f4aa0` | 2836 | partial (prefiks) |
 | `006CEB90` | `FUN_006ceb90` | 2899 | brak |
 | `006BAC40` | `FUN_006bac40` | 2939 | brak |
 | `006BC030` | `FUN_006bc030` | 2966 | brak |
@@ -55,6 +55,6 @@ Data: 2026-10-26. Źródło: Ghidra MCP (`get_functions`), rozmiary z EXE.
 | `006BEEB0` | `FUN_006beeb0` | 6105 | brak |
 | `006F6C00` | `FUN_006f6c00` | 12706 | brak |
 
-**Ported: 24/50 (48%)**, partial: 2, granice błędów: 7, brak: 17.
+**Ported: 25/50 (50%)**, partial: 3, granice błędów: 7, brak: 16.
 
 Próg T9 (≥60%) nadal nieosiągnięty. Wcześniejsze „19/51” liczyło też funkcje spoza listy callees; ta tabela jest źródłem prawdy.
