@@ -373,6 +373,9 @@ condition-prefix:
 scale-energy:
 	$(ODIN) run tools/check_scale_energy -o:speed
 
+step-attempts:
+	$(ODIN) run tools/check_step_attempts -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 
