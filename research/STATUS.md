@@ -301,3 +301,14 @@ Ocena sesji: [GATE-ASSESSMENT-2026-10-26.md](GATE-ASSESSMENT-2026-10-26.md).
 [Critical path](CRITICAL-PATH.md) ·
 [Backlog](BACKLOG-STAGE5.md) ·
 [STAGE-5-TODO](STAGE-5-TODO.md#L1559)
+
+
+## Runda 60 — zamknięcie sesji (2026-10-26)
+
+- Ostatni commit sesji: `15958b8`; drzewo czyste; `make audit` 21/21.
+- Pętla `006B98C0`: **25/50 (50%)** ported, 3 partial, 7 granic błędów.
+- 55 jednostek: zegar 0→55, każda staje na `006CFE10` (wykonanie akcji).
+- `00713FC0` domknięte end-to-end; `00716630` (drabinka/efekty/komentarz/
+  kolejka) i `00714D40` prefiks sportowane.
+- **G2 otwarta** (dispatcher/`00710ABD..`, `cm_action_entry`), **G3
+  rozpoczęta** (20 akcji + kolejka w pętli). Bez podnoszenia bram.
