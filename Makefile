@@ -364,6 +364,9 @@ role-pair-indices:
 find-role-match:
 	$(ODIN) run tools/check_find_role_match -o:speed
 
+y-bounds:
+	$(ODIN) run tools/check_y_bounds -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

@@ -179,6 +179,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006D4330`** (dopasowanie po rolach + fallback `005B73A0` z tabelą
   dystansu) sportowane — `check_find_role_match`: **6/6**
   (`make find-role-match`).
+- **`006C3AA0`** (górna granica `y` obu stron, `0x8EB0`) sportowane —
+  `check_y_bounds`: **5/5** (`make y-bounds`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
@@ -222,7 +224,7 @@ Test odporności runnera: podmieniony bajt w korpusie `pitch-distance` →
   to **46 bezpośrednich callees** (20 ported / 7 partial / 19 not), a sam
   dispatcher nie jest portem — patrz mapa;
 - `007103E0`: 5/9 (56%);
-- `006B98C0` (pętla): **23/50 (46%)**; **55 jednostek**: zegar 0→55, każda jednostka staje na `006CFE10` (wykonanie akcji) — [raport](experiments/units55-attempt-2026-10-26.json).; **55 jednostek**: zegar 0→55, każda jednostka staje na `006CFE10` (wykonanie akcji) — [raport](experiments/units55-attempt-2026-10-26.json). ported, 2 partial, 7 granic błędów — [inwentarz](functions/match-loop-inventory.md); wcześniejsze „19/51” liczyło funkcje spoza listy callees. Dodane w sesji: `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`, `007164B0`, `006F46B0`, `006D0F80`, `007160F0`, `006F0630`, `006CF750`, `006C30E0`.
+- `006B98C0` (pętla): **23/50 (46%)**; **55 jednostek**: zegar 0→55, każda jednostka staje na `006CFE10` (wykonanie akcji) — [raport](experiments/units55-attempt-2026-10-26.json).; **55 jednostek**: zegar 0→55, każda jednostka staje na `006CFE10` (wykonanie akcji) — [raport](experiments/units55-attempt-2026-10-26.json). ported, 2 partial, 7 granic błędów — [inwentarz](functions/match-loop-inventory.md); wcześniejsze „19/51” liczyło funkcje spoza listy callees. Dodane w sesji: `00714D00`, `006BBA10`, `006BD6B0`, `006CD660`, `006BD760`, `006BBE40`, `007103E0`, `006D4A20`, `006F55C0`, `007164B0`, `006F46B0`, `006D0F80`, `007160F0`, `006F0630`, `006CF750`, `006C30E0`, `006C3AA0`.
 
 ## Ghidra
 
