@@ -343,6 +343,9 @@ position-chain:
 selection-payload:
 	$(ODIN) run tools/check_selection_payload -o:speed
 
+action-rolls:
+	$(ODIN) run tools/check_action_rolls -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

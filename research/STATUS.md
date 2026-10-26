@@ -160,6 +160,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `own_third`/`rng(0x15)`, korekty `ty`/`tx`) sportowana —
   `check_selection_payload`: **8/8** (`make selection-payload`);
   ścieżki `-5`/`-1` zwracają `fatal`.
+- **`006CFE10`** — nagłówek `cm_action_entry` (podwójne losowania urazu,
+  brama `0x32`, retry `rng(0x4C)`) sportowany — `check_action_rolls`: **4/4**
+  (`make action-rolls`); gałąź kontuzji pozostaje granicą.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

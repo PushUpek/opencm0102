@@ -1,0 +1,17 @@
+{
+  "format": "cm-action-rolls-v1",
+  "date": "2026-10-26T10:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CFE10",
+  "ported_bytes": "leading injury/severity rolls",
+  "checker": "tools/check_action_rolls",
+  "cases": 4,
+  "mismatches": 0,
+  "make_target": "make action-rolls",
+  "ported": [
+    "nested rng(rng(0x66)) draws",
+    "0x32 gate with rng(3) and the rng(rng(0x4C)) retry",
+    "local_16 constants and the 4.0 risk pair"
+  ],
+  "boundary": "injury/recovery branch after the rolls"
+}
