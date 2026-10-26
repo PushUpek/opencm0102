@@ -346,6 +346,9 @@ selection-payload:
 action-rolls:
 	$(ODIN) run tools/check_action_rolls -o:speed
 
+action-risk-scale:
+	$(ODIN) run tools/check_action_risk_scale -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

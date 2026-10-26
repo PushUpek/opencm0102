@@ -1,0 +1,17 @@
+{
+  "format": "cm-action-risk-scale-v1",
+  "date": "2026-10-26T10:50+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CFE10",
+  "ported_bytes": "risk scaling block",
+  "checker": "tools/check_action_risk_scale",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make action-risk-scale",
+  "ported": [
+    "energy*0.5+5000 with the 1000.0 floor",
+    "10000/f scaling",
+    "club+0x2D attribute branch (attr < 11 vs >= 11)"
+  ],
+  "boundary": "injury/recovery branch before the block"
+}
