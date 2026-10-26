@@ -352,6 +352,9 @@ action-risk-scale:
 action-risk-modifier:
 	$(ODIN) run tools/check_action_risk_modifier -o:speed
 
+action-risk-player:
+	$(ODIN) run tools/check_action_risk_player -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

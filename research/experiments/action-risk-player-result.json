@@ -1,0 +1,17 @@
+{
+  "format": "cm-action-risk-player-v1",
+  "date": "2026-10-26T11:20+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CFE10",
+  "ported_bytes": "per-player risk block with injected injury state",
+  "checker": "tools/check_action_risk_player",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make action-risk-player",
+  "ported": [
+    "4.0/6.0 base and the rng(0x19) severity doubling",
+    "action_risk_scale integration",
+    "refresh 0.5*x+1.5 with the 3.0 clamp"
+  ],
+  "inputs": "injured/class/refresh injected instead of DAT_00b63D28"
+}

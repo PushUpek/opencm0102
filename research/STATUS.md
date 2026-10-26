@@ -168,6 +168,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006CFE10`** — modyfikator ryzyka wg typu akcji (`0x01..0x2F`, klasa
   urazu `<<1` dla `0x2C`/`0x2F`) sportowany — `check_action_risk_modifier`:
   **7/7** (`make action-risk-modifier`); `0x22` pozostaje granicą.
+- **`006CFE10`** — blok ryzyka zawodnika z wstrzykiwanym stanem kontuzji
+  (`4.0/6.0`, `rng(0x19)`, `refresh` z clampem 3.0) sportowany —
+  `check_action_risk_player`: **6/6** (`make action-risk-player`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
