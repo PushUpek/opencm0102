@@ -370,6 +370,9 @@ y-bounds:
 condition-prefix:
 	$(ODIN) run tools/check_condition_prefix -o:speed
 
+scale-energy:
+	$(ODIN) run tools/check_scale_energy -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

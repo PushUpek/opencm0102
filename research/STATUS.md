@@ -184,6 +184,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006F4AA0`** — prefiks kondycji (busy, energia, podłogi `+0x35`,
   ukryty `ftol`) sportowany — `check_condition_prefix`: **6/6**
   (`make condition-prefix`); dalsza część pod `0x006F4C62` to granica.
+- **`00716450`** (skalowanie energii z podłogą klubu i sufitem 100)
+  sportowane — `check_scale_energy`: **5/5** (`make scale-energy`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
