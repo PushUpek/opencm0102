@@ -156,6 +156,10 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`position_chain`** — kompozycja całej ścieżki `00713FC0`
   (`+0x1AA == 0`) z propagacją granic — `check_position_chain`: **3/3**
   (`make position-chain`).
+- **`00713FC0`** — ścieżka `+0x1AA` (payload, stan `0x105`, brama
+  `own_third`/`rng(0x15)`, korekty `ty`/`tx`) sportowana —
+  `check_selection_payload`: **8/8** (`make selection-payload`);
+  ścieżki `-5`/`-1` zwracają `fatal`.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
