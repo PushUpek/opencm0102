@@ -7,6 +7,7 @@ import m "../../src/sim/match"
 
 arena: []u8
 answer: i8
+distance_table: []f32
 
 find :: proc "contextless" (match_at: int, side: i8, index: i8) -> i8 {
 	return answer
@@ -19,6 +20,11 @@ fail :: proc(what: string) {
 
 expect :: proc(cond: bool, what: string) {
 	if !cond {fail(what)}
+}
+
+put_u16_at :: proc(at: int, v: u16) {
+	arena[at] = u8(v)
+	arena[at+1] = u8(v >> 8)
 }
 
 put_u32_at :: proc(at: int, v: u32) {
@@ -42,7 +48,14 @@ reset :: proc() {
 }
 
 main :: proc() {
-	arena = make([]u8, 0x10000)
+	arena = make([]u8, 0x28000)
+	db, de := os.read_entire_file("tests/fixtures/distance-table-v1.bin", context.allocator)
+	if de != nil || len(db) != 108*4 {os.exit(2)}
+	distance_table = make([]f32, 108)
+	for i in 0 ..< 108 {
+		bits := u32(db[i*4]) | u32(db[i*4+1])<<8 | u32(db[i*4+2])<<16 | u32(db[i*4+3])<<24
+		distance_table[i] = transmute(f32)bits
+	}
 	cases := 0
 
 	// 1. Side 0 slot 5 with bits 0x14 copies the source and clears 0x187F.
@@ -86,6 +99,22 @@ main :: proc() {
 	expect(get_u32_at(0x91E2+2*4+0x5BF) == 0xCAFEBABE, "case4 value")
 	expect(m.set_role_slot(arena, 0, 0, 2, -1), "case4 clear")
 	expect(get_u32_at(0x91E2+2*4+0x5BF) == 0xFFFFFFFF, "case4 cleared")
+	cases += 1
+
+	// 5. The auto resolver uses the ported 006D4330.
+	reset()
+	arena[0x47AF+2*0x1BE] = 5
+	put_u32_at(0x8EBC, m.FIXTURE_BASE+0x22000)
+	put_u32_at(0x8EC0, m.FIXTURE_BASE+0x23000)
+	put_u16_at(0x22000+5*2, 0xF80)
+	arena[0x91E2+5+0x5B4] = 0x14
+	arena[0x6A6E+0x1BE+0x19] = 1
+	arena[0x6A6E+0x1BE+0x27] = 1
+	put_u16_at(0x23000+2, 0xF80)
+	put_u32_at((1+20)*0x1BE+0x47FF, 0x55AA55AA)
+	out2 := m.refresh_role_slots_auto(arena, 0, distance_table)
+	expect(out2.ok && out2.updated == 1, "case5 auto updated")
+	expect(get_u32_at(0x91E2+5*4+0x5BF) == 0x55AA55AA, "case5 auto value")
 	cases += 1
 
 	fmt.printf("cases=%d mismatches=0\n", cases)

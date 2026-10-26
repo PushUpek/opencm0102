@@ -20,8 +20,11 @@ dla side 0..1:
 `+0x187F`.
 
 Port: [role_slots.odin](../src/sim/match/role_slots.odin) —
-`refresh_role_slots`, `set_role_slot`;
+`refresh_role_slots` (resolver wstrzykiwany), `refresh_role_slots_auto`
+(rezolwer `006D4330`), `set_role_slot`;
 [check_role_slots](../tools/check_role_slots/main.odin) — **4/4**,
 `make role-slots`.
 
-Granica: `006D4330` (1 006 B) jest wstrzykiwane jako callback.
+Granica: pierwszy wariant przyjmuje `006D4330` jako callback; wariant
+`_auto` używa sportowanego `find_role_match` z tabelą dystansu (test w
+`check_role_slots`).

@@ -172,7 +172,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   (`4.0/6.0`, `rng(0x19)`, `refresh` z clampem 3.0) sportowany —
   `check_action_risk_player`: **6/6** (`make action-risk-player`).
 - **`006BBF60`/`005B5910`** (odświeżanie slotów ról) sportowane —
-  `check_role_slots`: **4/4** (`make role-slots`); `006D4330` wstrzykiwane.
+  `check_role_slots`: **5/5** (`make role-slots`); wariant `_auto` używa
+  sportowanego `006D4330`.
 - **`005B73A0`** (maska ról → dwa indeksy) sportowane —
   `check_role_pair_indices`: **5/5** (`make role-pair-indices`).
 - **`006D4330`** (dopasowanie po rolach + fallback `005B73A0` z tabelą
