@@ -358,6 +358,9 @@ action-risk-player:
 role-slots:
 	$(ODIN) run tools/check_role_slots -o:speed
 
+role-pair-indices:
+	$(ODIN) run tools/check_role_pair_indices -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

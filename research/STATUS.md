@@ -173,6 +173,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `check_action_risk_player`: **6/6** (`make action-risk-player`).
 - **`006BBF60`/`005B5910`** (odświeżanie slotów ról) sportowane —
   `check_role_slots`: **4/4** (`make role-slots`); `006D4330` wstrzykiwane.
+- **`005B73A0`** (maska ról → dwa indeksy) sportowane —
+  `check_role_pair_indices`: **5/5** (`make role-pair-indices`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
