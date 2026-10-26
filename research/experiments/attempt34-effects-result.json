@@ -1,0 +1,17 @@
+{
+  "format": "cm-attempt34-effects-v1",
+  "date": "2026-10-26T13:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00716630",
+  "ported_bytes": "attempt-3 and attempt-4 branch effects",
+  "checker": "tools/check_attempt34_effects",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make attempt34-effects",
+  "ported": [
+    "attempt 4 codes 0x20E3/0x31 and the 2.25 factor",
+    "attempt 3 bound 1000/300 from record+0x1A and rng(10) mapping",
+    "energy (4.0-attr*0.16) with floor and cap"
+  ],
+  "boundary": "006BB950 side adjust not executed"
+}

@@ -192,6 +192,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00716630`** — efekty próby 2 (`rng(2)`, kody komentarza, energia
   `(3.1-attr*0.1)`) sportowane — `check_attempt2_effects`: **5/5**
   (`make attempt2-effects`); `006BB950` pozostaje granicą.
+- **`00716630`** — efekty prób 3/4 (kody `0x20E3`/`0x2108`/`0x20E4`/
+  `0x20E1`/`0x20E5`, współczynniki 2.25/2.5/2.0, energia `4.0-attr*0.16`)
+  sportowane — `check_attempt34_effects`: **5/5** (`make attempt34-effects`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
