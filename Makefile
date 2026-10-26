@@ -385,6 +385,9 @@ attempt34-effects:
 resolve-attempt:
 	$(ODIN) run tools/check_resolve_attempt -o:speed
 
+pull-players:
+	$(ODIN) run tools/check_pull_players -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

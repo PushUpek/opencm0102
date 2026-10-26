@@ -198,6 +198,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`resolve_cell_attempt`** — kompozycja drabinki i efektów prób
   `4/3/2` z granicą `006BB950` — `check_resolve_attempt`: **4/4**
   (`make resolve-attempt`).
+- **`00716630`** — pętla ściągania zawodników do komórki aktora
+  (`007164B0(...,1,0)` + `006F46B0`) sportowana — `check_pull_players`:
+  **3/3** (`make pull-players`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
