@@ -348,7 +348,10 @@ Kroki:
       — **20/50 (40%)**; próg ≥60% nieosiągnięty.
 
 DoD:
-- [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**;
+- [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**.
+      **Próba 2026-10-26:** 55/55 jednostek przechodzi łańcuch decyzyjny,
+      zegar 0→55, ale każda staje na `006CFE10` (wykonanie akcji) —
+      [raport](experiments/units55-attempt-2026-10-26.json).
 - [ ] licznik zegara i kolejki zgodne z live co jednostkę;
 - [ ] każdy stub ma adres, powód i wpis w raporcie.
 

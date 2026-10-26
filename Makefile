@@ -345,3 +345,6 @@ selection-payload:
 
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
+
+units55:
+	$(ODIN) run tools/run_units_55 -- build/fixtures/match-snapshot-v1.bin build/random-table.bin build/units55.json

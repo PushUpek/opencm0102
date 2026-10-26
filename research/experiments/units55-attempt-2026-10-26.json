@@ -1,0 +1,14 @@
+{
+  "format": "cm-units55-report-v1",
+  "date": "2026-10-26T10:20+01:00",
+  "fixture": "build/fixtures/match-snapshot-v1.bin",
+  "fixture_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "units_attempted": 55,
+  "units_advanced": 55,
+  "start_clock": 0,
+  "end_clock": 55,
+  "first_boundary": "006cfe10",
+  "boundary_every_unit": true,
+  "reason": "action execution and the next scheduler step are not ported",
+  "conclusion": "55 units advance the ported decision/choice chain and the clock 0->55; every unit stops at the 006CFE10 action-execution boundary, so possession and queues do not evolve and G2 is not passed."
+}
