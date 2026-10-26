@@ -154,8 +154,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
   pasa sportowane — `check_selection_y`: **6/6** (`make selection-y`);
   ścieżka `+0x1AA == 0` domknięta między komórką docelową a ogonem.
 - **`position_chain`** — kompozycja całej ścieżki `00713FC0`
-  (`+0x1AA == 0`) z propagacją granic — `check_position_chain`: **3/3**
-  (`make position-chain`).
+  (`+0x1AA == 0`) z propagacją granic — `check_position_chain`: **5/5**
+  (`make position-chain`); obejmuje payload `+0x1AA`.
 - **`00713FC0`** — ścieżka `+0x1AA` (payload, stan `0x105`, brama
   `own_third`/`rng(0x15)`, korekty `ty`/`tx`) sportowana —
   `check_selection_payload`: **8/8** (`make selection-payload`);

@@ -8,8 +8,10 @@ package match
 //   006F09F0  direction selection
 //   006BCE80  cm_neighbor_choice (param 4)
 //   007143A7  entry continue (this chain, not a boundary)
-// The offside entry path returns with stage 1 and no boundary (it ends in
-// 006F46B0 inside the ported prefix).
+// The +0x1AA payload (when present) runs between the y adjustments and the
+// tail; it either returns its own boundary, reports fatal, or continues to the
+// tail when +0x10A is zero. The offside entry path returns with stage 1 and no
+// boundary (it ends in 006F46B0 inside the ported prefix).
 
 Position_Chain :: struct {
 	ok: bool,
@@ -19,6 +21,8 @@ Position_Chain :: struct {
 	x: i8,
 	y: i8,
 	offside: bool,
+	payload: bool,
+	fatal: bool,
 }
 
 position_chain :: proc(
@@ -57,6 +61,23 @@ position_chain :: proc(
 	out.stage = 4
 	out.x = adjusted_y.x
 	out.y = adjusted_y.y
+
+	if payload_pointer := read_u32(arena, player_at+0x1AA); payload_pointer != 0 {
+		payload := selection_payload(arena, player_at, entry.bit4, rng)
+		out.stage = 5
+		out.payload = true
+		if payload.fatal {
+			out.fatal = true
+			return out
+		}
+		if !payload.continue_tail {
+			out.boundary = payload.boundary
+			out.state = payload.state
+			out.x = payload.x
+			out.y = payload.y
+			return out
+		}
+	}
 
 	tail := selection_tail(arena, player_at, adjusted_y.x, adjusted_y.y, rng)
 	if !tail.ok {return {}}

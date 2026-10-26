@@ -100,5 +100,29 @@ main :: proc() {
 	expect(out.ok && out.stage == 1 && out.offside && out.boundary == 0, "case3 offside")
 	cases += 1
 
+	// 4. Payload with +0x10A set returns its own boundary at stage 5.
+	reset(0, 0, 4, 9, 9)
+	arena[0x8EAF] = 10
+	put_u32_at(P+0x1AA, m.FIXTURE_BASE+0x5000)
+	arena[0x5000+0x19] = 0
+	arena[0x5000+0x102] = 1
+	arena[0x5000+0x103] = 1
+	arena[P+0x10A] = 1
+	out = m.position_chain(arena, P, distance_table, rng)
+	expect(out.ok && out.payload && out.stage == 5 && out.boundary == 0x006F09F0, "case4 payload")
+	expect(out.state == 0x105 && out.x == 1 && out.y == 1, "case4 cell")
+	cases += 1
+
+	// 5. Payload with +0x10A zero continues to the tail.
+	reset(0, 0, 4, 9, 9)
+	arena[0x8EAF] = 10
+	put_u32_at(P+0x1AA, m.FIXTURE_BASE+0x5000)
+	arena[0x5000+0x19] = 0
+	arena[0x5000+0x102] = 1
+	arena[0x5000+0x103] = 1
+	out = m.position_chain(arena, P, distance_table, rng)
+	expect(out.ok && out.payload && out.state == 0x68, "case5 payload tail")
+	cases += 1
+
 	fmt.printf("cases=%d mismatches=0\n", cases)
 }
