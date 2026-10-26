@@ -330,7 +330,7 @@ DoD:
 ## 4. Tor C — pętla i dispatcher (G2)
 
 ### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
-**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — częściowo (2026-10-26): zegar, kolejki i `006BD930` sportowane; inwentarz 20/50 ported (40%), brak 55 jednostek i `006F6C00`/`006C9CD0`
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — częściowo (2026-10-26): zegar, kolejki i `006BD930` sportowane; inwentarz 25/50 ported (50%), brak 55 jednostek i `006F6C00`/`006C9CD0`
 
 Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
 łańcucha.
@@ -345,7 +345,7 @@ Kroki:
 - [ ] Stuby tylko dla zdarzeń/helperów pobocznych; każdy `Unported`.
 - [ ] Oracle/ślad: porównanie liczników i gałęzi na jednostkę (live 5 min).
 - [x] Raport pokrycia callees pętli: [loop-coverage-2026-10-26.json](experiments/loop-coverage-2026-10-26.json)
-      — **20/50 (40%)**; próg ≥60% nieosiągnięty.
+      — **25/50 (50%)**; próg ≥60% nieosiągnięty.
 
 DoD:
 - [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**.
