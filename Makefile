@@ -349,6 +349,9 @@ action-rolls:
 action-risk-scale:
 	$(ODIN) run tools/check_action_risk_scale -o:speed
 
+action-risk-modifier:
+	$(ODIN) run tools/check_action_risk_modifier -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

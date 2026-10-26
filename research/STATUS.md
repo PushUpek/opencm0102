@@ -165,6 +165,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   (`make action-rolls`); gałąź kontuzji pozostaje granicą.
 - **`006CFE10`** — skalowanie ryzyka (`f32[+0x4D]`, `10000/f`, `club+0x2D`)
   sportowane — `check_action_risk_scale`: **5/5** (`make action-risk-scale`).
+- **`006CFE10`** — modyfikator ryzyka wg typu akcji (`0x01..0x2F`, klasa
+  urazu `<<1` dla `0x2C`/`0x2F`) sportowany — `check_action_risk_modifier`:
+  **7/7** (`make action-risk-modifier`); `0x22` pozostaje granicą.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

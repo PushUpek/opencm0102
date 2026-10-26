@@ -1,0 +1,17 @@
+{
+  "format": "cm-action-risk-modifier-v1",
+  "date": "2026-10-26T11:05+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006CFE10",
+  "ported_bytes": "action-type risk modifier switch",
+  "checker": "tools/check_action_risk_modifier",
+  "cases": 7,
+  "mismatches": 0,
+  "make_target": "make action-risk-modifier",
+  "ported": [
+    "factors 0x01/0x0C/0x13/0x21/0x2D/0x2E/0x15/0x29/0x2A/0x2B",
+    "0x2C and 0x2F with the injury class doubling",
+    "default 0.2"
+  ],
+  "boundary": "0x22 hidden __ftol operand"
+}
