@@ -1,0 +1,17 @@
+{
+  "format": "cm-find-role-match-v1",
+  "date": "2026-10-26T12:05+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "006D4330",
+  "size": 1006,
+  "checker": "tools/check_find_role_match",
+  "cases": 6,
+  "mismatches": 0,
+  "make_target": "make find-role-match",
+  "ported": [
+    "role-compatibility mismatch set (five mirrored pairs joined by AND)",
+    "opposite-side scan returning the first compatible index",
+    "fallback pair mapping with the distinct source/candidate tables",
+    "distance-table minimum with the 1000.0 fallback"
+  ]
+}

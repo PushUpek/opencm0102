@@ -361,6 +361,9 @@ role-slots:
 role-pair-indices:
 	$(ODIN) run tools/check_role_pair_indices -o:speed
 
+find-role-match:
+	$(ODIN) run tools/check_find_role_match -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

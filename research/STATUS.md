@@ -175,6 +175,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
   `check_role_slots`: **4/4** (`make role-slots`); `006D4330` wstrzykiwane.
 - **`005B73A0`** (maska ról → dwa indeksy) sportowane —
   `check_role_pair_indices`: **5/5** (`make role-pair-indices`).
+- **`006D4330`** (dopasowanie po rolach + fallback `005B73A0` z tabelą
+  dystansu) sportowane — `check_find_role_match`: **6/6**
+  (`make find-role-match`).
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
