@@ -103,3 +103,29 @@ G0 ✅ i G1 ✅ (T8 deferred) bez zmian; M1–M10 bez podnoszenia procentów
 - **Nadal brak**: 55 jednostek, 20 akcji, ciało `00710ABD..00713CC5`,
   `00700BD0`, `00702050`, `006F09F0`, bramkarz `0070A910`/`0070C040`.
   G2 i G3 pozostają otwarte — bez podnoszenia procentów bram.
+
+
+---
+
+## Aktualizacja po rundach 25–39 (2026-10-26)
+
+- **Pętla `006B98C0`: 23/50 ported (46%)** — doszły `006CF750`
+  (akumulator okresu/stref), `006C30E0` (najbliższy zawodnik), `006F0630`
+  (przekazanie posiadania), `006D0F80`, `007160F0`, `007164B0`.
+- **`00714D40`**: prefiks wejścia (bramy `-1`, bit 4, offside `006C2A40` +
+  `006F46B0`, granica `006F09F0`).
+- **`00713FC0` pokryte end-to-end** poza granicami: prefiks, komórka docelowa
+  (`006C2BE0` + `role_adjust` + role `0x80`/`0x800`), effort + brama
+  `0x9766`, korekty `y` (C7/E2 + `count_ahead` + `lane_delta`), payload
+  `+0x1AA`, ogon decyzyjny (stany `0x68`/`0x69`/`0x6A`/`0x6B`/`0x76`) oraz
+  kompozycja `position_chain` (**5/5**).
+- **Infrastruktura**: `arena_state` / `arena_cells` (Role_State + komórki
+  z areny) i `neighbor_from_arena` (ścieżka flags-0 `006BCE80`).
+- Pomocniki: `006C4130`, `006CD5F0`, `006F5B80`, `006CFDA0`, `006C2A40`,
+  `006F46B0` (siatka zajętości), `007164B0`, `006F55C0`.
+- Wszystkie checkery zielone; `make audit` 21/21.
+
+**Nadal brak**: 55 jednostek, 20 akcji, ciało `00710ABD..00713CC5`,
+`007109F0`, `00700BD0`, `00702050`, `006F09F0`, bramkarz
+`0070A910`/`0070C040`, ścieżka `006BCE80` z `param_4 = 4/0xC`.
+G2 i G3 pozostają otwarte.
