@@ -376,6 +376,9 @@ scale-energy:
 step-attempts:
 	$(ODIN) run tools/check_step_attempts -o:speed
 
+attempt2-effects:
+	$(ODIN) run tools/check_attempt2_effects -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

@@ -1,0 +1,16 @@
+{
+  "format": "cm-attempt2-effects-v1",
+  "date": "2026-10-26T13:20+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00716630",
+  "ported_bytes": "attempt-2 branch effects",
+  "checker": "tools/check_attempt2_effects",
+  "cases": 5,
+  "mismatches": 0,
+  "make_target": "make attempt2-effects",
+  "ported": [
+    "rng(2) with the match+0x198 state switch and commentary codes",
+    "energy scaling (3.1 - attr*0.1) with floor and 100 cap"
+  ],
+  "boundary": "006BB950 side-wide adjust not executed (side_adjust=true)"
+}

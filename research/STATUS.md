@@ -189,6 +189,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00716630`** — drabinka prób `4/3/2` (`007164B0`) sportowana —
   `check_step_attempts`: **5/5** (`make step-attempts`); efekty gałęzi
   (komentarz/energia) poza helperem.
+- **`00716630`** — efekty próby 2 (`rng(2)`, kody komentarza, energia
+  `(3.1-attr*0.1)`) sportowane — `check_attempt2_effects`: **5/5**
+  (`make attempt2-effects`); `006BB950` pozostaje granicą.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
