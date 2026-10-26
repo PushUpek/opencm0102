@@ -201,6 +201,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00716630`** — pętla ściągania zawodników do komórki aktora
   (`007164B0(...,1,0)` + `006F46B0`) sportowana — `check_pull_players`:
   **3/3** (`make pull-players`).
+- **`00716630`** — decyzja końcowego komentarza (`rng(5)`/`rng(3)`, `0x210C`,
+  `+0x198`) sportowana — `check_final_commentary`: **5/5**
+  (`make final-commentary`); kolejka `006D6F70` pozostaje granicą.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

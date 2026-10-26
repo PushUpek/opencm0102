@@ -388,6 +388,9 @@ resolve-attempt:
 pull-players:
 	$(ODIN) run tools/check_pull_players -o:speed
 
+final-commentary:
+	$(ODIN) run tools/check_final_commentary -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 
