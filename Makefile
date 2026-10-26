@@ -382,6 +382,9 @@ attempt2-effects:
 attempt34-effects:
 	$(ODIN) run tools/check_attempt34_effects -o:speed
 
+resolve-attempt:
+	$(ODIN) run tools/check_resolve_attempt -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 
