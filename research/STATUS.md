@@ -171,6 +171,8 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`006CFE10`** — blok ryzyka zawodnika z wstrzykiwanym stanem kontuzji
   (`4.0/6.0`, `rng(0x19)`, `refresh` z clampem 3.0) sportowany —
   `check_action_risk_player`: **6/6** (`make action-risk-player`).
+- **`006BBF60`/`005B5910`** (odświeżanie slotów ról) sportowane —
+  `check_role_slots`: **4/4** (`make role-slots`); `006D4330` wstrzykiwane.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.

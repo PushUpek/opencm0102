@@ -355,6 +355,9 @@ action-risk-modifier:
 action-risk-player:
 	$(ODIN) run tools/check_action_risk_player -o:speed
 
+role-slots:
+	$(ODIN) run tools/check_role_slots -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 
