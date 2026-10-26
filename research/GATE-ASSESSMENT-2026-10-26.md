@@ -129,3 +129,25 @@ G0 ✅ i G1 ✅ (T8 deferred) bez zmian; M1–M10 bez podnoszenia procentów
 `007109F0`, `00700BD0`, `00702050`, `006F09F0`, bramkarz
 `0070A910`/`0070C040`, ścieżka `006BCE80` z `param_4 = 4/0xC`.
 G2 i G3 pozostają otwarte.
+
+
+---
+
+## Aktualizacja po rundach 41–59 (2026-10-26)
+
+- **Pętla `006B98C0`: 25/50 ported (50%)**, 3 partial, 7 granic błędów —
+  doszły `006F4AA0` (prefiks), `006C3AA0`, `006D4330` (rola), `006BBF60`/
+  `005B5910` (sloty ról), `005B73A0` (maska ról), `00716450`, `00716630`
+  (drabinka/efekty/komentarz/kolejka).
+- **55 jednostek** (ponownie zweryfikowane): zegar 0→55, każda jednostka
+  przechodzi łańcuch decyzyjny i staje na **`006CFE10`** (wykonanie akcji) —
+  [raport](experiments/units55-attempt-2026-10-26.json). G2 nadal otwarta.
+- **G3**: `resolve_cell_attempt` + `emit_action` + `queue_action_entry` +
+  `set_carrier` dają ścieżkę „kandydat → próba → komentarz → kolejka” poza
+  granicami `006BB950`/`006CFC60`/`006D6F70`.
+- **Poprawki błędów**: `final_commentary` rozdziela kod komentarza od stanu;
+  konwencja `006F5810`/`007160F0` wskaźników gry pozostaje.
+
+**Nadal brak**: dispatcher `007109F0` (13 162 B), ciało
+`00710ABD..00713CC5`, `00700BD0`, `00702050`, `006F09F0`, bramkarz
+`0070A910`/`0070C040`, 20 akcji w pętli. G2 i G3 pozostają otwarte.
