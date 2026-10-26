@@ -1,0 +1,18 @@
+{
+  "format": "cm-queue-entry-v1",
+  "date": "2026-10-26T14:35+01:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "function": "00716630",
+  "ported_bytes": "action queue entry update",
+  "checker": "tools/check_queue_entry",
+  "cases": 4,
+  "mismatches": 0,
+  "make_target": "make queue-entry",
+  "ported": [
+    "11-byte entry layout and the pointer fields",
+    "delta increment for an existing actor",
+    "append with count bump",
+    "invalid count rejection"
+  ],
+  "boundary": "006CFC60 values injected as inputs"
+}

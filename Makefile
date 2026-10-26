@@ -391,6 +391,9 @@ pull-players:
 final-commentary:
 	$(ODIN) run tools/check_final_commentary -o:speed
 
+queue-entry:
+	$(ODIN) run tools/check_queue_entry -o:speed
+
 live-clock-jsonl:
 	python3 tools/check_live_clock_jsonl.py
 

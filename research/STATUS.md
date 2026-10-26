@@ -204,6 +204,9 @@ artefakty T5–T7 są gotowe i powtarzalne.
 - **`00716630`** — decyzja końcowego komentarza (`rng(5)`/`rng(3)`, `0x210C`,
   `+0x198`) sportowana — `check_final_commentary`: **5/5**
   (`make final-commentary`); kolejka `006D6F70` pozostaje granicą.
+- **`00716630`** — aktualizacja wpisu kolejki akcji (`+0xB1`, 11 bajtów,
+  `+0x1A3`) sportowana — `check_queue_entry`: **4/4** (`make queue-entry`);
+  wartości `006CFC60` są wejściami.
 - **granica potwierdzona:** `006F5810` (condition 40 zawodników) zależy od
   `DAT_00b63d28`/`0062C590` (system dat, etap 6) — pozostaje jawną granicą
   `Period_Effects.player_resets`, nie jest udawany.
