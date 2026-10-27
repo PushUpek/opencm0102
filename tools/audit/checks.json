@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "checks": [
     {
@@ -243,7 +243,3322 @@
       "report": "research/experiments/decision-follow-case63-failure.json",
       "profile": "known-red",
       "known_red": true,
-      "reason": "Zachowany korpus ee5a7e9b; port daje outgoing argc 9 zamiast 0. Bie\u017c\u0105ce seed 0/1/COVER przechodz\u0105; dok\u0142adne parametry generacji korpusu nieodtworzone."
+      "reason": "Historical preserved binary reproduces the old failure; current-source regression decision_follow_regression must pass the same corpus.",
+      "failure_exit": 3,
+      "failure_expect": "decision-execution-commentary mismatch case=63 outgoing argc"
+    },
+    {
+      "id": "match_clock",
+      "checker": "tools/check_clock",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_period",
+      "checker": "tools/check_period",
+      "args": [
+        "research/experiments/g2-period-result.json"
+      ],
+      "expect": "cases=25\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_match_period_step",
+      "checker": "tools/check_match_period_step",
+      "args": [
+        "build/fixtures/match-snapshot-v1.bin",
+        "build/random-table.bin"
+      ],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle",
+      "inputs": [
+        "build/fixtures/match-snapshot-v1.bin",
+        "build/random-table.bin"
+      ]
+    },
+    {
+      "id": "match_clock_advance",
+      "checker": "tools/check_clock_advance",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_candidate_eligible",
+      "checker": "tools/check_candidate_eligible",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_first",
+      "checker": "tools/check_dispatch_first",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_commentary_gate",
+      "checker": "tools/check_commentary_gate",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_second",
+      "checker": "tools/check_dispatch_second",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_third",
+      "checker": "tools/check_dispatch_third",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_tail",
+      "checker": "tools/check_dispatch_tail",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_active_queue",
+      "checker": "tools/check_active_queue",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_queue_walk",
+      "checker": "tools/check_queue_walk",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_out",
+      "checker": "tools/check_ball_out",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_carrier_release",
+      "checker": "tools/check_carrier_release",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_apply_ball_out",
+      "checker": "tools/check_apply_ball_out",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_place",
+      "checker": "tools/check_ball_place",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_after_action",
+      "checker": "tools/check_ball_after_action",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_jitter",
+      "checker": "tools/check_ball_jitter",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_jitter_place",
+      "checker": "tools/check_ball_jitter_place",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_player_loop",
+      "checker": "tools/check_ball_player_loop",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_full",
+      "checker": "tools/check_ball_full",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_jitter_rng",
+      "checker": "tools/check_ball_jitter_rng",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_place_rng",
+      "checker": "tools/check_ball_place_rng",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_player_loop_rng",
+      "checker": "tools/check_ball_player_loop_rng",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_player_busy",
+      "checker": "tools/check_player_busy",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_apply_player_loop",
+      "checker": "tools/check_apply_player_loop",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_full_rng",
+      "checker": "tools/check_ball_full_rng",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_period_scores",
+      "checker": "tools/check_period_scores",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_group_pressure",
+      "checker": "tools/check_group_pressure",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_group_pressure_arena",
+      "checker": "tools/check_group_pressure_arena",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_penalty_prefix",
+      "checker": "tools/check_penalty_prefix",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_apply_ball_place",
+      "checker": "tools/check_apply_ball_place",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case3",
+      "checker": "tools/check_dispatch_case3",
+      "args": [],
+      "expect": "cases=23\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case4",
+      "checker": "tools/check_dispatch_case4",
+      "args": [],
+      "expect": "cases=23\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case7",
+      "checker": "tools/check_dispatch_case7",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case2",
+      "checker": "tools/check_dispatch_case2",
+      "args": [],
+      "expect": "cases=25\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case5",
+      "checker": "tools/check_dispatch_case5",
+      "args": [],
+      "expect": "cases=201\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case6",
+      "checker": "tools/check_dispatch_case6",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_state",
+      "checker": "tools/check_dispatch_state",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_case8",
+      "checker": "tools/check_dispatch_case8",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_dispatch_default",
+      "checker": "tools/check_dispatch_default",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_cleanup_entry",
+      "checker": "tools/check_cleanup_entry",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_pass_target",
+      "checker": "tools/check_pass_target",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_pass_validity",
+      "checker": "tools/check_pass_validity",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_loop_control",
+      "checker": "tools/check_loop_control",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_accept_ball",
+      "checker": "tools/check_accept_ball",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_path_distance",
+      "checker": "tools/check_path_distance",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_choice_angle",
+      "checker": "tools/check_choice_angle",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_match_tables",
+      "checker": "tools/check_match_tables",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_table_distance",
+      "checker": "tools/check_table_distance",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_player_side",
+      "checker": "tools/check_player_side",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_cell",
+      "checker": "tools/check_ball_cell",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_tactic_cell",
+      "checker": "tools/check_tactic_cell",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_tactic_side",
+      "checker": "tools/check_tactic_side",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_tactic_lookup",
+      "checker": "tools/check_tactic_lookup",
+      "args": [],
+      "expect": "cases=2\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_boundary_reaction",
+      "checker": "tools/check_boundary_reaction",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_trigger",
+      "checker": "tools/check_selection_trigger",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_boundary_event",
+      "checker": "tools/check_boundary_event",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_boundary_effect",
+      "checker": "tools/check_boundary_effect",
+      "args": [],
+      "expect": "cases=16\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_player_lookup",
+      "checker": "tools/check_player_lookup",
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_team_stats",
+      "checker": "tools/check_team_stats",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_period_reset",
+      "checker": "tools/check_period_reset",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_role",
+      "checker": "tools/check_role",
+      "args": [],
+      "expect": "cases=10\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_tactic_resolve",
+      "checker": "tools/check_tactic_resolve",
+      "args": [],
+      "expect": "cases=11\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_default_predicates",
+      "checker": "tools/check_default_predicates",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_last_event",
+      "checker": "tools/check_last_event",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_default_prologue",
+      "checker": "tools/check_default_prologue",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_result",
+      "checker": "tools/check_action_result",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_follow",
+      "checker": "tools/check_action_follow",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_chain",
+      "checker": "tools/check_action_chain",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_candidate_gate",
+      "checker": "tools/check_candidate_gate",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_loop_helpers",
+      "checker": "tools/check_loop_helpers",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_extreme_players",
+      "checker": "tools/check_extreme_players",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_player_list",
+      "checker": "tools/check_player_list",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_ball_adjust",
+      "checker": "tools/check_ball_adjust",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_off_ball",
+      "checker": "tools/check_off_ball",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_difficulty",
+      "checker": "tools/check_difficulty",
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_energy",
+      "checker": "tools/check_energy",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_helpers",
+      "checker": "tools/check_selection_helpers",
+      "args": [],
+      "expect": "cases=11\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_grid_move",
+      "checker": "tools/check_grid_move",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_attempt_roll",
+      "checker": "tools/check_attempt_roll",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_best_player",
+      "checker": "tools/check_best_player",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_find_role_player",
+      "checker": "tools/check_find_role_player",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_entry",
+      "checker": "tools/check_selection_entry",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_set_carrier",
+      "checker": "tools/check_set_carrier",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_helpers2",
+      "checker": "tools/check_selection_helpers2",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_accumulate",
+      "checker": "tools/check_accumulate",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_entry2",
+      "checker": "tools/check_selection_entry2",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_nearest_player",
+      "checker": "tools/check_nearest_player",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_arena_state",
+      "checker": "tools/check_arena_state",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_neighbor_arena",
+      "checker": "tools/check_neighbor_arena",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_tail",
+      "checker": "tools/check_selection_tail",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_target",
+      "checker": "tools/check_selection_target",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_effort",
+      "checker": "tools/check_selection_effort",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_y",
+      "checker": "tools/check_selection_y",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_position_chain",
+      "checker": "tools/check_position_chain",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_selection_payload",
+      "checker": "tools/check_selection_payload",
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_rolls",
+      "checker": "tools/check_action_rolls",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_risk_scale",
+      "checker": "tools/check_action_risk_scale",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_risk_modifier",
+      "checker": "tools/check_action_risk_modifier",
+      "args": [],
+      "expect": "cases=7\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_action_risk_player",
+      "checker": "tools/check_action_risk_player",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_role_slots",
+      "checker": "tools/check_role_slots",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_role_pair_indices",
+      "checker": "tools/check_role_pair_indices",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_find_role_match",
+      "checker": "tools/check_find_role_match",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_y_bounds",
+      "checker": "tools/check_y_bounds",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_condition_prefix",
+      "checker": "tools/check_condition_prefix",
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_scale_energy",
+      "checker": "tools/check_scale_energy",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_step_attempts",
+      "checker": "tools/check_step_attempts",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_attempt2_effects",
+      "checker": "tools/check_attempt2_effects",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_attempt34_effects",
+      "checker": "tools/check_attempt34_effects",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_resolve_attempt",
+      "checker": "tools/check_resolve_attempt",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_pull_players",
+      "checker": "tools/check_pull_players",
+      "args": [],
+      "expect": "cases=3\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_final_commentary",
+      "checker": "tools/check_final_commentary",
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_queue_entry",
+      "checker": "tools/check_queue_entry",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "match_emit_action",
+      "checker": "tools/check_emit_action",
+      "args": [],
+      "expect": "cases=4\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "validation": "hand-authored bounded cases; not an original-code oracle"
+    },
+    {
+      "id": "decision_follow_regression",
+      "checker": "tools/check_decision_execution_follow",
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=422\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Preserved original x86 corpus including case 63; full final world and ordered RNG checked."
+    },
+    {
+      "id": "action_follow_helpers",
+      "checker": "tools/check_action_follow_helpers",
+      "corpus": "build/action-follow-helpers-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=3072\\b[^\\n]*mismatches=0\\b",
+      "profile": "core",
+      "optimization": "none"
+    },
+    {
+      "id": "loop_prefix",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-prefix-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=36 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Original x86 loop prefix, both sides, PC24/53/64; full 1 MiB arena and final PRNG. Not full-match coverage."
+    },
+    {
+      "id": "loop_condition",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-condition-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=36 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Actual root-entry execution to a diagnostic checkpoint; complete arena and final PRNG, ordered 395 RNG entries for live. Does not complete a tick."
+    },
+    {
+      "id": "loop_queue",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-queue-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=36 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Actual root-entry execution to a diagnostic checkpoint; complete arena and final PRNG, ordered 395 RNG entries for live. Does not complete a tick."
+    },
+    {
+      "id": "loop_nearest",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-nearest-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=36 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Actual root-entry execution to a diagnostic checkpoint; complete arena and final PRNG, ordered 395 RNG entries for live. Does not complete a tick."
+    },
+    {
+      "id": "loop_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-live-20261026.table.bin",
+        "build/loop-live-20261026.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-live-20261026.table.bin",
+        "build/loop-live-20261026.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "validation": "Actual root-entry execution to a diagnostic checkpoint; complete arena and final PRNG, ordered 395 RNG entries for live. Does not complete a tick."
+    },
+    {
+      "id": "loop_links",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-links-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-links-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_link_candidate_entry",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-link-candidate-entry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-link-candidate-entry-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_link_candidate_full",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-link-candidate-full-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-link-candidate-full-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_reaction",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-reaction-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-reaction-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_position_entry",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-position-entry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-position-entry-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_position_neighbor",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-position-neighbor-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-position-neighbor-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_direction_entry",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-direction-entry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-direction-entry-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_action_severity",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-action-severity-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-action-severity-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_queue_run",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-queue-run-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-queue-run-2026-10-26.json",
+      "validation": "Original x86, 36 cases PC24/53/64; full arena and final PRNG, boundary latch. Not a completed tick."
+    },
+    {
+      "id": "loop_links_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-links-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-links-live-20261026.table.bin",
+        "build/loop-links-live-20261026.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-links-live-20261026.table.bin",
+        "build/loop-links-live-20261026.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-links-live-20261026-result.json",
+      "validation": "Single held live root-entry prefix, full captured graph and ordered RNG. Not a completed tick."
+    },
+    {
+      "id": "loop_full_links_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-full-links-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-full-links-live-20261026.table.bin",
+        "build/loop-full-links-live-20261026.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-full-links-live-20261026.table.bin",
+        "build/loop-full-links-live-20261026.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-full-links-live-20261026-result.json",
+      "validation": "Single held live root-entry prefix, full captured graph and ordered RNG. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-recovery-live-20261026.table.bin",
+        "build/loop-recovery-live-20261026.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-live-20261026.table.bin",
+        "build/loop-recovery-live-20261026.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-live-20261026-result.json",
+      "validation": "Single held live root-entry prefix, full captured graph and ordered RNG. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery2_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery2-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-recovery2-live-20261026.table.bin",
+        "build/loop-recovery2-live-20261026.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery2-live-20261026.table.bin",
+        "build/loop-recovery2-live-20261026.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery2-live-20261026-result.json",
+      "validation": "Single held live root-entry prefix, full captured graph and ordered RNG. Not a completed tick."
+    },
+    {
+      "id": "loop_full_links_live_reaction",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-full-links-live-20261026-reaction.corpus.bin",
+      "args": [
+        "build/loop-full-links-live-20261026-reaction.table.bin",
+        "build/loop-full-links-live-20261026-reaction.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-full-links-live-20261026-reaction.table.bin",
+        "build/loop-full-links-live-20261026-reaction.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-full-links-live-20261026-reaction-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_full_links_live_position",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-full-links-live-20261026-position.corpus.bin",
+      "args": [
+        "build/loop-full-links-live-20261026-position.table.bin",
+        "build/loop-full-links-live-20261026-position.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-full-links-live-20261026-position.table.bin",
+        "build/loop-full-links-live-20261026-position.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-full-links-live-20261026-position-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_full_links_live_severity",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-full-links-live-20261026-severity.corpus.bin",
+      "args": [
+        "build/loop-full-links-live-20261026-severity.table.bin",
+        "build/loop-full-links-live-20261026-severity.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-full-links-live-20261026-severity.table.bin",
+        "build/loop-full-links-live-20261026-severity.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-full-links-live-20261026-severity-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_full_links_live_queue",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-full-links-live-20261026-queue.corpus.bin",
+      "args": [
+        "build/loop-full-links-live-20261026-queue.table.bin",
+        "build/loop-full-links-live-20261026-queue.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-full-links-live-20261026-queue.table.bin",
+        "build/loop-full-links-live-20261026-queue.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-full-links-live-20261026-queue-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_live_queue",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-live-20261026-queue.corpus.bin",
+      "args": [
+        "build/loop-recovery-live-20261026-queue.table.bin",
+        "build/loop-recovery-live-20261026-queue.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-live-20261026-queue.table.bin",
+        "build/loop-recovery-live-20261026-queue.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-live-20261026-queue-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery2_live_first_risk",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery2-live-20261026-first-risk.corpus.bin",
+      "args": [
+        "build/loop-recovery2-live-20261026-first-risk.table.bin",
+        "build/loop-recovery2-live-20261026-first-risk.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery2-live-20261026-first-risk.table.bin",
+        "build/loop-recovery2-live-20261026-first-risk.rng.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery2-live-20261026-first-risk-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_first_risk",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-first-risk.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-first-risk.table.bin",
+        "build/loop-recovery-composite-20261026-first-risk.rng.bin",
+        "build/loop-recovery-composite-20261026-first-risk.locals.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-first-risk.table.bin",
+        "build/loop-recovery-composite-20261026-first-risk.rng.bin",
+        "build/loop-recovery-composite-20261026-first-risk.locals.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-first-risk-result.json",
+      "validation": "Private original-code continuation; input provenance in report. Composite recovery state is synthetic. Full arena, ordered RNG; first-risk composite also compares six original stack locals. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_action_selection",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-action-selection.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-action-selection.table.bin",
+        "build/loop-recovery-composite-20261026-action-selection.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-action-selection.table.bin",
+        "build/loop-recovery-composite-20261026-action-selection.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-action-selection-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_movement",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-movement.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-movement.table.bin",
+        "build/loop-recovery-composite-20261026-movement.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-movement.table.bin",
+        "build/loop-recovery-composite-20261026-movement.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-movement-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_movement_complete",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-movement-complete.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-movement-complete.table.bin",
+        "build/loop-recovery-composite-20261026-movement-complete.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-movement-complete.table.bin",
+        "build/loop-recovery-composite-20261026-movement-complete.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-movement-complete-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_selected_prefix",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-selected-prefix.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-selected-prefix.table.bin",
+        "build/loop-recovery-composite-20261026-selected-prefix.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-selected-prefix.table.bin",
+        "build/loop-recovery-composite-20261026-selected-prefix.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-selected-prefix-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_selected_complete",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-selected-complete.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-selected-complete.table.bin",
+        "build/loop-recovery-composite-20261026-selected-complete.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-selected-complete.table.bin",
+        "build/loop-recovery-composite-20261026-selected-complete.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-selected-complete-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_dispatch_prefix",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-dispatch-prefix.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-dispatch-prefix.table.bin",
+        "build/loop-recovery-composite-20261026-dispatch-prefix.rng.bin",
+        "build/loop-recovery-composite-20261026-dispatch-prefix.dispatch.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-dispatch-prefix.table.bin",
+        "build/loop-recovery-composite-20261026-dispatch-prefix.rng.bin",
+        "build/loop-recovery-composite-20261026-dispatch-prefix.dispatch.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-dispatch-prefix-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_pressure_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-pressure-step.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pressure-step.dispatch.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pressure-step.dispatch.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-pressure-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_pc24_pressure_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-pc24-pressure-step.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.dispatch.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pc24-pressure-step.dispatch.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-pc24-pressure-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_recovery_composite_20261026_pc64_pressure_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-recovery-composite-20261026-pc64-pressure-step.corpus.bin",
+      "args": [
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.dispatch.bin"
+      ],
+      "inputs": [
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.table.bin",
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.rng.bin",
+        "build/loop-recovery-composite-20261026-pc64-pressure-step.dispatch.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-recovery-composite-20261026-pc64-pressure-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027.table.bin",
+        "build/loop-choice-live-20261027.rng.bin"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027.table.bin",
+        "build/loop-choice-live-20261027.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pressure_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pressure-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pressure-step.table.bin",
+        "build/loop-choice-live-20261027-pressure-step.rng.bin",
+        "build/loop-choice-live-20261027-pressure-step.dispatch.bin"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pressure-step.table.bin",
+        "build/loop-choice-live-20261027-pressure-step.rng.bin",
+        "build/loop-choice-live-20261027-pressure-step.dispatch.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pressure-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_choice_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-choice-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-choice-step.table.bin",
+        "build/loop-choice-live-20261027-choice-step.rng.bin",
+        "build/loop-choice-live-20261027-choice-step.dispatch.bin",
+        "build/loop-choice-live-20261027-choice-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-choice-step.table.bin",
+        "build/loop-choice-live-20261027-choice-step.rng.bin",
+        "build/loop-choice-live-20261027-choice-step.dispatch.bin",
+        "build/loop-choice-live-20261027-choice-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-choice-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_tactic_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-tactic-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-tactic-step.table.bin",
+        "build/loop-choice-live-20261027-tactic-step.rng.bin",
+        "build/loop-choice-live-20261027-tactic-step.dispatch.bin",
+        "build/loop-choice-live-20261027-tactic-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-tactic-step.table.bin",
+        "build/loop-choice-live-20261027-tactic-step.rng.bin",
+        "build/loop-choice-live-20261027-tactic-step.dispatch.bin",
+        "build/loop-choice-live-20261027-tactic-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-tactic-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-score.table.bin",
+        "build/loop-choice-live-20261027-action-score.rng.bin",
+        "build/loop-choice-live-20261027-action-score.dispatch.bin",
+        "build/loop-choice-live-20261027-action-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-score.table.bin",
+        "build/loop-choice-live-20261027-action-score.rng.bin",
+        "build/loop-choice-live-20261027-action-score.dispatch.bin",
+        "build/loop-choice-live-20261027-action-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-score-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_score_margin",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-score-margin.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-score-margin.table.bin",
+        "build/loop-choice-live-20261027-score-margin.rng.bin",
+        "build/loop-choice-live-20261027-score-margin.dispatch.bin",
+        "build/loop-choice-live-20261027-score-margin.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-score-margin.table.bin",
+        "build/loop-choice-live-20261027-score-margin.rng.bin",
+        "build/loop-choice-live-20261027-score-margin.dispatch.bin",
+        "build/loop-choice-live-20261027-score-margin.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-score-margin-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_distance_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-distance-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-distance-step.table.bin",
+        "build/loop-choice-live-20261027-distance-step.rng.bin",
+        "build/loop-choice-live-20261027-distance-step.dispatch.bin",
+        "build/loop-choice-live-20261027-distance-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-distance-step.table.bin",
+        "build/loop-choice-live-20261027-distance-step.rng.bin",
+        "build/loop-choice-live-20261027-distance-step.dispatch.bin",
+        "build/loop-choice-live-20261027-distance-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-distance-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_late_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-late-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-late-step.table.bin",
+        "build/loop-choice-live-20261027-late-step.rng.bin",
+        "build/loop-choice-live-20261027-late-step.dispatch.bin",
+        "build/loop-choice-live-20261027-late-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-late-step.table.bin",
+        "build/loop-choice-live-20261027-late-step.rng.bin",
+        "build/loop-choice-live-20261027-late-step.dispatch.bin",
+        "build/loop-choice-live-20261027-late-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-late-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_normal_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-normal-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-normal-step.table.bin",
+        "build/loop-choice-live-20261027-normal-step.rng.bin",
+        "build/loop-choice-live-20261027-normal-step.dispatch.bin",
+        "build/loop-choice-live-20261027-normal-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-normal-step.table.bin",
+        "build/loop-choice-live-20261027-normal-step.rng.bin",
+        "build/loop-choice-live-20261027-normal-step.dispatch.bin",
+        "build/loop-choice-live-20261027-normal-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-normal-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_keeper_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-keeper-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-keeper-step.table.bin",
+        "build/loop-choice-live-20261027-keeper-step.rng.bin",
+        "build/loop-choice-live-20261027-keeper-step.dispatch.bin",
+        "build/loop-choice-live-20261027-keeper-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-keeper-step.table.bin",
+        "build/loop-choice-live-20261027-keeper-step.rng.bin",
+        "build/loop-choice-live-20261027-keeper-step.dispatch.bin",
+        "build/loop-choice-live-20261027-keeper-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-keeper-step-result.json",
+      "validation": "Full canonical arena, final and ordered RNG, boundary latch; initialized dispatcher locals when present. Synthetic composite and precision variants explicitly labeled. New live entry uses one held root and 288 read-only regions. Not a completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_post_keeper",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-post-keeper.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-post-keeper.table.bin",
+        "build/loop-choice-live-20261027-post-keeper.rng.bin",
+        "build/loop-choice-live-20261027-post-keeper.dispatch.bin",
+        "build/loop-choice-live-20261027-post-keeper.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-post-keeper.table.bin",
+        "build/loop-choice-live-20261027-post-keeper.rng.bin",
+        "build/loop-choice-live-20261027-post-keeper.dispatch.bin",
+        "build/loop-choice-live-20261027-post-keeper.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-post-keeper-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_lane_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-lane-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-lane-step.table.bin",
+        "build/loop-choice-live-20261027-lane-step.rng.bin",
+        "build/loop-choice-live-20261027-lane-step.dispatch.bin",
+        "build/loop-choice-live-20261027-lane-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-lane-step.table.bin",
+        "build/loop-choice-live-20261027-lane-step.rng.bin",
+        "build/loop-choice-live-20261027-lane-step.dispatch.bin",
+        "build/loop-choice-live-20261027-lane-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-lane-step-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_neighbor_entry",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-neighbor-entry.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-neighbor-entry.table.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-neighbor-entry.table.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-entry.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-neighbor-entry-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_neighbor_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-neighbor-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-neighbor-step-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc24_neighbor_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc24-neighbor-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc24-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc24-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-neighbor-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc24-neighbor-step-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc64_neighbor_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc64-neighbor-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc64-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc64-neighbor-step.table.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.rng.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-neighbor-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc64-neighbor-step-result.json",
+      "validation": "Continuous root-to-dispatch original/port comparison; full arena, ordered RNG, initialized frame. Neighbor adds three original f80 scores, candidate order and previous best; observer/non-observer equivalence. PC variants are synthetic; flags 2 reached, flags 3 not validated here. Not a complete tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_neighbor_resolve",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-neighbor-resolve.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-neighbor-resolve.table.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-neighbor-resolve.table.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.rng.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.dispatch.bin",
+        "build/loop-choice-live-20261027-neighbor-resolve.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-neighbor-resolve-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_random_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-random-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-random-score.table.bin",
+        "build/loop-choice-live-20261027-random-score.rng.bin",
+        "build/loop-choice-live-20261027-random-score.dispatch.bin",
+        "build/loop-choice-live-20261027-random-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-random-score.table.bin",
+        "build/loop-choice-live-20261027-random-score.rng.bin",
+        "build/loop-choice-live-20261027-random-score.dispatch.bin",
+        "build/loop-choice-live-20261027-random-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-random-score-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_score_gate",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-score-gate.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-score-gate.table.bin",
+        "build/loop-choice-live-20261027-score-gate.rng.bin",
+        "build/loop-choice-live-20261027-score-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-score-gate.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-score-gate.table.bin",
+        "build/loop-choice-live-20261027-score-gate.rng.bin",
+        "build/loop-choice-live-20261027-score-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-score-gate.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-score-gate-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_score_flags",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-score-flags.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-score-flags.table.bin",
+        "build/loop-choice-live-20261027-score-flags.rng.bin",
+        "build/loop-choice-live-20261027-score-flags.dispatch.bin",
+        "build/loop-choice-live-20261027-score-flags.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-score-flags.table.bin",
+        "build/loop-choice-live-20261027-score-flags.rng.bin",
+        "build/loop-choice-live-20261027-score-flags.dispatch.bin",
+        "build/loop-choice-live-20261027-score-flags.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-score-flags-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_direction_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-direction-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-direction-score.table.bin",
+        "build/loop-choice-live-20261027-direction-score.rng.bin",
+        "build/loop-choice-live-20261027-direction-score.dispatch.bin",
+        "build/loop-choice-live-20261027-direction-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-direction-score.table.bin",
+        "build/loop-choice-live-20261027-direction-score.rng.bin",
+        "build/loop-choice-live-20261027-direction-score.dispatch.bin",
+        "build/loop-choice-live-20261027-direction-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-direction-score-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_final_margin",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-final-margin.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-final-margin.table.bin",
+        "build/loop-choice-live-20261027-final-margin.rng.bin",
+        "build/loop-choice-live-20261027-final-margin.dispatch.bin",
+        "build/loop-choice-live-20261027-final-margin.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-final-margin.table.bin",
+        "build/loop-choice-live-20261027-final-margin.rng.bin",
+        "build/loop-choice-live-20261027-final-margin.dispatch.bin",
+        "build/loop-choice-live-20261027-final-margin.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-final-margin-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_late_random",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-late-random.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-late-random.table.bin",
+        "build/loop-choice-live-20261027-late-random.rng.bin",
+        "build/loop-choice-live-20261027-late-random.dispatch.bin",
+        "build/loop-choice-live-20261027-late-random.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-late-random.table.bin",
+        "build/loop-choice-live-20261027-late-random.rng.bin",
+        "build/loop-choice-live-20261027-late-random.dispatch.bin",
+        "build/loop-choice-live-20261027-late-random.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-late-random-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_rank_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-rank-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-rank-step.table.bin",
+        "build/loop-choice-live-20261027-rank-step.rng.bin",
+        "build/loop-choice-live-20261027-rank-step.dispatch.bin",
+        "build/loop-choice-live-20261027-rank-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-rank-step.table.bin",
+        "build/loop-choice-live-20261027-rank-step.rng.bin",
+        "build/loop-choice-live-20261027-rank-step.dispatch.bin",
+        "build/loop-choice-live-20261027-rank-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-rank-step-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pick_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pick-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pick-step.table.bin",
+        "build/loop-choice-live-20261027-pick-step.rng.bin",
+        "build/loop-choice-live-20261027-pick-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pick-step.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pick-step.table.bin",
+        "build/loop-choice-live-20261027-pick-step.rng.bin",
+        "build/loop-choice-live-20261027-pick-step.dispatch.bin",
+        "build/loop-choice-live-20261027-pick-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pick-step-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_route",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-route.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-route.table.bin",
+        "build/loop-choice-live-20261027-action-route.rng.bin",
+        "build/loop-choice-live-20261027-action-route.dispatch.bin",
+        "build/loop-choice-live-20261027-action-route.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-route.table.bin",
+        "build/loop-choice-live-20261027-action-route.rng.bin",
+        "build/loop-choice-live-20261027-action-route.dispatch.bin",
+        "build/loop-choice-live-20261027-action-route.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-route-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_call",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-call.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-call.table.bin",
+        "build/loop-choice-live-20261027-action-call.rng.bin",
+        "build/loop-choice-live-20261027-action-call.dispatch.bin",
+        "build/loop-choice-live-20261027-action-call.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-call.table.bin",
+        "build/loop-choice-live-20261027-action-call.rng.bin",
+        "build/loop-choice-live-20261027-action-call.dispatch.bin",
+        "build/loop-choice-live-20261027-action-call.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-call-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_busy",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-busy.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-busy.table.bin",
+        "build/loop-choice-live-20261027-action-busy.rng.bin",
+        "build/loop-choice-live-20261027-action-busy.dispatch.bin",
+        "build/loop-choice-live-20261027-action-busy.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-busy.table.bin",
+        "build/loop-choice-live-20261027-action-busy.rng.bin",
+        "build/loop-choice-live-20261027-action-busy.dispatch.bin",
+        "build/loop-choice-live-20261027-action-busy.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-busy-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_accept_prefix",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-accept-prefix.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-accept-prefix.table.bin",
+        "build/loop-choice-live-20261027-accept-prefix.rng.bin",
+        "build/loop-choice-live-20261027-accept-prefix.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-prefix.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-accept-prefix.table.bin",
+        "build/loop-choice-live-20261027-accept-prefix.rng.bin",
+        "build/loop-choice-live-20261027-accept-prefix.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-prefix.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-accept-prefix-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_accept_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-accept-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-accept-score.table.bin",
+        "build/loop-choice-live-20261027-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-accept-score.table.bin",
+        "build/loop-choice-live-20261027-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-accept-score-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc24_accept_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc24-accept-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc24-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc24-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-accept-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc24-accept-score-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc64_accept_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc64-accept-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc64-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc64-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc64-accept-score-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_accept_rank",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-accept-rank.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-rank.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-accept-rank.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-accept-rank-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc24_accept_rank",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc24-accept-rank.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc24-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc24-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-accept-rank.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc24-accept-rank-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc64_accept_rank",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc64-accept-rank.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc64-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc64-accept-rank.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-rank.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc64-accept-rank-result.json",
+      "validation": "Continuous root replay of one held live input. Full arena, ordered RNG, initialized caller locals, f80 neighbor scores; execution stages add actual ABI arguments and acceptance locals. PC24/64 are synthetic. Stops before the next unported action branch; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_selector_init",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-selector-init.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-selector-init.table.bin",
+        "build/loop-choice-live-20261027-selector-init.rng.bin",
+        "build/loop-choice-live-20261027-selector-init.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-init.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-selector-init.table.bin",
+        "build/loop-choice-live-20261027-selector-init.rng.bin",
+        "build/loop-choice-live-20261027-selector-init.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-init.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-selector-init-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_selector_factor",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-selector-factor.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-selector-factor.table.bin",
+        "build/loop-choice-live-20261027-selector-factor.rng.bin",
+        "build/loop-choice-live-20261027-selector-factor.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-factor.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-selector-factor.table.bin",
+        "build/loop-choice-live-20261027-selector-factor.rng.bin",
+        "build/loop-choice-live-20261027-selector-factor.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-factor.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-selector-factor-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_selector_gate",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-selector-gate.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-selector-gate.table.bin",
+        "build/loop-choice-live-20261027-selector-gate.rng.bin",
+        "build/loop-choice-live-20261027-selector-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-gate.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-selector-gate.table.bin",
+        "build/loop-choice-live-20261027-selector-gate.rng.bin",
+        "build/loop-choice-live-20261027-selector-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-gate.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-selector-gate-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_selector_return",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-selector-return.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-selector-return.table.bin",
+        "build/loop-choice-live-20261027-selector-return.rng.bin",
+        "build/loop-choice-live-20261027-selector-return.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-return.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-selector-return.table.bin",
+        "build/loop-choice-live-20261027-selector-return.rng.bin",
+        "build/loop-choice-live-20261027-selector-return.dispatch.bin",
+        "build/loop-choice-live-20261027-selector-return.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-selector-return-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_risk",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-risk.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-risk.table.bin",
+        "build/loop-choice-live-20261027-action-risk.rng.bin",
+        "build/loop-choice-live-20261027-action-risk.dispatch.bin",
+        "build/loop-choice-live-20261027-action-risk.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-risk.table.bin",
+        "build/loop-choice-live-20261027-action-risk.rng.bin",
+        "build/loop-choice-live-20261027-action-risk.dispatch.bin",
+        "build/loop-choice-live-20261027-action-risk.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-risk-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_risk_return",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-risk-return.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-risk-return.table.bin",
+        "build/loop-choice-live-20261027-risk-return.rng.bin",
+        "build/loop-choice-live-20261027-risk-return.dispatch.bin",
+        "build/loop-choice-live-20261027-risk-return.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-risk-return.table.bin",
+        "build/loop-choice-live-20261027-risk-return.rng.bin",
+        "build/loop-choice-live-20261027-risk-return.dispatch.bin",
+        "build/loop-choice-live-20261027-risk-return.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-risk-return-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_effects",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-effects.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-effects.table.bin",
+        "build/loop-choice-live-20261027-action-effects.rng.bin",
+        "build/loop-choice-live-20261027-action-effects.dispatch.bin",
+        "build/loop-choice-live-20261027-action-effects.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-effects.table.bin",
+        "build/loop-choice-live-20261027-action-effects.rng.bin",
+        "build/loop-choice-live-20261027-action-effects.dispatch.bin",
+        "build/loop-choice-live-20261027-action-effects.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-effects-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_correction",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-correction.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-correction.table.bin",
+        "build/loop-choice-live-20261027-action-correction.rng.bin",
+        "build/loop-choice-live-20261027-action-correction.dispatch.bin",
+        "build/loop-choice-live-20261027-action-correction.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-correction.table.bin",
+        "build/loop-choice-live-20261027-action-correction.rng.bin",
+        "build/loop-choice-live-20261027-action-correction.dispatch.bin",
+        "build/loop-choice-live-20261027-action-correction.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-correction-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_cost",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-cost.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-cost.table.bin",
+        "build/loop-choice-live-20261027-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-action-cost.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-cost.table.bin",
+        "build/loop-choice-live-20261027-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-action-cost.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-action-cost-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc24_action_cost",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc24-action-cost.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc24-action-cost.table.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc24-action-cost.table.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-pc24-action-cost.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc24-action-cost-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_choice_live_20261027_pc64_action_cost",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc64-action-cost.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc64-action-cost.table.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-pc64-action-cost.table.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.rng.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-action-cost.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "none",
+      "report": "research/experiments/loop-choice-live-20261027-pc64-action-cost-result.json",
+      "validation": "Same held live root, private original x86 continuation. Command0x6C selector rejection is computed from raw candidate data and actual RNG; caller-qualified recovery and post-risk return; raw state/local/ABI comparisons and observer-disabled baseline. PC24/64 synthetic. Conditional acceptance, event, commentary and refresh paths remain boundaries; no completed tick."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_ball",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-ball.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-ball.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-ball.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-ball.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-ball-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_parent",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-parent.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-parent.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-parent.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-parent.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-parent-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_queue",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-queue.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-queue.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-queue.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-queue.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-queue-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_return",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-return.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-return.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-return-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_scan",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-scan.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-scan.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-scan.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-scan-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_action_scan_return",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-action-scan-return.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-action-scan-return.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-action-scan-return-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_dispatch_return",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-dispatch-return.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.table.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-dispatch-return.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-dispatch-return-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_choice_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-choice-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_prefix_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-prefix-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_score_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-score-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-score-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_root_arrival_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-root-arrival-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_root_arrival",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-root-arrival.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-root-arrival.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-root-arrival.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-arrival.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-root-arrival-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_root_post",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-root-post.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-root-post.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v2-20261027-root-post.table.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-root-post.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-root-post-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_admission_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-admission-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-complete-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_complete",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-complete.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-complete-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_direction_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-direction-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_event_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-event-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-event-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_message_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-message-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-message-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_owner_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-owner-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-return-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_risk_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-risk-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_selected_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-selected-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_classify",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-classify.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-classify.table.bin",
+        "build/loop-choice-live-20261027-action-classify.rng.bin",
+        "build/loop-choice-live-20261027-action-classify.dispatch.bin",
+        "build/loop-choice-live-20261027-action-classify.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-classify.table.bin",
+        "build/loop-choice-live-20261027-action-classify.rng.bin",
+        "build/loop-choice-live-20261027-action-classify.dispatch.bin",
+        "build/loop-choice-live-20261027-action-classify.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-choice-live-20261027-action-classify-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_choice_live_20261027_action_message",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-action-message.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-action-message.table.bin",
+        "build/loop-choice-live-20261027-action-message.rng.bin",
+        "build/loop-choice-live-20261027-action-message.dispatch.bin",
+        "build/loop-choice-live-20261027-action-message.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-action-message.table.bin",
+        "build/loop-choice-live-20261027-action-message.rng.bin",
+        "build/loop-choice-live-20261027-action-message.dispatch.bin",
+        "build/loop-choice-live-20261027-action-message.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-choice-live-20261027-action-message-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_choice_live_20261027_special_gate",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-special-gate.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-special-gate.table.bin",
+        "build/loop-choice-live-20261027-special-gate.rng.bin",
+        "build/loop-choice-live-20261027-special-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-special-gate.choice.json"
+      ],
+      "inputs": [
+        "build/loop-choice-live-20261027-special-gate.table.bin",
+        "build/loop-choice-live-20261027-special-gate.rng.bin",
+        "build/loop-choice-live-20261027-special-gate.dispatch.bin",
+        "build/loop-choice-live-20261027-special-gate.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-choice-live-20261027-special-gate-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_strong_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-strong-complete-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_strong_skill_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-strong-skill-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-strong-skill-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "dispatch_phase_cost",
+      "checker": "tools/check_dispatch_phase_cost",
+      "corpus": "build/dispatch-phase-cost-original.bin",
+      "args": [],
+      "expect": "phase-cost rows=1536 supported=1036 explicit_rejections=500 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/dispatch-phase-cost-result.json"
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_carrier_route_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-carrier-route-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-complete-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_prefix_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-prefix-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_reject_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-reject-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_uncontested_complete_calls2",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-uncontested-complete-calls2-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_uncontested_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json"
+      ],
+      "inputs": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "profile": "core",
+      "optimization": "speed",
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-uncontested-complete-calls55-result.json",
+      "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
     }
   ]
 }

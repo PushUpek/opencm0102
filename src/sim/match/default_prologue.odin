@@ -27,6 +27,7 @@ default_prologue :: proc(
 	mode: u8,
 	distance_table: []f32,
 	rng: proc "contextless" (int) -> int,
+ source: ^Match_Random_Source = nil,
 ) -> (out: Default_Prologue, ok: bool) {
 	if player_at+0x107 > len(arena) || len(arena) < 0x8EB2 {return {}, false}
 	side := i8(arena[player_at+0x27])
@@ -36,7 +37,7 @@ default_prologue :: proc(
 	} else {
 		cell, lane, resolved := tactic_cell_resolve(arena, player_at)
 		if !resolved {return {}, false}
-		adjusted, adjusted_ok := role_adjust(arena, player_at, cell, rng)
+		adjusted, adjusted_ok := role_adjust(arena, player_at, cell, rng, source)
 		if !adjusted_ok {return {}, false}
 		out.cell = u8(adjusted)
 		out.lane = i8(lane)

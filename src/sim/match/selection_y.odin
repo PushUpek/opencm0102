@@ -24,6 +24,7 @@ selection_y_adjust :: proc(
 	effort: u8,
 	path: u8,
 	rng: proc "contextless" (int) -> int,
+	source: ^Match_Random_Source = nil,
 ) -> (out: Selection_Y) {
 	match_at, valid := player_match(arena, player_at)
 	if !valid || player_at+0x10A > len(arena) {return {}}
@@ -36,7 +37,7 @@ selection_y_adjust :: proc(
 	adjusted := false
 	do_check := true
 	if path == EFFORT_PATH_C7 {
-		draw := rng(int(effort))
+		draw := match_roll(rng, source, int(effort))
 		if i32(i8(arena[player_at+0x107])) <= i32(draw) {do_check = true} else {adjusted = true}
 	}
 	if do_check && !adjusted {
@@ -50,7 +51,7 @@ selection_y_adjust :: proc(
 		}
 		if qualifies && i8(arena[player_at+0x109]) != 0 {
 			ahead := i8(count_ahead(arena, u8(side), py))
-			draw := rng(3)
+			draw := match_roll(rng, source, 3)
 			if i32(ahead) < i32(draw)+1 {adjusted = true}
 		}
 	}

@@ -1,5 +1,7 @@
 package match
 
+import n "../numeric"
+
 // 00713FC0 — entry prefix (port blokowy).
 //
 // Same shape as the 00714D40 prefix: 005B57C0 bit 4, state 0xFFFF, the
@@ -19,6 +21,8 @@ Selection_Entry2 :: struct {
 	ok: bool,
 	boundary: u32,
 	bit4: bool,
+	neighbor_flags: u8,
+	direction_action: i16,
 	x: i8,
 	y: i8,
 	offside: bool,
@@ -29,10 +33,12 @@ selection_entry_2 :: proc(
 	player_at: int,
 	distance_table: []f32,
 	rng: proc "contextless" (int) -> int,
+	source: ^Match_Random_Source = nil,
 ) -> (out: Selection_Entry2) {
 	match_at, valid := player_match_offset(arena, player_at)
 	if !valid || match_at+0x8EB3 > len(arena) || player_at+0x199 > len(arena) {return {}}
 	out.ok = true
+	out.direction_action = -1
 	side := i8(arena[player_at+0x27])
 	slot := i8(arena[player_at+0x19])
 	if side < 0 || side > 1 || slot < 0 || int(slot) >= ROLE_SLOT_LIMIT {return {}}
@@ -60,9 +66,9 @@ selection_entry_2 :: proc(
 		last := -1
 		if pointer := read_u32(arena, match_at+0xF57A); pointer >= FIXTURE_BASE {last = int(pointer-FIXTURE_BASE)}
 		if last == player_at {
-			draw := rng(0x14)
+			draw := match_roll(rng, source, 0x14)
 			if i32(draw)+i32(i8(arena[player_at+0x107])) != 0 {
-				put_u16(arena, player_at+0x198, 0x0100)
+				out.direction_action = 0x100
 				out.boundary = SELECTION2_ANGLE
 				out.x = i8(arena[match_at+0x8EA7])
 				out.y = i8(arena[match_at+0x8EA8])
@@ -71,7 +77,7 @@ selection_entry_2 :: proc(
 		}
 		offside, offside_ok := offside_flag(arena, match_at, player_at)
 		if offside_ok && last < 0 && offside != 0 && i8(arena[match_at+0x1C5]) == 0 {
-			put_u16(arena, player_at+0x198, 0x0100)
+			out.direction_action = 0x100
 			out.boundary = SELECTION2_ANGLE
 			out.x = i8(arena[match_at+0x8EA7])
 			out.y = i8(arena[match_at+0x8EA8])
@@ -92,9 +98,43 @@ selection_entry_2 :: proc(
 	out.x = x
 	out.y = y
 	if gate {
-		out.boundary = SELECTION2_NEIGHBOR
-	} else {
-		out.boundary = SELECTION2_CONTINUE
+		bits, bits_ok := tactic_role_bits(arena,player_at);if !bits_ok {return {}}
+		if bits&0x200000 != 0 {
+			aux, aux_ok := link_pointer(arena,player_at+0x6D,0x1B);if !aux_ok {return {}}
+			first := match_roll(rng,source,int(i8(arena[aux+0x1A])))
+			second := match_roll(rng,source,5)
+			if second <= first {
+				out.neighbor_flags=12
+				if source == nil || source.stop_before == SELECTION2_NEIGHBOR {out.boundary=SELECTION2_NEIGHBOR;return out}
+				neighbor, valid := neighbor_from_arena(arena,player_at,source.state^,source.table,source.precision,12);if !valid {return {}}
+				source.state^ = neighbor.random
+				if neighbor.accepted {
+					put_u16(arena,player_at+0x198,0x6A)
+					out.boundary=SELECTION2_ANGLE;out.x=i8(neighbor.x);out.y=i8(neighbor.y);return out
+				}
+			}
+		}
 	}
+	// Both paths reach 007142E8. The coordinate gate alone never calls
+	// neighbor_choice: a stored condition/count threshold controls that call.
+	pc: n.Precision = .Bits_24;if source != nil {pc=source.precision}
+	condition := i32(i16(read_u16(arena,player_at+0x35)))
+	product := i32(i8(arena[player_at+0x101]))*i32(i8(arena[player_at+0x107]))
+	threshold := n.sb_mul(n.sb_sub(n.sb_f64(0x4004000000000000),n.sb_mul(n.sb_int(condition),n.sb_f64(0x3F2A36E2EB1C432D),pc),pc),n.sb_int(product),pc)
+	stored, stored_ok := n.action_risk_store(threshold);if !stored_ok {return {}}
+	bound := 50;if role_query(arena,match_at,player_at)&0x40 != 0 {bound=20}
+	draw := match_roll(rng,source,bound)
+	if f32(draw) < transmute(f32)stored {
+		out.neighbor_flags=4
+		if source == nil || source.stop_before == SELECTION2_NEIGHBOR {out.boundary=SELECTION2_NEIGHBOR;return out}
+		neighbor, valid := neighbor_from_arena(arena,player_at,source.state^,source.table,source.precision,4);if !valid {return {}}
+		source.state^ = neighbor.random
+		if neighbor.accepted {
+			put_u16(arena,player_at+0x35,u16(i32(i16(read_u16(arena,player_at+0x35)))+7))
+			put_u16(arena,player_at+0x198,0x6A)
+			out.boundary=SELECTION2_ANGLE;out.x=i8(neighbor.x);out.y=i8(neighbor.y);return out
+		}
+		out.boundary=SELECTION2_CONTINUE
+	} else {out.boundary=SELECTION2_CONTINUE}
 	return out
 }

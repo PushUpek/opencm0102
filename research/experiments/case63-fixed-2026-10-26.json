@@ -1,0 +1,61 @@
+{
+  "format": "cm-follow-regression-fix-v1",
+  "before": {
+    "exit": 3,
+    "stderr": "CASE63 argc= 9 dx= 0 helpers= 9 post_argc= 0 called= true boundary= 0 src198= true\ndecision-execution-commentary mismatch case=63 outgoing argc\n"
+  },
+  "after": [
+    {
+      "name": "preserved",
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "sha256": "ee5a7e9b158cb3e8e1295d34003985b1d9cdf3d44851a1179b12c493e43d0f63",
+      "exit": 0,
+      "stdout": "cases=422 action_prefix_calls=81 missing_record_rejections=81 RNG=31059 mismatches=0\n",
+      "stderr": ""
+    },
+    {
+      "name": "seed0",
+      "corpus": "build/evidence-g0/decision-follow-seed0-pass-f178.bin",
+      "sha256": "f1781702e6eca4a86c56eeac2b28b9e6536b034c7cdccd1b8ad629bbf8b36b0e",
+      "exit": 0,
+      "stdout": "cases=422 action_prefix_calls=81 missing_record_rejections=81 RNG=41856 mismatches=0\n",
+      "stderr": ""
+    },
+    {
+      "name": "current",
+      "corpus": "build/decision-follow-original.bin",
+      "sha256": "36a5f11ce32c93b6237bd04819a7567ddfad04522c3f3e631233b4d703c80d36",
+      "exit": 0,
+      "stdout": "cases=422 action_prefix_calls=78 missing_record_rejections=78 RNG=31017 mismatches=0\n",
+      "stderr": ""
+    }
+  ],
+  "changes": [
+    "Consume pending phase-call arguments before resuming",
+    "Pass follow-computed world into carrier continuation",
+    "Compare final world from the last executed stage"
+  ],
+  "limitations": [
+    "Original-code corpora retained from earlier runs, not regenerated in this run",
+    "Only bounded dispatcher domains; no complete match equivalence"
+  ],
+  "mutations_detected": [
+    {
+      "mutation": "final_world",
+      "case": 63,
+      "offset": 74087849,
+      "exit": 3,
+      "stderr": "carrier full world 63 421 1 0\ndecision-execution-commentary mismatch case=63 carrier world\n"
+    },
+    {
+      "mutation": "outgoing_argc",
+      "case": 63,
+      "offset": 74070248,
+      "exit": 3,
+      "stderr": "decision-execution-commentary mismatch case=63 outgoing argc\n"
+    }
+  ],
+  "historical_binary": "build/evidence-g0/check-decision-follow-1020",
+  "current_checker": "tools/check_decision_execution_follow",
+  "core_report": "research/experiments/regression-rebuilt-2026-10-26.json"
+}

@@ -8,7 +8,7 @@ def i32(b,o=0):return struct.unpack_from('<i',b,o)[0]
 def i16(b,o=0):return struct.unpack_from('<h',b,o)[0]
 def i8(b,o=0):return struct.unpack_from('<b',b,o)[0]
 
-def capture_choice(wine,pid,entry,full_eligibility=False):
+def capture_choice(wine,pid,entry,full_eligibility=False,all_sources=False):
     reader=Reader(wine,pid);base=entry['match'];code=entry['code_base'];records=[]
     def get(label,address,size):
         assert address and 0<size<=2000000,(label,address,size)
@@ -103,6 +103,19 @@ def capture_choice(wine,pid,entry,full_eligibility=False):
         for key,value in mapping.items():generated_map[key]=value
         external.append(dict(clubs=nodes,competitions=competitions,availability=availability,generated=generated_map,entries=entries,record_count=staff,base_count=clubs,generated_count=extra,year=staff,subject=0,mode=int(fixture[0x40+side]==0)))
     model['external']=external
+
+    source_contexts=[]
+    if all_sources:
+        for j,player in enumerate(players):
+            raw_player=bytes(player['data']);pointer=u32(raw_player,0x69)
+            context=dict(present=bool(pointer),class_present=False,class_id=0,source_trait=0,relations=dict(present=False,positive=[0]*3,negative=[0]*3))
+            if pointer:
+                staff_data=staff_records[pointer];class_pointer=u32(staff_data,0x1a);relation_pointer=u32(staff_data,0x65)
+                context.update(source_trait=i8(staff_data,0x5b),class_present=bool(class_pointer),class_id=i32(get(f'all-class-{j}',class_pointer,4)) if class_pointer else 0)
+                if relation_pointer:
+                    relation_data=get(f'all-relations-{j}',relation_pointer,0x34)
+                    context['relations']=dict(present=True,positive=[token(u32(relation_data,0x1c+k*4)) for k in range(3)],negative=[token(u32(relation_data,0x28+k*4)) for k in range(3)])
+            source_contexts.append(context)
     table=module('random-table',0xaa2454,51000*4)
     assert reader.read([(r['label'],r['address'],r['size']) for r in records])==records,'entry-held dependency reads differ'
-    return dict(model=model,records=records,opaque_record_tokens=opaque),table
+    return dict(model=model,records=records,source_contexts=source_contexts,opaque_record_tokens=opaque),table

@@ -59,7 +59,9 @@ reset :: proc(energy: f32, condition: i16) {
 	count = 0
 	for i in 0 ..< 4 {values[i] = 0}
 	put_u32_at(P+0x19E, m.FIXTURE_BASE)
-	put_u32_at(P+0x6D, m.FIXTURE_BASE+CLUB)
+	put_u32_at(P+0x69, m.FIXTURE_BASE+CLUB)
+	put_u32_at(P+0x6D, m.FIXTURE_BASE+0x6000)
+	arena[0x6000+0x5D] = 251 // distinct club: the floor must read staff+0x5D
 	arena[CLUB+0x5D] = 10
 	put_u32_at(P+0x1A2, transmute(u32)energy)
 	put_u16_at(P+0x35, u16(condition))

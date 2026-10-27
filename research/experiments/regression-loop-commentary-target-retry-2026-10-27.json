@@ -1,0 +1,64 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-27T16:16:24.161329+00:00",
+  "profile": "core",
+  "only": [
+    "match_selection_target"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "f4d5903e81166a0747b9439e3d3316d910bb2d048769cb39a48d380edbd72b78",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "match_selection_target",
+      "checker": "tools/check_selection_target",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=6\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_selection_target",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_selection_target",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.333
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.228,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_selection_target"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_selection_target/main.odin": "264fd0fb208a3763ae5b6635fc59457786c5a9c9addceb940f93f6c66e1e4a1c"
+      }
+    }
+  ]
+}

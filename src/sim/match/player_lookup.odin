@@ -51,6 +51,7 @@ commentary_gate :: proc(match: []u8) -> (blocked: bool, ok: bool) {
 	if match[LOOKUP_PENDING_FLAG] == 0 {return false, true}
 	pending := int(read_u32(match, LOOKUP_PENDING))
 	if pending == 0 {return false, true}
+	if pending >= int(FIXTURE_BASE) {pending -= int(FIXTURE_BASE)}
 	if pending+0x103 >= len(match) {return true, false}
 	side := i8(match[pending+0x27])
 	if side == 0 {return true, true}

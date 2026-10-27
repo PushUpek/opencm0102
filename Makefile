@@ -17,7 +17,7 @@ audit-known-red:
 	$(PYTHON) tools/audit/run_checks.py --profile known-red --hash
 
 check:
-	@for p in $(PACKAGES); do echo "odin check $$p"; $(ODIN) check $$p -no-entry-point; done
+	@set -e; for p in $(PACKAGES); do echo "odin check $$p"; $(ODIN) check $$p -no-entry-point; done
 
 annotations:
 	$(PYTHON) tools/ghidra/apply_annotations.py --dry-run
@@ -402,3 +402,41 @@ live-clock-jsonl:
 
 units55:
 	$(ODIN) run tools/run_units_55 -- build/fixtures/match-snapshot-v1.bin build/random-table.bin build/units55.json
+
+.PHONY: loop-prefix loop-oracle loop-condition loop-queue loop-nearest loop-live
+loop-prefix:
+	$(PYTHON) tools/audit/run_checks.py --only loop_prefix --hash
+
+loop-oracle:
+	$(PYTHON) tools/penalty_oracle/run_loop_prefix.py
+
+loop-condition:
+	$(PYTHON) tools/penalty_oracle/run_loop_prefix.py --condition
+
+loop-queue:
+	$(PYTHON) tools/penalty_oracle/run_loop_prefix.py --queue
+
+loop-nearest:
+	$(PYTHON) tools/penalty_oracle/run_loop_prefix.py --nearest
+
+loop-live:
+	$(PYTHON) tools/runtime_probe/check_loop_entry_capture.py loop-live-20261026
+
+.PHONY: loop-linked-oracle loop-linked-live loop-linked-replay loop-recovery-fixture
+loop-linked-oracle:
+	$(PYTHON) tools/penalty_oracle/run_loop_prefix.py --queue-run
+
+loop-linked-live:
+	$(PYTHON) tools/runtime_probe/check_loop_entry_capture.py loop-full-links-live-20261026
+
+loop-linked-replay:
+	$(PYTHON) tools/runtime_probe/replay_loop_graph.py loop-full-links-live-20261026 --queue-run
+
+# Explicitly synthetic integration fixture, never an additional live result.
+loop-recovery-fixture:
+	$(PYTHON) tools/runtime_probe/prepare_loop_recovery_composite.py loop-full-links-live-20261026 loop-recovery2-live-20261026 loop-recovery-composite-20261026
+	$(PYTHON) tools/runtime_probe/replay_loop_graph.py loop-recovery-composite-20261026 --first-risk
+
+.PHONY: loop-restore
+loop-restore:
+	$(PYTHON) tools/runtime_probe/restore_loop_scenarios.py

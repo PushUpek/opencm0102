@@ -81,26 +81,15 @@ tactic_cell_resolve :: proc(arena: []u8, player_at: int) -> (x, y: u8, ok: bool)
 
 	player_side_value := i8(arena[player_at+0x27])
 	match_side := i8(arena[match_at+0x8EAE])
-	cvar9: u8 = 0
-	if i32(match_side) == i32(player_side_value == 0 ? 1 : 0) {
-		cvar9 = 0
-	} else if player_side_value != match_side {
-		last := read_u32(arena, match_at+0xF57A)
-		last_side: i8 = 0
-		last_valid := last >= FIXTURE_BASE
-		if last_valid {last_side = i8(arena[int(last-FIXTURE_BASE)+0x27])}
-		if !last_valid || last_side != player_side_value {
-			bx := i8(arena[match_at+0x8EA7])
-			by := i8(arena[match_at+0x8EA8])
-			in_zone := false
-			if player_side_value == 0 {
-				in_zone = 1 < bx && bx < 7 && 9 < by && by < 12
-			} else {
-				in_zone = 1 < bx && bx < 7 && by > -1 && by < 2
-			}
-			if in_zone && i8(arena[match_at+0x8EA9]) != -1 {cvar9 = 1}
-		}
+	last := read_u32(arena, match_at+0xF57A)
+	last_valid := last >= FIXTURE_BASE
+	last_side := i8(0)
+	if last_valid {
+		at := int(last-FIXTURE_BASE)
+		if at+0x28 > len(arena) {return 0,0,false}
+		last_side = i8(arena[at+0x27])
 	}
+	cvar9 := tactic_side_flag({match_side=match_side,player_side=player_side_value,second_present=last_valid,second_side=last_side,state_byte=i8(arena[match_at+0x8EA9]),ball_x=i8(arena[match_at+0x8EA7]),ball_y=i8(arena[match_at+0x8EA8])})
 
 	if i8(arena[match_at+0x8EB1]) < 1 {
 		grid_pointer := read_u32(arena, match_at+side*4+TACTIC_GRID0)

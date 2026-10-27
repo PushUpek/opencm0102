@@ -2,6 +2,25 @@
 
 Data: 2026-10-25 (port pełny), wcześniejszy szkic tego samego dnia.
 
+## Kolejna kontynuacja — 2026-10-27
+
+Osiągnięte odrzucenie selektora komendy `0x6C`, recovery i ryzyko oraz ich
+rzeczywisty powrót są już wpięte do korzenia. Dalsze zapisy i koszt akcji
+przechodzą do `006FCE73`, po 477 wejść RNG bez różnic, także na syntetycznych
+PC24/64. Akceptacja całego `006FAD40` nadal nie jest dostarczanym wynikiem ani
+ukończoną częścią pętli. [Zakres i dowody](../LOOP-SELECTOR-2026-10-27.md).
+
+## Integracja korzenia — 2026-10-27
+
+Wspólna pętla wykonuje teraz osiągniętą ścieżkę `007137B1 → 006FA250 → 006FAD40`
+do `006FB4D2`: 466 uporządkowanych losowań, cała arena i lokalne wartości bez
+różnic względem prywatnego oryginału tego samego wejścia live. PC24/64 są
+syntetycznymi wariantami i także przechodzą. `boundary_effect` poniżej nadal
+opisuje osobny port po dostarczonym wyniku akceptacji; nie wstrzykujemy tego
+wyniku do pętli. Szczegóły: [ciągły replay](../LOOP-CYCLE-2026-10-27.md).
+W osiągniętym wywołaniu argumenty 4/5 to współrzędne w dolnych bajtach słów
+stosu; dekompilowany typ `float` nie jest ich rzeczywistym kontraktem ABI.
+
 ## Funkcja
 
 - `006FA250`, 576 B, jeden caller (`007109F0`, dispatcher), `__thiscall`;

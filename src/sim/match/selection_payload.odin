@@ -29,6 +29,7 @@ selection_payload :: proc(
 	player_at: int,
 	bit4: bool,
 	rng: proc "contextless" (int) -> int,
+	source: ^Match_Random_Source = nil,
 ) -> (out: Payload_Result) {
 	match_at, valid := player_match(arena, player_at)
 	if !valid || player_at+0x10B > len(arena) {return {}}
@@ -55,7 +56,7 @@ selection_payload :: proc(
 	if side == 0 {flag = 1}
 	skip := own_third(flag, ty) || bit4
 	if !skip {
-		draw := rng(0x15)
+		draw := match_roll(rng, source, 0x15)
 		weight := transmute(f32)read_u32(arena, object+0xAD)
 		if f32(draw) <= weight {skip = true}
 	}

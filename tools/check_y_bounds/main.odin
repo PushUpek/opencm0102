@@ -43,6 +43,7 @@ set :: proc(side: u8, index: int, y: i8, role: u16) {
 	at := 0x4796+int(side)*0x22D8+index*0x1BE
 	arena[at+0x19] = u8(index)
 	arena[at+0x27] = side
+	put_u32_at(at+0x19E, m.FIXTURE_BASE)
 	arena[at+0x103] = u8(y)
 	put_u16_at((0x22000+int(side)*0x1000)+index*2, role)
 }
@@ -55,7 +56,7 @@ main :: proc() {
 	reset()
 	set(0, 0, 9, 0)
 	expect(m.update_y_max(arena, 0), "case1 ok")
-	expect(arena[0x8EB0] == 8, "case1 y9")
+	expect(arena[0x8EB0] == 4, "case1 min baseline")
 	cases += 1
 
 	// 2. Role 1 is ignored.
@@ -63,20 +64,20 @@ main :: proc() {
 	set(0, 0, 9, 1)
 	set(0, 1, 8, 0)
 	expect(m.update_y_max(arena, 0), "case2 ok")
-	expect(arena[0x8EB0] == 7, "case2 role1")
+	expect(arena[0x8EB0] == 4, "case2 min baseline")
 	cases += 1
 
-	// 3. No active players leaves 6-1.
+	// 3. Empty sides retain their independent initial bounds.
 	reset()
 	expect(m.update_y_max(arena, 0), "case3 ok")
-	expect(arena[0x8EB0] == 5, "case3 empty")
+	expect(arena[0x8EB0] == 4 && arena[0x8EAF] == 7, "case3 empty")
 	cases += 1
 
-	// 4. y below the initial 6 keeps it.
+	// 4. y equal to the initial minimum keeps it.
 	reset()
 	set(0, 0, 5, 0)
 	expect(m.update_y_max(arena, 0), "case4 ok")
-	expect(arena[0x8EB0] == 5, "case4 low")
+	expect(arena[0x8EB0] == 4, "case4 low")
 	cases += 1
 
 	// 5. Both sides are scanned.
@@ -84,7 +85,7 @@ main :: proc() {
 	set(0, 0, 4, 0)
 	set(1, 7, 10, 0)
 	expect(m.update_y_max(arena, 0), "case5 ok")
-	expect(arena[0x8EB0] == 9, "case5 side1")
+	expect(arena[0x8EB0] == 3 && arena[0x8EAF] == 11, "case5 both bounds")
 	cases += 1
 
 	fmt.printf("cases=%d mismatches=0\n", cases)

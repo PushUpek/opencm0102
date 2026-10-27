@@ -1,0 +1,18 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exit": 3,
+  "stdout": "",
+  "stderr": "offset 18746 port 112 x86 240\nloop-prefix case=0 whole arena\n",
+  "corpus_sha256": "1c3e0909fd2462887c14dfff55ec616999338e1d658b003451229c7b92f4a633",
+  "sources_sha256": {
+    "tools/penalty_oracle/loop_prefix.c": "a5b21a3ad8909b5f038cc4ef985399a6e90d676938dbca168b3f2b024a7bbf9f",
+    "tools/penalty_oracle/run_loop_prefix.py": "5b37779fae02b8389d46d70a950b96e90e24e6729eea455583af24a710ad968a",
+    "src/sim/match/loop_prefix.odin": "10b96aac38f278a71d9170f41a124658069860a5bf2ab865d9d2a3e22e317311",
+    "src/sim/match/energy.odin": "515d137e214c18f042d7ce333ffe5a9c6d955c83ada00e7c6b665925746e5326",
+    "src/sim/match/condition_prefix.odin": "87d8f98b590403be577125e13da0e86ae5f18417d999fd0085969c677f3846ee"
+  },
+  "limitations": [
+    "Synthetic inputs, normal-loop path only; stops at first condition continuation.",
+    "Private original-code execution; not a live-match trace or G2 closure."
+  ]
+}

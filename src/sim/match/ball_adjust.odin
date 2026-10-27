@@ -1,5 +1,7 @@
 package match
 
+import r "../random"
+
 // 006BBE40 — ball position nudge (287 B).
 //
 // Only runs with no carrier (match+0xF582) and no last action (+0xF57A) and a
@@ -10,6 +12,7 @@ package match
 
 Ball_Adjust :: struct {
 	ok: bool,
+	boundary: u32,
 	follow_called: bool,
 	follow_code: u8,
 	follow_state: u8,
@@ -18,7 +21,7 @@ Ball_Adjust :: struct {
 	y: i8,
 }
 
-ball_adjust :: proc(arena: []u8, rng: proc "contextless" (int) -> int) -> (out: Ball_Adjust) {
+ball_adjust :: proc(arena: []u8, rng: proc "contextless" (int) -> int, random: ^r.State = nil, table: []i32 = nil, pc: r.Precision = .Bits_24, execute_follow: bool = true) -> (out: Ball_Adjust) {
 	if len(arena) < 0x8ED9 {return {}}
 	out.ok = true
 	if read_u32(arena, 0xF582) != 0 {return out}
@@ -33,8 +36,13 @@ ball_adjust :: proc(arena: []u8, rng: proc "contextless" (int) -> int) -> (out: 
 	do_move := true
 	if state_angle < 2 {
 		if state_angle >= 1 {
-			draw_a := rng(int(state_angle)*int(state_angle))
-			draw_b := rng(2)
+			draw_a, draw_b: int
+			if random != nil {
+				a, valid_a := r.bounded(random, table, i32(state_angle)*i32(state_angle), pc)
+				b, valid_b := r.bounded(random, table, 2, pc)
+				if !valid_a || !valid_b {return {}}
+				draw_a, draw_b = int(a), int(b)
+			} else {if rng == nil {return {}};draw_a = rng(int(state_angle)*int(state_angle));draw_b = rng(2)}
 			do_move = !(draw_a < draw_b)
 		} else {
 			do_move = false
@@ -69,6 +77,7 @@ ball_adjust :: proc(arena: []u8, rng: proc "contextless" (int) -> int) -> (out: 
 	out.x = x
 	out.y = y
 	if x < 0 || y < 0 || x > 8 || y > 11 {
+		if !execute_follow {out.boundary = 0x006CD490;return out}
 		follow := action_follow(arena, i8(arena[0x8EAB]))
 		out.follow_called = true
 		out.follow_code = follow.code

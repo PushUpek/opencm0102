@@ -13,7 +13,8 @@ main :: proc() {
 		input := m.Tactic_Lookup_Input{match_side = 0, player_side = 0, ball_x = 4, ball_y = 5, slot = 0, cell_x = 4, cell_y = 5}
 		flag := m.tactic_side_flag({match_side = 0, player_side = 0, ball_x = 4, ball_y = 5})
 		low, high, ok := m.tactic_lookup(grid, input)
-		index := (4 + i32(flag)*9 + 5)*12
+		// Original 006C2D03..006C2D35: y is added after the stride.
+		index := 53 + i32(flag)*108
 		if !ok || i32(low) != i32(grid[index]&0xf) || i32(high) != i32(grid[index]>>4) {os.exit(3)};cases += 1
 	}
 	{

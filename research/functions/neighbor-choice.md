@@ -107,3 +107,10 @@ spatial-index consistency maintained by a real game. No live equality or
 complete `006C6A30` equality is claimed. The remaining direct families include
 `00713E90`, `00897DC0` and numeric runtime `00945FF0`, their transitive
 closures, and full caller integration.
+
+## Continuous dispatcher extension (2026-10-27)
+
+The separate [flags-2 movement branch](neighbor-move-006bce80.md) is now connected
+at the actual dispatcher call in the shared root loop. Its reached domain is
+compared against original f80 scores at PC24/53/64. This does not expand the
+flags-0 corpus above or claim full flags-3/occupancy-RNG coverage.

@@ -1,0 +1,350 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-27T21:56:40.548038+00:00",
+  "profile": "core",
+  "only": [
+    "loop_commentary_paused_v3_20261027_intercept_prefix_calls55",
+    "loop_commentary_paused_v3_20261027_intercept_reject_calls55",
+    "loop_commentary_paused_v3_20261027_intercept_complete_calls55",
+    "loop_commentary_paused_v3_20261027_carrier_route_calls55",
+    "loop_commentary_paused_v3_20261027_uncontested_complete_calls55",
+    "loop_commentary_paused_v3_20261027_uncontested_complete_calls2"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "5e6b2173e1fbcc3153a1c59f173fb3b0ff20a4678fcc1a4afbe8bf686d4b1f13",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 6,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_commentary_paused_v3_20261027_carrier_route_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-carrier-route-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_carrier_route_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 10.307
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=2154 mismatches=0\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.195,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_carrier_route_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-carrier-route-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "fe6f2cc312c121598e7f50d79aac2084106e5a61cd71de38aeaa90c4fe37ba5b",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.rng.bin": "8c4bf9ab691ec04532991b2a46b35eb460ea1a347e7837d79b19a6626fbcd838",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.dispatch.bin": "c3f00cb69c17d2a68f71a3d1bd3770e2c3dc1aeb94453570da799660f4cd8c3b",
+        "build/loop-commentary-paused-v3-20261027-carrier-route-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_complete_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 8.491
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=2047 mismatches=0\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.21,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "8af6998e3e550b8c44418dfa6c6382c8dd145fdf2abfec203cc7133599aa7e2e",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.rng.bin": "842f1052d1109778d5756441127a92fa1bc861fbbefdd047d79907a9ed4674d6",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.dispatch.bin": "5ab94dc9b73cb287e71f3b0f91ffdaf8748fa3b142a628117fa975590a8958e2",
+        "build/loop-commentary-paused-v3-20261027-intercept-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_prefix_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-prefix-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_prefix_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 8.014
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1494 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.272,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_prefix_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "15e2178be4ea30cd67def0a6a373c04f235a52c87c61e418a1feccbd7e3f2135",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.rng.bin": "daf8062d9b41834b4de7f3e0ccdaf3d957b4845813712c693c2827b55fdccf2e",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.dispatch.bin": "3dd4438bddc5883c465aa8eabfd9098d0f827cbf0943d7b278eba4c440d8aebc",
+        "build/loop-commentary-paused-v3-20261027-intercept-prefix-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_intercept_reject_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-intercept-reject-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_reject_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.474
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1497 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.184,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_intercept_reject_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "8686afd1d02f4e70f804df107290bd1d4ad517955210ae3d19fc3878cd5ad4a6",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.rng.bin": "5ef5f61b21da9f70f94a4c2a2ab3ee3c50890f1531110a35761271883037f3eb",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.dispatch.bin": "a6270dafc75c9e8453bfff45287758ce23ce91940cdf5170f15e715957f3064a",
+        "build/loop-commentary-paused-v3-20261027-intercept-reject-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_uncontested_complete_calls2",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-uncontested-complete-calls2-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_uncontested_complete_calls2",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.803
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1584 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.18,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_uncontested_complete_calls2",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "a13719ff01a3f7096033eb57125d8d7966beff7713c6bfee1d2933572991f1bf",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.rng.bin": "e207daf36fd550625e7fc8e0d1e43eed6535d060d3abb4db7d10335703d79d13",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls2.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_uncontested_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-uncontested-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_uncontested_complete_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.715
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=2157 mismatches=0\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.213,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_uncontested_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "9b2b77b04a363bf0bb4c9c8604eed848e8bb95bb395239c45ddeb22e224319df",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin": "e579809cb0aa98e2bb9c3732a202b3f514166b9a7d2cf8756b03a7f953dcb92f",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "ccc4838b1d925d6cf26635ef2b7ffeffecfe115f9f8e71bb2fbb7e2924f2ded8"
+      }
+    }
+  ]
+}

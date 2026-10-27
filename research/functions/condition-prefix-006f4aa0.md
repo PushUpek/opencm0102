@@ -4,7 +4,7 @@ Data: 2026-10-26. Źródło: dekompilacja + disassembly.
 
 ```text
 busy (+0x2B): <0 -> 0; >=1 -> -1
-energia (+0x1A2) = energia*0.85, podłoga (25 - i8[club+0x5D])*2.0, sufit 100.0
+energia (+0x1A2) = energia*binary32(0.85), podłoga (25 - i8[staff+0x5D])*2.0, sufit 100.0
 jeśli u8[0x10]+u8[0x0C] < 2 i u8[6] < 7 i u8[3] < 4 i u8[0x11] < 6
    i s16[0x35] > rng(0x5DC)+0x203A:
        s16[0x35] = trunc((s16[0x35]-0x203A)*0.96 + 8250.0)   # 0.96 @0x96D5C0, 8250 @0x96D760
@@ -21,3 +21,13 @@ Port: [condition_prefix.odin](../src/sim/match/condition_prefix.odin) —
 
 Granica: blok zależny od `role_query` zaczyna się pod `0x006F4C62` — dalsza
 część `006F4AA0` nie jest sportowana.
+
+
+Aktualizacja integracji pętli: próg `+0x5D` jest czytany z rekordu pod
+`player+0x69` (staff), nie pod `+0x6D`. Korekta `(condition-8250)*0.96+8250`
+korzysta z dokładnej arytmetyki PC24/53/64 przed `__ftol`; binary64 dawało
+rozbieżność o 1 dla PC64. Prefiks ma wariant ze współdzielonym stanem PRNG.
+[Oracle integracji](../experiments/loop-prefix-2026-10-26.json): 36 pełnych
+buforów 1 MiB, oba zespoły, trzy precyzje, 0 różnic w opisanej domenie.
+Gałąź `u8[1] > 50` nie występuje w tym korpusie; nie rozszerza on odbioru
+na wszystkie wejścia ani na dalszą część `006F4AA0`.

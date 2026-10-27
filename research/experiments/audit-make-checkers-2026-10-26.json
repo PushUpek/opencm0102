@@ -1,0 +1,1394 @@
+{
+  "format": "cm-audit-make-checkers-v1",
+  "date": "2026-10-26T06:30:36.171037+00:00",
+  "scope": "All unique Odin check commands explicitly present in Makefile; hand-authored cases do not establish original-code equivalence",
+  "passed": 114,
+  "failed": 1,
+  "results": [
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_clock",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.834
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_period",
+        "-o:speed",
+        "--",
+        "research/experiments/g2-period-result.json"
+      ],
+      "exit": 0,
+      "stdout": "cases=25 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.72
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_match_period_step",
+        "-o:speed",
+        "--",
+        "build/fixtures/match-snapshot-v1.bin",
+        "build/random-table.bin"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.641
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_clock_advance",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.544
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_candidate_eligible",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.614
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_first",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.599
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_commentary_gate",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.461
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_second",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.531
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_third",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.519
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_tail",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.523
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_active_queue",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_active_queue/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.725
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_queue_walk",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.585
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_out",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.705
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_carrier_release",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_carrier_release/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.496
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_apply_ball_out",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_apply_ball_out/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.509
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_place",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.557
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_after_action",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_ball_after_action/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.5
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_jitter",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.467
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_jitter_place",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_ball_jitter_place/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.497
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_player_loop",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.489
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_full",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_ball_full/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.52
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_jitter_rng",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.561
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_place_rng",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.617
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_player_loop_rng",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.563
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_player_busy",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_player_busy/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.473
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_apply_player_loop",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_apply_player_loop/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.477
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_full_rng",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_ball_full_rng/main.odin(17:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.628
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_period_scores",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_period_scores/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.493
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_group_pressure",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.475
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_group_pressure_arena",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_group_pressure_arena/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.485
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_penalty_prefix",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.542
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_apply_ball_place",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_apply_ball_place/main.odin(11:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.492
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case3",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=23 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.557
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case4",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=23 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.67
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case7",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.477
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case2",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=25 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.564
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case5",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=201 code5=3 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.557
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case6",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.546
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_state",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.646
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_case8",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.47
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_dispatch_default",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.469
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_cleanup_entry",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_cleanup_entry/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.454
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_pass_target",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.734
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_pass_validity",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.983
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_loop_control",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.801
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_accept_ball",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.71
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_path_distance",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.691
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_choice_angle",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.619
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_match_tables",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 dist0=0.0 dist107=13.6 angle24=0 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.634
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_table_distance",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 table107=13.60 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.023
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_player_side",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "/Users/pushupek/Side Projects/cm-01-02/tools/check_player_side/main.odin(9:2) Warning: Declaration of 'a' may cause a stack overflow due to its type '[1048576]u8' having a size of 1048576 bytes \n\ta: [m.ARENA_LEN]u8 \n\t^ \n",
+      "seconds": 1.502
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_cell",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.937
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_tactic_cell",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.737
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_tactic_side",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.747
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_tactic_lookup",
+        "-o:speed"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.666
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_boundary_reaction",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.693
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_trigger",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.599
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_boundary_event",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.59
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_boundary_effect",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=16 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.818
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_player_lookup",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.959
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_team_stats",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.04
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_period_reset",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.263
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_role",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=10 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.666
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_tactic_resolve",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=11 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.807
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_default_predicates",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.751
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_last_event",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.915
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_default_prologue",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.866
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_result",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.886
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_follow",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.211
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_chain",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.666
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_candidate_gate",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.608
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_loop_helpers",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.645
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_extreme_players",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.805
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_player_list",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.735
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_ball_adjust",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.638
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_off_ball",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.677
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_difficulty",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.63
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_energy",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.813
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_helpers",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=11 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.864
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_grid_move",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.697
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_attempt_roll",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.647
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_best_player",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.646
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_find_role_player",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.694
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_entry",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.781
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_set_carrier",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.952
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_helpers2",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.811
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_accumulate",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.83
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_entry2",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.819
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_nearest_player",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.807
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_arena_state",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.78
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_neighbor_arena",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.885
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_tail",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.711
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_target",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.781
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_effort",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.712
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_y",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.656
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_position_chain",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.856
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_selection_payload",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.733
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_rolls",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.717
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_risk_scale",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.763
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_risk_modifier",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=7 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.733
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_action_risk_player",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.663
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_role_slots",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.837
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_role_pair_indices",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 2.057
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_find_role_match",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.852
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_y_bounds",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.716
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_condition_prefix",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=6 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.767
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_scale_energy",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.698
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_step_attempts",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.688
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_attempt2_effects",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.661
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_attempt34_effects",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.611
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_resolve_attempt",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.7
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_pull_players",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=3 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.802
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_final_commentary",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.707
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_queue_entry",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.69
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/odin",
+        "run",
+        "tools/check_emit_action",
+        "-o:speed"
+      ],
+      "exit": 0,
+      "stdout": "cases=4 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.75
+    }
+  ]
+}

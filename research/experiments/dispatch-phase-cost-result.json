@@ -1,0 +1,30 @@
+{
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "rows": 1536,
+  "supported": 1036,
+  "explicit_rejections": 500,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations_detected": [
+    "phase",
+    "precision",
+    "math-flag",
+    "cost",
+    "CW",
+    "TOP"
+  ],
+  "stdout": "phase-cost rows=1536 supported=1036 explicit_rejections=500 mismatches=0",
+  "corpus_sha256": "7e1a809bca4e97de3168e3340497a6465e658754228bb3c242ca7bc05286f579",
+  "sources_sha256": {
+    "tools/penalty_oracle/dispatch_phase_cost.c": "289e5893cca62f11bf003f38c1bab8d4095d4ac7ee28b25a364277f872f503f2",
+    "tools/penalty_oracle/run_dispatch_phase_cost.py": "c5b1f40d4e9319ee91dcdf6640d6c43c69e40cdbb5e752a196e0fa94f880b12e",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "src/sim/numeric/dispatch_phase_cost.odin": "9b68c9ba1c8596d08ada645795cb4538fa926e91cfd2d2d9c07668d2137f6083",
+    "tools/check_dispatch_phase_cost/main.odin": "f7a196e1338478883f00c092cf1889ef2615854346c2543062f8c5f1a4eea063"
+  },
+  "limitations": [
+    "Original CRT pow then original multiply and FTOL without FSTP64; signed-byte inputs, PC24/53/64 and both math flags, CW/TOP checked.",
+    "PC64 supported only for game phases -1..4; other PC64 inputs are explicit rejections because original f80 residues affect truncation.",
+    "No host pow and no captured helper outcomes in loop inputs."
+  ]
+}

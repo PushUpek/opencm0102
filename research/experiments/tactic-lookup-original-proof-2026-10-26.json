@@ -1,0 +1,78 @@
+{
+  "program": "cm0102.exe",
+  "address": "006c2be0",
+  "instructions": [
+    {
+      "address": "006c2d03",
+      "mnemonic": "MOVSX",
+      "operands": "EAX, byte ptr [ESP + 0x11]"
+    },
+    {
+      "address": "006c2d08",
+      "mnemonic": "MOVSX",
+      "operands": "EDX, byte ptr [ESP + 0x12]"
+    },
+    {
+      "address": "006c2d0d",
+      "mnemonic": "LEA",
+      "operands": "EBP, [EBP + EAX*0x4 + 0xf56e]"
+    },
+    {
+      "address": "006c2d14",
+      "mnemonic": "MOVSX",
+      "operands": "EAX, byte ptr [ESI + 0x19]"
+    },
+    {
+      "address": "006c2d18",
+      "mnemonic": "MOVSX",
+      "operands": "ECX, BL"
+    },
+    {
+      "address": "006c2d1b",
+      "mnemonic": "MOVSX",
+      "operands": "EDI, byte ptr [ESP + 0x13]"
+    },
+    {
+      "address": "006c2d20",
+      "mnemonic": "LEA",
+      "operands": "EAX, [ECX + EAX*0x2]"
+    },
+    {
+      "address": "006c2d23",
+      "mnemonic": "LEA",
+      "operands": "EBX, [EDX + EAX*0x8]"
+    },
+    {
+      "address": "006c2d26",
+      "mnemonic": "ADD",
+      "operands": "EAX, EBX"
+    },
+    {
+      "address": "006c2d28",
+      "mnemonic": "MOV",
+      "operands": "EBX, dword ptr [EBP]"
+    },
+    {
+      "address": "006c2d2b",
+      "mnemonic": "LEA",
+      "operands": "EAX, [EAX + EAX*0x2]"
+    },
+    {
+      "address": "006c2d2e",
+      "mnemonic": "LEA",
+      "operands": "EAX, [EBX + EAX*0x4]"
+    },
+    {
+      "address": "006c2d31",
+      "mnemonic": "MOV",
+      "operands": "EBX, dword ptr [ESP + 0x20]"
+    },
+    {
+      "address": "006c2d35",
+      "mnemonic": "MOV",
+      "operands": "AL, byte ptr [EAX + EDI*0x1]"
+    }
+  ],
+  "formula": "(x + (side_flag + slot*2)*9)*12 + y",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86"
+}

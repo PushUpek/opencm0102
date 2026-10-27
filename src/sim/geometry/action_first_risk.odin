@@ -30,6 +30,11 @@ Action_First_Risk_Result :: struct {
 // Refresh retains its established initialized-static/clubless cold domain.
 action_first_risk :: proc(input:Action_First_Risk_Input,table:[]i32)->(out:Action_First_Risk_Result,ok:bool){
  prefix,pre_ok:=action_severity_prefix(input.random,table,input.precision);if !pre_ok {return {},false}
+ return action_first_risk_resume(input,prefix,table)
+}
+
+// Resume the connected caller after its severity draws; never draw the prefix twice.
+action_first_risk_resume :: proc(input:Action_First_Risk_Input,prefix:Action_Severity_Result,table:[]i32)->(out:Action_First_Risk_Result,ok:bool){
  out.prefix=prefix;out.random=prefix.random;out.severity=prefix.severity
  out.injury_kind=prefix.injury_kind;out.factor_bits=prefix.factor_bits
  recovery:=input.recovery;recovery.precision=input.precision

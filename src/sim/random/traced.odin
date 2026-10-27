@@ -14,6 +14,10 @@ bounded_traced :: proc(state:^State,table:[]i32,bound:i32,precision:Precision,
  result,ok=bounded(state,table,bound,precision);if !ok {return 0,false}
  trace.records[index]=Draw_Record{site,depth,bound,result,before,state^}
  if bound< -65535 || bound>65535 {
+  // bounded already notified the observer for its real recursive calls.
+  // The copied-state reconstruction below only fills Draw_Trace records.
+  observer:=bounded_entry_observer;bounded_entry_observer=nil
+  defer {bounded_entry_observer=observer}
   child:=before;child.index+=1
   if child.index==TABLE_COUNT {child.index=0;child.bias=crt_next(&child.crt)&65535}
   recursive_bound:=i32(u32(bound)*10)/65535

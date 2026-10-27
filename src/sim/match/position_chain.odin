@@ -18,6 +18,7 @@ Position_Chain :: struct {
 	stage: u8,
 	boundary: u32,
 	state: u16,
+	direction_action: i16,
 	x: i8,
 	y: i8,
 	offside: bool,
@@ -30,14 +31,16 @@ position_chain :: proc(
 	player_at: int,
 	distance_table: []f32,
 	rng: proc "contextless" (int) -> int,
+	source: ^Match_Random_Source = nil,
 ) -> (out: Position_Chain) {
-	entry := selection_entry_2(arena, player_at, distance_table, rng)
+	entry := selection_entry_2(arena, player_at, distance_table, rng, source)
 	if !entry.ok {return {}}
 	out.ok = true
 	out.stage = 1
 	out.x = entry.x
 	out.y = entry.y
 	out.offside = entry.offside
+	out.direction_action = entry.direction_action
 	if entry.boundary != 0 && entry.boundary != SELECTION2_CONTINUE {
 		out.boundary = entry.boundary
 		return out
@@ -46,7 +49,7 @@ position_chain :: proc(
 		return out
 	}
 
-	x, y, target_ok := selection_target_cell(arena, player_at, rng)
+	x, y, target_ok := selection_target_cell(arena, player_at, rng, source)
 	if !target_ok {return {}}
 	out.stage = 2
 	out.x = x
@@ -56,14 +59,14 @@ position_chain :: proc(
 	if !effort_ok {return {}}
 	out.stage = 3
 
-	adjusted_y := selection_y_adjust(arena, player_at, x, y, effort, path, rng)
+	adjusted_y := selection_y_adjust(arena, player_at, x, y, effort, path, rng, source)
 	if !adjusted_y.ok {return {}}
 	out.stage = 4
 	out.x = adjusted_y.x
 	out.y = adjusted_y.y
 
 	if payload_pointer := read_u32(arena, player_at+0x1AA); payload_pointer != 0 {
-		payload := selection_payload(arena, player_at, entry.bit4, rng)
+		payload := selection_payload(arena, player_at, entry.bit4, rng, source)
 		out.stage = 5
 		out.payload = true
 		if payload.fatal {
@@ -79,7 +82,7 @@ position_chain :: proc(
 		}
 	}
 
-	tail := selection_tail(arena, player_at, adjusted_y.x, adjusted_y.y, rng)
+ tail := selection_tail(arena, player_at, adjusted_y.x, adjusted_y.y, rng, source)
 	if !tail.ok {return {}}
 	out.stage = 5
 	out.boundary = tail.boundary

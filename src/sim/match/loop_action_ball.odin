@@ -1,0 +1,34 @@
+package match
+import r "../random"
+
+// 006FFABC..006FFD85 for the 0x1F/0x3C family, after the real message return.
+loop_action_ball :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];args:=s.loop_action_args
+ if i16(s.loop_accept_values[2])> -1{return {ok=true,subject=p,boundary=0x006FFAC6}}
+ if args[2]!=0x1F && args[2]!=0x3C&&args[2]!=0x3D{return {ok=true,subject=p,boundary=0x006FFAE8}}
+ first,ok:=r.bounded(&s.model.random,table,3,s.model.precision);if !ok{return {subject=p}}
+ amount:=i32(0)
+ if args[2]==0x3D {
+  valid:bool;amount,valid=r.bounded(&s.model.random,table,first!=0?i32(2):i32(4),s.model.precision);if !valid{return {subject=p}}
+  a[0x8EA9]=u8((first!=0?i32(2):i32(4))-amount)
+ }else {
+  if first!=0 {valid:bool;amount,valid=r.bounded(&s.model.random,table,4,s.model.precision);if !valid{return {subject=p}}}
+  a[0x8EA9]=u8(4-amount)
+ }
+ extra,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return {subject=p}};a[0x8EAA]=u8(extra)+u8(args[2]!=0x3D)
+ phase:=i8(a[0x8EA9]);reduce:=false
+ if args[3]!=0 && phase>0 {draw,good:=r.bounded(&s.model.random,table,3,s.model.precision);if !good{return {subject=p}};reduce=draw==0}
+ if !reduce && phase<4 {draw,good:=r.bounded(&s.model.random,table,200,s.model.precision);if !good{return {subject=p}};reduce=i32(i16(read_u16(a,p+0x19C)))>draw}
+ if reduce {draw,good:=r.bounded(&s.model.random,table,2,s.model.precision);if !good{return {subject=p}};a[0x8EA9]=u8(i32(phase)-draw)}
+ sx,sy:=i8(args[0]),i8(args[1]);tx,ty:=i8(args[5]),i8(args[6]);cx,cy:=clamp_ball_cell(tx,ty)
+ angle:=i16(read_u16(a,0x8ED8))
+ if sx!=cx || sy!=cy {index:=int(cy)-int(sy)+(int(cx)-int(sx))*24+203;if !s.angles_known||index<0||index>=407{return {subject=p}};angle=s.model.angles[index]}
+ put_u16(a,0x8ED8,u16(angle))
+ side:=a[p+0x27];if side>1{return {subject=p}};a[0x8EAB]=side;a[0x8D46+int(side)]+=1
+ if i8(a[0x8D46+int(side==0)])>0 {a[0x8D46+int(side==0)]-=10}
+ if args[4]!=0 {q,good:=loop_record(a,args[4],STRIDE);if !good{return {subject=p}};if q[0x102]!=u8(tx)||q[0x103]!=u8(ty){s.loop_action_args[3]=1}}
+ // The original reuses EBX/EBP for the source cell after classification.
+ s.loop_action_flags=u8(sx);s.loop_selector_values[0]=args[1]
+ if s.loop_checkpoint==0x006FFD85{return {ok=true,subject=p,boundary=0x006FFD85}}
+ return loop_ball_scan(s,table,p)
+}

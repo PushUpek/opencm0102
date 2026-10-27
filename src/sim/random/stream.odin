@@ -5,6 +5,10 @@ Precision :: n.Precision
 TABLE_COUNT :: 51000
 State :: struct { crt: u32, index: int, bias: u32 }
 
+// Optional diagnostic observer, installed only by the single-threaded replay
+// checker. It observes entries (including recursion) without changing State.
+bounded_entry_observer: proc "contextless" (State, i32, Precision)
+
 // CRT 0x009469FA / 0x00946A04; arithmetic wraps at 32 bits.
 crt_next :: proc(state: ^u32) -> u32 {
 	state^=state^*214013+2531011
@@ -24,6 +28,7 @@ valid :: proc(state: State,table: []i32,precision: Precision) -> bool {
 // 0x0090CFC0, including signed bounds, recursive large-bound branch and zero no-op.
 // Table must contain the verified nonnegative values from the target EXE.
 bounded :: proc(state: ^State,table: []i32,bound: i32,precision: Precision) -> (result: i32,ok: bool) {
+	if bounded_entry_observer != nil {bounded_entry_observer(state^, bound, precision)}
 	if !valid(state^,table,precision) {return 0,false}
 	if bound==0 {return 0,true}
 	state.index+=1

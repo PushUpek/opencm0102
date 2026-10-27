@@ -1,0 +1,80 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-27T11:53:46.700610+00:00",
+  "profile": "core",
+  "only": [
+    "loop_choice_live_20261027_pc64_accept_score"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "f4d5903e81166a0747b9439e3d3316d910bb2d048769cb39a48d380edbd72b78",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_choice_live_20261027_pc64_accept_score",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-pc64-accept-score.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-pc64-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-choice-live-20261027-pc64-accept-score-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:none",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_choice_live_20261027_pc64_accept_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 0.717
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=464 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.263,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_choice_live_20261027_pc64_accept_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-choice-live-20261027-pc64-accept-score.corpus.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.table.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.rng.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.dispatch.bin",
+        "build/loop-choice-live-20261027-pc64-accept-score.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "f6d7bae327bfc4e325bcbaae895de6af0eb171bc5e80749029c4c8ee06963ce6",
+      "inputs_sha256": {
+        "build/loop-choice-live-20261027-pc64-accept-score.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-choice-live-20261027-pc64-accept-score.rng.bin": "5f2cc8cc62524ec7d8ada4f69fd3dae6fb1fbc1913fbb5229628ce893b307658",
+        "build/loop-choice-live-20261027-pc64-accept-score.dispatch.bin": "b32927b45e82e03f84d50a1096a71b01977eb4f14d7fe71b3fbe39a7b5ff773b",
+        "build/loop-choice-live-20261027-pc64-accept-score.choice.json": "ffabe7fc764e3b1022964b335b301704b136fa3045572b11013cbaa53450807a"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "d37bb1434ad5383767b4e4dc3a415e87460b8065a29ca82fee728b8f8e0d05e8"
+      }
+    }
+  ]
+}

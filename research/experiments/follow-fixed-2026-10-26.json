@@ -1,0 +1,119 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-26T07:10:39.265011+00:00",
+  "profile": "core",
+  "only": [
+    "decision_follow_regression",
+    "action_follow_helpers"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "6da05fb96fff3756c469837a75e8abd48e005d698d2715f56332eb7980698a08",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 2,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "decision_follow_regression",
+      "checker": "tools/check_decision_execution_follow",
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "cases=422\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_decision_execution_follow",
+          "-o:none",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/decision_follow_regression",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.073
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=422 action_prefix_calls=81 missing_record_rejections=81 RNG=31059 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.668,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/decision_follow_regression",
+        "/Users/pushupek/Side Projects/cm-01-02/build/evidence-g0/decision-follow-original-1020.bin",
+        "build/random-table.bin",
+        "execute"
+      ],
+      "matched": true,
+      "corpus_sha256": "ee5a7e9b158cb3e8e1295d34003985b1d9cdf3d44851a1179b12c493e43d0f63",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+      },
+      "sources_sha256": {
+        "tools/check_decision_execution_follow/fixture.odin": "0aebfd129a15e50cb82e804ac98dfc94349ca867ad8980eb14f88ffa8e23bcde",
+        "tools/check_decision_execution_follow/main.odin": "2dec2f3554cf97df792632d80a6942101f889bcc4f4919eb5a62646f9efa7f82"
+      }
+    },
+    {
+      "id": "action_follow_helpers",
+      "checker": "tools/check_action_follow_helpers",
+      "corpus": "build/action-follow-helpers-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=3072\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_follow_helpers",
+          "-o:none",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_follow_helpers",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 0.304
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=3072 returns=555 carrier=363 apply_or_phase=402 RNG=6225 mismatches=0\n",
+      "stderr": "",
+      "seconds": 1.253,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/action_follow_helpers",
+        "/Users/pushupek/Side Projects/cm-01-02/build/action-follow-helpers-retry-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "6ce105d5228534db71bc1e5c4aa1c1fddd8d8c4a29e1a77d3d82ece0f323d337",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+      },
+      "sources_sha256": {
+        "tools/check_action_follow_helpers/main.odin": "077f99cad7fbbc179baa2a8b2017218d7a7df7d0373096d675f5b1679e008f66"
+      }
+    }
+  ]
+}

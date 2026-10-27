@@ -96,11 +96,11 @@ main :: proc() {
 	expect(ok && x == 8 && y == 0, "case4 0x80 side1")
 	cases += 1
 
-	// 5. Side 1, role 0x800|0x10 -> (8,11).
+	// 5. 00714639/3E: side 1, role 0x800|0x10 -> (0,0).
 	reset(1, 0x0810, true)
 	arena[0x8EA7] = 1
 	x, y, ok = m.selection_target_cell(arena, P, rng)
-	expect(ok && x == 8 && y == 11, "case5 0x800 side1")
+	expect(ok && x == 0 && y == 0, "case5 0x800 side1")
 	cases += 1
 
 	// 6. Role 0x90 with mx 7 does not override.

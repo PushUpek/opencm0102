@@ -80,7 +80,7 @@ main :: proc() {
 	}
 	expect(found_changed, "seed with non-zero draw")
 
-	// 1. Non-zero draw leaves everything untouched.
+	// 1. Non-zero draw preserves the energy fields after auxiliary writes.
 	prepare(500.0, 0x3F800000, 60, 10, 5)
 	out, ok := run(changed_seed, table[:])
 	expect(ok && !out.changed, "case1 unchanged")

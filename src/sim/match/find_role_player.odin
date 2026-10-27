@@ -13,6 +13,8 @@ package match
 ROLE_REGISTRY_STRIDE :: 0x6E
 ROLE_BITS_OFFSET :: 0x5B4
 
+Registry_Identity :: struct {index: i32, pointer: u32}
+
 @(private)
 role_bits_byte :: proc(arena: []u8, match_at: int, player_at: int) -> (u8, bool) {
 	side := i8(arena[player_at+0x27])
@@ -35,7 +37,7 @@ role_registry_target :: proc(arena: []u8, match_at: int, player_at: int, registr
 	return registry_base+u32(index)*ROLE_REGISTRY_STRIDE, true
 }
 
-find_role_player :: proc(arena: []u8, player_at: int, registry_base: u32) -> (candidate: int, found: bool, ok: bool) {
+find_role_player :: proc(arena: []u8, player_at: int, registry_base: u32, identities: []Registry_Identity = nil) -> (candidate: int, found: bool, ok: bool) {
 	match_at, valid := player_match_offset(arena, player_at)
 	if !valid || player_at+0x107 > len(arena) {return 0, false, false}
 	bits, bits_ok := role_bits_byte(arena, match_at, player_at)
@@ -43,6 +45,15 @@ find_role_player :: proc(arena: []u8, player_at: int, registry_base: u32) -> (ca
 	if bits&4 == 0 {return 0, false, true}
 	target, target_ok := role_registry_target(arena, match_at, player_at, registry_base)
 	if !target_ok {return 0, false, false}
+	if identities != nil {
+		index := i32(read_u32(arena, match_at+int(arena[player_at+0x27])*TACTIC_FLAGS_STRIDE+0x91E2+0x5BF+int(arena[player_at+0x19])*4))
+		if index >= 0 {
+			// Only pointer equality is observed here; an absent registry entry
+			// cannot match a complete roster map. No record body is invented.
+			target = 0x10000000+u32(index)
+			for identity in identities {if identity.index == index {target = identity.pointer;break}}
+		}
+	}
 	side := i8(arena[player_at+0x27])
 	base := 0x4796
 	if side == 0 {base = 0x6A6E}

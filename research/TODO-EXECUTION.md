@@ -1,8 +1,40 @@
 # TODO wykonawcze — od klocków do pierwszego meczu
 
+## Wspólne wejście i dalsza kolejka — 2026-10-26
+
+[Integracja i dowody](LOOP-LIVE-2026-10-26.md): pełne powiązania i `006BC030`
+sprawdzone live (**419 RNG, 0 różnic**). To samo utrwalone wejście kontynuuje
+w prywatnym x86 przez reakcje, pozycjonowanie, sąsiada 4/12 i kolejnych
+zawodników: **433 RNG, 0 różnic**, granica `006CFEBB`.
+Nowe pomiary drugiej połowy: **396/379 RNG**, 21 aktywnych zawodników;
+naprawiony indeks statystyk timera 990. Wszystkie 13 profili x86 po 36
+przebiegów bez różnic. Podłączone pierwsze recovery do `006CFFBE` sprawdzone
+na **jawnie syntetycznym złożeniu** dwóch pomiarów: 433 RNG, sześć lokalnych
+wyników x86, zero różnic i 6/6 wykrytych mutacji lokalnych wartości.
+Punkt 2 ma utrwalone wejścia i replay. Punkty 3–4 nadal częściowe: brak
+kompletnego ticka i 55 ukończonych jednostek; G2/G3 otwarte. Następne:
+pojedyncze wejście live aktywujące recovery oraz `00714D40`/reszta kierunku.
+Pełna przebudowa regresji: **163/163 PASS**: [raport](experiments/regression-loop-integrated-2026-10-26.json).
+
+
 Data: 2026-10-25. Podstawa: commit `b777771` + stan drzewa roboczego.
 Powiązane: [audyt](AUDIT-2026-10-25.md), [bramki etapu 5](STAGE-5-TODO.md#L1559),
 [plan](PLAN.md).
+
+**Poprawki po audycie:** [regresje](REGRESSION-FIXES-2026-10-26.md)
+138/138 core, bieżący case 63 zielony; [port/live](PORT-LIVE-2026-10-26.md)
+4 wywołania, 135 RNG, 0 różnic. T8 nadal deferred: brak ciągłej minuty.
+
+**T9 po kolejnej integracji:** [rzeczywisty prefiks](functions/match-loop-prefix.md),
+36 oryginalnych przypadków, 1 MiB i PRNG bez różnic; core 139/139 po
+przebudowie. `units55` nie omija już granic. Pozostaje `006F4C62`
+w normalnej ścieżce i `006B9BEC` na migawce decyzji; G2 otwarta.
+
+**Weryfikacja 2026-10-26:** [nowy audyt](AUDIT-2026-10-26.md) wskazuje
+niespójne pokrycie pętli (pełny graf: 51 callees), czerwony `tactic-lookup`
+poza core oraz kontynuowanie próby 55 jednostek po `006CFE10`.
+T10 ma otwarte DoD mimo gotowej kontroli okresów. G1 zachowuje wyjątek T8
+deferred; G2–G5 pozostają otwarte. Starsze liczniki w dzienniku są historyczne.
 
 Ten dokument **nie zastępuje** `STAGE-5-TODO.md` (96 otwartych pozycji).
 Jest listą 17 zadań, które prowadzą do M10 w kolejności zależności.
@@ -356,7 +388,7 @@ DoD:
 - [ ] każdy stub ma adres, powód i wpis w raporcie.
 
 ### T10. Przejścia okresów `006BD930`
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [x] — kontrola sportowana 2026-10-26; efekty częściowo (`006CE460`/`006CE9C0`), `006BE120`/`006F5810` jako granice
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ] — częściowo: kontrola sportowana 2026-10-26; efekty częściowo (`006CE460`/`006CE9C0`), `006BE120`/`006F5810` jako granice; DoD przebiegu i zgodności po wznowieniu otwarte (audyt 2026-10-26)
 
 Po co: bez przerwy i drugiej połowy nie ma pełnego meczu; dotąd
 zaobserwowano dwa przejścia.

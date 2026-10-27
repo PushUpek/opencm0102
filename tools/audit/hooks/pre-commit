@@ -3,7 +3,7 @@
 set -eu
 cd "$(git rev-parse --show-toplevel)"
 for p in src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
-         src/sim/records src/legacy/date src/legacy/match src/legacy/tactics; do
+         src/sim/records src/sim/match src/legacy/date src/legacy/match src/legacy/tactics; do
   /opt/homebrew/bin/odin check "$p" -no-entry-point
 done
 python3 tools/audit/run_checks.py --profile core --out build/regression/pre-commit.json

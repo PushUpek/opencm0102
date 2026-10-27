@@ -50,22 +50,22 @@ main :: proc() {
 	expect(get_u16_at(0x1F6) == 1 && get_u16_at(0x1FC) == 1, "case1 totals")
 	cases += 1
 
-	// 2. Unknown timer selects index 1.
+	// 2. Unknown timer selects index 2.
 	for i in 0 ..< len(arena) {arena[i] = 0}
 	put_u16_at(0x8ED4, 100)
 	arena[0x8EA8] = 1
 	ok = m.accumulate(arena, 1, 0)
-	expect(ok && get_u16_at(0x214) == 0 && get_u16_at(0x216) == 1, "case2 index 1")
-	expect(get_u32_at(0x8F16+4) == 1 && get_u32_at(0x8F22) == 1, "case2 counters")
+	expect(ok && get_u16_at(0x214) == 0 && get_u16_at(0x218) == 1, "case2 index 2")
+	expect(get_u32_at(0x8F16+8) == 1 && get_u32_at(0x8F22) == 1, "case2 counters")
 	cases += 1
 
-	// 3. Full-time timer 990 selects index 2; param 2 adds only the totals.
+	// 3. Full-time timer 990 selects index 1; param 2 adds only the totals.
 	for i in 0 ..< len(arena) {arena[i] = 0}
 	put_u16_at(0x8ED4, 990)
 	arena[0x8EA8] = 2
 	ok = m.accumulate(arena, 2, 0)
-	expect(ok && get_u16_at(0x218) == 1, "case3 index 2")
-	expect(get_u32_at(0x8F52) == 0 && get_u16_at(0x1F6+4) == 1 && get_u16_at(0x1F6) == 0, "case3 param 2")
+	expect(ok && get_u16_at(0x216) == 1, "case3 index 1")
+	expect(get_u32_at(0x8F52) == 0 && get_u16_at(0x1F6+2) == 1 && get_u16_at(0x1F6) == 0, "case3 param 2")
 	cases += 1
 
 	// 4. param_1 == -1 only bumps the global counters.
@@ -80,16 +80,16 @@ main :: proc() {
 	for i in 0 ..< len(arena) {arena[i] = 0}
 	arena[0x8EA8] = 5
 	ok = m.accumulate(arena, 0, 0)
-	expect(ok && get_u32_at(0x8F2A+4) == 1 && get_u32_at(0x8F36) == 1, "case5 middle")
-	expect(get_u16_at(0x200+2) == 1 && get_u16_at(0x206) == 1 && get_u16_at(0x1F6) == 0, "case5 totals")
+	expect(ok && get_u32_at(0x8F2A+8) == 1 && get_u32_at(0x8F36) == 1, "case5 middle")
+	expect(get_u16_at(0x200+4) == 1 && get_u16_at(0x206) == 1 && get_u16_at(0x1F6) == 0, "case5 totals")
 	cases += 1
 
 	// 6. Zone 9 with param 1 uses the last counters.
 	for i in 0 ..< len(arena) {arena[i] = 0}
 	arena[0x8EA8] = 9
 	ok = m.accumulate(arena, 1, 0)
-	expect(ok && get_u32_at(0x8F66+4) == 1 && get_u32_at(0x8F72) == 1, "case6 last")
-	expect(get_u16_at(0x20A+2) == 1 && get_u16_at(0x210) == 1, "case6 totals")
+	expect(ok && get_u32_at(0x8F66+8) == 1 && get_u32_at(0x8F72) == 1, "case6 last")
+	expect(get_u16_at(0x20A+4) == 1 && get_u16_at(0x210) == 1, "case6 totals")
 	cases += 1
 
 	// 7. param_2 != 0 settles the previous accumulation.
@@ -116,10 +116,10 @@ main :: proc() {
 	expect(arena[0x8E9B] == 3, "case7 cycle")
 	cases += 1
 
-	// 8. The cycle wraps from 6 to 0.
+	// 8. The cycle wraps from 54 to 0.
 	for i in 0 ..< len(arena) {arena[i] = 0}
 	arena[0x8EA8] = 1
-	arena[0x8E9B] = 6
+	arena[0x8E9B] = 54
 	ok = m.accumulate(arena, 0, 1)
 	expect(ok && arena[0x8E9B] == 0, "case8 wrap")
 	cases += 1

@@ -1,0 +1,18 @@
+{
+  "label": "loop-recovery-live-20261026-queue",
+  "source_label": "loop-recovery-live-20261026",
+  "source_input_sha256": "ce579e0682fda1924d7ae50b6a38667334555b686d776c45044fc80062ed0d70",
+  "graph_sha256": "08f03e46b0e329dc4ced53d2bfa5c7eff9f608352c157be5d4da0cad3c75faa2",
+  "output_sha256": "95afe5d2bb05329b849f0d3389b192d8d90b16d466ec36a2e3b29712c1363240",
+  "repeat_identical": true,
+  "live_prefix_rng": 396,
+  "ordered_rng": 409,
+  "boundary": "006CFEBB",
+  "exit": 3,
+  "stdout": "",
+  "stderr": "offset 524 port 4 x86 5 RNG State{crt = 1154523445, index = 21669, bias = 17616}\nloop-prefix case=0 whole arena\n",
+  "limitations": [
+    "Continuation of a real frozen input by private original-code execution; not an additional live measurement.",
+    "Stops at first nested selection/dispatcher or first player return; not a full tick."
+  ]
+}

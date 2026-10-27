@@ -512,3 +512,84 @@ Self-test używa osobnego procesu z oryginalnymi instrukcjami i wymaga jego
 normalnego zakończenia. Po live audyt sprawdza wszystkie56 zakresów instrukcji
 (8B każdy), brak debuggera, niezmienione EXE/zapisy i odtwarzalność wyników.
 Nie należy wnioskować o zgodności całego callera lub pełnego meczu.
+
+## Shared loop-entry fixtures (2026-10-26)
+
+`python3 tools/runtime_probe/restore_loop_scenarios.py` verifies the committed
+archive and each raw member before restoring `build/` inputs and regenerating
+canonical replay corpora. Existing differing files are preserved with an error.
+It does not attach to a game. See `research/LOOP-LIVE-2026-10-26.md` for the exact
+live/private/synthetic provenance and boundaries. Run `make loop-linked-live`
+for the held live prefix, `make loop-linked-replay` for the private continuation,
+and `make loop-recovery-fixture` for the explicitly synthetic recovery graph.
+None constitutes a completed tick or G2/G3 acceptance.
+
+### Continuous loop cycle (2026-10-27)
+
+Run `python3 tools/runtime_probe/restore_loop_scenarios.py` to verify all four raw
+archives and reconstruct canonical corpora. The 2026-10-27 archive includes a
+new held live root plus read-only choice dependencies; synthetic composites and
+precision variants retain explicit provenance. Private original-code replays
+use `replay_loop_graph.py LABEL --neighbor-step` (or an earlier checkpoint).
+`--neighbor-step` compares each reached original f80 neighbor score and checks
+observer/non-observer equivalence before comparing Odin. The reached input uses
+flags 2 and three cells; flags 3 and a complete tick remain unvalidated here.
+See `research/LOOP-CYCLE-2026-10-27.md` for the scope of each checkpoint.
+
+
+### Action execution in the shared root (2026-10-27)
+
+The additional `loop-action-2026-10-27.zip` manifest stores 153 raw files for
+19 continuous checkpoints/precision variants. The restore tool verifies it and
+regenerates all replay inputs. A clean temporary restore matches 76/76 replay
+files and refuses to overwrite a differing local input.
+
+Fresh isolated x86 comparison:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 tools/runtime_probe/replay_loop_graph.py loop-choice-live-20261027 --accept-rank
+PYTHONDONTWRITEBYTECODE=1 python3 tools/runtime_probe/check_loop_continuation_guards.py loop-choice-live-20261027-accept-rank
+```
+
+The cumulative profile runs through dispatcher ranking, actual five-argument
+`006FA250`, busy increment, seven-argument `006FAD40`, distance/direction and
+the reached action-0x3C ranking. It stops at `006FB4D2` before the selector
+call for command 0x6C. Earlier checkpoints: `--neighbor-resolve`, `--random-score`,
+`--score-gate`, `--score-flags`, `--direction-score`, `--final-margin`,
+`--late-random`, `--rank-step`, `--pick-step`, `--action-route`, `--action-call`,
+`--action-busy`, `--accept-prefix`, `--accept-score`.
+
+The native capture compares 73 initialized locals/ABI/neighbor values, all
+canonical state bytes and 466 ordered RNG entries. PC24/64 are synthetic
+variants, each independently executed in the original. Guard checks detect
+77/77 corruptions. The zero/no-extra-flag branches and state-zero ranking are
+the reached scope; unported branches remain explicit boundaries. Acceptance,
+a full root tick, 55 completed units and G2/G3 are still open.
+
+
+### Caller-qualified selector and risk continuation (2026-10-27)
+
+`--action-cost` extends the same root through command0x6C selector rejection,
+actual `006FB512 -> 006CFE10` recovery/risk, original parent return, carrier
+release, weather correction and source+35 cost. It stops at `006FCE73`:
+477 ordered RNG entries and zero state/local mismatches on PC24/53/64.
+PC24/64 remain synthetic variants. Accepted candidates, selected events,
+conditional commentary/refresh and further action branches remain boundaries.
+
+Intermediate profiles: `--selector-init`, `--selector-factor`, `--selector-gate`,
+`--selector-return`, `--action-risk`, `--risk-return`, `--action-effects`,
+`--action-correction`. The new selector archive has 89 raw files / 11 labels.
+All four archives restore cleanly: 508 raw and 255 replay files match.
+
+A risk address can occur earlier in the root. New identities explicitly store
+`checkpoint_caller=0x006FB512`; bit31 of the corpus row CW/flags word carries
+that qualification. CW low16 and actual x87 control are unchanged. The native
+checkpoint is armed only by the actual call, and earlier direction calls do
+not stop at the caller-qualified address in Odin. The callee reuses its first
+stack argument as scratch; at the risk checkpoint source identity comes from
+the live ESI consumer rather than that overwritten slot.
+
+Risk-return profiles compare their actual observed prefix locals and rerun
+with both neighbor and risk observers disabled to verify unchanged state/RNG.
+Guards detect 93/93 corruptions for `action-risk` (including lost caller scope)
+and 92/92 at `action-cost`. See `research/LOOP-SELECTOR-2026-10-27.md`.

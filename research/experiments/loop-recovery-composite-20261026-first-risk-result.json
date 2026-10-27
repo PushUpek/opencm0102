@@ -1,0 +1,62 @@
+{
+  "label": "loop-recovery-composite-20261026-first-risk",
+  "source_label": "loop-recovery-composite-20261026",
+  "first_risk_locals": [
+    5,
+    6,
+    4294967295,
+    4294967295,
+    1075967913,
+    1082130432
+  ],
+  "local_mutations_detected": [
+    {
+      "local": 0,
+      "exit": 3
+    },
+    {
+      "local": 1,
+      "exit": 3
+    },
+    {
+      "local": 2,
+      "exit": 3
+    },
+    {
+      "local": 3,
+      "exit": 3
+    },
+    {
+      "local": 4,
+      "exit": 3
+    },
+    {
+      "local": 5,
+      "exit": 3
+    }
+  ],
+  "input_provenance": {
+    "kind": "synthetic composite",
+    "match_source": "loop-full-links-live-20261026",
+    "recovery_source": "loop-recovery2-live-20261026",
+    "sources_sha256": {
+      "loop-full-links-live-20261026": "e5c3f75e524c7a5490d0178c8fef5127e9ab135b1fed4af924715d0ddca60a6c",
+      "loop-recovery2-live-20261026": "76386736b306aacb6c792821c6dc8615a93dad227713a3b1337be835534cc263"
+    },
+    "limitation": "Different measurement times; no live equality claim for the composite state."
+  },
+  "source_input_sha256": "0d49f858ccbe974950d015fb8cd30b98af7d0f304bdd4163c65306933e586952",
+  "graph_sha256": "019016866c24ad068f14f5e171e16a246e074013c729d502a5f96dfe0034d493",
+  "output_sha256": "e0c3396b3b0c03cce9a4c42890783111886b226a308755173464907a57604369",
+  "repeat_identical": true,
+  "live_prefix_rng": 419,
+  "ordered_rng": 433,
+  "boundary": "006CFFBE",
+  "exit": 0,
+  "stdout": "ordered_rng=433 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 full_arena=true boundary_latch=true mismatches=0\n",
+  "stderr": "",
+  "limitations": [
+    "Private original-code execution; see input_provenance. Composite states are synthetic, not live measurements.",
+    "Stops at the reported first unavailable boundary; not a completed tick."
+  ]
+}

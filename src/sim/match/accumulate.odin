@@ -2,7 +2,7 @@ package match
 
 // 006CF750 — period/zone statistics accumulator (1 289 B, no callees).
 //
-// period index = (i16[+0x8ED4] == 495) ? 0 : (i16[+0x8ED4] != 990 ? 1 : 2)
+// period index = (i16[+0x8ED4] == 495) ? 0 : (i16[+0x8ED4] == 990 ? 1 : 2)
 // and every call bumps +0x214+2*i and +0x21A.
 //
 // param_2 == 0 adds one event to the y-zone buckets (<4, <8, else); param_1
@@ -10,7 +10,7 @@ package match
 // previous accumulation for +0x8E9B (subtract +0x1FE/+0x208/+0x212 and
 // +0x8F12/+0x8F26/+0x8F3A/+0x8F4E/+0x8F62/+0x8F76, zero the +0x8D51..
 // bytes), then adds the current event, sets the zone marker and cycles
-// +0x8E9B through 0..6.
+// +0x8E9B through 0..54.
 
 @(private)
 acc_add16 :: proc(a: []u8, at: int, delta: i32) {
@@ -38,7 +38,7 @@ accumulate :: proc(match: []u8, param_1: i8, param_2: i8) -> (ok: bool) {
 	index := 0
 	if timer != 0x1EF {
 		index = 1
-		if timer == 0x3DE {index = 2}
+		if timer != 0x3DE {index = 2}
 	}
 	acc_add16(match, 0x214+index*2, 1)
 	acc_add16(match, 0x21A, 1)
@@ -81,7 +81,7 @@ accumulate :: proc(match: []u8, param_1: i8, param_2: i8) -> (ok: bool) {
 	}
 
 	k := int(i8(match[0x8E9B]))
-	if k < 0 || k > 6 {return false}
+	if k < 0 || k > 54 {return false}
 	acc_sub16(match, 0x1FE, i32(i8(match[0x0A+k])))
 	acc_sub16(match, 0x208, i32(i8(match[0x41+k])))
 	acc_sub16(match, 0x212, i32(i8(match[0x78+k])))
@@ -154,7 +154,7 @@ accumulate :: proc(match: []u8, param_1: i8, param_2: i8) -> (ok: bool) {
 		match[0x78+k] = 1
 	}
 	next := k+1
-	if next > 6 {next = 0}
+	if next >= 55 {next = 0}
 	match[0x8E9B] = u8(next)
 	return true
 }

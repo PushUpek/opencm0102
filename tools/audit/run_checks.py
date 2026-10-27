@@ -89,13 +89,13 @@ def main() -> int:
     for c in checks:
         cid = c["id"]
         checker = ROOT / c["checker"]
-        corpus = ROOT / c["corpus"]
+        corpus = ROOT / c["corpus"] if c.get("corpus") else None
         expected = c["expect"]
         known_red = bool(c.get("known_red"))
         row: dict = {
             "id": cid,
             "checker": c["checker"],
-            "corpus": c["corpus"],
+            "corpus": c.get("corpus"),
             "args": c.get("args", []),
             "expect": expected,
             "known_red": known_red,
@@ -107,21 +107,28 @@ def main() -> int:
             results.append(row)
             print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing checker {checker}')
             continue
-        if not corpus.exists():
+        if corpus is not None and not corpus.exists():
             row.update(status="skipped_known_red_artifact" if known_red else "missing_corpus", exit=None, stdout="", stderr="")
             results.append(row)
             print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing corpus {corpus}')
+            continue
+
+        missing_inputs = [p for p in c.get("inputs", []) if not (ROOT / p).is_file()]
+        if missing_inputs:
+            row.update(status="missing_corpus", exit=None, stdout="", stderr="Missing inputs: " + ", ".join(missing_inputs))
+            results.append(row)
+            print(f'FAIL {cid:40s} {row["stderr"]}')
             continue
 
         bin_path = BIN_DIR / cid
         build_error = None
         if not c.get("binary"):
             if not (args.no_build and bin_path.exists()):
-                cmd = [ODIN, "build", str(checker), "-o:speed", "-out:" + str(bin_path), *STACK_FLAGS]
+                cmd = [ODIN, "build", str(checker), "-o:" + c.get("optimization", "speed"), "-out:" + str(bin_path), *STACK_FLAGS]
                 code, out, err, secs = run(cmd, args.timeout)
                 row["build"] = {"command": cmd, "exit": code, "stdout": out, "stderr": err, "seconds": round(secs, 3)}
                 if code != 0:
-                    build_error = err or out
+                    build_error = err or out or f"Build exited {code} without diagnostics"
             if build_error is None and not bin_path.exists():
                 build_error = f"no binary at {bin_path}"
         if build_error:
@@ -131,12 +138,13 @@ def main() -> int:
             continue
 
         run_bin = str(checker) if c.get("binary") else str(bin_path)
-        cmd = [run_bin, str(corpus), *[str(a) for a in c.get("args", [])]]
+        cmd = [run_bin, *([str(corpus)] if corpus is not None else []), *[str(a) for a in c.get("args", [])]]
         code, out, err, secs = run(cmd, args.timeout)
         matched = code == 0 and re.search(expected, out, re.MULTILINE | re.DOTALL) is not None
         if matched:
             status = "pass"
-        elif known_red:
+        elif (known_red and code == c.get("failure_exit") and
+              re.search(c.get("failure_expect", r"(?!)"), out + "\n" + err) is not None):
             status = "known_red"
         else:
             status = "fail"
@@ -149,8 +157,15 @@ def main() -> int:
             command=cmd,
             matched=matched,
         )
-        if args.hash:
+        if args.hash and corpus is not None:
             row["corpus_sha256"] = sha256(corpus)
+        if args.hash:
+            row["inputs_sha256"] = {p: sha256(ROOT / p) for p in c.get("inputs", [])}
+            if not c.get("binary"):
+                row["sources_sha256"] = {
+                    str(p.relative_to(ROOT)): sha256(p)
+                    for p in sorted(checker.glob("*.odin"))
+                }
         results.append(row)
         mark = {"pass": "PASS", "known_red": "KNOWN-RED", "fail": "FAIL"}[status]
         first = (out.strip().splitlines() or [""])[0][:120]

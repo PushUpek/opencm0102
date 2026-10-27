@@ -1,0 +1,39 @@
+{
+  "label": "loop-commentary-paused-v3-20261027-receive-complete",
+  "baseline": "ordered_rng=800 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+  "mutations_detected": [
+    {
+      "kind": "expected-arena",
+      "exit": 3
+    },
+    {
+      "kind": "final-rng",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-state",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-bound",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-missing",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-bound",
+      "exit": 3
+    }
+  ],
+  "recursive_rng_index": 695,
+  "inputs_sha256": {
+    "build/loop-commentary-paused-v3-20261027-receive-complete.corpus.bin": "4923f3740197790be14e46ff272d37d248d8d0cab337a7093a880ad3c803407d",
+    "build/loop-commentary-paused-v3-20261027-receive-complete.rng.bin": "fa04e07028c68d6c4cb82e93d27f79d47b95917047d2717ecd052d2583f4d275",
+    "build/loop-commentary-paused-v3-20261027-receive-complete.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+    "build/loop-commentary-paused-v3-20261027-receive-complete.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+  },
+  "checker_sha256": "cef0a41fa311cfc2bce281b12b504e88745876c86feed9abc6afdb0632fb1474",
+  "script_sha256": "5bcabdb39903dd574f7af300110526eb79d7a4880c4484cee88943fa3bd51283"
+}

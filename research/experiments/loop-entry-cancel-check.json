@@ -1,0 +1,45 @@
+{
+  "events": [
+    {
+      "event": "started",
+      "pid": 268,
+      "tid": 272
+    },
+    {
+      "event": "armed"
+    },
+    {
+      "event": "finished",
+      "error": 27,
+      "draws": 0
+    }
+  ],
+  "restored": [
+    {
+      "address": 7051456,
+      "size": 1,
+      "hex": "81",
+      "label": "root"
+    },
+    {
+      "address": 7406560,
+      "size": 1,
+      "hex": "83",
+      "label": "offball"
+    },
+    {
+      "address": 9490368,
+      "size": 1,
+      "hex": "51",
+      "label": "rng"
+    }
+  ],
+  "restored_instructions": 3,
+  "entry_captured": false,
+  "sources_sha256": {
+    "tools/runtime_probe/trace_loop_entry.c": "1a1ed02d5e2c1f648a1aaee3a59224d58e157a0e720ec66c36a63d8e107bb59c",
+    "tools/runtime_probe/run_loop_entry_capture.py": "b2e2bc185a3fc0ee58a3e4ebffa063da1e2cc6e0204ab174d76d8db68caa4d24",
+    "tools/runtime_probe/check_loop_cancel.py": "d6e35d60ae9bb6ee1a718ac241ac4286c116985b135ed5c184ace09ef7f7b158"
+  },
+  "limitation": "Armed cancellation on the isolated results screen; no entry or simulation equality tested."
+}

@@ -2,11 +2,19 @@ package geometry
 import n "../numeric"
 import r "../random"
 Neighbor_Cell :: struct {count:i8,ids:[11]u8}
-Neighbor_Input :: struct {state:Role_State,cells:[2][108]Neighbor_Cell,subject_index:u8,attribute_105,attribute_107:u8,incoming_x,incoming_y:u8,random:r.State,precision:n.Precision}
+Neighbor_Input :: struct {state:Role_State,cells:[2][108]Neighbor_Cell,subject_index:u8,attribute_105,attribute_107:u8,incoming_x,incoming_y:u8,random:r.State,precision:n.Precision,flags:u8,attribute_106:u8,line_af,line_b0:i8,opposing_flags:u32}
 Neighbor_Event :: struct {x,y:u8,score:i128,best_before:u32}
 Neighbor_Result :: struct {accepted:bool,x,y:u8,random:r.State,draws:r.Draw_Trace,event_count:u32,events:[9]Neighbor_Event}
 // Complete applicable 006BCE80 flags-0 path, the literal 006C6A30 call contract.
 neighbor_choice_zero :: proc(input:Neighbor_Input,table:[]i32)->(out:Neighbor_Result,ok:bool) {
+ if input.flags!=0 {return {},false}
+ return neighbor_choice(input,table)
+}
+
+// Flags 4 and 12 add the per-row line gate; bit 8 permits backward bonuses.
+// Other flag combinations still require their independent call contracts.
+neighbor_choice :: proc(input:Neighbor_Input,table:[]i32)->(out:Neighbor_Result,ok:bool) {
+ if input.flags!=0 && input.flags!=4 && input.flags!=12 {return {},false}
  out.x=input.incoming_x;out.y=input.incoming_y;out.random=input.random
  if input.subject_index>=40 || !r.valid(input.random,table,input.precision) {return {},false}
  state:=input.state;subject:=state.players[input.subject_index]
@@ -21,6 +29,17 @@ neighbor_choice_zero :: proc(input:Neighbor_Input,table:[]i32)->(out:Neighbor_Re
  subject_word:=role_word(&state,subject,subject.slot)
  side:=1-int(subject.side)
  for y in max(0,int(subject.y)-1)..=min(11,int(subject.y)+1) {
+  line:=i32(-10)
+  if input.flags&4!=0 {
+   line=subject.side==1?i32(input.line_b0)-i32(y):i32(y)-i32(input.line_af)
+   if i8(input.attribute_107)<2 {
+    first,valid:=r.bounded_traced(&out.random,table,3,input.precision,&out.draws,0x6bcf8a);if !valid {return {},false}
+    second,valid2:=r.bounded_traced(&out.random,table,3,input.precision,&out.draws,0x6bcf93);if !valid2 {return {},false}
+    line=i32(i8(line-first+second))
+   } else {line=i32(i8(line))}
+   if input.attribute_106!=0 && input.opposing_flags&0x400!=0 {line=i32(i8(line+1))}
+   if line>2 {continue}
+  }
   for x in max(0,int(subject.x)-1)..=min(8,int(subject.x)+1) {
    if subject_word&0x30!=0 && subject_word&0x880!=0 && x>=2 && x<=6 && (subject.x<2 || subject.x>6) {continue}
    cell:=input.cells[side][y+x*12];if cell.count>11 {return {},false}
@@ -48,7 +67,7 @@ neighbor_choice_zero :: proc(input:Neighbor_Input,table:[]i32)->(out:Neighbor_Re
    penalty:i32
    if subject.x>4 && x>int(subject.x) {penalty=i32(subject.x-4)*3}
    if subject.x<4 && x<int(subject.x) {penalty=i32(4-subject.x)*3}
-   score:=n.neighbor_score(noise,count,distance_bits,backward,y==int(subject.y),y<3 || y>8,x>2 && x<6,center_bonus,penalty,input.precision)
+   score:=n.neighbor_score(noise,count,distance_bits,backward,y==int(subject.y),y<3 || y>8,x>2 && x<6,center_bonus,penalty,input.precision,max(line,0),input.flags&8!=0)
    out.events[out.event_count]=Neighbor_Event{u8(x),u8(y),score,n.neighbor_f32_bits(best)};out.event_count+=1
    if score>=best {best=n.round_dyadic(score,.Bits_24);out.x=u8(x);out.y=u8(y)}
   }

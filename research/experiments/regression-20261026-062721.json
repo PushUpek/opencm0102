@@ -1,0 +1,51 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-26T06:27:21.490033+00:00",
+  "profile": "known-red",
+  "only": [],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "c8e38a94e1570de171b5c4f58132e3e7fcd1b2a8818ba41e269a6a40edf17567",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 0,
+    "known_red": 1,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "decision_follow_case63",
+      "checker": "build/evidence-g0/check-decision-follow-1020",
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "mismatches=0",
+      "known_red": true,
+      "report": "research/experiments/decision-follow-case63-failure.json",
+      "reason": "Zachowany korpus ee5a7e9b; port daje outgoing argc 9 zamiast 0. Bie\u017c\u0105ce seed 0/1/COVER przechodz\u0105; dok\u0142adne parametry generacji korpusu nieodtworzone.",
+      "status": "known_red",
+      "exit": 3,
+      "stdout": "",
+      "stderr": "decision-execution-commentary mismatch case=63 outgoing argc\n",
+      "seconds": 0.289,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/evidence-g0/check-decision-follow-1020",
+        "/Users/pushupek/Side Projects/cm-01-02/build/evidence-g0/decision-follow-original-1020.bin",
+        "build/random-table.bin",
+        "execute"
+      ],
+      "matched": false,
+      "corpus_sha256": "ee5a7e9b158cb3e8e1295d34003985b1d9cdf3d44851a1179b12c493e43d0f63"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ neighbor_from_arena :: proc(
 	state: r.State,
 	table: []i32,
 	precision: rn.Precision,
+	flags: u8 = 0,
 ) -> (out: g.Neighbor_Result, ok: bool) {
 	st := arena_state(arena)
 	if !st.ok {return {}, false}
@@ -40,6 +41,11 @@ neighbor_from_arena :: proc(
 		incoming_y = arena[player_at+0x103],
 		random = state,
 		precision = precision,
+		flags = flags,
+		attribute_106 = arena[player_at+0x106],
+		line_af = i8(arena[0x8EAF]),
+		line_b0 = i8(arena[0x8EB0]),
+		opposing_flags = read_u32(arena,0x9766+int(side==0)*0x18E3),
 	}
-	return g.neighbor_choice_zero(input, table)
+	return g.neighbor_choice(input, table)
 }

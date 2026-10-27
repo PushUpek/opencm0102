@@ -1,0 +1,18 @@
+{
+  "label": "loop-recovery2-live-20261026-first-risk",
+  "source_label": "loop-recovery2-live-20261026",
+  "source_input_sha256": "76386736b306aacb6c792821c6dc8615a93dad227713a3b1337be835534cc263",
+  "graph_sha256": "79d54bc37c86647dcfdae45e5f469d24c549ad3649718870473e3664fee6ba54",
+  "output_sha256": "d8f4cfc7706248fead1586cba4369b89ac98522e68ce464acc5a73c837448e44",
+  "repeat_identical": true,
+  "live_prefix_rng": 379,
+  "ordered_rng": 382,
+  "boundary": "00714D40",
+  "exit": 0,
+  "stdout": "ordered_rng=382 mismatches=0\ncases=1 guards=4 energy_calls=21 advanced=1 full_arena=true boundary_latch=true mismatches=0\n",
+  "stderr": "",
+  "limitations": [
+    "Continuation of a real frozen input by private original-code execution; not an additional live measurement.",
+    "Stops at first nested selection/dispatcher or first player return; not a full tick."
+  ]
+}

@@ -21,7 +21,7 @@ Selection_Entry :: struct {
 
 SELECTION_ENTRY_ANGLE :: 0x006F09F0
 
-selection_entry :: proc(arena: []u8, player_at: int, rng: proc "contextless" (int) -> int) -> (out: Selection_Entry) {
+selection_entry :: proc(arena: []u8, player_at: int, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil) -> (out: Selection_Entry) {
 	match_at, valid := player_match_offset(arena, player_at)
 	if !valid || match_at+0x8EB3 > len(arena) || player_at+0x199 > len(arena) {return {}}
 	out.ok = true
@@ -30,7 +30,7 @@ selection_entry :: proc(arena: []u8, player_at: int, rng: proc "contextless" (in
 	if pointer := read_u32(arena, match_at+0xF57A); pointer >= FIXTURE_BASE {last = int(pointer-FIXTURE_BASE)}
 	if match_side == -1 {
 		if last == player_at {
-			draw := rng(0x14)
+			draw := match_roll(rng,source,0x14)
 			if i32(draw)+i32(i8(arena[player_at+0x107])) != 0 {
 				out.boundary = SELECTION_ENTRY_ANGLE
 				out.x = i8(arena[match_at+0x8EA7])

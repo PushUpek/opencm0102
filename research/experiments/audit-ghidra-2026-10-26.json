@@ -1,0 +1,93 @@
+{
+  "format": "cm-audit-ghidra-v1",
+  "port": 8089,
+  "programs": {
+    "programs": [
+      {
+        "name": "cm0102.exe",
+        "path": "/older/cm0102.exe",
+        "is_current": true,
+        "executable_path": "/Users/pushupek/Library/Application Support/CrossOver/Bottles/cm01-02/drive_c/Program Files (x86)/Championship Manager 01-02/cm0102.exe",
+        "language": "x86:LE:32:default",
+        "compiler": "windows",
+        "image_base": "00400000",
+        "memory_size": 10384956,
+        "function_count": 9429,
+        "has_multiple_address_spaces": false,
+        "has_overlay_spaces": false,
+        "overlay_space_count": 0
+      }
+    ],
+    "count": 1,
+    "current_program": "cm0102.exe"
+  },
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "loop": {
+    "address": "006B98C0",
+    "direct_callees": [
+      "FUN_005a8f60@005a8f60",
+      "FUN_005b57c0@005b57c0",
+      "FUN_005cc7d0@005cc7d0",
+      "FUN_005e8290@005e8290",
+      "FUN_005fd480@005fd480",
+      "FUN_006bac40@006bac40",
+      "FUN_006bba10@006bba10",
+      "FUN_006bbe40@006bbe40",
+      "FUN_006bc030@006bc030",
+      "FUN_006bd6b0@006bd6b0",
+      "FUN_006bd760@006bd760",
+      "FUN_006bd930@006bd930",
+      "FUN_006be710@006be710",
+      "FUN_006beeb0@006beeb0",
+      "FUN_006c30e0@006c30e0",
+      "FUN_006c3aa0@006c3aa0",
+      "FUN_006c54a0@006c54a0",
+      "FUN_006c9cd0@006c9cd0",
+      "FUN_006cd660@006cd660",
+      "FUN_006ce460@006ce460",
+      "FUN_006ceb90@006ceb90",
+      "FUN_006cf750@006cf750",
+      "FUN_006d0b60@006d0b60",
+      "FUN_006d0f80@006d0f80",
+      "FUN_006d1210@006d1210",
+      "FUN_006d1cc0@006d1cc0",
+      "FUN_006d4a20@006d4a20",
+      "FUN_006f0630@006f0630",
+      "FUN_006f46b0@006f46b0",
+      "FUN_006f4920@006f4920",
+      "FUN_006f4aa0@006f4aa0",
+      "FUN_006f55c0@006f55c0",
+      "FUN_006f6c00@006f6c00",
+      "FUN_007103e0@007103e0",
+      "FUN_00713fc0@00713fc0",
+      "FUN_00714d00@00714d00",
+      "FUN_007160f0@007160f0",
+      "FUN_007164b0@007164b0",
+      "FUN_00717410@00717410",
+      "FUN_00896290@00896290",
+      "FUN_00896fe0@00896fe0",
+      "FUN_0090cfc0@0090cfc0",
+      "FUN_0090d130@0090d130",
+      "FUN_00944c9f@00944c9f",
+      "FUN_00944cff@00944cff",
+      "FUN_00945934@00945934",
+      "__ftol@00945640",
+      "cm_club_notify_dispatch@00600a50",
+      "cm_commentary_queue@006d6f70",
+      "cm_keeper_lookup@006ce110",
+      "cm_nearest_candidate@006c3010"
+    ],
+    "count": 51,
+    "previous_endpoint": {
+      "callee_count": 51,
+      "returned": 50,
+      "truncation": true,
+      "missing": "006C3010"
+    }
+  },
+  "limitations": [
+    "Built-in MCP transport points to 8080; reads used HTTP API on 8089.",
+    "No new runtime game trace captured.",
+    "CrossOver, Wine and cm0102 (cm-analysis) launcher observed; an active game/match and its executable identity were not independently confirmed."
+  ]
+}

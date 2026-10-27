@@ -7,8 +7,8 @@ import r "../random"
 
 // 006F55C0 — energy/condition update (255 B).
 //
-// First consumes the 006F44A0 auxiliary rolls (result unused, stream only),
-// then draws rng(11). A non-zero draw leaves everything untouched. On zero:
+// First executes 006F44A0: consumes auxiliary rolls and writes +104..+10D,
+// then draws rng(11). A non-zero draw preserves the energy fields. On zero:
 //   threshold = i8(match+0x100)/2 + 10 + i8(club+0x25)
 //   if threshold/4 < i8(match+0xFF): match[0xFF] -= 1
 //   f32[+0x4D] += f32[+0x59]
@@ -36,7 +36,9 @@ energy_update :: proc(
 	aux: p.Auxiliary_Bytes
 	for i in 0 ..< 10 {aux[i] = arena[match_at+0x10E+i]}
 	energy := transmute(f32)read_u32(arena, match_at+0x4D)
-	if _, rolls_ok := p.auxiliary_rolls(aux, energy, state, table, p.Precision(precision)); !rolls_ok {return {}, false}
+	rolls, rolls_ok := p.auxiliary_rolls(aux, energy, state, table, p.Precision(precision))
+	if !rolls_ok {return {}, false}
+	copy(arena[match_at+0x104:match_at+0x10E], rolls.values[:])
 	draw, draw_ok := r.bounded(state, table, 11, precision)
 	if !draw_ok {return {}, false}
 	out.energy = energy

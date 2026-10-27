@@ -3,6 +3,9 @@ import r "../random"
 // Resume at0070F7B8 after actual006BB9A0, preserving the calculated state.
 action_post_phase_resume :: proc(input:Action_Post_Route_Input,context_input:Action_Post_Direction_Context,previous:Action_Post_Direction_Result,table:[]i32)->(o:Action_Post_Direction_Result,ok:bool){
  i:=input;c:=context_input;o=previous;p:=&o.route;ok=true
+ // The nine arguments at 0070EF39 belong to the phase call just executed.
+ // Retain computed state, but only a later pending call may expose arguments.
+ o.outgoing_argc=0;o.outgoing_args={};o.outgoing_masks={}
  event_put16(p.players[1][:],0x198,u16(i16(i.command)));p.players[1][4]+=1;if i.tokens[0]==i.tokens[1]{p.players[0]=p.players[1]}
  // 006C38C0: read low16 from the active slot; invalid signed slots return0.
  target:=&p.players[1];side:=target[0x27];slot:=i8(target[0x19]);if side>1{return {},false}

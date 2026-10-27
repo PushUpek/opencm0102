@@ -1,0 +1,64 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-26T07:04:56.647202+00:00",
+  "profile": "core",
+  "only": [
+    "match_tactic_lookup"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "186b0becdd1cda2f27464bae4e0a083a005abda0c80e9c7cda952821572ab16b",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "match_tactic_lookup",
+      "checker": "tools/check_tactic_lookup",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=2\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_tactic_lookup",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_tactic_lookup",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.531
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=2 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.186,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_tactic_lookup"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_tactic_lookup/main.odin": "ee813284dd9fd42671fa989ffbfcb5906e54666432d03aa20d4c037cd096e862"
+      }
+    }
+  ]
+}

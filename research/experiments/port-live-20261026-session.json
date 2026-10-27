@@ -1,0 +1,34 @@
+{
+  "format": "cm-port-live-session-v1",
+  "date": "2026-10-26",
+  "scenario": "FC Bayern vs Man Utd, friendly, 26 July 2001, Olympiastadion Muenchen",
+  "probe_identity": "build/port-live-20261026.identity.json",
+  "capture_report": "research/experiments/port-live-20261026-capture-result.json",
+  "comparison_report": "research/experiments/port-live-20261026-result.json",
+  "protected_files_before": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "protected_files_after": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641"
+  },
+  "protected_files_unchanged": true,
+  "scope": "Four independently replayed raw entry-held invocations, 007110BB..00711A87; not a continuous match simulation or G1/T8 completion",
+  "screenshots": {
+    "build/port-live-eleven-20261026.png": "a73f123bd9b4629b96059367c76d484eee6f7785cb7ac4e6e2f3e995c66d2540",
+    "build/port-live-match-ready-20261026.png": "d24af06575cefeabe9a0bdc071a74955a1364ae85c410f49ebcc3f34c4561aae",
+    "build/port-live-match-after-20261026.png": "77098a8f56c06a91a8767ed69edc71c79675550635647397a6fdc7fe64ed2635",
+    "build/port-live-paused-20261026.png": "be5f9578d166dd77e63b28f8b5cfe82ba48ad40ec22439e45ca289c7e05e2fce"
+  },
+  "game_left_paused": true,
+  "cleanup_restored_sites": 87,
+  "entry_units": [
+    1,
+    1,
+    1,
+    2
+  ]
+}

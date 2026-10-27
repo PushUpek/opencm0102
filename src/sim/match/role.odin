@@ -27,14 +27,15 @@ role_query :: proc(arena: []u8, match_at: int, player_at: int) -> u16 {
 }
 
 @(private)
-draw_bounded :: proc(rng: proc "contextless" (int) -> int, bound: int) -> int {
+draw_bounded :: proc(rng: proc "contextless" (int) -> int, source: ^Match_Random_Source, bound: int) -> int {
+	if source != nil {return match_roll(rng,source,bound)}
 	if bound == 0 {return 0}
 	return rng(bound)
 }
 
 // 00715F50: returns the direction byte and an ok flag (false only when a needed
 // pointer is outside the arena; the original would dereference it).
-role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextless" (int) -> int) -> (value: i32, ok: bool) {
+role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil) -> (value: i32, ok: bool) {
 	if player_at < 0 || player_at+0x19E+4 > len(arena) {return 0, false}
 	match_pointer := read_u32(arena, player_at+0x19E)
 	match_at := 0
@@ -42,7 +43,7 @@ role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextle
 	role := role_query(arena, match_at, player_at)
 	if role&1 != 0 {return i32(param), true}
 	clarity := i32(i8(arena[player_at+0x10A]))
-	if i32(u8(draw_bounded(rng, 0x15))) <= clarity*2 {return i32(param), true}
+	if i32(u8(draw_bounded(rng, source, 0x15))) <= clarity*2 {return i32(param), true}
 	if match_pointer >= FIXTURE_BASE && match_at+0x8EC4 > len(arena) {return 0, false}
 	role = role_query(arena, match_at, player_at)
 	club_valid := read_u32(arena, player_at+0x6D) >= FIXTURE_BASE
@@ -53,8 +54,8 @@ role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextle
 	adjusted := param
 	if role&0x80 == 0 {
 		if !club_valid || club+0x1A >= len(arena) {return 0, false}
-		a := draw_bounded(rng, int(i8(arena[club+0x18])))
-		b := draw_bounded(rng, 0x29)
+		a := draw_bounded(rng, source, int(i8(arena[club+0x18])))
+		b := draw_bounded(rng, source, 0x29)
 		if b < a {
 			if player_side != 0 {adjusted = 7} else {adjusted = 1}
 		}
@@ -62,8 +63,8 @@ role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextle
 	combined: u8
 	if role&0x200 == 0 && role&0x100 == 0 && role&0x400 == 0 {
 		if !club_valid || club+0x1A >= len(arena) {return 0, false}
-		a := draw_bounded(rng, int(i8(arena[club+0x19])))
-		b := draw_bounded(rng, 0x29)
+		a := draw_bounded(rng, source, int(i8(arena[club+0x19])))
+		b := draw_bounded(rng, source, 0x29)
 		if b < a {
 			combined = u8(i32(adjusted)+4)
 		} else {
@@ -74,8 +75,8 @@ role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextle
 	}
 	if role&0x800 == 0 {
 		if !club_valid || club+0x1A >= len(arena) {return 0, false}
-		a := draw_bounded(rng, int(i8(arena[club+0x17])))
-		b := draw_bounded(rng, 0x29)
+		a := draw_bounded(rng, source, int(i8(arena[club+0x17])))
+		b := draw_bounded(rng, source, 0x29)
 		if b < a {
 			if player_side != 0 {final_param = 1} else {final_param = 7} // 0xFA + 7 truncated to a byte
 		}

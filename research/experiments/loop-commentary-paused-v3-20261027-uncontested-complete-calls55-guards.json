@@ -1,0 +1,43 @@
+{
+  "label": "loop-commentary-paused-v3-20261027-uncontested-complete-calls55",
+  "baseline": "ordered_rng=2157 mismatches=0\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+  "mutations_detected": [
+    {
+      "kind": "expected-arena",
+      "exit": 3
+    },
+    {
+      "kind": "final-rng",
+      "exit": 3
+    },
+    {
+      "kind": "continuous-budget",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-state",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-bound",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-missing",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-bound",
+      "exit": 3
+    }
+  ],
+  "recursive_rng_index": 695,
+  "inputs_sha256": {
+    "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.corpus.bin": "9b2b77b04a363bf0bb4c9c8604eed848e8bb95bb395239c45ddeb22e224319df",
+    "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.rng.bin": "e579809cb0aa98e2bb9c3732a202b3f514166b9a7d2cf8756b03a7f953dcb92f",
+    "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+    "build/loop-commentary-paused-v3-20261027-uncontested-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+  },
+  "checker_sha256": "db22af4919f94c27001faa4f8039e6a424fd9a8df8bbfffd50ecb8ae0164a120",
+  "script_sha256": "cb5d07a6683d194da9f3b0072433eb76ef6469f4c71238cc7f86fb656eab02dc"
+}

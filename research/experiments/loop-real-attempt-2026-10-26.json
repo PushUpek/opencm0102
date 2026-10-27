@@ -1,0 +1,33 @@
+{
+  "format": "cm-loop-attempt-v1",
+  "requested_units": 55,
+  "fixture_sha256": "f7d0a50b71c4798b9f47170d6f2213272cde575970f71e6495385094ed4e28d6",
+  "steps": [
+    {
+      "attempt": 1,
+      "result": {
+        "ok": true,
+        "boundary": 7052268,
+        "blocked_before": false,
+        "unit_advanced": false,
+        "energy_calls": 0,
+        "condition_calls": 0,
+        "clock_before": 990,
+        "clock_after": 990,
+        "reason": "random event-selection block before the clock is not integrated"
+      },
+      "rng": {
+        "crt": 9562822,
+        "index": 7950,
+        "bias": 17
+      }
+    }
+  ],
+  "completed_units": 0,
+  "attempts": 1,
+  "first_boundary": 7052268,
+  "reason": "random event-selection block before the clock is not integrated",
+  "date": "2026-10-26",
+  "scope": "Real loop-prefix attempt on a decision-case fixture, not a pre-kickoff match",
+  "legacy_55_retries_removed": true
+}

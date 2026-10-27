@@ -80,8 +80,9 @@ main :: proc() {
 	}
 	cases := 0
 
-	// 1. Entry gate open -> neighbor boundary at stage 1.
+	// 1. Nonzero linked count and a zero draw reach the real threshold gate.
 	reset(0, 0, 4, 5, 5)
+	arena[P+0x101] = 1
 	out := m.position_chain(arena, P, distance_table, rng)
 	expect(out.ok && out.stage == 1 && out.boundary == 0x006BCE80, "case1 neighbor")
 	cases += 1

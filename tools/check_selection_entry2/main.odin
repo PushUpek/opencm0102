@@ -81,13 +81,13 @@ main :: proc() {
 	put_u32_at(0xF57A, m.FIXTURE_BASE+PLAYER)
 	out = m.selection_entry_2(arena, PLAYER, distance_table, rng)
 	expect(out.ok && out.boundary == 0x006F09F0 && rng_count == 1, "case2 angle")
-	expect(get_u16_at(PLAYER+0x198) == 0x0100, "case2 state")
+	expect(get_u16_at(PLAYER+0x198) == 0xFFFF && out.direction_action == 0x100, "case2 state after call is deferred")
 	cases += 1
 
 	// 3. Gate open by side/y.
 	reset(0, 0, 4, 5)
 	out = m.selection_entry_2(arena, PLAYER, distance_table, rng)
-	expect(out.ok && out.boundary == 0x006BCE80, "case3 gate")
+	expect(out.ok && out.boundary == 0x007143A7 && rng_count == 1, "case3 threshold prevents neighbor")
 	cases += 1
 
 	// 4. Gate closed: side 0, y 9, central x.
@@ -99,14 +99,14 @@ main :: proc() {
 	// 5. Gate open through the distance branch: x 1 and the ball in the same cell.
 	reset(0, 0, 1, 9)
 	out = m.selection_entry_2(arena, PLAYER, distance_table, rng)
-	expect(out.ok && out.boundary == 0x006BCE80, "case5 distance")
+	expect(out.ok && out.boundary == 0x007143A7, "case5 threshold prevents neighbor")
 	cases += 1
 
 	// 6. Bit 4 is reported.
 	reset(0, 0, 4, 5)
 	arena[0x91E2+0x5B4] = 4
 	out = m.selection_entry_2(arena, PLAYER, distance_table, rng)
-	expect(out.ok && out.bit4 && out.boundary == 0x006BCE80, "case6 bit4")
+	expect(out.ok && out.bit4 && out.boundary == 0x007143A7, "case6 bit4")
 	cases += 1
 
 	fmt.printf("cases=%d mismatches=0\n", cases)
