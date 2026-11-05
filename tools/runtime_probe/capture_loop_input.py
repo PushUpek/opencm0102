@@ -2,6 +2,35 @@
 import struct,json
 from run import ROOT
 
+def capture_event_registry(reader):
+    rows = reader.read([('event-manager', 0xb63d28, 4)])
+    manager, = struct.unpack('<I', bytes.fromhex(rows[0]['hex']))
+    assert manager
+    rows += reader.read([('event-owner', manager + 0x28, 4)])
+    owner, = struct.unpack('<I', bytes.fromhex(rows[-1]['hex']))
+    if owner:
+        rows += reader.read([('event-list', owner, 14)])
+        count, node, tail, cursor = struct.unpack('<HIII', bytes.fromhex(rows[-1]['hex']))
+        assert count <= 256, 'event registry exceeds the capture budget'
+        seen = set()
+        previous = 0
+        payloads = []
+        for index in range(count):
+            assert node and node not in seen
+            seen.add(node)
+            rows += reader.read([(f'event-node-{index}', node, 14)])
+            payload, size, following, back = struct.unpack('<IHII', bytes.fromhex(rows[-1]['hex']))
+            assert payload and size == 6 and back == previous
+            payloads.append((f'event-payload-{index}', payload, size))
+            previous, node = node, following
+        assert not node and previous == tail and (not cursor or cursor in seen)
+        assert len({p[1] for p in payloads}) == len(payloads)
+        rows += reader.read(payloads)
+    plan = [(row['label'], row['address'], row['size']) for row in rows]
+    assert reader.read(plan) == rows, 'event registry changed during the held read'
+    return rows
+
+
 def collect_loop_input(reader,entry,args,wine,probe,prefix):
     base = entry['match']
     match_plan = [(f'match-{o}',base+o,4096) for o in range(0,65536,4096)]
@@ -55,12 +84,22 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         from capture_commentary_input import capture_commentary
         queue_rows,commentary_readonly,commentary=capture_commentary(reader,raw)
         rows+=queue_rows
+    if getattr(args,'direction_context',False):
+        from capture_direction_context import capture_direction_context
+        rows += capture_direction_context(reader,raw)
+    if getattr(args,'restart_context',False):
+        from capture_restart_context import capture_restart_context
+        rows += capture_restart_context(reader,raw)
+    if getattr(args,'restart_calendar',False):
+        from capture_restart_context import capture_restart_calendar_context
+        rows += capture_restart_calendar_context(reader)
     registry_base = struct.unpack('<I',bytes.fromhex(next(r['hex'] for r in rows if r['label']=='registry-base')))[0]
     for row in rows:
         if row['label'].startswith('staff-'):
             index = struct.unpack('<i',bytes.fromhex(row['hex'])[:4])[0]
             assert index >= 0 and row['address'] == registry_base+index*110
-    assert reader.read([(r['label'],r['address'],r['size']) for r in rows]) == rows
+    physical_rows=[{k:v for k,v in row.items() if k!='module'} for row in rows]
+    assert reader.read([(r['label'],r['address'],r['size']) for r in rows]) == physical_rows
     readonly=commentary_readonly.copy()
     if args.choice:
         from capture_choice_input import capture_choice

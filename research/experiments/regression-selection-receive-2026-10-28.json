@@ -1,0 +1,620 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T10:50:07.435750+00:00",
+  "profile": "core",
+  "only": [
+    "loop_commentary_paused_v3_20261027_selection_score_calls55",
+    "loop_commentary_paused_v3_20261027_selection_rank_calls55",
+    "loop_commentary_paused_v3_20261027_selection_classify_calls55",
+    "loop_commentary_paused_v3_20261027_selection_message_calls55",
+    "loop_commentary_paused_v3_20261027_selection_ball_calls55",
+    "loop_commentary_paused_v3_20261027_selection_complete_calls55",
+    "loop_commentary_paused_v3_20261027_selection_lookup_calls55",
+    "loop_commentary_paused_v3_20261027_selection_return_calls5",
+    "loop_commentary_paused_v3_20261027_selection_return_calls55",
+    "loop_commentary_paused_v3_20261027_receive_low_calls55",
+    "loop_commentary_paused_v3_20261027_receive_low_complete_calls55"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "23e2a308bcdeb4b027eef924a9e09fd7ce158e2cbc9f06f5378c80a897580155",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 11,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_low_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-low-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-low-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.69
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6001 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.361,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-low-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "b688f57b769f521691c710b39db0ac1992d8e73c97978766e752f1acdbc478a9",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.rng.bin": "b0bd68bcb0200ef6e5dad15fa6b59ad9503b9ac5bcf875dba151073b759c5169",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.dispatch.bin": "38f6439974a41cd469a64f6ddd05e139c06af8eaa7508f96697978db08cb5219",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-low-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.15
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6029 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.178,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "b808b13c5813322a40a856aa096f85a818da0da5832caf76f4f98b857926f92f",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin": "5a8d786ccb5ff47ef789a5a2145fe3425c6bfc90fa33ad9eed1c2bfff230f381",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin": "4905a938ee432b44789f3a8797155e68f9b5a96553cd29844108e3d87ae28572",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_ball_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-ball-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_ball_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.236
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3902 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.2,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_ball_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-ball-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "cdaaceb53e3de8ab8a9a042e33836c3bf5de4d0827f71d5d692897356cf5e85c",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.rng.bin": "24540ab0b36568399b3aa929f36579e683a33dd01c495182213af66d5acafe83",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.dispatch.bin": "e1d8656ff8d1eb30ec061acb4b530bca26b54f8b01ee8eac52d25f9122c9b27a",
+        "build/loop-commentary-paused-v3-20261027-selection-ball-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_classify_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-classify-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_classify_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.832
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3895 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.198,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_classify_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-classify-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "427785644e145c2100709af622a1d8f4d5313447f0a16ed3cd7c9fb070a64dbc",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.rng.bin": "acfd3c3cf19a9c635ab49e853c6d5a9f6ac180ef2df57002936d092a1b3feb4a",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.dispatch.bin": "83f1da90d5a59e3bec74312b7848b026ad39943eef4583d08d924278a915c57c",
+        "build/loop-commentary-paused-v3-20261027-selection-classify-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_complete_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.131
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3934 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.197,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "7d9bad5c02426201c9f1517b7e038bf169498c17e66a8f0957286036bc9c6234",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.rng.bin": "086004bfe38bc423c2d5fa58c3987872bb33d5ccdca817ef150e192630c20370",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.dispatch.bin": "767cb60e5c56229538de2ddb3e8df99bb056d40dad3af5eedf7828bec21c99bd",
+        "build/loop-commentary-paused-v3-20261027-selection-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_lookup_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-lookup-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_lookup_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.981
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3936 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.203,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_lookup_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "d91165da925d0a8d8a7337381c8c9a935be8db2eb91cac50197b72b1b9d0dc28",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.rng.bin": "bd4c7f2253defcb009902cf38ce34a8d2edf4a979b5581185fad4196eb973269",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.dispatch.bin": "8029d5df878639fddc0e1311a885bc4db908f93f305dfd77ca49d4aa8df625bd",
+        "build/loop-commentary-paused-v3-20261027-selection-lookup-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_message_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-message-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-message-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_message_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.389
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3897 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.204,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_message_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-message-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "a90fddc6cf044dd0a2a1770f5637a3515bd57c8f471b364621c5160367f92d43",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.rng.bin": "fc9694c55d6e2032f4ece7f7e1e296efa12561234b1d6d49aeeac0552576b9b8",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.dispatch.bin": "5be3fe09510bc9db81ce242e6e278ef6a13eadd161196bf0e2c28ab9f26f0930",
+        "build/loop-commentary-paused-v3-20261027-selection-message-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_rank_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-rank-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_rank_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 7.102
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3875 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.195,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_rank_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-rank-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "ba254b211e9c88a6d674710ba730254178c6ea0981c052cc39370f764e438df2",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.rng.bin": "e4607df04f4c44f52b7de18faf49af4b6dbeae2ed1d7fbd9ee225dee949e9f42",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.dispatch.bin": "ebdd9193443fa5e009cdf66a2c380fe147120ae040570170e3185df63d05fd14",
+        "build/loop-commentary-paused-v3-20261027-selection-rank-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_return_calls5",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-return-calls5.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-return-calls5-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_return_calls5",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.931
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=4072 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=5 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.194,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_return_calls5",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-return-calls5.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "2eed4f29db97f6e2843130fc3393ecec01cb1913eff31cc70b9512d449857d5d",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.rng.bin": "678903e3766562f8ed98c517df3079074fbcc9fa01880efe80a144d9f1d9f977",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls5.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-return-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_return_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.928
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6000 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.205,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_return_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-return-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "0e5d9951164fed72776c5df9cefd312b83e6c6b197d87b0464a3586e0a15d96b",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.rng.bin": "1500a6ce91eed50ed432ea88a276c67b3e7a203d7dc0de26c9ad3e17857713bc",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.dispatch.bin": "38f6439974a41cd469a64f6ddd05e139c06af8eaa7508f96697978db08cb5219",
+        "build/loop-commentary-paused-v3-20261027-selection-return-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_selection_score_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-selection-score-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-selection-score-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_score_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.949
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3873 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.225,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_selection_score_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-selection-score-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "353cd87954ad3a827147a7a279aed0f5d86ece3e4afff683f57ff800b134f28e",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.rng.bin": "fb4922f8138ce76c3ea2e36bece0280c2c152af363520255dc89ffb2f72f81ba",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.dispatch.bin": "3694abb1c8aa75ddbab49aac1f5ef1aefb0e5c051a343e2ff34b7c02afe1b90e",
+        "build/loop-commentary-paused-v3-20261027-selection-score-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "86fa9f0d54ff7c2d90d59d4a41b8a4aacc72c6b10bea2f16a8f7bffcd1d2dc18"
+      }
+    }
+  ]
+}

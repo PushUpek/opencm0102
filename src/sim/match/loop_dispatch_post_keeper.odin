@@ -30,7 +30,10 @@ loop_dispatch_post_keeper :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
   bound:=n.sb_ftol(n.sb_sub(n.sb_int(3000),n.sb_mul(nearest,n.sb_int(1000),pc),pc))
   first,ok:=r.bounded(&s.model.random,table,bound,pc);if !ok{return {subject=p}}
   second,second_ok:=r.bounded(&s.model.random,table,transmute(i32)(read_u32(frame,0x30)+2000),pc);if !second_ok{return {subject=p}}
-  if second<first&&i8(a[0x8EA9])!= -1&&frame[0x2BC]!=4{return {ok=true,subject=p,boundary=0x006FA490}}
+  if second<first&&i8(a[0x8EA9])!= -1&&frame[0x2BC]!=4{
+   if s.loop_checkpoint==0x006FA490&&!s.loop_checkpoint_selection{return {ok=true,subject=p,boundary=0x006FA490}}
+   return loop_selection_target(s,table,p,a[0x8EA9],0)
+  }
  }
  return {ok=true,subject=p}
 }

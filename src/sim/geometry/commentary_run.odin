@@ -31,8 +31,10 @@ commentary_run_inner :: proc(i:^Commentary_Run_Input,o:^Commentary_Run_Result,m:
   }
   if f.value<0{message.code= -f.value}
  }
+ // 006D7067 receives the incoming record, not the negative filter return.
+ // Its returned code replaces EBP even when the weather helper leaves that record unchanged.
  if i.queue.fixture_filter {
-  w,ok:=commentary_weather({code=message.code,weather=i.weather,pitch=i.pitch,random=o.random,precision=i.queue.precision},table);if !ok{return false};o.random=w.random;message.code=w.code;append(&o.draws,..w.draws.records[:w.draws.count])
+  w,ok:=commentary_weather({code=commentary_word(incoming[:],0),weather=i.weather,pitch=i.pitch,random=o.random,precision=i.queue.precision},table);if !ok{return false};o.random=w.random;message.code=w.code;append(&o.draws,..w.draws.records[:w.draws.count])
  }
  if message.code<0x1f40||message.code>=0x21e5{return false}
  code_index:=int(message.code)-0x1f40;stage_input:=i.queue;stage_input.queue=o.queue;stage_input.code=message.code;stage_input.player=message.player;stage_input.side=message.side;stage_input.other=message.other;stage_input.other_side=message.other_side;stage_input.extra=message.extra;stage_input.definition=i.dictionary.definitions[code_index];stage_input.kinds=kinds^;stage_input.random=o.random

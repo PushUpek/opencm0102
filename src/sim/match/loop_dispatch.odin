@@ -8,6 +8,12 @@ loop_dispatch :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  put_u32(frame,0x18,transmute(u32)distance)
  frame[0x88]=255
  state:=a[0x8EB2]
+ if state==2&&read_u32(a,0xFF320)>=3{return loop_dispatch_throwin_choice(s,table,p)}
+ if state==6&&read_u32(a,0xFF324)>=95&&s.loop_checkpoint!=0x00710AAF{
+  if x>=2&&x<=6&&f64(distance)<3.1{return {ok=true,subject=p,boundary=0x00710E14}}
+  return loop_dispatch_throwin_choice(s,table,p,55,true)
+ }
+ if state==7&&read_u32(a,0xFF324)>=50{return loop_dispatch_throwin_choice(s,table,p,55)}
  if state>=2&&state<=7{return {ok=true,subject=p,boundary=0x00710AAF}}
  if state==8 {a[0x8EB2]=0}
  distances:[108]f32;for bits,j in g.DISTANCE_BITS {distances[j]=transmute(f32)bits}
@@ -68,7 +74,7 @@ loop_dispatch_pressure :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_O
 
 
 Loop_Choice_Source :: struct{present,class_present:bool,class_id:i32,source_trait:i8,relations:g.Choice_Relations}
-Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool}
+Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32}
 loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  a:=s.fixture.arena[:];config:=s.loop_choice_context.model
  subject:=(p-PLAYERS)/STRIDE;if subject<0||subject>=40{return {subject=p}}
@@ -133,7 +139,7 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  if s.loop_checkpoint==0x00711B1A{return {ok=true,subject=p,boundary=0x00711B1A}}
  keeper:=loop_dispatch_keeper(s,table,p);if !keeper.ok||keeper.boundary!=0{return keeper}
  if s.loop_checkpoint==0x00711D32{return {ok=true,subject=p,boundary=0x00711D32}}
- post:=loop_dispatch_post_keeper(s,table,p);if !post.ok||post.boundary!=0{return post}
+ post:=loop_dispatch_post_keeper(s,table,p);if !post.ok||post.boundary!=0||post.terminal{return post}
  if s.loop_checkpoint==0x00711F38{return {ok=true,subject=p,boundary=0x00711F38}}
  lane:=loop_dispatch_lane(s,table,p);if !lane.ok||lane.boundary!=0{return lane}
  if s.loop_checkpoint==0x0071217D{return {ok=true,subject=p,boundary=0x0071217D}}
@@ -146,9 +152,9 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  score:=loop_dispatch_random_score(s,table,p);if !score.ok||score.boundary!=0{return score}
  if s.loop_checkpoint==0x007126EE{return {ok=true,subject=p,boundary=0x007126EE}}
  score_gate:=loop_dispatch_score_gate(s,table,p);if !score_gate.ok||score_gate.boundary!=0{return score_gate}
- if s.loop_checkpoint==0x0071294B{return {ok=true,subject=p,boundary=0x0071294B}}
- score_flags:=loop_dispatch_score_flags(s,table,p);if !score_flags.ok||score_flags.boundary!=0{return score_flags}
- if s.loop_checkpoint==0x00712C91{return {ok=true,subject=p,boundary=0x00712C91}}
+ if !s.loop_score_zero&&s.loop_checkpoint==0x0071294B{return {ok=true,subject=p,boundary=0x0071294B}}
+ if !s.loop_score_zero {score_flags:=loop_dispatch_score_flags(s,table,p);if !score_flags.ok||score_flags.boundary!=0{return score_flags}}
+ if s.loop_checkpoint==0x00712C91&&(read_u32(a,0xFF324)==0||s.loop_score_zero){return {ok=true,subject=p,boundary=0x00712C91}}
  direction:=loop_dispatch_direction(s,table,p);if !direction.ok||direction.boundary!=0{return direction}
  if s.loop_checkpoint==0x00712D28{return {ok=true,subject=p,boundary=0x00712D28}}
  final_margin:=loop_dispatch_final_margin(s,p);if !final_margin.ok||final_margin.boundary!=0{return final_margin}
@@ -159,7 +165,8 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  if s.loop_checkpoint==0x00713333{return {ok=true,subject=p,boundary=0x00713333}}
  pick:=loop_dispatch_pick(s,table,p);if !pick.ok||pick.boundary!=0{return pick}
  if s.loop_checkpoint==0x0071345C{return {ok=true,subject=p,boundary=0x0071345C}}
- route:=loop_dispatch_action_route(s,p)
+ route:=loop_dispatch_action_route(s,table,p)
+ if route.terminal{return route}
  if route.boundary==0x0071353C&&s.loop_checkpoint!=0x0071353C{return loop_dispatch_direct(s,table,p)}
  if !route.ok||route.boundary!=0{return route}
  if s.loop_checkpoint==0x007137B1{return {ok=true,subject=p,boundary=0x007137B1}}

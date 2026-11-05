@@ -1,0 +1,423 @@
+{
+  "kind": "Private continuation of explicit composite; not new live acceptance",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-entry-calls55",
+      "boundary": "0070EC80",
+      "rng": 11488,
+      "completed": 14,
+      "attempted": 15,
+      "requested": 55,
+      "diagnostics": {
+        "0x1240": 536892360,
+        "0x1244": 0,
+        "0x1248": 7420370
+      },
+      "guards": 49,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "524162667328f3ea2ccb6cb715f1239c2a7d7dfbb0eea66e2696389cf324a1cf",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "5611a92906a7c3230f8d7fb5ab7da6213913b8f2dcdc7874eb702bc21abe9a02"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-random-calls55",
+      "boundary": "0070ED5F",
+      "rng": 11491,
+      "completed": 14,
+      "attempted": 15,
+      "requested": 55,
+      "diagnostics": {
+        "0x1240": 536892360,
+        "0x1244": 0,
+        "0x1248": 7420370,
+        "0x124c": 53,
+        "0x1250": 313
+      },
+      "guards": 52,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "351b3833eb5371fc13c11e17c44c9b50b417ada27a2d4c202403821554581115",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "5f6c6f755a64057c8fc0530ae94a0360d0b06fe8e1af003cdce1434f0abc3fb4"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-target-calls55",
+      "boundary": "0070ED8C",
+      "rng": 11503,
+      "completed": 14,
+      "attempted": 15,
+      "requested": 55,
+      "diagnostics": {
+        "0x1240": 536892360,
+        "0x1244": 0,
+        "0x1248": 7420370,
+        "0x124c": 53,
+        "0x1250": 313,
+        "0x1254": 0,
+        "0x1258": 0,
+        "0x125c": 0,
+        "0x1260": 0,
+        "0x1264": 0,
+        "0x1268": 0
+      },
+      "guards": 58,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "9cdb568d087c286062fd459a277e0014d9d1520410d2d642345fe0fab80ae776",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "90c3f8821419cf6593def47e9b87d68baae7b805d172fe6ac17b7f4bfb71b027"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-post-calls55",
+      "boundary": "0071024E",
+      "rng": 11509,
+      "completed": 14,
+      "attempted": 15,
+      "requested": 55,
+      "diagnostics": {
+        "0xe00": 8000,
+        "0xe04": 536870912,
+        "0xe08": 7,
+        "0xe0c": 0,
+        "0xe10": 255,
+        "0xe14": 255,
+        "0xe18": 0,
+        "0xe1c": 1
+      },
+      "guards": 55,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "b2c45e46cee029ae54fde8dd3b7e4b6b65969f9b78e627cbafe97bd6110afc67",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "c10a3e25eb51bf68802742784bd6299b2ec091c350803e1e14782f89c7461dfe"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-complete-calls55",
+      "boundary": "0070ED8C",
+      "rng": 12156,
+      "completed": 15,
+      "attempted": 16,
+      "requested": 55,
+      "diagnostics": {
+        "0x1240": 536892360,
+        "0x1244": 0,
+        "0x1248": 7420370,
+        "0x124c": 109,
+        "0x1250": 313,
+        "0x1254": 536900388,
+        "0x1258": 30,
+        "0x125c": 33,
+        "0x1260": 0,
+        "0x1264": 2,
+        "0x1268": 2
+      },
+      "guards": 58,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "e91bac8eab7b84f03f53995cf146640644de7d605e547b7a871d713381f66161",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "473f764b2b44deda42d07a333e2dee6992f219db8b622ed9e7df30870e85fbc7"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-risk-calls55",
+      "boundary": "0070EDA6",
+      "rng": 12162,
+      "completed": 15,
+      "attempted": 16,
+      "requested": 55,
+      "diagnostics": {
+        "0x1240": 536892360,
+        "0x1244": 0,
+        "0x1248": 7420370,
+        "0x124c": 109,
+        "0x1250": 313,
+        "0x1254": 536900388,
+        "0x1258": 30,
+        "0x125c": 33,
+        "0x1260": 0,
+        "0x1264": 2,
+        "0x1268": 2
+      },
+      "guards": 59,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "corpus_sha256": "afd1c9f49bf01fbced1d19a704c488ee594af7e977fa08d7649cf468555a8370",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "c6de955889bd3ad975b734c6b001739c61872c823d937746a59ea8724a2cece0"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-resume-calls55",
+      "boundary": "00712EAF",
+      "rng": 13561,
+      "completed": 17,
+      "attempted": 18,
+      "requested": 55,
+      "diagnostics": {
+        "0x14": 1678,
+        "0x18": 1084227584,
+        "0x44": 4294964296,
+        "0x70": 0,
+        "0x54": 0,
+        "0x88": 28,
+        "0x5f": 0,
+        "0x37": 1,
+        "0x78": 0,
+        "0x7a": 0,
+        "0x7e": 0,
+        "0x82": 0,
+        "0x2b4": 0,
+        "0x74": 7,
+        "0x36": 7,
+        "0x90": 0,
+        "0x53": 2,
+        "0x68": 0,
+        "0x60": 1068792545,
+        "0x2f": 1,
+        "0x4a": 0,
+        "0x4b": 0,
+        "0x6f": 0,
+        "0x6d": 0,
+        "0x6e": 0,
+        "0x49": 0,
+        "0x27": 2,
+        "0x8c": 60,
+        "0x94": 6,
+        "0x98": 10,
+        "0x28": 1400,
+        "0x30": 8077,
+        "0x58": 536893252,
+        "0x10": 4294960564,
+        "0x1f": 7,
+        "0x35": 8,
+        "0x43": 1,
+        "0xff0": 1,
+        "0x1000": 2055,
+        "0x1004": 0,
+        "0x1008": 1073909760,
+        "0x100c": 1089470464,
+        "0xaa": 0
+      },
+      "guards": 96,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "corpus_sha256": "2375397b3168a344da089ce729c6b6e641946e6bf6ae63b77d209bc221f72f26",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "9e81d88c5858df9ef864b342bc3e2406d7e05e8dc39dfbc8f806b452f068f362"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-strong-calls55",
+      "boundary": "00712EFE",
+      "rng": 13562,
+      "completed": 17,
+      "attempted": 18,
+      "requested": 55,
+      "diagnostics": {
+        "0x14": 4364,
+        "0x18": 1084227584,
+        "0x44": 4294964296,
+        "0x70": 0,
+        "0x54": 0,
+        "0x88": 28,
+        "0x5f": 0,
+        "0x37": 1,
+        "0x78": 0,
+        "0x7a": 0,
+        "0x7e": 0,
+        "0x82": 0,
+        "0x2b4": 0,
+        "0x74": 7,
+        "0x36": 7,
+        "0x90": 0,
+        "0x53": 2,
+        "0x68": 0,
+        "0x60": 1068792545,
+        "0x2f": 1,
+        "0x4a": 0,
+        "0x4b": 0,
+        "0x6f": 0,
+        "0x6d": 0,
+        "0x6e": 0,
+        "0x49": 0,
+        "0x27": 2,
+        "0x8c": 60,
+        "0x94": 6,
+        "0x98": 10,
+        "0x28": 1400,
+        "0x30": 8077,
+        "0x58": 536893252,
+        "0x10": 4294960564,
+        "0x1f": 7,
+        "0x35": 8,
+        "0x43": 1,
+        "0xff0": 1,
+        "0x1000": 2055,
+        "0x1004": 0,
+        "0x1008": 1073909760,
+        "0x100c": 1089470464,
+        "0xaa": 0
+      },
+      "guards": 97,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "corpus_sha256": "2ec5ab093f2016bffaccd8f00c570fca730ec9272c75330143caabefad4544d0",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "6849332c075f5048a531bc34827dc231f7fb89c10f1f4acad6e69b21d5357366"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-dribble-strong-complete-calls55",
+      "boundary": "006F979B",
+      "rng": 13659,
+      "completed": 17,
+      "attempted": 18,
+      "requested": 55,
+      "diagnostics": {
+        "0xe64": 536893252,
+        "0xed0": 0,
+        "0xe94": 4,
+        "0x1224": 0
+      },
+      "guards": 53,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "corpus_sha256": "9994a072529cb5a93aabd498f10c9051e139220da332ddb6499658e2a19557eb",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "c1bba80c751b88edbe06cbe70acdb2cc0b140a6cfdbd348a937ee32fb43f74fa"
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "no_new_inputs_or_live_reads": true,
+  "regression": {
+    "passed": 234,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1782,
+    "replay_files_identical": 883,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1273,
+    "labels": 161,
+    "checks": 377
+  },
+  "shared_module_regression": {
+    "report": "research/experiments/action-post-direction-result.json",
+    "report_sha256": "a6f71933343ad81aa95111c2f095fefa567d931da9135ce33670a61b12b24001",
+    "cases": 24576,
+    "mutations_rejected": 469
+  },
+  "next_boundary": "006F979B NULL reception phase4 frame40=0",
+  "limitations": [
+    "Seventeen complete private root invocations; eighteenth partial. Points3-4 and G2/G3 remain open.",
+    "The actual contested route uses RNG5 nonzero and bypasses006CFC60. New loop adapter explicitly stops before that alternative helper, rather than supplying its uninitialized output frame28.",
+    "Stronger-skill power domain only precision53 and integer f32 field95 in0..32.",
+    "Changed second participant aux2D is listed as inactive when it has no observable consequence on this no-event path, never counted as detected.",
+    "No simultaneous new live capture."
+  ]
+}

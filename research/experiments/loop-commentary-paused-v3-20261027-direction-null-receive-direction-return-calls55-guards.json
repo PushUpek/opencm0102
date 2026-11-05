@@ -1,0 +1,47 @@
+{
+  "label": "loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55",
+  "baseline": "ordered_rng=6100 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+  "mutations_detected": [
+    {
+      "kind": "expected-arena",
+      "exit": 3
+    },
+    {
+      "kind": "final-rng",
+      "exit": 3
+    },
+    {
+      "kind": "continuous-budget",
+      "exit": 3
+    },
+    {
+      "kind": "direction-context-presence",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-state",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-bound",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-missing",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-bound",
+      "exit": 3
+    }
+  ],
+  "recursive_rng_index": 695,
+  "inputs_sha256": {
+    "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.corpus.bin": "d3ad32bf827d3b7a4f51409450d46c57740c705aa384efa96d5e654f6e369bb4",
+    "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.rng.bin": "ff1800c3abd9285cbeaea466875d8414c3ed9e47655dc168996941a81bab8323",
+    "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+    "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+  },
+  "checker_sha256": "3a8d604a372553fe2c8c8270eeab78d5675638d471e7d04225a52775e962549e",
+  "script_sha256": "59c2fdf3a623447c54db48c3fd94ebd3ec56978876adf2542153e34a1d4a8b70"
+}

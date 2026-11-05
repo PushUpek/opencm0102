@@ -1,0 +1,229 @@
+{
+  "kind": "Private continuation of explicit composite; not new live acceptance",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-carrier-factor-calls55",
+      "boundary": "006C8B3C",
+      "rng": 5142,
+      "completed": 6,
+      "attempted": 7,
+      "requested": 55,
+      "diagnostics": {
+        "0x1160": 536891914,
+        "0x1164": 536901726,
+        "0x1168": 1040556023,
+        "0x116c": 1095983064,
+        "0x1170": 15,
+        "0x1174": 1
+      },
+      "guards": 41,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "b2350054b615f12fed38c2081b08d4dfbfc891d6667f27fd16c858e52227d8e8",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "204e2eb5ba3367cb855b1e549350ae6268ba4a6ffc9d449221453af98c943337"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-carrier-gate-calls55",
+      "boundary": "006C8DD2",
+      "rng": 5143,
+      "completed": 6,
+      "attempted": 7,
+      "requested": 55,
+      "diagnostics": {
+        "0x1160": 536891914,
+        "0x1164": 536901726,
+        "0x1168": 1040556023,
+        "0x116c": 1095983064,
+        "0x1170": 15,
+        "0x1174": 1,
+        "0x1178": 1087979600,
+        "0x117c": 0,
+        "0x1180": 15
+      },
+      "guards": 45,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "6eb06a54444d9ae8b885967c459a607676121dfb83f2c28835522cbbe5985bb8",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "ce2a762c28f4e303987dd88c7bdcb19f230d75339441ff0f3d9b1053bf454796"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-carrier-return-calls55",
+      "boundary": "006F0E5D",
+      "rng": 5146,
+      "completed": 6,
+      "attempted": 7,
+      "requested": 55,
+      "diagnostics": {
+        "0xe20": 536891914,
+        "0xe24": 11,
+        "0xe28": 15,
+        "0xd00": 0,
+        "0xd0c": 0
+      },
+      "guards": 41,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "10bdd0621255487dfe19f346e6c0893ac9253a72c7cb226aee6a41800ce9cc81",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "b7e92f95538bdec648c5d2478095117aabedb66b1e6cf6ba73c14ca5951efdb7"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-carrier-complete-calls55",
+      "boundary": "006F79CF",
+      "rng": 6618,
+      "completed": 8,
+      "attempted": 9,
+      "requested": 55,
+      "diagnostics": {
+        "0xed0": 536899496,
+        "0xed4": 124,
+        "0xed8": 21,
+        "0xedc": 0,
+        "0xee0": 1,
+        "0xee4": 2,
+        "0xe64": 536893252,
+        "0xe74": 0
+      },
+      "guards": 45,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "1de82c2321eeb528b15100ed76f537aab322a79a00a0df620ab08a877d9a8cb3",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "a9f0dcd2c08850b20c42d06cc24ee08122ab09eb38e4b71fcb4c25c579fc57b2"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55",
+      "boundary": "006F7AAD",
+      "rng": 6619,
+      "completed": 8,
+      "attempted": 9,
+      "requested": 55,
+      "diagnostics": {
+        "0xed0": 536899496,
+        "0xed4": 124,
+        "0xed8": 21,
+        "0xedc": 0,
+        "0xee0": 1,
+        "0xee4": 2,
+        "0xe64": 536893252,
+        "0xe74": 0
+      },
+      "guards": 46,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "109d062b9203abf9e6f21bcb5f5a8c0415230231883e3c7e226d6b0385fd364c",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "559facbdf1148c41c39bdf85340c91cc8087137db1f43d4b1d6ff7ca2485384d"
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "no_new_inputs_or_live_reads": true,
+  "sources_sha256": {
+    "src/sim/match/loop_carrier_selector.odin": "fb430d602ec8dcafffa6565cc76c96c330a161e1aa15ee5a78bdc63e1a6cf23f",
+    "src/sim/match/loop_receive_contest.odin": "8574dbc272ea320ce7c088c01b2ba1548bfcf858356ba59f0902f1456b357310",
+    "tools/check_loop_prefix/main.odin": "a6fb26becf0604cbcef73effc38e3477222b21c28dbb08e892221e98594b00fa",
+    "tools/runtime_probe/replay_loop_graph.py": "28fae029d832cef98296eb9a0b0be938873337923fef5d3753379943dc0305f3",
+    "tools/penalty_oracle/loop_prefix.c": "6fea31601eeff083a3b610e66439db7e3ad822eb7e499a76e278c31174b9f060",
+    "tools/penalty_oracle/run_loop_prefix.py": "7bdc64ec3f33588c4010d51d55e42b7a0b997ed05ef72f5cb9f44fc37398cd59",
+    "tools/runtime_probe/check_loop_continuation_guards.py": "433520d3d8ed1b62850a084ebdd7d306d9e5cdc210574241941c62f35ac021be"
+  },
+  "regression": {
+    "passed": 215,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1630,
+    "replay_files_identical": 807,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1121,
+    "labels": 142,
+    "checks": 358
+  },
+  "limitations": [
+    "Eight complete private root invocations; ninth partial. Points3-4 and G2/G3 remain open.",
+    "Later command15 selector: both actual candidates rejected, NULL result independently measured. Accepted candidate remains boundary006C8DE5.",
+    "Reached first goal-box direction gate continues without2168 message. Other message path remains boundary006F7A25.",
+    "Next stop006F7AAD is before the second006CFC60 direction call, with participants reversed.",
+    "No simultaneous new live capture."
+  ]
+}

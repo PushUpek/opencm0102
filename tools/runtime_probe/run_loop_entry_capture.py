@@ -21,21 +21,33 @@ def main():
     parser.add_argument('--recovery', action='store_true', help='Capture recovery dependencies at the held root entry')
     parser.add_argument('--choice',action='store_true',help='Capture complete read-only choice graph at the same held root')
     parser.add_argument('--commentary',action='store_true',help='Capture raw commentary queue and definitions at the same held root')
+    parser.add_argument('--direction-context',action='store_true')
+    parser.add_argument('--restart-context',action='store_true')
+    parser.add_argument('--restart-calendar',action='store_true')
+    parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
+    parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
+    parser.add_argument('--series-start-clock', type=int, choices=range(1101), metavar='0..1100',
+                        help='Hold the first ordinary root at or after this match clock')
     args = parser.parse_args()
+    assert args.series_units is None or args.until=='offball'
+    assert args.series_start_clock is None or args.series_units
+    assert not args.event_registry or args.series_units
+    assert not args.restart_calendar or args.restart_context
     assert not args.commentary or args.choice
     assert not args.choice or args.recovery
     assert not args.recovery or args.until == 'offball'
     assert args.label.replace('-', '').isalnum()
     exe = ROOT/'build/trace-loop-entry.exe'
     sources = ['tools/runtime_probe/trace_loop_entry.c', 'tools/runtime_probe/trace_match.c',
-               'tools/runtime_probe/main.c', 'tools/runtime_probe/run_loop_entry_capture.py','tools/runtime_probe/capture_choice_input.py','tools/runtime_probe/capture_commentary_input.py','tools/runtime_probe/capture_loop_input.py']
+               'tools/runtime_probe/main.c', 'tools/runtime_probe/run_loop_entry_capture.py','tools/runtime_probe/capture_choice_input.py','tools/runtime_probe/capture_commentary_input.py','tools/runtime_probe/capture_loop_input.py','tools/runtime_probe/capture_direction_context.py','tools/runtime_probe/capture_restart_context.py']
     run([CC, '-O0', '-Wall', '-Wextra', '-Werror', '-Wno-misleading-indentation',
          '-Wl,--image-base,0x10000000', '-Wl,--disable-dynamicbase', '-Wl,--no-insert-timestamp',
          sources[0], '-lpsapi', '-o', str(exe)])
     hashes = {p:digest(ROOT/p) for p in sources}
     wine = [WINE, '--bottle', 'cm-analysis', '--no-update', '--no-gui']
     win = lambda p:'Z:'+str(p).replace('/', '\\')
-    test_path = ROOT/'research/experiments/loop-entry-tracer-self-test.json'
+    test_path = (ROOT/'build/loop-entry-series-tracer-self-test.json' if args.series_units
+                 else ROOT/'research/experiments/loop-entry-tracer-self-test.json')
     if args.self_test:
         trace = ROOT/'build/loop-entry-engine-self-test.jsonl'
         run(wine+[str(exe), '--self-test', win(trace)])
@@ -55,8 +67,12 @@ def main():
     trace, arm = prefix.with_suffix('.jsonl'), prefix.with_suffix('.arm')
     assert not trace.exists() and not arm.exists()
     endpoint = dict(list=0x5b57c0,candidate=0x6bc030,offball=0x7103e0)[args.until]
-    prefix.with_suffix('.identity.json').write_text(json.dumps(dict(probe=probe, endpoint=endpoint, target_sha256=TARGET, sources_sha256=hashes),indent=2)+'\n')
-    process = subprocess.Popen(wine+[str(exe), '--attach', str(probe['pid']), str(probe['threads'][0]['tid']), win(arm), win(trace), 'confirmed-isolated-copy']+([] if args.until=='list' else [hex(endpoint)]))
+    identity=dict(probe=probe, endpoint=0 if args.series_units else endpoint, target_sha256=TARGET, sources_sha256=hashes)
+    prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
+    options=[] if args.until=='list' else [hex(endpoint)]
+    if args.series_units:options+=['--series',str(args.series_units)]
+    if args.series_start_clock is not None:options.append(str(args.series_start_clock))
+    process = subprocess.Popen(wine+[str(exe), '--attach', str(probe['pid']), str(probe['threads'][0]['tid']), win(arm), win(trace), 'confirmed-isolated-copy']+options)
     print(f'Attached unarmed; arm only after GUI match verification: {arm}',flush=True)
     reader = Reader(wine, probe['pid'])
     def release_on_error():
@@ -79,8 +95,10 @@ def main():
         return json.loads(ready.read_text())
 
     entry = wait('entry')
-    from capture_loop_input import collect_loop_input
+    from capture_loop_input import capture_event_registry, collect_loop_input
     bundle=collect_loop_input(reader,entry,args,wine,probe,prefix)
+    if args.event_registry:
+        bundle['event_registry']=capture_event_registry(reader)
     base=entry['match'];rows=bundle['records'];readonly=bundle['readonly_records']
     prefix.with_suffix('.input.json').write_text(json.dumps(bundle,separators=(',',':'))+'\n')
     Path(str(trace)+'.entry.ack').touch()
@@ -88,16 +106,58 @@ def main():
     after = reader.read([(r['label'],r['address'],r['size']) for r in rows])
     assert reader.read([(r['label'],r['address'],r['size']) for r in after]) == after
     readonly_after=reader.read([(r['label'],r['address'],r['size']) for r in readonly]) if readonly else []
-    assert [{k:v for k,v in r.items() if k!='module'} for r in readonly] == readonly_after, 'read-only choice input changed during root prefix'
-    prefix.with_suffix('.output.json').write_text(json.dumps(dict(entry=exit_row,records=after),separators=(',',':'))+'\n')
+    changes = [new for old, new in zip(readonly, readonly_after) if old['hex'] != new['hex']]
+    if not args.series_units:
+        assert not changes, 'read-only choice input changed during root prefix'
+    output = dict(entry=exit_row,records=after)
+    if changes:
+        output['readonly_changes'] = changes
+        print(f'{len(changes)} presumed read-only records changed; raw exit data retained', flush=True)
+    if args.event_registry:
+        output['event_registry']=capture_event_registry(reader)
+    prefix.with_suffix('.output.json').write_text(json.dumps(output,separators=(',',':'))+'\n')
     Path(str(trace)+'.exit.ack').touch()
     assert process.wait(timeout=30) == 0
-    restored = reader.read([('root',0x6b98c0,1),('link',endpoint,1),('rng',0x90cfc0,1)])
-    assert [r['hex'] for r in restored] == ['81','0f' if args.until=='list' else '83','51']
+    fixed_sites=[('root',0x6b98c0,1),('return' if args.series_units else 'link',0x6b573b if args.series_units else endpoint,1),('rng',0x90cfc0,1)]
+    expected=['81','3c' if args.series_units else '0f' if args.until=='list' else '83','51']
+    if args.series_units:fixed_sites.append(('action',0x6fad40,1));expected.append('81')
+    restored = reader.read(fixed_sites)
+    assert [r['hex'] for r in restored] == expected
     table_rows = reader.read([(f'table-{o}',0xaa2454+o,min(4096,204000-o)) for o in range(0,204000,4096)])
     prefix.with_suffix('.table.bin').write_bytes(b''.join(bytes.fromhex(r['hex']) for r in table_rows))
     prefix.with_suffix('.cleanup.json').write_text(json.dumps(dict(restored=restored, probe=json.loads(run(wine+[str(ROOT/'build/runtime_probe.exe')]))),indent=2)+'\n')
-    print('entry/exit captured with repeated physical reads; restored=3/3',flush=True)
+    if args.series_units:
+        events=[json.loads(line) for line in trace.read_text().splitlines()]
+        entries=[e for e in events if e['event']=='root_entry']
+        returns=[e for e in events if e['event']=='root_return']
+        assert [r['root'] for r in entries]==[r['root'] for r in returns]==list(range(len(returns)))
+        actions={e['serial']:e for e in events if e['event']=='action_entry'}
+        outcomes={e['serial']:e for e in events if e['event']=='action_return'}
+        assert all(actions[serial]['command']==11 and actions[serial]['actor']==row['actor']
+                   for serial,row in outcomes.items())
+        links=[]
+        following=None
+        for event in reversed(events):
+            if event['event']=='action_entry':
+                following=event
+            elif event['event']=='action_return' and following is not None:
+                links.append(dict(entry=actions[event['serial']],outcome=event,next_action=following))
+        links.reverse()
+        outside=sum(e['event']=='outside_rng' for e in events)
+        identity.update(loop_attempts=len(entries),completed_invocations=len(returns),requested_invocations=args.series_units,
+                        source_kind='single attached live match',outside_rng=outside)
+        prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
+        report=dict(requested=args.series_units,returns=len(returns),ordinary_returns=sum(e['value']==1 for e in returns),
+                    continuous_rng_between_roots=all(a['state']==b['state'] for a,b in zip(returns,entries[1:])),
+                    rng=sum(e['event']=='rng' for e in events),outside_rng=outside,
+                    clock=[entries[0]['clock'],returns[-1]['clock']],periods=sorted({e['period'] for e in entries+returns}),
+                    action11_entries=sum(e['command']==11 for e in actions.values()),action11_returns=len(outcomes),
+                    action11_with_next=links,restored=len(restored),trace_sha256=digest(trace))
+        if changes:
+            report['readonly_changes'] = [row['label'] for row in changes]
+        prefix.with_suffix('.series.json').write_text(json.dumps(report,indent=2)+'\n')
+        print({k:v for k,v in report.items() if k!='action11_with_next'},flush=True)
+    print(f'entry/exit captured with repeated physical reads; restored={len(restored)}/{len(restored)}',flush=True)
 
 
 if __name__ == '__main__':

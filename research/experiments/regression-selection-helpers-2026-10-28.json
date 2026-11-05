@@ -1,0 +1,107 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T09:43:06.685505+00:00",
+  "profile": "core",
+  "only": [
+    "commentary_sequence",
+    "match_player_lookup"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "8b9b2df8fe387ec3898be4820dae95fd50cc27226912d9479bf76d89787e7c46",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac",
+  "summary": {
+    "pass": 2,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "commentary_sequence",
+      "checker": "tools/check_commentary_sequence",
+      "corpus": "build/commentary-sequence-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=1536 .*mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/commentary-sequence-retry-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_commentary_sequence",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_sequence",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.731
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=1536 calls=1578 rollbacks=3 replays=359 actor_boundaries=0 RNG=42668 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.268,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_sequence",
+        "/Users/pushupek/Side Projects/cm-01-02/build/commentary-sequence-retry-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "c0dedd6dc16a62a65dd2940f39be391d5f70c13fda1b0d497047a31a907421fd",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_commentary_sequence/main.odin": "3dc069f23cad14f8d8b1385ab436cb4aa23288e360551ffc9adb43f62de91bac"
+      }
+    },
+    {
+      "id": "match_player_lookup",
+      "checker": "tools/check_player_lookup",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=20\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_player_lookup",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_player_lookup",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.439
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=20 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.163,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_player_lookup"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_player_lookup/main.odin": "47e4751809b07edfd568f65a66d86329c3c2dedcd794d55d4f54837fb844d1ce"
+      }
+    }
+  ]
+}

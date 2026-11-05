@@ -1,0 +1,76 @@
+{
+  "label": "loop-restart-live-20261028c",
+  "kind": "real held root entry; actual original prefix only",
+  "entry": {
+    "match": 51363088,
+    "cw": 639,
+    "state": [
+      1070311176,
+      11208056,
+      16331
+    ],
+    "return": 7034683,
+    "argument": 1
+  },
+  "endpoint": 7406560,
+  "ordered_rng": 394,
+  "raw_mutable_regions": 291,
+  "readonly_regions": 3122,
+  "restart_regions": 95,
+  "deferred_scope_after_held_entry": true,
+  "tracer_finished": {
+    "event": "finished",
+    "error": 0,
+    "draws": 394
+  },
+  "restored": [
+    {
+      "address": 7051456,
+      "size": 1,
+      "hex": "81",
+      "label": "root"
+    },
+    {
+      "address": 7406560,
+      "size": 1,
+      "hex": "83",
+      "label": "link"
+    },
+    {
+      "address": 9490368,
+      "size": 1,
+      "hex": "51",
+      "label": "rng"
+    }
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/trace_loop_entry.c": "af05d7da0edfdb4d6623c475b3832604f0325ec074a8e46ce74120a0e44a9701",
+    "tools/runtime_probe/trace_match.c": "8c6ff37111f74915f3f7b40ce34ff8c87761363d9936d98f4308fd4cd6159d6e",
+    "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+    "tools/runtime_probe/run_loop_entry_capture.py": "48f156a549a68f2eb73366b24710550d8edf63a08d1333d9f33f8eca92f3413a",
+    "tools/runtime_probe/capture_choice_input.py": "bf77facad34461abbc5a78fd6375e6a087e024f7b67cb262fdd36557b909c097",
+    "tools/runtime_probe/capture_commentary_input.py": "3c46c8af5300e3d148cc1fe20fcb43e3c41959dc7cd13f0f172d1839b3f08fae",
+    "tools/runtime_probe/capture_loop_input.py": "064dd369861fbc017cc44661827f62efa83bfabea8e5178a3810595efe7e7762",
+    "tools/runtime_probe/capture_direction_context.py": "649b6eaa6097fb04f8d8b063b400ac7d139fb7c44dee9f9ea98f34ad482f7790",
+    "tools/runtime_probe/capture_restart_context.py": "42f5b6f070d0e073491781be17900b5221dbe37daaddebf0e6e2061c4478f481"
+  },
+  "artifacts_sha256": {
+    "build/loop-restart-live-20261028c.input.json": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+    "build/loop-restart-live-20261028c.output.json": "99286b0bf684a24bb0fbdebfcced07ff86526e1ad5d46ecf71626be37b2370a1",
+    "build/loop-restart-live-20261028c.identity.json": "93eff3e4014a5feec006dc780421cc5562240890669556dd27a99604ea931dd3",
+    "build/loop-restart-live-20261028c.choice.json": "f7d0fb210ccaca8acf0413b75876cd965e42279c7129c2a635beebb27101435b",
+    "build/loop-restart-live-20261028c.cleanup.json": "d146ef71820a8805fbcafa85ce7655919445ebaf9caddfe506440357f4f1bc33",
+    "build/loop-restart-live-20261028c.jsonl": "b8ea05c17d7a85544426cf1aec14b8796f0acf491dd284acb98d52b28e7e6270",
+    "build/loop-restart-live-20261028c.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "limitations": [
+    "One measured prefix, no complete live root. Longer comparisons are private original execution from this input.",
+    "No G2/G3 acceptance."
+  ]
+}

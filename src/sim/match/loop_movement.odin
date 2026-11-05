@@ -66,7 +66,12 @@ loop_turn :: proc(s:^Match_State,table:[]i32,p:int,x,y:i8)->bool{
 loop_movement_complete :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];pc:=s.model.precision
  old_x,old_y:=i8(a[p+0x102]),i8(a[p+0x103]);x,y:=s.loop_move[0],s.loop_move[1]
+ // This caller publishes the carrier's ball position only after reactions.
+ // The shared grid adapter updates it eagerly, so retain the incoming ball
+ // across the inline grid move and let the existing carrier tail publish it.
+ incoming_ball_x,incoming_ball_y:=a[0x8EA7],a[0x8EA8];was_carrier:=read_u32(a,0xF582)==FIXTURE_BASE+u32(p)
  move:=grid_move(a,p,x,y);if !move.ok||move.fatal{return {subject=p}}
+ if was_carrier{a[0x8EA7]=incoming_ball_x;a[0x8EA8]=incoming_ball_y}
  side:=int(a[p+0x27]);if side>1{return {subject=p}}
  extreme_field:=side==0 ? 0xF596 : 0xF59A
  extreme_pointer:=read_u32(a,extreme_field)
@@ -110,14 +115,41 @@ loop_movement_complete :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   put_u32(a,p+0x4D,result)
  }
  pointer:=FIXTURE_BASE+u32(p);last:=read_u32(a,0xF57A)
+ if read_u32(a,0xF582)==pointer {
+  a[0x8EA7]=u8(x);a[0x8EA8]=u8(y)
+  if x<0||x>8{return loop_follow_ball(s,table,p,i8(side))}
+  if y<0||y>11{return {ok=true,subject=p,boundary=0x006CD490}}
+  // 006F41BA and the side-0 branch return before the facing adjustment.
+  return {ok=true,subject=p}
+ }
  if i8(a[0x8EA9])<5 && a[0x1C5]==0 && i8(a[0x8EAE])== -1 && a[0x8EA7]==u8(x) && a[0x8EA8]==u8(y) && last!=pointer && read_u32(a,0xF576)!=pointer {
   if last==0 {
    if !loop_turn(s,table,p,4,side==0 ? 11 : 0){return {subject=p}}
-   return {ok=true,subject=p,boundary=0x006D6F70}
+   special:=a[0x1CD]!=0&&x>=3&&x<=5&&((side==0&&y>=10)||(side==1&&y<=1))
+   s.loop_action_message={special?u32(0x2113):u32(0x1F46),FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
+   if s.loop_checkpoint==0x006D6F70{return {ok=true,subject=p,boundary=0x006D6F70}}
+   if s.loop_checkpoint==0x006F40D9{return {ok=true,subject=p,boundary=0x006F40D9}}
+   message:=loop_commentary_apply(s,table,p,s.loop_action_message)
+   if !message.ok||message.boundary!=0{return message}
+   a[0x8EA9]=0
+   if !set_carrier(a,p){return {subject=p}}
+   put_u16(a,p+0x35,read_u16(a,p+0x35)+4)
   }
-  other,ok:=loop_record(a,last,STRIDE);if !ok{return {subject=p}}
-  if int(other[0x27])!=side{return {ok=true,subject=p,boundary=0x006D6F70}}
+  if last!=0 {
+   other,ok:=loop_record(a,last,STRIDE);if !ok{return {subject=p}}
+   if int(other[0x27])!=side{
+    mode:=read_u32(a,0xFF324)
+    if mode<102{return {ok=true,subject=p,boundary=0x006D6F70}}
+    s.loop_action_message={0x1F60,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
+    if mode==102{return {ok=true,subject=p,boundary=0x006F402E}}
+    message:=loop_commentary_apply(s,table,p,s.loop_action_message)
+    if !message.ok||message.boundary!=0{return message}
+    if !set_carrier(a,p){return {subject=p}}
+    put_u16(a,p+0x35,read_u16(a,p+0x35)+28)
+   }
+  }
  }
+ if read_u32(a,0xF582)==pointer{return {ok=true,subject=p}}
  last_side:=-1
  if last!=0 {other,ok:=loop_record(a,last,STRIDE);if !ok{return {subject=p}};last_side=int(i8(other[0x27]))}
  match_side:=int(i8(a[0x8EAE]));ball_y:=int(i8(a[0x8EA8]));target_y:int
@@ -139,7 +171,7 @@ loop_movement_complete :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
 
 loop_run_direction :: proc(s:^Match_State,table:[]i32,p:int,x,y:i8,action:i16)->Loop_Off_Ball{
  checkpoint:=s.loop_checkpoint
- if s.loop_checkpoint_caller==0x006FB512{checkpoint=0}
+ if s.loop_checkpoint_caller==0x006FB512&&checkpoint==0x006CFFBE{checkpoint=0}
  if checkpoint==0x006F09F0 {return {ok=true,subject=p,boundary=checkpoint}}
  result:=loop_direction_prefix(s,table,p,x,y,action)
  if !result.ok{return result}
@@ -158,6 +190,7 @@ loop_run_direction :: proc(s:^Match_State,table:[]i32,p:int,x,y:i8,action:i16)->
   }
  }
  if result.boundary==0x006F0B11 && checkpoint!=0x006F0B11 {result=loop_movement_prefix(s,table,p,x,y)}
+ if result.boundary==0x006F0CCF && checkpoint!=0x006F0CCF {result=loop_carrier_score(s,table,p,action)}
  if result.boundary==0x006F3A67 && checkpoint!=0x006F3A67 {result=loop_movement_complete(s,table,p)}
  return result
 }

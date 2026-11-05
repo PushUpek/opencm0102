@@ -15,7 +15,15 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  turn:=g.Action_Carrier_Angle_Input{from={i8(a[p+0x102]),y},to={4,goal_y},info30=i8(info[0x30]),info3b=i8(info[0x3B]),angles=s.model.angles,random=s.model.random,precision=pc};copy(turn.player[:],a[q:q+STRIDE])
  turned,turn_ok:=g.action_carrier_angle(turn,table);if !turn_ok{return {subject=p}};copy(a[q:q+STRIDE],turned.player[:]);s.model.random=turned.random
  minute:=i16(read_u16(a,0x8ED0))/11
- if v[2]!=21{return {ok=true,subject=p,boundary=0x006F9320}}
+ if v[2]!=21{
+  if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006F9320}}
+  draw,ok:=r.bounded(&s.model.random,table,20,pc);if !ok{return {subject=p}}
+  if i8(minute)>i8(u8(draw)+65){return {ok=true,subject=p,boundary=0x006F9437}}
+  a[p+0x2B]+=u8(v[4]);s.loop_arrival_args[0]=0;s.loop_arrival_values[4]=0
+  put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
+  if i8(s.loop_arrival_values[5])==4{return {ok=true,subject=p,boundary=0x006F962D}}
+  return loop_receive_contest_reward(s,table,p,q)
+ }
  ratio_bits:=u32(0)
  if a[q+7]!=0 {ratio,ok:=n.sb_div(n.sb_int(i32(a[q+8])),n.sb_int(i32(a[q+7])),pc);if !ok{return {subject=p}};stored,valid:=n.action_risk_store(ratio);if !valid{return {subject=p}};ratio_bits=stored}
  s.loop_arrival_args[1]=ratio_bits&255
@@ -42,6 +50,36 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
    if value==0{return {ok=true,subject=p,boundary=0x007172D0}}
   }
  }
- if s.loop_checkpoint==0x006F9DAD{return {ok=true,subject=p,boundary=0x006F9DAD}}
+ if loop_receive_checkpoint(s,0x006F9DAD){return {ok=true,subject=p,boundary=0x006F9DAD}}
+ return {ok=true,subject=p}
+}
+
+// 006F94E6, successful contest in an ordinary ball phase.
+loop_receive_contest_reward :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:]
+ a[q+5]+=1
+ bonus:=u16(role_query(a,0,q)&6==0?400:200)
+ put_u16(a,q+0x35,read_u16(a,q+0x35)+bonus)
+ distance,ok:=g.pitch_distance(i8(a[q+0x102]),i8(a[q+0x103]),4,a[q+0x27]==0?i8(0):i8(11))
+ if !ok{return {subject=p}}
+ if distance>1 {
+  eligible,valid:=coarse_relation(a,q);if !valid{return {subject=p}}
+  if !eligible{return {ok=true,subject=p}}
+ }
+ sx,sy:=i8(a[p+0x102]),i8(a[p+0x103])
+ end:=a[p+0x27]==0?i8(11):i8(0)
+ if sy!=end||sx<3||sx>5 {
+  index:=203+(4-int(sx))*24+int(end)-int(sy)
+  if index<0||index>=407{return {subject=p}}
+  gate,valid:=g.angle_gate({corridor={match_side=a[0x8EAE],x=sx,y=sy,target_x=4,target_y=end},current_angle=i16(read_u16(a,p+0x19A)),target_angle=s.model.angles[index],mode=0,random=s.model.random,precision=s.model.precision},table)
+  if !valid{return {subject=p}}
+  s.model.random=gate.random
+  if !gate.accepted{return {ok=true,subject=p}}
+ }
+ put_u16(a,q+0x35,read_u16(a,q+0x35)+300)
+ a[q+6]+=1
+ draw,valid:=r.bounded(&s.model.random,table,i32(i8(a[q+0x17]))*30+70,s.model.precision)
+ if !valid{return {subject=p}}
+ if draw==0{return {ok=true,subject=p,boundary=0x006F960E}}
  return {ok=true,subject=p}
 }

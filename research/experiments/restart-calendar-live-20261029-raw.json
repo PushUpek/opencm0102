@@ -1,0 +1,153 @@
+{
+  "kind": "Later live read, not simultaneous with the 20261028c held root",
+  "probe": {
+    "pid": 204,
+    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+    "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
+    "command_line": "cm0102.exe -windowed -seed12345 -nonetwork",
+    "random": {
+      "crt": 639597132,
+      "bias": 9759,
+      "cursor_va": 11204936,
+      "last_va": 11354416
+    },
+    "threads": [
+      {
+        "tid": 208,
+        "eip": 5637803,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": [
+          {
+            "offset": 32,
+            "value": 5633801
+          },
+          {
+            "offset": 428,
+            "value": 6172755
+          },
+          {
+            "offset": 432,
+            "value": 6172755
+          },
+          {
+            "offset": 452,
+            "value": 6172863
+          },
+          {
+            "offset": 508,
+            "value": 5633534
+          },
+          {
+            "offset": 516,
+            "value": 9818718
+          },
+          {
+            "offset": 524,
+            "value": 7034329
+          },
+          {
+            "offset": 536,
+            "value": 8534320
+          },
+          {
+            "offset": 552,
+            "value": 6119873
+          },
+          {
+            "offset": 560,
+            "value": 8375321
+          },
+          {
+            "offset": 656,
+            "value": 9732948
+          },
+          {
+            "offset": 796,
+            "value": 9720624
+          },
+          {
+            "offset": 864,
+            "value": 5480979
+          },
+          {
+            "offset": 968,
+            "value": 8381705
+          },
+          {
+            "offset": 972,
+            "value": 4540672
+          },
+          {
+            "offset": 976,
+            "value": 4616688
+          },
+          {
+            "offset": 984,
+            "value": 8384911
+          },
+          {
+            "offset": 1020,
+            "value": 4540637
+          }
+        ]
+      },
+      {
+        "tid": 280,
+        "eip": 2079645824,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      }
+    ]
+  },
+  "source_label": "loop-restart-live-20261028c",
+  "stable_reread": true,
+  "source_rows_identical": {
+    "choice-calendar-root-0": true,
+    "choice-calendar-header-0": true,
+    "restart-staff-0x480acb8": true,
+    "restart-seed": true,
+    "restart-staff-limit": true
+  },
+  "flag": 0,
+  "records": [
+    {
+      "address": 11943064,
+      "size": 4,
+      "hex": "488bf202",
+      "label": "choice-calendar-root-0"
+    },
+    {
+      "address": 49449800,
+      "size": 8,
+      "hex": "24005c0310000000",
+      "label": "choice-calendar-header-0"
+    },
+    {
+      "address": 75541688,
+      "size": 110,
+      "hex": "143e0000a492c003f829200498502c040000ae070000000023008e1b340400000000000000000000002800b407010000001f006c07000000008715560405c200d107000000001f006c070000000000000000000000000b0903140c0e130d00010000000000000000007c04f60200",
+      "label": "restart-staff-0x480acb8"
+    },
+    {
+      "address": 14512416,
+      "size": 4,
+      "hex": "39300000",
+      "label": "restart-seed"
+    },
+    {
+      "address": 11412324,
+      "size": 4,
+      "hex": "153e0000",
+      "label": "restart-staff-limit"
+    },
+    {
+      "address": 57041446,
+      "size": 209,
+      "hex": "000000000000000004ec2200ffffffff00000000c200d10700000000433a5c00443a5c00593a5c005a3a5c00002800b407010000002800b40701000000a20000cffa55000000ffff00000000060000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "label": "restart-calendar-row-15"
+    }
+  ],
+  "limitation": "Potential composite input extension only. Does not prove this row had the same value at the old root entry."
+}

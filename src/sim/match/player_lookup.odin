@@ -118,6 +118,7 @@ player_lookup :: proc(
 	table: []f32,
 	input: Player_Lookup_Input,
 	rng: proc "contextless" (int) -> int,
+	source: ^Match_Random_Source = nil,
 ) -> Player_Lookup_Result {
 	res: Player_Lookup_Result
 	if len(match) < LOOKUP_MIN_LEN {return res}
@@ -167,7 +168,7 @@ player_lookup :: proc(
 
 	acc := i32(read_i16(match, LOOKUP_ACC))
 	if input.other_present {
-		if draw(rng, int(input.other_byte)+0x19) == 0 {
+		if draw(rng, int(input.other_byte)+0x19, source) == 0 {
 			res.ok = true
 			res.accumulator = i16(acc - 75)
 			put_u16(match, LOOKUP_ACC, transmute(u16)res.accumulator)
@@ -190,7 +191,7 @@ player_lookup :: proc(
 			}
 			dist, distance_ok := table_distance(table, i8(match[at+0x102]), i8(match[at+0x103]), 4, input.lane)
 			if !distance_ok {return res}
-			roll := draw(rng, 4) + 1
+			roll := draw(rng, 4, source) + 1
 			if f64(dist) > f64(roll) {continue}
 		}
 		y := i8(match[at+0x103])
@@ -198,48 +199,48 @@ player_lookup :: proc(
 		if side == 0 {
 			boundary := i8(match[LOOKUP_BOUNDARY0])
 			if y == boundary-2 {
-				if draw(rng, 6*value+500) == 0 {
+				if draw(rng, 6*value+500, source) == 0 {
 					return lookup_hit(match, &res, at, acc-25)
 				}
 			}
 			if y == boundary-1 {
-				if draw(rng, cube(value)+25) == 0 {
+				if draw(rng, cube(value)+25, source) == 0 {
 					return lookup_hit(match, &res, at, acc-15)
 				}
 			}
 			if y == boundary {
-				if draw(rng, 3) != 0 {
-					if value < draw(rng, 0x12) {
+				if draw(rng, 3, source) != 0 {
+					if value < draw(rng, 0x12, source) {
 						return lookup_hit(match, &res, at, acc+15)
 					}
 				}
 			}
 			if boundary < y {
-				if value < draw(rng, 100) {
+				if value < draw(rng, 100, source) {
 					return lookup_hit(match, &res, at, acc)
 				}
 			}
 		} else if side == 1 {
 			boundary := i8(match[LOOKUP_BOUNDARY1])
 			if y == boundary+2 {
-				if draw(rng, 6*value+500) == 0 {
+				if draw(rng, 6*value+500, source) == 0 {
 					return lookup_hit(match, &res, at, acc-15)
 				}
 			}
 			if y == boundary+1 {
-				if draw(rng, cube(value)+25) == 0 {
+				if draw(rng, cube(value)+25, source) == 0 {
 					return lookup_hit(match, &res, at, acc-15)
 				}
 			}
 			if y == boundary {
-				if draw(rng, 3) != 0 {
-					if value < draw(rng, 0x12) {
+				if draw(rng, 3, source) != 0 {
+					if value < draw(rng, 0x12, source) {
 						return lookup_hit(match, &res, at, acc+15)
 					}
 				}
 			}
 			if y < boundary {
-				if value < draw(rng, 100) {
+				if value < draw(rng, 100, source) {
 					return lookup_hit(match, &res, at, acc)
 				}
 			}
@@ -266,7 +267,8 @@ lookup_hit :: proc(match: []u8, res: ^Player_Lookup_Result, at: int, acc: i32) -
 cube :: proc(value: int) -> int {return value*value*value}
 
 // rng(0) returns 0 without consuming a draw (FUN_0090CFC0).
-draw :: proc(rng: proc "contextless" (int) -> int, bound: int) -> int {
+draw :: proc(rng: proc "contextless" (int) -> int, bound: int, source: ^Match_Random_Source = nil) -> int {
+	if source != nil {return match_roll(rng,source,bound)}
 	if bound == 0 {return 0}
 	return rng(bound)
 }

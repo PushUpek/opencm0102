@@ -1,0 +1,58 @@
+{
+  "label": "loop-restart-live-20261028c-restart-tactical-return-calls55",
+  "baseline": "ordered_rng=2999 mismatches=0\ncases=1 guards=4 energy_calls=88 advanced=4 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+  "mutations_detected": [
+    {
+      "kind": "dispatch-0",
+      "exit": 3
+    },
+    {
+      "kind": "expected-arena",
+      "exit": 3
+    },
+    {
+      "kind": "final-rng",
+      "exit": 3
+    },
+    {
+      "kind": "continuous-budget",
+      "exit": 3
+    },
+    {
+      "kind": "direction-context-presence",
+      "exit": 3
+    },
+    {
+      "kind": "restart-graph-presence",
+      "exit": 3
+    },
+    {
+      "kind": "rating-context-presence",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-state",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-bound",
+      "exit": 3
+    }
+  ],
+  "inactive_scope_descriptors": [
+    {
+      "kind": "phase4-selection-scope",
+      "exit": 0,
+      "reason": "Inherited descriptor does not affect this measured path"
+    }
+  ],
+  "recursive_rng_index": 660,
+  "inputs_sha256": {
+    "build/loop-restart-live-20261028c-restart-tactical-return-calls55.corpus.bin": "6ebb75a4b08ebc52708dadfcfcfd08669f7043d8acf7434162438735fe096d09",
+    "build/loop-restart-live-20261028c-restart-tactical-return-calls55.rng.bin": "1d7991d0ca6bcced262c38e46cb0bbdba51bc250a11aabd4587d3ea11494c2c8",
+    "build/loop-restart-live-20261028c-restart-tactical-return-calls55.dispatch.bin": "f7776d8d07efce50579e66079bf5d78ab2cd81566cce6661347e232fe3110c23",
+    "build/loop-restart-live-20261028c-restart-tactical-return-calls55.choice.json": "f7d0fb210ccaca8acf0413b75876cd965e42279c7129c2a635beebb27101435b"
+  },
+  "checker_sha256": "3030adb3d75f720a8f37359f04e3dd971e8c84f97bff442ef94344ee1c257032",
+  "script_sha256": "414f0c9d4241dcc4bb0b04e69f9fec2c339b906b933ba6baf77bad9077577263"
+}

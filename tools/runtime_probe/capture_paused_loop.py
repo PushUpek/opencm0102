@@ -8,7 +8,13 @@ from capture_loop_input import collect_loop_input
 from run import ROOT,WINE,TARGET,digest,run
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('label');parser.add_argument('--reference',required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('label');parser.add_argument('--reference',required=True)
+    parser.add_argument('--match',type=lambda value:int(value,0),help='Fresh match address verified by the process scanner')
+    parser.add_argument('--direction-context',action='store_true')
+    parser.add_argument('--restart-context',action='store_true')
+    parser.add_argument('--restart-calendar',action='store_true')
+    args=parser.parse_args()
+    assert not args.restart_calendar or args.restart_context
     assert args.label.replace('-','').isalnum() and args.reference.replace('-','').isalnum()
     prefix=ROOT/'build'/args.label;reference=ROOT/'build'/args.reference
     assert not prefix.with_suffix('.input.json').exists()
@@ -16,9 +22,9 @@ def main():
     assert digest(ROOT/'game/cm0102.exe')==digest(ROOT/'build/runtime-game/cm0102.exe')==TARGET
     probe=json.loads(run(wine+[str(ROOT/'build/runtime_probe.exe')]))
     assert isolated_paths(probe,'cm-analysis')
-    reader=Reader(wine,probe['pid']);match=json.loads(reference.with_suffix('.input.json').read_text())['entry']['match']
+    reader=Reader(wine,probe['pid']);match=args.match or json.loads(reference.with_suffix('.input.json').read_text())['entry']['match']
     entry=dict(match=match,cw=probe['threads'][0]['x87_control_word'],state=[probe['random']['crt'],probe['random']['cursor_va'],probe['random']['bias']],argument=1,**{'return':0})
-    bundle=collect_loop_input(reader,entry,SimpleNamespace(until='offball',recovery=True,choice=True,commentary=True),wine,probe,prefix)
+    bundle=collect_loop_input(reader,entry,SimpleNamespace(until='offball',recovery=True,choice=True,commentary=True,direction_context=args.direction_context,restart_context=args.restart_context,restart_calendar=args.restart_calendar),wine,probe,prefix)
     assert reader.read([(r['label'],r['address'],r['size'])for r in bundle['records']])==bundle['records']
     expected=[{k:v for k,v in r.items()if k!='module'} for r in bundle['readonly_records']]
     assert reader.read([(r['label'],r['address'],r['size'])for r in expected])==expected

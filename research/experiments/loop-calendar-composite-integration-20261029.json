@@ -1,0 +1,109 @@
+{
+  "kind": "Explicit controlled composite, not a new live entry",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029",
+  "source_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+  "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+  "generator_sha256": "527ecb0e56ffae8cfe08df61462002d684ca530a05373a74799c6f858a72c288",
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-restart-coach-return-calls55",
+      "boundary": "006C598A",
+      "ordered_rng": 3000,
+      "completed": 4,
+      "attempted": 5,
+      "input_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "diagnostics": [
+        [
+          3468,
+          4,
+          0
+        ]
+      ],
+      "corpus_sha256": "3d6a347bd4d4d6fa5280c4106d12796f71d7ffe57ac5e5f837b8bc279c0b1893"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-restart-coach-gates-calls55",
+      "boundary": "006C626A",
+      "ordered_rng": 3000,
+      "completed": 4,
+      "attempted": 5,
+      "input_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "diagnostics": [
+        [
+          3492,
+          1,
+          0
+        ],
+        [
+          3493,
+          1,
+          0
+        ],
+        [
+          3494,
+          1,
+          0
+        ],
+        [
+          3496,
+          1,
+          0
+        ],
+        [
+          3497,
+          1,
+          0
+        ]
+      ],
+      "corpus_sha256": "91a74995954fb689611f9ae7a7608f6b0a6ebad5f0983ab7a46d65f255037c25"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-restart-commentary-gate-calls55",
+      "boundary": "006C668E",
+      "ordered_rng": 3005,
+      "completed": 4,
+      "attempted": 5,
+      "input_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "diagnostics": [
+        [
+          3472,
+          2,
+          6
+        ]
+      ],
+      "corpus_sha256": "313621eb45d8c662ee36511156c6674a62c5738a6d4bb9fb33d2b197a32f0b0f"
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "limitations": [
+    "Old held root and later calendar read are not simultaneous.",
+    "Four complete roots only; no G2/G3 closure.",
+    "Final stop occurs before missing club/competition context is read."
+  ]
+}

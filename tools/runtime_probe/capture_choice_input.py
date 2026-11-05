@@ -29,12 +29,21 @@ def capture_choice(wine,pid,entry,full_eligibility=False,all_sources=False):
     def player_index(pointer):
         delta=pointer-base-0x4796;assert delta>=0 and delta%446==0 and delta//446<40,hex(pointer)
         return delta//446
-    subject=player_index(u32(raw,0xf582));players=[];staff_records={};staff_plan=[]
+    carrier=u32(raw,0xf582)
+    players=[];staff_records={};staff_plan=[]
     for i in range(40):
         b=raw[0x4796+i*446:0x4796+(i+1)*446];pointer=u32(b,0x69)
         players.append(dict(data=list(b),record=token(pointer)))
         if pointer and pointer not in staff_records:
             staff_records[pointer]=None;staff_plan.append((f'staff-{i}',pointer,110))
+    if not carrier and all_sources:
+        # The template needs a subject, while continuous replay selects each
+        # actual caller from the per-player contexts and the original arena.
+        subject=next(i for i in range(40)
+                     if 0 <= i8(raw,0x4796+i*446+0x19) < 11
+                     and u32(raw,0x4796+i*446+0x69) and u32(raw,0x4796+i*446+0x6d))
+    else:
+        subject=player_index(carrier)
     staff_rows=reader.read(staff_plan);records.extend(staff_rows)
     for row in staff_rows:staff_records[row['address']]=bytes.fromhex(row['hex'])
     source=bytes(players[subject]['data']);sr=staff_records[u32(source,0x69)]

@@ -43,6 +43,6 @@ loop_commentary_apply :: proc(s:^Match_State,table:[]i32,p:int,v:[8]u32)->Loop_O
 loop_commentary :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  result:=loop_commentary_apply(s,table,p,s.loop_action_message)
  if !result.ok||result.boundary!=0{return result}
- if s.loop_checkpoint==0x006FFABC{return {ok=true,subject=p,boundary=0x006FFABC}}
+ if loop_action_checkpoint(s,0x006FFABC){return {ok=true,subject=p,boundary=0x006FFABC}}
  return loop_action_ball(s,table,p)
 }

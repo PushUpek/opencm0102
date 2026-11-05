@@ -16,8 +16,187 @@ WINE = "/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine"
 CC = "/opt/homebrew/bin/i686-w64-mingw32-gcc"
 ODIN = "/opt/homebrew/bin/odin"
 TRACE_PROFILE = '--trace' in sys.argv
+PHASE4_LEFT_COMPLETE = '--phase4-left-complete' in sys.argv
+PHASE4_LEFT_TARGET = '--phase4-left-target' in sys.argv or PHASE4_LEFT_COMPLETE
+RECOVERY_COMMENTARY_COMPLETE = '--recovery-commentary-complete' in sys.argv or PHASE4_LEFT_TARGET
+SAME_CELL_SCAN = '--same-cell-scan' in sys.argv or RECOVERY_COMMENTARY_COMPLETE
+RARE_WIDE_COMPLETE = '--rare-wide-complete' in sys.argv or SAME_CELL_SCAN
+OPPONENT_END_COMPLETE = '--opponent-end-complete' in sys.argv or RARE_WIDE_COMPLETE
+OPPONENT_END_TARGET = '--opponent-end-target' in sys.argv or OPPONENT_END_COMPLETE
+LOOSE_OPPONENT_COMPLETE = '--loose-opponent-complete' in sys.argv or OPPONENT_END_TARGET
+LOOSE_OPPONENT_MESSAGE = '--loose-opponent-message' in sys.argv or LOOSE_OPPONENT_COMPLETE
+RECEIVE_RECOVERY_DRAW = '--receive-recovery-draw' in sys.argv or LOOSE_OPPONENT_MESSAGE
+LATE_STRONG_CUBE = '--late-strong-cube' in sys.argv or RECEIVE_RECOVERY_DRAW
+LATE_STRONG_ENTRY = '--late-strong-entry' in sys.argv or LATE_STRONG_CUBE
+OWN_END_COMPLETE = '--own-end-complete' in sys.argv or LATE_STRONG_ENTRY
+OWN_END_TARGET = '--own-end-target' in sys.argv or OWN_END_COMPLETE
+STATE6_COMPLETE = '--state6-complete' in sys.argv or OWN_END_TARGET
+STATE6_ACTION = '--state6-action' in sys.argv or STATE6_COMPLETE
+STATE6_CHOICE = '--state6-choice' in sys.argv or STATE6_ACTION
+RESTART6_RESUME = '--restart6-resume' in sys.argv or STATE6_CHOICE
+RESTART6_TAKER = '--restart6-taker' in sys.argv or RESTART6_RESUME
+RESTART6_LAYOUT = '--restart6-layout' in sys.argv or RESTART6_TAKER
+RESTART6_DISPATCH = '--restart6-dispatch' in sys.argv or RESTART6_LAYOUT
+CARRIER_EVENT_RESUME = '--carrier-event-resume' in sys.argv or RESTART6_DISPATCH
+CARRIER_EVENT_RETURN = '--carrier-event-return' in sys.argv or CARRIER_EVENT_RESUME
+CARRIER_EVENT_MESSAGE = '--carrier-event-message' in sys.argv or CARRIER_EVENT_RETURN
+CARRIER_EVENT_TAKER = '--carrier-event-taker' in sys.argv or CARRIER_EVENT_MESSAGE
+CARRIER_PRIOR_EVENT = '--carrier-prior-event' in sys.argv or CARRIER_EVENT_TAKER
+CARRIER_PRIOR_MESSAGE = '--carrier-prior-message' in sys.argv or CARRIER_PRIOR_EVENT
+CARRIER_PRIOR_APPLY = '--carrier-prior-apply' in sys.argv or CARRIER_PRIOR_MESSAGE
+CARRIER_PRIOR_DIRECTION = '--carrier-prior-direction' in sys.argv or CARRIER_PRIOR_APPLY
+CARRIER_PRIOR_GATE = '--carrier-prior-gate' in sys.argv or CARRIER_PRIOR_DIRECTION
+CARRIER_PAIR_RESUME = '--carrier-pair-resume' in sys.argv or CARRIER_PRIOR_GATE
+CARRIER_PAIR_COMPLETE = '--carrier-pair-complete' in sys.argv or CARRIER_PAIR_RESUME
+CARRIER_PAIR_BUSY = '--carrier-pair-busy' in sys.argv or CARRIER_PAIR_COMPLETE
+CARRIER_PAIR_BALL = '--carrier-pair-ball' in sys.argv or CARRIER_PAIR_BUSY
+CARRIER_PAIR_TURNOVER = '--carrier-pair-turnover' in sys.argv or CARRIER_PAIR_BALL
+CARRIER_PAIR_EFFECTS = '--carrier-pair-effects' in sys.argv or CARRIER_PAIR_TURNOVER
+CARRIER_PAIR_DIRECTION = '--carrier-pair-direction' in sys.argv or CARRIER_PAIR_EFFECTS
+CARRIER_PAIR_MESSAGE = '--carrier-pair-message' in sys.argv or CARRIER_PAIR_DIRECTION
+CARRIER_PAIR_RISK = '--carrier-pair-risk' in sys.argv or CARRIER_PAIR_MESSAGE
+NOTICE_CARRIER_FULL = '--notice-carrier-full' in sys.argv or CARRIER_PAIR_RISK
+NOTICE_CARRIER_SCORE = '--notice-carrier-score' in sys.argv or NOTICE_CARRIER_FULL
+NOTICE_CARRIER_ENTRY = '--notice-carrier-entry' in sys.argv or NOTICE_CARRIER_SCORE
+RECEIVER_NOTICE_COMPLETE = '--receiver-notice-complete' in sys.argv or NOTICE_CARRIER_ENTRY
+RECEIVE_SKIP_COMPLETE = '--receive-skip-complete' in sys.argv or RECEIVER_NOTICE_COMPLETE
+RECEIVE_SKIP_RETURN = '--receive-skip-return' in sys.argv or RECEIVE_SKIP_COMPLETE
+RECEIVE_SKIP_ENTRY = '--receive-skip-entry' in sys.argv or RECEIVE_SKIP_RETURN
+RESTART7_NESTED_COMPLETE = '--restart7-nested-complete' in sys.argv or RECEIVE_SKIP_ENTRY
+RESTART7_MID_COMPLETE = '--restart7-mid-complete' in sys.argv or RESTART7_NESTED_COMPLETE
+RESTART7_MID_LAYOUT = '--restart7-mid-layout' in sys.argv or RESTART7_MID_COMPLETE
+CONTEST_COMPLETE = '--contest-complete' in sys.argv or RESTART7_MID_LAYOUT
+CONTEST_BUSY = '--contest-busy' in sys.argv or CONTEST_COMPLETE
+CONTEST_BALL_RETURN = '--contest-ball-return' in sys.argv or CONTEST_BUSY
+CONTEST_BALL_ENTRY = '--contest-ball-entry' in sys.argv or CONTEST_BALL_RETURN
+RARE_CONTEST_CARRIER = '--rare-contest-carrier' in sys.argv or CONTEST_BALL_ENTRY
+RARE_CONTEST_MESSAGE = '--rare-contest-message' in sys.argv or RARE_CONTEST_CARRIER
+RARE_DIRECTION_RETURN = '--rare-direction-return' in sys.argv or RARE_CONTEST_MESSAGE
+RARE_MID_COMPLETE = '--rare-mid-complete' in sys.argv or RARE_DIRECTION_RETURN
+STATE7_COMPLETE = '--state7-complete' in sys.argv or RARE_MID_COMPLETE
+STATE7_RANK = '--state7-rank' in sys.argv or STATE7_COMPLETE
+STATE7_EXECUTE = '--state7-execute' in sys.argv or STATE7_RANK
+STATE7_ACTION = '--state7-action' in sys.argv or STATE7_EXECUTE
+STATE7_CHOICE = '--state7-choice' in sys.argv or STATE7_ACTION
+RESTART7_COMPLETE = '--restart7-complete' in sys.argv or STATE7_CHOICE
+RESTART7_TAKER = '--restart7-taker' in sys.argv or RESTART7_COMPLETE
+RESTART7_PREPARE = '--restart7-prepare' in sys.argv or RESTART7_TAKER
+RESTART7_SELECT = '--restart7-select' in sys.argv or RESTART7_PREPARE
+PARENT_RETURN = '--parent-return' in sys.argv or RESTART7_SELECT
+PARENT_STATE7 = '--parent-state7' in sys.argv or PARENT_RETURN
+PARENT_LOOKUP = '--parent-lookup' in sys.argv or PARENT_STATE7
+PHASE255_COMPLETE = '--phase255-complete' in sys.argv or PARENT_LOOKUP
+PHASE255_TARGET = '--phase255-target' in sys.argv or PHASE255_COMPLETE
+PHASE255_ROUTE = '--phase255-route' in sys.argv or PHASE255_TARGET
+FREE_PHASE4_COMPLETE = '--free-phase4-complete' in sys.argv or PHASE255_ROUTE
+FREE_PHASE4_PREFIX = '--free-phase4-prefix' in sys.argv or FREE_PHASE4_COMPLETE
+DRIBBLE_STRONG_COMPLETE = '--dribble-strong-complete' in sys.argv or FREE_PHASE4_PREFIX
+DRIBBLE_STRONG = '--dribble-strong' in sys.argv or DRIBBLE_STRONG_COMPLETE
+DRIBBLE_RESUME = '--dribble-resume' in sys.argv or DRIBBLE_STRONG
+DRIBBLE_RISK = '--dribble-risk' in sys.argv or DRIBBLE_RESUME
+DRIBBLE_COMPLETE = '--dribble-complete' in sys.argv or DRIBBLE_RISK
+DRIBBLE_POST = '--dribble-post' in sys.argv or DRIBBLE_COMPLETE
+DRIBBLE_TARGET = '--dribble-target' in sys.argv or DRIBBLE_POST
+DRIBBLE_RANDOM = '--dribble-random' in sys.argv or DRIBBLE_TARGET
+DRIBBLE_ENTRY = '--dribble-entry' in sys.argv or DRIBBLE_RANDOM
+LATER_BACKWARD_COMPLETE = '--later-backward-complete' in sys.argv or DRIBBLE_ENTRY
+LATER_BACKWARD_TARGET = '--later-backward-target' in sys.argv or LATER_BACKWARD_COMPLETE
+LATER_CLEAR_COMPLETE = '--later-clear-complete' in sys.argv or LATER_BACKWARD_TARGET
+LATER_CLEAR_RECOVERY = '--later-clear-recovery' in sys.argv or LATER_CLEAR_COMPLETE
+LATER_SELECTION_PHASE4_COMPLETE = '--later-selection-phase4-complete' in sys.argv or LATER_CLEAR_RECOVERY
+LATER_SELECTION_PHASE4_TARGET = '--later-selection-phase4-target' in sys.argv or LATER_SELECTION_PHASE4_COMPLETE
+LATER_RECEIVE_SOURCE_COMPLETE = '--later-receive-source-complete' in sys.argv or LATER_SELECTION_PHASE4_TARGET
+LATER_RECEIVE_SOURCE_WIN = '--later-receive-source-win' in sys.argv or LATER_RECEIVE_SOURCE_COMPLETE
+LATER_RECEIVE_SECOND_RETURN = '--later-receive-second-return' in sys.argv or LATER_RECEIVE_SOURCE_WIN
+LATER_RECEIVE_SECOND_ENTRY = '--later-receive-second-entry' in sys.argv or LATER_RECEIVE_SECOND_RETURN
+LATER_RECEIVE_BOX = '--later-receive-box' in sys.argv or LATER_RECEIVE_SECOND_ENTRY
+LATER_CARRIER_COMPLETE = '--later-carrier-complete' in sys.argv or LATER_RECEIVE_BOX
+LATER_CARRIER_RETURN = '--later-carrier-return' in sys.argv or LATER_CARRIER_COMPLETE
+LATER_CARRIER_GATE = '--later-carrier-gate' in sys.argv or LATER_CARRIER_RETURN
+LATER_CARRIER_FACTOR = '--later-carrier-factor' in sys.argv or LATER_CARRIER_GATE
+DIRECT_CARRIER_SUPPRESS = '--direct-carrier-suppress' in sys.argv or LATER_CARRIER_FACTOR
+DIRECT_CARRIER_COMPLETE = '--direct-carrier-complete' in sys.argv or DIRECT_CARRIER_SUPPRESS
+DIRECT_CARRIER_OUTCOME = '--direct-carrier-outcome' in sys.argv or DIRECT_CARRIER_COMPLETE
+DIRECT_CARRIER_RETURN = '--direct-carrier-return' in sys.argv or DIRECT_CARRIER_OUTCOME
+DIRECT_CARRIER_GATE = '--direct-carrier-gate' in sys.argv or DIRECT_CARRIER_RETURN
+DIRECT_CARRIER_FACTOR = '--direct-carrier-factor' in sys.argv or DIRECT_CARRIER_GATE
+DIRECT_CARRIER_SELECT = '--direct-carrier-select' in sys.argv or DIRECT_CARRIER_FACTOR
+DIRECT_CARRIER_SCORE = '--direct-carrier-score' in sys.argv or DIRECT_CARRIER_SELECT
+DIRECT_CARRIER_PREFIX = '--direct-carrier-prefix' in sys.argv or DIRECT_CARRIER_SCORE
+DIRECT_TARGET = '--direct-target' in sys.argv or DIRECT_CARRIER_PREFIX
+SCORE_ZERO_COMPLETE = '--score-zero-complete' in sys.argv or DIRECT_TARGET
+SCORE_ZERO_RETURN = '--score-zero-return' in sys.argv or SCORE_ZERO_COMPLETE
+SCORE_ZERO_PREFIX = '--score-zero-prefix' in sys.argv or SCORE_ZERO_RETURN
+RESTART_CASE2_RETURN = '--restart-case2-return' in sys.argv
+RESTART_CASE2_COMPLETE = '--restart-case2-complete' in sys.argv or RESTART_CASE2_RETURN or SCORE_ZERO_PREFIX
+RESTART_CASE2_EFFECTS = '--restart-case2-effects' in sys.argv or RESTART_CASE2_COMPLETE
+RESTART_CASE2_RANK = '--restart-case2-rank' in sys.argv or RESTART_CASE2_EFFECTS
+RESTART_CASE2_ACCEPT = '--restart-case2-accept' in sys.argv or RESTART_CASE2_RANK
+RESTART_CASE2_CHOICE = '--restart-case2-choice' in sys.argv or RESTART_CASE2_ACCEPT
+RESTART_RESUME = '--restart-resume' in sys.argv or RESTART_CASE2_CHOICE
+RESTART_THROWIN_RETURN = '--restart-throwin-return' in sys.argv or RESTART_RESUME
+RESTART_THROWIN_SELECT = '--restart-throwin-select' in sys.argv or RESTART_THROWIN_RETURN
+RESTART_STORY_RETURN = '--restart-story-return' in sys.argv or RESTART_THROWIN_SELECT
+RESTART_CLUB_RETURN = '--restart-club-return' in sys.argv or RESTART_STORY_RETURN
+RESTART_COMMENTARY_GATE = '--restart-commentary-gate' in sys.argv or RESTART_CLUB_RETURN
+RESTART_COACH_GATES = '--restart-coach-gates' in sys.argv or RESTART_COMMENTARY_GATE
+RESTART_COACH_RETURN = '--restart-coach-return' in sys.argv or RESTART_COACH_GATES
+RESTART_COACH_GATE = '--restart-coach-gate' in sys.argv or RESTART_COACH_RETURN
+RESTART_TEAMS_RETURN = '--restart-teams-return' in sys.argv or RESTART_COACH_GATE
+RESTART_SECOND_TACTICAL_RETURN = '--restart-second-tactical-return' in sys.argv or RESTART_TEAMS_RETURN
+RESTART_SECOND_MANAGER_VALUE = '--restart-second-manager-value' in sys.argv or RESTART_SECOND_TACTICAL_RETURN
+RESTART_SECOND_MANAGER_ENTRY = '--restart-second-manager-entry' in sys.argv or RESTART_SECOND_MANAGER_VALUE
+RESTART_SECOND_FACTOR = '--restart-second-factor' in sys.argv or RESTART_SECOND_MANAGER_ENTRY
+RESTART_SECOND_RATING_AGGREGATE = '--restart-second-rating-aggregate' in sys.argv or RESTART_SECOND_FACTOR
+RESTART_SECOND_RATING_ENTRY = '--restart-second-rating-entry' in sys.argv or RESTART_SECOND_RATING_AGGREGATE
+RESTART_SECOND_TEAM = '--restart-second-team' in sys.argv or RESTART_SECOND_RATING_ENTRY
+RESTART_TACTICAL_RETURN = '--restart-tactical-return' in sys.argv or RESTART_SECOND_TEAM
+RESTART_TACTICAL_VALUE = '--restart-tactical-value' in sys.argv or RESTART_TACTICAL_RETURN
+RESTART_FACTOR = '--restart-factor' in sys.argv or RESTART_TACTICAL_VALUE
+RESTART_SCORE_CONTEXT = '--restart-score-context' in sys.argv or RESTART_FACTOR
+RESTART_RATING_AGGREGATE = '--restart-rating-aggregate' in sys.argv or RESTART_SCORE_CONTEXT
+RESTART_RATING_ENTRY = '--restart-rating-entry' in sys.argv or RESTART_RATING_AGGREGATE
+RESTART_PREFIX = '--restart-prefix' in sys.argv or RESTART_RATING_ENTRY
+EVENT_TRIALS = '--event-trials' in sys.argv or RESTART_PREFIX
+RESTART_ENTRY = '--restart-entry' in sys.argv or EVENT_TRIALS
+SIDELINE_RETURN = '--sideline-return' in sys.argv or RESTART_ENTRY
+RECEIVE_MID_COMPLETE = '--receive-mid-complete' in sys.argv or SIDELINE_RETURN
+RECEIVE_MID_SELECTED = '--receive-mid-selected' in sys.argv or RECEIVE_MID_COMPLETE
+RECEIVE_MID_CHOICE = '--receive-mid-choice' in sys.argv or RECEIVE_MID_SELECTED
+RECEIVE_MID_ENTRY = '--receive-mid-entry' in sys.argv or RECEIVE_MID_CHOICE
+SELECTION_PHASE4_COMPLETE = '--selection-phase4-complete' in sys.argv or RECEIVE_MID_ENTRY
+SELECTION_PHASE4_BALL = '--selection-phase4-ball' in sys.argv or SELECTION_PHASE4_COMPLETE
+SELECTION_PHASE4_EFFECTS = '--selection-phase4-effects' in sys.argv or SELECTION_PHASE4_BALL
+SELECTION_PHASE4_RANK = '--selection-phase4-rank' in sys.argv or SELECTION_PHASE4_EFFECTS
+SELECTION_PHASE4_SCORE = '--selection-phase4-score' in sys.argv or SELECTION_PHASE4_RANK
+SELECTION_PHASE4 = '--selection-phase4' in sys.argv or SELECTION_PHASE4_SCORE
+RECEIVE_DIRECTION_RETURN = '--receive-direction-return' in sys.argv or SELECTION_PHASE4
+RECEIVE_DIRECTION_COMPLETE = '--receive-direction-complete' in sys.argv or RECEIVE_DIRECTION_RETURN
+RECEIVE_DIRECTION_POWER = '--receive-direction-power' in sys.argv or RECEIVE_DIRECTION_COMPLETE
+RECEIVE_LOW_COMPLETE = '--receive-low-complete' in sys.argv or RECEIVE_DIRECTION_POWER
+RECEIVE_LOW = '--receive-low' in sys.argv or RECEIVE_LOW_COMPLETE
+SELECTION_RETURN = '--selection-return' in sys.argv or RECEIVE_LOW
+SELECTION_LOOKUP = '--selection-lookup' in sys.argv or SELECTION_RETURN
+SELECTION_COMPLETE = '--selection-complete' in sys.argv or SELECTION_LOOKUP
+SELECTION_BALL = '--selection-ball' in sys.argv or SELECTION_COMPLETE
+SELECTION_MESSAGE = '--selection-message' in sys.argv or SELECTION_BALL
+SELECTION_CLASSIFY = '--selection-classify' in sys.argv or SELECTION_MESSAGE
+SELECTION_RANK = '--selection-rank' in sys.argv or SELECTION_CLASSIFY
+SELECTION_SCORE = '--selection-score' in sys.argv or SELECTION_RANK
+SELECTION_TARGET = '--selection-target' in sys.argv or SELECTION_SCORE
+LOOSE_RECOVERY = '--loose-recovery' in sys.argv or SELECTION_TARGET
+DEFLECTION_COMPLETE = '--deflection-complete' in sys.argv or LOOSE_RECOVERY
+INTERCEPT_PLACEMENT = '--intercept-placement' in sys.argv or DEFLECTION_COMPLETE
+INTERCEPT_MESSAGE = '--intercept-message' in sys.argv or INTERCEPT_PLACEMENT
+INTERCEPT_EVENT = '--intercept-event' in sys.argv or INTERCEPT_MESSAGE
+RARE_COMPLETE = '--rare-complete' in sys.argv or INTERCEPT_EVENT
+ACTION7_COMPLETE = '--action7-complete' in sys.argv or RARE_COMPLETE
+CARRIER_COMPLETE = '--carrier-complete' in sys.argv or ACTION7_COMPLETE
+CARRIER_MESSAGE = '--carrier-message' in sys.argv or CARRIER_COMPLETE
+CARRIER_SELECTED = '--carrier-selected' in sys.argv or CARRIER_MESSAGE
+CARRIER_SCORE = '--carrier-score' in sys.argv or CARRIER_SELECTED
 CARRIER_ROUTE = '--carrier-route' in sys.argv
-UNCONTESTED_COMPLETE = '--uncontested-complete' in sys.argv or CARRIER_ROUTE
+UNCONTESTED_COMPLETE = '--uncontested-complete' in sys.argv or CARRIER_ROUTE or CARRIER_SCORE
 INTERCEPT_COMPLETE = '--intercept-complete' in sys.argv or UNCONTESTED_COMPLETE
 INTERCEPT_REJECT = '--intercept-reject' in sys.argv or INTERCEPT_COMPLETE
 INTERCEPT_PREFIX = '--intercept-prefix' in sys.argv or INTERCEPT_REJECT
@@ -195,6 +374,105 @@ def prepare():
         spans.append((0x6C6A30,0x6C875C))
     if ACTION_BUSY:
         spans.append((0x6FA250,0x6FA28C))
+    if RECEIVE_DIRECTION_COMPLETE:
+        spans.extend([(0x6E9B8A,0x6EA4D2),(0x5C6710,0x5C673C),(0x716450,0x7165A4),(0x6CB650,0x6CB680)])
+    if RECEIVE_DIRECTION_POWER:
+        spans.append((0x6E996E,0x6E9B90))
+    if RECEIVE_LOW:
+        spans.extend([(0x6F6DAC,0x6F6E96),(0x6BD5B0,0x6BD6A5)])
+    if SELECTION_RETURN:
+        spans.extend([(0x6C9CD0,0x6C9E54),(0x6CB41A,0x6CB444)])
+    if SELECTION_LOOKUP:
+        spans.append((0x6FAB89,0x6FAC86))
+    if SELECTION_COMPLETE:
+        spans.append((0x6FAB5E,0x6FAB8B))
+    if STATE7_CHOICE:
+        spans.append((0x710D64,0x710E14))
+    if STATE6_CHOICE:
+        spans.extend([(0x710E14,0x710E46),(0x710EE2,0x710F8B)])
+    if RESTART7_MID_LAYOUT:
+        spans.append((0x6C4A3F,0x6C4E4C))
+    if RESTART7_COMPLETE:
+        spans.append((0x6C49E4,0x6C4A3F))
+    if RESTART7_PREPARE:
+        spans.extend([(0x6C4820,0x6C49E4),(0x6F5B80,0x6F5C30)])
+    if PARENT_RETURN:
+        spans.append((0x6CED5B,0x6CF5A5))
+    if RESTART_THROWIN_SELECT:
+        spans.extend([(0x6C4290,0x6C4470),(0x6CEB90,0x6CED5B),(0x6CF5A5,0x6CF5FF),(0x6F09B0,0x6F09F0)])
+    if RESTART_RESUME:spans.append((0x6C68F3,0x6C68FB))
+    if RESTART_THROWIN_RETURN:
+        spans.extend([(0x6F0630,0x6F0970),(0x7160E0,0x7160F0)])
+    if RESTART_CLUB_RETURN:
+        spans.extend([(0x69EB50,0x69EBB5),(0x544820,0x5448B7),(0x540A50,0x540B10),(0x53B900,0x53B9A0),(0x5A0590,0x5A0680)])
+    if RESTART_COMMENTARY_GATE:
+        spans.append((0x6C626A,0x6C68F3))
+    if RESTART_COACH_GATES:
+        spans.extend([(0x6C598A,0x6C626A),(0x5FD480,0x5FD540)])
+    if RESTART_COACH_RETURN:
+        spans.extend([(0x5FD210,0x5FD2D0),(0x6C5985,0x6C598A)])
+    if RESTART_COACH_GATE:
+        spans.append((0x6C56F1,0x6C5985))
+    if RESTART_SECOND_MANAGER_VALUE:
+        spans.extend([(0x945FF0,0x946460),(0x94BBD0,0x94BE00)])
+    if RESTART_SECOND_RATING_AGGREGATE:
+        spans.extend([(0x53D980,0x53DB20),(0x544410,0x54449B)])
+    if RESTART_SECOND_TEAM:
+        spans.append((0x6C56C6,0x6C56F1))
+    if RESTART_TACTICAL_RETURN:
+        spans.append((0x6E019D,0x6E0222))
+    if RESTART_TACTICAL_VALUE:
+        spans.append((0x6DF7E4,0x6E019D))
+    if RESTART_FACTOR:
+        spans.extend([(0x6DF5C4,0x6DF7E4),(0x6CBBB0,0x6CBBF2)])
+    if RESTART_SCORE_CONTEXT:
+        spans.extend([(0x6DF59D,0x6DF5C4),(0x6CE310,0x6CE460),(0x4B0850,0x4B0870)])
+    if RESTART_RATING_AGGREGATE:
+        spans.extend([(0x6E86D0,0x6E8903),(0x5407E0,0x5408C0),(0x5408C0,0x540A00),(0x544410,0x544440)])
+    if RESTART_RATING_ENTRY:
+        spans.append((0x6DF460,0x6DF59D))
+    if RESTART_PREFIX:
+        spans.append((0x6C54A0,0x6C56C6))
+    if EVENT_TRIALS:
+        spans.append((0x716630,0x716A0A))
+    if RESTART_ENTRY:
+        spans.extend([(0x6B9BEC,0x6B9CA1),(0x6D1210,0x6D1247),(0x6D1713,0x6D171A),(0x716630,0x71668D),(0x716C62,0x716C6E)])
+    if SIDELINE_RETURN:
+        spans.append((0x6BA6B2,0x6BA761))
+    if SELECTION_PHASE4_BALL:
+        spans.append((0x6FDD92,0x6FDDBC))
+    if SELECTION_PHASE4_RANK:
+        spans.extend([(0x6FAF3C,0x6FAF4D),(0x6FB3C5,0x6FB505)])
+    if SELECTION_TARGET:
+        spans.append((0x6FA490,0x6FAB5E))
+    if LOOSE_RECOVERY:
+        spans.append((0x6F0630,0x6F0970))
+    if DEFLECTION_COMPLETE:
+        spans.extend([(0x6CD490,0x6CD5EA),(0x6F6B26,0x6F6B53),(0x6FFDD4,0x6FFE37),(0x6FC083,0x6FC092)])
+    if INTERCEPT_PLACEMENT:
+        spans.extend([(0x6F6AD1,0x6F6B26),(0x6CD770,0x6CDA1D),(0x6F0970,0x6F09B0),(0x7160D0,0x7160DC)])
+    if INTERCEPT_MESSAGE:
+        spans.extend([(0x6F605B,0x6F6063),(0x6F60A3,0x6F6195),(0x6F69BF,0x6F6AD1)])
+    if INTERCEPT_EVENT:
+        spans.append((0x6F6040,0x6F605B))
+    if CARRIER_COMPLETE:
+        spans.extend([(0x6FAF21,0x6FB3B2),(0x6FD647,0x6FE05B)])
+    if DIRECT_CARRIER_OUTCOME:
+        spans.extend([(0x6F320E,0x6F395B),(0x6CB910,0x6CB954)])
+    if CARRIER_MESSAGE:
+        spans.extend([(0x6F0E5D,0x6F0ED5),(0x6F124F,0x6F1257),(0x6F1EA2,0x6F1F02),(0x6F283A,0x6F2BB7),(0x6F395B,0x6F39AF)])
+    if CARRIER_PRIOR_APPLY:
+        spans.extend([(0x6CFCD0,0x6CFD06),(0x6EA4E0,0x6EA759)])
+    if RESTART6_DISPATCH:
+        spans.append((0x6C6297,0x6C635B))
+    if CARRIER_EVENT_TAKER:
+        spans.extend([(0x6CF1F4,0x6CF277),(0x6CF4CD,0x6CF5AC)])
+    if CARRIER_PAIR_EFFECTS:
+        spans.extend([(0x6F1257,0x6F1EA2),(0x6F1F02,0x6F283A)])
+    if CARRIER_SELECTED:
+        spans.append((0x6F0E2D,0x6F0E5D))
+    if CARRIER_SCORE:
+        spans.append((0x6F0CCF,0x6F0E2D))
     if INTERCEPT_COMPLETE:
         spans.append((0x6F979B,0x6F9DB7))
     if INTERCEPT_REJECT:
@@ -209,6 +487,26 @@ def prepare():
         spans.extend([(0x6F9152,0x6F91D2),(0x6F9275,0x6F936B),(0x6F94B2,0x6F94E6),(0x6F962D,0x6F9753),(0x6F9753,0x6F975B),(0x6F9DAD,0x6F9DB7),(0x6F0630,0x6F0963),(0x7172D0,0x717310)])
     if RECEIVE_MESSAGE:
         spans.extend([(0x6F8DD1,0x6F8DEF),(0x6F90F7,0x6F9152)])
+    if LATER_RECEIVE_SECOND_RETURN:
+        spans.extend([(0x6F7AAD,0x6F7B20),(0x6F83A4,0x6F8469)])
+    if LATER_CLEAR_RECOVERY:
+        spans.extend([(0x6F9AC5,0x6F9AF7),(0x6F9C70,0x6F9CD0)])
+    if LATER_RECEIVE_SOURCE_COMPLETE:
+        spans.extend([(0x6F9939,0x6F9AC5),(0x6F9CC9,0x6F9CE0)])
+    if LATER_RECEIVE_SOURCE_WIN:
+        spans.append((0x6F979B,0x6F9939))
+    if PHASE255_TARGET:
+        spans.append((0x6FD74C,0x6FD776))
+    if DRIBBLE_RESUME:
+        spans.append((0x70EDAE,0x70FFF6))
+    if DRIBBLE_POST:
+        spans.extend([(0x70ED8C,0x70EE10),(0x70FFF6,0x71026A)])
+    if DRIBBLE_TARGET:
+        spans.append((0x70ED5F,0x70ED8E))
+    if DRIBBLE_ENTRY:
+        spans.append((0x70EC80,0x70ED5F))
+    if LATER_BACKWARD_TARGET:
+        spans.append((0x6FD776,0x6FD81D))
     if RECEIVE_OWNER:
         spans.extend([(0x6F7974,0x6F7AAD),(0x6F8411,0x6F8469),(0x6F8D1E,0x6F8DD1),(0x6CB650,0x6CB676)])
     if RECEIVE_DIRECTION:
@@ -246,13 +544,15 @@ def prepare():
     if ACTION_QUEUE:
         spans.extend([(0x6FFAB7,0x6FFABC),(0x6D6F70,0x6D7865),(0x6D60B0,0x6D6F64),(0x6D58F0,0x6D5929),(0x6D5D00,0x6D5D7B),(0x6D5D80,0x6D60AC),(0x6D1770,0x6D1CB5),(0x6C2FE0,0x6C3008)])
     if ACTION_MESSAGE:
-        spans.extend([(0x6FE05B,0x6FE5D2),(0x700340,0x700347)])
+        spans.append((0x6FEB0C,0x6FF0CD))
+        spans.extend([(0x6FE05B,0x6FEB0C),(0x700340,0x700347)])
         spans.extend([(0x6FD647,0x6FD66E),(0x6FF5C6,0x6FFAB7),(0x700410,0x700417)])
     if ACTION_CLASSIFY:
         spans.extend([(0x6FD2A6,0x6FD647),(0x6CB910,0x6CB926)])
     if SPECIAL_GATE:
         spans.append((0x6FCE73,0x6FD2A6))
     if ACTION_COST:
+        spans.append((0x6CB930,0x6CB954))
         spans.extend([(0x6FCC27,0x6FCC2D),(0x6FCDA1,0x6FCE73)])
     if ACTION_EFFECTS:
         spans.extend([(0x6FB517,0x6FB51F),(0x6FC98B,0x6FCC27 if ACTION_CORRECTION else 0x6FCB11)])

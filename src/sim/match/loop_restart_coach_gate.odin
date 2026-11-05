@@ -1,0 +1,203 @@
+package match
+import r "../random"
+import rec "../records"
+import g "../geometry"
+
+// 006C56F1 onward, through the reached second-coach 005FD210 caller.
+loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];pc:=s.model.precision;side:=int(a[0x8EAE])
+ if side!=255{
+  if side>1{return {}}
+  style:=a[0x1AB+side]
+  if style==3||style==4{
+   draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}}
+   delay:=i8(draw);put_u16(a,0x8ED0,read_u16(a,0x8ED0)+u16(i16(delay)))
+   added,valid:=r.bounded(&s.model.random,table,i32(delay)/2,pc);if !valid{return {}};a[0x8EB7]+=u8(added)
+   if a[0x1AB+int(side==0)]==1{return {ok=true,boundary=0x00716450}}
+  }
+ }
+ limit:=read_u32(a,0xFF174)
+ for which in 0..<2{
+  token:=read_u32(a,0x9032+which*0xD0+0x1B)
+  guarded:=false;id:=u32(0)
+  if token!=0{
+   coach,ok:=loop_record(a,token,110);if !ok{return {}};id=read_u32(coach,0)
+   guarded=transmute(i32)id>=transmute(i32)(limit-16)&&transmute(i32)id<transmute(i32)limit&&coach[0x5F]!=0
+  }
+  if guarded{
+   if read_u32(a,0xFF1B0)!=0x314C4143{return {ok=true,boundary=0x006C595A}}
+   s.loop_restart_calendar_args={id,read_u32(a,0xFF1B4),id-limit+16}
+   boundary:=which==1?u32(0x006C5985):u32(0x006C57DC)
+   if s.loop_checkpoint==boundary||read_u32(a,0xFF1C0)!=0x324C4143{return {ok=true,boundary=boundary}}
+   count:=int(read_u32(a,0xFF1B4));index:=transmute(i32)(id-limit+16);flag:=u32(0)
+   if index>=0&&int(index)<count {
+    if index>=32{return {}}
+    token:=read_u32(a,0xFF1C4+int(index)*4);if token==0{return {ok=true,boundary=boundary}}
+    row,valid:=loop_record(a,token,4);if !valid{return {}};flag=read_u32(row,0)
+   }
+   s.loop_restart_notify=rec.notify_manager_flag(transmute(i32)id,limit,count,flag)
+   returned:=which==1?u32(0x006C598A):u32(0x006C57E1)
+   if s.loop_checkpoint==returned{return {ok=true,boundary=returned}}
+   if s.loop_restart_notify==0{
+    if a[0x9032+which*0xD0+0x19]!=0{return {ok=true,boundary=0x0053B900}}
+    continue
+   }
+  }
+  draw,ok:=r.bounded(&s.model.random,table,50,pc);if !ok{return {}}
+  if draw+10<i32(s.loop_restart_minute)&&i32(i16(read_u16(a,0x8ED0)))-i32(i16(read_u16(a,0x8ECC+which*2)))>55{return {ok=true,boundary=0x006E1090}}
+  if which==0{
+   period:=read_u16(a,0x8ED4);minute:=s.loop_restart_minute
+   if period==495&&minute>39&&minute<46&&a[0x8D48]==0{return {ok=true,boundary=0x006D6F70}}
+   if period==990&&minute>84&&minute<91&&a[0x8D49]==0{return {ok=true,boundary=0x006D6F70}}
+  }
+ }
+ // Reached strategy loop: no changed AI side, no extra policy for the human side.
+ for which in 0..<2{
+  token:=read_u32(a,0x9032+which*0xD0+0x1B);guarded:=false
+  if token!=0{
+   coach,valid:=loop_record(a,token,110);if !valid{return {}};id:=read_u32(coach,0)
+   guarded=transmute(i32)id>=transmute(i32)(limit-16)&&transmute(i32)id<transmute(i32)limit&&coach[0x5F]!=0
+   if guarded{
+    flag,valid:=loop_restart_notify_flag(s,id);if !valid{return {ok=true,boundary=0x005FD210}}
+    if flag==0{if a[0x9032+which*0xD0+0x19]!=0{return {ok=true,boundary=0x0053B900}};continue}
+   }
+  }
+  if s.loop_restart_changed[which]{return {ok=true,boundary=0x006C5ABF}}
+ }
+ if s.loop_checkpoint==0x006C626A{return {ok=true,boundary=0x006C626A}}
+ if a[0x8EBB]!=0&&a[0x8EB2]!=3&&a[0x8EB2]!=5{
+  if a[0x8EB2]==6{
+   mode:=read_u32(a,0xFF324)
+   if mode<91{return {ok=true,boundary=0x006C6297}}
+   side:=a[0x8EAE]
+   if side>1{return {ok=true,boundary=0x006C635B}}
+   distance,ok:=g.pitch_distance(i8(a[0x8EA7]),i8(a[0x8EA8]),4,side==0?i8(11):i8(0))
+   if !ok{return {}}
+   if distance>=5{return {ok=true,boundary=0x006C635B}}
+   if mode==91{return {ok=true,boundary=0x006C68D6}}
+   return loop_restart7_prepare(s,table)
+  }
+  fixture,valid:=loop_record(a,read_u32(a,0x4792),0x50);if !valid{return {}}
+  score:=g.score_context({side=0,mode=0,home=a[0xF5BD],away=a[0xF5F3],previous_home=fixture[0x4B],previous_away=fixture[0x4C],fixture_type=i16(read_u16(fixture,0x30)),flags=read_u16(fixture,0x38),period=i16(read_u16(a,0x8ED4))})
+  home,away:=i32(i8(score.values[0])),i32(i8(score.values[1]));special:=score.values[2]!=0
+  if home<away||(home==away&&!special){draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}};if draw==0{return {ok=true,boundary=0x0084B8B0}}}
+  first,first_ok:=r.bounded(&s.model.random,table,away-home+1,pc);if !first_ok{return {}}
+  if first==0||(away<=home&&(home!=away||special)){
+   second,ok:=r.bounded(&s.model.random,table,home-away+5,pc);if !ok{return {}}
+   if second!=0{
+    third,ok:=r.bounded(&s.model.random,table,home-away+1,pc);if !ok{return {}}
+    if third==0||(home<=away&&(home!=away||!special)){
+     fourth,ok:=r.bounded(&s.model.random,table,away-home+5,pc);if !ok{return {}}
+     if fourth!=0{
+      if read_u32(a,0xFF324)>=46{return loop_restart_dispatch(s,table)}
+      return {ok=true,boundary=read_u32(a,0xFF324)>=45?u32(0x006C68D6):u32(0x006C4290)}
+     }
+    }
+    if s.loop_checkpoint==0x006C668E||read_u32(a,0xFF260)!=0x31444C57{return {ok=true,boundary=0x006C668E}}
+    club:=loop_restart_club_story(s,read_u32(fixture,0x20))
+    if !club.ok||club.boundary!=0x006C66A3||s.loop_checkpoint==0x006C66A3||read_u32(a,0xFF300)!=0x31595453{return club}
+    return loop_restart_story_select(s,table,fixture)
+   }
+  }
+  return {ok=true,boundary=0x006C6420}
+ }
+ if read_u32(a,0xFF320)!=0&&s.loop_checkpoint!=0x006C4290{return loop_restart_dispatch(s,table)}
+ return {ok=true,boundary=0x006C4290}
+}
+
+loop_restart_notify_flag :: proc(s:^Match_State,id:u32)->(u32,bool){
+ a:=s.fixture.arena[:];if read_u32(a,0xFF1C0)!=0x324C4143{return 0,false}
+ limit:=read_u32(a,0xFF174);count:=int(read_u32(a,0xFF1B4));index:=transmute(i32)(id-limit+16);flag:=u32(0)
+ if index>=0&&int(index)<count{
+  if index>=32{return 0,false};token:=read_u32(a,0xFF1C4+int(index)*4);if token==0{return 0,false}
+  row,valid:=loop_record(a,token,4);if !valid{return 0,false};flag=read_u32(row,0)
+ }
+ return rec.notify_manager_flag(transmute(i32)id,limit,count,flag),true
+}
+
+// Reached 0069EB50: the original 00544820, 0053B900 and 005A0590 paths.
+// Raw typed records, not precomputed helper results. Enabled alias traversal
+// remains a boundary before its uncaptured globals are read.
+loop_restart_club_story :: proc(s:^Match_State,token:u32)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];s.loop_restart_notify=0
+ done:=Loop_Off_Ball{ok=true,boundary=0x006C66A3}
+ if token==0{return done}
+ count:=read_u32(a,0xFF270);if count!=2{return {}}
+ entry:=-1
+ for i in 0..<int(count){if read_u32(a,0xFF274+i*20)==token{entry=0xFF274+i*20;break}}
+ if entry<0{return {}}
+ club,ok:=loop_record(a,token,0x245);if !ok{return {}}
+ nation_token:=read_u32(club,0x53);if nation_token==0{return done}
+ if nation_token!=read_u32(a,entry+4){return {}}
+ nation,valid:=loop_record(a,nation_token,0x120);if !valid{return {}}
+ id:=read_u32(club,0);extra,total:=read_u32(a,0xFF264),read_u32(a,0xFF268)
+ regular:=transmute(i32)id<transmute(i32)(total-2*extra)
+ eligible:=false
+ if !regular {
+  eligible=transmute(i32)id<transmute(i32)(total-extra)&&transmute(i32)read_u32(nation,0x88)>150
+ }else{
+  league_token:=read_u32(club,0x57);if league_token==0{return done}
+  // 00540A50 called with required=1. Its early return reads no alias globals.
+  if club[0x244]!=0{return {ok=true,boundary=0x00540AF6}}
+  if read_u32(a,0xFF26C)==0{return done}
+  slot_token:=read_u32(a,entry+8);if slot_token==0{return {}}
+  slot,slot_ok:=loop_record(a,slot_token,4);if !slot_ok{return {}}
+  eligible=read_u32(slot,0)!=0&&nation[0x11C]&2!=0
+ }
+ if !eligible{return done}
+ // 0053B900 uses the same signed upper-partition threshold.
+ if !regular{return done}
+ // 005A0590 repeats the same alias early return before indexing finances.
+ if club[0x244]!=0{return {ok=true,boundary=0x00540AF6}}
+ rating,rating_ok:=loop_record(a,read_u32(a,entry+12),2);if !rating_ok{return {}}
+ if i16(read_u16(rating,0))>=3000{return done}
+ balance,balance_ok:=loop_record(a,read_u32(a,entry+16),8);if !balance_ok{return {}}
+ // Original compares a signed WORD and then a signed high DWORD. A zero
+ // high DWORD cannot pass its subsequent unsigned low-DWORD comparison.
+ s.loop_restart_notify=u32(transmute(i32)read_u32(balance,4)<0)
+ return done
+}
+
+// 006C66A3..006C68D6. Literal runtime club IDs and country classification;
+// actual optional commentary remains a boundary when this path selects it.
+loop_restart_story_select :: proc(s:^Match_State,table:[]i32,fixture:[]u8)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];code:=u32(0);side:=u32(0)
+ if s.loop_restart_notify!=0 {
+  club,ok:=loop_record(a,read_u32(fixture,0x20),0x57);if !ok{return {}}
+  nation,valid:=loop_record(a,read_u32(club,0x53),0x78);if !valid{return {}}
+  if nation[0x77]==8{code=0x2129;side=1}
+ }
+ if code==0 {
+  home,ok:=loop_record(a,read_u32(fixture,0x1C),0x57);if !ok{return {}}
+  id:=read_u32(home,0);codes:=[7]u32{0x2127,0x2128,0x2163,0x2166,0x212B,0x212C,0x212D}
+  for candidate,j in codes {
+   draw,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return {}}
+   if draw==0&&id==read_u32(a,0xFF304+j*4){code=candidate;break}
+  }
+  if code==0 {
+   nation,valid:=loop_record(a,read_u32(home,0x53),0x77);if !valid{return {}}
+   switch i8(nation[0x76]) {
+   case 4,12,13:
+    draw,draw_ok:=r.bounded(&s.model.random,table,2,s.model.precision);if !draw_ok{return {}}
+    if draw!=0{code=0x216A}else if nation[0x76]==13{code=0x2167}else{code=0x216B}
+   case 14:code=0x2118
+   }
+  }
+ }
+ if code!=0{
+  s.loop_action_message={code,FIXTURE_BASE,255,side,255,255,0,1}
+  return {ok=true,boundary=0x006C68D1}
+ }
+ if read_u32(a,0xFF320)!=0&&s.loop_checkpoint!=0x006C4290{return loop_restart_dispatch(s,table)}
+ return {ok=true,boundary=0x006C4290}
+}
+
+loop_restart_dispatch :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
+ a:=s.fixture.arena[:]
+ if a[0x8EB2]==2{return loop_restart_throwin(s)}
+ if read_u32(a,0xFF324)>=46&&a[0x8EB2]==7{
+  if read_u32(a,0xFF324)>=47{return loop_restart7_prepare(s,table)}
+  return {ok=true,boundary=0x006C4820}
+ }
+ return {ok=true,boundary=0x006C4290}
+}

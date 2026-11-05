@@ -1,4 +1,601 @@
-# STATUS — 2026-10-27
+# STATUS — 2026-11-04
+
+## Pomiar live G2 i G3 (2026-11-05)
+
+[Przebieg i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md). Z 55 kolejnych
+zwykłych powrotów zarejestrowanych w CrossOver Odin porównuje próbki
+**40 pełnych obiegów** i **31 801 losowań w tej samej kolejności**.
+Pierwsza różnica jest na wejściu do obiegu 41, po czterech losowaniach
+wywołującego na `006DB2E8`.
+Nowy odcinek ma **55 powrotów live i 110 próbek kolejki**.
+Potwierdza wywołanie formatera na `006D7DAF` oraz różnicę RNG
+po pierwszym zgodnym obiegu Odina. Odtworzenie pobrania komentarzy
+dało identyczne pierścienie w trzech oknach; pozostaje formater.
+
+W pierwszym odcinku potwierdzono **10 pełnych łańcuchów komendy 11**.
+Częściowy ślad drugiej połowy zawiera 32 takie akcje. Odin zgadza się
+w nim przez **8 obiegów**, **7 006 losowań** i **3 pełne łańcuchy**.
+W dziewiątym obiegu port wybiera zawodnika po strzale i rozstrzyga
+kierunek przez `006CFC60`. Zatrzymuje się na `007024F9`, kiedy
+wywołujący odbiera wynik. Ślad ma wejściową listę zdarzeń i nie ma zweryfikowanej
+migawki końcowej.
+
+**G2 i G3 pozostają otwarte.** G2 wymaga zgodności 55 obiegów,
+pracy wywołującego i skutków okresów. G3 wymaga 20 pełnych
+łańcuchów jednej klasy w jednym ciągłym porównaniu.
+Przeszło **314/314 regresji pętli**.
+
+## 55 pełnych obiegów we wspólnym scenariuszu (2026-11-05)
+
+[Zapis weryfikacji](LOOP-55-2026-11-05.md). Pętla
+`006B98C0 → 007103E0 → 007109F0` kończy **55 z 55 obiegów bez resetu**
+i bez zatrzymania na granicy. Izolowany oryginał i Odin mają
+identyczną arenę 1 MiB, końcowy zegar 72 i **43 648 losowań w tej samej
+kolejności**. Przeszło **314/314 regresji pętli**.
+Czyste odtworzenie potwierdziło 2 422
+plików surowych i 1 203 pochodnych.
+
+**Punkty 3–4 domknięte dla wspólnego scenariusza kontrolowanego.**
+**G2 pozostaje otwarta do porównania z ciągłym śladem live i odbioru
+skutków okresów. G3 pozostaje otwarta do weryfikacji co najmniej 20
+akcji jednej klasy przez wynik, posiadanie i następną akcję.**
+
+## Stan 6, komendy 55 i 91 oraz 41 pełnych obiegów (2026-11-05)
+
+[Porównanie z oryginałem](LOOP-STATE6-2026-11-05.md) obejmuje wybór i
+wykonanie komendy 55 po wznowieniu, akcję komendy 91 przy własnej
+bramce i korektę dopuszczalnej bazy oceny przy odbiorze. Z budżetem 41
+obie wersje kończą **41 pełnych obiegów** z identyczną areną 1 MiB i
+**32 020 zgodnymi losowaniami**. Próba z budżetem 55 ma **41 pełnych
+obiegów z 42 podjętych** i **32 494 zgodne losowania**. Granicą jest
+`00712EAF`, początek obliczania premii z pola zawodnika `0x95`.
+
+Przeszło **300/300 regresji pętli**. Test oceny
+kandydata sprawdził dodatkowo 73 728 wcześniejszych przypadków.
+Punkty 3–4 i bramki G2/G3 pozostają otwarte. Wynik pochodzi z
+kontrolowanego replayu prywatnego.
+
+## Wznowienie zdarzenia 6 w 33. obiegu (2026-11-05)
+
+[Porównanie z oryginałem](LOOP-RESTART6-2026-11-05.md) obejmuje wybór gałęzi,
+rozstawienie obu drużyn, wybór wykonawcy i powrót do kolejki zawodników.
+Na wejściu do dispatchera `00710AAF` cała arena 1 MiB i **25 253 losowania**
+są zgodne. Wykonano **32 pełne obiegi z 33 podjętych przy budżecie 55**.
+W 33. obiegu zegar dochodzi do 48, a pierwszy zawodnik trafia do gałęzi
+stanu 6 (`00710E14`). Następny krok obejmuje wybór z selektorem 55
+na `00710F21` i wykonanie komendy 55 na `00710F81`.
+
+**293/293 regresji pętli przeszło**. Czyste odtworzenie
+potwierdziło 2254 plików surowych i
+1119 pochodnych. Punkty 3–4 i bramki G2/G3
+pozostają otwarte. Dowód dotyczy kontrolowanego replayu prywatnego.
+
+## Zdarzenie po interwencji i32 pełne obiegi — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER-PHASE-2026-11-04.md): podłączono wybór wykonawcy
+kind6, rzeczywisty komentarz1F79 oraz pełny powrót z obsługi interwencji.
+**32 pełne /33 podjęte /55 żądanych**, arena1 MiB i **24780 RNG bez różnic**.
+Osobny budżet32 kończy się bez granicy, z24760 RNG. Poprzedni wynik
+obejmował31 pełnych obiegów. Pięć punktów ma identyczne powtórzenia
+i neutralny obserwator. **289/289 regresji pętli PASS**, przekłamania114/116/125/116/117
+wykryte; nieaktywne deskryptory2/2/2/2/2 osobno.
+Archiwum1713 plików /216 etykiet, rejestr432 kontroli;
+czyste odtworzenie2222 surowych /1103 pochodnych, ochrona lokalnych różnic PASS.
+Następna granica: **006C6297** w33. obiegu — gałąź taktyczna wznowienia
+zdarzenia6, przed zegarem, energią i kondycją. Komenda45 omija006BB8D0;
+nie przypisano tej ścieżce niewykonanego rozpoczęcia fazy.
+Bez nowych odczytów live ani zmian chronionych plików i wejścia.
+**Punkty3–4 i G2/G3 otwarte.** Obiegi roota nie są liczbą akcji G3.
+
+## Stan13 i zdarzenie po interwencji — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER-PRIOR-2026-11-04.md): podłączono test roli
+posiadacza i RNG20, pełną interwencję dla komendy45, zastosowanie jej wyniku,
+komentarz1FEA oraz wybór dalszego zdarzenia. Naprawiono odczyt właściwego
+signed wyjścia1 przy wyborze dodatkowego komentarza.
+**31 pełnych /32 podjęte /55 żądanych**, arena1 MiB i **24755 RNG bez różnic**.
+Pięć punktów ma identyczne powtórzenia i neutralny obserwator.
+**284/284 regresji pętli PASS**, przekłamania115/115/110/112/116 wykryte;
+nieaktywne deskryptory2/2/2/2/2 osobno. Archiwum1673 plików /211 etykiet,
+rejestr427 kontroli; czyste odtworzenie2182 surowych /1083 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006F17C2** w32. obiegu,
+przed dalszą obsługą zdarzenia i przygotowaniem fazy. Flaga1, float1.5,
+przygotowany kod1F79, dodatkowy kod−1, event8EB2=6. Kod1F79 nie jest
+jeszcze wyemitowany. Bez nowych odczytów live ani zmian chronionych plików
+i wejścia. **Punkty3–4 i G2/G3 otwarte.** Liczba pełnych obiegów nadal31.
+
+## Pełny powrót ze starcia i31 obiegów — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER-RETURN-2026-11-04.md): podłączono skutki próby
+przeciwnika, komentarz1F62, przejęcie i rozstawienie piłki, busy, końcowe
+premie oraz pełny powrót do callera. **31 pełnych /32 podjęte /55 żądanych**,
+arena1 MiB i **24740 RNG bez różnic**. Osobny budżet30 kończy się w całości
+bez granicy, z23074 RNG. Poprzedni wynik obejmował29 pełnych obiegów.
+Siedem punktów ma identyczne powtórzenia i neutralny obserwator.
+**279/279 regresji pętli PASS**, przekłamania106/109/110/111/112/103/113 wykryte;
+nieaktywne deskryptory2/2/2/2/2/2/2 osobno. Archiwum1633 plików /206 etykiet,
+rejestr422 kontroli; czyste odtworzenie2142 surowych /1063 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006F0EA9** w32. obiegu,
+dla posiadacza z poprzednim stanem13 i wybranym przeciwnikiem; test roli
+oraz warunkowe RNG20 pozostają do połączenia.
+Bez nowych odczytów live ani zmian wejścia, EXE, zapisu i tablicy RNG.
+**Punkty3–4 i G2/G3 otwarte.** Obiegi roota nie są liczbą akcji G3.
+
+## Starcie po wyborze przeciwnika — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER-PAIR-2026-11-04.md): podłączono rzeczywistą
+ocenę ryzyka pary006CFE10, komentarz1F4D oraz pełne rozstrzygnięcie kierunku
+006CFC60/006E9820 dla komendy19. WynikAL=0, inicjalizowane wyjście1=0,
+flaga30=0. **29 pełnych /30 podjętych /55 żądanych**, arena1 MiB i
+**22875 RNG bez różnic**; poprzednia granica kończyła się na22861 RNG.
+Trzy punkty mają identyczne powtórzenia i neutralny obserwator.
+**272/272 regresji pętli PASS**, przekłamania102/103/103 wykryte;
+nieaktywne deskryptory2/2/2 osobno. Archiwum1577 plików /199 etykiet,
+rejestr415 kontroli; czyste odtworzenie2086 surowych /1035 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006F131F**, przed dalszym
+powrotem do callera i zapisami skutków akcji przeciwnika.
+Bez nowych odczytów live ani zmian wejścia, EXE, zapisu i tablicy RNG.
+**Punkty3–4 i G2/G3 otwarte.** Liczba pełnych obiegów nadal wynosi29.
+
+## Powrót posiadacza po komentarzu — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-NOTICE-CARRIER-2026-11-04.md): podłączono kontynuację
+po00713AD2, akcję17 bez przeciwnika i wybór przeciwnika w kolejnej akcji18.
+Naprawiono brak wyzerowania match+1A7 po powrocie dispatchera oraz podłączono
+istniejącą klasyfikację relacji zawodników z surowych rekordów.
+**29 pełnych /30 podjętych /55 żądanych**, arena1 MiB i **22861 RNG bez różnic**.
+Wybrany przeciwnik20007324, wynik110, komenda19; wynik posiadacza44/akcja18.
+Trzy punkty mają identyczne powtórzenia i neutralny obserwator.
+**269/269 regresji pętli PASS**, przekłamania94/92/101 wykryte;
+nieaktywne deskryptory2/2/2 osobno. Archiwum1553 plików /196 etykiet,
+rejestr412 kontroli; czyste odtworzenie2062 surowych /1023 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006F0E5D**, przed wywołaniem
+starcia/ryzyka006CFE10 na006F0E75 dla wybranego przeciwnika.
+Bez nowych odczytów live ani zmian wejścia, EXE, zapisu i tablicy RNG.
+**Punkty3–4 i G2/G3 otwarte.** Liczba obiegów roota nie jest liczbą akcji G3.
+
+## Przyjęcie po pominięciu pierwszego kierunku — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RECEIVE-SKIP-2026-11-04.md): podłączono drugi call
+006CFC60 po pierwszym niezerowym RNG5, pełny wynik i powrót do wspólnych
+modułów przyjęcia. Naprawiono brak wspólnego końca odzyskania piłki po
+zagnieżdżonym ruchu, w tym rzeczywisty RNG0. Podłączono komentarz1F44 i bonus25.
+**28 pełnych /29 podjętych /55 żądanych**, arena1 MiB i **22181 RNG bez różnic**.
+Cztery punkty mają identyczne powtórzenia i neutralny obserwator.
+**266/266 regresji pętli PASS**, przekłamania87/85/92/88 wykryte;
+nieaktywne deskryptory2/2/2/2 osobno. Archiwum1529 plików /193 etykiet,
+rejestr409 kontroli; czyste odtworzenie2038 surowych /1011 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **00713AD2**, po komentarzu
+i bonusie, przed dalszą decyzją ruchu posiadacza. Bez nowych odczytów live
+ani zmian wejścia, EXE, zapisu i tablicy RNG. **Punkty3–4 i G2/G3 otwarte.**
+
+## Wznowienie(2,3) i zagnieżdżony ruch — 2026-11-04, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RESTART7-MID-2026-11-04.md): odebrano poprzednie
+połączenie ustawienia piłki (259/259 regresji), podłączono layout wznowienia7
+z piłką(2,3), wybór wykonawcy i zagnieżdżone007103E0. Naprawiono powrót z
+wewnętrznego position_chain, który zapisywał stan w zewnętrznym zawodniku.
+**28 pełnych /29 podjętych /55 żądanych**, arena1 MiB i **21992 RNG bez różnic**.
+Trzy nowe punkty mają identyczne powtórzenia i neutralny obserwator.
+**262/262 regresji pętli PASS**, przekłamania82/81/83 wykryte;
+nieaktywne deskryptory2/2/2 osobno. Archiwum1497 plików /189 etykiet,
+rejestr405 kontroli; czyste odtworzenie2006 surowych /995 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006F7A8F**, dalsza gałąź
+przyjęcia po niezerowym pierwszym RNG5 i wyzerowaniu frame54.
+Bez nowych pomiarów live i zmian wejścia, EXE, zapisu oraz tablicy RNG.
+**Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Dwadzieścia cztery pełne obiegi i kierunek komendy33 — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RARE-DIRECTION-2026-10-30.md): połączono osiągnięte
+ramię006FCF2C z pozycji(2,5), rzeczywisty call kierunku0070EE2E, jego pełny
+moduł, komentarz starcia1F62 i przejęcie piłki z cooldown=-95.
+**24 pełne /25 podjętych /55 żądanych**, arena1 MiB i **18850 RNG bez różnic**.
+Cztery punkty: powtórzenia identyczne i neutralny obserwator.
+**255/255 regresji pętli PASS**, przekłamania74/73/80/75 wykryte;
+nieaktywne deskryptory2/2/2/2 osobno. Archiwum1441 plików /182 etykiet,
+rejestr398 kontroli; czyste odtworzenie1950 surowych /967 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **0070FC0A**, dalsze progi
+wyniku starcia i osiągnięta droga do006CD770. Bez nowych pomiarów live ani
+zmian wejścia, EXE, zapisu i tablicy RNG. **Punkty3–4 i G2/G3 otwarte.**
+
+## Dwadzieścia trzy pełne obiegi po komendzie55 — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-STATE7-ACTION-2026-10-30.md): połączono dispatch stanu7,
+selektor55, rzeczywiste argumenty komendy, jej osobny ranking i flagę pominięcia
+ponownego wyboru celu. Dalej komentarz1F7D, faza/czas piłki, skan w trybie4
+oraz istniejące arrival/parent. **23 pełne /24 podjęte /55 żądanych**,
+arena1 MiB i **18089 RNG bez różnic**. Pięć punktów kontrolnych ma identyczne
+powtórzenia i neutralność obserwatora. **251/251 regresji pętli PASS**;
+przekłamania68/70/78/81/75 wykryte, po dwa nieaktywne deskryptory osobno.
+Archiwum1409 surowych plików /178 etykiet, rejestr394 kontroli;
+czyste odtworzenie1918 surowych /951 pochodnych i ochrona lokalnych różnic PASS.
+Następna granica: **006FCF2C**, komenda60 poza obsługiwanymi strefami
+bramkowymi i odzyskania piłki, w częściowym24. obiegu. Bez nowych pomiarów
+live i zmian wejścia, EXE, zapisu oraz tablicy RNG. **Punkty3–4 i G2/G3 otwarte.**
+
+## Wykonawca wznowienia i powrót do dispatchera — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RESTART7-TAKER-2026-10-30.md): połączono osiągniętą gałąź
+selektora kind7, wybór wykonawcy, ruch do piłki, ustawienie posiadacza, kierunku
+i czasu200. **21 pełnych /22 podjęte /55 żądanych**, arena1 MiB i **16247 RNG
+bez różnic**. Dwudziesty drugi call przechodzi już zegar, energię i kondycję,
+lecz zatrzymuje się w dispatcherze stanu7. Dwa nowe warianty: identyczne
+powtórzenia i neutralność obserwatora. **246/246 regresji pętli PASS**;
+przekłamania62/63 wykryte, po dwa nieaktywne deskryptory osobno.
+Archiwum1369 surowych plików /173 etykiety, rejestr389 kontroli;
+czyste odtworzenie1878 surowych /931 pochodnych i ochrona lokalnych różnic PASS.
+Następna granica: **00710AAF →00710D64**, wybór akcji
+**006C6A30(selector55)** z callera00710DAA. Bez nowych pomiarów live i zmian
+wejścia, EXE, zapisu oraz tablicy RNG. **Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Dwadzieścia jeden pełnych obiegów i ustawienie wznowienia — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RESTART7-CONTINUATION-2026-10-30.md): domknięto zapisF582=0
+oraz powrót po stanie7, uzupełniono relokację indexed FLD006CF257 z tablicy
+00A15E44 i podłączono właściwy dispatch wznowienia po bramce score/commentary.
+Przygotowanie006C4820 wykorzystuje surowe gridy, rzeczywistą kolejność ruchów,
+przeliczanie linii i zerowanie busy. **21 pełnych /22 podjęte /55 żądanych**,
+arena1 MiB i **15847 RNG bez różnic**. Dwudziesty drugi call zatrzymuje się przed
+zegarem/energią/kondycją; trzy nowe punkty powtórzone na końcowych źródłach.
+**244/244 regresji pętli PASS**, przekłamania56/57/62 wykryte; po dwa
+nieaktywne deskryptory osobno. Archiwum1353 surowe pliki /171 etykiet,
+rejestr387 kontroli; czyste odtworzenie1862 surowych /923 pochodnych,
+ochrona lokalnych różnic PASS. Następna granica: **006C49DF →
+006CEB90(side0, kind7, NULL)**, wybór wykonawcy wznowienia. Bez nowych pomiarów
+live ani zmian wejścia, EXE, zapisu i tablicy RNG. **Punkty3–4 i G2/G3 otwarte.**
+
+## Dwadzieścia pełnych obiegów i przejście do stanu7 — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-PHASE255-CONTINUATION-2026-10-30.md): połączono przejęcieNULL
+w fazie4 bez flagi czystego toru, decyzję2 przy fazie255, komendę62 bramkarza,
+pełny lookup zwykłego callera006FA250 oraz komentarz1F78 i skutki stanu7.
+**20 pełnych /21 podjętych /55 żądanych**, arena1 MiB i **15834 RNG bez
+różnic** do006FA482, przed ostatnim zapisem zerującymF582. Siedem nowych
+punktów powtórzonych na końcowych źródłach. **241/241 regresji pętli PASS**;
+przekłamania54/103/51/59/56/61/56 wykryte. Nieaktywne deskryptory są wykazane osobno.
+Archiwum1329 surowych plików /168 etykiet, rejestr384 kontroli;
+czyste odtworzenie1838 surowych /911 pochodnych, ochrona lokalnych różnic PASS.
+Kolejny krok: ostatni zapis/return stanu7 i uzupełnienie relokacji instrukcji
+006CF257 odczytującej tablicę00A15E44. **Brak potwierdzenia zgodności po006FA482.**
+Bez nowych odczytów live ani zmian wejścia, EXE, zapisu i tablicy RNG.
+**Punkty3–4 i G2/G3 pozostają otwarte**;20 rootów nie dowodzi20 akcji tej samej klasy.
+
+## Siedemnaście pełnych obiegów po włączeniu0070EC80 — 2026-10-30, wariant kontrolowany
+
+[Zakres i dowody](LOOP-DRIBBLE-CONTINUATION-2026-10-30.md): połączono decyzję2,
+prefiks i pełny selektor kind16, NULL/komentarz1F40, wspólne ryzyko dwóch
+graczy, osiągnięty wynik starcia/216D oraz bonus rankingu00712EAF.
+**17 pełnych /18 podjętych /55 żądanych**, arena1 MiB i **13659 RNG bez
+różnic**. Dziewięć nowych punktów powtórzonych na końcowych źródłach.
+**234/234 regresji pętli PASS**; wspólny moduł wyniku starcia:24576 przypadków,
+469 przekłamań odrzuconych. Próby pętli49/52/58/55/58/59/96/97/53 wykryte;
+nieaktywne zakresy i nieobserwowalny na tej ścieżce wpływ aux2D są jawnie
+wydzielone. Archiwum1273 surowych plików /161 etykiet, rejestr377 kontroli;
+czyste odtworzenie1782 surowych /883 pochodnych, ochrona lokalnych różnic PASS.
+Następna granica: **006F979B, NULL/faza4/frame40=0**, odmienna od wcześniejszej
+ścieżki216E. Alternatywny call kierunku0070EE2E pozostaje granicą przed
+niezmierzonym outputem frame28. Bez nowych odczytów live i zmian wejścia,
+EXE, zapisu ani tablicy RNG. **Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Czternaście pełnych obiegów po komendzie91 — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-BACKWARD-PHASE4-CONTINUATION-2026-10-29.md): połączono
+osiągniętą gałąź strony1/fazy4 z callera00711F33, cztery RNG celu, komendę91,
+ranking ze wspólnej tablicy91/92, komentarz1F6F i dalszy ruch piłki.
+**14 pełnych /15 podjętych /55 żądanych**, arena1 MiB oraz **11488 RNG bez
+różnic**. Dwa nowe punkty powtórzone na końcowych źródłach.
+**225/225 regresji PASS**, przekłamania52/52 i103/103 wykryte; po jednym
+nieaktywnym zakresie osobno. Archiwum1201 surowych plików /152 etykiety,
+rejestr368 kontroli; czyste odtworzenie1710/847. Następna granica:
+**00713769, decyzja2 dispatchera**. Bez nowych odczytów live i zmian
+wejścia/EXE/zapisu/RNG. **Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Dwanaście pełnych obiegów po kolejnym odbiorze — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RECEIVE-SECOND-CONTINUATION-2026-10-29.md): połączono
+rzeczywisty ABI i wykonanie drugiego006CFC60 (9/23 w odwróconej kolejności),
+wygrane przejęcie fazy4 z1F5D, cel strony0 i akceptację92 oraz swobodne
+przejęcie z216E. **12 pełnych /13 podjętych /55 żądanych**, arena1 MiB
+oraz **10043 RNG bez różnic**. Osiem nowych punktów powtórzonych na końcowych
+źródłach. **223/223 regresji PASS**, przekłamania48/52/49/41/49/46/51/43
+wykryte w całości; po jednym nieaktywnym zakresie osobno. Archiwum1185
+surowych plików /150 etykiet, rejestr366 kontroli; czyste odtworzenie1694/839.
+Nowe **006FA490**: caller00711F33, slot22, strona1, pozycja(5,9), kąt210,
+faza4, argumenty(4,0). Wymaga innej gałęzi celu niż właśnie połączona
+strona0/caller007137AC. Bez nowych odczytów live ani zmian wejścia/EXE/zapisu/RNG.
+**Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Ósmy pełny obieg i kolejny odbiór piłki — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER15-CONTINUATION-2026-10-29.md): połączono
+współczynnik/bramkę selektora15, odrzucenie obu rzeczywistych kandydatów
+(slot28 i30), NULL i istniejący wynik ruchu. Siódmy i ósmy obieg zakończone.
+Dalsza bramka odbioru w polu bramkowym także połączona. **8 pełnych /9 podjętych
+/55 żądanych**, arena1 MiB i **6619 RNG bez różnic**. Nowa granica **006F7AAD**:
+drugie wywołanie006CFC60 w dziewiątym obiegu, odwrócona kolejność uczestników
+9/23; argumenty i inicjalizacja wyjść wymagają osobnego adaptera.
+**215/215 regresji PASS**, przekłamania41/45/41/45/46 wykryte w całości;
+nieaktywne przypadki osobno2/2/2/1/1. Archiwum1121 surowych plików /142 etykiety,
+rejestr358 kontroli; czyste odtworzenie1630/807. Bez nowego live ani zmiany
+wejścia/EXE/zapisu/RNG.
+Zaakceptowany kandydat15 nadal kończy się granicą006C8DE5.
+**Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Szósty pełny obieg po ruchu z piłką — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER17-CONTINUATION-2026-10-29.md): połączono
+współczynnik i bramkę kandydata17, rzeczywisty powrót selektora z NULL,
+komentarz20D2, powrót całego ruchu do roota oraz jego losowanie zależne od akcji.
+**6 pełnych /7 podjętych /55 żądanych**, zgodność areny1 MiB i **5140 RNG**.
+Naprawiono kierunek ograniczenia przyrostu19C oraz zbyt wczesną publikację
+pozycji piłki przed reakcjami (kąt zawodnika22:303 zamiast348).
+**210/210 regresji PASS**, testy przekłamań44/48/43/41/39/37 PASS; po dwa
+nieaktywne przypadki osobno. Archiwum1081 surowych plików /137 etykiet,
+rejestr353 kontroli; czyste odtworzenie1590/787. Bez nowego live ani zmiany
+wejścia/EXE/zapisu/RNG.
+Następna granica to **006C8964 w siódmym obiegu: inny caller, komenda15,
+kandydat2000785E (slot28)**. Nie dziedziczy zakończonego zakresu17.
+**Punkty3–4 i G2/G3 nadal otwarte.**
+
+## Caller i ranking ruchu z piłką — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CARRIER17-2026-10-29.md): połączono caller od00713A8E,
+rzeczywiste argumenty komendy17 oraz ranking z atrybutu13C (wynik126).
+Zgodność całej areny i RNG do pierwszego dopuszczonego kandydata
+**006C8964 po4376 RNG**. Nadal **5 pełnych /6 podjętych /55 żądanych**;
+szósty obieg częściowy. **204/204 regresji PASS**, aktywne przekłamania35/39/36
+wykryte w całości, po dwa nieaktywne przypadki oddzielnie. Archiwum1033
+surowych plików /131 etykiet, czyste odtworzenie1542/763. Bez nowego live
+ani zmiany wejścia. Następne: współczynnik i dopuszczenie kandydata od006C8964,
+dalszy wybór celu i wynik ruchu, powrót do callera/roota. **Punkty3–4 oraz
+G2/G3 pozostają otwarte.** Dodatkowe powtórzenie dwóch wcześniejszych
+checkpointów w CrossOver nie wykonało się z powodu limitu automatycznego
+przeglądu uprawnień; ich korpusy przeszły świeżą regresję.
+
+## Zerowy wynik i cel ruchu z piłką — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-SCORE-ZERO-2026-10-29.md): usunięto osiągniętą granicę
+0071272C, połączono wynik `13³+1000`, właściwy powrót do dispatchera oraz
+wyznaczenie celu i obrót zawodnika. Zgodność do **00713A8E po4372 RNG**;
+rzeczywisty ograniczony cel(0,0), cała arena i uporządkowany RNG bez różnic.
+Nadal **5 pełnych /6 podjętych /55 żądanych**: szósty obieg pozostaje częściowy.
+**201/201 regresji PASS**, testy przekłamań87/87/87/89 PASS. Archiwum1009
+surowych plików /128 etykiet; czyste odtworzenie1518/751. Nie ma nowego wejścia
+live ani nowych późniejszych odczytów — wykorzystano ten sam jawny wariant
+kontrolowany. Następne: caller od00713A8E i dalszy ruch z piłką (osiągana
+komenda17, podczas gdy dotychczasowy scorer obejmuje15). **Punkty3–4 oraz
+G2/G3 pozostają otwarte.**
+
+## Piąty pełny obieg po autach — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-COMMAND54-2026-10-29.md): komenda54 po wyborze adresata
+jest połączona z akceptacją, rankingiem, komentarzem1F7B, lotem piłki i powrotem
+do dispatchera. **5 pełnych /6 podjętych /55 żądanych** wywołań roota w jednej
+ciągłej pętli, zgodność do **0071272C po4361 RNG**. Szósty obieg zatrzymuje się
+na gałęzi zerowego wyniku bramki punktowej. Naprawiono nadmiarowe losowanie
+w komendzie54 i czas lotu2→3; usunięto obserwację niezainicjalizowanego jeszcze
+lokalnego WORD+AA na nowej granicy. Pełna arena, RNG i zainicjalizowane ABI
+zgodne. **197/197 regresji PASS**, testy przekłamań38/40/26/27/83 PASS.
+Archiwum977 surowych plików /124 etykiety; czyste odtworzenie1486/735.
+To nadal jawny wariant starszego held roota z późniejszymi odczytami danych,
+bez nowego pomiaru live. Następne: gałąź0071272C i kolejne faktycznie osiągnięte
+granice. **Punkty3–4 i G2/G3 pozostają otwarte.**
+
+## Aut wraca do pętli i wybiera adresata — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RESTART-THROWIN-2026-10-29.md): wybór komentarza,
+pełny osiągnięty aut006C4290, powrót do głównej pętli i rzeczywisty wybór
+adresata006C6A30 w stanie2 są połączone. Zgodność do **00710BD1 po 3451 RNG**:
+wykonawca slot6, adresat slot7, cel(6,7), komenda54. Pełna arena1 MiB i RNG
+zgodne; **192/192 regresji PASS**, testy przekłamań22/24/24/25/28 PASS.
+Nadal **4 pełne / 5 podjętych / 55 żądanych**: piąty obieg jest częściowy,
+choć aut już wraca do callera i zegar przechodzi6→7. To jawny wariant starszego
+wejścia z późniejszymi odczytami kalendarza, klubów i ID; nie nowy pomiar live.
+Archiwum937 surowych plików /119 etykiet, rejestr335 kontroli; czyste odtworzenie1446/715. Następne:
+caller00710BD1→00710C4F i wykonanie komendy54 przez006FA250. Wybrany dodatkowy
+komentarz nadal ma granicę006C68D1. **Punkty 3–4 i G2/G3 pozostają otwarte.**
+
+## Helper klubu wraca do wznowienia — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-RESTART-CLUB-2026-10-29.md): osiągnięty przebieg
+`0069EB50` połączony z surowym kontekstem klubu, ligi i finansów. Rzeczywiste
+`00544820`, `0053B900` i `005A0590` wykonują się w prywatnym oryginale;
+port zwraca ten sam wynik0 w **006C66A3 po 3005 RNG**. Ocena6769 nie przechodzi
+signed progu3000, więc saldo nie jest dereferencjonowane. **187/187 regresji
+PASS**, testy przekłamań20/20. Nadal **4 pełne / 5 podjętych / 55 żądanych**;
+nie przybył obieg ani pomiar live. To jawny wariant starszego roota z późniejszymi
+odczytami kalendarza i klubów. Archiwum890/113; czyste odtworzenie siedmiu
+archiwów1399/692. Kolejne: dalszy wybór komentarza od006C66A3, brakujące ID
+klubów i wznowienie006C4290. **Punkty 3–4 oraz G2/G3 pozostają otwarte.**
+
+## Bramki menedżera i wybór komentarza — 2026-10-29, wariant kontrolowany
+
+[Zakres i dowody](LOOP-CALENDAR-COMPOSITE-2026-10-29.md): połączono rzeczywisty
+`notify_manager_flag`, obie osiągnięte bramki menedżera oraz dalszą pętlę
+strategii. Kontynuacja dochodzi do **006C668E po 3005 RNG**; arena i kolejność
+losowań zgodne. To jawny wariant kontrolowany: wcześniejsze wejście
+`loop-restart-live-20261028c` plus późniejszy stabilny odczyt wiersza kalendarza.
+**Nie jest nowym pomiarem live. Nadal 4 pełne / 5 podjętych / 55 żądanych.**
+Regresja **186/186 PASS**, testy przekłamań **15/15, 19/19 i 15/15**.
+Archiwum pętli: 875 surowych plików / 111 etykiet; siedem archiwów odtwarza
+1384 surowe i 685 pochodnych plików identycznie. Następna granica: kontekst
+klubu/rozgrywek dla `0069EB50`, najpierw zależności `00544820`, potem dalsze
+wznowienie i `006C4290`. **Punkty 3–4 oraz G2/G3 pozostają otwarte.**
+
+## Obie oceny nastawienia i bramka menedżera — 2026-10-29, praca trwa
+
+[Dowody i zakres](LOOP-RESTART-COACH-2026-10-29.md): drugie22 ratingi i sumy
+**8190/5900 zgodne**, relacje005408C0→0053D980 połączone na surowym grafie.
+Korekta menedżera zgodna (1.0→0.9333333333333333), obie oceny wracają
+zAL=2/4 do wznowienia. Dalsza pętla dochodzi do **006C5985 po3000 RNG**.
+Nadal **4 pełne /5 podjętych /55 żądanych**. Nowy oracle relacji4096/0,
+wcześniejsze63360 ratingów PASS; **183/183 regresji pętli PASS**.
+Archiwum844/107, czyste odtworzenie siedmiu archiwów1353/670.
+Brakujący historyczny rekord: flaga005FD210,index15 z16. Późniejszy stabilny
+odczyt flagi0 zachowano oddzielnie; nie udaje jednoczesnego odczytu starego
+roota. Kolektor nowego wejścia obsługuje `--restart-calendar` (pełne wiersze).
+Następne: kalendarz przy wejściu, notify_manager_flag i reszta wznowienia.
+**Punkty3–4 i G2/G3 nadal otwarte.**
+
+## Powrót pierwszej oceny i druga drużyna — 2026-10-29, praca trwa
+
+[Połączenia i dowody](LOOP-RESTART-TACTICAL-2026-10-29.md): współczynnik
+nastawienia **0.7509405371512177 zgodny bit po bicie**, rzeczywiste006CBBB0,
+powrót pierwszej osiągniętej gałęzi006DF460 do006C56C6 zAL=2 i przejście
+callera do drugiej drużyny. Rzeczywiste argumenty jej006E86D0 zgodne.
+Nadal **4 pełne /5 podjętych /55 żądanych,2999 RNG** — brak nowego pełnego
+obiegu i nowego pomiaru live. **176/176 regresji PASS**, guards19/19,13/13,
+9/9,16/16; zakres drugiej drużyny jest niezależnie sprawdzony. Archiwum788/100,
+czyste odtworzenie1296/642. Kolejna zależność: relacja trenera i obcych
+zawodników005408C0→0053D980 na już przechwyconym grafie. Nie zamknięto innych
+gałęzi006DF460 ani całego wznowienia. **Punkty3–4 i G2/G3 nadal otwarte.**
+
+## Agregacja ratingu i kontekst wyniku — 2026-10-29, praca trwa
+
+[Połączenie i dowody](LOOP-RESTART-AGGREGATE-2026-10-29.md): rating006E86D0
+pracuje już w callerze006DF460 na rzeczywistym grafie z wejścia meczu.
+**22 wyniki zawodników i sumy5431/7340 zgodne**, następnie istniejący
+score context006CE310: pięć wyjść i AL zgodne. Nowa granica **006DF5C4
+po2999 RNG**, arena1 MiB bez różnic. Nadal **4 pełne /5 podjętych /55 żądanych**;
+nie zwiększono liczby pełnych obiegów ani nie wykonano nowego pomiaru live.
+Naprawiono odtwarzanie globali ratingu w prywatnym obrazie EXE i dodano
+jawny grafRAT1. **171/171 regresji PASS,62/62 przekłamań wykrytych**;
+odtworzenie1256/622 zgodne, archiwum748/95. Następny odcinek: dalsza
+arytmetyka006DF460 i powrót do wznowienia. Międzynarodowa relacja oraz
+alternatywne ścieżki nadal mają jawne granice. **Punkty3–4 i G2/G3 otwarte.**
+
+## Nowe wejście live i akcja11 — 2026-10-28, praca trwa
+
+[Pomiar, zmiany i dowody](LOOP-LIVE-ACTION11-2026-10-28.md): rzeczywiste wejście
+HSV–Man Utd i zmierzony prefiks394 RNG zgodne z portem. Prywatna ciągła próba
+z tego wejścia: **4 pełne /5 podjętych /55 żądanych**, **2999 RNG do006E86D0**,
+cała arena1 MiB i ABI bez różnic. Budżet4 wraca normalnie po2994 RNG.
+Połączono akcję11, jej ranking/koszt/wiadomości/lot/skan, odbiór fazy1,
+wiadomości podania31 w niezerowej fazie i aut po odbiciu piłki.
+**169/169 regresji PASS;14/14 przekłamań wykrytych**, jeden nieaktywny znacznik
+zakresu raportowany osobno. Archiwum732/93, czyste odtworzenie1240/614.
+Seed i pełniejszy graf ratingu są już zmierzone; następne: typowane relokacje
+oraz agregacja006E86D0→006DF59D. Historyczny syntetycznyV3 nadal11/12/55;
+nie jest wynikiem nowego pomiaru. **Punkty3–4 i G2/G3 nadal otwarte.**
+
+## Wejście oceny nastawienia — 2026-10-28, praca trwa
+
+[Dowody i zakres](LOOP-RESTART-RATING-2026-10-28.md): port przeszedł przez
+początek `006DF460` do **`006E86D0` po8439 RNG**. Ratingi klubów i pięć
+argumentów helpera zawodnika zgodne z oryginałem; arena1 MiB bez różnic.
+**11 pełnych /12 podjętych /55 żądanych**, bez zwiększenia pełnych obiegów.
+159/159 regresji PASS,17/17 przekłamań wykrytych. Archiwum654 pliki/83 etykiety;
+odtworzenie1161 surowych/575 pochodnych zgodne. Wykorzystano wyłącznie już
+przechwycone bajty read-only i jawny layout zależności. Kolektor brakującego
+grafu ratingu jest podłączony do przyszłego pomiaru wejścia/pauzy; przygotowanie
+nowego meczu trwa. To nadal kontrolowany wariant syntetycznyV3.
+**Punkty3–4 i G2/G3 nadal otwarte.**
+
+Samodzielny helper `006E86D0`: **63 360 przypadków/0 różnic**, rzeczywiste
+helpery relacji/trenera w oracle, neutralny obserwator, powtórzony korpus,
+6/6 przekłamań wykrytych. Domena obejmuje równość klubu/kraju/narodowości i
+brak partnera; dalszy lookup narodowości jawnie odrzucony. Integracja z pętlą
+czeka na pełny surowy kontekst. [Dowody](LOOP-RESTART-RATING-2026-10-28.md#samodzielny-port-ratingu-zawodnika).
+Świeża regresja159/159; odtworzenie sześciu archiwów1162/575 zgodne.
+
+## Akcja92, odbiór fazy2/3 i wznowienie — 2026-10-28, praca trwa
+
+[Nowe połączenia i dowody](LOOP-PHASE4-2026-10-28.md): **11 pełnych /12 podjętych
+/55 żądanych** wywołań bez resetu. Oryginalny x86 i Odin są zgodne przez
+**8439 RNG do `006DF460`**, z całą areną1 MiB i zainicjalizowanym ABI.
+Osobny budżet11 kończy się normalnie po8428 RNG. Połączono pełną akcję92,
+odbiór fazy2/3, aut boczny, upływ czasu, wybór zdarzenia przed zegarem,
+nieudane próby zdarzenia oraz początek przygotowania wznowienia. Naprawiono
+kontynuowanie dispatchera po terminalnym wyniku selektora. Następna zależność:
+ocena nastawienia `006DF460 → 006E86D0`, graf drużyny/klubów/menedżera.
+**158/158 regresji pętli PASS**; guards13/13,13/13,11/11,26/26,9/9.
+Archiwum646 plików/82 etykiety; odtworzenie1153 surowych/571 pochodnych zgodne.
+To kontrolowane rozszerzenie syntetyczne V3; brak nowego wejścia root/live.
+**Punkty3–4 i G2/G3 nadal otwarte.**
+
+## Pełny kierunek i selektor fazy 4 — 2026-10-28, praca trwa
+
+[Nowe połączenia i dowody](LOOP-DIRECTION-2026-10-28.md): kontrolowane warianty
+syntetyczne NULL/non-NULL przechodzą pełny helper kierunku do `006F7974`
+(6031 RNG). Powrót do odbioru i dispatchera dochodzi do `006FA490` (6100),
+nowy selektor fazy4 do `006FAB59` (6104), ocena komendy92 do **`006FAF21`
+po 6108 RNG**. Arena 1 MiB i zainicjalizowane ABI bez różnic. Nadal
+**7 pełnych / 8 podjętych / 55 żądanych**, bez resetowania stanu.
+Warianty jawnie konstruują brakujące globale; nie są nowym pomiarem live V3.
+Osobny dwukrotny odczyt kontekstu uruchomionej gry jest zgodny, ale pochodzi
+z ekranu wiadomości, bez nowego wejścia meczu. Płyta zamontowana, zapis załadowany.
+Świeży checker: **145/145 scenariuszy pętli PASS**. Guards: **23/23, 16/16,
+8/8, 11/11**. Archiwum: **542 pliki / 69 etykiet**; czyste odtworzenie pięciu:
+**1049 surowych / 519 pochodnych identycznych**. Następny blok: ranking akcji92.
+**Punkty 3–4 i G2/G3 pozostają otwarte.**
+
+
+## Akcja 9, powrót selektora i kolejny odbiór — 2026-10-28, praca trwa
+
+[Nowe dowody](LOOP-SELECTION-2026-10-28.md): **7 pełnych / 8 podjętych /
+55 żądanych** wywołań `006B98C0`, bez resetowania stanu. Oryginalny x86 i
+port są zgodne do **`006E9B8A` po 6030 RNG**, z całą areną 1 MiB.
+Połączono akceptację akcji 9, komentarze, lot piłki, właściwy powrót selektora,
+wyszukiwanie zawodnika, pustą gałąź nieprzejętej piłki i odbiór małego kąta.
+Naprawiono argument helpera pogody oraz kontynuowanie dispatchera po jego
+rzeczywistym powrocie. Pięć pełnych korzeni osobno potwierdzono po 4072 RNG.
+Świeża regresja: **140/140 scenariuszy pętli PASS**; helper kierunku:
+**27 dawnych wejść live / 92 RNG / 0 różnic**. Guards nowych checkpointów:
+**25/25, 18/18, 8/8, 12/12**. Piąte archiwum: **492 pliki / 62 etykiety**;
+czyste odtworzenie pięciu archiwów: **999 surowych / 497 replay identyczne**.
+Dalszy odcinek wymaga grafu kontekstu `005C6710` (`00AE2C74`, `00AE2378`,
+fixture+14); nie ma go w V3. Stop przed odczytem, bez domyślania wartości.
+To syntetyczne wywołania z zatrzymanego zrzutu, bez nowego pomiaru live.
+**Punkty 3–4 oraz G2/G3 pozostają otwarte.**
+
+
+## Selekcja akcji 9, filtr komentarza i siedem pełnych korzeni — 2026-10-28, praca trwa
+
+[Dowody selekcji i pogody](LOOP-SELECTION-2026-10-28.md): próba 55 wywołań
+`006B98C0` dochodzi do **`006E996E` po 6029 RNG**, z całą areną 1 MiB i
+losowaniami bez różnic. **Siedem z ośmiu podjętych wywołań kończy się pełnym
+powrotem**, ósme jest częściowe. Pierwszy raz ciągły przebieg kończy wszystkie
+żądane wywołania: **5/5 po 4072 RNG i bez granicy**. Połączono ocenę, ranking,
+klasyfikację, komunikat, skutki piłki i zamknięcie akcji 9; siedem argumentów
+akcji zgodnych.
+Znaleziono i naprawiono rzeczywistą rozbieżność: pogoda `006D7067` dostawała
+ujemny kod filtra zamiast kodu rekordu wejściowego, przez co `2157` nie wracało
+do `1F70`. Nowe granice: 3873 → `006FAF21`, 3875 → `006FB4D2`, 3895 → `006FD2A1`,
+3897 → `006FD647`, 3902 → `006FFD85`, 3934 → `006CFD70`, 3936 → `006FAB89`,
+6000 → `006F6DAC`, 6001 → `006F6E96`, 6029 → `006E996E`.
+Nowe moduły: `loop_selection_target`, `loop_unclaimed`, `loop_receive_low`,
+`loop_intercept_outcome`, `loop_carrier_outcome/score/selector`.
+Regresje: 11 nowych checkerów **11/11 PASS**; łącznie **278/278 core** w dwóch
+przebiegach (267 + 11), wszystkie **139 scenariuszy pętli**; `make check` 9/9.
+Guards mutacji bez powtórzenia dla nowych korzeni (ostatnie 114/15/7/14).
+`build/` zmniejszony z 32,5 GiB do 14,2 GiB, 1287 plików chronionych zgodnych.
+To syntetyczne korzenie ze stabilnego zrzutu zatrzymanej gry; bez nowego pomiaru
+live. Następna praca: ogon `006E996E` (moc, switch akcji, dyscyplina) i dalsze
+korzenie do 55 jednostek. **Punkty 3–4, 55 ukończonych jednostek i G2/G3
+pozostają otwarte.**
+
+## Odbicie i odzyskanie piłki, granica selektora — 2026-10-28, praca trwa
+
+[Dowody odbicia i powrotu](LOOP-DEFLECTION-2026-10-28.md): próba 55 wywołań
+`006B98C0` dochodzi do **`006FAB59` po 3869 RNG**, z całą areną 1 MiB i
+losowaniami bez różnic. Nadal **4 pełne / 5 podjętych / 55 żądanych** wywołań.
+Połączono helper zdarzenia przechwytu, komentarz `213E`, rzeczywiste ustawienie
+piłki, powrót zaakceptowanego przechwytu oraz późniejsze odzyskanie swobodnej
+piłki z komentarzem `1F46` i `006F0630`. Poprawiono podwójną pętlę zawodników
+w starszym `action_result` i zakres zgody obserwatora komentarzy oryginału.
+Nowe granice: 3671 → `006F605B` / `006F6ACC`, 3682 → `006CDA13`,
+3720 → `006F40D9`, 3866 → `006FA490`, 3869 → `006FAB59`.
+Podłączono osiągniętą gałąź selektora, siedem argumentów akcji 9 zgodne.
+Guards: placement **114/114**, deflection **15/15**, recovery **7/7**, selector **14/14**.
+Piąte archiwum: **396 plików / 50 etykiet**; czyste odtworzenie pięciu:
+**903 surowe / 449 replay identyczne**, ochrona zmienionych plików zachowana.
+Regresje: **267 unikalnych sprawdzeń PASS zbiorczo**, w tym wszystkie
+**128 scenariuszy pętli świeżym checkerem**; raport wskazuje zachowany log
+ukończonych sprawdzeń sekwencyjnych i osobno odbudowaną końcówkę.
+To syntetyczne korzenie ze stabilnego zrzutu zatrzymanej gry; bez nowego pomiaru
+live. Następna praca: ocena/wykonanie komendy 9 i powrót do `006FA490`.
+**Punkty 3–4, 55 ukończonych jednostek i G2/G3 pozostają otwarte.**
 
 ## Dwa pełne korzenie i kolejny ruch posiadacza — 2026-10-27, praca trwa
 
@@ -68,9 +665,66 @@ kompletnego ticka i 55 ukończonych jednostek; G2/G3 otwarte. Następne:
 pojedyncze wejście live aktywujące recovery oraz `00714D40`/reszta kierunku.
 Pełna przebudowa regresji: **163/163 PASS**: [raport](experiments/regression-loop-integrated-2026-10-26.json).
 
+# Stan bieżący — 2026-10-28
 
-Audytowany commit: `f42aa52`. Aktualna ocena i dowody:
-[AUDIT-2026-10-26.md](AUDIT-2026-10-26.md).
+## Co działa
+
+- **Ciągła pętla w prywatnym oryginale i porcie**: to samo wejście V3 kończy
+  **5/5** żądanych wywołań `006B98C0` bez granicy po 4072 RNG, a przy 55 żądanych
+  wykonuje 8 i kończy 7, dochodząc do `006E996E` po 6029 RNG. Pełna arena 1 MiB,
+  uporządkowane losowania i regiony tylko do odczytu bez różnic.
+- **Dispatcher `007109F0` i selekcja** działają w głównej ścieżce, nie jako
+  „controlled suffix”: ocena/ranking/klasyfikacja celu, komunikat, skutki piłki
+  i zamknięcie akcji 9 są połączone w jeden przebieg.
+- **Porty wspierające**: zegar, kolejki, okresy, statystyki, energia, kondycja,
+  wynik/następstwo akcji, posiadanie, przechwyt, odbicie, odzyskanie piłki,
+  komentarz (`006D6F70`) i wpis kolejki.
+- Core: **278/278 kontroli** profilu core zielonych w dwóch ostatnich przebiegach
+  (267 w raporcie zbiorczym z 09:46 i 11 nowych po zmianach); **139/139
+  scenariuszy pętli**; `make check` — dziewięć pakietów kompiluje się.
+- Comparator: 6/6 mutacji; loader fixture z powtarzalnym digestem,
+  40 zawodników/22 taktyki/216 komórek/2 kluby/96 wpisów.
+- Ghidra 8089 i dekompilacja działają; hash EXE zgodny z manifestem.
+
+## Co blokuje kolejny gate
+
+1. `006E996E` to **koniec portowanego prefiksu helpera kierunku**
+   (`006CFC60 → 006E9820`). Ogon — moc, switch akcji i dyscyplina — nie jest
+   portowany i jest pierwszą granicą ósmego korzenia.
+2. **55 jednostek**: 8 podjętych i 7 pełnych przy 55 żądanych; brak ciągłego
+   śladu 55 jednostek i porównania zegara/kolejek/RNG na całej minucie.
+3. **Wejście jest syntetyczne**: pochodzi ze stabilnego zrzutu zatrzymanej gry
+   (zegar 990, wynik 2–1), a zegar przekroju ustawiany jest na 0. Live i port
+   nadal nie mają wspólnego stanu startowego; ostatni pomiar live to 394 RNG.
+4. **Skutki okresów** (przerwa/wznowienie/koniec) oraz część rodzin kierunku
+   i pozycji selektora pozostają jawnymi granicami.
+5. **Guards mutacji** nie zostały powtórzone dla nowych korzeni; ostatni pełny
+   zestaw to placement 114/114, deflection 15/15, recovery 7/7, selector 14/14.
+   Pokrycia pętli nie liczymy procentem ani liczbą helperów.
+
+| Brama | Stan | Warunek pozostały do odbioru |
+|---|---|---|
+| G0 | zamknięta | regresje zielone (278/278 core w dwóch przebiegach); zachować repro i zieloną regresję case 63 |
+| G1 | operacyjnie zamknięta z T8 deferred | bez zmian: te same wejścia live i port/live; brak wspólnego stanu startowego minuty |
+| G2 | otwarta | 55 zwykłych obiegów live i zgodne próbki 40 pełnych obiegów w Odinie. Do porównania praca wywołującego od `006DB2E8`, reszta obiegów i skutki okresów |
+| G3 | otwarta | 10 pełnych zgodnych łańcuchów komendy 11 w pierwszym odcinku i 3 w osobnym odcinku drugiej połowy. Do odbioru wymagane ≥20 w jednym przebiegu |
+| G4 | otwarta | brak przepisów, pełnego stanu zawodników, przerwy/wznowienia i końca 990 jednostek |
+| G5 | otwarta | brak dwóch pełnych meczów porównanych na poziomie zdarzeń, stanu i RNG |
+
+## Następne
+
+1. Port ogona `006E996E`: moc, switch akcji, dyscyplina — domknięcie punktu 2
+   (pełny helper kierunku).
+2. Powrót do rodzin `006FA490`/`006FAB59` dla pozostałych kierunków i pozycji.
+3. Kolejne korzenie bez resetowania do 55 jednostek; potem ocena G2.
+4. Osobno: powtórzyć guards mutacji na nowych korpusach i jeden pełny przebieg
+   standardowego runnera po zmianach z 10:00–10:52.
+
+Lista zależności: [CRITICAL-PATH.md](CRITICAL-PATH.md).
+
+# Audyt 2026-10-26 (historyczny, commit `f42aa52`)
+
+Ocena z tamtego audytu i dowody: [AUDIT-2026-10-26.md](AUDIT-2026-10-26.md).
 
 **Następny krok T9 wykonany:** [rzeczywisty prefiks pętli](functions/match-loop-prefix.md)
 łączy wejście, zegar, energię, statystyki i prefiks kondycji. Oracle x86:
@@ -91,16 +745,7 @@ pięciu minut i pierwszej klasy akcji porównanej end-to-end z oryginałem.
 Nie podnosimy historycznego szacunku ~30% etapu 5 za liczbę commitów/helperów;
 ten audyt nie wylicza nowego procentu.
 
-| Brama | Stan | Warunek pozostały do odbioru |
-|---|---|---|
-| G0 | zamknięta; regresje uzupełnione | core 138/138; zachować historyczne repro i bieżącą zieloną regresję case 63 |
-| G1 | operacyjnie zamknięta z T8 deferred | ten sam stan port/live; minuta porównana co jednostkę z RNG |
-| G2 | otwarta | rzeczywista pętla, okresy i dispatcher; 55 jednostek bez nieportowanej gałęzi sterowania |
-| G3 | otwarta | ≥20 akcji jednej klasy, wynik, posiadanie i następna akcja bez resetów |
-| G4 | otwarta | przepisy, stan zawodników, przerwa/wznowienie i koniec 990 jednostek |
-| G5 | otwarta | dwa pełne mecze porównane na poziomie zdarzeń, stanu i RNG |
-
-## Co działa
+## Co działało (stan z audytu)
 
 - Core: 139/139 kontroli; dziewięć pakietów kompiluje się.
 - Comparator: 6/6 mutacji; loader fixture z powtarzalnym digestem,
@@ -111,20 +756,20 @@ ten audyt nie wylicza nowego procentu.
   i wpisu kolejki; lokalne kompozycje `position_chain` i `emit_action`.
 - Ghidra 8089 i dekompilacja działają; hash EXE zgodny z manifestem.
 
-## Co blokuje kolejny gate
+## Co blokowało kolejny gate (stan z audytu)
 
-1. Starszy `match_step` pozostaje przekrojem decyzji do `006CFE10`.
-   Nowy `match_loop_step` zaczyna od rzeczywistego wejścia `006B98C0`,
-   ale nadal nie dochodzi do dispatchera.
-2. `units55` używa nowego wejścia i zatrzymuje pierwszą granicę:
-   1 próba, 0 jednostek na migawce; pełne 55 jednostek pozostaje do odbioru.
+1. Starszy `match_step` pozostawał przekrojem decyzji do `006CFE10`.
+   Nowy `match_loop_step` zaczynał od rzeczywistego wejścia `006B98C0`,
+   ale nie dochodził do dispatchera.
+2. `units55` używał nowego wejścia i zatrzymywał pierwszą granicę:
+   1 próba, 0 jednostek na migawce; pełne 55 jednostek pozostało do odbioru.
 3. Fixture pochodzi z decyzji przy zegarze 990 i wyniku 2–1; zegar przekroju
    ustawiany jest na 0. Live i port nie mają wspólnego stanu startowego.
-4. Skutki okresów i część selekcji/wykonania akcji nadal są granicami.
-5. Pokrycie pętli wymaga korekty: pełny graf ma 51 bezpośrednich callees;
+4. Skutki okresów i część selekcji/wykonania akcji nadal były granicami.
+5. Pokrycie pętli wymagało korekty: pełny graf ma 51 bezpośrednich callees;
    stare 25/50 i listy JSON są niespójne. Nie używamy 50% jako wyniku audytu.
 
-## Regresje i dowody
+## Regresje i dowody (stan z audytu)
 
 - [Core 139/139 po pełnej przebudowie](experiments/regression-loop-prefix-2026-10-26.json).
 - [Case 63 po poprawce](experiments/case63-fixed-2026-10-26.json): trzy
@@ -135,10 +780,3 @@ ten audyt nie wylicza nowego procentu.
 - [Ghidra i pełny graf pętli](experiments/audit-ghidra-2026-10-26.json).
 - [Historyczne porównanie port/live](experiments/g1-compare-2026-10-25.json):
   różne scenariusze, `partial_blocked_same_state`.
-
-## Następne
-
-Wykorzystać nowe wspólne wejścia port/live do integracji rzeczywistej kolejności
-pętli z istniejącymi portami, a następnie portować pierwszą osiągniętą granicę.
-Dopiero ciągły ślad 55 jednostek i porównanie zegara/kolejek/RNG odbierają G2.
-Lista zależności: [CRITICAL-PATH.md](CRITICAL-PATH.md).

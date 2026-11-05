@@ -1,0 +1,241 @@
+PASS       action_event                                0.38s  cases=24576 entries=14787 setters=4448 RNG=46399 mismatches=0
+PASS       action_event_registered                     0.19s  cases=12288 registrations=9216 allocations=9984 frees=109056 RNG=22680 mismatches=0
+PASS       action_direction                            0.22s  cases=196608 mismatches=0
+PASS       action_direction_apply                      0.20s  cases=24576 phase=false RNG=17262 mismatches=0
+PASS       action_direction_complete                   0.56s  cases=98304 suffix=90156 energy=4122 RNG=218094 mismatches=0
+PASS       action_carrier_angle                        0.26s  cases=12288 RNG=33855 mismatches=0
+PASS       action_target_final                         0.26s  cases=24576 RNG=67656 score_minus20=6873 mismatches=0
+PASS       action_target_gate                          0.21s  cases=73728 accepted=23383 rejected=50345 zero_bounds=10428 mismatches=0
+PASS       action_target_tail                          0.28s  cases=24576 RNG=148791 eligible=15105 changes=11676 mismatches=0
+PASS       choice_caller                               1.46s  cases=3492 RNG_events=58347 numeric_events=86943 mismatches=0 (independent full caller; bounded fixture domain)
+PASS       commentary_actor                            0.20s  cases=12288 accepted=1791 flags=45 queries=948 RNG=4863 mismatches=0
+PASS       commentary_sequence                         0.31s  cases=1536 calls=1578 rollbacks=3 replays=359 actor_boundaries=0 RNG=42668 mismatches=0
+PASS       decision_step                               0.25s  cases=3072 mismatches=0 normal=2778 mode4=294 draws=1245 recursive=474
+PASS       refresh_caller                              1.91s  98304
+PASS       penalty                                     0.23s  precision=24 cases=1310720 mismatches=0
+PASS       pitch_distance                              0.18s  comparisons=34992 rejected=982 mismatches=0
+PASS       minimum_distance                            0.21s  comparisons=2519424 rejected=982 skipped=5 mismatches=0
+PASS       nearest_candidate                           0.22s  comparisons=839808 rejected=1473 skipped=4 mismatches=0
+PASS       recovery_partition                          0.20s  cases=65536 partition/expiry-boundary mismatches=0
+PASS       injury_history                              0.16s  cases=1024 history metadata/file mismatches=0
+PASS       notify_reaction_full                        0.31s  cases=12800 mismatches=0 draws=93032 removed_flags=17958
+PASS       match_clock                                 0.18s  cases=6 mismatches=0
+PASS       match_period                                0.20s  cases=25 mismatches=0
+PASS       match_match_period_step                     0.25s  cases=4 mismatches=0
+PASS       match_clock_advance                         0.17s  cases=3 mismatches=0
+PASS       match_candidate_eligible                    0.24s  cases=8 mismatches=0
+PASS       match_dispatch_first                        0.18s  cases=8 mismatches=0
+PASS       match_commentary_gate                       0.21s  cases=8 mismatches=0
+PASS       match_dispatch_second                       0.20s  cases=8 mismatches=0
+PASS       match_dispatch_third                        0.17s  cases=8 mismatches=0
+PASS       match_dispatch_tail                         0.18s  cases=9 mismatches=0
+PASS       match_active_queue                          0.27s  cases=7 mismatches=0
+PASS       match_queue_walk                            0.25s  cases=7 mismatches=0
+PASS       match_ball_out                              0.30s  cases=8 mismatches=0
+PASS       match_carrier_release                       0.18s  cases=4 mismatches=0
+PASS       match_apply_ball_out                        0.24s  cases=4 mismatches=0
+PASS       match_ball_place                            0.16s  cases=5 mismatches=0
+PASS       match_ball_after_action                     0.18s  cases=3 mismatches=0
+PASS       match_ball_jitter                           0.16s  cases=5 mismatches=0
+PASS       match_ball_jitter_place                     0.28s  cases=3 mismatches=0
+PASS       match_ball_player_loop                      0.17s  cases=4 mismatches=0
+PASS       match_ball_full                             0.28s  cases=3 mismatches=0
+PASS       match_ball_jitter_rng                       0.18s  cases=20 mismatches=0
+PASS       match_ball_place_rng                        0.18s  cases=20 mismatches=0
+PASS       match_ball_player_loop_rng                  0.26s  cases=20 mismatches=0
+PASS       match_player_busy                           0.21s  cases=4 mismatches=0
+PASS       match_apply_player_loop                     0.18s  cases=3 mismatches=0
+PASS       match_ball_full_rng                         0.23s  cases=20 mismatches=0
+PASS       match_period_scores                         0.18s  cases=6 mismatches=0
+PASS       match_group_pressure                        0.17s  cases=6 mismatches=0
+PASS       match_group_pressure_arena                  0.19s  cases=3 mismatches=0
+PASS       match_penalty_prefix                        0.22s  cases=20 mismatches=0
+PASS       match_apply_ball_place                      0.16s  cases=3 mismatches=0
+PASS       match_dispatch_case3                        0.18s  cases=23 mismatches=0
+PASS       match_dispatch_case4                        0.17s  cases=23 mismatches=0
+PASS       match_dispatch_case7                        0.31s  cases=6 mismatches=0
+PASS       match_dispatch_case2                        0.21s  cases=25 mismatches=0
+PASS       match_dispatch_case5                        0.16s  cases=201 code5=3 mismatches=0
+PASS       match_dispatch_case6                        0.17s  cases=6 mismatches=0
+PASS       match_dispatch_state                        0.17s  cases=9 mismatches=0
+PASS       match_dispatch_case8                        0.16s  cases=3 mismatches=0
+PASS       match_dispatch_default                      0.16s  cases=5 mismatches=0
+PASS       match_cleanup_entry                         0.21s  cases=3 mismatches=0
+PASS       match_pass_target                           0.23s  cases=8 mismatches=0
+PASS       match_pass_validity                         0.23s  cases=5 mismatches=0
+PASS       match_loop_control                          0.17s  cases=3 mismatches=0
+PASS       match_accept_ball                           0.21s  cases=6 mismatches=0
+PASS       match_path_distance                         0.21s  cases=5 mismatches=0
+PASS       match_choice_angle                          0.21s  cases=4 mismatches=0
+PASS       match_match_tables                          0.27s  cases=5 dist0=0.0 dist107=13.6 angle24=0 mismatches=0
+PASS       match_table_distance                        0.24s  cases=4 table107=13.60 mismatches=0
+PASS       match_player_side                           0.20s  cases=3 mismatches=0
+PASS       match_ball_cell                             0.22s  cases=4 mismatches=0
+PASS       match_tactic_cell                           0.19s  cases=4 mismatches=0
+PASS       match_tactic_side                           0.29s  cases=7 mismatches=0
+PASS       match_tactic_lookup                         0.23s  cases=2 mismatches=0
+PASS       match_boundary_reaction                     0.21s  cases=5 mismatches=0
+PASS       match_selection_trigger                     0.20s  cases=5 mismatches=0
+PASS       match_boundary_event                        0.20s  cases=5 mismatches=0
+PASS       match_boundary_effect                       0.19s  cases=16 mismatches=0
+PASS       match_player_lookup                         0.22s  cases=20 mismatches=0
+PASS       match_team_stats                            0.19s  cases=7 mismatches=0
+PASS       match_period_reset                          0.20s  cases=8 mismatches=0
+PASS       match_role                                  0.20s  cases=10 mismatches=0
+PASS       match_tactic_resolve                        0.24s  cases=11 mismatches=0
+PASS       match_default_predicates                    0.21s  cases=8 mismatches=0
+PASS       match_last_event                            0.19s  cases=9 mismatches=0
+PASS       match_default_prologue                      0.19s  cases=5 mismatches=0
+PASS       match_action_result                         0.21s  cases=8 mismatches=0
+PASS       match_action_follow                         0.21s  cases=9 mismatches=0
+PASS       match_action_chain                          0.44s  cases=5 mismatches=0
+PASS       match_candidate_gate                        0.20s  cases=8 mismatches=0
+PASS       match_loop_helpers                          0.20s  cases=8 mismatches=0
+PASS       match_extreme_players                       0.20s  cases=6 mismatches=0
+PASS       match_player_list                           0.21s  cases=4 mismatches=0
+PASS       match_ball_adjust                           0.19s  cases=9 mismatches=0
+PASS       match_off_ball                              0.20s  cases=7 mismatches=0
+PASS       match_difficulty                            0.20s  cases=9 mismatches=0
+PASS       match_energy                                0.19s  cases=5 mismatches=0
+PASS       match_selection_helpers                     0.17s  cases=11 mismatches=0
+PASS       match_grid_move                             0.17s  cases=6 mismatches=0
+PASS       match_attempt_roll                          0.18s  cases=6 mismatches=0
+PASS       match_best_player                           0.18s  cases=8 mismatches=0
+PASS       match_find_role_player                      0.17s  cases=6 mismatches=0
+PASS       match_selection_entry                       0.17s  cases=5 mismatches=0
+PASS       match_set_carrier                           0.18s  cases=6 mismatches=0
+PASS       match_selection_helpers2                    0.16s  cases=8 mismatches=0
+PASS       match_accumulate                            0.17s  cases=8 mismatches=0
+PASS       match_selection_entry2                      0.17s  cases=6 mismatches=0
+PASS       match_nearest_player                        0.18s  cases=6 mismatches=0
+PASS       match_arena_state                           0.17s  cases=5 mismatches=0
+PASS       match_neighbor_arena                        0.17s  cases=4 mismatches=0
+PASS       match_selection_tail                        0.17s  cases=6 mismatches=0
+PASS       match_selection_target                      0.19s  cases=6 mismatches=0
+PASS       match_selection_effort                      0.48s  cases=5 mismatches=0
+PASS       match_selection_y                           0.18s  cases=6 mismatches=0
+PASS       match_position_chain                        0.18s  cases=5 mismatches=0
+PASS       match_selection_payload                     0.21s  cases=8 mismatches=0
+PASS       match_action_rolls                          0.18s  cases=4 mismatches=0
+PASS       match_action_risk_scale                     0.17s  cases=5 mismatches=0
+PASS       match_action_risk_modifier                  0.17s  cases=7 mismatches=0
+PASS       match_action_risk_player                    0.17s  cases=6 mismatches=0
+PASS       match_role_slots                            0.17s  cases=5 mismatches=0
+PASS       match_role_pair_indices                     0.18s  cases=5 mismatches=0
+PASS       match_find_role_match                       0.18s  cases=6 mismatches=0
+PASS       match_y_bounds                              0.18s  cases=5 mismatches=0
+PASS       match_condition_prefix                      0.17s  cases=6 mismatches=0
+PASS       match_scale_energy                          0.18s  cases=5 mismatches=0
+PASS       match_step_attempts                         0.18s  cases=5 mismatches=0
+PASS       match_attempt2_effects                      0.18s  cases=5 mismatches=0
+PASS       match_attempt34_effects                     0.17s  cases=5 mismatches=0
+PASS       match_resolve_attempt                       0.18s  cases=4 mismatches=0
+PASS       match_pull_players                          0.18s  cases=3 mismatches=0
+PASS       match_final_commentary                      0.18s  cases=5 mismatches=0
+PASS       match_queue_entry                           0.18s  cases=4 mismatches=0
+PASS       match_emit_action                           0.19s  cases=4 mismatches=0
+PASS       decision_follow_regression                  1.29s  cases=422 action_prefix_calls=81 missing_record_rejections=81 RNG=31059 mismatches=0
+PASS       action_follow_helpers                       1.83s  cases=3072 returns=555 carrier=363 apply_or_phase=402 RNG=6225 mismatches=0
+PASS       loop_prefix                                 0.84s  cases=36 guards=4 energy_calls=24 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_condition                              2.96s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_queue                                  1.07s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_nearest                                0.92s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_live                                   0.24s  ordered_rng=395 mismatches=0
+PASS       loop_links                                  1.72s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_link_candidate_entry                   1.41s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_link_candidate_full                    0.73s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_reaction                               1.01s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_position_entry                         0.69s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_position_neighbor                      0.71s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_direction_entry                        0.70s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_action_severity                        1.29s  cases=36 guards=4 energy_calls=528 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_queue_run                              1.21s  cases=36 guards=4 energy_calls=792 advanced=36 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0
+PASS       loop_links_live                             0.24s  ordered_rng=395 mismatches=0
+PASS       loop_full_links_live                        0.23s  ordered_rng=419 mismatches=0
+PASS       loop_recovery_live                          0.26s  ordered_rng=396 mismatches=0
+PASS       loop_recovery2_live                         0.24s  ordered_rng=379 mismatches=0
+PASS       loop_full_links_live_reaction               0.26s  ordered_rng=421 mismatches=0
+PASS       loop_full_links_live_position               0.25s  ordered_rng=423 mismatches=0
+PASS       loop_full_links_live_severity               0.24s  ordered_rng=423 mismatches=0
+PASS       loop_full_links_live_queue                  0.27s  ordered_rng=433 mismatches=0
+PASS       loop_recovery_live_queue                    0.25s  ordered_rng=409 mismatches=0
+PASS       loop_recovery2_live_first_risk              0.24s  ordered_rng=382 mismatches=0
+PASS       loop_recovery_composite_first_risk          0.23s  ordered_rng=433 mismatches=0
+PASS       loop_recovery_composite_20261026_action_selection    0.23s  ordered_rng=434 mismatches=0
+PASS       loop_recovery_composite_20261026_movement    0.25s  ordered_rng=435 mismatches=0
+PASS       loop_recovery_composite_20261026_movement_complete    0.26s  ordered_rng=451 mismatches=0
+PASS       loop_recovery_composite_20261026_selected_prefix    0.22s  ordered_rng=453 mismatches=0
+PASS       loop_recovery_composite_20261026_selected_complete    0.23s  ordered_rng=557 mismatches=0
+PASS       loop_recovery_composite_20261026_dispatch_prefix    0.21s  ordered_rng=558 mismatches=0
+PASS       loop_recovery_composite_20261026_pressure_step    0.24s  ordered_rng=559 mismatches=0
+PASS       loop_recovery_composite_20261026_pc24_pressure_step    0.22s  ordered_rng=559 mismatches=0
+PASS       loop_recovery_composite_20261026_pc64_pressure_step    0.22s  ordered_rng=559 mismatches=0
+PASS       loop_choice_live_20261027                   0.23s  ordered_rng=394 mismatches=0
+PASS       loop_choice_live_20261027_pressure_step     0.22s  ordered_rng=405 mismatches=0
+PASS       loop_choice_live_20261027_choice_step       0.32s  ordered_rng=448 mismatches=0
+PASS       loop_choice_live_20261027_tactic_step       0.27s  ordered_rng=448 mismatches=0
+PASS       loop_choice_live_20261027_action_score      0.26s  ordered_rng=449 mismatches=0
+PASS       loop_choice_live_20261027_score_margin      0.26s  ordered_rng=449 mismatches=0
+PASS       loop_choice_live_20261027_distance_step     0.27s  ordered_rng=449 mismatches=0
+PASS       loop_choice_live_20261027_late_step         0.27s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_normal_step       0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_keeper_step       0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_post_keeper       0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_lane_step         0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_neighbor_entry    0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_neighbor_step     0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_pc24_neighbor_step    0.35s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_pc64_neighbor_step    0.26s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_neighbor_resolve    0.27s  ordered_rng=450 mismatches=0
+PASS       loop_choice_live_20261027_random_score      0.27s  ordered_rng=452 mismatches=0
+PASS       loop_choice_live_20261027_score_gate        0.27s  ordered_rng=453 mismatches=0
+PASS       loop_choice_live_20261027_score_flags       0.30s  ordered_rng=453 mismatches=0
+PASS       loop_choice_live_20261027_direction_score    1.22s  ordered_rng=454 mismatches=0
+PASS       loop_choice_live_20261027_final_margin      0.41s  ordered_rng=454 mismatches=0
+PASS       loop_choice_live_20261027_late_random       0.52s  ordered_rng=457 mismatches=0
+PASS       loop_choice_live_20261027_rank_step         0.45s  ordered_rng=457 mismatches=0
+PASS       loop_choice_live_20261027_pick_step         1.53s  ordered_rng=461 mismatches=0
+PASS       loop_choice_live_20261027_action_route      0.56s  ordered_rng=461 mismatches=0
+PASS       loop_choice_live_20261027_action_call       0.42s  ordered_rng=461 mismatches=0
+PASS       loop_choice_live_20261027_action_busy       0.32s  ordered_rng=461 mismatches=0
+PASS       loop_choice_live_20261027_accept_prefix     0.37s  ordered_rng=462 mismatches=0
+PASS       loop_choice_live_20261027_accept_score      0.35s  ordered_rng=464 mismatches=0
+PASS       loop_choice_live_20261027_pc24_accept_score    0.34s  ordered_rng=464 mismatches=0
+PASS       loop_choice_live_20261027_pc64_accept_score    0.43s  ordered_rng=464 mismatches=0
+PASS       loop_choice_live_20261027_accept_rank       0.39s  ordered_rng=466 mismatches=0
+PASS       loop_choice_live_20261027_pc24_accept_rank    0.36s  ordered_rng=466 mismatches=0
+PASS       loop_choice_live_20261027_pc64_accept_rank    0.39s  ordered_rng=466 mismatches=0
+PASS       loop_choice_live_20261027_selector_init     0.35s  ordered_rng=466 mismatches=0
+PASS       loop_choice_live_20261027_selector_factor    0.37s  ordered_rng=468 mismatches=0
+PASS       loop_choice_live_20261027_selector_gate     0.43s  ordered_rng=469 mismatches=0
+PASS       loop_choice_live_20261027_selector_return    0.37s  ordered_rng=469 mismatches=0
+PASS       loop_choice_live_20261027_action_risk       0.87s  ordered_rng=473 mismatches=0
+PASS       loop_choice_live_20261027_risk_return       0.35s  ordered_rng=474 mismatches=0
+PASS       loop_choice_live_20261027_action_effects    0.38s  ordered_rng=476 mismatches=0
+PASS       loop_choice_live_20261027_action_correction    0.41s  ordered_rng=477 mismatches=0
+PASS       loop_choice_live_20261027_action_cost       0.36s  ordered_rng=477 mismatches=0
+PASS       loop_choice_live_20261027_pc24_action_cost    0.33s  ordered_rng=477 mismatches=0
+PASS       loop_choice_live_20261027_pc64_action_cost    0.35s  ordered_rng=477 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_ball    0.20s  ordered_rng=767 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_parent    0.20s  ordered_rng=770 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_queue    0.22s  ordered_rng=765 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_return    0.20s  ordered_rng=770 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_scan    0.19s  ordered_rng=769 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_action_scan_return    0.22s  ordered_rng=770 mismatches=0
+PASS       loop_commentary_paused_v2_20261027_dispatch_return    0.21s  ordered_rng=770 mismatches=0
+Traceback (most recent call last):
+  File "/Users/pushupek/Side Projects/cm-01-02/tools/audit/run_checks.py", line 205, in <module>
+    sys.exit(main())
+  File "/Users/pushupek/Side Projects/cm-01-02/tools/audit/run_checks.py", line 128, in main
+    code, out, err, secs = run(cmd, args.timeout)
+  File "/Users/pushupek/Side Projects/cm-01-02/tools/audit/run_checks.py", line 39, in run
+    p = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1979, in _communicate
+    ready = selector.select(timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

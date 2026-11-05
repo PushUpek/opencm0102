@@ -3,6 +3,7 @@ import r "../random"
 import n "../numeric"
 
 Action_Post_Direction_Context :: struct {
+ stop_before_direction:bool,
  direction:Action_Direction_Prefix_Input,
  tactics:[2][11]u16,
  mode,target_increment:u8,full:Action_Direction_Complete_Input,frame28:u8,roster_base:u32,roster:[40][446]u8,
@@ -77,6 +78,7 @@ action_post_direction :: proc(config:Action_Post_Route_Input,context_input:Actio
  o.route,ok=action_post_route(i,table);if !ok{return {},false}
  p:=&o.route
  if p.boundary!=0x70ee2e&&p.boundary!=0x70f7d4{ok=post_direction_follow(&o,&i,&c,table);return o,ok}
+ if p.boundary==0x70ee2e&&c.stop_before_direction{return o,true}
  if p.boundary==0x70ee2e {
   d:=c.direction;d.command=i.command;d.x=i8(p.players[1][0x102]);d.y=i8(p.players[1][0x103]);d.random=p.random;d.precision=i.precision
   full:=c.full;full.prefix=d;full.players={p.players[1],p.players[0]};full.tokens={i.tokens[1],i.tokens[0]};full.outputs={c.frame28,0,i.flag1c};full.argument4= -1;full.tactics=c.tactics

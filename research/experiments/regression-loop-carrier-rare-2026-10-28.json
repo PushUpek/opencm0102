@@ -1,0 +1,80 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T07:48:06.137297+00:00",
+  "profile": "core",
+  "only": [
+    "loop_commentary_paused_v3_20261027_rare_complete_calls55"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "bcea23a0fbf7d4c7fe5219917f895186a553390a3f2217cc298de866256b41f8",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_commentary_paused_v3_20261027_rare_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-rare-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_rare_complete_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.702
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=3669 mismatches=0\ncases=1 guards=4 energy_calls=110 advanced=5 completed_ticks=4 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.347,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_rare_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-rare-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "224184233cc9c970bf6cb4e037dd5c1065d9e6194f33f2dd4ae52deb440e4c67",
+      "inputs_sha256": {
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.rng.bin": "f040e718bbda816dca98ddf9da3c22383723f59a3604cfc73c40c647a61425ff",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.dispatch.bin": "7c5b523843db1539ab8a1f1d2fced40bb32dd65618b5f86fdf8c06eb11f68cf3",
+        "build/loop-commentary-paused-v3-20261027-rare-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "c3910c1dc52a42e0c3c738b323ad606e14f38d9bf2361b6212c77ecbe0e9d63e"
+      }
+    }
+  ]
+}

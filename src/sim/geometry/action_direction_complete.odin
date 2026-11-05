@@ -36,7 +36,7 @@ direction_alias :: proc(o:^Action_Direction_Complete_Result,i:^Action_Direction_
 
 // Complete006CFC60/006E9820 for the stated finite/valid-record domain. No
 // captured helper return, bound or outcome is an input to this composition.
-action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]i32)->(o:Action_Direction_Complete_Result,ok:bool){
+action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]i32,before_context:bool=false)->(o:Action_Direction_Complete_Result,ok:bool){
  i:=input
  if i.tokens[0]==0||i.players[0][0x27]>1||i.players[1][0x27]>1{return {},false}
  if i.tokens[0]==i.tokens[1]&&i.players[0]!=i.players[1]{return {},false}
@@ -71,6 +71,8 @@ action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]
    factor=n.action_direction_stored(n.sb_mul(term,factor,p))
   }
  }
+ // The loop can validate this prefix without inventing uncaptured globals.
+ if before_context{o.prefix.boundary=0x006E9B8A;o.factor_bits=n.action_direction_double_bits(factor);return o,true}
  if i.human_context&&i.fixture_club&&(i.club_token==i.context_club||i.club_id>=i.club_count-127){o.adjustment=i8(u8(o.adjustment)-1)}
  floor:=n.sb_f64(0x3fb999999999999a);if n.sb_compare(factor,floor)<0{factor=floor};if n.sb_compare(factor,n.sb_int(10))>0{factor=n.sb_int(10)}
  o.factor_bits=n.action_direction_double_bits(factor)

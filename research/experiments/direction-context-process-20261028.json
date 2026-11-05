@@ -1,0 +1,152 @@
+{
+  "date": "2026-10-28T13:20:02.573422+00:00",
+  "scope": "Live read of process-global human context at loaded test-loop-temp27 news screen; not a match-root capture",
+  "probe": {
+    "pid": 204,
+    "module": "Y:\\Side Projects\\cm-01-02\\build\\runtime-game\\cm0102.exe",
+    "cwd": "Z:\\Users\\pushupek\\Side Projects\\cm-01-02\\build\\runtime-game\\",
+    "command_line": "cm0102.exe -windowed -seed12345 -nonetwork",
+    "random": {
+      "crt": 3681394607,
+      "bias": 23405,
+      "cursor_va": 11252424,
+      "last_va": 11354416
+    },
+    "threads": [
+      {
+        "tid": 208,
+        "eip": 8621536,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": [
+          {
+            "offset": 0,
+            "value": 7739814
+          },
+          {
+            "offset": 40,
+            "value": 6870576
+          },
+          {
+            "offset": 144,
+            "value": 9728729
+          },
+          {
+            "offset": 208,
+            "value": 5633841
+          },
+          {
+            "offset": 584,
+            "value": 7753682
+          },
+          {
+            "offset": 612,
+            "value": 6172755
+          },
+          {
+            "offset": 632,
+            "value": 6172863
+          },
+          {
+            "offset": 688,
+            "value": 5633534
+          },
+          {
+            "offset": 692,
+            "value": 7902083
+          },
+          {
+            "offset": 696,
+            "value": 7902915
+          },
+          {
+            "offset": 708,
+            "value": 8534320
+          },
+          {
+            "offset": 736,
+            "value": 8375625
+          },
+          {
+            "offset": 860,
+            "value": 9720624
+          },
+          {
+            "offset": 888,
+            "value": 9718941
+          },
+          {
+            "offset": 896,
+            "value": 6869611
+          },
+          {
+            "offset": 920,
+            "value": 6064235
+          },
+          {
+            "offset": 940,
+            "value": 6869344
+          },
+          {
+            "offset": 948,
+            "value": 7894525
+          },
+          {
+            "offset": 964,
+            "value": 4537435
+          },
+          {
+            "offset": 972,
+            "value": 9724936
+          },
+          {
+            "offset": 1008,
+            "value": 9748316
+          },
+          {
+            "offset": 1012,
+            "value": 9901040
+          }
+        ]
+      },
+      {
+        "tid": 280,
+        "eip": 2079645824,
+        "x87_control_word": 639,
+        "stack_readable": true,
+        "stack_code_candidates": []
+      }
+    ]
+  },
+  "records": [
+    {
+      "address": 11414644,
+      "size": 4,
+      "hex": "d874ea02",
+      "label": "direction-human-global"
+    },
+    {
+      "address": 11412344,
+      "size": 4,
+      "hex": "43020000",
+      "label": "direction-club-count"
+    },
+    {
+      "address": 48919768,
+      "size": 8,
+      "hex": "7cae9600d7fa3204",
+      "label": "direction-human-context"
+    }
+  ],
+  "repeat_equal": true,
+  "fixture_present": false,
+  "source_sha256": {
+    "tools/runtime_probe/capture_direction_context.py": "649b6eaa6097fb04f8d8b063b400ac7d139fb7c44dee9f9ea98f34ad482f7790",
+    "tools/runtime_probe/capture_loop_input.py": "89f9fe833a33aaa30cdfcee0df5886cf910351c6b0ef2e68f9a515e7f6bac7a0",
+    "tools/runtime_probe/capture_paused_loop.py": "1adcaadca8c7d336f0c400ca40ae3017c1bbd9fd154a894afe5e6d68b89850db"
+  },
+  "limitations": [
+    "No live root invocation observed.",
+    "Not substituted into archived V3 state; controlled replay variants remain synthetic."
+  ]
+}

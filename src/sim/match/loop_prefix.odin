@@ -1,6 +1,8 @@
 package match
 
 import g "../geometry"
+import n "../numeric"
+import r "../random"
 
 // Execute from 006B98C0, never from a fabricated post-scheduler state.
 // The normal route reaches the first link-preparation call at 005B57C0.
@@ -75,13 +77,20 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 		return loop_stop(s, out, 0x006D6F70, "kickoff commentary must execute before the clock")
 	}
 	if a[0x8EB2] != 0 && a[0x8EB4] == 0 && a[0x1A8] == 0 {
-		return loop_stop(s, out, 0x006B9BEC, "random event-selection block before the clock is not integrated")
+        if checkpoint==0x006B9BEC{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+        event:=loop_pre_event(s,table);if !event.ok||event.boundary!=0{return loop_stop(s,out,event.boundary,"pre-clock event effects are not integrated",event.ok)}
 	}
 	if a[0x8EB4] == 2 {a[0x8EB4] = 0}
 	if a[0x475A] != 0 && read_u32(a, 0x4761) != 0 {
 		return loop_stop(s, out, 0x006B9CCF, "active phase branch before the clock is not integrated")
 	}
-	if a[0x1A8] == 0 && a[0x8EB2] != 0 {return loop_stop(s, out, 0x006C54A0, "restart preparation is not integrated")}
+	if a[0x1A8] == 0 && a[0x8EB2] != 0 {
+        if checkpoint==0x006C54A0{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+        restart:=loop_restart_prefix(s,table)
+        if !restart.ok||restart.boundary!=0{return loop_stop(s,out,restart.boundary,"restart tactical preparation is not integrated",restart.ok)}
+    }
+	// Pre-clock event and restart helpers can advance the arena clock.
+	s.clock = i16(read_u16(a, 0x8ED0))
 	c := clock_from_state(s)
 	cr := clock_tick(&c)
 	put_u16(a, 0x8ED2, u16(c.sub))
@@ -141,7 +150,12 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 	put_u32(a, 0x91DE, 0)
 	if checkpoint == 0x006C30E0 {return loop_stop(s, out, checkpoint, "requested diagnostic checkpoint")}
 	if !loop_nearest_setup(a) {return loop_stop(s, out, 0x006C30E0, "invalid nearest-player or keeper input", false)}
-	if read_u32(a, 0x9766)&0x1000 != 0 || read_u32(a, 0xB049)&0x1000 != 0 {return loop_stop(s, out, 0x006BD6B0, "team flag preparation is not integrated")}
+	pressure_rng := Match_Random_Source{state=&s.model.random,table=table,precision=s.model.precision}
+	for side in 0..<2 {
+		if read_u32(a, 0x9766+side*0x18E3)&0x1000 == 0 {continue}
+		_, _, pressure_ok := grid_pressure(a, i8(side), nil, &pressure_rng)
+		if !pressure_ok {return loop_stop(s, out, 0x006BD6B0, "invalid team pressure input", false)}
+	}
 	for p, j in list.list[:list.count] {
 		a[p+0x18] = u8(j)
 		a[p+0x101] = 0
@@ -154,10 +168,17 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 	queue: [64]int
 	copy(queue[:],list.list[:list.count])
 	ball_x, ball_y := a[0x8EA7],a[0x8EA8]
+	suppressed:=false
 	for cursor := 0;cursor < int(i8(a[0x8EB8]));cursor += 1 {
 		if cursor >= len(queue) {return loop_stop(s,out,0x006BA364,"queue capacity exceeded",false)}
 		p := queue[cursor]
 		if read_u32(a,p+0x1AA) != 0 && a[0x8EAE] != a[p+0x27] {continue}
+        run_player:=true
+        if suppressed {
+            draw,ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !ok{return loop_stop(s,out,0x006BA392,"invalid suppression draw",false)}
+            run_player=i32(i8(a[p+0x104]))>draw
+        }
+        if run_player {
 		reaction := loop_off_ball(s,table,p)
 		out.player_calls += 1
 		out.subject = reaction.subject
@@ -179,15 +200,31 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 
 		}
 		if reaction.boundary != 0 {return loop_stop(s,out,reaction.boundary,"nested player-selection continuation is not integrated")}
+        }
 		if checkpoint == 0x006BA3A9 {return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
 		action := read_u16(a,p+0x198)
-		if action == 17 || action == 18 {return loop_stop(s,out,action == 17 ? 0x006BA3B9 : 0x006BA3E2,"action-dependent suppression is not integrated")}
-		if a[0x8EB2] != 0 || a[0x1A8] != 0 {return loop_stop(s,out,0x006BA6F3,"post-action time effects are not integrated")}
+        if action==17||action==18 {
+            boundary:=action==17?u32(0x006BA3B9):u32(0x006BA3E2)
+            if read_u32(a,0xFF324)<13||checkpoint==boundary{return loop_stop(s,out,boundary,"action-dependent suppression is not integrated")}
+            field,field_ok:=n.sb_f32(read_u32(a,p+(action==17?0x71:0xC1)));if !field_ok{return loop_stop(s,out,boundary,"invalid suppression attribute",false)}
+            limit,limit_ok:=n.sb_f32(0x44FB4000);if !limit_ok{return loop_stop(s,out,boundary,"invalid suppression constant",false)}
+            bound:=n.sb_ftol(n.sb_sub(limit,n.sb_mul(field,n.sb_int(100),s.model.precision),s.model.precision))
+            draw,draw_ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !draw_ok{return loop_stop(s,out,boundary,"invalid action suppression draw",false)}
+            if draw==0{suppressed=true}
+        }
+		if a[0x8EB2] != 0 || a[0x1A8] != 0 {
+            if checkpoint==0x006BA6F3{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+            timing:=loop_post_time(s,table,p,true);if !timing.ok||timing.boundary!=0{return loop_stop(s,out,timing.boundary,"post-action event is not integrated",timing.ok)}
+            out.ok=true;out.clock_after=i16(read_u16(a,0x8ED0));return out
+        }
 		if a[0x1C5] != 0 {
             s.loop_return_source=FIXTURE_BASE+u32(p)
             if checkpoint==0x006BA431{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
             a[0x1C5]-=1
-            if a[0x1C5]==0&&a[0x8EA9]==4&&read_u32(a,0x477E)==0{return loop_stop(s,out,0x006C9CD0,"unclaimed ball arrival is not integrated")}
+            if a[0x1C5]==0&&a[0x8EA9]==4&&read_u32(a,0x477E)==0{
+                arrival:=loop_unclaimed(s,p)
+                if !arrival.ok||arrival.boundary!=0{return loop_stop(s,out,arrival.boundary,"unclaimed ball arrival continuation is not integrated",arrival.ok)}
+            }
         }
         if a[0x1C5]==0 && read_u32(a,0x477E)!=0 {
             actor,actor_ok:=link_pointer(a,0x477E,STRIDE);if !actor_ok{return loop_stop(s,out,0x006BA468,"unreadable pending ball actor",false)}
@@ -219,7 +256,11 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
             }
         }
         action=read_u16(a,p+0x198)
-        if a[0x8EB2]!=0||a[0x1A8]!=0{return loop_stop(s,out,0x006BA6B2,"post-reception time effects are not integrated")}
+        if a[0x8EB2]!=0||a[0x1A8]!=0{
+            if checkpoint==0x006BA6B2{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+            timing:=loop_post_time(s,table,p,false);if !timing.ok||timing.boundary!=0{return loop_stop(s,out,timing.boundary,"post-reception time effects failed",timing.ok)}
+            out.ok=true;out.clock_after=i16(read_u16(a,0x8ED0));return out
+        }
 		if read_u32(a,0x91DE) != 0 {return loop_stop(s,out,0x006BA743,"queue interruption is not integrated")}
 		if (action == 0x104 || action == 0x76) && cursor < 22 {
 			count := int(i8(a[0x8EB8]));if count < 0 || count >= len(queue) {return loop_stop(s,out,0x006BA642,"invalid repeated-player queue",false)}

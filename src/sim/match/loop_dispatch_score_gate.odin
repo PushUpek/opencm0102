@@ -4,12 +4,16 @@ import g "../geometry"
 import r "../random"
 
 loop_dispatch_score_gate :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
+ s.loop_score_zero=false
  a:=s.fixture.arena[:];field,valid:=n.sb_f32(read_u32(a,p+0xE1));if !valid{return {subject=p}}
  value,ok:=r.bounded(&s.model.random,table,n.sb_ftol(field),s.model.precision);if !ok{return {subject=p}}
  if value==0{
   special:=role_query(a,0,p)&0x40!=0
   if !special{other,other_ok:=r.bounded(&s.model.random,table,4,s.model.precision);if !other_ok{return {subject=p}};special=other==0}
-  if special{return {ok=true,subject=p,boundary=0x0071272C}}
+  if special{
+   if s.loop_checkpoint==0x0071272C||read_u32(a,0xFF324)==0{return {ok=true,subject=p,boundary=0x0071272C}}
+   s.loop_score_zero=true;return loop_dispatch_score_zero(s,table,p)
+  }
  }
  return {ok=true,subject=p}
 }
@@ -57,6 +61,41 @@ loop_dispatch_score_flags :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
    bonus:=i32(i16(read_u16(a,p+0x29)))*2+draw*400
    put_u32(f,0x10,read_u32(f,0x10)+transmute(u32)bonus)
   }
+ }
+ return {ok=true,subject=p}
+}
+
+// 0071272C..00712C91. EDI is the literal1000 loaded at00711F50 and
+// preserved through the lane/neighbor/random-score calls. No helper answer
+// is supplied. The fractional cube uses the same FTOL margin as 00712EAF.
+loop_dispatch_score_zero :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:];pc:=s.model.precision
+ side:=a[p+0x27];if side>1{return {subject=p}}
+ x,y:=i8(a[p+0x102]),i8(a[p+0x103])
+ if !(g.position_half(side,y)&&(a[p+0x106]!=0||a[p+0x10B]!=0)) {
+  base,valid:=n.sb_f32(read_u32(a,p+0x95));if !valid{return {subject=p}}
+  if pc!=.Bits_53{return {ok=true,subject=p,boundary=0x00712828}}
+  offset:=i32(1000)-i32(g.position_box_target(side,x,y))*1000
+  value,represented:=n.dispatch_skill_cube_bound(base,0,offset,false,read_u32(a,0xFF324)>=110)
+  if !represented{return {ok=true,subject=p,boundary=0x00712828}}
+  put_u32(f,0x20,transmute(u32)offset)
+  put_u32(f,0x14,read_u32(f,0x14)+transmute(u32)value)
+ }
+ if s.loop_checkpoint==0x0071284B{return {ok=true,subject=p,boundary=0x0071284B}}
+ distance,valid:=n.sb_f32(read_u32(f,0x18));if !valid{return {subject=p}}
+ if n.sb_compare(distance,n.sb_int(2))>=0&&n.sb_compare(distance,n.sb_f64(0x4012000000000000))<0&&x>=2&&x<=6 {
+  if a[p+0x109]!=0 {
+   attr,ok:=n.sb_f32(read_u32(a,p+0xB1));if !ok{return {subject=p}}
+   draw,good:=r.bounded(&s.model.random,table,n.sb_ftol(attr),pc);if !good{return {subject=p}}
+   bonus:=i32(i16(read_u16(a,p+0x29)))*2+draw*400+2500
+   put_u32(f,0x10,read_u32(f,0x10)+transmute(u32)bonus)
+  }
+ }else if g.position_box_target(u8(side==0),x,y) {
+  skill:=i32(i8(a[p+0x109]));put_u32(f,0x20,transmute(u32)skill)
+  attr,ok:=n.sb_f32(read_u32(a,p+0x99));if !ok{return {subject=p}}
+  left:=n.sb_sub(n.sb_int(20),n.sb_mul(distance,n.sb_int(4),pc),pc)
+  right:=n.sb_add(n.sb_int(skill),attr,pc)
+  put_u32(f,0x10,read_u32(f,0x10)+transmute(u32)n.sb_ftol(n.sb_mul(left,right,pc)))
  }
  return {ok=true,subject=p}
 }

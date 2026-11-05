@@ -1,0 +1,47 @@
+{
+  "label": "loop-commentary-paused-v3-20261027-receive-low-complete-calls55",
+  "baseline": "ordered_rng=6029 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+  "mutations_detected": [
+    {
+      "kind": "dispatch-0",
+      "exit": 3
+    },
+    {
+      "kind": "expected-arena",
+      "exit": 3
+    },
+    {
+      "kind": "final-rng",
+      "exit": 3
+    },
+    {
+      "kind": "continuous-budget",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-state",
+      "exit": 3
+    },
+    {
+      "kind": "recursive-rng-bound",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-missing",
+      "exit": 3
+    },
+    {
+      "kind": "commentary-bound",
+      "exit": 3
+    }
+  ],
+  "recursive_rng_index": 695,
+  "inputs_sha256": {
+    "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.corpus.bin": "b808b13c5813322a40a856aa096f85a818da0da5832caf76f4f98b857926f92f",
+    "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin": "5a8d786ccb5ff47ef789a5a2145fe3425c6bfc90fa33ad9eed1c2bfff230f381",
+    "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin": "4905a938ee432b44789f3a8797155e68f9b5a96553cd29844108e3d87ae28572",
+    "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json": "98ed21366d9e129e3041f2e517a20373fc8315d7168e52fbc422ac7f6ce9978f"
+  },
+  "checker_sha256": "27dc5a7c204754be01ba571cb821acfeaaf066d8bd75893a571fee2c62c95ef5",
+  "script_sha256": "241c15a315cdf8a75f36346c1664f815383ed06da7350eaab2c4f30fc044db50"
+}

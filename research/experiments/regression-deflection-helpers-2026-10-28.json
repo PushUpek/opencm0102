@@ -1,0 +1,140 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T08:24:25.922919+00:00",
+  "profile": "core",
+  "only": [
+    "match_action_result",
+    "match_action_follow",
+    "match_action_chain"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "bcea23a0fbf7d4c7fe5219917f895186a553390a3f2217cc298de866256b41f8",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 3,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "match_action_result",
+      "checker": "tools/check_action_result",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=8\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_result",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_result",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.808
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=8 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.363,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_result"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_action_result/main.odin": "b1b0d8d42ac358c5c534445482eab567be7b0dc1bbf7c1457dc604d878930570"
+      }
+    },
+    {
+      "id": "match_action_follow",
+      "checker": "tools/check_action_follow",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_follow",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_follow",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.36
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.165,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_follow"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_action_follow/main.odin": "7527e63e7a9baf4c51650e66de49f9ea8beb6e0219baa47284ad07835724d6c0"
+      }
+    },
+    {
+      "id": "match_action_chain",
+      "checker": "tools/check_action_chain",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_chain",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_chain",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.403
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.172,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_chain"
+      ],
+      "matched": true,
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_action_chain/main.odin": "e57a9b613db8a7b63185ce8c0408af068e9fc980d5665b2819290cac3ff6c3de"
+      }
+    }
+  ]
+}

@@ -5,29 +5,38 @@ import g "../geometry"
 // Raw arena adapter for the already validated keeper/nearest modules. Keeper
 // lookup may change slots and both caches; copy those writes back immediately.
 loop_keeper :: proc(a: []u8, side: int) -> (int, bool) {
-	i: g.Keeper_Lookup_Input
+	i, known := loop_keeper_input(a)
+	if !known {return -1, false}
 	i.side = i8(side)
+	out, valid := g.keeper_lookup(i);if !valid || out.selected == 0 {return -1, false}
+	loop_keeper_store(a, &out)
+	p := PLAYERS+int(out.selected-1)*STRIDE
+	return p,true
+}
+
+loop_keeper_input :: proc(a: []u8) -> (i:g.Keeper_Lookup_Input, ok:bool) {
 	for &player, j in i.players {copy(player[:], a[PLAYERS+j*STRIDE:PLAYERS+(j+1)*STRIDE])}
 	for team in 0..<2 {
 		pointer := read_u32(a, 0x8EBC+team*4)
-		if pointer < FIXTURE_BASE || u64(pointer-FIXTURE_BASE)+22 > u64(len(a)) {return -1, false}
+		if pointer < FIXTURE_BASE || u64(pointer-FIXTURE_BASE)+22 > u64(len(a)) {return {}, false}
 		for &role, slot in i.tactics[team] {role = read_u16(a, int(pointer-FIXTURE_BASE)+slot*2)}
 		cached := read_u32(a, 0xF59E+team*4)
 		if cached != 0 {
-			if cached < FIXTURE_BASE+PLAYERS {return -1, false}
+			if cached < FIXTURE_BASE+PLAYERS {return {}, false}
 			delta := cached-FIXTURE_BASE-PLAYERS
-			if delta%STRIDE != 0 || delta/STRIDE >= 40 {return -1, false}
+			if delta%STRIDE != 0 || delta/STRIDE >= 40 {return {}, false}
 			i.cached[team] = delta/STRIDE+1
 		}
 	}
-	out, valid := g.keeper_lookup(i);if !valid || out.selected == 0 {return -1, false}
+	return i, true
+}
+
+loop_keeper_store :: proc(a:[]u8, out:^g.Keeper_Lookup_Result) {
 	for &player, j in out.players {copy(a[PLAYERS+j*STRIDE:PLAYERS+(j+1)*STRIDE], player[:])}
 	for cached, team in out.cached {
 		pointer := u32(0);if cached != 0 {pointer = FIXTURE_BASE+PLAYERS+(cached-1)*STRIDE}
 		put_u32(a, 0xF59E+team*4, pointer)
 	}
-	p := PLAYERS+int(out.selected-1)*STRIDE
-	return p,true
 }
 
 loop_keeper_nearest :: proc(a: []u8, side: int, x,y:i8)->(bool,bool){

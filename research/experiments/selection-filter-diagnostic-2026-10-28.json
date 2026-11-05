@@ -1,0 +1,13 @@
+{
+  "trigger": "1F70 after 215B in the fifth continuous root invocation",
+  "filter_call": "006D6FFD",
+  "filter_return": "0000DEA9",
+  "filter_meaning": "signed16 -8535; code 2157",
+  "weather_call": "006D7067",
+  "weather_argument": "incoming record at caller SP+20, still code 1F70",
+  "weather_result_assignment": "006D706C overwrites EBP with weather return",
+  "native_weight_bound": 210,
+  "previous_port_weight_bound": 50,
+  "fix": "Pass incoming record code to weather helper; preserve negative filter code only when weather helper is not called.",
+  "validation": "Full continuous original/port comparison is recorded in selection-ball-calls55 result."
+}

@@ -26,8 +26,12 @@ loop_receive_choice :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  }
  if command==0 {
   if phase<2{command=0x0D;skill=i16(read_u16(a,p+0x134))
-  }else if phase<4{return {ok=true,subject=p,boundary=0x006F7109}
+  }else if phase<4{
+   s.loop_receive_mid_seen=true
+   if s.loop_checkpoint==0x006F7109{return {ok=true,subject=p,boundary=0x006F7109}}
+   mid_ok:bool;command,skill,mid_ok=loop_receive_mid(s,table,p);if !mid_ok{return {subject=p}}
   }else if !g.position_box_target(u8(side==0),x,y)&&i32(i16(s.loop_arrival_args[0]))>(20-i32(i8(a[p+0x10C])))*7&&loop_receive_clear(a,p){
+   s.loop_receive_clear_seen=true
    command=12;skill=i16(u16(read_u16(a,p+0x132))+u16((i32(i8(a[p+0x10C]))-20)*10));a[0x8EA9]=2;phase=2
   }else {
    distance,ok:=n.sb_f32(read_u32(a,p+0x1A2));if !ok{return {subject=p}}
@@ -40,6 +44,6 @@ loop_receive_choice :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   }
  }
  s.loop_arrival_args[2]=u32(command);s.loop_arrival_values[5]=u32(u8(phase));s.loop_arrival_values[6]=u32(command);s.loop_arrival_values[7]=u32(u16(skill))
- if s.loop_checkpoint==0x006F71E8{return {ok=true,subject=p,boundary=0x006F71E8}}
+ if loop_receive_checkpoint(s,0x006F71E8){return {ok=true,subject=p,boundary=0x006F71E8}}
  return loop_receive_score(s,table,p)
 }

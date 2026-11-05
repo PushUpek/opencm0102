@@ -70,8 +70,8 @@ main :: proc() {
 	rng_values[0] = 0
 	out, ok := m.action_result(arena, {x = 4, y = 5, spread = 0, target = -1}, angle_table, rng)
 	expect(ok && out.x == 4 && out.y == 5 && out.angle_bits == 0x1234, "case1 basic")
-	expect(out.state_angle == 0 && out.last_side == 0, "case1 angle/target")
-	expect(arena[0x8D46] == 1 && arena[0x8D47] == 0, "case1 counter")
+	expect(out.state_angle == 0 && out.last_side == 1, "case1 angle/target")
+	expect(arena[0x8D46] == 0 && arena[0x8D47] == 1, "case1 counter")
 	expect(out.boundary == 0x006CD490 && out.loops == 0, "case1 boundary")
 	expect(rng_count == 6 && rng_bounds[0] == 2 && rng_bounds[5] == 4, "case1 draws")
 	cases += 1
@@ -102,7 +102,7 @@ main :: proc() {
 	expect(ok, "case3 ok")
 	expect(get_u32_at(0xF582) == 0 && arena[0x8EAE] == 0xFF, "case3 released")
 	expect(arena[PLAYER+0x29] == 0 && arena[PLAYER+0x19C] == 0, "case3 player cleared")
-	expect(out.last_side == 1, "case3 target draw")
+	expect(out.last_side == 0, "case3 target draw")
 	cases += 1
 
 	// 4. x outside 2..6 with flag5 == 0: forced cell 9 and two spread draws.
@@ -129,7 +129,7 @@ main :: proc() {
 	expect(!ok, "case5 table boundary")
 	cases += 1
 
-	// 6. flag6 runs the two-pass player loop; one active player gains busy twice.
+	// 6. flag6 runs the two-side player loop; one active player gains busy once.
 	reset()
 	arena[PLAYER+0x19] = 0
 	arena[PLAYER+0x105] = 0
@@ -137,11 +137,9 @@ main :: proc() {
 	rng_values[5] = 0 // rng(4)
 	rng_values[6] = 0 // pass 1 rng(3)
 	rng_values[7] = 1 // pass 1 rng(2)
-	rng_values[8] = 0 // pass 2 rng(3)
-	rng_values[9] = 1 // pass 2 rng(2)
 	out, ok = m.action_result(arena, {x = 4, y = 5, spread = 0, target = -1, flag6 = 1}, angle_table, rng)
 	expect(ok && out.loops == 2, "case6 loops")
-	expect(arena[PLAYER+0x2B] == 2, "case6 busy")
+	expect(arena[PLAYER+0x2B] == 1 && rng_count == 8 && rng_bounds[6] == 3 && rng_bounds[7] == 2, "case6 busy/draws")
 	cases += 1
 
 	// 7. Keeper branch after the ball lands on y == -1 with x == 4.

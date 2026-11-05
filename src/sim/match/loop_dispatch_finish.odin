@@ -8,5 +8,5 @@ loop_dispatch_finish :: proc(s:^Match_State,p:int)->Loop_Off_Ball {
  put_u32(s.loop_dispatch_frame[:],0x7A,0)
  s.loop_dispatch_value=0
  if s.loop_checkpoint==0x00713BDE{return {ok=true,subject=p,boundary=0x00713BDE}}
- return {ok=true,subject=p}
+ return {ok=true,subject=p,terminal=true}
 }

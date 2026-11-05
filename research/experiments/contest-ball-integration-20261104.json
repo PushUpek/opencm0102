@@ -1,0 +1,85 @@
+{
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-contest-ball-entry-calls55",
+      "completed": 24,
+      "attempted": 25,
+      "rng": 18850,
+      "boundary": "0070FC7B",
+      "result_sha256": "848976729d532bbed9e1d3c57693cfbbe85d4bf4ffb69f9c5697d98040f6b764",
+      "guards": 81
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-contest-ball-return-calls55",
+      "completed": 24,
+      "attempted": 25,
+      "rng": 18858,
+      "boundary": "0070FC80",
+      "result_sha256": "434a98e681690ff7189fb7f6f72f6efbf818acb098a1a6e147e90ad487aaea5d",
+      "guards": 75
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-contest-busy-calls55",
+      "completed": 24,
+      "attempted": 25,
+      "rng": 18861,
+      "boundary": "0070FF38",
+      "result_sha256": "12e27482fc1ed00d2bc3ba837509ec50b6cc5d5a2ae0e3852314a811f938f7d0",
+      "guards": 80
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-contest-complete-calls55",
+      "completed": 28,
+      "attempted": 29,
+      "rng": 21362,
+      "boundary": "006C486B",
+      "result_sha256": "fc3cb92c8c67ee383503b91646206622af225c4dc7c6550a9142e08b09e38844",
+      "guards": 81
+    }
+  ],
+  "regression": {
+    "passed": 259,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1982,
+    "replay_files_identical": 983,
+    "preserves_differing_local": true
+  },
+  "next_boundary": "006C486B side0 ball(2,3), pre-clock",
+  "limitations": [
+    "Private composite continuation, no new live capture. Points3-4 and G2/G3 remain open."
+  ]
+}

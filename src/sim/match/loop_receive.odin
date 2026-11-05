@@ -5,6 +5,7 @@ import r "../random"
 
 // 006F6C00 prefix on the measured high-angle reception path.
 loop_receive :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ s.loop_receive_mid_seen=false;s.loop_receive_clear_seen=false
  a:=s.fixture.arena[:];pc:=s.model.precision;args:=s.loop_arrival_args;side:=a[p+0x27];if side>1{return {subject=p}}
  distance,valid:=g.pitch_distance(i8(a[p+0x102]),i8(a[p+0x103]),4,side==0?i8(11):i8(0));if !valid{return {subject=p}}
  phase:=i8(a[0x8EA9]);quality:=i16(args[0])
@@ -27,7 +28,10 @@ loop_receive :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  s.loop_arrival_previous=read_u32(a,0xF57A)
  s.loop_arrival_args[0]=u32(u16(quality))
  s.loop_arrival_values={transmute(u32)noise,transmute(u32)distance,u32(u16(delta)),transmute(u32)angle,u32(u16(quality)),u32(u8(phase)),0,0}
- if delta<=90{return {ok=true,subject=p,boundary=0x006F6DAC}}
- if s.loop_checkpoint==0x006F6E96{return {ok=true,subject=p,boundary=0x006F6E96}}
+ if delta<=90{
+  if loop_receive_checkpoint(s,0x006F6DAC){return {ok=true,subject=p,boundary=0x006F6DAC}}
+  low:=loop_receive_low(s,table,p);if !low.ok||low.boundary!=0{return low}
+ }
+ if loop_receive_checkpoint(s,0x006F6E96){return {ok=true,subject=p,boundary=0x006F6E96}}
  return loop_receive_choice(s,table,p)
 }

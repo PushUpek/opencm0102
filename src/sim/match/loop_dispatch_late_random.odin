@@ -14,7 +14,21 @@ loop_dispatch_late_random :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
    if s.loop_checkpoint==0x00712E20{return {ok=true,subject=p,boundary=0x00712E20}}
    s.loop_strong_seen=true
    side:=a[p+0x27];x,y:=i8(a[p+0x102]),i8(a[p+0x103])
-   if !g.position_box_target(side,x,y)&&n.sb_compare(distance,n.sb_int(2))>=0&&i8(f[0x49])<2&&!(g.position_half(side,y)&&(a[p+0x106]!=0||a[p+0x10B]!=0)){return {ok=true,subject=p,boundary=0x00712EAF}}
+   if !g.position_box_target(side,x,y)&&n.sb_compare(distance,n.sb_int(2))>=0&&i8(f[0x49])<2&&!(g.position_half(side,y)&&(a[p+0x106]!=0||a[p+0x10B]!=0)){
+    if read_u32(a,0xFF324)<36{return {ok=true,subject=p,boundary=0x00712EAF}}
+    base,base_ok:=n.sb_f32(read_u32(a,p+0x95));if !base_ok{return {subject=p}}
+    mode:=read_u32(a,0xFF324)
+    if pc!=.Bits_53{return {ok=true,subject=p,boundary=0x00712EAF}}
+    rank:=read_u32(f,0x30);delta:=10000-rank
+    bound,represented:=n.dispatch_skill_cube_bound(base,i32(i16(read_u16(a,p+0x29)))*3,transmute(i32)delta,mode>=100,mode>=110)
+    if !represented{return {ok=true,subject=p,boundary=0x00712EAF}}
+    s.loop_dispatch_rank=transmute(i32)rank
+    put_u32(f,0x20,delta)
+    value,value_ok:=r.bounded(&s.model.random,table,bound,pc);if !value_ok{return {subject=p}}
+    // The RNG argument is still on the stack: [esp+18] aliases frame14.
+    put_u32(f,0x14,read_u32(f,0x14)+transmute(u32)value)
+    if read_u32(a,0xFF324)<37||s.loop_checkpoint==0x00712EFE{return {ok=true,subject=p,boundary=0x00712EFE}}
+   }
    if i8(a[0x8EA9])<4&&i8(f[0x27])<2{
     if s.loop_checkpoint==0x00712F0D{return {ok=true,subject=p,boundary=0x00712F0D}}
     bonus:=n.sb_compare(distance,n.sb_int(5))<0

@@ -1,0 +1,58 @@
+{
+  "kind": "Controlled composite continuation; no new live entry",
+  "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-restart-club-return-calls55",
+  "boundary": "006C66A3",
+  "ordered_rng": 3005,
+  "completed": 4,
+  "attempted": 5,
+  "requested": 55,
+  "repeat_identical": true,
+  "observer_neutral": true,
+  "full_arena_identical": true,
+  "club_id": 2491,
+  "alias_flag": 0,
+  "nation_flags": 2,
+  "club_rating": 6769,
+  "helper_return": 0,
+  "balance_dereference_reached": false,
+  "mutations_detected": 20,
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar and club reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+    "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+    "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+    "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later stable calendar row",
+      "source": "loop-restart-live-20261028c",
+      "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+      "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+      "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+      "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "old_held_source_unchanged": true,
+  "sources_sha256": {
+    "src/sim/match/loop_restart_coach_gate.odin": "62b73d589ef3a0362d74c5af424d63e71cd38a2cba5d1310909f5ccf805ad83b",
+    "tools/runtime_probe/capture_restart_club_context.py": "979d4c7db9fe0ee02210d7928b87ec3db9606957f46afc85a4cb2a852f93de07",
+    "tools/runtime_probe/prepare_loop_club_variant.py": "4b9f6e64e551e78f6052de8f388fb57b7c0f44047f3468c2b4e00458d3ddf9a0",
+    "tools/runtime_probe/prepare_loop_entry_replay.py": "c15bf511af5b78a7e65f5bd56c38e827f4e4b784fd99f5b1c11ac55fad43d751",
+    "tools/penalty_oracle/loop_prefix.c": "ca37c06436c42bee51fd464d655ba921e2a18d5ca5179f3aeae0d7ed5740ac0b",
+    "tools/penalty_oracle/run_loop_prefix.py": "033d45572e10f9ea723a0b224312b7f9f86a6b684aab11ccd99a1d4e2c6af71a",
+    "tools/runtime_probe/replay_loop_graph.py": "03170d6d122d51b4a048482eb67cb2ffcc9e17733e3f1218eb64eeb42fce3b82",
+    "tools/runtime_probe/check_loop_continuation_guards.py": "b9556480bfbc88bfa02eb5e8728b6bfc45402b548f8f08985283399e83c23f8e"
+  },
+  "limitations": [
+    "Later club/calendar reads are not simultaneous with held root.",
+    "Reached alias-disabled domain only; enabled alias remains boundary 00540AF6.",
+    "No additional complete root invocation; G2/G3 remain open.",
+    "Helper result 0 follows signed rating threshold; original does not dereference balance here."
+  ]
+}

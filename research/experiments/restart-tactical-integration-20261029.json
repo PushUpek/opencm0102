@@ -1,0 +1,182 @@
+{
+  "kind": "Private original continuations of one earlier held live input; no new live measurement",
+  "scenarios": [
+    {
+      "label": "loop-restart-live-20261028c-restart-factor-calls55",
+      "boundary": "006DF7E4",
+      "draws": 2999,
+      "completed": 4,
+      "attempted": 5,
+      "diagnostics": [
+        [
+          3552,
+          4,
+          2670010325
+        ],
+        [
+          3556,
+          4,
+          1071995950
+        ],
+        [
+          3560,
+          1,
+          0
+        ],
+        [
+          3536,
+          1,
+          0
+        ],
+        [
+          3537,
+          1,
+          0
+        ],
+        [
+          3538,
+          1,
+          0
+        ],
+        [
+          3539,
+          1,
+          0
+        ],
+        [
+          3540,
+          1,
+          0
+        ]
+      ],
+      "corpus_sha256": "cef94c1eab66bbbc30de3adc261ccb1c912a082140f489d9a903a207146990b0",
+      "dispatch_sha256": "ba98828c226773b746f08b4f0318ca281b736b0de7f5af74d1a557549ae93074"
+    },
+    {
+      "label": "loop-restart-live-20261028c-restart-tactical-value-calls55",
+      "boundary": "006E019D",
+      "draws": 2999,
+      "completed": 4,
+      "attempted": 5,
+      "diagnostics": [
+        [
+          3564,
+          4,
+          1930019792
+        ],
+        [
+          3568,
+          4,
+          1072170932
+        ]
+      ],
+      "corpus_sha256": "14d89342b20bb67a61ddaf98c45f656e2589cf41baf6845d9e493fb465efeaa0",
+      "dispatch_sha256": "02a49fad9e45e758cdae7a8618df897db5e6f2e101b17f11387d035f273d0b8c"
+    },
+    {
+      "label": "loop-restart-live-20261028c-restart-tactical-return-calls55",
+      "boundary": "006C56C6",
+      "draws": 2999,
+      "completed": 4,
+      "attempted": 5,
+      "diagnostics": [
+        [
+          3572,
+          1,
+          2
+        ]
+      ],
+      "corpus_sha256": "6ebb75a4b08ebc52708dadfcfcfd08669f7043d8acf7434162438735fe096d09",
+      "dispatch_sha256": "f7776d8d07efce50579e66079bf5d78ab2cd81566cce6661347e232fe3110c23"
+    },
+    {
+      "label": "loop-restart-live-20261028c-restart-second-team-calls55",
+      "boundary": "006DF460",
+      "draws": 2999,
+      "completed": 4,
+      "attempted": 5,
+      "diagnostics": [
+        [
+          3488,
+          4,
+          536908034
+        ],
+        [
+          3496,
+          1,
+          0
+        ],
+        [
+          3497,
+          1,
+          0
+        ]
+      ],
+      "corpus_sha256": "6b0773b37a8e62b2c3181d7dbc600d8029faf4c0c218a4d88bde5777eeea8e8f",
+      "dispatch_sha256": "c71d2a5a534313ce833cbb063bbef1d91a2e8250fb99f41436f408c190c1bc05"
+    },
+    {
+      "label": "loop-restart-live-20261028c-restart-second-rating-entry-calls55",
+      "boundary": "006E86D0",
+      "draws": 2999,
+      "completed": 4,
+      "attempted": 5,
+      "diagnostics": [
+        [
+          3504,
+          4,
+          537123376
+        ],
+        [
+          3508,
+          4,
+          536953088
+        ],
+        [
+          3512,
+          4,
+          536966832
+        ],
+        [
+          3516,
+          4,
+          2
+        ],
+        [
+          3520,
+          4,
+          4294967295
+        ],
+        [
+          3524,
+          2,
+          10000
+        ],
+        [
+          3526,
+          2,
+          8000
+        ]
+      ],
+      "corpus_sha256": "bfed4acfbdc99363c69da09d539ba960fdb36c4307c4de493a4b321d0c2e5cfb",
+      "dispatch_sha256": "d3ad2e670292b89eecdf5ccec3a6ef35ac03caa23adb26397871ac2a2bd28556"
+    }
+  ],
+  "final_factor_bits": "0x3fe807b47309c3d0",
+  "final_factor": 0.7509405371512177,
+  "tactical_return": 2,
+  "regression": {
+    "passed": 176,
+    "failed": 0
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "limitations": [
+    "Reached first-team branch only: early clock, zero score/context, status0, different club countries, NULL manager.",
+    "No extra complete root call or G2/G3 acceptance. Second-team relation remains unsupported."
+  ]
+}

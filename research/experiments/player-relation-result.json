@@ -1,0 +1,28 @@
+{
+  "cases": 4096,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "raw_graph_preserved": true,
+  "unsupported_usa_rejected": true,
+  "mutations_detected": [
+    "result",
+    "raw-relation-D",
+    "raw-secondary-token",
+    "staff-limit",
+    "partner-ID",
+    "club-rating"
+  ],
+  "checker_output": "relation cases=4096 unsupported_usa=true mismatches=0",
+  "legacy_rating_output": "rating cases=63360 manager_calls=23220 relation_calls=15840 unsupported_rejected=true mismatches=0",
+  "corpus_sha256": "00ece7dfdefe9f0729c13316bb2ae9476caa696ad93f6d3806261dac7adce027",
+  "checker_sha256": "bd8387e8b9060b9b752d34b8098fe7d22833fce36f0d418f2f201b5c2c599105",
+  "oracle_sha256": "a958097cc5f07a36ba66e8e8625c260f9899d41775237219c574d6bc11036f4b",
+  "sources_sha256": {
+    "tools/penalty_oracle/player_relation.c": "71412682953982c95fda143d96c49e78a2acc1701d574b97dea54d7066e2616f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_player_relation.py": "07bc38ba37fc7a52795048c725e67e90d7a2730b443f1f1aef3c11d6a7ee71be",
+    "tools/check_player_rating/main.odin": "873420513ef2d1b70425af05a8baeda3eb105be964e86d2303fecfe71e0d4eee",
+    "src/sim/records/player_rating.odin": "1d03bd08cb027f73d5b383c7e7e0a8b983476761e69e8a1208e0c70b6fc68967"
+  },
+  "limitation": "Controlled non-USA graphs; no new live root, complete loop or international date coverage."
+}

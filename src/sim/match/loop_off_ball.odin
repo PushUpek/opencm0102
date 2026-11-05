@@ -4,7 +4,7 @@ import g "../geometry"
 import n "../numeric"
 import r "../random"
 
-Loop_Off_Ball :: struct {ok: bool, boundary: u32, subject: int}
+Loop_Off_Ball :: struct {ok: bool, boundary: u32, subject: int, accepted: bool, terminal: bool}
 
 @(private)
 loop_scan_reactions :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_Ball {
@@ -81,7 +81,10 @@ loop_off_ball :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_Ball {
 	}
 	scan := loop_scan_reactions(s,table,p);if !scan.ok || scan.boundary != 0 {return scan}
 	if s.loop_checkpoint==OFF_BALL_DISPATCH {return {ok=true,boundary=OFF_BALL_DISPATCH,subject=p}}
- return loop_dispatch(s,table,p,0)
+ result:=loop_dispatch(s,table,p,0)
+ // Actual00710659 after the carrier dispatcher returns.
+ if result.ok&&result.boundary==0{a[0x1A7]=0}
+ return result
 }
 
 // First control branch of 006F09F0. Do not cross the real action-entry call.

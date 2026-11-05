@@ -7,8 +7,12 @@
 static volatile unsigned fixture_total;
 __attribute__((noinline)) unsigned fixture_inner(unsigned bound){fixture_total+=bound;return bound+7;}
 __attribute__((noinline)) unsigned fixture_outer(unsigned value){unsigned a=fixture_inner(50),b=fixture_inner(20),c=fixture_inner(25);return value+a+b+c;}
-static uint32_t points[4];
-static int software,is_game;static HANDLE target_process;static unsigned char saved_bytes[4];static int saved[4];
+#ifndef CM_TRACE_POINT_COUNT
+#define CM_TRACE_POINT_COUNT 4
+#endif
+static uint32_t points[CM_TRACE_POINT_COUNT];
+static int software,is_game;static HANDLE target_process;
+static unsigned char saved_bytes[CM_TRACE_POINT_COUNT];static int saved[CM_TRACE_POINT_COUNT];
 typedef struct {DWORD tid;int point;} Pending;
 static Pending pending[64];
 static int patch_byte(uint32_t address,unsigned char value) {
@@ -31,7 +35,7 @@ static int debug_context(HANDLE thread,int enabled,int suspended) {
  if(suspended && SuspendThread(thread)==(DWORD)-1)return 0;
  if(software) {
   int ok=1;
-  for(int i=0;i<4;i++)if(points[i]) {
+  for(int i=0;i<CM_TRACE_POINT_COUNT;i++)if(points[i]) {
    if(enabled && !saved[i]){if(!read_at(target_process,points[i],saved_bytes+i,1)){ok=0;break;}if(is_game){const unsigned char expected[]={0x83,0x83,0x51,0x5f};if(saved_bytes[i]!=expected[i]){ok=0;break;}}saved[i]=1;}
    if(saved[i] && !patch_byte(points[i],enabled?0xcc:saved_bytes[i])){ok=0;break;}
    if(saved[i]){unsigned char observed;if(!read_at(target_process,points[i],&observed,1) || observed!=(enabled?0xcc:saved_bytes[i])){ok=0;break;}}

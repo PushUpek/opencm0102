@@ -42,7 +42,7 @@ clear_commentary_slot :: proc(match: []u8) {
 }
 
 // 006BD6B0
-grid_pressure :: proc(match: []u8, side: i8, rng: proc "contextless" (int) -> int) -> (sum: i16, flag: bool, ok: bool) {
+grid_pressure :: proc(match: []u8, side: i8, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil) -> (sum: i16, flag: bool, ok: bool) {
 	if side < 0 || side > 1 || len(match) < 0x4A00 {return 0, false, false}
 	match[6+int(side)] = 0
 	total := i32(0)
@@ -66,8 +66,7 @@ grid_pressure :: proc(match: []u8, side: i8, rng: proc "contextless" (int) -> in
 		}
 	}
 	sum = i16(total)
-	draw := 0
-	if 15 != 0 {draw = rng(15)}
+	draw := match_roll(rng, source, 15)
 	if i32(draw)+0x1E < i32(sum) {
 		match[6+int(side)] = 1
 		flag = true

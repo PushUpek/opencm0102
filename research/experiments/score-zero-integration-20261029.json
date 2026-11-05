@@ -1,0 +1,163 @@
+{
+  "kind": "Private continuation of explicit composite; not new live acceptance",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-score-zero-prefix-calls55",
+      "boundary": "0071284B",
+      "rng": 4361,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "guards": 87,
+      "inactive": 1,
+      "frame_14": [
+        2597
+      ],
+      "frame_20": [
+        1000
+      ],
+      "targets": [],
+      "corpus_sha256": "70c2c3c9fb2389e9a58f5dd1776ca68e4fda021a77ed6594ea4eae8b96cbc1ee",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-score-zero-return-calls55",
+      "boundary": "00712C91",
+      "rng": 4361,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "guards": 87,
+      "inactive": 1,
+      "frame_14": [
+        2597
+      ],
+      "frame_20": [
+        1000
+      ],
+      "targets": [],
+      "corpus_sha256": "a253b7c149c37e49b8c0abd780febee785a9fd78cba7b4e35fabc0cdaad95c9b",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-score-zero-complete-calls55",
+      "boundary": "0071396F",
+      "rng": 4369,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "guards": 87,
+      "inactive": 1,
+      "frame_14": [
+        11506
+      ],
+      "frame_20": [],
+      "targets": [],
+      "corpus_sha256": "d480f118d01a6b0ccabc0cd6868c34a4f946b465b8ac8cbae233eeb4ebcbaffe",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-direct-target-calls55",
+      "boundary": "00713A8E",
+      "rng": 4372,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "guards": 89,
+      "inactive": 1,
+      "frame_14": [
+        11506
+      ],
+      "frame_20": [],
+      "targets": [
+        [
+          56,
+          0
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "corpus_sha256": "93c0051f88961e1186ecfcf9a1a845518488ee612a217cbefd4284880f7daa8d",
+      "repeat_identical": true,
+      "observer_neutral": true
+    }
+  ],
+  "previous_completed": 5,
+  "current_completed": 5,
+  "next_attempt": 6,
+  "power_input": 13,
+  "power_exponent": 3,
+  "power_offset": 1000,
+  "power_contribution": 3197,
+  "power_precision": 53,
+  "target": [
+    0,
+    0
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "no_new_inputs_or_live_reads": true,
+  "sources_sha256": {
+    "src/sim/match/loop_dispatch_score_gate.odin": "e08938f38fcee4b0b6ac1cb518f184b800170ca047a066ef8c72c00ed87e884b",
+    "src/sim/match/loop_dispatch_direct.odin": "8b6c7e6bcf4c0898cad0438c949663e3bb35c6b2a7ca21f90f9c38aa0c366348",
+    "src/sim/match/loop_dispatch.odin": "18fc85264b03cfcc44f94f471b8285036742399d727b12b9719a9fbb0de19e1d",
+    "src/sim/match/state.odin": "7344020f0d39c90a25f4e268ca8db9de29abd98a44453e6f59b239d85951c039",
+    "tools/check_loop_prefix/main.odin": "59cde8a18b1d14717169871fc327b903bc2bfe7192231c80b8e26945dc334ad1",
+    "tools/runtime_probe/replay_loop_graph.py": "d40ae13131b9cb473a467c974b05ede648ee8ba433444efc0d85fc077476f8ec",
+    "tools/runtime_probe/prepare_loop_entry_replay.py": "7dee1e4904715b220aac4d082ab6a737da79fe2c50c99422e5c8c914621ce709",
+    "tools/runtime_probe/check_loop_continuation_guards.py": "6f2b0f8b6c6e8724c88713335dc5de4007bd94e4b8a29d23f091ecc58d74d38e",
+    "tools/penalty_oracle/loop_prefix.c": "f689b5c128f5575d3509373b6d9f93ba50e11885c6150a945a4c4236856729ca",
+    "tools/penalty_oracle/run_loop_prefix.py": "6eb451808e4746c64cb1d7cbb42e719443661911b52fdf552761cf2f5ae98676"
+  },
+  "limitations": [
+    "Later raw reads are not simultaneous with held root.",
+    "Five complete private roots only; G2/G3 remain open.",
+    "Next stop00713A8E before actual remaining carrier movement.",
+    "Cube domain explicitly restricted to PC53 and exact integer bases0..32; only reached base13 integrated comparison demonstrated here.",
+    "Zero-109 direct route remains boundary00713989."
+  ],
+  "regression": {
+    "passed": 201,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1518,
+    "replay_files_identical": 751,
+    "preserves_differing_local": true
+  }
+}

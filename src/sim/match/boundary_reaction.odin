@@ -58,7 +58,7 @@ Boundary_State7 :: struct {
 	f582: u32,
 }
 
-boundary_state7_apply :: proc(match: []u8, player: []u8, side: u8, x, y: i8) -> (effects: Boundary_State7, ok: bool) {
+boundary_state7_apply :: proc(match: []u8, player: []u8, side: u8, x, y: i8, defer_carrier_clear:bool=false) -> (effects: Boundary_State7, ok: bool) {
 	if len(match) < 0xF586 || len(player) < 0x104 {return {}, false}
 	counter_at := 0xF5CA + int(side)*0x36
 	if counter_at >= len(match) {return {}, false}
@@ -68,9 +68,6 @@ boundary_state7_apply :: proc(match: []u8, player: []u8, side: u8, x, y: i8) -> 
 	match[0x8EA8] = u8(y)
 	match[0x8EB2] = 7
 	match[0x8EAE] = side == 0 ? 1 : 0
-	match[0xF582] = 0
-	match[0xF583] = 0
-	match[0xF584] = 0
-	match[0xF585] = 0
+	if !defer_carrier_clear {put_u32(match,0xF582,0)}
 	return {commentary = 0x1F78, ball_x = x, ball_y = y, state = 7, match_side = side == 0, f582 = 0}, true
 }

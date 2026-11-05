@@ -1,0 +1,66 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T08:46:08.502347+00:00",
+  "profile": "core",
+  "only": [
+    "dispatch_phase_cost"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "8b9b2df8fe387ec3898be4820dae95fd50cc27226912d9479bf76d89787e7c46",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "dispatch_phase_cost",
+      "checker": "tools/check_dispatch_phase_cost",
+      "corpus": "build/dispatch-phase-cost-original.bin",
+      "args": [],
+      "expect": "phase-cost rows=1536 supported=1036 explicit_rejections=500 mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/dispatch-phase-cost-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_dispatch_phase_cost",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/dispatch_phase_cost",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 5.74
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "phase-cost rows=1536 supported=1036 explicit_rejections=500 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.67,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/dispatch_phase_cost",
+        "/Users/pushupek/Side Projects/cm-01-02/build/dispatch-phase-cost-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "7e1a809bca4e97de3168e3340497a6465e658754228bb3c242ca7bc05286f579",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_dispatch_phase_cost/main.odin": "f7a196e1338478883f00c092cf1889ef2615854346c2543062f8c5f1a4eea063"
+      }
+    }
+  ]
+}

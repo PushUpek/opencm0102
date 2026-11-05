@@ -1,0 +1,174 @@
+{
+  "kind": "Private continuation of explicit composite; not new live acceptance",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-direct-carrier-prefix-calls55",
+      "boundary": "006F0CCF",
+      "rng": 4372,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "caller_args": [
+        536891914,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      "score": [],
+      "guards": 35,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "5487669ab6274070c08b4702799d28362077fb8e05c24b7c29a7102c45588772",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "d0254888994366fbca2a611d033382d8e58fd02092dd0720ad0aea5616144eec"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-direct-carrier-score-calls55",
+      "boundary": "006F0E2D",
+      "rng": 4376,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "caller_args": [
+        536891914,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      "score": [
+        126
+      ],
+      "guards": 39,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "57991fc5f1ee08640e216497b6031d3dbebc1a62ac4715b012ba27493e169236",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "4fd8ee75c065cb29622ac0680d15289dd6c8146914fb5e2c19b7e27adfce6659"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-direct-carrier-select-calls55",
+      "boundary": "006C8964",
+      "rng": 4376,
+      "completed": 5,
+      "attempted": 6,
+      "requested": 55,
+      "caller_args": [
+        536891914,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      "score": [],
+      "guards": 36,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "score-zero-raw-power",
+          "exit": 0,
+          "reason": "Earlier score difference is overwritten before this carrier checkpoint"
+        }
+      ],
+      "corpus_sha256": "54c3a9d298b04e1efb2eb84970e1f8e73de802f755790f44fd7b46d81f9080c5",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "0428a1a2b25cfe083d24c686c95bb2dff262617f250fa5cbfe66e7a34d55c553"
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "no_new_inputs_or_live_reads": true,
+  "sources_sha256": {
+    "src/sim/match/loop_dispatch_direct.odin": "804709a8ec7a45b5d8262312478316ea7b5ed7246cb283268f8065941dbf0254",
+    "src/sim/match/loop_carrier_score.odin": "58c945fff4565d1a5faa8eac74480d3290034da57454c075dac84186d5d642aa",
+    "src/sim/match/loop_carrier_selector.odin": "bc7f1c87b147c38ca5e8d7c9dfa494ac203dae6efe1b21f10d38a140f8ab207e",
+    "src/sim/match/state.odin": "4ebe037cf859b258558326ba7a37268be771e68b6acf1f18b78c5fbed1c1cfdc",
+    "tools/check_loop_prefix/main.odin": "12da2a7e5b46addae0a87921b947670afe97cefa8c530ad4adf95bb8f6111969",
+    "tools/runtime_probe/replay_loop_graph.py": "82ad18d163f6ba1e56d54c02f146a7cc927718563ce26ff5baba9465d0978f3a",
+    "tools/penalty_oracle/loop_prefix.c": "6f74abe1d1ae2599cf183de15a5108b1e46aab5fea5f46f65512bc04bea72b80",
+    "tools/penalty_oracle/run_loop_prefix.py": "28fd576dde9111af4d24766b547f991eac9fff6d886ba2c2dd014a6b55aba58f",
+    "tools/runtime_probe/check_loop_continuation_guards.py": "dafb5cfea3d8ea31f6d5ea068099c759cd3481c63382f324e7f04be652add53f"
+  },
+  "regression": {
+    "passed": 204,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1542,
+    "replay_files_identical": 763,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1033,
+    "labels": 131,
+    "checks": 347
+  },
+  "limitations": [
+    "Five complete private root invocations only; sixth invocation partial. Points3-4 and G2/G3 remain open.",
+    "Reached command17, zero extra context and zero mode only; command18 remains unsupported.",
+    "First admitted selector candidate at006C8964; candidate factor and later outcome remain unintegrated.",
+    "No simultaneous new live capture.",
+    "Two prior successful native checkpoints were not additionally repeated after the final harness edits: automatic approval review failed due to service usage limit. All three archived corpora passed the fresh shared checker."
+  ]
+}

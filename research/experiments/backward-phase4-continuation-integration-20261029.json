@@ -1,0 +1,162 @@
+{
+  "kind": "Private continuation of explicit composite; not new live acceptance",
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-backward-target-calls55",
+      "boundary": "006FAB59",
+      "rng": 10047,
+      "completed": 12,
+      "attempted": 13,
+      "requested": 55,
+      "diagnostics": {
+        "0xfc0": 5,
+        "0xfc4": 9,
+        "0xfc8": 91,
+        "0xfcc": 1,
+        "0xfd0": 0,
+        "0xfd4": 6,
+        "0xfd8": 6
+      },
+      "guards": 52,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "de6258e9e2cdb7f40f3b686eba656abc266db6a8a093ef91afbab615550917bb",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "3c3b49261214f306e265ad70b4c3db3dad91c9e501d03c878da5e0b33675c4db"
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-backward-complete-calls55",
+      "boundary": "00713769",
+      "rng": 11488,
+      "completed": 14,
+      "attempted": 15,
+      "requested": 55,
+      "diagnostics": {
+        "0x14": 4294948014,
+        "0x18": 1082382090,
+        "0x44": 4294966696,
+        "0x70": 8,
+        "0x54": 0,
+        "0x88": 255,
+        "0x5f": 0,
+        "0x37": 0,
+        "0x78": 1,
+        "0x7a": 1,
+        "0x7e": 1,
+        "0x82": 0,
+        "0x2b4": 0,
+        "0x74": 4,
+        "0x36": 7,
+        "0x90": 0,
+        "0x53": 2,
+        "0x68": 0,
+        "0x60": 0,
+        "0x2f": 6,
+        "0x4a": 0,
+        "0x4b": 0,
+        "0x6f": 0,
+        "0x6d": 0,
+        "0x6e": 0,
+        "0x49": 1,
+        "0x28": 4,
+        "0x58": 536891022,
+        "0x27": 4,
+        "0x8c": 11,
+        "0x94": 5,
+        "0x98": 5,
+        "0x30": 4294965357,
+        "0x10": 4294693824,
+        "0x1f": 255,
+        "0x35": 255,
+        "0x43": 0,
+        "0xff0": 3,
+        "0x1000": 1541,
+        "0x1004": 0,
+        "0x1008": 3221338112,
+        "0x100c": 1089470464,
+        "0x1010": 1542,
+        "0x1014": 0,
+        "0x1018": 3221338112,
+        "0x101c": 1089470464,
+        "0x1020": 1798,
+        "0x1024": 0,
+        "0x1028": 3221200896,
+        "0x102c": 1089470464,
+        "0xaa": 0
+      },
+      "guards": 103,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        }
+      ],
+      "corpus_sha256": "8985a5283210a9daaed84ee61a65f64b3ddb714468994d4682fc823fe85d1e2b",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "result_sha256": "e06a39f8ea59a9df780d942b079702879d7a2426687dc35dd6dff82815150805"
+    }
+  ],
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "no_new_inputs_or_live_reads": true,
+  "regression": {
+    "passed": 225,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 1710,
+    "replay_files_identical": 847,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1201,
+    "labels": 152,
+    "checks": 368
+  },
+  "next_boundary": "00713769 dispatcher choice2",
+  "limitations": [
+    "Fourteen complete private root invocations; fifteenth partial. Points3-4 and G2/G3 remain open.",
+    "Only reached side1 phase4 y6..9 angle181..220 nonzero10B domain admitted.",
+    "Out-of-field command91 commentary alternatives remain explicit boundaries.",
+    "Optional commentary-bound mutation of old2024 is inactive in new target run and is not claimed as detected. Standard mutation reports exclude only explicitly listed inactive scope.",
+    "No simultaneous new live capture."
+  ]
+}

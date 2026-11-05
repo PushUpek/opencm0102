@@ -8,9 +8,12 @@ import r "../random"
 loop_action_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];source:=FIXTURE_BASE+u32(p)
  initial,ok:=g.action_target_initialize({x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),source_present=true,source_token=source,source_side=a[p+0x27],caches={read_u32(a,0xF59E),read_u32(a,0xF5A2)},precision=s.model.precision});if !ok{return {subject=p}}
- if initial.early_return{return {ok=true,subject=p,boundary=0x006C8850}}
+ if initial.early_return{
+  if read_u32(a,0xFF324)>=42&&s.loop_action_args[2]==62{s.loop_selector_values={};return loop_action_risk(s,table,p)}
+  return {ok=true,subject=p,boundary=0x006C8850}
+ }
  s.loop_selector_values={source,u32(a[p+0x27]),0x6C,0x3A,0x4F,0x40,0x28,0x58,0,u32(initial.side),initial.distance,0,FIXTURE_BASE+u32(initial.bucket_offset),0,0,0,0,0,0,0,0,0,0,0}
- if s.loop_checkpoint==0x006C8924{return {ok=true,subject=p,boundary=0x006C8924}}
+ if loop_action_checkpoint(s,0x006C8924){return {ok=true,subject=p,boundary=0x006C8924}}
  bucket:=int(initial.bucket_offset);side:=int(initial.side);count:=int(i8(a[bucket+0x58+side]));if count>11{return {subject=p}}
  for j in 0..<max(0,count){
   token:=read_u32(a,bucket+side*44+j*4);if token<FIXTURE_BASE+PLAYERS||(token-FIXTURE_BASE-PLAYERS)%STRIDE!=0||(token-FIXTURE_BASE-PLAYERS)/STRIDE>=40{return {subject=p}}
@@ -19,11 +22,11 @@ loop_action_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   flag_at:=0xAA6D+int(a[q+0x27])*0x18E3+int(i8(a[q+0x19]))*8
   factor,valid:=g.action_target_factor({source=src,candidate=candidate,source_token=source,x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),flags=read_u32(a,flag_at),team_flags=read_u32(a,0x9766+side*0x18E3),tactic=role_query(a,0,q),match_byte=a[0x1AB+side],random=s.model.random,precision=s.model.precision},table);if !valid{return {subject=p}}
   s.model.random=factor.random;s.loop_selector_values[14]=factor.factor;s.loop_selector_values[15]=token
-  if s.loop_checkpoint==0x006C8B3C{return {ok=true,subject=p,boundary=0x006C8B3C}}
+  if loop_action_checkpoint(s,0x006C8B3C){return {ok=true,subject=p,boundary=0x006C8B3C}}
   gated:=loop_selector_gate(s,table,p,q);if !gated.ok||gated.boundary!=0{return gated}
  }
  s.loop_selector_values={}
- if s.loop_checkpoint==0x006FB4F9{return {ok=true,subject=p,boundary=0x006FB4F9}}
+ if loop_action_checkpoint(s,0x006FB4F9){return {ok=true,subject=p,boundary=0x006FB4F9}}
  return loop_action_risk(s,table,p)
 }
 
@@ -40,7 +43,7 @@ loop_selector_gate :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball{
  bound,valid:=n.sb_div(n.sb_int(base),n.action_target_reload(v[14]),pc);if !valid{return {subject=p}}
  draw,draw_ok:=r.bounded(&s.model.random,table,n.sb_ftol(bound),pc);if !draw_ok{return {subject=p}}
  v[16]=u32(raw);v[17]=u32(raw>>32);v[18]=transmute(u32)draw
- if s.loop_checkpoint==0x006C913A{return {ok=true,subject=p,boundary=0x006C913A}}
+ if loop_action_checkpoint(s,0x006C913A){return {ok=true,subject=p,boundary=0x006C913A}}
  if n.sb_compare(n.sb_int(draw),n.sb_f64(raw))<0&&i8(a[0x8EA9])<4{return {ok=true,subject=p,boundary=0x006C915A}}
  return {ok=true,subject=p}
 }
@@ -52,7 +55,7 @@ loop_action_risk :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  s.loop_severity=severity;s.model.random=severity.random
  represented,valid:=loop_first_risk(s,table,p);if !valid{return {subject=p}}
  if !represented{return {ok=true,subject=p,boundary=0x006CFEBB}}
- if s.loop_checkpoint==0x006CFFBE{return {ok=true,subject=p,boundary=0x006CFFBE}}
+ if loop_action_checkpoint(s,0x006CFFBE){return {ok=true,subject=p,boundary=0x006CFFBE}}
  return loop_action_risk_return(s,table,p)
 }
 
@@ -66,7 +69,7 @@ loop_action_risk_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball
  selected,valid:=g.action_loop_selection({side=0,tokens=tokens,commands={0x6C,0},kind=s.loop_first_risk.injury_kind,severity=corrected.severity,factor=corrected.factors[0],match_mode=a[0x8EA9],random=s.model.random,precision=s.model.precision},table);if !valid{return {subject=p}}
  s.model.random=selected.random
  if selected.count!=0{return {ok=true,subject=p,boundary=0x006D0980}}
- if s.loop_checkpoint==0x006FB517{return {ok=true,subject=p,boundary=0x006FB517}}
+ if loop_action_checkpoint(s,0x006FB517){return {ok=true,subject=p,boundary=0x006FB517}}
  return loop_action_effects(s,table,p)
 }
 
@@ -83,7 +86,7 @@ loop_action_effects :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  staff,valid:=loop_record(a,read_u32(a,p+0x69),110);if !valid{return {subject=p}}
  draw,ok:=r.bounded(&s.model.random,table,10+i32(i8(staff[0x5A]))*20,pc);if !ok{return {subject=p}}
  if draw==0{return {ok=true,subject=p,boundary=0x006FCAEB}}
- if s.loop_checkpoint==0x006FCB11{return {ok=true,subject=p,boundary=0x006FCB11}}
+ if loop_action_checkpoint(s,0x006FCB11){return {ok=true,subject=p,boundary=0x006FCB11}}
  return loop_action_correction(s,table,p)
 }
 
@@ -109,7 +112,7 @@ loop_action_correction :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  draw,valid:=r.bounded(&s.model.random,table,bound,pc);if !valid{return {subject=p}}
  s.loop_accept_values[0]=transmute(u32)score;s.loop_accept_values[3]=raw;s.loop_accept_values[6]=u32(i32(i8(a[0x8EA9])))
  s.loop_action_comparison=score-draw
- if s.loop_checkpoint==0x006FCC27{return {ok=true,subject=p,boundary=0x006FCC27}}
+ if loop_action_checkpoint(s,0x006FCC27){return {ok=true,subject=p,boundary=0x006FCC27}}
  return loop_action_cost(s,table,p)
 }
 
@@ -118,16 +121,20 @@ loop_action_cost :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  if s.loop_action_comparison<0{scatter:=loop_action_scatter(s,table,p);if !scatter.ok||scatter.boundary!=0{return scatter}}
  a:=s.fixture.arena[:];args:=s.loop_action_args;cost:=u16(36)
  if args[4]!=0{
-  if args[3]!=0{return {ok=true,subject=p,boundary=0x006FCDB5}}
-  cost=0
-  if role_query(a,0,p)==1{cost=66}else{
-   side:=a[p+0x27];from,to:=i8(args[1]),i8(args[6])
-   if (side==1&&from>=6&&to>=6)||(side==0&&from<6&&to<6){cost=100}
+  // 006FCDB5: a moving target in the end third uses the small fixed cost.
+  if args[3]!=0&&own_third(i8(a[p+0x27]),i8(args[6])){
+   cost=role_query(a,0,p)==1?u16(13):u16(20)
+  }else{
+   cost=0
+   if role_query(a,0,p)==1{cost=66}else{
+    side:=a[p+0x27];from,to:=i8(args[1]),i8(args[6])
+    if (side==1&&from>=6&&to>=6)||(side==0&&from<6&&to<6){cost=100}
+   }
+   action:=u8(args[2]);if action==6||action==7||action==8{cost+=20}else{cost+=72}
   }
-  action:=u8(args[2]);if action==6||action==7||action==8{cost+=20}else{cost+=72}
  }
  put_u16(a,p+0x35,read_u16(a,p+0x35)-cost)
- if s.loop_checkpoint==0x006FCE73{return {ok=true,subject=p,boundary=0x006FCE73}}
+ if loop_action_checkpoint(s,0x006FCE73){return {ok=true,subject=p,boundary=0x006FCE73}}
  return loop_action_special_gate(s,table,p)
 }
 
@@ -136,6 +143,8 @@ loop_action_scatter :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];args:=s.loop_action_args;pc:=s.model.precision
  distance,ok:=n.sb_f32(s.loop_accept_values[1]);weather,weather_ok:=n.sb_f32(s.loop_accept_values[3]);if !ok||!weather_ok{return {subject=p}}
  bound:=i32(i8(n.sb_ftol(n.sb_mul(n.sb_add(n.sb_mul(weather,distance,pc),n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))))
+ // EBP carries this signed-byte bound until classification reuses it.
+ s.loop_selector_values[0]=u32(u8(bound))
  first,first_ok:=r.bounded(&s.model.random,table,bound,pc);if !first_ok{return {subject=p}}
  second,second_ok:=r.bounded(&s.model.random,table,bound,pc);if !second_ok{return {subject=p}}
  x:=i8(u8(args[5])-u8(first)+u8(second));y:=i8(args[6]);role:=role_query(a,0,p);preserve:=false
@@ -147,6 +156,10 @@ loop_action_scatter :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   fourth,fourth_ok:=r.bounded(&s.model.random,table,bound,pc);if !fourth_ok{return {subject=p}}
   y=i8(u8(args[6])-u8(third)+u8(fourth))
  }
+ // 006FCC6B/006FCCCF reuse the phase/weather stack slots for target bytes.
+ s.loop_accept_values[6]=(s.loop_accept_values[6]&0xFFFFFF00)|u32(u8(x))
+ s.loop_accept_values[3]=(s.loop_accept_values[3]&0xFFFFFF00)|u32(u8(y))
+ s.loop_action_flags=u8(x) // EBX, before classification assigns actual flags.
  if x!=i8(args[5])||y!=i8(args[6]) {
   if args[4]!=0 {
    cost:=u16(0)
@@ -165,23 +178,85 @@ loop_action_scatter :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 // 006FCE73..006FD2A6, with the rare additional calculation kept explicit.
 loop_action_special_gate :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];state:=read_u16(a,p+0x198);action:=u8(s.loop_action_args[2])
- if action==8{return {ok=true,subject=p,boundary=0x006FD5BF}}
- skip:=state>=0xF&&state<=0x12||action==6||action==7||action==0x5E
+ if action==8{
+  if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006FD5BF}}
+  return loop_action_classify(s,table,p)
+ }
+ skip:=state>=0xF&&state<=0x12||action==6||action==7||action==0x5E||action==54||action==55
  if !skip{
   draw,ok:=r.bounded(&s.model.random,table,20,s.model.precision);if !ok{return {subject=p}}
   if i32(i8(u8(s.loop_accept_values[4])))>=30-draw&&i8(a[0x8EA9])<3&&role_query(a,0,p)!=1{
    roll,valid:=r.bounded(&s.model.random,table,3,s.model.precision);if !valid{return {subject=p}}
-   if roll==0{return {ok=true,subject=p,boundary=0x006FCF2C}}
+   if roll==0{
+    if loop_action_checkpoint(s,0x006FCF2C){return {ok=true,subject=p,boundary=0x006FCF2C}}
+    return loop_action_rare(s,table,p)
+   }
   }
  }
- if s.loop_checkpoint==0x006FD2A6{return {ok=true,subject=p,boundary=0x006FD2A6}}
+ if loop_action_checkpoint(s,0x006FD2A6){return {ok=true,subject=p,boundary=0x006FD2A6}}
+ return loop_action_classify(s,table,p)
+}
+
+// 006FCF2C: evaluate the phase and select the rare positional message.
+loop_action_rare :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];side:=a[p+0x27];if side>1{return {subject=p}}
+ x,y:=i8(a[p+0x102]),i8(a[p+0x103])
+ goal_box:=g.position_box_target(u8(side==0),x,y)
+ recovery:=x>=2&&x<=6&&((side==1&&y>7)||(side==0&&y<4))
+ // Reached006FD24F: abs(x-4)>=2 and central lane emits no extra message.
+ middle:=read_u32(a,0xFF324)>=55&&side==0&&x==2&&y==5
+ central:=read_u32(a,0xFF324)>=110&&x>=2&&x<=6&&y>=4&&y<=7
+ attacking_middle:=read_u32(a,0xFF324)>=110&&x>=2&&x<=6&&((side==0&&y>7)||(side==1&&y<4))&&!goal_box
+ wide:=read_u32(a,0xFF324)>=106&&side==0&&x>=7&&x<=8&&y>=4&&y<=7
+ flank:=read_u32(a,0xFF324)>=110&&y>=4&&y<=7&&g.position_wide(x)
+ live:=read_u32(a,0xFF324)>=110
+ if !live&&!goal_box&&!recovery&&!middle&&!wide&&!central&&!flank&&!attacking_middle{return {ok=true,subject=p,boundary=0x006FCF2C}}
+ distance,valid:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !valid{return {subject=p}}
+ value,ok:=n.sb_f32(transmute(u32)distance);if !ok{return {subject=p}}
+ phase:=i32(i8(n.sb_ftol(n.sb_add(n.sb_mul(value,n.sb_int(9),s.model.precision),n.sb_f64(0x4004000000000000),s.model.precision))))/5*5
+ s.loop_action_flags=u8(max(1,phase))
+ code:=u32(0)
+ if recovery{code=0x215B}else if wide{code=0x215F}
+ if attacking_middle{code=0x2161}
+ if flank{code=(side==0&&x<2)||(side==1&&x>6)?0x215D:0x215F}
+ if live {
+  left:=(side==0&&x<2)||(side==1&&x>6)
+  right:=(side==0&&x>6)||(side==1&&x<2)
+  switch {
+  case (side==0&&y>7)||(side==1&&y<4):
+   if left{code=0x2160}else if right{code=0x2162}else if goal_box{code=0}else{code=0x2161}
+  case (side==0&&y<4)||(side==1&&y>7):
+   if left{code=0x215A}else if right{code=0x215C}else{code=0x215B}
+  case:
+   if left{code=0x215D}else if right{code=0x215F}
+  }
+ }
+ if central&&x>=3&&x<=5&&(y==5||y==6){
+  draw,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return {subject=p}}
+  if draw!=0{code=0x215E}
+ }
+ if code!=0 {
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,transmute(u32)i32(i8(s.loop_action_flags)),1}
+  if loop_action_checkpoint(s,0x006FD2A1)||(read_u32(a,0xFF324)>=107&&s.loop_checkpoint==0x006FD2A1){return {ok=true,subject=p,boundary=0x006FD2A1}}
+  message:=loop_commentary_apply(s,table,p,s.loop_action_message)
+  if !message.ok||message.boundary!=0{return message}
+ }
  return loop_action_classify(s,table,p)
 }
 
 // Normal command flags, 006FD2A6..006FD647, from actual coordinates/roles.
 loop_action_classify :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];args:=s.loop_action_args;action:=u8(args[2]);side:=a[p+0x27]
- if action==6||action==7||action==8||action==0x5E{return {ok=true,subject=p,boundary=0x006FD5BF}}
+ if action==7||action==8&&read_u32(a,0xFF324)>=110{
+  sx,tx:=i8(args[0]),i8(args[5]);flags:=u8(0)
+  if (side==0&&sx<3)||(side==1&&sx>5){flags=1}else if(side==1&&sx<3)||(side==0&&sx>5){flags=2}
+  delta:=i8(abs(int(sx)-4)-abs(int(sx)-int(tx)))
+  if delta>0{flags|=8}else if delta<0{flags|=4}
+  s.loop_action_flags=flags;s.loop_selector_values[0]=transmute(u32)i32(tx);s.loop_accept_values[3]=transmute(u32)i32(i8(args[6]))
+  if loop_action_checkpoint(s,0x006FD647){return {ok=true,subject=p,boundary=0x006FD647}}
+  return loop_action_message(s,table,p)
+ }
+ if action==6||action==8||action==0x5E{return {ok=true,subject=p,boundary=0x006FD5BF}}
  sx,sy,tx,ty:=i8(args[0]),i8(args[1]),i8(args[5]),i8(args[6]);flags:=u8(0)
  if args[4]!=0{
   q:=int(args[4]-FIXTURE_BASE);if q<PLAYERS||q+STRIDE>len(a){return {subject=p}}
@@ -201,13 +276,64 @@ loop_action_classify :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  if tx==4&&(ty== -1||ty==12){return {ok=true,subject=p,boundary=0x006FD4DE}}
  s.loop_action_flags=flags;s.loop_selector_values[0]=transmute(u32)i32(tx)
  s.loop_accept_values[3]=transmute(u32)i32(ty)
- if s.loop_checkpoint==0x006FD647{return {ok=true,subject=p,boundary=0x006FD647}}
+ if loop_action_checkpoint(s,0x006FD647){return {ok=true,subject=p,boundary=0x006FD647}}
  return loop_action_message(s,table,p)
 }
 
 // Reached command0x3C message dispatch with the actual seven stack arguments.
 loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];args:=s.loop_action_args
+ if args[2]==55{
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  code:=g.position_wide(i8(args[5]))?u32(0x21BC):u32(0x1F7D)
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==54{
+  if args[4]==0{return {ok=true,subject=p,boundary=0x006FE03D}}
+  q,ok:=loop_record(a,args[4],STRIDE);if !ok{return {subject=p}}
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x1F7B,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),u32(q[0x2E]),u32(q[0x27]),transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==62{
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x2134,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==91{
+  ty:=i8(args[6]);if ty<0||ty>=12{return {ok=true,subject=p,boundary=0x006FD7AF}}
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x1F6F,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==92{
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x1F71,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==9{
+  ty:=i8(args[6]);side:=a[p+0x27]
+  if (ty>=12&&side==1)||(ty<0&&side==0){return {ok=true,subject=p,boundary=0x006FD686}}
+  code:=g.position_box_target(side,i8(a[p+0x102]),i8(a[p+0x103]))?u32(0x1F70):u32(0x2157)
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==7||args[2]==8&&read_u32(a,0xFF324)>=110{
+  flags:=s.loop_action_flags
+  code:=args[2]==7?u32(0x21E4):u32(0x1F73)
+  if flags&3!=0 {
+   if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006FD647}}
+   base:=args[2]==7?u32(0x20C4):u32(0x20B8)
+   code=base+u32(flags&3)
+   if flags&8!=0{code+=4}else if flags&4!=0{code+=2}
+   if s.loop_action_previous_state!=0{code+=6}
+  }
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1}
+  if loop_action_checkpoint(s,0x0070030D){return {ok=true,subject=p,boundary=0x0070030D}}
+  return loop_commentary(s,table,p)
+ }
  if args[2]==0x3D {
   q,ok:=loop_record(a,args[4],STRIDE);if !ok{return {subject=p}}
   flags:=s.loop_action_flags;code:=u32(0x1F6D)
@@ -216,20 +342,28 @@ loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   }else if flags&2!=0{code=0x20B6}else if flags&4!=0{code=0x20B7}else if flags&1!=0{code=0x20B5}else if flags&8!=0{code=0x20B8}
   s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
   s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),u32(q[0x2E]),u32(q[0x27]),0,1}
-  if s.loop_checkpoint==0x006FFAB7{return {ok=true,subject=p,boundary=0x006FFAB7}}
+  if loop_action_checkpoint(s,0x006FFAB7){return {ok=true,subject=p,boundary=0x006FFAB7}}
   return loop_commentary(s,table,p)
  }
- if (args[2]!=0x3C && args[2]!=0x1F)||args[4]==0{return {ok=true,subject=p,boundary=0x006FD647}}
+ if (args[2]!=0x3C && args[2]!=0x1F&&args[2]!=11)||args[4]==0{return {ok=true,subject=p,boundary=0x006FD647}}
  q:=int(args[4]-FIXTURE_BASE);if q<PLAYERS||q+STRIDE>len(a){return {subject=p}}
- if args[2]==0x1F && a[0x8EA9]!=0{return {ok=true,subject=p,boundary=0x006FE5D2}}
- flags:=s.loop_action_flags;code:=u32(args[2]==0x1F ? 0x1F67 : 0x1F6B);extra:=transmute(u32)i32(i8(u8(s.loop_accept_values[4])))
- if flags&0x80!=0&&flags&1==0{code=args[2]==0x1F ? 0x214A : 0x214C;extra=0}else{
-  base:=u32(args[2]==0x1F ? 0x2022 : 0x2076)+u32(args[3]!=0)*14+u32(s.loop_action_previous_state!=0)*7
+ flags:=s.loop_action_flags;code:=u32(args[2]==11?0x1F69:args[2]==0x1F ? 0x1F67 : 0x1F6B);extra:=transmute(u32)i32(i8(u8(s.loop_accept_values[4])))
+ boxed:=false
+ if args[2]==11{
+  selector:=u8(a[p+0x27]==0)
+  if g.position_box_target(selector,i8(a[q+0x102]),i8(a[q+0x103]))&&g.position_box_target(selector,i8(a[p+0x102]),i8(a[p+0x103])){
+   distance,valid:=n.sb_f32(s.loop_accept_values[1]);if !valid{return {subject=p}}
+   boxed=n.sb_compare(distance,n.sb_int(2))<0
+  }
+ }
+ if flags&0x80!=0&&flags&1==0{code=args[2]==0x3C ? 0x214C : 0x214A;extra=0
+ }else if boxed{code=0x2021}else{
+  base:=u32(args[2]==11?0x205A:args[2]==0x1F ? 0x2022 : 0x2076)+u32(args[2]==0x1F&&a[0x8EA9]!=0)*28+u32(args[3]!=0)*14+u32(s.loop_action_previous_state!=0)*7
   masks:=[7]u8{0x10,0x20,0x40,2,4,1,8};offsets:=[7]u32{4,5,6,1,2,0,3}
   for mask,j in masks{if flags&mask!=0{code=base+offsets[j];break}}
  }
  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),u32(a[q+0x2E]),u32(a[q+0x27]),extra,u32(read_u32(a,0x8F7A)!=0)}
- if s.loop_checkpoint==0x006FFAB7{return {ok=true,subject=p,boundary=0x006FFAB7}}
+ if loop_action_checkpoint(s,0x006FFAB7){return {ok=true,subject=p,boundary=0x006FFAB7}}
  return loop_commentary(s,table,p)
 }

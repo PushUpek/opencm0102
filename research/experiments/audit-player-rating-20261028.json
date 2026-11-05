@@ -1,0 +1,66 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-10-28T19:03:15.388289+00:00",
+  "profile": "core",
+  "only": [
+    "player_rating"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "b9914d289089b74cedb074731f01bfa0180ba5f2e91503b987827ce372e99d84",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac.lan",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "player_rating",
+      "checker": "tools/check_player_rating",
+      "corpus": "build/player-rating-original.bin",
+      "args": [],
+      "expect": "rating cases=63360 manager_calls=23220 relation_calls=15840 unsupported_rejected=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/player-rating-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_player_rating",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/player_rating",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.647
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "rating cases=63360 manager_calls=23220 relation_calls=15840 unsupported_rejected=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.421,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/player_rating",
+        "/Users/pushupek/Side Projects/cm-01-02/build/player-rating-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "8fd9e591a959de92763327905700d0a70ea46346d84a699df16121eb41543c15",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_player_rating/main.odin": "f25fa421bce8af92a35c34ddcfa9e7f423ee78b7eab24f29e2fddded0eb5eb6c"
+      }
+    }
+  ]
+}

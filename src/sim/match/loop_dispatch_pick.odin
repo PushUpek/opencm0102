@@ -31,11 +31,28 @@ loop_dispatch_pick :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  return {ok=true,subject=p}
 }
 
-loop_dispatch_action_route :: proc(s:^Match_State,p:int)->Loop_Off_Ball{
+loop_dispatch_action_route :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:]
- if read_u16(a,p+0x198)!=0x10&&i8(a[0x8EA9])== -1{return {ok=true,subject=p,boundary=0x00713738}}
+ if read_u16(a,p+0x198)!=0x10&&i8(a[0x8EA9])== -1{
+  if read_u32(a,0xFF324)<40{
+   if read_u32(a,0xFF324)>=39{s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|2);return {ok=true,subject=p,boundary=0x0071373A}}
+   return {ok=true,subject=p,boundary=0x00713738}
+  }
+  choice:=u32(2);if read_u16(a,p+0x198)==0x3B||f[0x2BC]==4{choice=3}
+  s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|choice)
+  if choice==3{return {ok=true,subject=p,boundary=0x00713769}}
+  return {ok=true,subject=p,boundary=0x0071353C}
+ }
  if s.loop_dispatch_selected_score>=i32(read_u32(f,0x30))||f[0x2BC]==4{return {ok=true,subject=p,boundary=0x0071353C}}
- if read_u32(f,0x58)==0{return {ok=true,subject=p,boundary=0x007134D8}}
+ if read_u32(f,0x58)==0{
+  side,y:=a[p+0x27],i8(a[p+0x103]);if side>1{return {subject=p}}
+  direct:=f[0x53]!=0&&((side==1&&y>=3)||(side==0&&y<=8))
+  if direct||a[0x8EA9]==4{return loop_selection_target(s,table,p,a[0x8EA9],0,0x007137AC)}
+  draw,ok:=r.bounded(&s.model.random,table,read_u16(a,p+0x198)==0x10?i32(10):i32(2),s.model.precision);if !ok{return {subject=p}}
+  choice:=draw!=0?u32(4):u32(2)
+  s.loop_dispatch_rank=transmute(i32)((transmute(u32)(-draw)&0xFFFFFF00)|choice)
+  return {ok=true,subject=p,boundary=0x0071353C}
+ }
  s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|1)
  if read_u16(a,p+0x198)==0x3B{s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|3);return {ok=true,subject=p,boundary=0x00713769}}
  return {ok=true,subject=p}

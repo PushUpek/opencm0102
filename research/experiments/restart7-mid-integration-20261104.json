@@ -1,0 +1,149 @@
+{
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-restart7-mid-layout-calls55",
+      "boundary": "006C49DF",
+      "rng": 21364,
+      "completed": 28,
+      "attempted": 29,
+      "requested": 55,
+      "diagnostics": {
+        "0xd90": 36,
+        "0x126c": 0,
+        "0x1270": 7,
+        "0x1274": 0
+      },
+      "guards": 82,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "result_sha256": "5f27e57eab9c5002aea050ef4899cfa12a25891bf2c95103a1f00b06d1d6f845",
+      "proof_sha256": "d69daa68e30e7f8c0693b7bcb4dbb39edc7df43fe913bf1b1509a242930b9868",
+      "corpus_sha256": "c0424155fc173a3c6db74614d4f42763d4cf53a4404001ec4e6caf194d15ef94",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-restart7-mid-complete-calls55",
+      "boundary": "006FA3CF",
+      "rng": 21838,
+      "completed": 28,
+      "attempted": 29,
+      "requested": 55,
+      "diagnostics": {
+        "0xd90": 37,
+        "0x12f8": 536893252
+      },
+      "guards": 81,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "result_sha256": "17e14815a0b609a6f4b98aa54c65e126aa923d9d9b9d7b9a690d3e572b4129df",
+      "proof_sha256": "d69daa68e30e7f8c0693b7bcb4dbb39edc7df43fe913bf1b1509a242930b9868",
+      "corpus_sha256": "a084b0e8d183a86c282ada112e2cb2385b32f39cb0ee1d4dc68d85250e51772e",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-restart7-nested-complete-calls55",
+      "boundary": "006F7A8F",
+      "rng": 21992,
+      "completed": 28,
+      "attempted": 29,
+      "requested": 55,
+      "diagnostics": {
+        "0xd90": 37,
+        "0xed0": 536901280,
+        "0xe74": 0
+      },
+      "guards": 83,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "result_sha256": "3636caf3ac8878b4ae1a655bd819f8160bc9ddbd07702e0d944898dbac4c982b",
+      "proof_sha256": "d69daa68e30e7f8c0693b7bcb4dbb39edc7df43fe913bf1b1509a242930b9868",
+      "corpus_sha256": "018814be1be23f9326bed3ac7fb3932a147a18e2d73eee72c22fa6f3a9bb1f5e",
+      "repeat_identical": true,
+      "observer_neutral": true
+    }
+  ],
+  "regression": {
+    "passed": 262,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 2006,
+    "replay_files_identical": 995,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1497,
+    "labels": 189,
+    "checks": 405
+  },
+  "next_boundary": "006F7A8F after failed first reception contest; frame54=0",
+  "limitations": [
+    "Private composite continuation, not new live capture. Points3-4 and G2/G3 remain open.",
+    "28 completed roots, 29 attempted, 55 requested. New mid-layout support is bounded to side0 ball(2,3).",
+    "Nested position chain must complete and return before outer caller cleanup. Two command bytes were corrected by restoring the actual call stack semantics; full arena/RNG are checked."
+  ]
+}

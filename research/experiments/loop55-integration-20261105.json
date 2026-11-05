@@ -1,0 +1,333 @@
+{
+  "source": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later",
+  "source_sha256": "48dccaf2a2646c98dc8925b3afe3963c04f8d0d35c40dfbffd83f84b60766ae8",
+  "input_provenance": {
+    "kind": "controlled composite: earlier held root plus later calendar, club and story-ID reads",
+    "parent_source": "loop-restart-live-20261028c-calendar-later-20261029-club-later",
+    "parent_input_sha256": "2f9dd6010e556957a554310a015c678592910669661412d4d728ddc85460501d",
+    "story_read": "research/experiments/restart-story-live-20261029-raw.json",
+    "story_read_sha256": "47e4c12b03d43e783a4f5d22ec2989c2de96faef86c6a4028a3ad0524da5eb19",
+    "parent_provenance": {
+      "kind": "controlled composite: earlier held root plus later calendar and club reads",
+      "parent_source": "loop-restart-live-20261028c-calendar-later-20261029",
+      "parent_input_sha256": "5cb9844b6f775ec654b4452b937577424eebad172842258ef391c1320fdd21b3",
+      "club_read": "research/experiments/restart-club-live-20261029-raw.json",
+      "club_read_sha256": "4b3316700bc312c39cf4003641847632ec9cb2563f3949bda1fb66098a1c1e8f",
+      "parent_provenance": {
+        "kind": "controlled composite: earlier held root plus later stable calendar row",
+        "source": "loop-restart-live-20261028c",
+        "source_input_sha256": "ca1513541a51ea08228dee891a91c8a8eca27c1a196647d1fa6260c441ca61dc",
+        "later_capture": "research/experiments/restart-calendar-live-20261029-raw.json",
+        "later_capture_sha256": "284e53fd5e72db8dfed1c0c5ae260cf558f1a4667a9f21e4319c119fce0dac48",
+        "limitation": "Calendar row was not measured simultaneously with the old root. No new live-root or G2/G3 acceptance."
+      },
+      "limitation": "Later reads are not simultaneous with the held root. No new live or G2/G3 acceptance."
+    },
+    "limitation": "Later reads are not simultaneous with held root; not new live or G2/G3 acceptance."
+  },
+  "protected_sha256": {
+    "game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/cm0102.exe": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+    "build/runtime-game/test.sav": "f24ab61ade0c0a438cd5c1233a1b4c9c39be6e45fbd24c6d71d65d21025de641",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "cases": [
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-late-strong-cube-calls55",
+      "mode": "late-strong-cube",
+      "boundary": "00712EFE",
+      "rng": 32495,
+      "completed": 41,
+      "attempted": 42,
+      "requested": 55,
+      "diagnostics": {
+        "0x14": 1896,
+        "0x20": 11647,
+        "0x30": 4294965649
+      },
+      "result_sha256": "b863e3c2ac7ffaca8b34997c85535876b9c5281a41234fb2bc67a11fb81060ce",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "96830f7555a41142af98c65a65a49a23680dca4d6ad515589de64e5a10e5c8b1",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55",
+      "mode": "receive-recovery-draw",
+      "boundary": "006F9D13",
+      "rng": 32696,
+      "completed": 41,
+      "attempted": 42,
+      "requested": 55,
+      "diagnostics": {
+        "0xd90": 57
+      },
+      "result_sha256": "4ebb6611fcc45b5ec33bdfe07adee0d4aecf8503f7a8473c4fb20630f17738db",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "637ee2145ef7b3d03925a7c9230e7a486fe0a1c1a115132b290db84b34413d55",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-loose-opponent-message-calls55",
+      "mode": "loose-opponent-message",
+      "boundary": "006F402E",
+      "rng": 32843,
+      "completed": 41,
+      "attempted": 42,
+      "requested": 55,
+      "diagnostics": {
+        "0xe00": 8032,
+        "0xe04": 536870912,
+        "0xe08": 6,
+        "0xe0c": 1,
+        "0xe10": 255,
+        "0xe14": 255,
+        "0xe18": 0,
+        "0xe1c": 1
+      },
+      "result_sha256": "396dd67ae51aa0692702752f9b2995b4f3c4e4e0000468f3332a3037dbc96436",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "faa5c90a8bf65ca951137b919ceca2665c6dc3924be79f46c32bc31131dd226a",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-loose-opponent-complete-calls42",
+      "mode": "loose-opponent-complete",
+      "boundary": "00000000",
+      "rng": 32883,
+      "completed": 42,
+      "attempted": 42,
+      "requested": 42,
+      "diagnostics": {},
+      "result_sha256": "cfb10c76127483b13f70e03fceaacc592e4c9f2fb8946266c7dded9fc3ca1439",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "da8977b69f02d493d0eaf5ac7e36e7176f2972abe758deff113889c58442944b",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-loose-opponent-complete-calls55",
+      "mode": "loose-opponent-complete",
+      "boundary": "006FA490",
+      "rng": 33459,
+      "completed": 42,
+      "attempted": 43,
+      "requested": 55,
+      "diagnostics": {},
+      "result_sha256": "de0bd25e5170ea02e249a6894a9d79a39dfa195ed5b9f0ae0e652e3585a0d04e",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "48c4da223a50f9e913db9e2a3d963d69b6b1bc45dced302bc3bc7c96b97d1add",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-opponent-end-target-calls55",
+      "mode": "opponent-end-target",
+      "boundary": "006FAB59",
+      "rng": 33462,
+      "completed": 42,
+      "attempted": 43,
+      "requested": 55,
+      "diagnostics": {
+        "0xfc0": 3,
+        "0xfc4": 10,
+        "0xfc8": 91,
+        "0xfcc": 1,
+        "0xfd0": 0,
+        "0xfd4": 6,
+        "0xfd8": 10
+      },
+      "result_sha256": "b88ebcb2cf88d8ba0df0709464b8aa3d33e73c46d55c10755a99e54d2b0f1881",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "d4dc09649f409f2da620587efc83b1dcb98b50a376b7b55d1ec69dab05d0e5cc",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-opponent-end-complete-calls43",
+      "mode": "opponent-end-complete",
+      "boundary": "00000000",
+      "rng": 33711,
+      "completed": 43,
+      "attempted": 43,
+      "requested": 43,
+      "diagnostics": {},
+      "result_sha256": "baa8d289d36bd26c226206ca4631514664ec094dfe91cbd8aabb259520580916",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "8ce8fce2820c5667ec18e0e459e22b4b94e95f24afed0d83876a6ebf5fa1252f",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-opponent-end-complete-calls55",
+      "mode": "opponent-end-complete",
+      "boundary": "006FCF2C",
+      "rng": 37147,
+      "completed": 47,
+      "attempted": 48,
+      "requested": 55,
+      "diagnostics": {
+        "0xd90": 65,
+        "0x1280": 7,
+        "0x1284": 4,
+        "0x1288": 60,
+        "0x128c": 0,
+        "0x1290": 536893252,
+        "0x1294": 6,
+        "0x1298": 7
+      },
+      "result_sha256": "e8beb1bab964ae8eddbf516c2e1995b38225217a6a6abd12e284d52b5c190a2d",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "45e7e30affb989e4ac0dab34586301bcc23bdc2199b52cbb90cfa3077306bf8e",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-rare-wide-complete-calls48",
+      "mode": "rare-wide-complete",
+      "boundary": "00000000",
+      "rng": 37449,
+      "completed": 48,
+      "attempted": 48,
+      "requested": 48,
+      "diagnostics": {},
+      "result_sha256": "c19f05ac6d3b648224580e001e4479f9dc45a8cb006c6c54a31cd3e474fcdec7",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "131ebaa860a5be21cf3469532d1cfd9a9b12448eb9fb6a74e7105ef901e48941",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-same-cell-scan-calls51",
+      "mode": "same-cell-scan",
+      "boundary": "00000000",
+      "rng": 39912,
+      "completed": 51,
+      "attempted": 51,
+      "requested": 51,
+      "diagnostics": {},
+      "result_sha256": "0026f032e028e8a631dd280a9b8667a15ba845cfff2be8180ee0bf946f75a4de",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "d1b6414cdf2ca6d1a5e65908e100a9c28d4f2758b9a083aa48124a2baa9d7b0e",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-same-cell-scan-calls55",
+      "mode": "same-cell-scan",
+      "boundary": "006FD2A1",
+      "rng": 40599,
+      "completed": 51,
+      "attempted": 52,
+      "requested": 55,
+      "diagnostics": {
+        "0xe00": 8539,
+        "0xe04": 536870912,
+        "0xe08": 5,
+        "0xe0c": 1,
+        "0xe10": 255,
+        "0xe14": 255,
+        "0xe18": 75,
+        "0xe1c": 1
+      },
+      "result_sha256": "97349b7b7a390ddbf6f04ce53ea84f83892107e5eb898f1ffe470048ba6d3087",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "149452d171fd6ef12204aa088935e2a6e8456e31cb47342a5c4a3445ca387cb0",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-recovery-commentary-complete-calls55",
+      "mode": "recovery-commentary-complete",
+      "boundary": "006FA490",
+      "rng": 43574,
+      "completed": 54,
+      "attempted": 55,
+      "requested": 55,
+      "diagnostics": {},
+      "result_sha256": "1e3ece4cee447f90020157969b50796880c22e8a713f41a9c084b1844f555c22",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "a7af84436ae303bc3ed526ca1027d13b16e8f858fc9e4c8244a0140dc1cccd57",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-phase4-left-target-calls55",
+      "mode": "phase4-left-target",
+      "boundary": "006FAB59",
+      "rng": 43578,
+      "completed": 54,
+      "attempted": 55,
+      "requested": 55,
+      "diagnostics": {
+        "0xfc0": 6,
+        "0xfc4": 4,
+        "0xfc8": 92,
+        "0xfcc": 1,
+        "0xfd0": 0,
+        "0xfd4": 5,
+        "0xfd8": 4
+      },
+      "result_sha256": "78ec23202d8742d2235de7df3ac94413fee7a4a013c1ad8c4dfcf942c061bbe3",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "61df41208a3ffd68032b6cdf99790bd2e8fc2cbe2e8f93294511e915a1ce1472",
+      "repeat_identical": true,
+      "observer_neutral": true
+    },
+    {
+      "label": "loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-phase4-left-complete-calls55",
+      "mode": "phase4-left-complete",
+      "boundary": "00000000",
+      "rng": 43648,
+      "completed": 55,
+      "attempted": 55,
+      "requested": 55,
+      "diagnostics": {},
+      "result_sha256": "e42368d9de0a387ffd37ebcbd86880e5e9d646ab3c82c3cb5eb7405b7568b718",
+      "proof_sha256": "81e344f5df99a2c52ec913129359952d0f04a71e53a639b0b51db2f778199fb1",
+      "corpus_sha256": "f75824d8954a3fd1e45fcee50d10aff9e091f21b90a4e4f0dbc3af3701b5561f",
+      "repeat_identical": true,
+      "observer_neutral": true,
+      "guards": 134,
+      "inactive": [
+        {
+          "kind": "phase4-selection-scope",
+          "exit": 0,
+          "reason": "Inherited descriptor does not affect this measured path"
+        },
+        {
+          "kind": "dribble-risk-second-raw-metadata",
+          "exit": 0,
+          "reason": "Changed risk metadata has no observable consequence on this no-event path"
+        }
+      ],
+      "guard_report_sha256": "ca3c2afd12115ef1445f99058c64adf69ca4d29bf680e09e7022cd24e934a63f"
+    }
+  ],
+  "regression": {
+    "passed": 314,
+    "failed": 0
+  },
+  "clean_restore": {
+    "raw_files_identical": 2422,
+    "replay_files_identical": 1203,
+    "preserves_differing_local": true
+  },
+  "archive": {
+    "raw_files": 1913,
+    "labels": 241,
+    "checks": 457
+  },
+  "complete_clock": [
+    1,
+    72
+  ],
+  "next_boundary_in_budget": null,
+  "limitations": [
+    "Controlled private composite continuation. No new live measurement or G2/G3 acceptance.",
+    "55 completed, attempted and requested root calls in one process and one Odin state, with no boundary.",
+    "Mode adapters cover the branches reached by this scenario. Root calls are not counted as G3 actions."
+  ]
+}
