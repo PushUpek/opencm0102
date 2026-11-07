@@ -1,5 +1,21 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
+## Karta: funkcja dyscyplinarna 006EAB60 (2026-11-07)
+
+`006EAB60` jest sportowana w całości w `src/sim/match/loop_foul_discipline.odin`
+(`foul_discipline`, ocena za kartkę `foul_card_rating_delta`). Oracle uruchamia
+oryginalny kod x86 z obrazu przebazowanego na `0x20000000` (przepisane
+operandy absolutne `006EAB60`, `0090CFC0`, `00946A04`) i porównuje
+**100 800 przypadków / 0 różnic**: typ faulu 6, sędzia 0..20, licznik kart
+0..2, zegar 0/494/495/990/1015, PC24/53/64. Powtórka jest identyczna,
+mutacja jednego bitu wykryta. Check `foul_discipline` jest w profilu core.
+[Raport](experiments/foul-discipline-2026-11-07.json)
+[Kontrakt](functions/foul-discipline-006eab60.md)
+
+Funkcja nie jest jeszcze wpięta w pętlę: caller `00716CD4` z komentarzami
+`0x1FF7/0x1FF8/0x1FF9` pozostaje następnym krokiem, więc granice
+`006EACEF`/`006EAC3C`/`006EABFE` nadal obowiązują w przebiegu.
+
 ## Weryfikacja po zmianach 22:38 i diagnostyka obiegu 55 (2026-11-07)
 
 Po wpisie o 22:28 doszły tylko zmiany robocze z 22:38–22:41: gałąź wrzutu
@@ -21,8 +37,9 @@ pakietów, `loop_refresh_prefix55_20261107` PASS — 55 obiegów, 44 000 RNG,
 bez zmian: **63 obiegi / 44 554 RNG**, pierwsza różnica w obiegu 55 na
 `00711EFC` (**5386 wobec 5322**); kolejka i stan fizyczny 127/127.
 [Raport](experiments/gates-live-20261107-refresh-gate-check.json)
-Core **457/457** pochodzi z 22:25 i nie został powtórzony po edycji
-22:38. Ta sama 64-punktowa różnica oceny pozostaje jedyną blokadą śladu.
+Hak pre-commit przy commicie `60c66ad` powtórzył cały profil core na
+tym kodzie: **457/457 PASS**. Ta sama 64-punktowa różnica oceny pozostaje
+jedyną blokadą śladu.
 
 ## G2/T10 — odtworzenie od kickoffu (2026-11-07)
 

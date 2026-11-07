@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-07T22:40:06.253502+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 100800,
+  "mismatches": 0,
+  "native_repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "corpus_sha256": "2f5120a91608887804872e59e90bb219eb33002bfdede1fb28c6bd2ceee99787",
+  "sources_sha256": {
+    "src/sim/match/loop_foul_discipline.odin": "ae6532f1b7b03fe71b6dcf671495806e63b5941c41f61d9b32c8de835acd7f84",
+    "tools/check_foul_discipline/main.odin": "df08e1eb8637b77c5e95236016e207adfaaf1eae716bcd72489ebb7589d82ccc",
+    "tools/penalty_oracle/foul_discipline.c": "daacd9bf15c7654bced948f5dc1605783ab0fe47053e3aed91261d86b33c2a9c",
+    "tools/penalty_oracle/run_foul_discipline.py": "c69dcfd8bd322e21460da90883f961cee80c82a922f377a4f69c1e7b27a9ee0d"
+  },
+  "scope": "Original 006EAB60 executed from the image rebased to 0x20000000 with rewritten absolute operands; foul type 6, flag 0, referee record, clock 0/494/495/990/1015, referee attribute 0..20, bookings 0..2, severity bound 0..6, PC24/53/64. Not a live match."
+}

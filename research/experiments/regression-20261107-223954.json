@@ -1,0 +1,61 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-07T22:39:54.963822+00:00",
+  "profile": "core",
+  "only": [
+    "foul_discipline"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "a12b0abcd43328eca62b7a491adc9f4b4487275957cf81ea414f5ff218a42ef2",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "foul_discipline",
+      "checker": "tools/check_foul_discipline",
+      "corpus": "build/foul-discipline-original.bin",
+      "args": [],
+      "expect": "cases=100800 mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/foul-discipline-2026-11-07.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_foul_discipline",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/foul_discipline",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.397
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=100800 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.695,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/foul_discipline",
+        "/Users/pushupek/Side Projects/cm-01-02/build/foul-discipline-original.bin"
+      ],
+      "matched": true
+    }
+  ]
+}
