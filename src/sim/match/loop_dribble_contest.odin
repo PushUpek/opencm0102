@@ -85,22 +85,54 @@ loop_dribble_apply :: proc(s:^Match_State,table:[]i32,p,q:int,command:i8,directi
  if secondary!=0 {
   if (command==44||command==47)&&input.extra!=0{return {ok=true,subject=p,boundary=0x0070F273}}
   draw,valid:=r.bounded(&s.model.random,table,4,s.model.precision);if !valid{return {subject=p}}
-  if draw==0{return {ok=true,subject=p,boundary=0x0070F387}}
+  if draw==0 {
+   first,first_ok:=r.bounded(&s.model.random,table,i32(input.score),s.model.precision)
+   second,second_ok:=r.bounded(&s.model.random,table,20,s.model.precision)
+   if !first_ok||!second_ok{return {subject=p}}
+   if first>second {
+    meta,meta_ok:=loop_record(a,read_u32(a,0x4792),0x24);if !meta_ok{return {subject=p}}
+    club,club_ok:=loop_record(a,read_u32(meta,0x1C+int(side)*4),0x57);if !club_ok{return {subject=p}}
+    if token:=read_u32(club,0x53);token!=0 {
+     nation,nation_ok:=loop_record(a,token,0x78)
+     if !nation_ok||read_u32(a,0xFF260)!=0x31444C57{return {ok=true,subject=p,boundary=0x0070F3DF}}
+     if nation[0x77]==8 {
+      message=loop_commentary_apply(s,table,p,{0x20F5,FIXTURE_BASE,0,0,255,255,0,1})
+      if !message.ok||message.boundary!=0{return message}
+     }
+    }
+   }
+   message=loop_commentary_apply(s,table,p,{0x2109,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+  }
   s.loop_action_message={secondary,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1}
   message=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
   if applied.flag>=3&&applied.flag<=6{return {ok=true,subject=p,boundary=0x006CDA20}}
  }
- if applied.flag==7{return {ok=true,subject=p,boundary=0x0070F492}}
- taker,selection:=loop_free_kick_taker(s,p,true);if !selection.ok||selection.boundary!=0{return selection}
- s.loop_action_message={0x1F79,FIXTURE_BASE,255,u32(side),255,255,0,1}
+ taker:=-1
+ if applied.flag==7 {
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x0070F492{return {ok=true,subject=p,boundary=0x0070F492}}
+  best,boundary,ok:=loop_kind7_select_taker(s,side)
+  if !ok||boundary!=0{return {ok=ok,subject=p,boundary=boundary}}
+  if best!=0{taker=best}
+ }else{
+  best,selection:=loop_free_kick_taker(s,p,true);if !selection.ok||selection.boundary!=0{return selection}
+  taker=best
+ }
+ taker_code:=applied.flag==7&&taker>=0?u32(0x21E2):u32(0x1F79)
+ taker_actor:=applied.flag==7&&taker>=0?u32(a[taker+0x2E]):u32(255)
+ s.loop_action_message={taker_code,FIXTURE_BASE,taker_actor,u32(side),255,255,0,1}
  message=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
- if input.extra==0&&((side==1&&y<4)||(side==0&&y>7)){
-  code:=x<2||x>6?u32(0x21DF):u32(0x21E0)
+ goal_area:=x>=2&&x<=6&&(side==0&&y>=10&&y<=11||side==1&&y>=0&&y<=1)
+ if taker>=0&&input.extra==0&&((side==1&&y<4)||(side==0&&y>7))&&!(applied.flag==7&&goal_area){
+  code:=applied.flag==7?u32(0x21E1):(x<2||x>6?u32(0x21DF):u32(0x21E0))
   s.loop_action_message={code,FIXTURE_BASE,u32(a[taker+0x2E]),u32(side),255,255,0,1}
   message=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  }
- if !g.action_post_special(command){return {ok=true,subject=p,boundary=0x0070F61C}}
+ if !g.action_post_special(command){
+  foul:=loop_dribble_foul_tail(s,table,p,q,input.extra,applied.flag,applied.float_bits)
+  if !foul.ok||foul.boundary!=0{return foul}
+ }
  put_u16(a,q+0x35,read_u16(a,q+0x35)-25)
  put_u16(a,p+0x198,16)
  return loop_dispatch_finish(s,p)

@@ -4,24 +4,55 @@ import g "../geometry"
 import n "../numeric"
 import r "../random"
 
-// Shared opponent selection for reception and the reached shot response.
-loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,after_shot:bool=false)->Loop_Off_Ball {
+// Shared selection for reception, the reached shot response and unclaimed balls.
+loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_Contest=nil,accepting:bool=false,loose_side:i8=-1)->Loop_Off_Ball {
+ after_shot:=shot!=nil
  a:=s.fixture.arena[:];pc:=s.model.precision;source:=FIXTURE_BASE+u32(p)
+ source_present:=loose_side<0
+ if !source_present{source=0}
  return_site:=after_shot?u32(0x007024B9):u32(0x006F72E6)
  context_command:=after_shot?u8(0x6D):u8(s.loop_arrival_values[6])
- initial,ok:=g.action_target_initialize({x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),source_present=true,source_token=source,source_side=a[p+0x27],caches={read_u32(a,0xF59E),read_u32(a,0xF5A2)},precision=pc});if !ok{return {subject=p}}
- if initial.early_return{return {ok=true,subject=p,boundary=return_site}}
+ if accepting{context_command=0x6C;return_site=0x006C8850}
+ if !source_present{context_command=21;s.loop_receive_selected={}}
+ initial,ok:=g.action_target_initialize({x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),source_present=source_present,source_token=source,source_side=a[p+0x27],fallback_side=u8(loose_side),caches={read_u32(a,0xF59E),read_u32(a,0xF5A2)},precision=pc});if !ok{return {subject=p}}
+ if initial.early_return{
+  if !source_present{return {ok=true,subject=p}}
+  if accepting{
+   s.loop_selector_values={}
+   return loop_action_risk(s,table,p)
+  }
+  return {ok=true,subject=p,boundary=return_site}
+ }
  bucket:=int(initial.bucket_offset);side:=int(initial.side);count:=int(i8(a[bucket+0x58+side]));if count>11{return {subject=p}}
  winner:g.Action_Target_Winner;flag,out1,out2:u8
  for j in 0..<max(0,count) {
   token:=read_u32(a,bucket+side*44+j*4);record,valid:=loop_record(a,token,STRIDE);if !valid{return {subject=p}}
   q:=int(token-FIXTURE_BASE);if i8(record[0x19])<0||i8(record[0x2B])>=2{continue}
-  src,candidate:[446]u8;copy(src[:],a[p:p+STRIDE]);copy(candidate[:],record)
+  src,candidate:[446]u8;copy(candidate[:],record)
   role:=role_query(a,0,q);flag_at:=0xAA6D+int(record[0x27])*0x18E3+int(i8(record[0x19]))*8
-  factor,good:=g.action_target_factor({source=src,candidate=candidate,source_token=source,x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),flags=read_u32(a,flag_at),team_flags=read_u32(a,0x9766+side*0x18E3),tactic=role,match_byte=a[0x1AB+side],random=s.model.random,precision=pc},table);if !good{return {subject=p}}
-  s.model.random=factor.random
-  first_command,fallback_command:=u8(46),u8(21);bonus_command:=i8(-1);admission_value:=i32(0);cover,ahead:=u8(0),u8(0)
-  if context_command==12||context_command==13 {
+  factor:=g.Action_Target_Factor_Result{distance=initial.distance}
+  if source_present{
+   copy(src[:],a[p:p+STRIDE])
+   good:bool
+   factor,good=g.action_target_factor({source=src,candidate=candidate,source_token=source,x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),flags=read_u32(a,flag_at),team_flags=read_u32(a,0x9766+side*0x18E3),tactic=role,match_byte=a[0x1AB+side],random=s.model.random,precision=pc},table);if !good{return {subject=p}}
+   s.model.random=factor.random
+  }
+  first_command,fallback_command:=u8(46),u8(21);bonus_command:=i8(-1);admission_value:=i32(0)
+  // 006C880D defaults ahead to 1. Context21 skips the cover calculation at
+  // 006C8CEF even when a source exists, so it retains that default as well.
+  cover,ahead:=u8(0),u8(1)
+  if accepting {
+   s.loop_selector_values[9]=u32(initial.side)
+   s.loop_selector_values[10]=initial.distance
+   s.loop_selector_values[14]=factor.factor
+   gate:=loop_selector_gate(s,table,p,q)
+   if !gate.ok{return gate}
+   if gate.boundary==0{continue}
+   if gate.boundary!=0x006C915A{return gate}
+   variant,valid_variant:=r.bounded(&s.model.random,table,4,pc);if !valid_variant||variant<0||variant>3{return {subject=p}}
+   codes:=[4]u8{42,45,43,46};first_command=codes[variant];fallback_command=34;bonus_command=44
+   cover_ok:bool;cover,ahead,cover_ok=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}
+  }else if context_command==12||context_command==13 {
    base:=i32(20);if role_query(a,0,p)==1{base=3}else if read_u16(a,q+0x198)&0x100!=0{base=10}
    gate,valid:=g.action_target_gate({factor=factor.factor,distance=initial.distance,base=base,attribute10a=i8(a[q+0x10A]),attribute10d=i8(a[q+0x10D]),random=s.model.random,precision=pc},table);if !valid{return {subject=p}}
    s.model.random=gate.random;if !gate.accepted{continue};admission_value=gate.result
@@ -29,20 +60,28 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,after_shot:bool=f
    codes:=[4]u8{42,45,43,46};first_command=codes[variant];fallback_command=34;bonus_command=44
    cover_ok:bool;cover,ahead,cover_ok=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}
   }else if context_command==21 {
-  if role==1{return {ok=true,subject=p,boundary=0x006C8B70}}
-  distance:=n.action_target_reload(initial.distance)
-  first,draw_ok:=r.bounded(&s.model.random,table,n.sb_compare(distance,n.sb_int(2))<0?i32(100):i32(10),pc);if !draw_ok{return {subject=p}}
-  admission_value=first
-  // 006C8C32 rejects the simple admission when draw <= distance.
-  if n.sb_compare(n.sb_int(first),distance)<=0 {
-   bound:=i32(3);if read_u16(a,q+0x198)&0x100!=0||role_query(a,0,p)==1{bound=1}
-   attr,attr_ok:=n.sb_f32(read_u32(a,q+0xAD));if !attr_ok{return {subject=p}}
-   second,second_ok:=r.bounded(&s.model.random,table,n.sb_ftol(n.sb_add(attr,attr,pc)),pc);if !second_ok{return {subject=p}}
-   third,third_ok:=r.bounded(&s.model.random,table,bound,pc);if !third_ok{return {subject=p}}
-   admission_value=second+i32(i8(a[q+0x10A]))
-   if admission_value<=third{continue}
-  }
-  variant,variant_ok:=r.bounded(&s.model.random,table,5,pc);if !variant_ok{return {subject=p}};bonus_command=variant==0?i8(47):i8(-1)
+   distance:=n.action_target_reload(initial.distance)
+   bound:=i32(0)
+   needs_contest:=role==1
+   if role==1 {
+    central_goal:=record[0x102]==4&&(record[0x103]==0||record[0x103]==11)
+    weight:=n.sb_power(n.sb_int(i32(count)),5,pc)
+    bound=n.sb_ftol(n.sb_add(n.sb_mul(weight,n.sb_int(i32(i8(record[0x106]))),pc),n.sb_int(central_goal?10:3),pc))
+   }else{
+    first,draw_ok:=r.bounded(&s.model.random,table,n.sb_compare(distance,n.sb_int(2))<0?i32(100):i32(10),pc);if !draw_ok{return {subject=p}}
+    admission_value=first
+    needs_contest=n.sb_compare(n.sb_int(first),distance)<=0
+    bound=3
+    if read_u16(a,q+0x198)&0x100!=0||(source_present&&role_query(a,0,p)==1){bound=1}
+   }
+   if needs_contest {
+    attr,attr_ok:=n.sb_f32(read_u32(a,q+0xAD));if !attr_ok{return {subject=p}}
+    second,second_ok:=r.bounded(&s.model.random,table,n.sb_ftol(n.sb_add(attr,attr,pc)),pc);if !second_ok{return {subject=p}}
+    third,third_ok:=r.bounded(&s.model.random,table,bound,pc);if !third_ok{return {subject=p}}
+    admission_value=second+i32(i8(a[q+0x10A]))
+    if admission_value<=third{continue}
+   }
+   variant,variant_ok:=r.bounded(&s.model.random,table,5,pc);if !variant_ok{return {subject=p}};bonus_command=variant==0?i8(47):i8(-1)
   }else if after_shot {
    if role!=1||g.position_box_target(initial.side,i8(record[0x102]),i8(record[0x103])) {
     base:=i32(4);if read_u16(record,0x198)&0x100!=0{base=2}
@@ -69,8 +108,9 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,after_shot:bool=f
   if keeper!=0{k,keeper_ok:=loop_record(a,keeper,STRIDE);if !keeper_ok{return {subject=p}};keeper_y=i8(k[0x103])}
   flags,flags_ok:=g.action_target_flags({candidate=candidate,cover=cover,ahead=ahead,flag=flag,keeper_present=keeper!=0,keeper_y=keeper_y,role=role,random=s.model.random,precision=pc},table);if !flags_ok{return {subject=p}}
   flag=flags.flag;s.model.random=flags.random
-  relation,relation_ok:=loop_receive_relation(a,q,p)
-  score,score_ok:=g.action_target_score({candidate=candidate,source=src,source_present=true,source_matches=read_u32(a,q+0x1A6)==source,flag=flag,command=i8(s.loop_receive_selector_values[6]),relation=relation,random=s.model.random,precision=pc},table);if !score_ok||(!relation_ok&&score.relation_calls!=0){return {subject=p}}
+  relation,relation_ok:=i16(0),false
+  if source_present{relation,relation_ok=loop_receive_relation(a,q,p)}
+  score,score_ok:=g.action_target_score({candidate=candidate,source=src,source_present=source_present,source_matches=source_present&&read_u32(a,q+0x1A6)==source,flag=flag,command=i8(s.loop_receive_selector_values[6]),relation=relation,random=s.model.random,precision=pc},table);if !score_ok||(!relation_ok&&score.relation_calls!=0){return {subject=p}}
   s.model.random=score.random
   staff,staff_ok:=loop_record(a,read_u32(a,q+0x69),110);if !staff_ok{return {subject=p}}
   dx:=abs(int(i8(record[0x102]))-4);dy:=abs(int(i8(record[0x103]))-(record[0x27]==1?11:0));if dx>8||dy>11{return {subject=p}}
@@ -85,9 +125,27 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,after_shot:bool=f
   put_u32(a,q+0x4D,energy)
  }
  s.loop_receive_selected={winner.player,u32(u16(winner.score)),u32(winner.command),u32(flag),u32(out1),u32(out2)}
+ if !source_present{return {ok=true,subject=p}}
+ if accepting {
+  s.loop_selector_values={}
+  if winner.player==0{return loop_action_risk(s,table,p)}
+  risk:=loop_pair_risk(s,table,p,s.loop_receive_selected,0x6C);if !risk.ok||risk.boundary!=0{return risk}
+  if i32(winner.score)>=i32(i16(read_u16(a,p+0x19C)))+200{return loop_accept_defender(s,table,p)}
+  return loop_action_effects(s,table,p,winner.score)
+ }
  if after_shot {
   risk:=loop_pair_risk(s,table,p,s.loop_receive_selected,0x6D);if !risk.ok||risk.boundary!=0{return risk}
-  if winner.player!=0&&winner.score>=i16(read_u16(a,p+0x19C)){return loop_receive_direction(s,table,p,true)}
+  if winner.player==0&&read_u32(a,0xFF324)>=110&&!loop_receive_checkpoint(s,return_site) {
+   return loop_shot_without_defender(s,table,p,shot^)
+  }
+  if winner.player!=0&&winner.score>=i16(read_u16(a,p+0x19C)){
+   direction:=loop_receive_direction(s,table,p,true)
+   if !direction.ok||direction.boundary!=0x007024F9{return direction}
+   return loop_shot_after_contest(s,table,p,shot^)
+  }
+  if winner.player!=0&&read_u32(a,0xFF324)>=110&&!loop_receive_checkpoint(s,return_site){
+   return loop_shot_after_contest(s,table,p,shot^,skip_direction=true)
+  }
   return {ok=true,subject=p,boundary=return_site}
  }
  if loop_receive_checkpoint(s,0x006F72E6){return {ok=true,subject=p,boundary=0x006F72E6}}

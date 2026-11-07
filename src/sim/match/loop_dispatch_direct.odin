@@ -18,8 +18,22 @@ loop_dispatch_direct :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if choice==3 {
   accepted,ok:=gate(s,table,p,x,y,end);if !ok{return {subject=p}}
   if accepted {
-   if read_u32(a,0xFF324)>=110&&a[0x8EA9]<4&&f[0x2BC]!=4&&f[0x37]==0&&x>=2&&x<=6&&!g.position_half(side,y)&&a[0x1A7]==0 {
+   if read_u32(a,0xFF324)>=110&&a[0x8EA9]<4&&f[0x2BC]!=4&&x>=2&&x<=6&&!g.position_half(side,y)&&a[0x1A7]==0 {
     return loop_dispatch_shot_score(s,table,p,end)
+   }
+   if read_u32(a,0xFF324)>=110&&side==0&&a[0x8EA9]==1&&y>=6&&(x<2||x>6)&&f[0x2BC]!=4&&read_u32(f,0x58)==0 {
+    nearest,known:=n.sb_f32(read_u32(f,0x60));if !known{return {subject=p}}
+    if n.sb_compare(nearest,n.sb_f64(0x3FF8000000000000))<=0 {
+     draw,valid:=r.bounded(&s.model.random,table,120,s.model.precision);if !valid{return {subject=p}}
+     if i32(i8(a[p+0x109]))<draw{return loop_selection_target(s,table,p,1,0,0x00713722)}
+     return {ok=true,subject=p,boundary=0x0071373A}
+    }
+   }
+   if read_u32(a,0xFF324)>=110&&side==1&&y>=6&&y<=9&&a[0x8EA9]<4&&f[0x2BC]!=4&&read_u32(f,0x58)==0 {
+    nearest,known:=n.sb_f32(read_u32(f,0x60));if !known{return {subject=p}}
+    if a[0x8EA9]==3||n.sb_compare(nearest,n.sb_f64(0x3FF8000000000000))<=0 {
+     return loop_selection_target(s,table,p,a[0x8EA9],0,0x00713722)
+    }
    }
    return {ok=true,subject=p,boundary=0x007135DB}
   }
@@ -45,7 +59,7 @@ loop_dispatch_direct :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  return loop_dispatch_finish(s,p)
 }
 
-// 00713C83: code 3 without a reception notice or a preset action.
+// 00713C55/00713C83: code 3 reuses the action from the ranking pass.
 loop_dispatch_shot_score :: proc(s:^Match_State,table:[]i32,p:int,end:i8)->Loop_Off_Ball {
  a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:]
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
@@ -54,7 +68,7 @@ loop_dispatch_shot_score :: proc(s:^Match_State,table:[]i32,p:int,end:i8)->Loop_
  keeper,known:=loop_keeper_input(a);if !known{return {subject=p}}
  input:=g.Shot_Selection_Input{
   players=keeper.players,tactics=keeper.tactics,cached=keeper.cached,subject=u8((p-PLAYERS)/STRIDE),
-  action=255,match_state=i8(a[0x8EA9]),target_angle=s.model.angles[index],random=s.model.random,precision=s.model.precision,
+  action=f[0x88],message=read_u16(f,0x64),match_state=i8(a[0x8EA9]),target_angle=s.model.angles[index],random=s.model.random,precision=s.model.precision,
  }
  score,valid:=g.shot_score({selection=input,weather=i8(a[0x4756]),pitch=i8(a[1])},table)
  if !valid{return {subject=p}}
@@ -62,7 +76,19 @@ loop_dispatch_shot_score :: proc(s:^Match_State,table:[]i32,p:int,end:i8)->Loop_
  s.model.random=score.selection.random
  f[0x88]=score.selection.action;put_u16(f,0x64,score.selection.message)
  if a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00713CAA}}
- return loop_dispatch_shot_commit(s,table,p,end,score.selection.action,i32(score.score))
+ final_score := i32(score.score)
+ if f[0x37]!=0 {
+  // x86 truncates each half separately before adding the ranking score.
+  final_score = final_score/2+i32(read_u32(f,0xA4))/2
+ }
+ return loop_dispatch_shot_commit(s,table,p,end,score.selection.action,final_score)
+}
+
+Loop_Shot_Contest :: struct {
+ score: i16,
+ direction: u8,
+ keeper: int,
+ keeper_rating: i16,
 }
 
 // 00702050 through the directional penalty and the opposing keeper lookup.
@@ -98,11 +124,12 @@ loop_dispatch_shot_commit :: proc(s:^Match_State,table:[]i32,p:int,end:i8,action
   }
  }
  keeper,known_keeper:=loop_keeper(a,int(side==0));if !known_keeper{return {subject=p}}
- return loop_dispatch_keeper_response(s,table,p,keeper,action)
+ contest:=Loop_Shot_Contest{score=i16(score_after),direction=direction.value}
+ return loop_dispatch_keeper_response(s,table,p,keeper,action,&contest)
 }
 
 // 0070238E..0070241B, with the reached goal-line branch of 00700420.
-loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,action:u8)->Loop_Off_Ball {
+loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,action:u8,shot:^Loop_Shot_Contest)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision
  style:=false
  switch action {
@@ -137,11 +164,11 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
    return {ok=true,subject=p,boundary=0x00700583}
   }
  }
- return loop_dispatch_keeper_rating(s,table,p,keeper,style)
+ return loop_dispatch_keeper_rating(s,table,p,keeper,style,shot,action)
 }
 
 // 007008AB..00700B88, reached first-response branch.
-loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool)->Loop_Off_Ball {
+loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,shot:^Loop_Shot_Contest,action:u8)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision
  variance:=i32(i16(read_u16(a,keeper+0x168+int(style)*2)))
  ability:=i32(i16(variance+220))
@@ -173,15 +200,29 @@ loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,styl
  if first<=second{return {ok=true,subject=p,boundary=0x00700ADF}}
  scaled:=n.sb_mul(n.sb_int(i32(i16(rating))),n.sb_f64(0x3FE2492492492492),pc)
  result:=i16(n.sb_ftol(n.sb_add(n.sb_add(scaled,n.sb_int(i32(i16(variance))/6),pc),n.sb_int(20),pc)))
- if result>375{return {ok=true,subject=p,boundary=0x0070242D}}
- if result<=260{return {ok=true,subject=p,boundary=0x006C87E0}}
- return loop_receive_selector(s,table,p,true)
+ // 0070242D/0070243A only derive the two keeper flags from this rating.
+ // Keep the rating for the later keeper suffix and honor an explicit stop.
+ if result>375&&s.loop_checkpoint==0x0070242D{return {ok=true,subject=p,boundary=0x0070242D}}
+ if action==0x33||action==0x35{return {ok=true,subject=p,boundary=0x00702498}}
+ shot.keeper=keeper
+ shot.keeper_rating=result
+ return loop_receive_selector(s,table,p,shot)
 }
 
-// 0071396F..00713A8E, reached nonzero-109 / neighbor-present path.
+// 0071396F..00713A8E, including the zero-109 choice of dribble/selection.
 loop_dispatch_direct_target :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:];side:=a[p+0x27];if side>1{return {subject=p}}
- if f[0x43]==0&&f[0x2BC]!=4&&a[p+0x109]==0{return {ok=true,subject=p,boundary=0x00713989}}
+ if f[0x43]==0&&f[0x2BC]!=4&&a[p+0x109]==0{
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x00713989{return {ok=true,subject=p,boundary=0x00713989}}
+  draw,ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !ok{return {subject=p}}
+  end:=side==0?i8(11):i8(0)
+  if draw==0||g.angle_box_test(side,i8(a[p+0x102]),i8(a[p+0x103]),4,end){
+   put_u16(a,p+0x198,9)
+   if read_u32(a,p+0x19E)==0{return {ok=true,subject=p,boundary=0x007139E0}}
+   return loop_selection_target(s,table,p,a[0x8EA9],0,0x007137AC)
+  }
+  return loop_dribble(s,table,p)
+ }
  tx,ty:=clamp(i8(f[0x1F]),i8(0),i8(8)),clamp(i8(f[0x35]),i8(0),i8(11))
  f[0x3C]=u8(tx);f[0x38]=u8(ty)
  x:=i8(a[p+0x102]);turn_x,turn_y:=tx,ty

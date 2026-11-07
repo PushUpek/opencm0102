@@ -8,9 +8,14 @@ loop_dispatch :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  put_u32(frame,0x18,transmute(u32)distance)
  frame[0x88]=255
  state:=a[0x8EB2]
+ if state==3&&read_u32(a,0xFF324)>=110{return loop_dispatch_throwin_choice(s,table,p,52)}
  if state==2&&read_u32(a,0xFF320)>=3{return loop_dispatch_throwin_choice(s,table,p)}
+ if state==4&&read_u32(a,0xFF324)>=110&&s.loop_checkpoint!=0x00710AAF{return loop_dispatch_throwin_choice(s,table,p,90)}
  if state==6&&read_u32(a,0xFF324)>=95&&s.loop_checkpoint!=0x00710AAF{
-  if x>=2&&x<=6&&f64(distance)<3.1{return {ok=true,subject=p,boundary=0x00710E14}}
+  if x>=2&&x<=6&&f64(distance)<3.1{
+   if s.loop_checkpoint==0x00710E14{return {ok=true,subject=p,boundary=0x00710E14}}
+   return loop_dispatch_free_kick(s,table,p,distance)
+  }
   return loop_dispatch_throwin_choice(s,table,p,55,true)
  }
  if state==7&&read_u32(a,0xFF324)>=50{return loop_dispatch_throwin_choice(s,table,p,55)}
@@ -74,7 +79,7 @@ loop_dispatch_pressure :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_O
 
 
 Loop_Choice_Source :: struct{present,class_present:bool,class_id:i32,source_trait:i8,relations:g.Choice_Relations}
-Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32}
+Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32,corner_takers:[][4]i32}
 loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  a:=s.fixture.arena[:];config:=s.loop_choice_context.model
  subject:=(p-PLAYERS)/STRIDE;if subject<0||subject>=40{return {subject=p}}
@@ -161,7 +166,7 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  if s.loop_checkpoint==0x00712DDA{return {ok=true,subject=p,boundary=0x00712DDA}}
  late_random:=loop_dispatch_late_random(s,table,p);if !late_random.ok||late_random.boundary!=0{return late_random}
  if s.loop_checkpoint==0x007130A9&&(!s.loop_checkpoint_strong||s.loop_strong_seen){return {ok=true,subject=p,boundary=0x007130A9}}
- rank:=loop_dispatch_rank(s,table,p);if !rank.ok||rank.boundary!=0{return rank}
+ rank:=loop_dispatch_rank(s,table,p);if !rank.ok||rank.boundary!=0||rank.terminal{return rank}
  if s.loop_checkpoint==0x00713333{return {ok=true,subject=p,boundary=0x00713333}}
  pick:=loop_dispatch_pick(s,table,p);if !pick.ok||pick.boundary!=0{return pick}
  if s.loop_checkpoint==0x0071345C{return {ok=true,subject=p,boundary=0x0071345C}}

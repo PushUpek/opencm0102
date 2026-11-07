@@ -2,13 +2,13 @@ package match
 
 import r "../random"
 
-// The side-one attacking layout in 006C4820 starts at 006C4AD4.
+// Attacking layouts in 006C4820: side 0 at 006C4A75, side 1 at 006C4AD4.
 loop_restart6_layout :: proc(s: ^Match_State, table: []i32, side: u8) -> Loop_Off_Ball {
  a := s.fixture.arena[:]
  a[0x8EB1] = 7
  column, valid := restart_layout_column(s, table, 4)
  if !valid {return {}}
- row := clamp(int(i8(a[0x8EA8])) - 4, 0, 11)
+ row := clamp(int(i8(a[0x8EA8])) + (side==0 ? 4 : -4), 0, 11)
 
  for team in 0..<2 {
   for slot in 0..<20 {
@@ -29,11 +29,11 @@ loop_restart6_layout :: proc(s: ^Match_State, table: []i32, side: u8) -> Loop_Of
     if !column_ok {return {}}
     draw, draw_ok := r.bounded(&s.model.random, table, 2, s.model.precision)
     if !draw_ok {return {}}
-    x, y = i8(alternate), i8(draw)
+    x, y = i8(alternate), i8(side==0 ? 11-draw : draw)
    case 2, 3:
     alternate, column_ok := restart_layout_column(s, table, 4)
     if !column_ok {return {}}
-    x, y = i8(alternate), filter==2 ? i8(6) : i8(5)
+    x, y = i8(alternate), team==0 ? i8(5) : i8(6)
    }
 
    moved := grid_move(a,p,x,y)

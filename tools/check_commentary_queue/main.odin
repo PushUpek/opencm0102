@@ -7,6 +7,7 @@ u32le :: proc(b:[]u8)->u32{return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])
 state :: proc(b:[]u8)->r.State{return {crt=u32le(b),index=int(u32le(b[4:])),bias=u32le(b[8:])}}
 fail :: proc(k:int,s:string){fmt.eprintf("commentary-queue case=%d %s\n",k,s);os.exit(3)}
 main :: proc(){
+ if len(os.args)==4&&os.args[1]=="--render-rng-live"{check_render_rng_live(os.args[2],os.args[3]);return}
  if len(os.args)!=3{os.exit(1)}
  if os.args[1]=="--display-live"{check_display_live(os.args[2]);return}
  b,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil||len(b)!=12+6144*23512||u32le(b)!=0x31514d43||u32le(b[4:])!=6144||u32le(b[8:])!=23512{os.exit(2)};defer delete(b)

@@ -2,24 +2,35 @@ package match
 import g "../geometry"
 import n "../numeric"
 
-// Reached kind7, central ball outside the attacking4.1-distance band.
+// Select the taker for a restart. Inside the 4.1-distance band, use the
+// same captured set-piece preferences as the reception path.
 // 006CF556: signed low-word FTOL(player+A1 - distance*float_spill(distance)).
 loop_restart7_taker :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  a:=s.fixture.arena[:];side:=u8(s.loop_restart_selection_args[0]);x,y:=i8(a[0x8EA7]),i8(a[0x8EA8]);pc:=s.model.precision
  mode:=read_u32(a,0xFF324);kind:=a[0x8EB2]
- if side>1||x<2||x>6||(kind!=7&&(kind!=6||mode<93))||((side==0&&y<=1)||(side==1&&y>=10)){return {ok=true,boundary=0x006CEB90}}
+ wide:=x<2||x>6
+ own_goal_line:=side==0&&y<=1||side==1&&y>=10
+ full_kind7:=kind==7&&mode>=110
+ if side>1||x<0||x>8||((wide||own_goal_line)&&!full_kind7)||(kind!=7&&(kind!=6||mode<93)){return {ok=true,boundary=0x006CEB90}}
  goal_distance,ok:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !ok{return {}}
  d,valid:=n.sb_f32(transmute(u32)goal_distance);if !valid{return {}}
- if n.sb_compare(d,n.sb_f64(0x4010666666666666))<0{return {ok=true,boundary=0x006CF277}}
- best:=-1;score:=i16(-1);keeper:=read_u32(a,0xF59E+int(side)*4)
- for slot in 0..<20{
-  p:=PLAYERS+(int(side)*20+slot)*STRIDE
-  if i8(a[p+0x19])<0||FIXTURE_BASE+u32(p)==keeper{continue}
-  if i8(a[p+0x19])>10||read_u32(a,p+0x6D)==0{a[p+0x19]=255;continue}
-  distance,distance_ok:=g.pitch_distance(i8(a[p+0x102]),i8(a[p+0x103]),x,y);if !distance_ok{return {ok=true,boundary=0x006CF556}}
-  raw,raw_ok:=n.sb_f32(transmute(u32)distance);ability,ability_ok:=n.sb_f32(read_u32(a,p+0xA1));if !raw_ok||!ability_ok{return {}}
-  value:=i16(n.sb_ftol(n.sb_sub(ability,n.sb_mul(raw,raw,pc),pc)))
-  if best<0||value>score{best=p;score=value}
+ best:=-1
+ if n.sb_compare(d,n.sb_f64(0x4010666666666666))<0 {
+  if (!full_kind7&&!(kind==6&&mode>=110))||s.loop_checkpoint==0x006CF277{return {ok=true,boundary=0x006CF277}}
+  taker,boundary,valid:=loop_kind7_select_taker(s,side)
+  if !valid||boundary!=0{return {ok=valid,boundary=boundary}}
+  if taker!=0{best=taker}
+ }else{
+  score:=i16(-1);keeper:=read_u32(a,0xF59E+int(side)*4)
+  for slot in 0..<20{
+   p:=PLAYERS+(int(side)*20+slot)*STRIDE
+   if i8(a[p+0x19])<0||FIXTURE_BASE+u32(p)==keeper&&!(own_goal_line&&!wide){continue}
+   if i8(a[p+0x19])>10||read_u32(a,p+0x6D)==0{a[p+0x19]=255;continue}
+   distance,distance_ok:=g.pitch_distance(i8(a[p+0x102]),i8(a[p+0x103]),x,y);if !distance_ok{return {ok=true,boundary=0x006CF556}}
+   raw,raw_ok:=n.sb_f32(transmute(u32)distance);ability,ability_ok:=n.sb_f32(read_u32(a,p+0xA1));if !raw_ok||!ability_ok{return {}}
+   value:=i16(n.sb_ftol(n.sb_sub(ability,n.sb_mul(raw,raw,pc),pc)))
+   if best<0||value>score{best=p;score=value}
+  }
  }
  if best<0{return {ok=true,boundary=0x006CF66F}}
  s.loop_restart_thrower=FIXTURE_BASE+u32(best)

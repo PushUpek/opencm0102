@@ -39,6 +39,16 @@ loop_dispatch_rank :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  // The caller stores its rank-adjusted movement score before the end-line gate.
  put_u32(f,0x14,read_u32(f,0x14)-transmute(u32)rank)
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
- if g.position_wide(x)&&i8(a[0x8EA9])<3&&((side==0&&y==11)||(side==1&&y==0)){return {ok=true,subject=p,boundary=0x007132CB}}
+ if g.position_wide(x)&&i8(a[0x8EA9])<3&&((side==0&&y==11)||(side==1&&y==0)){
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x007132CB{return {ok=true,subject=p,boundary=0x007132CB}}
+  if read_u32(f,0x58)!=0&&(action==6||action==7||action==8) {
+   at:=0xAA6D+int(side)*0x18E3+int(i8(a[p+0x19]))*8
+   bonus:=u32(1500);if read_u32(a,at+4)&4!=0{bonus+=1500}
+   put_u32(f,0x30,read_u32(f,0x30)+bonus)
+  }else{
+   draw,valid:=r.bounded(&s.model.random,table,10,pc);if !valid{return {subject=p}}
+   if draw!=0{return loop_selection_target(s,table,p,a[0x8EA9],0,0x007134CE)}
+  }
+ }
  return {ok=true,subject=p}
 }

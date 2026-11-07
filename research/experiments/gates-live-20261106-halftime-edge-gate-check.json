@@ -1,0 +1,104 @@
+{
+  "label": "gates-live-20261106-halftime-edge",
+  "live_roots": 2,
+  "ordinary_returns": 1,
+  "live_rng": 927,
+  "outside_rng": 0,
+  "live_clock": [
+    519,
+    496
+  ],
+  "periods": [
+    495,
+    990
+  ],
+  "return_statuses": {
+    "4": 1,
+    "1": 1
+  },
+  "action11_entries": 1,
+  "action11_returns": 1,
+  "action11_linked": 0,
+  "restored_breakpoints": {
+    "7051456": "81",
+    "7034683": "3c",
+    "9490368": "51",
+    "7318848": "81",
+    "7175569": "83",
+    "7175948": "83"
+  },
+  "action11_with_return_and_next": [],
+  "trace_sha256": "6bb782bebfd6e692453184a478cd15caf600f5a228adfe1e4c68b083d434efd5",
+  "exit_snapshot_present": true,
+  "queue_ring_samples": 4,
+  "caller_rng_windows": [],
+  "formatter_width_comparison": {
+    "measurements": 0,
+    "below_300": 0,
+    "at_least_300": 0,
+    "samples": []
+  },
+  "half_time_window": {
+    "root": 0,
+    "before_clock": 519,
+    "half_clock": 495,
+    "resumed_clock": 496
+  },
+  "restart_alias_context_read_after": "271d7af95bca8053b28696dc7c7569617a3d1f3a97f933484eeb9a3b2543d6c3",
+  "display_queue_comparison": {
+    "exit": 0,
+    "output": "after_root=1 fragments=1 ring_bytes=216\n",
+    "context_sha256": "49ea085d76748e77175e6a8832ceb4a1c7882a98e357741793fe58c791f84444",
+    "roots": [
+      1
+    ]
+  },
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "comparison_blockers": [],
+  "prepare_exit": 0,
+  "odin_exit": 0,
+  "odin_stdout": "live_event_registry_loaded=75\nlive-root-status 0 4\nlive-action entry 1 536892806 536892806 11 536893252 3 5 4 6\nlive-action return 1 536892806 0 1 4 6\nordered_rng=927 mismatches=0\nlive_root_returns_matched=2\nlive-queue samples 4 4\ncases=1 guards=4 energy_calls=22 advanced=2 completed_ticks=2 full_arena=true boundary_latch=true mismatches=0\n",
+  "odin_stderr": "",
+  "odin_caller_display": {
+    "port_draws": 0,
+    "live_draws": 0,
+    "widths_by_root": {},
+    "matched": false
+  },
+  "odin_action_comparison": {
+    "port_events": 2,
+    "live_events": 2,
+    "matched_prefix_events": 2,
+    "command11_matched_through_next_action": 0,
+    "command11_last_next_root": null,
+    "first_port": null,
+    "first_live": null
+  },
+  "odin_terminal_status_comparison": {
+    "port": [
+      [
+        0,
+        4
+      ]
+    ],
+    "live": [
+      [
+        0,
+        4
+      ]
+    ],
+    "matched": true
+  },
+  "odin_root_queue_comparison": {
+    "compared": 4,
+    "matched": 4
+  },
+  "g3_complete": false,
+  "g2_ordinary_window_complete": false,
+  "g2_half_time_window_complete": true,
+  "g2_complete": false,
+  "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
+}

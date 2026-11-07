@@ -45,8 +45,8 @@ player_at :: proc(side: u8, index: int) -> int {
 read_i16 :: proc(b: []u8, at: int) -> i16 {return transmute(i16)read_u16(b, at)}
 
 // 006BAB90: returns (blocked, ok). When the pending commentary belongs to a
-// side-1 player, possession is side 0 and the pending y is on the wrong side of
-// the ball y, the slot is cleared and the lookup is allowed.
+// player on the opposite side of possession and its pending y is behind the
+// ball in that side's direction, the slot is cleared and lookup is allowed.
 commentary_gate :: proc(match: []u8) -> (blocked: bool, ok: bool) {
 	if match[LOOKUP_PENDING_FLAG] == 0 {return false, true}
 	pending := int(read_u32(match, LOOKUP_PENDING))
@@ -54,13 +54,12 @@ commentary_gate :: proc(match: []u8) -> (blocked: bool, ok: bool) {
 	if pending >= int(FIXTURE_BASE) {pending -= int(FIXTURE_BASE)}
 	if pending+0x103 >= len(match) {return true, false}
 	side := i8(match[pending+0x27])
-	if side == 0 {return true, true}
 	possession_pointer := read_u32(match, LOOKUP_POSSESSION)
-	if possession_pointer == 0 {return false, true}
+	if possession_pointer == 0 {return true, true}
 	if possession_pointer < FIXTURE_BASE {return true, false}
 	possession := int(possession_pointer-FIXTURE_BASE)
 	if possession+0x27 >= len(match) {return true, false}
-	if i8(match[possession+0x27]) != 0 {return true, true}
+	if i8(match[possession+0x27]) != i8(side==0) {return true, true}
 	ball_y := i8(match[LOOKUP_BALL_Y])
 	pending_y := i8(match[LOOKUP_PENDING_Y])
 	mismatch := (pending_y < ball_y && side == 1) || (ball_y < pending_y && side == 0)
@@ -77,13 +76,14 @@ commentary_gate :: proc(match: []u8) -> (blocked: bool, ok: bool) {
 	return false, true
 }
 
-// 006CB700 with param_3 == 0 (the only call site): active players of `side`
-// strictly beyond `cell` in the attacking direction.
-count_ahead :: proc(match: []u8, side: u8, cell: i8) -> int {
+// 006CB700: active players strictly beyond the given cell.
+// The positioning caller passes param_3=1 to skip the current carrier.
+count_ahead :: proc(match: []u8, side: u8, cell: i8, exclude_carrier := false) -> int {
 	count := 0
+	carrier := exclude_carrier ? read_u32(match, 0xF582) : 0
 	for index in 0 ..< LOOKUP_COUNT {
 		at := player_at(side, index)
-		if i8(match[at+0x19]) < 0 {continue}
+		if i8(match[at+0x19]) < 0 || carrier == FIXTURE_BASE+u32(at) {continue}
 		y := i8(match[at+0x103])
 		if side == 1 {
 			if y < cell {count += 1}

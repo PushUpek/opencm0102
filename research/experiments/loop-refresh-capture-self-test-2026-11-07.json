@@ -1,0 +1,23 @@
+{
+  "players": 22,
+  "records": 502,
+  "bundle_identical": true,
+  "mutation_rejected": true,
+  "missing_dependency_rejected": true,
+  "sources_sha256": {
+    "build/live-match-records.json": "2ef1aff04582adcbaf37b18adc0922a538d2e96397cf31525853a201c4c189f2",
+    "build/live-match-session.json": "e556add6efa48e27ab35464640f14e66e16e7a2e829965f8f216e2679d5eae04",
+    "build/live-match-links.json": "b8e6e81546ecdf7d4021482d7baa6ea8483890f8137d259b2e52b99cb005919a",
+    "build/live-match-context.json": "9c309a17c09aa3d261ef454ea789274adb84ba1c6e79c3a4374055b6ce85c288"
+  },
+  "collector_sources_sha256": {
+    "tools/runtime_probe/check_loop_refresh_context.py": "28e1fed996e5b02f8bfb78f9e5a0f8253e63a9cbb719774a76cdcb54fe84eacb",
+    "tools/runtime_probe/capture_loop_refresh_context.py": "071c1d98a9a77f73c5670124158a0c7f13a115e9795561b310a95a4ae225e4d9",
+    "tools/runtime_probe/build_refresh_input.py": "b1e8aff6b575cd9360ba9341be3c6bc4711b4c5a6cf45a40bb8bbfa028ba7bf3",
+    "tools/runtime_probe/capture_session.py": "c4172bf8c4ccd2b2bfa475b35752dcf910021c47d0eaa9fa0f791f2c1f8bfdc1",
+    "tools/runtime_probe/capture_links.py": "a8c18f2e39c507e379f0a71461e63f492290efc4db044f1815d33078ed294ef7",
+    "tools/runtime_probe/capture_context.py": "2f6366b65674e751c9986e0e52b492ececb99fd1906682cd74c30bcbfc975d2d"
+  },
+  "prefix_sha256": "eb338b2e616943c7020ee42b75eb6c076a45a2f5f22195845df1018af79d9520",
+  "scope": "Offline collector replay on a saved graph; no live capture and no G2 acceptance."
+}

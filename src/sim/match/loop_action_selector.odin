@@ -7,6 +7,7 @@ import r "../random"
 // Output addresses are caller-frame offsets, not captured helper answers.
 loop_action_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];source:=FIXTURE_BASE+u32(p)
+ if read_u32(a,0xFF324)>=110&&s.loop_checkpoint==0{return loop_receive_selector(s,table,p,accepting=true)}
  initial,ok:=g.action_target_initialize({x=i8(a[0x8EA7]),y=i8(a[0x8EA8]),phase=i8(a[0x8EA9]),source_present=true,source_token=source,source_side=a[p+0x27],caches={read_u32(a,0xF59E),read_u32(a,0xF5A2)},precision=s.model.precision});if !ok{return {subject=p}}
  if initial.early_return{
   if read_u32(a,0xFF324)>=42&&s.loop_action_args[2]==62{s.loop_selector_values={};return loop_action_risk(s,table,p)}
@@ -74,8 +75,8 @@ loop_action_risk_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball
 }
 
 // NULL-target continuation 006FB517 -> 006FC98B..006FCB11.
-// Conditional commentary and refresh calls remain explicit boundaries.
-loop_action_effects :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
+// Conditional commentary and a missing refresh context remain boundaries.
+loop_action_effects :: proc(s:^Match_State,table:[]i32,p:int,defender_score:i16=0)->Loop_Off_Ball{
  a:=s.fixture.arena[:];pc:=s.model.precision;side:=a[p+0x27];if side>1{return {subject=p}}
  x,y:=i8(a[p+0x102]),i8(a[p+0x103]);box:=x>=2&&x<=6&&((side==0&&y>=10&&y<=11)||(side==1&&y>=0&&y<=1))
  if !box{
@@ -85,19 +86,24 @@ loop_action_effects :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  put_u32(a,0xF576,FIXTURE_BASE+u32(p));put_u16(a,0x8D4A,u16(s.loop_accept_values[6]));a[p+1]+=1
  staff,valid:=loop_record(a,read_u32(a,p+0x69),110);if !valid{return {subject=p}}
  draw,ok:=r.bounded(&s.model.random,table,10+i32(i8(staff[0x5A]))*20,pc);if !ok{return {subject=p}}
- if draw==0{return {ok=true,subject=p,boundary=0x006FCAEB}}
+ if draw==0{
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006FCAEB{return {ok=true,subject=p,boundary=0x006FCAEB}}
+  change,valid:=r.bounded(&s.model.random,table,3,pc);if !valid{return {subject=p}}
+  changed,known:=loop_attribute17(s,table,p,-i8(change));if !known{return {subject=p}}
+  if changed&&(s.loop_checkpoint==0x006EECB0||!loop_refresh_player(s,table,p,false)){return {ok=true,subject=p,boundary=0x006EECB0}}
+ }
  if loop_action_checkpoint(s,0x006FCB11){return {ok=true,subject=p,boundary=0x006FCB11}}
- return loop_action_correction(s,table,p)
+ return loop_action_correction(s,table,p,defender_score)
 }
 
 // 006FCB11..006FCC27. Carrier release, score delta and stored weather factor.
-loop_action_correction :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
+loop_action_correction :: proc(s:^Match_State,table:[]i32,p:int,defender_score:i16=0)->Loop_Off_Ball{
  a:=s.fixture.arena[:];pc:=s.model.precision
  if read_u32(a,0xF582)!=0{
   s.loop_action_previous_state=i32(i8(a[0x1A7]))
   put_u32(a,0x4786,0);a[0x8EAE]=255;put_u32(a,0xF582,0);a[0x1A7]=0;put_u16(a,p+0x29,0);put_u16(a,p+0x19C,0)
  }
- score:=i32(i16(s.loop_accept_values[7]))
+ score:=i32(i16(s.loop_accept_values[7]))-i32(defender_score)
  put_u16(a,0x8ED6,u16(score));a[0x8EB9]=u8(s.loop_action_args[0]);a[0x8EA6]=u8(s.loop_action_args[1])
  value:=n.sb_add(n.sb_mul(n.sb_int(i32(i8(a[0x8EA9]))),n.sb_f64(0x3FD3333333333333),pc),n.sb_int(1),pc)
  raw,ok:=n.action_risk_store(value);if !ok{return {subject=p}}
@@ -182,7 +188,7 @@ loop_action_special_gate :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Bal
   if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006FD5BF}}
   return loop_action_classify(s,table,p)
  }
- skip:=state>=0xF&&state<=0x12||action==6||action==7||action==0x5E||action==54||action==55
+ skip:=state>=0xF&&state<=0x12||action==6||action==7||action==0x5E||action==52||action==54||action==55||action==90
  if !skip{
   draw,ok:=r.bounded(&s.model.random,table,20,s.model.precision);if !ok{return {subject=p}}
   if i32(i8(u8(s.loop_accept_values[4])))>=30-draw&&i8(a[0x8EA9])<3&&role_query(a,0,p)!=1{
@@ -220,20 +226,8 @@ loop_action_rare :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if attacking_middle{code=0x2161}
  if flank{code=(side==0&&x<2)||(side==1&&x>6)?0x215D:0x215F}
  if live {
-  left:=(side==0&&x<2)||(side==1&&x>6)
-  right:=(side==0&&x>6)||(side==1&&x<2)
-  switch {
-  case (side==0&&y>7)||(side==1&&y<4):
-   if left{code=0x2160}else if right{code=0x2162}else if goal_box{code=0}else{code=0x2161}
-  case (side==0&&y<4)||(side==1&&y>7):
-   if left{code=0x215A}else if right{code=0x215C}else{code=0x215B}
-  case:
-   if left{code=0x215D}else if right{code=0x215F}
-  }
- }
- if central&&x>=3&&x<=5&&(y==5||y==6){
-  draw,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return {subject=p}}
-  if draw!=0{code=0x215E}
+  actual,valid:=loop_position_message_code(s,table,side,x,y);if !valid{return {subject=p}}
+  code=actual
  }
  if code!=0 {
   s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,transmute(u32)i32(i8(s.loop_action_flags)),1}
@@ -244,10 +238,35 @@ loop_action_rare :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  return loop_action_classify(s,table,p)
 }
 
+// Shared by 006F0ED5 and 006FCF2C after the rare-message roll.
+loop_position_message_code :: proc(s:^Match_State,table:[]i32,side:u8,x,y:i8)->(u32,bool) {
+ left:=(side==0&&x<2)||(side==1&&x>6)
+ right:=(side==0&&x>6)||(side==1&&x<2)
+ switch {
+ case (side==0&&y>7)||(side==1&&y<4):
+  if left{return 0x2160,true}
+  if right{return 0x2162,true}
+  if g.position_box_target(u8(side==0),x,y){return 0,true}
+  return 0x2161,true
+ case (side==0&&y<4)||(side==1&&y>7):
+  if left{return 0x215A,true}
+  if right{return 0x215C,true}
+  return 0x215B,true
+ case:
+  if left{return 0x215D,true}
+  if right{return 0x215F,true}
+  if x>=3&&x<=5&&(y==5||y==6){
+   draw,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return 0,false}
+   if draw!=0{return 0x215E,true}
+  }
+ }
+ return 0,true
+}
+
 // Normal command flags, 006FD2A6..006FD647, from actual coordinates/roles.
 loop_action_classify :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];args:=s.loop_action_args;action:=u8(args[2]);side:=a[p+0x27]
- if action==7||action==8&&read_u32(a,0xFF324)>=110{
+ if action==7||(action==8||action==94)&&read_u32(a,0xFF324)>=110{
   sx,tx:=i8(args[0]),i8(args[5]);flags:=u8(0)
   if (side==0&&sx<3)||(side==1&&sx>5){flags=1}else if(side==1&&sx<3)||(side==0&&sx>5){flags=2}
   delta:=i8(abs(int(sx)-4)-abs(int(sx)-int(tx)))
@@ -283,6 +302,16 @@ loop_action_classify :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
 // Reached command0x3C message dispatch with the actual seven stack arguments.
 loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];args:=s.loop_action_args
+ if args[2]==52&&read_u32(a,0xFF324)>=110 {
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x1F80,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
+ if args[2]==90 {
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={0x1F7E,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
  if args[2]==55{
   s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
   code:=g.position_wide(i8(args[5]))?u32(0x21BC):u32(0x1F7D)
@@ -312,6 +341,15 @@ loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   s.loop_action_message={0x1F71,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
   return loop_commentary(s,table,p)
  }
+ if args[2]==93&&read_u32(a,0xFF324)>=110{
+  code:=u32(0x1F72)
+  masks:=[7]u8{0x10,0x20,0x40,2,4,1,8}
+  offsets:=[7]u32{4,5,6,1,2,0,3}
+  for mask,j in masks{if s.loop_action_flags&mask!=0{code=0x20AE+offsets[j];break}}
+  s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  return loop_commentary(s,table,p)
+ }
  if args[2]==9{
   ty:=i8(args[6]);side:=a[p+0x27]
   if (ty>=12&&side==1)||(ty<0&&side==0){return {ok=true,subject=p,boundary=0x006FD686}}
@@ -320,7 +358,7 @@ loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
   return loop_commentary(s,table,p)
  }
- if args[2]==7||args[2]==8&&read_u32(a,0xFF324)>=110{
+ if args[2]==7||(args[2]==8||args[2]==94)&&read_u32(a,0xFF324)>=110{
   flags:=s.loop_action_flags
   code:=args[2]==7?u32(0x21E4):u32(0x1F73)
   if flags&3!=0 {

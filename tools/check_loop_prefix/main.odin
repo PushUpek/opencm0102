@@ -4,21 +4,28 @@ import "core:fmt"
 import "core:encoding/json"
 import "core:math/bits"
 import "core:os"
+import g "../../src/sim/geometry"
 import m "../../src/sim/match"
 import r "../../src/sim/random"
 import rec "../../src/sim/records"
 
 u32le :: proc(b: []u8) -> u32 {return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])<<24}
 live_root_returns := -1
+live_queue_samples, live_queue_matches: int
+live_physical_diagnostics: bool
+live_physical_samples: int
 fail :: proc(k: int, what: string) {
     if live_root_returns>=0{fmt.eprintf("live_root_returns_matched=%d\n",live_root_returns)}
+    if live_queue_samples>0{fmt.printf("live-queue samples %d %d\n",live_queue_samples,live_queue_matches)}
+    if live_physical_diagnostics{fmt.printf("live-physical samples %d\n",live_physical_samples)}
     fmt.eprintf("loop-prefix case=%d %s\n",k,what)
     os.exit(3)
 }
 
 Observed :: struct {state: r.State, bound: i32, precision: r.Precision}
-observed: [262144]Observed
+observed: []Observed
 observed_count: int
+expected_rng_trace: []u8
 observe :: proc "contextless" (state: r.State, bound: i32, precision: r.Precision) {
 	if observed_count < len(observed) {observed[observed_count] = {state, bound, precision}}
 	observed_count += 1
@@ -34,9 +41,8 @@ observe_action :: proc(returned: bool, actor, carrier: u32, args: [7]u32, result
 }
 
 show_rng_divergence :: proc(){
- if len(os.args)<4{return}
- trace,error:=os.read_entire_file(os.args[3],context.allocator);if error!=nil{return};defer delete(trace)
- if len(trace)<4{return};count:=int(u32le(trace));if len(trace)!=4+count*20{return}
+ trace:=expected_rng_trace
+ if len(trace)<4{return};count:=int(u32le(trace))
  for j in 0..<min(observed_count,count,len(observed)){row:=trace[4+j*20:];v:=observed[j];expected:=r.State{crt=u32le(row),index=int(u32le(row[4:])),bias=u32le(row[8:])}
   if v.state!=expected||v.bound!=i32(u32le(row[12:]))||u32(v.precision)!=u32le(row[16:]){fmt.eprintln("first ordered RNG divergence",j,"port",v,"original",expected,"bound",i32(u32le(row[12:])));return}
  };fmt.eprintln("RNG shared prefix",min(observed_count,count,len(observed)),"port count",observed_count,"original count",count)
@@ -174,12 +180,57 @@ series_sample_matches :: proc(s: ^m.Match_State, expected: []u8) -> bool {
             return false
         }
     }
+    if live_physical_diagnostics {
+        offset:=24+g.COMMENTARY_RING_BYTES
+        for j in 0..<40 {
+            value:=a[m.PLAYERS+j*m.STRIDE+0x10A]
+            if value!=expected[offset+j]{fmt.eprintln("series physical player10a",j,"port",value,"live",expected[offset+j]);return false}
+        }
+        offset+=40
+        for cell in 0..<108 {for side in 0..<2 {
+            value:=a[0x215E+cell*0x5A+0x58+side]
+            if value!=expected[offset+cell*2+side]{fmt.eprintln("series physical cellcount",cell,side,"port",value,"live",expected[offset+cell*2+side]);return false}
+        }}
+        live_physical_samples+=1
+    }
     return true
 }
 
+// Report the physical display ring independently of the engine sample.
+observe_series_queue :: proc(s: ^m.Match_State, expected: []u8, root: int, returned: bool) {
+    a := s.fixture.arena[:]
+    pointer := m.read_u32(a,0x8F7A)
+    offset := int(pointer-m.FIXTURE_BASE)
+    if pointer<m.FIXTURE_BASE || offset+g.COMMENTARY_RING_BYTES>len(a) {
+        if live_queue_samples==live_queue_matches {fmt.printf("live-queue missing %d %d\n",root,int(returned))}
+        live_queue_samples += 1
+        return
+    }
+    for byte, j in expected {
+        if byte!=a[offset+j] {
+            if live_queue_samples==live_queue_matches {
+                fmt.printf("live-queue difference %d %d %d %d %d\n",root,int(returned),j,a[offset+j],byte)
+            }
+            live_queue_samples += 1
+            return
+        }
+    }
+    live_queue_matches += 1
+    live_queue_samples += 1
+}
+
 main :: proc() {
-	if len(os.args) < 3 || len(os.args) > 8 {os.exit(1)}
-	if len(os.args) >= 4 {r.bounded_entry_observer = observe}
+	if len(os.args) < 3 || len(os.args) > 10 {os.exit(1)}
+	if len(os.args) >= 4 {
+		trace, trace_error := os.read_entire_file(os.args[3], context.allocator)
+		if trace_error != nil || len(trace) < 4 || len(trace) != 4+int(u32le(trace))*20 {os.exit(2)}
+		expected_rng_trace = trace
+		// Caller display temporarily records draws beyond the last root draw.
+		observed = make([]Observed, int(u32le(trace))+4096)
+		r.bounded_entry_observer = observe
+	}
+	defer delete(expected_rng_trace)
+	defer delete(observed)
 	defer {r.bounded_entry_observer = nil}
 	b, err := os.read_entire_file(os.args[1], context.allocator)
 	if err != nil || len(b) < 12 || u32le(b[8:]) != m.ARENA_LEN {os.exit(2)}
@@ -189,17 +240,32 @@ main :: proc() {
 	arena_count:=prefix_only?1:2
 	count := int(u32le(b[4:]));if count < 1 || count > 100000 || len(b) != 12+count*(36+arena_count*m.ARENA_LEN) {os.exit(2)}
     series: []u8
+    sample_size := 24
+    series_full := false
     defer delete(series)
     if len(os.args) >= 7 {
         series, err = os.read_entire_file(os.args[6], context.allocator)
-        if err != nil || count != 1 || len(series) < 8 || u32le(series) != 0x31533247 {os.exit(2)}
+        if err != nil || count != 1 || len(series) < 8 {os.exit(2)}
+        switch u32le(series) {
+        case 0x31533247:
+        case 0x32533247: sample_size += g.COMMENTARY_RING_BYTES
+        case 0x33533247:
+            // Full-match series carry the real root count in the header.
+            sample_size += g.COMMENTARY_RING_BYTES
+            series_full = true
+        case 0x34533247:
+            sample_size += g.COMMENTARY_RING_BYTES+40+216
+            series_full = true
+            live_physical_diagnostics = true
+        case: os.exit(2)
+        }
     }
     if prefix_only&&len(series)==0{os.exit(2)}
     registry:^rec.Event_Registry
     registry_bytes,registry_end:[]u8
     defer delete(registry_bytes)
     defer {if registry!=nil{_ = rec.delete_event_registry(&registry)}}
-    if len(os.args)==8 {
+    if len(os.args)>=8 && os.args[7]!="" {
         registry_bytes,err=os.read_entire_file(os.args[7],context.allocator)
         if err!=nil||len(registry_bytes)<8||u32le(registry_bytes)!=0x31474552{os.exit(2)}
         split:=8+int(u32le(registry_bytes[4:]))
@@ -209,6 +275,12 @@ main :: proc() {
         if (!prefix_only&&!registry_shape(registry_end))||!restore_registry(start,&registry)||!registry_matches(start,registry){os.exit(2)}
         fmt.printf("live_event_registry_loaded=%d\n",u32le(start[8:]))
     }
+    display: Live_Display
+    defer close_display(&display)
+    if len(os.args)>=9 && os.args[8]!="" && (len(series)==0 || !load_display(os.args[8],&display)){os.exit(2)}
+    refresh:m.Loop_Refresh_Context
+    defer m.loop_refresh_context_close(&refresh)
+    if len(os.args)==10 && (count!=1 || !load_refresh(os.args[9],&refresh)){os.exit(2)}
 	tb, te := os.read_entire_file(os.args[2], context.allocator)
 	if te != nil || len(tb) != 204000 {os.exit(2)}
 	defer delete(tb)
@@ -229,6 +301,10 @@ main :: proc() {
             delete(raw);s.loop_choice_known=true
         }
 		copy(s.fixture.arena[:], b[pos:pos+m.ARENA_LEN]);pos += m.ARENA_LEN
+        if len(os.args)==10 {
+            if !m.loop_refresh_context_init(s,&refresh){fmt.eprintln("refresh context does not bind to this arena");os.exit(2)}
+            s.loop_refresh_context=&refresh
+        }
 		if u32le(row[32:]) == 0x007103E0 || u32le(row[32:]) == 0x006BC030 || m.read_u32(s.fixture.arena[:],0xFF000) == 0x314B4E4C {
 			s.registry_known = true
 			if m.read_u32(s.fixture.arena[:],0xFF000) == 0x314B4E4C {
@@ -258,27 +334,54 @@ main :: proc() {
 		s.loop_checkpoint_selection_phase4=u32le(row[4:])&0x08000000!=0
 		s.loop_checkpoint_mid_phase=u32le(row[4:])&0x04000000!=0
         s.loop_checkpoint_restart_team1=u32le(row[4:])&0x02000000!=0
-		budget:=1+int((u32le(row[4:])>>16)&255);if budget>(len(series)>0?165:55){os.exit(2)}
-        if len(series)>0 && (u32le(row[32:])!=0 || u32le(series[4:])!=u32(budget) || len(series)!=8+48*budget){os.exit(2)}
+		budget:=1+int((u32le(row[4:])>>16)&255)
+        if series_full {
+            budget=int(u32le(series[4:]))
+            if budget<1 || budget>1200 {os.exit(2)}
+        } else if budget>(len(series)>0?165:55) {os.exit(2)}
+        if len(series)>0 && (u32le(row[32:])!=0 || (!series_full && u32le(series[4:])!=u32(budget)) || len(series)!=8+2*sample_size*budget){os.exit(2)}
         if len(series)>0{s.loop_action_observer=observe_action;live_root_returns=0}
         if len(registry_bytes)>0{s.loop_event_registry=&registry}
         got:m.Match_Loop_Result
+        terminal_last := false
         for attempt in 0..<budget {
-            sample_at := 8+48*attempt
+            sample_at := 8+2*sample_size*attempt
             if len(series)>0 && !series_sample_matches(s,series[sample_at:]){show_rng_divergence();fail(attempt,"live root entry")}
+            if sample_size>24 {observe_series_queue(s,series[sample_at+24:sample_at+24+g.COMMENTARY_RING_BYTES],attempt,false)}
             checkpoint:=u32le(row[32:])
             if ((checkpoint==0x00712EFE && m.read_u32(s.fixture.arena[:],0xFF324)>=100)||checkpoint==0x006F9D13||(checkpoint==0x006FD2A1&&m.read_u32(s.fixture.arena[:],0xFF324)>=107))&&attempt+1<budget{checkpoint=0}
             action_root=attempt
             got=m.match_loop_step(s,table[:],checkpoint)
             energy_calls+=got.energy_calls;advanced+=int(got.unit_advanced)
             if got.ok&&got.boundary==0{completed+=1}
-            if !got.ok||got.boundary!=0{if attempt+1!=budget{fmt.eprintln("early stop in continuous run",attempt,got,"observed",observed_count,"arrival",s.loop_arrival_values,"dispatch rank",s.loop_dispatch_rank,"phase",s.fixture.arena[0x8EA9],"action args",s.loop_action_args);show_rng_divergence();fail(k,"continuous invocation budget")};break}
-            if len(series)>0 {
-                if !series_sample_matches(s,series[sample_at+24:]){show_rng_divergence();fail(attempt,"live root return")}
+            terminal := series_full && attempt+1==budget && got.ok &&
+                (got.boundary==0x00896290 || got.boundary==0x006D26B0 || got.boundary==0x006D1CC0)
+            if !got.ok||(got.boundary!=0&&!terminal){if attempt+1!=budget{fmt.eprintln("early stop in continuous run",attempt,got,"observed",observed_count,"arrival",s.loop_arrival_values,"dispatch rank",s.loop_dispatch_rank,"phase",s.fixture.arena[0x8EA9],"action args",s.loop_action_args);show_rng_divergence();fail(k,"continuous invocation budget")};break}
+            if terminal {
+                fmt.printf("live-terminal-boundary %08X\n",got.boundary)
+                return_at := sample_at+sample_size
+                if !series_sample_matches(s,series[return_at:]){show_rng_divergence();fail(attempt,"live root return")}
+                if sample_size>24 {observe_series_queue(s,series[return_at+24:return_at+24+g.COMMENTARY_RING_BYTES],attempt,true)}
+                if got.return_code!=0 {fmt.printf("live-root-status %d %d\n",attempt,got.return_code)}
                 live_root_returns+=1
+                terminal_last = true
+                break
+            }
+            if len(series)>0 {
+                return_at := sample_at+sample_size
+                if !series_sample_matches(s,series[return_at:]){show_rng_divergence();fail(attempt,"live root return")}
+                if sample_size>24 {observe_series_queue(s,series[return_at+24:return_at+24+g.COMMENTARY_RING_BYTES],attempt,true)}
+                if got.return_code!=0 {fmt.printf("live-root-status %d %d\n",attempt,got.return_code)}
+                live_root_returns+=1
+                if attempt+1<budget && len(display.templates)>0 {
+                    if !display_between_roots(&display,s,table[:],attempt+1){show_rng_divergence();fail(attempt,"live caller display")}
+                }
             }
         }
-		if !got.ok || got.boundary != u32le(row[32:]) {fmt.eprintln(got,"observed",observed_count,"rank",s.loop_dispatch_rank,"state",s.fixture.arena[0x8ea9],"action args",s.loop_action_args);show_rng_divergence();fail(k, "boundary")}
+		if len(series) > 0 && !prefix_only && (got.boundary == 0x00896290 || got.boundary == 0x006D26B0) {
+			observe_regulation_projection(s.fixture.arena[:], b[pos:pos+m.ARENA_LEN])
+		}
+		if !got.ok || (got.boundary != u32le(row[32:]) && !terminal_last) {fmt.eprintln(got,"observed",observed_count,"rank",s.loop_dispatch_rank,"state",s.fixture.arena[0x8ea9],"action args",s.loop_action_args);show_rng_divergence();fail(k, "boundary")}
         if len(registry_end)>0&&!registry_matches(registry_end,registry){fail(k,"live event registry")}
 		if !prefix_only {
 		for v, j in s.fixture.arena {if v != b[pos+j] {
@@ -333,9 +436,7 @@ main :: proc() {
 	}
 	if len(os.args) >= 4 {
 		if observed_count>len(observed){fail(0,"RNG observation capacity")}
-		trace, trace_error := os.read_entire_file(os.args[3], context.allocator)
-		if trace_error != nil || len(trace) < 4 || len(trace) != 4+int(u32le(trace))*20 {os.exit(2)}
-		defer delete(trace)
+		trace := expected_rng_trace
 		for record, j in observed[:min(observed_count,int(u32le(trace)))] {
 			row := trace[4+j*20:]
 			expected := r.State{crt = u32le(row), index = int(u32le(row[4:])), bias = u32le(row[8:])}
@@ -346,6 +447,8 @@ main :: proc() {
 	}
 	if rng_mismatch {fail(0,"RNG")}
     if len(series)>0{fmt.printf("live_root_returns_matched=%d\n",live_root_returns)}
+    if live_queue_samples>0{fmt.printf("live-queue samples %d %d\n",live_queue_samples,live_queue_matches)}
+    if live_physical_diagnostics{fmt.printf("live-physical samples %d\n",live_physical_samples)}
 	// Unintegrated branches must stop before consuming the clock/RNG.
 	for k in 0..<4 {
 		s^ = {}
@@ -360,5 +463,26 @@ main :: proc() {
 		got := m.match_loop_step(s, table[:])
 		if got.ok != (k < 3) || got.boundary != expected || got.unit_advanced || got.energy_calls != 0 {fail(36+k, "early boundary")}
 	}
-	fmt.printf("cases=%d guards=4 energy_calls=%d advanced=%d completed_ticks=%d full_arena=true boundary_latch=true mismatches=0\n", count, energy_calls, advanced, completed)
+	fmt.printf("cases=%d guards=4 energy_calls=%d advanced=%d completed_ticks=%d full_arena=%v boundary_latch=true mismatches=0\n", count, energy_calls, advanced, completed, !prefix_only)
+}
+
+// Compare fields written by the regulation transition to the physical final
+// arena. The full comparison still requires the remainder of the last root.
+observe_regulation_projection :: proc(port, original: []u8) {
+	pointer := m.read_u32(port, 0x4792)
+	assert(pointer >= m.FIXTURE_BASE && pointer == m.read_u32(original, 0x4792))
+	meta := int(pointer - m.FIXTURE_BASE)
+	assert(meta + 0x44 < len(port))
+	fmt.printf("live-regulation period %v\n", m.read_u16(port, 0x8ED4) == m.read_u16(original, 0x8ED4))
+	fmt.printf("live-regulation score %v\n", port[meta+0x43] == original[meta+0x43] && port[meta+0x44] == original[meta+0x44])
+	fmt.printf("live-regulation best_player %v\n", m.read_u32(port, 0x477A) == m.read_u32(original, 0x477A))
+	fmt.printf("live-regulation reset_factors %v\n", m.read_u32(port, 0xF628) == m.read_u32(original, 0xF628) &&
+		m.read_u32(port, 0xF62C) == m.read_u32(original, 0xF62C) &&
+		m.read_u32(port, 0xF630) == m.read_u32(original, 0xF630))
+	reserves := 0
+	for player in 0..<40 {
+		at := m.PLAYERS + player*m.STRIDE + 0x51
+		if m.read_u32(port, at) == m.read_u32(original, at) {reserves += 1}
+	}
+	fmt.printf("live-regulation reserve_words %d\n", reserves)
 }

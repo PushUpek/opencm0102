@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-07T20:40:27.720218+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "input_sha256": "19a84a57cea8f38d18158f9f656bb0367e93a62a75cb631ae2f3b9006c4a3950",
+  "context_sha256": "fc6dead1db42bf0be9befba295294d26ebdfb0ca936cb61316faffb4bd701d46",
+  "sources_sha256": {
+    "src/sim/match/loop_refresh.odin": "37864941f09ce191e6125415f91a5789244d8a06b0c1f86ab801f8c202fd1795",
+    "src/legacy/match/refresh_bundle.odin": "5de6f86323080fdc5157ba66b4269360581e76c57f27838d26bf3ea51e35204f",
+    "tools/check_loop_refresh/main.odin": "c706f0285c1b28c5b78e940716f4154b94c8b23af398a96cb38020cf1a716f1f",
+    "tools/runtime_probe/check_loop_refresh.py": "86b2096b6718c015894b6e22f8ba7f582778e134a6d57f3b41a25aeaed9cd5fe",
+    "tools/runtime_probe/prepare_loop_refresh_context.py": "7814f88163fa947fd50dde68f14d2d2a1170df95f32296779e08bb9417e1475a",
+    "tools/penalty_oracle/live_refresh_fixture.h": "48b48ce0d40f4c2c5dd0903e475dd4c80166c84e98dda7d1184f224e47d53fda",
+    "tools/penalty_oracle/refresh_caller.c": "90b5eaedce9159988804c372b25f941b0b75af6869a98300bf84d6563d3f0484"
+  },
+  "results": [
+    {
+      "variant": "held-entry",
+      "calls": 132,
+      "byte_comparisons": 60720,
+      "mismatches": 0,
+      "first_mismatches": [],
+      "native_repeat_identical": true,
+      "mutation_detected": true,
+      "pack_sha256": "47332173a1c0f2c23996d0eae722533adfce3302c913e4fcbed07ac05c5fdb62",
+      "odin_sha256": "a34f314436e68d8f6ebb983f148a346feee29c04443eb26cf2557c2ba2227e64",
+      "native_sha256": "d822abbfa0517279fac6faafa4dc111b11454450e5023902f9a62673560e8f58"
+    },
+    {
+      "variant": "changed-state",
+      "calls": 132,
+      "byte_comparisons": 60720,
+      "mismatches": 0,
+      "first_mismatches": [],
+      "native_repeat_identical": true,
+      "mutation_detected": true,
+      "pack_sha256": "b99012cd6c44692da164203b770b5ec06e0b3aa82184b2ae67531e0ac8c4e60c",
+      "odin_sha256": "ecd35c3b5a37a3beac5bcde533dd51d4e27dc1949c7a6daa0fd1e2d81e5c72ce",
+      "native_sha256": "9a126d57caf7644e3e1dfd14b5cd369bcd6985f7d06678ec17dd6cd2a2e1c123"
+    }
+  ],
+  "stale_identity_rejected": true,
+  "wrong_entry_rejected": true,
+  "outside_arena_writes": 0,
+  "scope": "Private native replay of mutable-arena refresh. Changed-state is synthetic; this does not establish a complete live G2 match."
+}

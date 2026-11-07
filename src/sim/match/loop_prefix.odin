@@ -11,6 +11,7 @@ import r "../random"
 Match_Loop_Result :: struct {
 	ok: bool,
 	boundary: u32,
+	return_code: u8,
 	blocked_before: bool,
 	unit_advanced: bool,
 	energy_calls, condition_calls: int,
@@ -71,59 +72,139 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 		}
 		s.loop_started = true
 	}
-	if a[0x8EB4] == 1 {return loop_stop(s, out, 0x006D1210, "pending loop event is not integrated")}
-	if a[0x8EB3] >= 1 && a[0x8EB3] <= 6 {return loop_stop(s, out, 0x006BE710, "period series branch is not integrated")}
-	if a[0x1CA] == 0 && a[0x8EB2] == 8 && a[0x1A8] == 0 {
-		return loop_stop(s, out, 0x006D6F70, "kickoff commentary must execute before the clock")
-	}
-	if a[0x8EB2] != 0 && a[0x8EB4] == 0 && a[0x1A8] == 0 {
-        if checkpoint==0x006B9BEC{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
-        event:=loop_pre_event(s,table);if !event.ok||event.boundary!=0{return loop_stop(s,out,event.boundary,"pre-clock event effects are not integrated",event.ok)}
-	}
-	if a[0x8EB4] == 2 {a[0x8EB4] = 0}
-	if a[0x475A] != 0 && read_u32(a, 0x4761) != 0 {
-		return loop_stop(s, out, 0x006B9CCF, "active phase branch before the clock is not integrated")
-	}
-	if a[0x1A8] == 0 && a[0x8EB2] != 0 {
-        if checkpoint==0x006C54A0{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
-        restart:=loop_restart_prefix(s,table)
-        if !restart.ok||restart.boundary!=0{return loop_stop(s,out,restart.boundary,"restart tactical preparation is not integrated",restart.ok)}
-    }
-	// Pre-clock event and restart helpers can advance the arena clock.
-	s.clock = i16(read_u16(a, 0x8ED0))
-	c := clock_from_state(s)
-	cr := clock_tick(&c)
-	put_u16(a, 0x8ED2, u16(c.sub))
-	if cr.kind == .ScheduledEnd {return loop_stop(s, out, 0x006B9E91, "scheduled-end effects are not integrated")}
-	if cr.kind == .Flagged {
-		// Literal 990 path draws no RNG; it aggregates and computes percentages.
-		if !period_reset(a, 990, nil) {return loop_stop(s, out, 0x006CE460, "invalid clock-triggered period reset", false)}
-		c.unit += 1;c.sub = 0
-		put_u16(a, 0x8ED2, 0)
-		cr.kind = .Period
-	}
-	if cr.kind == .Period {
-		put_u16(a, 0x8ED0, u16(c.unit))
-		s.clock = c.unit
-		out.unit_advanced = true
-		if period_meta_ptr(a) < 0 {return loop_stop(s, out, 0x006BD930, "unreadable period metadata", false)}
-		p := period_from_state(s)
-		pr := period_transition(&p)
-		if pr.kind != .None || pr.code != 0 {
-			return loop_stop(s, out, 0x006BD930, "period helper has effects or exits requiring loop integration")
+	for {
+		if a[0x8EB4] == 1 {return loop_stop(s, out, 0x006D1210, "pending loop event is not integrated")}
+		if a[0x8EB3] >= 1 && a[0x8EB3] <= 6 {return loop_stop(s, out, 0x006BE710, "period series branch is not integrated")}
+		if a[0x1CA] == 0 && a[0x8EB2] == 8 && a[0x1A8] == 0 {
+			if read_u32(a,0xFF324)<110 || checkpoint==0x006D6F70 {
+				return loop_stop(s, out, 0x006D6F70, "kickoff commentary must execute before the clock")
+			}
+			code := i16(read_u16(a,0x8ED0))>1 ? u32(0x1F74) : u32(0x212F)
+			message := loop_commentary_apply(s,table,0,{code,FIXTURE_BASE,255,u32(a[0x8EAE]),255,255,0,1})
+			if !message.ok || message.boundary!=0 {
+				boundary := message.boundary!=0 ? message.boundary : u32(0x006D6F70)
+				return loop_stop(s,out,boundary,"kickoff commentary is incomplete",message.ok)
+			}
+			// 006BA743 loops back with the current budget intact.
+			a[0x1CA]=1
 		}
-		for j in 0..<40 {
-			at := PLAYERS+j*STRIDE
-			if i8(a[at+0x19]) < 0 {continue}
-			_, valid := energy_update(a, at, &s.model.random, table, s.model.precision)
-			if !valid {return loop_stop(s, out, 0x006F55C0, "energy input outside the represented domain", false)}
-			out.energy_calls += 1
+		if a[0x8EB2] != 0 && a[0x8EB4] == 0 && a[0x1A8] == 0 {
+	        if checkpoint==0x006B9BEC{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+	        event:=loop_pre_event(s,table);if !event.ok||event.boundary!=0{return loop_stop(s,out,event.boundary,"pre-clock event effects are not integrated",event.ok)}
 		}
-	}
-	if a[0x8EB2] == 0 {
-		adjust := ball_adjust(a, nil, &s.model.random, table, s.model.precision, false)
-		if !adjust.ok {return loop_stop(s, out, 0x006BBE40, "invalid ball-adjust input", false)}
-		if adjust.boundary != 0 {return loop_stop(s, out, adjust.boundary, "out-of-pitch follow effects are not integrated")}
+		if a[0x8EB4] == 2 {a[0x8EB4] = 0}
+		if pending := read_u32(a, 0x4761); a[0x475A] != 0 && pending != 0 {
+			if a[0x8EB2] != 0 || read_u32(a, 0xFF324) < 110 || checkpoint == 0x006B9CCF {
+				return loop_stop(s, out, 0x006B9CCF, "active restart phase before the clock is incomplete")
+			}
+			// 006B9D54: ordinary play processes a pending phase on a zero draw.
+			draw, ok := r.bounded(&s.model.random, table, 7, s.model.precision)
+			if !ok {return loop_stop(s, out, 0x006B9D56, "invalid pending phase RNG", false)}
+			if draw == 0 {
+				player, valid := loop_record(a, pending, STRIDE)
+				if !valid {return loop_stop(s, out, 0x006B9CCF, "unreadable pending phase player", false)}
+				message := loop_commentary_apply(s, table, 0, {0x20EF, FIXTURE_BASE, 255, u32(player[0x27]==0), 255, 255, 0, 1})
+				if !message.ok || message.boundary != 0 {
+					return loop_stop(s, out, message.boundary, "pending phase commentary is incomplete", message.ok)
+				}
+				if a[0x475A] != 8 || checkpoint == 0x006BAC40 {
+					return loop_stop(s, out, 0x006BAC40, "pending phase application is incomplete")
+				}
+				side := player[0x27]
+				if side > 1 {return loop_stop(s, out, 0x006BAD36, "invalid pending phase side", false)}
+				message = loop_commentary_apply(s, table, 0, {0x20EE, FIXTURE_BASE, u32(player[0x2E]), u32(side), 255, 255, 0, 1})
+				if !message.ok || message.boundary != 0 {
+					return loop_stop(s, out, message.boundary, "free-kick phase commentary is incomplete", message.ok)
+				}
+				a[0xF5CA+int(side)*0x36] += 1
+				player[0x13] += 1
+				a[0x8EA7], a[0x8EA8] = a[0x475B], a[0x475C]
+				a[0x8EB2], a[0x8EAE] = 7, u8(side == 0)
+				put_u32(a, 0xF582, 0)
+				clear_commentary_slot(a)
+				// 006BA743 reenters before the clock while this root has budget left.
+				continue
+			}
+		}
+		if a[0x1A8] == 0 && a[0x8EB2] != 0 {
+	        if checkpoint==0x006C54A0{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
+	        restart:=loop_restart_prefix(s,table)
+	        if !restart.ok||restart.boundary!=0{return loop_stop(s,out,restart.boundary,"restart tactical preparation is not integrated",restart.ok)}
+	    }
+		// Pre-clock event and restart helpers can advance the arena clock.
+		s.clock = i16(read_u16(a, 0x8ED0))
+		c := clock_from_state(s)
+		cr := clock_tick(&c)
+		put_u16(a, 0x8ED2, u16(c.sub))
+		if cr.kind == .ScheduledEnd {return loop_stop(s, out, 0x006B9E91, "scheduled-end effects are not integrated")}
+		if cr.kind == .Flagged {
+			// Literal 990 path draws no RNG; it aggregates and computes percentages.
+			if !period_reset(a, 990, nil) {return loop_stop(s, out, 0x006CE460, "invalid clock-triggered period reset", false)}
+			c.unit += 1;c.sub = 0
+			put_u16(a, 0x8ED2, 0)
+			cr.kind = .Period
+		}
+		if cr.kind == .Period {
+			put_u16(a, 0x8ED0, u16(c.unit))
+			s.clock = c.unit
+			out.unit_advanced = true
+			if period_meta_ptr(a) < 0 {return loop_stop(s, out, 0x006BD930, "unreadable period metadata", false)}
+			p := period_from_state(s)
+			pr := period_transition(&p)
+			if pr.kind == .HalfTime && read_u32(a,0xFF324)>=110 && checkpoint!=0x006BD930 {
+				half := loop_half_time(s,table,pr)
+				if !half.ok || half.boundary!=0 {
+					boundary := half.boundary!=0 ? half.boundary : u32(0x006BD930)
+					return loop_stop(s,out,boundary,"half-time effects are incomplete",half.ok)
+				}
+				out.ok = true
+				out.return_code = 4
+				s.clock = pr.clock
+				out.clock_after = s.clock
+				return out
+			}
+			if pr.kind == .FullTime && p.period == 990 && pr.effects.marker == 0 &&
+				read_u32(a, 0xFF350) == 0x31524550 && checkpoint != 0x006BD930 {
+				out.return_code = 2
+				full := loop_full_time(s, table, pr)
+				return loop_stop(s, out, full.boundary, "full-time continuation", full.ok)
+			}
+			if pr.kind != .None || pr.code != 0 {
+				return loop_stop(s, out, 0x006BD930, "period helper has effects or exits requiring loop integration")
+			}
+			for j in 0..<40 {
+				at := PLAYERS+j*STRIDE
+				if i8(a[at+0x19]) < 0 {continue}
+				_, valid := energy_update(a, at, &s.model.random, table, s.model.precision)
+				if !valid {return loop_stop(s, out, 0x006F55C0, "energy input outside the represented domain", false)}
+				out.energy_calls += 1
+			}
+		}
+		if a[0x8EB2] == 0 {
+			adjust := ball_adjust(a, nil, &s.model.random, table, s.model.precision, false)
+			if !adjust.ok {return loop_stop(s, out, 0x006BBE40, "invalid ball-adjust input", false)}
+			if adjust.boundary != 0 {
+				if read_u32(a, 0xFF324) < 110 || checkpoint == adjust.boundary || (adjust.x >= 0 && adjust.x < 9) {
+					return loop_stop(s, out, adjust.boundary, "out-of-pitch follow effects are not integrated")
+				}
+				follow := loop_follow_ball(s, table, 0, i8(a[0x8EAB]))
+				if !follow.ok || follow.boundary != 0 {
+					return loop_stop(s, out, follow.boundary, "ball-adjust follow effects are incomplete", follow.ok)
+				}
+			// 006B9F5F adds time. 006BA743 reenters only while the root has budget left.
+				timing := loop_post_time(s, table, 0, false)
+				if !timing.ok || timing.boundary != 0 {
+					return loop_stop(s, out, timing.boundary, "ball-adjust time effects are incomplete", timing.ok)
+				}
+			if out.unit_advanced {
+				out.ok = true
+				out.clock_after = i16(read_u16(a, 0x8ED0))
+				return out
+			}
+				continue
+			}
+		}
+		break
 	}
 	if read_u32(a, 0xF5AA) != read_u32(a, 0xF582) && read_u32(a, 0xF582) != 0 {
 		put_u32(a, 0xF5AA, 0)
@@ -222,7 +303,7 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
             if checkpoint==0x006BA431{return loop_stop(s,out,checkpoint,"requested diagnostic checkpoint")}
             a[0x1C5]-=1
             if a[0x1C5]==0&&a[0x8EA9]==4&&read_u32(a,0x477E)==0{
-                arrival:=loop_unclaimed(s,p)
+                arrival:=loop_unclaimed(s,table,p)
                 if !arrival.ok||arrival.boundary!=0{return loop_stop(s,out,arrival.boundary,"unclaimed ball arrival continuation is not integrated",arrival.ok)}
             }
         }

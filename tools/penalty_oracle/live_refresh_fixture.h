@@ -66,6 +66,10 @@ static void live_replay(unsigned char *image,const char *input,const char *outpu
   live_write(out,roll_bounds,14*4);live_write(out,roll_values,14*4);
   uint32_t state[3],pointer;memcpy(state,image+0x6d6c30,4);memcpy(&pointer,image+0x9e1f60,4);
   state[1]=(pointer-(uint32_t)(image+0x6a2454))/4;memcpy(state+2,image+0x9e1f5c,4);live_write(out,state,12);
+#ifdef CM_LOOP_REFRESH_REPLAY
+  live_write(out,object,0x1be);
+  live_write(out,(void *)(live_match+0xaf),2);
+#endif
  }
  if(fclose(out))die("live output close");
  fprintf(stderr,"completed live caller 132\n");

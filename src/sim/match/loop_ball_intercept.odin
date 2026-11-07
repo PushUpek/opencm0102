@@ -35,7 +35,7 @@ loop_ball_intercept :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if a[0x8EAB]==side {
   draw,valid:=r.bounded(&s.model.random,table,i32(threshold)+100,pc);if !valid{return {subject=p}}
   if draw!=0{return {ok=true,subject=p}}
-  if read_u32(a,0xFF324)>=110&&mode==0 {
+  if read_u32(a,0xFF324)>=110&&(mode==0||s.loop_checkpoint==0) {
    s.loop_action_message={0x1F5E,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
    return loop_intercept_deflect(s,table,p)
   }

@@ -54,7 +54,7 @@ period_reset_stats :: proc(arena: []u8) -> bool {
 	return true
 }
 
-period_reset :: proc(arena: []u8, param: i16, rng: proc "contextless" (int) -> int) -> bool {
+period_reset :: proc(arena: []u8, param: i16, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil) -> bool {
 	if len(arena) < PERIOD_RESET_MIN_LEN {return false}
 	period := i16(read_u16(arena, 0x8ED4))
 	class: u8
@@ -64,17 +64,18 @@ period_reset :: proc(arena: []u8, param: i16, rng: proc "contextless" (int) -> i
 		class = u8((period == 990 ? 0 : 1) + 1)
 	}
 	if param == 0 || param == 1 {
-		first := i8(i32(u8(rng(7)))+3)
+		if rng == nil && source == nil {return false}
+		first := i8(i32(u8(match_roll(rng, source, 7)))+3)
 		put_f32(arena, 0xF628, f32(first))
-		second := i8(i32(u8(rng(7)))+3)
+		second := i8(i32(u8(match_roll(rng, source, 7)))+3)
 		put_f32(arena, 0xF62C, f32(second))
-		draw := rng(5)
+		draw := match_roll(rng, source, 5)
 		sum := u32(u8(draw))+u32(arena[0xF5BD])+u32(arena[0xF5F3])
 		value: i8
 		if sum < 10 {
 			value = 10
 		} else {
-			extra := rng(5)
+			extra := match_roll(rng, source, 5)
 			total := i32(u8(extra))+i32(arena[0xF5BD])+i32(arena[0xF5F3])
 			value = transmute(i8)u8(total)
 		}

@@ -1,0 +1,81 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-05T20:22:03.130106+00:00",
+  "profile": "core",
+  "only": [
+    "loop_choice_live_20261027_choice_step"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "e061c8e0ae96d1f44e4be7a832befbea976d2aa3d5b87ada874b2890325d9a12",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-10:84bc3fc21",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_choice_live_20261027_choice_step",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-choice-live-20261027-choice-step.corpus.bin",
+      "args": [
+        "build/loop-choice-live-20261027-choice-step.table.bin",
+        "build/loop-choice-live-20261027-choice-step.rng.bin",
+        "build/loop-choice-live-20261027-choice-step.dispatch.bin",
+        "build/loop-choice-live-20261027-choice-step.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-choice-live-20261027-choice-step-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:none",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_choice_live_20261027_choice_step",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 0.597
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=448 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.411,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_choice_live_20261027_choice_step",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-choice-live-20261027-choice-step.corpus.bin",
+        "build/loop-choice-live-20261027-choice-step.table.bin",
+        "build/loop-choice-live-20261027-choice-step.rng.bin",
+        "build/loop-choice-live-20261027-choice-step.dispatch.bin",
+        "build/loop-choice-live-20261027-choice-step.choice.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "f4632ec5968e5171b36a1edd4491ecdacc4d6650184f93b30d1f289625f32143",
+      "inputs_sha256": {
+        "build/loop-choice-live-20261027-choice-step.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/loop-choice-live-20261027-choice-step.rng.bin": "61ef8a8ae4e15fa212893c976261a9e295d9c69f2d156b32336b54bf6583e76a",
+        "build/loop-choice-live-20261027-choice-step.dispatch.bin": "dd95a231b5c0d5857c06354cc79f56e5dcc5fb8e0d206ade4d35879e57097efd",
+        "build/loop-choice-live-20261027-choice-step.choice.json": "ffabe7fc764e3b1022964b335b301704b136fa3045572b11013cbaa53450807a"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/main.odin": "3723dfd886dc2e34389412302fa1857013649d432ee4aaf1f957be28996b8bc1",
+        "tools/check_loop_prefix/registry.odin": "4dfda8984d8620ad49b4fc88c043ab8b8a650480674496179ec5bb3b137fb7b3"
+      }
+    }
+  ]
+}

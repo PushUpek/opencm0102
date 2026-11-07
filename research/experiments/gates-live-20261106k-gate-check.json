@@ -1,0 +1,444 @@
+{
+  "label": "gates-live-20261106k",
+  "live_roots": 24,
+  "ordinary_returns": 23,
+  "live_rng": 18283,
+  "outside_rng": 0,
+  "live_clock": [
+    991,
+    1015
+  ],
+  "periods": [
+    0,
+    990
+  ],
+  "return_statuses": {
+    "1": 23,
+    "2": 1
+  },
+  "action11_entries": 8,
+  "action11_returns": 8,
+  "action11_linked": 7,
+  "restored_breakpoints": {
+    "7051456": "81",
+    "7034683": "3c",
+    "9490368": "51",
+    "7318848": "81",
+    "7175569": "83",
+    "7175948": "83"
+  },
+  "action11_with_return_and_next": [
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 3,
+        "serial": 1,
+        "actor": 32059610,
+        "carrier": 32059610,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32057380,
+        "from": [
+          4,
+          9
+        ],
+        "to": [
+          5,
+          10
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 3,
+        "serial": 1,
+        "actor": 32059610,
+        "result": 0,
+        "carrier": 0,
+        "ball": [
+          4,
+          8
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 4,
+        "serial": 2,
+        "actor": 32063624,
+        "carrier": 32063624,
+        "caller": 7316108,
+        "command": 31,
+        "target": 32064516,
+        "from": [
+          4,
+          8
+        ],
+        "to": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 11,
+        "serial": 7,
+        "actor": 32059164,
+        "carrier": 32059164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32058718,
+        "from": [
+          3,
+          4
+        ],
+        "to": [
+          1,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 11,
+        "serial": 7,
+        "actor": 32059164,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          1,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 11,
+        "serial": 8,
+        "actor": 32058718,
+        "carrier": 32058718,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32059164,
+        "from": [
+          1,
+          4
+        ],
+        "to": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 11,
+        "serial": 8,
+        "actor": 32058718,
+        "carrier": 32058718,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32059164,
+        "from": [
+          1,
+          4
+        ],
+        "to": [
+          3,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 11,
+        "serial": 8,
+        "actor": 32058718,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 12,
+        "serial": 9,
+        "actor": 32059164,
+        "carrier": 32059164,
+        "caller": 7316108,
+        "command": 31,
+        "target": 32058272,
+        "from": [
+          3,
+          4
+        ],
+        "to": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 16,
+        "serial": 13,
+        "actor": 32064070,
+        "carrier": 32064070,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32064516,
+        "from": [
+          4,
+          3
+        ],
+        "to": [
+          3,
+          2
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 16,
+        "serial": 13,
+        "actor": 32064070,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          2
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 18,
+        "serial": 14,
+        "actor": 32052920,
+        "carrier": 32052920,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32059164,
+        "from": [
+          3,
+          1
+        ],
+        "to": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 18,
+        "serial": 14,
+        "actor": 32052920,
+        "carrier": 32052920,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32059164,
+        "from": [
+          3,
+          1
+        ],
+        "to": [
+          3,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 18,
+        "serial": 14,
+        "actor": 32052920,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 19,
+        "serial": 15,
+        "actor": 32059164,
+        "carrier": 32059164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32058718,
+        "from": [
+          3,
+          3
+        ],
+        "to": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 19,
+        "serial": 15,
+        "actor": 32059164,
+        "carrier": 32059164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32058718,
+        "from": [
+          3,
+          3
+        ],
+        "to": [
+          1,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 19,
+        "serial": 15,
+        "actor": 32059164,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          1,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 20,
+        "serial": 16,
+        "actor": 32058718,
+        "carrier": 32058718,
+        "caller": 7316108,
+        "command": 60,
+        "target": 32059610,
+        "from": [
+          1,
+          3
+        ],
+        "to": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 21,
+        "serial": 18,
+        "actor": 32060948,
+        "carrier": 32060948,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32061840,
+        "from": [
+          1,
+          8
+        ],
+        "to": [
+          3,
+          8
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 21,
+        "serial": 18,
+        "actor": 32060948,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          8
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 22,
+        "serial": 19,
+        "actor": 32061840,
+        "carrier": 32061840,
+        "caller": 7316108,
+        "command": 11,
+        "target": 32061394,
+        "from": [
+          3,
+          8
+        ],
+        "to": [
+          5,
+          8
+        ]
+      }
+    }
+  ],
+  "trace_sha256": "dcc6cee1132d0af6828b4f27ef78afb24ce33466ae256a57686e374c3a8f26df",
+  "exit_snapshot_present": true,
+  "queue_ring_samples": 48,
+  "caller_rng_windows": [],
+  "formatter_width_comparison": {
+    "measurements": 0,
+    "below_300": 0,
+    "at_least_300": 0,
+    "samples": []
+  },
+  "comparison_blockers": [
+    "A root returned a non-ordinary live status."
+  ],
+  "prepare_exit": 0,
+  "odin_exit": 3,
+  "odin_stdout": "live_event_registry_loaded=76\nlive-action entry 2 536895482 536895482 31 536897266 5 7 4 9\nlive-action entry 3 536897266 536897266 11 536895036 4 9 5 10\nlive-action return 3 536897266 0 0 4 8\nlive-action entry 4 536901280 536901280 31 536902172 4 8 4 5\nlive-action entry 4 536902172 536902172 92 0 4 5 6 2\nlive-action entry 8 536889684 536889684 60 536896820 6 1 3 2\nlive-action entry 8 536896820 536896820 60 536897712 3 2 6 3\nlive-action entry 10 536897712 536897712 60 536896820 6 3 3 4\nlive-action entry 11 536896820 536896820 11 536896374 3 4 1 4\nlive-action return 11 536896820 0 1 1 4\nlive-action entry 11 536896374 536896374 11 536896820 1 4 3 4\nlive-action return 11 536896374 0 1 3 4\nlive-action entry 12 536896820 536896820 31 536895928 3 4 4 6\nlive-action entry 13 536895928 536895928 60 536896374 4 6 1 4\nlive-action entry 15 536900834 536900834 60 536902172 2 5 3 2\nlive-action entry 15 536902172 536902172 61 536901726 3 2 4 3\nlive-action entry 16 536901726 536901726 11 536902172 4 3 3 2\nlive-action return 16 536901726 0 1 3 2\nlive-action entry 18 536890576 536890576 11 536896820 3 1 3 3\nlive-action return 18 536890576 0 1 3 3\nlive-action entry 19 536896820 536896820 11 536896374 3 3 1 3\nlive-action return 19 536896820 0 1 1 3\nlive-action entry 20 536896374 536896374 60 536897266 1 3 4 5\nlive-action entry 20 536897266 536897266 91 0 4 5 1 8\nlive-action entry 21 536898604 536898604 11 536899496 1 8 3 8\nlive-action return 21 536898604 0 1 3 8\nlive-action entry 22 536899496 536899496 11 536899050 3 8 5 8\nlive-action return 22 536899496 0 1 5 8\nlive-regulation period true\nlive-regulation score true\nlive-regulation best_player true\nlive-regulation reset_factors true\nlive-regulation reserve_words 40\nlive-queue samples 47 47\n",
+  "odin_stderr": "Match_Loop_Result{ok = true, boundary = 7153328, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 1014, clock_after = 1015, reason = \"full-time continuation\"} observed 18184 rank 1 state 0 action args [3, 8, 11, 0, 536899050, 5, 8]\nRNG shared prefix 18184 port count 18184 original count 18283\nlive_root_returns_matched=23\nloop-prefix case=0 boundary\n",
+  "odin_action_comparison": {
+    "port_events": 28,
+    "live_events": 28,
+    "matched_prefix_events": 28,
+    "command11_matched_through_next_action": 7,
+    "command11_last_next_root": 22,
+    "first_port": null,
+    "first_live": null
+  },
+  "odin_terminal_status_comparison": {
+    "port": [],
+    "live": [
+      [
+        23,
+        2
+      ]
+    ],
+    "matched": false
+  },
+  "odin_regulation_projection": {
+    "period": true,
+    "score": true,
+    "best_player": true,
+    "reset_factors": true,
+    "reserve_words": 40
+  },
+  "odin_root_queue_comparison": {
+    "compared": 47,
+    "matched": 47
+  },
+  "g3_evidence": {
+    "complete_roots": 23,
+    "clock": [
+      991,
+      1014
+    ],
+    "ordered_rng": 18184,
+    "first_boundary": "006D26B0",
+    "boundary_root": 23,
+    "next_native_rng_site": "006D30B0"
+  },
+  "g3_complete": false,
+  "g2_ordinary_window_complete": false,
+  "g2_complete": false,
+  "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
+}

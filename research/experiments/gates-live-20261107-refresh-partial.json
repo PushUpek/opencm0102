@@ -1,0 +1,32 @@
+{
+  "label": "gates-live-20261107-refresh",
+  "clock": [
+    0,
+    495
+  ],
+  "period": 990,
+  "live_roots": 420,
+  "live_rng": 329996,
+  "outside_rng": 30,
+  "tracer_exit": 22,
+  "failure": "Two-hour tracer timeout while waiting for second-half GUI restart; first half returned status 4 at root 419.",
+  "evidence": "Partial live capture only. All 420 root entries have returns, RNG timeline continuous; terminal arena and exit registry absent.",
+  "rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "restored_bytes": {
+    "0x6b98c0": "81",
+    "0x6b573b": "3c",
+    "0x90cfc0": "51",
+    "0x6fad40": "81",
+    "0x6d7d91": "83",
+    "0x6d7f0c": "83"
+  },
+  "source_sha256": {
+    "gates-live-20261107-refresh.input.json": "19a84a57cea8f38d18158f9f656bb0367e93a62a75cb631ae2f3b9006c4a3950",
+    "gates-live-20261107-refresh.identity.json": "f32cf8ef216d3b394de43ad4946e7eab9681464a8220d64cf5f3b0c6f35c87dd",
+    "gates-live-20261107-refresh.choice.json": "1ad742393d8333b6e770545b55b2123ce26d8b18a7aca953106ef874fdf7f364",
+    "gates-live-20261107-refresh.jsonl": "0efd5b8681c941117c83e25464f69225d788259f4506599c85a08e9d5f1d1d47"
+  }
+}

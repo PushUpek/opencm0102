@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-07T20:24:02.876317+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "input_sha256": "19a84a57cea8f38d18158f9f656bb0367e93a62a75cb631ae2f3b9006c4a3950",
+  "context_sha256": "46dfbc043a9a14abbba9179e487e2521e793ce10335dc35b092c5e92c11a5ff0",
+  "native_pack_sha256": "47332173a1c0f2c23996d0eae722533adfce3302c913e4fcbed07ac05c5fdb62",
+  "players": 22,
+  "calls": 132,
+  "comparisons": 28116,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "native_repeat_identical": true,
+  "mutation_detected": true,
+  "native_output_sha256": "79bd63b51613feda98794eea2fec4b6858086138730b4fc2d405518885d030cd",
+  "api_output_sha256": "ea356d5a5eb742020bf41c026c7a57cc7de15749c81f532ea1223ee87cf39bed",
+  "sources_sha256": {
+    "tools/runtime_probe/replay_loop_refresh_context.py": "d19ff3c99f6bcef6e5deb1c24edb86f3f62cf3d9640f2c9a470b0c75834e9f9b",
+    "tools/runtime_probe/replay_refresh_caller.py": "c00b1267b0d343d0481aa683890a2e5ab78a6fdca5376d92fa4225584edc0dd5",
+    "tools/runtime_probe/capture_loop_refresh_context.py": "071c1d98a9a77f73c5670124158a0c7f13a115e9795561b310a95a4ae225e4d9",
+    "tools/runtime_probe/build_refresh_input.py": "b1e8aff6b575cd9360ba9341be3c6bc4711b4c5a6cf45a40bb8bbfa028ba7bf3",
+    "tools/runtime_probe/run.py": "a8a8e007e1fc8864fa668ef66c7852789ff135a84369aab6849a679a5b76c9a5",
+    "tools/run_live_refresh/main.odin": "65e4b2f01668335bc7cf2ac5fa7af6e5b0a4955cac862772d51c6445b8a2410b",
+    "tools/penalty_oracle/refresh_caller.c": "90b5eaedce9159988804c372b25f941b0b75af6869a98300bf84d6563d3f0484",
+    "tools/penalty_oracle/live_refresh_fixture.h": "ee7f4dae2c9a18d325e00ed03958d2f5f37eb06f98559d85f52a07572e359b89",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/human_control_fixture.h": "ba26a709cac5f5b7131faa4acdac0993a78b5cf53801293113af0094debd9dda",
+    "tools/penalty_oracle/saved_prefix_fixture.h": "a18e40866c87e890fb9d2f69a3f33961b06107ccf15b3a96a83833b7a8e1958e",
+    "tools/penalty_oracle/club_alias_fixture.h": "daf58d928c9905dca0863cef1ecae2d34ffa358f29bd4232129f0b135626598c"
+  },
+  "scope": "Held-entry snapshot, private original refresh caller versus existing value API. PC24/53/64 and update false/true; does not integrate refresh into G2."
+}

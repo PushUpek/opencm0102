@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--label', default='loop-live-20261026')
     parser.add_argument('--until', choices=['list','candidate','offball'], default='list')
+    parser.add_argument('--refresh-context', action='store_true', help='Capture full refresh inputs at the held entry, before any root executes')
     parser.add_argument('--recovery', action='store_true', help='Capture recovery dependencies at the held root entry')
     parser.add_argument('--choice',action='store_true',help='Capture complete read-only choice graph at the same held root')
     parser.add_argument('--commentary',action='store_true',help='Capture raw commentary queue and definitions at the same held root')
@@ -26,12 +27,36 @@ def main():
     parser.add_argument('--restart-calendar',action='store_true')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
+    parser.add_argument('--entry-timeout', type=int, default=540, help='seconds to wait for the first root entry')
     parser.add_argument('--series-start-clock', type=int, choices=range(1101), metavar='0..1100',
                         help='Hold the first ordinary root at or after this match clock')
+    parser.add_argument('--through-half-time', action='store_true',
+                        help='Keep tracing through half-time and capture the first return after restart')
+    parser.add_argument('--full-match', action='store_true',
+                        help='Capture from kickoff through half-time to the terminal return')
+    parser.add_argument('--half-time-entry', action='store_true',
+                        help='In a half-time series, start when the period deadline is reached')
     args = parser.parse_args()
+    if args.refresh_context:
+        assert args.until == "offball", "--refresh-context requires --until offball"
+    if args.full_match:
+        if args.series_units is not None or args.series_start_clock is not None or args.through_half_time or args.half_time_entry:
+            parser.error('--full-match supplies its own root limit, clock and half-time behavior')
+        args.series_units = 1200
+        args.until = 'offball'
+        args.through_half_time = args.event_registry = True
+        args.recovery = args.choice = args.commentary = True
+        args.direction_context = args.restart_calendar = True
+        args.entry_timeout = max(args.entry_timeout, 7200)
     assert args.series_units is None or args.until=='offball'
     assert args.series_start_clock is None or args.series_units
     assert not args.event_registry or args.series_units
+    if args.through_half_time and (not args.event_registry or (args.series_units or 0) < 2):
+        parser.error('--through-half-time requires a series of at least two roots with --event-registry')
+    if args.half_time_entry and not args.through_half_time:
+        parser.error('--half-time-entry requires --through-half-time')
+    if args.through_half_time:
+        args.restart_context = True
     assert not args.restart_calendar or args.restart_context
     assert not args.commentary or args.choice
     assert not args.choice or args.recovery
@@ -40,6 +65,14 @@ def main():
     exe = ROOT/'build/trace-loop-entry.exe'
     sources = ['tools/runtime_probe/trace_loop_entry.c', 'tools/runtime_probe/trace_match.c',
                'tools/runtime_probe/main.c', 'tools/runtime_probe/run_loop_entry_capture.py','tools/runtime_probe/capture_choice_input.py','tools/runtime_probe/capture_commentary_input.py','tools/runtime_probe/capture_loop_input.py','tools/runtime_probe/capture_direction_context.py','tools/runtime_probe/capture_restart_context.py']
+    if args.through_half_time:
+        sources += ['tools/runtime_probe/capture_restart_club_context.py',
+                    'tools/runtime_probe/capture_restart_story_context.py',
+                    'research/structures/club-alias-table.json']
+    if args.refresh_context:
+        sources += ['tools/runtime_probe/capture_loop_refresh_context.py',
+                    'tools/runtime_probe/build_refresh_input.py', 'tools/runtime_probe/capture_session.py',
+                    'tools/runtime_probe/capture_links.py', 'tools/runtime_probe/capture_context.py']
     run([CC, '-O0', '-Wall', '-Wextra', '-Werror', '-Wno-misleading-indentation',
          '-Wl,--image-base,0x10000000', '-Wl,--disable-dynamicbase', '-Wl,--no-insert-timestamp',
          sources[0], '-lpsapi', '-o', str(exe)])
@@ -68,10 +101,20 @@ def main():
     assert not trace.exists() and not arm.exists()
     endpoint = dict(list=0x5b57c0,candidate=0x6bc030,offball=0x7103e0)[args.until]
     identity=dict(probe=probe, endpoint=0 if args.series_units else endpoint, target_sha256=TARGET, sources_sha256=hashes)
+    if args.series_units:identity['formatter_widths']=True
+    if args.through_half_time:identity['through_half_time']=True
+    if args.half_time_entry:identity['half_time_entry']=True
+    if args.full_match:identity['full_match']=True
+    if args.refresh_context:identity['refresh_context']=True
     prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
     options=[] if args.until=='list' else [hex(endpoint)]
     if args.series_units:options+=['--series',str(args.series_units)]
-    if args.series_start_clock is not None:options.append(str(args.series_start_clock))
+    if args.series_start_clock is not None or args.through_half_time:
+        options.append(str(args.series_start_clock or 0))
+    if args.full_match:
+        options.append('--full-match')
+    elif args.through_half_time:
+        options.append('--half-time-entry' if args.half_time_entry else '--through-half-time')
     process = subprocess.Popen(wine+[str(exe), '--attach', str(probe['pid']), str(probe['threads'][0]['tid']), win(arm), win(trace), 'confirmed-isolated-copy']+options)
     print(f'Attached unarmed; arm only after GUI match verification: {arm}',flush=True)
     reader = Reader(wine, probe['pid'])
@@ -90,7 +133,7 @@ def main():
         start = time.monotonic()
         while not ready.exists() or not ready.stat().st_size:
             assert process.poll() is None, f'tracer exited {process.returncode}'
-            assert time.monotonic()-start < 540, 'entry/exit timeout'
+            assert time.monotonic()-start < args.entry_timeout, 'entry/exit timeout'
             time.sleep(.05)
         return json.loads(ready.read_text())
 
@@ -120,7 +163,9 @@ def main():
     assert process.wait(timeout=30) == 0
     fixed_sites=[('root',0x6b98c0,1),('return' if args.series_units else 'link',0x6b573b if args.series_units else endpoint,1),('rng',0x90cfc0,1)]
     expected=['81','3c' if args.series_units else '0f' if args.until=='list' else '83','51']
-    if args.series_units:fixed_sites.append(('action',0x6fad40,1));expected.append('81')
+    if args.series_units:
+        fixed_sites.extend([('action',0x6fad40,1),('formatter-width-p1',0x6d7d91,1),('formatter-width-p2',0x6d7f0c,1)])
+        expected.extend(['81','83','83'])
     restored = reader.read(fixed_sites)
     assert [r['hex'] for r in restored] == expected
     table_rows = reader.read([(f'table-{o}',0xaa2454+o,min(4096,204000-o)) for o in range(0,204000,4096)])

@@ -628,20 +628,26 @@
   "display_queue_comparison": {
     "exit": 0,
     "output": "after_root=1 fragments=1 ring_bytes=216\nafter_root=8 fragments=11 ring_bytes=216\nafter_root=24 fragments=5 ring_bytes=216\n",
-    "context_sha256": "44d4c0958a514444c55dce1d468ef6f15f08b31c981494da2519f3908a05996f"
+    "context_sha256": "44d4c0958a514444c55dce1d468ef6f15f08b31c981494da2519f3908a05996f",
+    "roots": [
+      1,
+      8,
+      24
+    ]
   },
   "comparison_blockers": [
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live_event_registry_loaded=62\nlive-action entry 0 536891468 536891468 9 0 4 0 4 5\n",
+  "odin_stdout": "live_event_registry_loaded=62\nlive-action entry 0 536891468 536891468 9 0 4 0 4 5\nlive-queue samples 2 2\n",
   "odin_stderr": "series sample 4 port 44037 live 44038\nRNG shared prefix 836 port count 836 original count 43449\nlive_root_returns_matched=1\nloop-prefix case=1 live root entry\n",
   "odin_action_comparison": {
     "port_events": 1,
     "live_events": 63,
     "matched_prefix_events": 1,
     "command11_matched_through_next_action": 0,
+    "command11_last_next_root": null,
     "first_port": null,
     "first_live": [
       "entry",
@@ -658,7 +664,11 @@
       ]
     ]
   },
-  "g2_complete": false,
+  "odin_root_queue_comparison": {
+    "compared": 2,
+    "matched": 2
+  },
   "g3_complete": false,
+  "g2_complete": false,
   "scope": "Root samples and ordered RNG, with a separate action event prefix. Period effects require their own comparison."
 }

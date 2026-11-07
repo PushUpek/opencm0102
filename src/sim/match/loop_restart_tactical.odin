@@ -1,7 +1,7 @@
 package match
 import n "../numeric"
 
-// Reached early, level-score, international-club paths through 006DF460.
+// Reached level-score, international-club paths through 006DF460.
 // Other score/competition routes and manager inputs retain explicit boundaries.
 loop_restart_tactical_simple :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision;side:=int(a[team+0x18]);c:=s.loop_rating_context
@@ -9,7 +9,7 @@ loop_restart_tactical_simple :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
  own,ok:=loop_record(a,read_u32(a,team+0x2F),0x82);other,good:=loop_record(a,read_u32(a,team+0x33),0x82);if !ok||!good{return {}}
  if c[0]!=0||c[1]!=0||c[2]!=0||c[3]!=0||c[4]!=0||s.loop_restart_count_delta!=0{return {ok=true,boundary=0x006DF7E4}}
  minute:=i32(i16(read_u16(a,0x8ED0)))/11
- if minute<0||minute>30{return {ok=true,boundary=0x006DF7E4}}
+ if minute<0||minute>60||minute>30&&c[5]!=0{return {ok=true,boundary=0x006DF7E4}}
  if read_u32(own,0x53)==read_u32(other,0x53){return {ok=true,boundary=0x006DF8A0}}
  // Carry the stored local_10 reloaded after both 006CBBB0 calls.
  value:=n.sb_f64(s.loop_restart_factor);one:=n.sb_int(1)
@@ -29,7 +29,14 @@ loop_restart_tactical_simple :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
   scale:=n.sb_sub(n.sb_f64(0x3FEEF1A9FBE76C8B),n.sb_mul(n.sb_int(i32(own_status)),n.sb_f64(0x3FB126E978D4FDF4),pc),pc)
   value=n.sb_mul(scale,value,pc)
  }
- // Equal zero scores and minute<=30 leave both later multipliers at one.
+ // At a level score, 006DFCB5 boosts an unrestricted home side after minute 30.
+ if side==0&&own_status==0&&minute>30 {
+  scale:=n.sb_mul(n.sb_int(minute),n.sb_f64(0x3FA1111111111111),pc)
+  value=n.sb_mul(value,scale,pc)
+ }else if side==1&&minute>30 {
+  scale,valid:=n.sb_div(n.sb_int(30),n.sb_int(minute),pc);if !valid{return {}}
+  value=n.sb_mul(value,scale,pc)
+ }
  // Equal scores and equal active counts admit this rating floor.
  if i16(read_u16(other,0x80))<i16(read_u16(own,0x80))&&n.sb_compare(value,one)<=0{value=one}
  s.loop_restart_manager_value=n.action_direction_double_bits(value)
@@ -57,6 +64,28 @@ loop_restart_tactical_simple :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
   if n.sb_compare(value,cap)>=0{value=cap}
  }
  s.loop_restart_tactical_value=n.action_direction_double_bits(value)
+ if minute>30 {
+  // 006E0078: with a level score, retain or select the attacking style
+  // once the clock exceeds the threshold set by the tactical rating.
+  threshold:=n.sb_sub(n.sb_int(82),n.sb_mul(value,n.sb_int(10),pc),pc)
+  if read_u16(a,0x8ED4)==990&&n.sb_compare(n.sb_int(minute),threshold)>0&&
+     (n.sb_compare(value,one)>0||a[0x1AB+side]==1) {
+   put_u32(a,0x476A+side*4,0x41200000)
+   s.loop_restart_tactical_result=1
+   return {ok=true,boundary=0x006C56C6}
+  }
+  // 006E012A: the level-score threshold has a numerator of ten.
+  ratio,valid:=n.sb_div(n.sb_int(10),value,pc)
+  if valid&&n.sb_compare(ratio,one)<0 {
+   other_club,known:=loop_record(a,read_u32(a,team+0x33),0xBF);if !known{return {}}
+   own_token:=read_u32(a,team+0x2F)
+   if own_token!=read_u32(other_club,0xB3)&&own_token!=read_u32(other_club,0xB7)&&own_token!=read_u32(other_club,0xBB) {
+    put_u32(a,0x476A+side*4,0xBF800000)
+    s.loop_restart_tactical_result=5
+    return {ok=true,boundary=0x006C56C6}
+   }
+  }
+ }
  if s.loop_checkpoint==0x006E019D{return {ok=true,boundary=0x006E019D}}
  previous,valid:=n.sb_f32(read_u32(a,0x476A+side*4));if !valid{return {}}
  delta:=n.sb_sub(value,previous,pc);delta.negative=false

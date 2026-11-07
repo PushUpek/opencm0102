@@ -115,14 +115,28 @@ def capture_choice(wine,pid,entry,full_eligibility=False,all_sources=False):
 
     source_contexts=[]
     if all_sources:
+        source_plan=[]
+        for j,player in enumerate(players):
+            pointer=u32(bytes(player['data']),0x69)
+            if not pointer:
+                continue
+            staff_data=staff_records[pointer]
+            class_pointer,relation_pointer=u32(staff_data,0x1a),u32(staff_data,0x65)
+            if class_pointer:
+                source_plan.append((f'all-class-{j}-0',class_pointer,4))
+            if relation_pointer:
+                source_plan.append((f'all-relations-{j}-0',relation_pointer,0x34))
+        source_rows=reader.read(source_plan)
+        records.extend(source_rows)
+        source_data={row['label']:bytes.fromhex(row['hex']) for row in source_rows}
         for j,player in enumerate(players):
             raw_player=bytes(player['data']);pointer=u32(raw_player,0x69)
             context=dict(present=bool(pointer),class_present=False,class_id=0,source_trait=0,relations=dict(present=False,positive=[0]*3,negative=[0]*3))
             if pointer:
                 staff_data=staff_records[pointer];class_pointer=u32(staff_data,0x1a);relation_pointer=u32(staff_data,0x65)
-                context.update(source_trait=i8(staff_data,0x5b),class_present=bool(class_pointer),class_id=i32(get(f'all-class-{j}',class_pointer,4)) if class_pointer else 0)
+                context.update(source_trait=i8(staff_data,0x5b),class_present=bool(class_pointer),class_id=i32(source_data[f'all-class-{j}-0']) if class_pointer else 0)
                 if relation_pointer:
-                    relation_data=get(f'all-relations-{j}',relation_pointer,0x34)
+                    relation_data=source_data[f'all-relations-{j}-0']
                     context['relations']=dict(present=True,positive=[token(u32(relation_data,0x1c+k*4)) for k in range(3)],negative=[token(u32(relation_data,0x28+k*4)) for k in range(3)])
             source_contexts.append(context)
     table=module('random-table',0xaa2454,51000*4)

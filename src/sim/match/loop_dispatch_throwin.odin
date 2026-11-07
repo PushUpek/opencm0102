@@ -1,7 +1,9 @@
 package match
 import g "../geometry"
+import n "../numeric"
+import r "../random"
 
-// State 2 uses selector 54. States 6 and 7 share selector and command 55.
+// State 2 uses selector 54, state 4 uses 90, and states 6 and 7 use 55.
 loop_dispatch_throwin_choice :: proc(s:^Match_State,table:[]i32,p:int,selector:u8=54,state6:bool=false)->Loop_Off_Ball {
  s.fixture.arena[0x8EB2]=0
  a:=s.fixture.arena[:];config:=s.loop_choice_context.model
@@ -31,6 +33,31 @@ loop_dispatch_throwin_choice :: proc(s:^Match_State,table:[]i32,p:int,selector:u
  if token!=0{if token>40{return {subject=p}};pointer=FIXTURE_BASE+PLAYERS+(token-1)*STRIDE}
  s.loop_restart_choice_score=result.best.score
  s.loop_restart_choice={pointer,u32(result.best.outputs[0]),u32(result.best.outputs[1]),u32(result.best.outputs[2]),u32(result.best.outputs[3])}
+ if selector==52 {
+  tx,ty:=u32(result.best.outputs[2]),u32(result.best.outputs[3])
+  if pointer==0 {
+   offset,valid:=r.bounded(&s.model.random,table,3,s.model.precision);if !valid{return {subject=p}}
+   tx=u32(5-offset);ty=a[p+0x27]==0?11:0
+  }
+  put_u16(a,p+0x198,52)
+  busy:=cleanup_entry_busy(a,p);if !busy.ok{return {subject=p}}
+  s.loop_action_args={u32(a[p+0x102]),u32(a[p+0x103]),52,u32(result.best.outputs[1]),pointer,tx,ty}
+  caller:=s.loop_accept_caller;s.loop_accept_caller=0x00710B7C;defer {s.loop_accept_caller=caller}
+  return loop_accept_prepare(s,table,p)
+ }
+ if selector==90 {
+  tx,ty:=u32(result.best.outputs[2]),u32(result.best.outputs[3])
+  if pointer==0||result.best.score<2000 {
+   x,valid:=r.bounded(&s.model.random,table,7,s.model.precision);if !valid{return {subject=p}}
+   y,valid_y:=r.bounded(&s.model.random,table,3,s.model.precision);if !valid_y{return {subject=p}}
+   pointer=0;tx=u32(7-x);ty=u32(a[p+0x27]==0?6+y:5-y)
+  }
+  put_u16(a,p+0x198,90)
+  a[p+0x2B]+=1
+  s.loop_action_args={u32(a[p+0x102]),u32(a[p+0x103]),90,u32(result.best.outputs[1]),pointer,tx,ty}
+  caller:=s.loop_accept_caller;s.loop_accept_caller=0x00710D0C;defer {s.loop_accept_caller=caller}
+  return loop_accept_prepare(s,table,p)
+ }
  if selector==55{
   mode:=read_u32(a,0xFF324)
   if state6&&mode==95{return {ok=true,subject=p,boundary=0x00710F26}}
@@ -52,4 +79,15 @@ loop_dispatch_throwin_choice :: proc(s:^Match_State,table:[]i32,p:int,selector:u
  s.loop_action_args={u32(a[p+0x102]),u32(a[p+0x103]),54,s.loop_restart_choice[2],pointer,s.loop_restart_choice[3],s.loop_restart_choice[4]}
  caller:=s.loop_accept_caller;s.loop_accept_caller=0x00710C4F;defer {s.loop_accept_caller=caller}
  return loop_accept_prepare(s,table,p)
+}
+
+// 00710E14..00710EE2: close free-kick shot gate before selector 55.
+loop_dispatch_free_kick :: proc(s:^Match_State,table:[]i32,p:int,distance:f32)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];a[0x8EB2]=0
+ ability,valid:=n.sb_f32(read_u32(a,p+0xA1));if !valid{return {subject=p}}
+ bound:=n.sb_ftol(n.sb_add(ability,n.sb_int(20),s.model.precision))
+ draw,ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !ok{return {subject=p}}
+ strength:=(draw+i32(i8(a[p+0x109])))/3
+ if f64(strength)>f64(distance){return {ok=true,subject=p,boundary=0x00710E8E}}
+ return loop_dispatch_throwin_choice(s,table,p,55,true)
 }

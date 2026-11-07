@@ -37,8 +37,8 @@ def relevant_choice_changes(before, after):
         left, right = (bytes.fromhex(item['hex']) for item in (original, row))
         assert len(left) == len(right) == row['size']
         # The choice graph reads +56/+5A and the close free-kick selector
-        # reads four additional signed dwords starting at +5E.
-        if any(a != b and 0x56 <= (offset+i) % MANAGER_ROW_SIZE < 0x6e
+        # reads four signed dwords at +5E; corner selection reads four at +6E.
+        if any(a != b and 0x56 <= (offset+i) % MANAGER_ROW_SIZE < 0x7e
                for i, (a, b) in enumerate(zip(left, right))):
             yield label
 
@@ -54,6 +54,8 @@ def prepare_live_choice(prefix, before):
     assert len(table) == (choice['model']['external'][0]['base_count']+32)*MANAGER_ROW_SIZE
     choice['free_kick_takers'] = [struct.unpack_from('<4i', table, offset+0x5e)
                                   for offset in range(0, len(table), MANAGER_ROW_SIZE)]
+    choice['corner_takers'] = [struct.unpack_from('<4i', table, offset+0x6e)
+                                for offset in range(0, len(table), MANAGER_ROW_SIZE)]
     prefix.with_suffix('.series-choice.json').write_text(json.dumps(choice,separators=(',',':'))+'\n')
 
 
@@ -91,6 +93,44 @@ def pack_event_registry(rows):
     return packed
 
 
+def pack_period_publication(rows, captured):
+    by_label = {row['label']: row for row in rows}
+
+    def read(label, address, layout):
+        record = by_label[label]
+        assert record['address'] == address and record['size'] == struct.calcsize(layout)
+        return struct.unpack(layout, bytes.fromhex(record['hex']))
+
+    staff_count, = read('staff-count', 0xAE2364, '<I')
+    extra_clubs, _, _, club_count = read('club-limits', 0xAE2350, '<4I')
+    session_root, = read('session-root', 0xB63C98, '<I')
+    session_base, session_count = read('session-table', session_root, '<II')
+    assert 0 < session_count <= 16
+    publication_root, = read('publication-root', 0xB67DC8, '<I')
+    meta = bytes.fromhex(next(row['hex'] for row in captured if row['label'] == 'meta'))
+    values = [0x31425550, staff_count, club_count, extra_clubs, session_count]
+    for side in range(2):
+        club, = struct.unpack_from('<I', meta, 0x1C+side*4)
+        raw = bytes.fromhex(next(row['hex'] for row in captured if row['label'] == f'restart-club-{club:#x}'))
+        coach, = struct.unpack_from('<I', raw, 0xCF)
+        if not coach:
+            values += [0, 0, 0]
+            continue
+        staff, = read(f'coach-{side}', coach, '<I')
+        index = staff-staff_count+16
+        assert 0 <= index < session_count
+        session = session_base+42735*index
+        blocked, = read(f'session-{side}', session+0x9A01, '<I')
+        excluded, = read(f'session-block-{side}', session+0x9ACE, '<I')
+        values += [staff, excluded, blocked]
+    match = b''.join(bytes.fromhex(row['hex']) for row in captured if row['label'].startswith('match-'))
+    fixture, = struct.unpack_from('<I', match, 0x478E)
+    count, source, destination = read('publication-fixture', fixture, '<hI4xI')
+    assert count == 0 and source == destination
+    values += [fixture, bool(publication_root)]
+    return struct.pack('<13I', *values)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('label')
@@ -103,6 +143,14 @@ def main():
     after = None if args.prefix_only else json.loads(prefix.with_suffix('.output.json').read_text())
     base = before['entry']['match']
     identity = json.loads(prefix.with_suffix('.identity.json').read_text())
+    alias_context_path = ROOT/'research/experiments'/(args.label+'-restart-alias-context.json')
+    alias_rows = [r for r in before.get('readonly_records', []) if r['label'].startswith('restart-alias-')]
+    later_alias_context = args.live_series and identity.get('through_half_time') and not alias_rows and alias_context_path.exists()
+    if later_alias_context:
+        aliases = json.loads(alias_context_path.read_text())
+        assert aliases['source_sha256'] == digest(prefix.with_suffix('.input.json'))
+        assert aliases['pid'] == identity['probe']['pid']
+        alias_rows = aliases['records']
     events = [json.loads(line) for line in prefix.with_suffix('.jsonl').read_text().splitlines()]
     if args.prefix_only:
         partial, report_path, random_table = load_partial_capture(prefix)
@@ -116,12 +164,17 @@ def main():
         assert not changes, ('consumed choice input changed between the live snapshots', changes)
         prepare_live_choice(prefix, before)
         captured = {r['label'] for r in before['records']}
+        readonly = {r['label'] for r in before.get('readonly_records', [])}
         has_restart = {'restart-seed','restart-staff-limit'} <= captured
         has_calendar = {'restart-calendar-root','restart-calendar-header'} <= captured
         identity.update(score_zero_mode=110, restart_throwin=has_restart, restart_case2_return=has_restart,
                         restart_rating_graph=has_restart, restart_rating_aggregate=has_restart, restart_rating_relations=has_restart,
                         restart_calendar_entry=has_calendar, restart_calendar_rows=has_calendar, checkpoint_selection_phase4=True,
                         raw_dispatch_hex=struct.pack('<II',0x31474C44,0).hex(), dispatch_pointer_fields=[])
+        if 'restart-world-root' in readonly:
+            identity['restart_club_context'] = True
+        if 'restart-story-id-0x9d0230' in readonly:
+            identity['restart_story_context'] = True
         if 'event_registry' in before:
             start = pack_event_registry(before['event_registry'])
             end = pack_event_registry(after['event_registry']) if after else b''
@@ -245,6 +298,15 @@ def main():
             ids=[struct.unpack('<I',bytes.fromhex(context['restart-story-id-'+hex(address)]['hex']))[0] for address in ADDRESSES]
             struct.pack_into('<8I',arena,0xFF300,0x31595453,*ids)
 
+        if alias_rows:
+            from capture_restart_club_context import ALIAS_NATIONS, restart_alias_pairs
+            values = {r['address']: struct.unpack('<I', bytes.fromhex(r['hex']))[0] for r in alias_rows}
+            pairs = restart_alias_pairs()
+            assert len(pairs) == 82
+            struct.pack_into('<4I', arena, 0xFF400, 0x31534C41, *(values[a] for a in ALIAS_NATIONS))
+            for index, (left, right) in enumerate(pairs):
+                struct.pack_into('<2I', arena, 0xFF410 + index*8, values[left], values[right])
+
         if identity.get('restart_club_context'):
             world={r['label']:r for r in restart_rows}
             limits=bytes.fromhex(world['restart-club-limits']['hex'])
@@ -296,6 +358,34 @@ def main():
 
     first = normalize(before)
     last = normalize(after) if after else b''
+    period_context_path = ROOT/'research'/'experiments'/(prefix.name+'-period-context.json')
+    if args.live_series and period_context_path.exists():
+        context = json.loads(period_context_path.read_text())
+        assert context['trace_sha256'] == digest(prefix.with_suffix('.jsonl'))
+        assert context['pid'] == identity['probe']['pid']
+        records = {row['address']: row for row in context['records']}
+
+        def word(address):
+            record = records[address]
+            assert record['size'] == 4
+            return struct.unpack('<I', bytes.fromhex(record['hex']))[0]
+
+        nation = context['nation']
+        special = tuple(word(address) for address in (0x9CF6B0, 0x9CF5D8, 0x9CF548))
+        nation_league = word(word(0xAE23D0)+nation*107+0x5D)
+        for arena in (first, last):
+            if not arena:
+                continue
+            meta = struct.unpack_from('<I', arena, 0x4792)[0]-0x20000000
+            assert 0 <= meta < len(arena)-0x4D
+            assert struct.unpack_from('<I', arena, meta)[0] == nation
+            assert arena[0xFF350:0xFF368] == bytes(24)
+            struct.pack_into('<6I', arena, 0xFF350, 0x31524550, nation, *special, bool(nation_league))
+            if 'publication_records' in context:
+                captured = before if arena is first else after
+                publication = pack_period_publication(context['publication_records'], captured['records'])
+                assert arena[0xFF368:0xFF368+len(publication)] == bytes(len(publication))
+                arena[0xFF368:0xFF368+len(publication)] = publication
     begin, end = before['entry'], after['entry'] if after else returns[-1]
     assert begin['argument']&255 == 1, 'scenario requires one original loop budget'
     def rng(entry):
@@ -306,9 +396,16 @@ def main():
     checkpoint_caller=identity.get('checkpoint_caller',0)
     assert checkpoint_caller in (0,0x6FB512)
     # CW low16 is preserved; bit31 explicitly qualifies the repeated risk address.
-    attempts=identity.get('loop_attempts',1);assert 1<=attempts<=(165 if args.live_series else 55)
-    row_flags=begin['cw']|(0x02000000 if identity.get('checkpoint_restart_team1') else 0)|(0x04000000 if identity.get('checkpoint_mid_phase') else 0)|(0x08000000 if identity.get('checkpoint_selection_phase4') else 0)|(0x10000000 if identity.get("checkpoint_low_angle") else 0)|(0x20000000 if identity.get("checkpoint_selection") else 0)|(0x80000000 if checkpoint_caller else 0)|((attempts-1)<<16)|(0x40000000 if identity.get("checkpoint_strong") else 0)
+    attempts = identity.get('loop_attempts', 1)
+    full_match = args.live_series and identity.get('full_match')
+    assert 1 <= attempts <= (1200 if full_match else 165 if args.live_series else 55)
+    # Full-match series carry the budget in their sample header.
+    encoded_attempts = 0 if full_match else attempts - 1
+    row_flags=begin['cw']|(0x02000000 if identity.get('checkpoint_restart_team1') else 0)|(0x04000000 if identity.get('checkpoint_mid_phase') else 0)|(0x08000000 if identity.get('checkpoint_selection_phase4') else 0)|(0x10000000 if identity.get("checkpoint_low_angle") else 0)|(0x20000000 if identity.get("checkpoint_selection") else 0)|(0x80000000 if checkpoint_caller else 0)|(encoded_attempts<<16)|(0x40000000 if identity.get("checkpoint_strong") else 0)
     row = struct.pack('<9I',0,row_flags,*rng(begin),*rng(end),endpoint)
+    if 'refresh_context' in before:
+        from prepare_loop_refresh_context import prepare_refresh_context
+        prepare_refresh_context(prefix, before, first)
     output = prefix.with_suffix('.corpus.bin');output.write_bytes(header+row+first+last)
     draws = [e for e in events if e['event'] == 'rng']
     rng_bytes = bytearray(struct.pack('<I',len(draws)))
@@ -331,6 +428,10 @@ def main():
                 struct.pack_into('<I',dispatch,16+j*12,normalized)
         prefix.with_suffix('.dispatch.bin').write_bytes(dispatch)
     sources = [prefix.with_suffix('.'+s) for s in ['input.json','jsonl','identity.json']]
+    if args.live_series and period_context_path.exists():
+        sources.append(period_context_path)
+    if later_alias_context:
+        sources.append(alias_context_path)
     sources += [report_path, random_table] if args.prefix_only else [prefix.with_suffix('.'+s) for s in ['output.json','table.bin','cleanup.json']]
     manifest = dict(input_provenance=before.get('provenance',{'kind':'single attached live match' if args.live_series else 'single held live entry'}),format='cm-loop-live-input-v1',label=args.label,entry=begin,exit=end,
         boundary=f'{endpoint:08X}',loop_attempts=attempts,completed_invocations=identity.get('completed_invocations',0),checkpoint_strong=bool(identity.get('checkpoint_strong')),checkpoint_caller=checkpoint_caller,source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},

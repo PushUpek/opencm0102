@@ -1,5 +1,33 @@
 # Critical path etapu 5 — jedna strona
 
+## Stan na 2026-11-07
+
+**G3 zamknięta dla komendy 11.** Odcinek `h` daje 20 zgodnych łańcuchów
+z wynikiem, posiadaniem i następną akcją w ciągu 69 kolejnych obiegów.
+Zgadza się 53 963 losowań i 139/139 próbek pierścienia. Pierwsza granica
+wypada po ostatnim łańcuchu, przy decyzji trenera `006E1090`.
+**G2 otwarta na T10.** Odcinek `j` potwierdza 55/55 zwykłych
+obiegów, końcową arenę, 42 364 losowania w pętli, 110/110 próbek
+pierścienia i sześć losowań wywołującego. `halftime-edge` potwierdza
+przerwę oraz pierwszy obieg po wznowieniu. Pomiar `full-regulation`
+obejmuje 809 obiegów, 0→1015 i status 2. Port odtwarza 176 pełnych
+obiegów i 139 199 losowań do `006EECB0`. Pozostaje też publikacja
+`006D26B0` (99 RNG w odcinku `k`).
+[Pomiar i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md)
+
+
+Przeliczenie `006EECB0` jest podłączone po zmianie atrybutu `+17`, gdy wejście zawiera kontekst z tego samego zatrzymania. Adapter bieżącej areny: **264 wywołania / 121 440 porównań bajtów / 0 różnic** z x86, również po zmianie stanu i RNG. Stary korpus nie zawiera tego kontekstu, więc jego wynik 176 obiegów pozostaje bez rozszerzenia. [Dowody i następny krok](LOOP-REFRESH-INTEGRATION-2026-11-07.md).
+
+Dalszy pomiar z kontekstem przeliczenia przechodzi **55 obiegów / 44 000 RNG / 110 próbek pierścienia i stanu**, bez różnic. Pełny wybór celu: **331 776 przypadków / 1 028 808 losowań x86**, zero różnic na jawnie zadanych losowaniach. Pierwsza pozostała różnica nowego śladu: zakres `00711EFC` w obiegu 55 (5386 wobec 5322). [Dowody i kontynuacja](LOOP-G2-SELECTION-2026-11-07.md).
+
+Po zmianach z 22:38 (wrzut dla stanu 3, wolny przy `0x00710E14`,
+`corner_takers`, `rank.terminal`) port zachowuje **63 obiegi / 44 554 RNG**
+i tę samą różnicę; `make check` i prefiks 55 obiegów bez zmian.
+Diagnostyka natywna obiegu 55 nie dała jeszcze oracle’a: harness faultuje
+na korzeniach 5, 28, 29, 34, 54 i zgłasza niezgodność komentarza na 33.
+[Weryfikacja](PROGRESS.md#weryfikacja-po-zmianach-2238-i-diagnostyka-obiegu-55-2026-11-07)
+
+
 ## Wspólne wejście i dalsza kolejka — 2026-10-26
 
 [Integracja i dowody](LOOP-LIVE-2026-10-26.md): pełne powiązania i `006BC030`
@@ -17,8 +45,9 @@ pojedyncze wejście live aktywujące recovery oraz `00714D40`/reszta kierunku.
 Pełna przebudowa regresji: **163/163 PASS**: [raport](experiments/regression-loop-integrated-2026-10-26.json).
 
 
-Data: 2026-10-26. Podstawa: [aktualny audyt](AUDIT-2026-10-26.md),
-[TODO wykonawcze](TODO-EXECUTION.md), [STAGE-5-TODO](STAGE-5-TODO.md#L1559).
+Aktualizacja: 2026-11-05. Podstawa: [pomiar live G2/G3](LOOP-LIVE-G2-G3-2026-11-05.md),
+[ocena bram](GATE-ASSESSMENT-2026-10-26.md), [TODO wykonawcze](TODO-EXECUTION.md),
+[STAGE-5-TODO](STAGE-5-TODO.md).
 
 To lista **15 rzeczy**, które naprawdę blokują M10. Wszystko inne jest
 w [backlogu](BACKLOG-STAGE5.md). Każda pozycja ma zadanie T# i bramkę.
@@ -29,18 +58,18 @@ w [backlogu](BACKLOG-STAGE5.md). Każda pozycja ma zadanie T# i bramkę.
 | C1 | Scenariusz referencyjny + ślad `match-trace-v1` + comparator pierwszej różnicy | T5 | G1 | **zrobione**: [format](structures/match-trace-v1.md), comparator 6/6 mutacji; brak pełnego śladu meczu |
 | C2 | Stan meczu z migawki bez GUI (M2), jawny raport pól | T6 | G1 | **zrobione w wariancie migawki decyzyjnej**: [match-slice](functions/match-slice.md); brak areny przed Kick Off |
 | C3 | 11 jednostek zegara i pierwszy pionowy przebieg ze stubami | T7 | G1 | **zrobione jako jawna granica**: 1 krok decyzji + `006CFE10`; 11 jednostek wymaga C5 |
-| C4 | Live 1 minuta i pierwsze porównanie | T8 | G1 | **deferred**: live 363–373 jest; [porównanie](experiments/g1-compare-2026-10-25.json) ma różne scenariusze; brak wspólnego stanu i kompletnego eksportu regionów |
-| C5 | Pętla `006B98C0`: zegar, kolejki, gałąź okresu | T9 | G2 | [rzeczywisty prefiks](functions/match-loop-prefix.md): zegar/energia/statystyki/kondycja, 36 native przypadków bez różnic; granice `006F4C62` i `006B9BEC`; `units55` zatrzymuje pierwszą granicę |
-| C6 | Przejścia okresów `006BD930`: przerwa, wznowienie, koniec | T10 | G2 | kontrola 25/25, `006CE460` i `006CE9C0` istnieją; skutki nie są w pełni wykonywane w pętli; brak przebiegu 990 i live po wznowieniu |
-| C7 | Dispatcher `007109F0` + selekcja `007103E0` bez „controlled suffix” | T11 | G2 | router i fragmenty selekcji/defaultu istnieją; brak połączenia w głównej ścieżce oraz pełnego wykonania osiągniętych gałęzi |
-| C8 | Wynik akcji `006CD770` — pierwsza klasa (podanie) | T12 | G3 | porty `006CD770` i `006CD490` z granicami istnieją; brak oracle rzeczywistych wejść i integracji end-to-end |
-| C9 | Posiadanie, kolejka następnej akcji, ciągłe 5 minut | T13 | G3 | `set_carrier` i `emit_action` istnieją osobno; brak następnego kroku w ciągłej pętli, ≥20 akcji i porównania |
-| C10 | Podania, przyjęcia, pojedynki, odbiory (M5) | T12/T13 | G3 | [M5](STAGE-5-TODO.md#L1619); tylko helper strzału |
-| C11 | Strzały, bramkarz, bramki, wznowienia po nich | T14 | G4 | [M5](STAGE-5-TODO.md#L1623) |
-| C12 | Auty, rożne, wolne, karne, spalone; faule, kartki, kontuzje | T14 | G4 | [M6](STAGE-5-TODO.md#L1629) |
-| C13 | Zmiany, pozycje, zmęczenie, oceny w pętli (M7) | T15 | G4 | [M7](STAGE-5-TODO.md#L1639) |
-| C14 | Koniec meczu, statystyki, przekazanie do etapu 6 (M8) | T16 | G4 | [M8](STAGE-5-TODO.md#L1649) |
-| C15 | Dwa pełne mecze, dwa ślady, wyjaśnione rozbieżności (M10) | T17 | G5 | [M10](STAGE-5-TODO.md#L1668) |
+| C4 | Live 1 minuta i pierwsze porównanie | T8 | G1 | **zrobione dla odcinków live**: `gates-live-20261105c/g` startują z fizycznego odczytu tego samego odcinka; 40/55 obiegów i 31 801 RNG; formalne domknięcie T8 = decyzja D5 (TODO-EXECUTION) |
+| C5 | Pętla `006B98C0`: zegar, kolejki, gałąź okresu | T9 | G2 | **potwierdzone w odcinku live `j`**: 55/55 obiegów, 42 364 losowania, pełna arena 1 MiB i 110/110 próbek pierścienia |
+| C6 | Przejścia okresów `006BD930`: przerwa, wznowienie, koniec | T10 | G2 | przerwa i wznowienie zgodne w `halftime-edge`; pełny pomiar 990 gotowy (809 obiegów, status 2), port odtwarza 176 pełnych obiegów i 139 199 RNG do `006EECB0`; publikacja `006D26B0` pozostaje otwarta |
+| C7 | Dispatcher `007109F0` + selekcja `007103E0` bez „controlled suffix” | T11 | G2 | **zrobione**: dispatcher i selekcja w głównej ścieżce, bez obejścia; 53 963 zgodne losowania w odcinku `h` |
+| C8 | Wynik akcji `006CD770` — pierwsza klasa (podanie) | T12 | G3 | **zrobione dla komendy 11**: 29 wykonań live z wynikiem `AL` (1 w 26, 0 w 3), posiadanie puste po powrocie, następna akcja wskazana; brak porównania pełnej areny po akcji |
+| C9 | Posiadanie, kolejka następnej akcji, ciągłe 5 minut | T13 | G3 | **20/20 pełnych łańcuchów live** i 69 kolejnych obiegów w odcinku `h` |
+| C10 | Podania, przyjęcia, pojedynki, odbiory (M5) | T12/T13 | G3 | **częściowo**: przyjęcia, starcia, odbicia, przechwyty i powroty posiadacza portowane (komendy 11, 33, 55, 91, 54, drybling); brak pełnej klasy podań/pojedynków end-to-end |
+| C11 | Strzały, bramkarz, bramki, wznowienia po nich | T14 | G4 | **częściowo**: ścieżka strzału `00700BD0`, korekta `00702050` i reakcja bramkarza `00700420` w śladzie live; bramki i wznowienia po nich nieporównane |
+| C12 | Auty, rożne, wolne, karne, spalone; faule, kartki, kontuzje | T14 | G4 | **częściowo**: wznowienia, wrzut, wolny i wykonawca portowane jako komendy; karny, spalony, kartki i kontuzje brak |
+| C13 | Zmiany, pozycje, zmęczenie, oceny w pętli (M7) | T15 | G4 | [M7](STAGE-5-TODO.md#L2337) |
+| C14 | Koniec meczu, statystyki, przekazanie do etapu 6 (M8) | T16 | G4 | [M8](STAGE-5-TODO.md#L2347) |
+| C15 | Dwa pełne mecze, dwa ślady, wyjaśnione rozbieżności (M10) | T17 | G5 | [M10](STAGE-5-TODO.md#L2368) |
 
 ## Czego ta lista nie zawiera
 
@@ -71,8 +100,8 @@ C15                            (G5)
 
 C0 jest równoległe i nie blokuje C1; wraca przy C8.
 
-Regresje uzupełnione: core 138/138, w tym 115 checkerów Makefile i naprawiony
-case 63. [Port/live](PORT-LIVE-2026-10-26.md): cztery wywołania fragmentu
-decyzji na wspólnych wejściach, 135 RNG, 0 różnic; nie zamyka C4.
-Nie podnosić pokrycia za samą obecność fragmentu funkcji; poprzedni inwentarz
-50 callees pochodził z obciętej odpowiedzi Ghidry.
+Regresje na 2026-11-05: **455/455 core**, 314/314 korpusów pętli
+i known-red 1/1; raporty [główny](experiments/regression-full-core-2026-11-05.json)
+i [known-red](experiments/regression-20261105-202304.json).
+Nie podnosić pokrycia za samą obecność fragmentu funkcji; inwentarz callees
+z 2026-10-26 (25/50) wymaga przeliczenia na bieżącym grafie.

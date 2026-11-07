@@ -1,6 +1,7 @@
 package main
 
 import "core:fmt"
+import "core:encoding/json"
 import "core:os"
 
 import m "../../src/sim/match"
@@ -16,7 +17,36 @@ check :: proc(name: string, got: m.Period_Result, want_kind: m.Period_Kind, want
 	}
 }
 
+check_half_time_live :: proc(path: string) {
+	Fields :: struct {
+		tick, period_end: i16,
+		added, event: i8,
+	}
+	Call :: struct {
+		entry, exit: Fields,
+		result: u8,
+	}
+	data, err := os.read_entire_file(path, context.allocator)
+	if err != nil {os.exit(2)}
+	defer delete(data)
+	report: struct {boundary: i16, calls: []Call}
+	if json.unmarshal(data,&report)!=nil || report.boundary!=495 || len(report.calls)==0 {os.exit(2)}
+	transitions := 0
+	for call in report.calls {
+		input := m.Period_State{clock=call.entry.tick,period=call.entry.period_end,period_byte=call.entry.added,state=call.entry.event}
+		if input.period != 495 || call.result > 1 {os.exit(2)}
+		got := m.period_transition(&input)
+		kind: m.Period_Kind = call.result==1 ? .HalfTime : .None
+		check("live half-time",got,kind,call.result,call.exit.period_end,call.exit.tick,call.exit.event)
+		if got.period_byte!=call.exit.added {fmt.eprintln("live half-time added time mismatch",got.period_byte,call.exit.added);os.exit(3)}
+		transitions += int(got.kind==.HalfTime)
+	}
+	if transitions!=1 {os.exit(3)}
+	fmt.printf("live_period_calls=%d transitions=%d mismatches=0\n",len(report.calls),transitions)
+}
+
 main :: proc() {
+	if len(os.args)==3 && os.args[1]=="--half-time-live" {check_half_time_live(os.args[2]);return}
 	cases := 0
 	// Half-time: 495 -> 990, clock 495, side from +8EB6.
 	{

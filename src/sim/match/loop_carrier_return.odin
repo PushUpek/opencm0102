@@ -7,11 +7,29 @@ import r "../random"
 loop_carrier_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];selected:=s.loop_carrier_selected;values:=s.loop_carrier_direction_values
  q:=int(selected[0]-FIXTURE_BASE);if q<PLAYERS||q+STRIDE>len(a){return {subject=p}}
- if a[0x8EBB]!=0&&g.position_box_target(u8(a[p+0x27]==0),i8(a[q+0x102]),i8(a[q+0x103])){return {ok=true,subject=p,boundary=0x006F137A}}
- if values[0]!=0{return {ok=true,subject=p,boundary=0x006F13E1}}
+ if a[0x8EBB]!=0&&g.position_box_target(u8(a[p+0x27]==0),i8(a[q+0x102]),i8(a[q+0x103])){
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F137A{return {ok=true,subject=p,boundary=0x006F137A}}
+  possible:=g.action_post_special(i8(selected[2]))||values[2]!=0
+  if !possible {
+   draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}}
+   possible=draw< -10
+  }
+  if possible {
+   draw,ok:=r.bounded(&s.model.random,table,3,s.model.precision);if !ok{return {subject=p}}
+   if draw!=0 {
+    s.loop_action_message={0x2168,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1}
+    message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+   }
+  }
+ }
+ if values[0]!=0{
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F13E1{return {ok=true,subject=p,boundary=0x006F13E1}}
+  return loop_carrier_apply(s,table,p,q,true)
+ }
  if values[2]!=0{return {ok=true,subject=p,boundary=0x006F12C0}}
  put_u16(a,q+0x198,u16(i16(i8(selected[2]))));a[q+4]+=1
- penalty:=u16(70);if role_query(a,0,p)&0x30!=0&&role_query(a,0,q)&0x880!=0{penalty=59}
+ role:=role_query(a,0,q)
+ penalty:=u16(70);if role&0x30!=0&&role&0x880!=0{penalty=59}
  put_u16(a,q+0x35,read_u16(a,q+0x35)-penalty)
  if read_u32(a,0xFF324)<77{return {ok=true,subject=p,boundary=0x006F1EA6}}
  if a[p+0x1D]!=0{return {ok=true,subject=p,boundary=0x006F39AF}}
@@ -22,7 +40,10 @@ loop_carrier_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   draw,ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !ok{return {subject=p}}
   if draw==0&&i16(selected[1])<score{return {ok=true,subject=p,boundary=0x006F39AF}}
  }
- if score>i16(selected[1]){return {ok=true,subject=p,boundary=0x006F283A}}
+ if score>i16(selected[1]){
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F283A{return {ok=true,subject=p,boundary=0x006F283A}}
+  return loop_carrier_outscore(s,table,p,q,score)
+ }
  possible:=g.action_post_special(i8(selected[2]))||values[2]!=0
  if !possible{
   draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}};possible=draw< -10
@@ -31,9 +52,22 @@ loop_carrier_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   draw,ok:=r.bounded(&s.model.random,table,2,s.model.precision);if !ok{return {subject=p}}
   if draw==0{return {ok=true,subject=p,boundary=0x006F1FBB}}
  }
- if selected[2]!=19{return {ok=true,subject=p,boundary=0x006F1F5E}}
- s.loop_action_message={0x1F62,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}
- message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+ code:=u32(0x1F62)
+ if selected[2]!=19 {
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F1F5E{return {ok=true,subject=p,boundary=0x006F1F5E}}
+  switch selected[2] {
+  case 1:return {ok=true,subject=p,boundary=0x006F1F7C}
+  case 33,45:
+  case 34,44:code=0x2150
+  case 41:code=0x1F61
+  case 42,43:code=0x1F64
+  case:code=0
+  }
+ }
+ if code!=0 {
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}
+  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+ }
  if !set_carrier(a,q){return {subject=p}}
  side:=a[p+0x27];x,y:=i8(a[p+0x102]),i8(a[p+0x103])
  if g.position_box_target(side,x,y){return {ok=true,subject=p,boundary=0x006F22DC}}
@@ -48,6 +82,21 @@ loop_carrier_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 loop_carrier_ball :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];command:=u8(s.loop_carrier_selected[2]);limit:=command==19?i16(400):(command==33||command==45)?i16(250):i16(100)
  if i16(read_u16(a,q+0x19C))>=limit||a[0x8EA9]==4||a[0x8EA9]==255{return {ok=true,subject=p,boundary=0x006F2448}}
+ placed := loop_contest_place_ball(s,table,p)
+ if !placed.ok || placed.boundary!=0 {return placed}
+ if read_u32(a,0xFF324)<79{return {ok=true,subject=p,boundary=0x006F23CD}}
+ s.loop_contest_busy_flag=0
+ if a[0x8EB2]==0{
+  if !loop_contest_busy(s,table,q) {return {subject=p}}
+  s.loop_contest_busy_flag=1
+ }
+ if read_u32(a,0xFF324)<80{return {ok=true,subject=p,boundary=0x006F2685}}
+ return loop_carrier_complete(s,table,p,q)
+}
+
+// 006F235A and 006F91F9 pass the same arguments to 006CD770.
+loop_contest_place_ball :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:]
  side:=a[p+0x27];if side>1{return {subject=p}}
  s.loop_contest_ball_args={u32(a[p+0x102]),u32(a[p+0x103]),1,u32(side==0),0,1,0}
  source:=Match_Random_Source{state=&s.model.random,table=table,precision=s.model.precision}
@@ -55,17 +104,17 @@ loop_carrier_ball :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
  placed,ok:=action_result(a,input,s.model.angles[:],nil,&source,203);if !ok{return {subject=p}}
  if placed.keeper_branch!=0{return {ok=true,subject=p,boundary=placed.keeper_branch==1?0x0070A910:0x0070C040}}
  if placed.boundary==ACTION_RESULT_FOLLOW{follow:=loop_follow_ball(s,table,p,input.target);if !follow.ok||follow.boundary!=0{return follow}}
- if read_u32(a,0xFF324)<79{return {ok=true,subject=p,boundary=0x006F23CD}}
- s.loop_contest_busy_flag=0
- if a[0x8EB2]==0{
-  first,first_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !first_ok{return {subject=p}}
-  second,second_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !second_ok{return {subject=p}}
-  bound:=3-i32(i32(i8(a[q+0x10D]))>first)-i32(i32(i8(a[q+0x10C]))>second)
-  busy,busy_ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !busy_ok{return {subject=p}}
-  a[q+0x2B]=u8(busy);s.loop_contest_busy_flag=1
- }
- if read_u32(a,0xFF324)<80{return {ok=true,subject=p,boundary=0x006F2685}}
- return loop_carrier_complete(s,table,p,q)
+ return {ok=true,subject=p}
+}
+
+loop_contest_busy :: proc(s:^Match_State,table:[]i32,q:int)->bool {
+ a:=s.fixture.arena[:]
+ first,first_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !first_ok{return false}
+ second,second_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !second_ok{return false}
+ bound:=3-i32(i32(i8(a[q+0x10D]))>first)-i32(i32(i8(a[q+0x10C]))>second)
+ busy,busy_ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !busy_ok{return false}
+ a[q+0x2B]=u8(busy)
+ return true
 }
 
 //006F2685 suffix, retaining the actual source-position bonus and busy flag.

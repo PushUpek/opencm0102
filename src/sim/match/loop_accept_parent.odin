@@ -26,18 +26,21 @@ loop_accept_parent :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
    lookup:=player_lookup(a,distances[:],{side=side,cell=cell,lane=lane,other_present=other!=0,other_byte=attribute},nil,&source);if !lookup.ok{return {subject=p}}
    s.loop_lookup_result=lookup.found?FIXTURE_BASE+lookup.player:0
    if lookup.found{
-    q:=int(lookup.player);distance,ok:=g.pitch_distance(i8(a[q+0x102]),i8(a[q+0x103]),4,a[q+0x27]==0?i8(11):i8(0));if !ok{return {subject=p}}
-    raw,valid:=n.sb_f32(transmute(u32)distance);if !valid{return {subject=p}}
-    bound:=n.sb_ftol(n.sb_add(n.sb_mul(raw,raw,s.model.precision),n.sb_mul(raw,raw,s.model.precision),s.model.precision))
-    draw,draw_ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !draw_ok{return {subject=p}}
-    if draw==0{return {ok=true,subject=p,boundary=0x006FA329}}
-    s.loop_action_message={0x1F78,FIXTURE_BASE,u32(a[q+0x2E]),u32(side),255,255,0,1}
-    if read_u32(a,0xFF324)<44{return {ok=true,subject=p,boundary=0x006FA3FB}}
-    message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
-    _,effect_ok:=boundary_state7_apply(a,a[q:q+STRIDE],side,i8(a[q+0x102]),i8(a[q+0x103]),read_u32(a,0xFF324)<45);if !effect_ok{return {subject=p}}
-    a[p+1]-=1
-    if read_u32(a,0xFF324)<45{return {ok=true,subject=p,boundary=0x006FA482}}
-    return loop_dispatch_finish(s,p)
+    q:=int(lookup.player)
+    draw,draw_ok:=loop_boundary_state7_draw(s,table,q);if !draw_ok{return {subject=p}}
+    if draw==0 {
+     if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006FA329{return {ok=true,subject=p,boundary=0x006FA329}}
+     // 006BB9A0 records phase 8 if the slot is free, then the accepted pass continues.
+     _ = commentary_slot_write(a,0xFFFF,FIXTURE_BASE+u32(q),0,0,8,a[q+0x102],a[q+0x103],255,255)
+    }else{
+     s.loop_action_message={0x1F78,FIXTURE_BASE,u32(a[q+0x2E]),u32(side),255,255,0,1}
+     if read_u32(a,0xFF324)<44{return {ok=true,subject=p,boundary=0x006FA3FB}}
+     message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+     _,effect_ok:=boundary_state7_apply(a,a[q:q+STRIDE],side,i8(a[q+0x102]),i8(a[q+0x103]),read_u32(a,0xFF324)<45);if !effect_ok{return {subject=p}}
+     a[p+1]-=1
+     if read_u32(a,0xFF324)<45{return {ok=true,subject=p,boundary=0x006FA482}}
+     return loop_dispatch_finish(s,p)
+    }
    }
   }else{
 
@@ -68,6 +71,16 @@ loop_accept_parent :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  s.loop_return_source=FIXTURE_BASE+u32(p)
  if loop_action_checkpoint(s,0x007137DF){return {ok=true,subject=p,boundary=0x007137DF}}
  return loop_dispatch_finish(s,p)
+}
+
+// 006FA3D2 and 006FAC14 use the selected player's distance to the goal.
+loop_boundary_state7_draw :: proc(s:^Match_State,table:[]i32,q:int)->(i32,bool) {
+ a:=s.fixture.arena[:];pc:=s.model.precision
+ distance,ok:=g.pitch_distance(i8(a[q+0x102]),i8(a[q+0x103]),4,a[q+0x27]==0?i8(11):i8(0));if !ok{return 0,false}
+ raw,valid:=n.sb_f32(transmute(u32)distance);if !valid{return 0,false}
+ squared:=n.sb_mul(raw,raw,pc)
+ bound:=n.sb_ftol(n.sb_add(squared,squared,pc))
+ return r.bounded(&s.model.random,table,bound,pc)
 }
 
 // A nested007103E0 completes its position chain before returning to006FA250.

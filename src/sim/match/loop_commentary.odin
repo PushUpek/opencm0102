@@ -1,6 +1,34 @@
 package match
 import g "../geometry"
 
+// The match caller drains pending commentary between two match roots.
+match_loop_display :: proc(s: ^Match_State, table: []i32, templates: []g.Commentary_Display_Template,
+ glyphs: map[u16]g.Commentary_Glyph_Metrics) -> (width_calls: int, ok: bool) {
+ a := s.fixture.arena[:]
+ queue, valid := loop_record(a,read_u32(a,0x8F7A),0x2D6C)
+ if !valid {return 0,false}
+ ring: [g.COMMENTARY_RING_BYTES]u8
+ copy(ring[:],queue)
+ random := s.model.random
+ reset := false
+ for attempts := 0; ring[5] != 0; attempts += 1 {
+  if attempts >= 12*128 {return 0,false}
+  taken, valid := g.commentary_display_take(ring[:],templates)
+  if !valid {return 0,false}
+  reset = reset || taken.reset_period
+  if !taken.found {continue}
+  at := 0x30+taken.slot*g.COMMENTARY_ENTRY_BYTES
+  calls, rendered := g.commentary_display_names(taken.text,ring[at:at+g.COMMENTARY_ENTRY_BYTES],glyphs,
+    &random,table,s.model.precision)
+  if !rendered {return 0,false}
+  width_calls += calls
+ }
+ copy(queue,ring[:])
+ if reset {put_u32(queue,0x2D68,0xFFFFFFFF)}
+ s.model.random = random
+ return width_calls,true
+}
+
 // Execute the actual queued action message from raw paused/live inputs.
 loop_commentary_apply :: proc(s:^Match_State,table:[]i32,p:int,v:[8]u32)->Loop_Off_Ball {
  a:=s.fixture.arena[:];ctx:=&s.loop_choice_context

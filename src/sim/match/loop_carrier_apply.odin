@@ -4,9 +4,12 @@ import r "../random"
 
 //006F13D5: a successful direction result applies disciplinary effects before
 // choosing the command-specific commentary. No helper outcome is supplied.
-loop_carrier_apply :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
+loop_carrier_apply :: proc(s:^Match_State,table:[]i32,p,q:int,prelude_done:=false)->Loop_Off_Ball {
  a:=s.fixture.arena[:];v:=s.loop_carrier_direction_values;selected:=s.loop_carrier_selected
- if a[0x8EBB]!=0&&g.position_box_target(u8(a[p+0x27]==0),i8(a[q+0x102]),i8(a[q+0x103])){return {ok=true,subject=p,boundary=0x006F137A}}
+ if !prelude_done&&a[0x8EBB]!=0&&g.position_box_target(u8(a[p+0x27]==0),i8(a[q+0x102]),i8(a[q+0x103])){
+  if read_u32(a,0xFF324)>=110&&s.loop_checkpoint!=0x006F137A{return loop_carrier_return(s,table,p)}
+  return {ok=true,subject=p,boundary=0x006F137A}
+ }
  if v[0]==0{return loop_carrier_return(s,table,p)}
  draw,ok:=r.bounded(&s.model.random,table,30,s.model.precision);if !ok{return {subject=p}}
  if draw==0&&selected[3]==0{return {ok=true,subject=p,boundary=0x006F13F7}}
@@ -17,8 +20,22 @@ loop_carrier_apply :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
  a[0xF5C9]=result.counters[0];a[0xF5FF]=result.counters[1];s.model.random=result.random
  s.loop_carrier_apply={u32(result.flag),result.float_bits,0,0,0}
  if read_u32(a,0xFF324)<85{return {ok=true,subject=p,boundary=0x006F1462}}
- if selected[2]!=45{return {ok=true,subject=p,boundary=0x006F1462}}
- s.loop_action_message={0x1FEA,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}
+ if selected[2]!=45&&read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006F1462}}
+ code:=u32(0x1FE9)
+ switch u8(selected[2]) {
+ case 1:code=0x1FF1
+ case 12:code=0x1FF4
+ case 19,33:code=0x1FEE
+ case 21:code=0x1FF0
+ case 34:code=0x1FF2
+ case 41:code=0x1FEF
+ case 42:code=0x1FEB
+ case 43:code=0x1FEC
+ case 44:code=0x1FED
+ case 45:code=0x1FEA
+ case 46:code=0x1FF3
+ }
+ s.loop_action_message={code,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  if read_u32(a,0xFF324)<86{return {ok=true,subject=p,boundary=0x006F161E}}
  secondary:=u32(0xFFFFFFFF)

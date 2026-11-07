@@ -1,5 +1,8 @@
 # Ocena bram po sesji 2026-10-25/26 (G2/G3)
 
+> Dokument historyczny. Najnowszy stan: sekcja „Aktualizacja — stan na
+> 2026-11-05” na końcu.
+
 Data: 2026-10-26. Zakres: sesja od commita `899d2df` do `9355605`.
 
 ## W skrócie
@@ -151,3 +154,72 @@ G2 i G3 pozostają otwarte.
 **Nadal brak**: dispatcher `007109F0` (13 162 B), ciało
 `00710ABD..00713CC5`, `00700BD0`, `00702050`, `006F09F0`, bramkarz
 `0070A910`/`0070C040`, 20 akcji w pętli. G2 i G3 pozostają otwarte.
+
+---
+
+## Aktualizacja — stan na 2026-11-05 (G2/G3 live)
+
+Sekcje powyżej opisują sesję 2026-10-25/26 i zostają jako historia. Poniżej
+stan po pomiarach live z 2026-11-05.
+
+**Co się zmieniło od tamtej oceny:**
+
+- pętla `006B98C0` przechodzi **55 z 55 obiegów** w scenariuszu kontrolowanym
+  (43 648 RNG, arena 1 MiB, zegar 72) i **40 z 55** w pomiarze live
+  ([LOOP-LIVE-G2-G3](LOOP-LIVE-G2-G3-2026-11-05.md));
+- dispatcher `007109F0` i wykonanie akcji `006FAD40` działają w głównej
+  ścieżce: **29 wykonań komendy 11** live (wynik `AL` 1 w 26, 0 w 3)
+  i **10 pełnych łańcuchów**;
+- regresje: **455/455 core**, 314/314 korpusów pętli, known-red 1/1.
+
+| Brama | Stan | Twardy licznik | Brakuje |
+|---|---|---|---|
+| G0 | **zamknięta** | 455/455 core, known-red 1/1 | — |
+| G1 | zamknięta operacyjnie (T8 deferred) | odcinki live 106–173 | formalna decyzja o T8 (D5 w TODO-EXECUTION); pełna minuta co jednostkę |
+| G2 | otwarta | 40/55 obiegów live i 31 801/43 356 RNG; 55/55 kontrolowanie | praca wywołującego `006DB2E8`, formater `006D7DAF`, skutki przerwy, 15 obiegów |
+| G3 | otwarta | 10/20 łańcuchów komendy 11 | 10 kolejnych łańcuchów w jednym przebiegu; blokady `006D0980`, `007024F9` |
+| G4 | otwarta | przerwa zarejestrowana live | przepisy, stan zawodników, 990 jednostek, koniec meczu |
+| G5 | otwarta | — | dwa pełne mecze |
+
+**Dlaczego G2 nadal otwarta** (kryterium bez zmian: pętla, okresy, dispatcher
+bez stubów sterowania, 55 jednostek, 0 „controlled suffix”):
+
+- 55 jednostek jest kontrolowanie, ale ślad live zatrzymuje się na 41. obiegu:
+  pięć losowań wywołującego na `006DB2E8` (cztery po obiegu 40, jedno po 41),
+  kursor RNG 8504 vs 8508;
+- formater `006D7DAF` zużywa w oknach 1/2/1 losowań; pierścień `006D78B0`
+  zgadza się bajtowo (216/216), ale reguły formatera nie są wykonane;
+- przerwa 495 → 990 jest w śladzie `d` (127 powrotów, 98 455 losowań),
+  lecz skutki okresu nie są porównane.
+
+**Dlaczego G3 nadal otwarta:** kryterium to 20 pełnych łańcuchów jednej klasy
+w jednym ciągłym przebiegu. Jest 10 w odcinku `c` i 3 w częściowym `e`;
+29 wykonań w `d` nie ma pełnego porównania łańcuchów.
+
+**Następna kolejność:** (1) `006DB2E8` i `006D7DAF`, (2) obiegi 41–55 z areną
+i kolejkami, (3) skutki przerwy z `d`, (4) G3 do 20 łańcuchów, (5) przepisy
+i 990 jednostek pod G4.
+
+Zasada bez zmian: procent etapu przeliczamy dopiero po przejściu bramy.
+
+## Pomiar z 2026-11-06
+
+- **G2 otwarta.** Odcinek `j` potwierdza pięć minut zwykłej gry.
+  Zgadza się 55/55 obiegów, pełna znormalizowana arena 1 MiB,
+  42 364 losowania w pętli, 110/110 próbek pierścienia i sześć
+  losowań wywołującego. Odcinek `halftime-edge` potwierdza przerwę
+  i pierwszy obieg po wznowieniu. Do odbioru T10 pozostaje ciągły
+  przebieg 990 jednostek. [Raport `j`](experiments/gates-live-20261106j-gate-check.json),
+  [raport przerwy](experiments/gates-live-20261106-halftime-edge-gate-check.json)
+- **G3 zamknięta dla komendy 11.** W odcinku `h` porównano
+  20 pełnych łańcuchów z posiadaniem, wynikiem i następną akcją.
+  Pierwsza granica po 20. łańcuchu to `006E1090`, decyzja o zmianie.
+
+**Pełny mecz 990 (2026-11-06):** odcinek `full-regulation` ma 809 obiegów,
+zegar 0→1015, przerwę w obiegu 414 i status 2 w obiegu 808, 635 439
+losowań pętli, 110 losowań formatera, 1618/1618 próbek pierścienia
+i 426 pomiarów szerokości. Port przechodzi obieg 0 i zatrzymuje się
+w obiegu 5 na `006F873D` po 5019 RNG, więc G2/T10 pozostaje otwarta. Drugi brak to publikacja
+`006D26B0` (99 RNG). [Raport](experiments/gates-live-20261106-full-regulation-gate-check.json)
+
+[Opis pomiaru i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md)

@@ -9,15 +9,18 @@ loop_ball_scan :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  dx,dy:=abs(tx-sx),abs(ty-sy)
  // The equal-cell traversal takes one vertical error step before testing the target.
  mode_flags:=read_u32(a,0xFF324)
- same_cell:=mode_flags>=107&&args[2]==11||mode_flags>=110&&args[2]==61
+ same_cell:=mode_flags>=107&&args[2]==11||mode_flags>=110&&(args[2]==61||args[2]==54)
  if dx==0&&dy==0&&(!same_cell||sx<0||sx>8||sy<0||sy>11){return {ok=true,subject=p,boundary=0x006CCB60}}
  wide_pass:=args[2]==8&&read_u32(a,0xFF324)>=110
- if args[2]!=0x1F && args[2]!=0x3C&&args[2]!=0x3D&&args[2]!=7&&!wide_pass&&args[2]!=11&&args[2]!=9&&args[2]!=92&&args[2]!=91&&args[2]!=62&&args[2]!=54&&args[2]!=55{return {ok=true,subject=p,boundary=0x006CCB60}}
+ lateral:=args[2]==93&&mode_flags>=110
+ cross:=args[2]==94&&mode_flags>=110
+ long_ball:=args[2]==9||args[2]==62||(args[2]==90&&mode_flags>=110)
+ if args[2]!=0x1F && args[2]!=0x3C&&args[2]!=0x3D&&args[2]!=7&&!wide_pass&&!lateral&&!cross&&!long_ball&&args[2]!=11&&args[2]!=92&&args[2]!=91&&args[2]!=54&&args[2]!=55&&args[2]!=52{return {ok=true,subject=p,boundary=0x006CCB60}}
  mode:=i32(0)
- if args[2]==91||args[2]==92||args[2]==55||wide_pass{mode=4
- }else if args[2]==9||args[2]==62{
+ if args[2]==91||args[2]==92||args[2]==55||args[2]==52||wide_pass||cross{mode=4
+ }else if long_ball{
   variant,ok:=r.bounded(&s.model.random,table,i32(quality_for_scan(s))+3000,s.model.precision);if !ok{return {subject=p}};mode=variant==0?4:5
- }else if args[2]!=7&&args[2]!=11{variant,ok:=r.bounded(&s.model.random,table,4,s.model.precision);if !ok{return {subject=p}};mode=variant+1}
+ }else if args[2]!=7&&args[2]!=11&&!lateral{variant,ok:=r.bounded(&s.model.random,table,4,s.model.precision);if !ok{return {subject=p}};mode=variant+1}
  score:=i16(s.loop_accept_values[7]);quality:=i16(-100)
  if score> -100{quality=i16(s.loop_accept_values[0])}
  x,y:=sx,sy;error:=0;step_x:=tx>=sx ? 1 : -1;step_y:=ty>=sy ? 1 : -1

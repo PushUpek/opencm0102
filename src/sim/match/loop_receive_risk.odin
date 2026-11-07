@@ -19,7 +19,7 @@ loop_receive_recovery :: proc(s:^Match_State,p:int)->(out:rec.Recovery_Refresh_I
 }
 
 // 006F72FE calls the actual two-player 006CFE10 with flag zero.
-// Event registration remains an explicit boundary when selected.
+// Event registration uses the match's captured registry when available.
 loop_receive_risk :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  result:=loop_pair_risk(s,table,p,s.loop_receive_selected,i16(s.loop_arrival_values[3]));if !result.ok||result.boundary!=0{return result}
  if loop_receive_checkpoint(s,0x006F7303){return {ok=true,subject=p,boundary=0x006F7303}}
@@ -35,9 +35,12 @@ loop_pair_risk :: proc(s:^Match_State,table:[]i32,p:int,selected:[6]u32,source_c
  injuries:=make([][48]u8,count);defer delete(injuries);for &row,j in injuries{copy(row[:],raw[j*48:(j+1)*48])}
  input:=g.Action_Pair_Risk_Input{first={random=s.model.random,precision=s.model.precision,field4d=read_u32(a,p+0x4D),info2d=info0,recovery=first,injury_rows=injuries,injury_classes=classes}}
  players:[2][446]u8;copy(players[0][:],a[p:p+STRIDE]);row1:[]u8
+ record_ids:=[2]i32{first.id,0}
+ positions:=[2]int{p,0}
  if tokens[1]!=0 {
   q:=int(tokens[1]-FIXTURE_BASE);record,record_ok:=loop_record(a,tokens[1],STRIDE);if !record_ok{return {subject=p}};copy(players[1][:],record)
   second,second_row,info1,valid:=loop_receive_recovery(s,q);if !valid{return {subject=p}};row1=second_row
+  record_ids[1]=second.id;positions[1]=q
   input.link=.Distinct;if q==p{input.link=.Same_Player}else if read_u32(a,p+0x69)==read_u32(a,q+0x69){input.link=.Shared_Metadata}
   input.second_recovery=second;input.second_info2d=info1;input.second_field4d=read_u32(a,q+0x4D)
  }
@@ -47,6 +50,19 @@ loop_pair_risk :: proc(s:^Match_State,table:[]i32,p:int,selected:[6]u32,source_c
  s.model.random=risk.random
  field:=read_u32(a,p+0x4D);if field>>31!=0||field<0x457A0000{return {ok=true,subject=p,boundary=0x006D0980}}
  commands:=[2]i16{source_command,i16(i8(selected[2]))};factors:=risk.factor_bits;severity:=risk.severity
+ if s.loop_event_registry!=nil {
+  events,valid:=g.action_loop_events({players=players,tokens=tokens,record_ids=record_ids,
+   info2d={info0,input.second_info2d},commands=commands,factors=factors,kind=risk.injury_kind,
+   severity=severity,designated=read_u32(a,0xF582),match_mode=a[0x8EA9],
+   counter=i16(read_u16(a,0xF639)),match_flag=a[0x8EB5],random=s.model.random,
+   precision=s.model.precision},table,s.loop_event_registry)
+  if !valid{return {subject=p}}
+  for token,side in tokens {
+   if token!=0{at:=positions[side];copy(a[at:at+STRIDE],events.players[side][:])}
+  }
+  put_u16(a,0xF639,u16(events.counter));a[0x8EB5]=events.match_flag;s.model.random=events.random
+  return {ok=true,subject=p}
+ }
  for side in 0..<2 {
   if tokens[side]==0{continue}
   corrected,corrected_ok:=g.action_loop_correction({players=players,tokens=tokens,designated=read_u32(a,0xF582),side=u8(side),commands=commands,factors=factors,severity=severity,precision=s.model.precision});if !corrected_ok{return {subject=p}}

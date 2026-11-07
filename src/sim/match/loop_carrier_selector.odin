@@ -3,7 +3,7 @@ import g "../geometry"
 import n "../numeric"
 import r "../random"
 
-// Actual006F0E58: scoped17/18 selection; accepted15 remains a boundary.
+// Actual 006F0E58 selection for the reached kinds 15, 17 and 18.
 loop_carrier_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];source:=FIXTURE_BASE+u32(p)
  later15:=!s.loop_carrier_scoped&&read_u32(a,0xFF324)>=14&&s.loop_carrier_values[2]==15
@@ -24,6 +24,8 @@ loop_carrier_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
    s.model.random=factor.random
    s.loop_carrier_candidate={source,FIXTURE_BASE+u32(q),factor.factor,factor.distance,s.loop_carrier_values[2],u32(side),0,0,0}
    if read_u32(a,0xFF324)<9||(s.loop_checkpoint==0x006C8B3C&&(read_u32(a,0xFF324)<14||later15)){return {ok=true,subject=p,boundary=0x006C8B3C}}
+   pc:=s.model.precision
+   fallback:=u8(19)
    if later15 {
     if read_u32(a,0xFF324)<15{return {ok=true,subject=p,boundary=0x006C8B3C}}
     base:=i32(10);if role_query(a,0,p)==1{base=3}else if read_u16(a,q+0x198)&0x100!=0{base=5}
@@ -31,40 +33,40 @@ loop_carrier_selector :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
     s.model.random=gate.random;s.loop_carrier_candidate[6]=gate.threshold;s.loop_carrier_candidate[8]=transmute(u32)gate.result
     if read_u32(a,0xFF324)<16||s.loop_checkpoint==0x006C8DD2{return {ok=true,subject=p,boundary=0x006C8DD2}}
     if !gate.accepted{continue}
-    return {ok=true,subject=p,boundary=0x006C8DE5}
-   }
-   if role_query(a,0,q)==1{return {ok=true,subject=p,boundary=s.loop_carrier_values[2]==18?u32(0x006C8F49):u32(0x006C8E11)}}
-   // Actual kind17/18 branches, zero final selector argument. Keep PC rounding
-   // and the double spill before comparing the signed draw plus source104.
-   base:=i32(s.loop_carrier_values[2]==18?8:12);if role_query(a,0,p)==1{base=3}else if read_u16(a,q+0x198)&0x100!=0{base=s.loop_carrier_values[2]==18?4:8}
-   pc:=s.model.precision
-   threshold:=n.sb_sub(n.sb_int(i32(i8(a[q+0x10A]))+i32(i8(a[q+0x10D]))),n.sb_mul(n.action_target_reload(initial.distance),n.sb_f64(0x3fe0000000000000),pc),pc)
-   raw:=n.action_direction_double_bits(threshold)
-   bound,bound_ok:=n.sb_div(n.sb_int(base),n.action_target_reload(factor.factor),pc);if !bound_ok{return {subject=p}}
-   draw,draw_ok:=r.bounded(&s.model.random,table,n.sb_ftol(bound),pc);if !draw_ok{return {subject=p}}
-   result:=draw+i32(i8(a[p+0x104]))
-   s.loop_carrier_candidate[6]=u32(raw);s.loop_carrier_candidate[7]=u32(raw>>32);s.loop_carrier_candidate[8]=transmute(u32)result
-   if read_u32(a,0xFF324)<10||s.loop_checkpoint==0x006C8F0A{return {ok=true,subject=p,boundary=0x006C8F0A}}
-   if n.sb_compare(n.sb_int(result),n.sb_f64(raw))<0{
+    if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006C8DE5{return {ok=true,subject=p,boundary=0x006C8DE5}}
+    fallback=33
+   } else {
+    if role_query(a,0,q)==1{return {ok=true,subject=p,boundary=s.loop_carrier_values[2]==18?u32(0x006C8F49):u32(0x006C8E11)}}
+    // Actual kind17/18 branches, zero final selector argument. Keep PC rounding
+    // and the double spill before comparing the signed draw plus source104.
+    base:=i32(s.loop_carrier_values[2]==18?8:12);if role_query(a,0,p)==1{base=3}else if read_u16(a,q+0x198)&0x100!=0{base=s.loop_carrier_values[2]==18?4:8}
+    threshold:=n.sb_sub(n.sb_int(i32(i8(a[q+0x10A]))+i32(i8(a[q+0x10D]))),n.sb_mul(n.action_target_reload(initial.distance),n.sb_f64(0x3fe0000000000000),pc),pc)
+    raw:=n.action_direction_double_bits(threshold)
+    bound,bound_ok:=n.sb_div(n.sb_int(base),n.action_target_reload(factor.factor),pc);if !bound_ok{return {subject=p}}
+    draw,draw_ok:=r.bounded(&s.model.random,table,n.sb_ftol(bound),pc);if !draw_ok{return {subject=p}}
+    result:=draw+i32(i8(a[p+0x104]))
+    s.loop_carrier_candidate[6]=u32(raw);s.loop_carrier_candidate[7]=u32(raw>>32);s.loop_carrier_candidate[8]=transmute(u32)result
+    if read_u32(a,0xFF324)<10||s.loop_checkpoint==0x006C8F0A{return {ok=true,subject=p,boundary=0x006C8F0A}}
+    if n.sb_compare(n.sb_int(result),n.sb_f64(raw))>=0{continue}
     if read_u32(a,0xFF324)<72{return {ok=true,subject=p,boundary=0x006C8F1D}}
-    role:=role_query(a,0,q);token:=FIXTURE_BASE+u32(q)
-    variant,variant_ok:=r.bounded(&s.model.random,table,4,pc);if !variant_ok||variant<0||variant>3{return {subject=p}}
-    codes:=[4]u8{42,45,43,46};first_command:=codes[variant]
-    cover,ahead,cover_ok:=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}
-    keeper:=read_u32(a,0xF58E+int(candidate[0x27])*4);keeper_y:=i8(0)
-    if keeper!=0{k,keeper_ok:=loop_record(a,keeper,STRIDE);if !keeper_ok{return {subject=p}};keeper_y=i8(k[0x103])}
-    flags,flags_ok:=g.action_target_flags({candidate=candidate,cover=cover,ahead=ahead,flag=flag,keeper_present=keeper!=0,keeper_y=keeper_y,role=role,random=s.model.random,precision=pc},table);if !flags_ok{return {subject=p}}
-    flag=flags.flag;s.model.random=flags.random
-    relation,relation_ok:=loop_receive_relation(a,q,p)
-    score,score_ok:=g.action_target_score({candidate=candidate,source=src,source_present=true,source_matches=read_u32(a,q+0x1A6)==source,flag=flag,command=44,relation=relation,random=s.model.random,precision=pc},table);if !score_ok||(!relation_ok&&score.relation_calls!=0){return {subject=p}}
-    s.model.random=score.random
-    staff,staff_ok:=loop_record(a,read_u32(a,q+0x69),110);if !staff_ok{return {subject=p}}
-    dx:=abs(int(i8(candidate[0x102]))-4);dy:=abs(int(i8(candidate[0x103]))-(candidate[0x27]==1?11:0));if dx>8||dy>11{return {subject=p}}
-    distances:=g.DISTANCE_BITS
-    tail,tail_ok:=g.action_target_tail({classify={candidate=candidate,base_score=score.score,context_action=u8(s.loop_carrier_values[2]),side=initial.side,first_command=first_command,fallback_command=19,bonus_command=score.command,flag=flag,match_state=a[0x8EA9],staff5c=i8(staff[0x5C]),role=role,distance_bits=factor.distance,random=s.model.random,precision=pc},final={match_state=i8(a[0x8EA9]),match_intensity=i8(a[0x8EAA]),match_angle=i16(read_u16(a,0x8ED8)),role=role,distance_bits=distances[dy*9+dx],carrier_present=read_u32(a,0xF582)!=0,carrier_self=read_u32(a,0xF582)==token},current=winner,candidate_token=token},table);if !tail_ok{return {subject=p}}
-    s.model.random=tail.random;winner=tail.winner
-    if tail.final_called{out1=tail.final.output1;out2=tail.final.output2}
    }
+   role:=role_query(a,0,q);token:=FIXTURE_BASE+u32(q)
+   variant,variant_ok:=r.bounded(&s.model.random,table,4,pc);if !variant_ok||variant<0||variant>3{return {subject=p}}
+   codes:=[4]u8{42,45,43,46};first_command:=codes[variant]
+   cover,ahead,cover_ok:=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}
+   keeper:=read_u32(a,0xF58E+int(candidate[0x27])*4);keeper_y:=i8(0)
+   if keeper!=0{k,keeper_ok:=loop_record(a,keeper,STRIDE);if !keeper_ok{return {subject=p}};keeper_y=i8(k[0x103])}
+   flags,flags_ok:=g.action_target_flags({candidate=candidate,cover=cover,ahead=ahead,flag=flag,keeper_present=keeper!=0,keeper_y=keeper_y,role=role,random=s.model.random,precision=pc},table);if !flags_ok{return {subject=p}}
+   flag=flags.flag;s.model.random=flags.random
+   relation,relation_ok:=loop_receive_relation(a,q,p)
+   score,score_ok:=g.action_target_score({candidate=candidate,source=src,source_present=true,source_matches=read_u32(a,q+0x1A6)==source,flag=flag,command=44,relation=relation,random=s.model.random,precision=pc},table);if !score_ok||(!relation_ok&&score.relation_calls!=0){return {subject=p}}
+   s.model.random=score.random
+   staff,staff_ok:=loop_record(a,read_u32(a,q+0x69),110);if !staff_ok{return {subject=p}}
+   dx:=abs(int(i8(candidate[0x102]))-4);dy:=abs(int(i8(candidate[0x103]))-(candidate[0x27]==1?11:0));if dx>8||dy>11{return {subject=p}}
+   distances:=g.DISTANCE_BITS
+   tail,tail_ok:=g.action_target_tail({classify={candidate=candidate,base_score=score.score,context_action=u8(s.loop_carrier_values[2]),side=initial.side,first_command=first_command,fallback_command=fallback,bonus_command=score.command,flag=flag,match_state=a[0x8EA9],staff5c=i8(staff[0x5C]),role=role,distance_bits=factor.distance,random=s.model.random,precision=pc},final={match_state=i8(a[0x8EA9]),match_intensity=i8(a[0x8EAA]),match_angle=i16(read_u16(a,0x8ED8)),role=role,distance_bits=distances[dy*9+dx],carrier_present=read_u32(a,0xF582)!=0,carrier_self=read_u32(a,0xF582)==token},current=winner,candidate_token=token},table);if !tail_ok{return {subject=p}}
+   s.model.random=tail.random;winner=tail.winner
+   if tail.final_called{out1=tail.final.output1;out2=tail.final.output2}
   }
  }
  if winner.player!=0 {

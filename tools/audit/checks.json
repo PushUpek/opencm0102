@@ -177,6 +177,15 @@
       "profile": "core"
     },
     {
+      "id": "selection_action_target",
+      "checker": "tools/check_selection_action_target",
+      "corpus": "build/selection-action-target-original.bin",
+      "args": [],
+      "expect": "cases=331776 RNG=1028808 mismatches=0",
+      "report": "research/experiments/selection-action-target-2026-11-07.json",
+      "profile": "core"
+    },
+    {
       "id": "pitch_distance",
       "checker": "tools/check_pitch_distance",
       "corpus": "build/pitch-distance-original.bin",
@@ -7976,6 +7985,34 @@
       "optimization": "speed",
       "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-same-cell-scan-calls55-result.json",
       "validation": "Private original execution from explicitly classified raw input; full 1 MiB state, ordered RNG and initialized caller ABI. Continuous invocation budget and actual completions are encoded in the corpus; no live/full-match acceptance."
+    },
+    {
+      "id": "loop_refresh_prefix55_20261107",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/gates-live-20261107-refresh-prefix55.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix55.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix55.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix55.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix55.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=44000 mismatches=0.*live_root_returns_matched=55.*live-queue samples 110 110.*live-physical samples 110",
+      "report": "research/experiments/gates-live-20261107-refresh-prefix55-window.json",
+      "profile": "core"
     }
   ]
 }

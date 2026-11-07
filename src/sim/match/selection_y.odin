@@ -50,7 +50,7 @@ selection_y_adjust :: proc(
 			qualifies = my < py && py < 4
 		}
 		if qualifies && i8(arena[player_at+0x109]) != 0 {
-			ahead := i8(count_ahead(arena, u8(side), py))
+			ahead := i8(count_ahead(arena, u8(side), py, exclude_carrier=true))
 			draw := match_roll(rng, source, 3)
 			if i32(ahead) < i32(draw)+1 {adjusted = true}
 		}

@@ -62,7 +62,18 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
     if flag==0{if a[0x9032+which*0xD0+0x19]!=0{return {ok=true,boundary=0x0053B900}};continue}
    }
   }
-  if s.loop_restart_changed[which]{return {ok=true,boundary=0x006C5ABF}}
+  if s.loop_restart_changed[which] {
+   // 006C5D28: an AI side with no manager record takes the neutral option
+   // group without consulting the previous style.
+   neutral := a[0x1AB+which]==2 && read_u32(a,0x9051+which*0xD0)==0 &&
+              read_u32(a,0xFF324)>=110 && s.loop_checkpoint==0
+   if !neutral && (read_u32(a,0xFF324)<110 || s.loop_checkpoint!=0 || a[0x1AB+which]!=2 ||
+      read_u32(a,0x9051+which*0xD0)!=0 || read_u16(a,0x8ED0)<=1 ||
+      s.loop_restart_previous[which]>=3 || (s.loop_restart_previous[which]==1 && s.loop_restart_flags[which])) {
+    return {ok=true,boundary=0x006C5ABF}
+   }
+   loop_restart_neutral_flags(a,which)
+  }
  }
  if s.loop_checkpoint==0x006C626A{return {ok=true,boundary=0x006C626A}}
  if a[0x8EBB]!=0&&a[0x8EB2]!=3&&a[0x8EB2]!=5{
@@ -73,14 +84,20 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    if side>1{return {ok=true,boundary=0x006C635B}}
    distance,ok:=g.pitch_distance(i8(a[0x8EA7]),i8(a[0x8EA8]),4,side==0?i8(11):i8(0))
    if !ok{return {}}
-   if distance>=5{return {ok=true,boundary=0x006C635B}}
-   if mode==91{return {ok=true,boundary=0x006C68D6}}
-   return loop_restart7_prepare(s,table)
+   if distance<5 {
+    if mode==91{return {ok=true,boundary=0x006C68D6}}
+    return loop_restart7_prepare(s,table)
+   }
+   if mode<110{return {ok=true,boundary=0x006C635B}}
   }
   fixture,valid:=loop_record(a,read_u32(a,0x4792),0x50);if !valid{return {}}
   score:=g.score_context({side=0,mode=0,home=a[0xF5BD],away=a[0xF5F3],previous_home=fixture[0x4B],previous_away=fixture[0x4C],fixture_type=i16(read_u16(fixture,0x30)),flags=read_u16(fixture,0x38),period=i16(read_u16(a,0x8ED4))})
   home,away:=i32(i8(score.values[0])),i32(i8(score.values[1]));special:=score.values[2]!=0
-  if home<away||(home==away&&!special){draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}};if draw==0{return {ok=true,boundary=0x0084B8B0}}}
+  if home<away||(home==away&&!special){
+   draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}}
+   // 0084B8B0 returns false before formatting when there is no home coach.
+   if draw==0&&(s.loop_checkpoint==0x0084B8B0||read_u32(a,0x904D)!=0){return {ok=true,boundary=0x0084B8B0}}
+  }
   first,first_ok:=r.bounded(&s.model.random,table,away-home+1,pc);if !first_ok{return {}}
   if first==0||(away<=home&&(home!=away||special)){
    second,ok:=r.bounded(&s.model.random,table,home-away+5,pc);if !ok{return {}}
@@ -99,10 +116,32 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
     return loop_restart_story_select(s,table,fixture)
    }
   }
-  return {ok=true,boundary=0x006C6420}
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint!=0||read_u32(a,0xFF260)!=0x31444C57||read_u32(a,0xFF300)!=0x31595453{
+   return {ok=true,boundary=0x006C6420}
+  }
+  club:=loop_restart_club_story(s,read_u32(fixture,0x1C))
+  if !club.ok||club.boundary!=0x006C66A3{return club}
+  return loop_restart_story_select(s,table,fixture,1)
  }
  if read_u32(a,0xFF320)!=0&&s.loop_checkpoint!=0x006C4290{return loop_restart_dispatch(s,table)}
  return {ok=true,boundary=0x006C4290}
+}
+
+// 006C5D28: neutral tactics without manager overrides or an announcement.
+loop_restart_neutral_flags :: proc(a: []u8, side: int) {
+ tactics := 0x91E2+side*0x18E3
+ team_flags := tactics+0x584
+ // The three calls to 005B50D0 replace separate option groups.
+ put_u32(a,team_flags,(read_u32(a,team_flags)&~u32(0x3F800))|0x22800)
+ put_u32(a,tactics+0x187F,0)
+ for index in 0..<20 {
+  player := PLAYERS+(side*20+index)*STRIDE
+  slot := int(i8(a[player+0x19]))
+  if slot<0 || slot>10 {continue}
+  // 005B5290 selects the neutral movement option for each active slot.
+  flags := tactics+0x188B+slot*8
+  put_u32(a,flags,(read_u32(a,flags)&~u32(0xC00000))|0x400000)
+ }
 }
 
 loop_restart_notify_flag :: proc(s:^Match_State,id:u32)->(u32,bool){
@@ -137,8 +176,18 @@ loop_restart_club_story :: proc(s:^Match_State,token:u32)->Loop_Off_Ball {
   eligible=transmute(i32)id<transmute(i32)(total-extra)&&transmute(i32)read_u32(nation,0x88)>150
  }else{
   league_token:=read_u32(club,0x57);if league_token==0{return done}
-  // 00540A50 called with required=1. Its early return reads no alias globals.
-  if club[0x244]!=0{return {ok=true,boundary=0x00540AF6}}
+  if club[0x244]!=0 {
+   if read_u32(a,0xFF400)!=0x31534C41{return {ok=true,boundary=0x00540AF6}}
+   countries:=[3]u32{read_u32(a,0xFF404),read_u32(a,0xFF408),read_u32(a,0xFF40C)}
+   pairs:[82]rec.Club_Alternate_Pair
+   for &pair,index in pairs {
+    offset:=0xFF410+8*index
+    pair={read_u32(a,offset),read_u32(a,offset+4)}
+   }
+   alternate:=rec.club_alternate(id,true,read_u32(nation,0),countries,1,club[0x244],0,pairs[:])
+   club[0x244]=alternate.flag
+   if alternate.found&&alternate.direction==0{return done}
+  }
   if read_u32(a,0xFF26C)==0{return done}
   slot_token:=read_u32(a,entry+8);if slot_token==0{return {}}
   slot,slot_ok:=loop_record(a,slot_token,4);if !slot_ok{return {}}
@@ -147,8 +196,8 @@ loop_restart_club_story :: proc(s:^Match_State,token:u32)->Loop_Off_Ball {
  if !eligible{return done}
  // 0053B900 uses the same signed upper-partition threshold.
  if !regular{return done}
- // 005A0590 repeats the same alias early return before indexing finances.
- if club[0x244]!=0{return {ok=true,boundary=0x00540AF6}}
+ // The eligibility check rejected a reverse alias. 005A0590 keeps the
+ // original finance row for a forward alias or a null result.
  rating,rating_ok:=loop_record(a,read_u32(a,entry+12),2);if !rating_ok{return {}}
  if i16(read_u16(rating,0))>=3000{return done}
  balance,balance_ok:=loop_record(a,read_u32(a,entry+16),8);if !balance_ok{return {}}
@@ -158,24 +207,23 @@ loop_restart_club_story :: proc(s:^Match_State,token:u32)->Loop_Off_Ball {
  return done
 }
 
-// 006C66A3..006C68D6. Literal runtime club IDs and country classification;
-// actual optional commentary remains a boundary when this path selects it.
-loop_restart_story_select :: proc(s:^Match_State,table:[]i32,fixture:[]u8)->Loop_Off_Ball {
- a:=s.fixture.arena[:];code:=u32(0);side:=u32(0)
+// 006C6435 / 006C66A3: story and commentary for the selected club.
+loop_restart_story_select :: proc(s:^Match_State,table:[]i32,fixture:[]u8,story_side:u8=0)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];code:=u32(0);side:=u32(story_side)
  if s.loop_restart_notify!=0 {
-  club,ok:=loop_record(a,read_u32(fixture,0x20),0x57);if !ok{return {}}
+  club,ok:=loop_record(a,read_u32(fixture,0x20-int(story_side)*4),0x57);if !ok{return {}}
   nation,valid:=loop_record(a,read_u32(club,0x53),0x78);if !valid{return {}}
-  if nation[0x77]==8{code=0x2129;side=1}
+  if nation[0x77]==8{code=0x2129;side=1-u32(story_side)}
  }
  if code==0 {
-  home,ok:=loop_record(a,read_u32(fixture,0x1C),0x57);if !ok{return {}}
-  id:=read_u32(home,0);codes:=[7]u32{0x2127,0x2128,0x2163,0x2166,0x212B,0x212C,0x212D}
+  club,ok:=loop_record(a,read_u32(fixture,0x1C+int(story_side)*4),0x57);if !ok{return {}}
+  id:=read_u32(club,0);codes:=[7]u32{0x2127,0x2128,0x2163,0x2166,0x212B,0x212C,0x212D}
   for candidate,j in codes {
    draw,valid:=r.bounded(&s.model.random,table,2,s.model.precision);if !valid{return {}}
    if draw==0&&id==read_u32(a,0xFF304+j*4){code=candidate;break}
   }
   if code==0 {
-   nation,valid:=loop_record(a,read_u32(home,0x53),0x77);if !valid{return {}}
+   nation,valid:=loop_record(a,read_u32(club,0x53),0x77);if !valid{return {}}
    switch i8(nation[0x76]) {
    case 4,12,13:
     draw,draw_ok:=r.bounded(&s.model.random,table,2,s.model.precision);if !draw_ok{return {}}
@@ -186,7 +234,9 @@ loop_restart_story_select :: proc(s:^Match_State,table:[]i32,fixture:[]u8)->Loop
  }
  if code!=0{
   s.loop_action_message={code,FIXTURE_BASE,255,side,255,255,0,1}
-  return {ok=true,boundary=0x006C68D1}
+  if read_u32(a,0xFF324)<110||s.loop_checkpoint!=0{return {ok=true,boundary=0x006C68D1}}
+  message:=loop_commentary_apply(s,table,0,s.loop_action_message)
+  if !message.ok||message.boundary!=0{return message}
  }
  if read_u32(a,0xFF320)!=0&&s.loop_checkpoint!=0x006C4290{return loop_restart_dispatch(s,table)}
  return {ok=true,boundary=0x006C4290}
@@ -195,7 +245,10 @@ loop_restart_story_select :: proc(s:^Match_State,table:[]i32,fixture:[]u8)->Loop
 loop_restart_dispatch :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  a:=s.fixture.arena[:]
  if a[0x8EB2]==2{return loop_restart_throwin(s)}
- if read_u32(a,0xFF324)>=46&&a[0x8EB2]==7{
+ if read_u32(a,0xFF324)>=110&&a[0x8EB2]==3{return loop_restart_corner(s,table)}
+ if read_u32(a,0xFF324)>=110&&a[0x8EB2]==4{return loop_restart_goal_kick(s)}
+ if read_u32(a,0xFF324)>=110&&a[0x8EB2]==8{return loop_restart_kickoff(s,table)}
+ if (read_u32(a,0xFF324)>=46&&a[0x8EB2]==7)||(read_u32(a,0xFF324)>=110&&a[0x8EB2]==6){
   if read_u32(a,0xFF324)>=47{return loop_restart7_prepare(s,table)}
   return {ok=true,boundary=0x006C4820}
  }

@@ -83,8 +83,13 @@ main :: proc() {
 	expect(out.ok && !out.adjusted && out.y == 2, "case4 low")
 	cases += 1
 
-	// 5. Side 1 E2 qualification uses match_y < player_y < 4.
+	// 5. Side 1 E2 excludes the carrier ahead of the player.
 	reset(1, 2, 1, 1, 1)
+	carrier := P+0x22D8
+	arena[carrier+0x19] = 0
+	arena[carrier+0x103] = 1
+	put_u32_at(0xF582, m.FIXTURE_BASE+u32(carrier))
+	expect(m.count_ahead(arena, 1, 2) == 1, "case5 ordinary count includes carrier")
 	values[0] = 0
 	out = m.selection_y_adjust(arena, P, 5, 2, 0x10, 0, rng)
 	expect(out.ok && out.adjusted && out.x == 4 && out.y == 2, "case5 side1")

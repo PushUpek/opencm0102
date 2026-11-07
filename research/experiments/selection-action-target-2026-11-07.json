@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-07T21:24:09.965089+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 331776,
+  "rng": 1028808,
+  "mismatches": 0,
+  "native_repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "corpus_sha256": "78245dcfad37c3807d5f3549c1b99e0eb2f3d247c4709b49cec7996fddbcd30b",
+  "sources_sha256": {
+    "src/sim/geometry/selection_action_target.odin": "42ef3206d03e0d0670876b3a84c33a44ea8e80f5fa6adaad28e91fbd3da0707b",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/random/stream.odin": "fcb804659d09018df7d9fb40f21190f8602100f39f352ade38288b0a6168b17f",
+    "src/sim/random/traced.odin": "0c75ba8e065f23d7d47dba9d2755eed79cbe60496778a06a07b575dad8a0e9a2",
+    "tools/check_selection_action_target/main.odin": "278b5dad9e9a886f4d4b378cf19604e6096fa754d3b3fb48a258b831e3554784",
+    "tools/penalty_oracle/selection_action_target.c": "3a78aaa903f1f86024cb1ddb1832b04132a1cf563412ce6f892ee1ec41e5ebed",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_selection_action_target.py": "f6e549c50b430a281b7271ad1a777d4ef34269343c6838a782ea0ab5072d142a",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "scope": "Original 006FA490 through acceptance argument preparation at 006FAB59; acceptance is not executed. Scripted bounded draws are explicit synthetic inputs, checked by site/bound/result. Pitch grid, angle thresholds, phase/variant/flag and PC24/53/64; not a live G2 match."
+}

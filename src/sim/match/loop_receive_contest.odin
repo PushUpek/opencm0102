@@ -52,7 +52,14 @@ loop_receive_owner :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
    if draw!=0{s.loop_action_message={0x2168,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1};return {ok=true,subject=p,boundary=0x006F7A25}}
   }
  }
- if s.loop_receive_direction_result!=0{return {ok=true,subject=p,boundary=0x006F7A32}}
+ if s.loop_receive_direction_result!=0{
+  // 006F7A32: a nonzero first direction result consumes RNG(30) before the
+  // apply/commentary continuation. A nonzero draw enters 006F7B20; the zero
+  // draw still needs the local-10 flag and the slot write.
+  draw30,ok:=r.bounded(&s.model.random,table,0x1e,s.model.precision);if !ok{return {subject=p}}
+  if draw30!=0{return loop_receive_apply(s,table,p)}
+  return {ok=true,subject=p,boundary=0x006F7A32}
+ }
  if i16(s.loop_arrival_values[0])<=i16(v[1]) {
   draw,ok:=r.bounded(&s.model.random,table,5,s.model.precision);if !ok{return {subject=p}}
   if draw==0{return loop_receive_second_direction(s,table,p)}
@@ -62,20 +69,28 @@ loop_receive_owner :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 
 loop_receive_after_direction :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];v:=s.loop_receive_selected;q:=int(v[0]-FIXTURE_BASE)
- if s.loop_receive_direction_values[2]!=0{return {ok=true,subject=p,boundary=0x006F8469}}
+ if s.loop_receive_direction_values[2]!=0&&read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006F8469}}
  put_u16(a,q+0x198,u16(i16(i8(v[2]))))
  if i8(s.loop_arrival_values[5])!=4 {
   a[q+4]+=1;role:=role_query(a,0,q);penalty:=u16(70);if role&0x30!=0&&role&0x880!=0{penalty=59};put_u16(a,q+0x35,read_u16(a,q+0x35)-penalty)
  }
  if i16(s.loop_arrival_values[0])>i16(v[1]){
   if read_u32(a,0xFF324)>=21&&i8(s.loop_arrival_values[5])==4{return loop_receive_source_win(s,table,p)}
+  if read_u32(a,0xFF324)>=110&&i8(s.loop_arrival_values[5])<4{return loop_receive_uncontested(s,table,p,q)}
   return {ok=true,subject=p,boundary=0x006F979B}
  }
- if v[2]!=21 {
-  if read_u32(a,0xFF324)<110||g.action_post_special(i8(v[2])){return {ok=true,subject=p,boundary=0x006F8D80}}
+ if read_u32(a,0xFF324)>=110 {
+  special:=g.action_post_special(i8(v[2]))||s.loop_receive_direction_values[2]!=0
+  if !special {
+   draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}}
+   special=draw< -10
+  }
+  if special&&g.position_box_target(a[q+0x27],i8(a[q+0x102]),i8(a[q+0x103])){return loop_receive_special_message(s,table,p,q)}
+ }else{
+  if v[2]!=21{return {ok=true,subject=p,boundary=0x006F8D80}}
+  draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}}
+  if draw< -10{return {ok=true,subject=p,boundary=0x006F8DAE}}
  }
- draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}}
- if draw< -10{return {ok=true,subject=p,boundary=0x006F8DAE}}
  if loop_receive_checkpoint(s,0x006F8DD1){return {ok=true,subject=p,boundary=0x006F8DD1}}
  return loop_receive_message(s,table,p)
 }
@@ -99,6 +114,38 @@ loop_receive_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  }
  s.loop_action_message={code,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}
  queued:=loop_commentary_apply(s,table,p,s.loop_action_message);if !queued.ok||queued.boundary!=0{return queued}
+ if loop_receive_checkpoint(s,0x006F9152){return {ok=true,subject=p,boundary=0x006F9152}}
+ return loop_receive_finish(s,table,p)
+}
+
+// 006F8E20..006F9152: optional command commentary after a special reception.
+loop_receive_special_message :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
+ if loop_receive_checkpoint(s,0x006F8E20){return {ok=true,subject=p,boundary=0x006F8E20}}
+ draw,ok:=r.bounded(&s.model.random,table,2,s.model.precision);if !ok{return {subject=p}}
+ if draw!=0{return loop_receive_message(s,table,p)}
+ a:=s.fixture.arena[:];code:=u32(0x1FE9)
+ switch u8(s.loop_receive_selected[2]) {
+ case 1:code=0x1FF1
+ case 12:code=0x1FF4
+ case 19,33:code=0x1FEE
+ case 21:code=0x1FF0
+ case 34:code=0x1FF2
+ case 41:code=0x1FEF
+ case 42:code=0x1FEB
+ case 43:code=0x1FEC
+ case 44:code=0x1FED
+ case 45:code=0x1FEA
+ case 46:code=0x1FF3
+ }
+ message:=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1})
+ if !message.ok||message.boundary!=0{return message}
+ if i8(s.loop_arrival_values[5])<4 {
+  value,valid:=r.bounded(&s.model.random,table,50,s.model.precision);if !valid{return {subject=p}}
+  code=0x20E8
+  switch value {case 0,2,5,6,9:code=0x20EB;case 1:code=0x20EA}
+  message=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,255,u32(a[q+0x27]==0),255,255,0,1})
+  if !message.ok||message.boundary!=0{return message}
+ }
  if loop_receive_checkpoint(s,0x006F9152){return {ok=true,subject=p,boundary=0x006F9152}}
  return loop_receive_finish(s,table,p)
 }

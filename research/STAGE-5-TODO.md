@@ -1,5 +1,129 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
+## Weryfikacja po zmianach 22:38 i diagnostyka obiegu 55 (2026-11-07)
+
+Po wpisie o 22:28 doszły tylko zmiany robocze z 22:38–22:41: gałąź wrzutu
+dla stanu 3 (`loop_dispatch.odin`), wolny przy `0x00710E14`, pole
+`corner_takers` i propagacja `rank.terminal`; przebudowa odczytu śladu
+w `tools/check_loop_prefix/main.odin`. Po tych zmianach nie powstał nowy
+raport.
+
+Rejestr 22:34–22:50 to doraźna diagnostyka obiegu 55 w katalogu `build/`:
+replay natywny wyboru, test wrażliwości oceny (rating ±100/±200 zmienia
+wynik o 25/50 punktów) i skan fizyczny po korzeniach. Harness natywny
+faultuje na korzeniach 5, 28, 29, 34, 54, a na 33 zgłasza niezgodność
+komentarza (`2173/1f4a`, RNG `16355/16353`); to jeszcze nie jest oracle
+dla tej ścieżki (`build/g2-native-full-physical-scan.log`).
+
+Weryfikacja na bieżącym kodzie: `make check` przechodzi dla dziewięciu
+pakietów, `loop_refresh_prefix55_20261107` PASS — 55 obiegów, 44 000 RNG,
+110/110 pierścienia i stanu, bez końcowej areny. Pełny prefiks `refresh`
+bez zmian: **63 obiegi / 44 554 RNG**, pierwsza różnica w obiegu 55 na
+`00711EFC` (**5386 wobec 5322**); kolejka i stan fizyczny 127/127.
+[Raport](experiments/gates-live-20261107-refresh-gate-check.json)
+Core **457/457** pochodzi z 22:25 i nie został powtórzony po edycji
+22:38. Ta sama 64-punktowa różnica oceny pozostaje jedyną blokadą śladu.
+
+## G2/T10 — odtworzenie od kickoffu (2026-11-07)
+
+Odcinek `gates-live-20261106-full-regulation` obejmuje cały mecz od
+kickoffu: **809 obiegów** (807 zwykłych, przerwa i koniec), zegar
+**0 → 1015**, okresy **495 / 990 / 0**, **635 439 losowań pętli**
+i **110 losowań formatera** (wszystkie na `006DB2E8`). Przerwa wypada
+w obiegu 414 (531 → 495, 495 → 990, status 4), a powrót w obiegu 808
+ma zegar 1015, okres 0 i **status 2**. Ślad ma 1618/1618 próbek
+pierścienia, 426 pomiarów szerokości (110 poniżej 300; RNG formatera w 52 oknach,
+bez liczenia znaków — brak kontekstu fontu), 195/195 akcji
+komendy 11, pełne migawki areny i rejestru oraz 6/6 przywróconych
+bajtów. [Raport](experiments/gates-live-20261106-full-regulation-gate-check.json)
+[Surowe dane](fixtures/loop-live-gates-2026-11-05.zip)
+
+Narzędzia obsługują pełny przebieg: kolektor prowadzi serię przez
+przerwę do końcowego statusu, weryfikator przyjmuje format serii
+`0x33533247` (budżet w nagłówku, pierścień w każdej próbce), a replay
+przygotowuje 809 obiegów. Port odtwarza **176 pełnych obiegów od kickoffu** oraz zgodny przedrostek
+**139 199 uporządkowanych losowań pętli** i **353/353 próbek pierścienia**.
+Zatrzymuje się w obiegu 176 (licząc od zera) na `006EECB0`,
+przed pełnym przeliczeniem zawodnika po zmianie atrybutu `+17` (zegar 227 → 228).
+Odtworzono także 23 losowania formatera i 220 zdarzeń akcji do tej granicy.
+Podłączono zakończenie strzału po odbiciu, prawidłowy wariant komentarza
+interwencji i zmianę atrybutu zawodnika; pełny przebieg nadal pozostaje do odbioru. [Diagnoza](LOOP-G2-CANDIDATE-2026-11-06.md)
+Regresje po rozszerzeniu do 176 obiegów: **455/455 core PASS**, `make check` PASS;
+`j` **55/55**, `halftime-edge` **2/2**, bez różnic. Replay powtórzony identycznie.
+[Raport regresji](experiments/regression-g2-core-2026-11-07.json).
+**G2/T10 pozostaje otwarta.** Odcinek `j` potwierdza okno pięciu minut,
+a `halftime-edge` potwierdza przerwę i wznowienie. Pełny przebieg oraz
+końcowa publikacja `006D26B0` nadal wymagają odbioru.
+
+
+
+Przeliczenie `006EECB0` jest podłączone po zmianie atrybutu `+17`, gdy wejście zawiera kontekst z tego samego zatrzymania. Adapter bieżącej areny: **264 wywołania / 121 440 porównań bajtów / 0 różnic** z x86, również po zmianie stanu i RNG. Stary korpus nie zawiera tego kontekstu, więc jego wynik 176 obiegów pozostaje bez rozszerzenia. [Dowody i następny krok](LOOP-REFRESH-INTEGRATION-2026-11-07.md).
+
+Dalszy pomiar z kontekstem przeliczenia przechodzi **55 obiegów / 44 000 RNG / 110 próbek pierścienia i stanu**, bez różnic. Pełny wybór celu: **331 776 przypadków / 1 028 808 losowań x86**, zero różnic na jawnie zadanych losowaniach. Pierwsza pozostała różnica nowego śladu: zakres `00711EFC` w obiegu 55 (5386 wobec 5322). [Dowody i kontynuacja](LOOP-G2-SELECTION-2026-11-07.md).
+
+
+## G3 domknięta dla komendy 11 (2026-11-06)
+
+[Dowody i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md#g3): odcinek `h` daje
+**20/20 pełnych łańcuchów komendy 11 w jednym przebiegu** — 69 obiegów,
+53 963 kolejnych losowań i 139/139 próbek pierścienia. Dwudziesty łańcuch
+kończy się przejściem do komendy 9 w obiegu 68; pierwsza granica wypada
+w obiegu 69, przed decyzją trenera `006E1090` (pierwsze natywne losowanie
+`006E12A5`). Odcinek `i` potwierdza 39 wykonań komendy 11 i 12 łańcuchów.
+**G3 zamknięta dla komendy 11; G2 pozostaje otwarta.**
+
+G2 ma potwierdzone okno pięciu minut w odcinku `j`. Zgadza się
+55/55 obiegów, pełna znormalizowana arena 1 MiB, 42 364 losowania
+w pętli i 110/110 próbek pierścienia. [Raport `j`](experiments/gates-live-20261106j-gate-check.json)
+Odcinek `k` daje 23 powroty do zegara 1015, port kończy okres 990 i dochodzi do
+oceny `006D26B0`, a migawka końcowa zgadza się w okresie, wyniku, zawodniku
+meczu, trzech współczynnikach resetu i 40/40 rezerwach.
+Po poprawkach odcinka `j` powtórzono **314/314 korpusów pętli** i
+`make check`. Wcześniejszy pomiar pozostałej części core dał
+141/141 ([raport](experiments/regression-nonloop-core-2026-11-06.json)).
+[Odbiór G3](experiments/gates-live-20261106h-gate-check.json).
+
+## G2 po wznowieniu i na końcu regulaminowego czasu (2026-11-06)
+
+**Okno pięciu minut jest potwierdzone.** Odin odtwarza `j` od zegara
+496 do 561 w okresie 990, bez kontrolowanego sufiksu. Zgadza się
+55/55 obiegów, końcowa arena 1 MiB po normalizacji, 42 364 losowania
+w pętli, 110/110 próbek pierścienia i 66/66 zdarzeń akcji. Wywołujący
+odtwarza sześć losowań formatera i 18 podstawień szerokości po dziewiątym
+obiegu. Do pętli wpięto wybór zawodnika do piłki bez adresata po
+wykopie w obiegu 41 i wybór celu zagrania w prawo w obiegu 45.
+W odcinku `k` zgadzają się 23 zwykłe powroty i 18 184 losowania,
+w tym cztery z ostatniego obiegu. Port kończy
+okres 990 i dochodzi do końcowej oceny zawodników `006D26B0`.
+Oryginał pomija aktualizację bilansu dla meczu z klubem prowadzonym
+przez człowieka. W fizycznej migawce zgadzają się okres, wynik,
+zawodnik meczu, trzy współczynniki resetu i rezerwy 40/40 zawodników.
+Ostatni powrót pętli nadal otwarty.
+Regenerację 40 zawodników w przerwie podłączono do pętli i zweryfikowano
+osobno na oryginalnym x86 w 480 przypadkach. **G2 pozostaje otwarta.**
+Odcinek `halftime-edge` potwierdza przerwę (519 → 495, okres
+495 → 990, status 4) i pierwszy obieg po wznowieniu (495 → 496).
+Zgadza się końcowa arena 1 MiB po normalizacji, rejestr zdarzeń,
+927 uporządkowanych losowań i 4/4 próbki pierścienia. Tablicę
+identyfikatorów klubów powiązanych i dane formatera odczytano dwukrotnie
+z tego samego procesu po pomiarze. Pełny przebieg 990 jednostek jest
+zmierzony w odcinku `full-regulation`; pozostaje przejście obiegu 0
+w obiegu 5 (`006F873D`). [Raport przerwy](experiments/gates-live-20261106-halftime-edge-gate-check.json)
+[Szczegóły i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md#g2-po-wznowieniu-i-na-końcu-regulaminowego-czasu-2026-11-06)
+
+## Weryfikacja pełnego profilu core (2026-11-05)
+
+Pełny przebieg standardowego runnera po ostatnich zmianach: **454/455 PASS**
+i jeden jednorazowy segfault kompilatora (`exit -11`, bez diagnostyki) na
+`loop_choice_live_20261027_choice_step`; natychmiastowa powtórka przeszła
+(**448 RNG, 0 różnic**), czyli **455/455 zielonych**. **314/314 korpusów pętli**
+i `make check` — dziewięć pakietów. EXE `0c78e7da…` i `test.sav` bez zmian.
+[Raport główny](experiments/regression-full-core-2026-11-05.json),
+[powtórka](experiments/regression-recheck-choice-step-2026-11-05.json).
+Serie live `gates-live-*` są poza `checks.json` (osobne narzędzie), a guards
+mutacji nadal dotyczą tylko korpusów kontrolowanych.
+**G3 zamknięta dla komendy 11. G2 pozostaje otwarta.**
+
 ## Pomiar live G2 i G3 (2026-11-05)
 
 [Przebieg i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md). Z 55 kolejnych
@@ -14,15 +138,30 @@ dało identyczne pierścienie w trzech oknach; pozostaje formater.
 
 W pierwszym odcinku potwierdzono **10 pełnych łańcuchów komendy 11**.
 Częściowy ślad drugiej połowy zawiera 32 takie akcje. Odin zgadza się
-w nim przez **8 obiegów**, **7 006 losowań** i **3 pełne łańcuchy**.
-W dziewiątym obiegu port wybiera zawodnika po strzale i rozstrzyga
-kierunek przez `006CFC60`. Zatrzymuje się na `007024F9`, kiedy
-wywołujący odbiera wynik. Ślad ma wejściową listę zdarzeń i nie ma zweryfikowanej
-migawki końcowej.
+w nim przez **8 obiegów**, **7 015 losowań** i **3 pełne łańcuchy**.
+W dziewiątym obiegu port kończy pionowy skan toru strzału.
+Zatrzymuje się na `00703A83` przed rozstrzygnięciem strzału.
+Ślad zawiera wejściową listę zdarzeń. Brakuje migawki końcowej.
 
-**G2 i G3 pozostają otwarte.** G2 wymaga zgodności 55 obiegów,
-pracy wywołującego i skutków okresów. G3 wymaga 20 pełnych
-łańcuchów jednej klasy w jednym ciągłym porównaniu.
+W drugiej połowie `h` port zgadza się przez **69 kolejnych obiegów**
+(zegar 496 → 571), **53 963 uporządkowane losowania** i **139/139 próbek
+pierścienia komentarzy**. **G3 odebrana dla komendy 11.** W tym samym
+przebiegu zgadza się **20/20 łańcuchów** z wynikiem, posiadaniem,
+pozycją piłki i następną akcją. Pierwsza granica po tym odcinku to
+decyzja trenera o zmianie na `006E1090`. Pierwszy dalszy odczyt RNG
+oryginału jest na `006E12A5`.
+W pierwszej połowie `i` przeniesiono gałąź po faulu. Zgadza się
+10 pełnych obiegów i 12 łańcuchów przed tą samą granicą.
+Z tekstu i metryk czcionki Odin wylicza **39/39 szerokości**.
+Zgadza się stan RNG po pięciu przerwach i 216/216 bajtów kolejki
+w każdej z nich. Pozostaje wpięcie harmonogramu wyświetlania.
+[Odcinek h](experiments/gates-live-20261106h-gate-check.json),
+[odcinek i](experiments/gates-live-20261106i-gate-check.json).
+
+**G2 pozostaje otwarta.** Liczba obiegów i próbki kolejki spełniają próg.
+Port sterowania porównał 77 wywołań funkcji okresu z pomiarem przerwy.
+Pozostały pełna arena w ciągłym pomiarze, wpięcie wywołującego
+oraz skutki przerwy i wznowienia w pętli.
 Przeszło **314/314 regresji pętli**.
 
 ## 55 pełnych obiegów we wspólnym scenariuszu (2026-11-05)

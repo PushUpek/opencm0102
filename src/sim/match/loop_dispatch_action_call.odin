@@ -77,14 +77,28 @@ loop_accept_score :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
 loop_accept_rank :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];action:=s.loop_action_args[2]
  wide_pass:=action==8&&read_u32(a,0xFF324)>=110
- if action!=55 && action!=0x3C && action!=0x1F&&action!=0x3D&&action!=7&&!wide_pass&&action!=9&&action!=11&&action!=92&&action!=91&&action!=62&&action!=54{return {ok=true,subject=p,boundary=0x006FAF21}}
+ lateral:=action==93&&read_u32(a,0xFF324)>=110
+ goal_kick:=action==90&&read_u32(a,0xFF324)>=110
+ corner:=action==52&&read_u32(a,0xFF324)>=110
+ cross:=action==94&&read_u32(a,0xFF324)>=110
+ if action!=55 && action!=0x3C && action!=0x1F&&action!=0x3D&&action!=7&&!wide_pass&&!lateral&&!goal_kick&&!corner&&!cross&&action!=9&&action!=11&&action!=92&&action!=91&&action!=62&&action!=54{return {ok=true,subject=p,boundary=0x006FAF21}}
  if action==55&&read_u32(a,0xFF324)<53{return {ok=true,subject=p,boundary=0x006FAF21}}
- base:=u16(read_u16(a,p+0x11A+int(action)*2)-u16(s.loop_accept_values[5]))
+ skill_at:=lateral?0x130:0x11A+int(action)*2
+ base:=u16(read_u16(a,p+skill_at)-u16(s.loop_accept_values[5]))
  rank:=transmute(i32)(u32(base)-s.loop_accept_values[3])
  // Table slot5 (commands91/92): BP uses p194 minus the distance noise only.
  if action==91||action==92{rank=i32(u16(read_u16(a,p+0x194)-u16(s.loop_accept_values[3])))}
- if action==55{rank=i32(u16(read_u16(a,p+0x182)-u16(i32(i16(s.loop_accept_values[3]))/5)))+300}
+ if action==55||corner{rank=i32(u16(read_u16(a,p+0x182)-u16(i32(i16(s.loop_accept_values[3]))/5)))+300}
+ if goal_kick{rank=i32(u16(read_u16(a,p+0x156)-u16(s.loop_accept_values[3])+300))}
  if action==54{rank=i32(u16(read_u16(a,p+0x186)-u16(s.loop_accept_values[3]*2)))}
+ // Table slot7 (command94) uses p12A even though its opcode is 0x5E.
+ if cross{
+  y:=i8(a[p+0x103]);side:=a[p+0x27];role:=role_query(a,0,p)
+  if (y==0||y==11)&&role&0x880!=0&&role_query_secondary(a,0,p)&0x880!=0{return {ok=true,subject=p,boundary=0x006FAF8D}}
+  skill:=read_u16(a,p+0x12A)
+  if y==0||y==11||(((side==1&&y<3)||(side==0&&y>8))&&role&0x880!=0){rank=i32(u16(skill-u16(s.loop_accept_values[5])))+25
+  }else{rank=transmute(i32)(u32(u16(skill-u16(i32(i16(s.loop_accept_values[3]))/3)))-s.loop_accept_values[5])}
+ }
  if action==7||wide_pass{
   y:=i8(a[p+0x103]);role:=role_query(a,0,p)
   if (y==0||y==11)&&role&0x880!=0{return {ok=true,subject=p,boundary=0x006FAF59}}
@@ -104,7 +118,7 @@ loop_accept_rank :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  s.loop_accept_values[7]=score
  if loop_action_checkpoint(s,0x006FB4BC){return {ok=true,subject=p,boundary=0x006FB4BC}}
  if action==55&&read_u32(a,0xFF324)<54{return {ok=true,subject=p,boundary=0x006FB4BC}}
- if i8(a[0x8EA9])==4||action==54||action==55{s.loop_selector_values={};return loop_action_risk(s,table,p)}
+ if i8(a[0x8EA9])==4||action==54||action==55||goal_kick||corner{s.loop_selector_values={};return loop_action_risk(s,table,p)}
  if loop_action_checkpoint(s,0x006FB4D2){return {ok=true,subject=p,boundary=0x006FB4D2}}
  return loop_action_selector(s,table,p)
 }

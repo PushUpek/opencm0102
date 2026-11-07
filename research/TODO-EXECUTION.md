@@ -1,5 +1,22 @@
 # TODO wykonawcze — od klocków do pierwszego meczu
 
+## Stan na 2026-11-07
+
+Odcinek `h` daje 69 kolejnych zgodnych obiegów i 53 963 uporządkowane
+losowania. G3 jest zamknięta dla komendy 11. Okno pięciu minut G2
+jest potwierdzone w `j`, a stan po wznowieniu w `halftime-edge`.
+Do odbioru T10 pozostaje ciągły przebieg 990 jednostek.
+[Pomiar live G2/G3](LOOP-LIVE-G2-G3-2026-11-05.md)
+
+| Zadanie | Stan |
+|---|---|
+| T8 | porównanie port↔live istnieje dla odcinków `gates-live-*`, domknięcie według D5 |
+| T9 | 55/55 obiegów live, pełna arena 1 MiB, 42 364 losowania, 110/110 próbek pierścienia |
+| T10 | przerwa i pierwszy obieg po wznowieniu zgodne w `halftime-edge`, pełny przebieg 990 jednostek otwarty |
+| T11 | dispatcher w głównej ścieżce, bez obejścia |
+| T12 | komenda 11 z wynikiem, posiadaniem i następną akcją |
+| T13 | 20/20 łańcuchów komendy 11 w jednym przebiegu bez resetu |
+
 ## Wspólne wejście i dalsza kolejka — 2026-10-26
 
 [Integracja i dowody](LOOP-LIVE-2026-10-26.md): pełne powiązania i `006BC030`
@@ -17,9 +34,9 @@ pojedyncze wejście live aktywujące recovery oraz `00714D40`/reszta kierunku.
 Pełna przebudowa regresji: **163/163 PASS**: [raport](experiments/regression-loop-integrated-2026-10-26.json).
 
 
-Data: 2026-10-25. Podstawa: commit `b777771` + stan drzewa roboczego.
-Powiązane: [audyt](AUDIT-2026-10-25.md), [bramki etapu 5](STAGE-5-TODO.md#L1559),
-[plan](PLAN.md).
+Aktualizacja: 2026-11-05. Podstawa: drzewo robocze po pomiarze live
+(bez commitów od `a3d8916`). Powiązane: [ocena bram](GATE-ASSESSMENT-2026-10-26.md),
+[pomiar live](LOOP-LIVE-G2-G3-2026-11-05.md), [plan](PLAN.md).
 
 **Poprawki po audycie:** [regresje](REGRESSION-FIXES-2026-10-26.md)
 138/138 core, bieżący case 63 zielony; [port/live](PORT-LIVE-2026-10-26.md)
@@ -97,6 +114,7 @@ wiadomo, ile realnie kosztuje reszta.
 | D2 | Czy zamrażamy zakres poboczny do G3? | **Tak**: pule 419840, lokalizacja/GUI, active81 live, rzadkie aliasy. |
 | D3 | Czy Ghidra ma być źródłem prawdy? | **Tak**: nazwy, komentarze i tagi dla portowanych funkcji, eksport w repo. |
 | D4 | Czy live jest główną walidacją? | **Nie**: live = okresowa kontrola (1 min), główna walidacja = oracle + ślad. |
+| D5 | Czy T8 uznajemy za domknięte na podstawie odcinków `gates-live-*` (wspólny odczyt startowy, 40/55 obiegów, 31 801 RNG)? | **Tak warunkowo**: domknąć T8 przy odbiorze G2, gdy obiegi 41–55 będą zgodne; do tego czasu zostaje „deferred”. |
 
 ### Wspólna definicja ukończenia (DoD) każdego zadania
 
@@ -122,7 +140,7 @@ To **rozmiar względny**, nie deklaracja terminu.
 | **G0** — warsztat | T1–T4 | **domknięta 2026-10-25** | 21/21 core; 50/50 nazw; 1 known-red; runner + hook |
 | **G1** — 1 minuta | T5–T8 | **domknięta: T5–T7 gotowe, T8 deferred** | ślad + stan + 1 krok/granica; live odroczone |
 | **G2** — 5 minut | T9–T11 | pętla, okresy i dispatcher bez stubów sterowania | 55 jednostek; 0 „controlled suffix” |
-| **G3** — wynik akcji | T12–T13 | jedna klasa akcji end-to-end, posiadanie, następna akcja | ≥20 akcji; pierwsza rozbieżność wyjaśniona |
+| **G3** — wynik akcji | T12–T13 | zamknięta dla komendy 11 | 20/20 łańcuchów w `h`; granica `006E1090` po ostatnim łańcuchu |
 | **G4** — pełny mecz | T14–T16 | wznowienia, przepisy, stan zawodników, koniec meczu | 990 jednostek; wynik i statystyki |
 | **G5** — M10 | T17 | dwa pełne mecze, dwa ślady, wyjaśnione rozbieżności | 2×990 jednostek |
 
@@ -319,7 +337,7 @@ DoD:
 - [x] granica `006CFE10` i powód są wypisane.
 
 ### T8. Live 1 minuta i pierwsze porównanie
-**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ] — **deferred (zablokowane)**; artefakty live są, brak porównania port↔live
+**Brama:** G1 · **Zależy:** T7 · **Rozmiar:** M · **Stan:** [ ] — **deferred**; porównanie port↔live istnieje dla odcinków `gates-live-*` (40/55 obiegów, 31 801 RNG), domknięcie = D5
 
 Po co: bez śladu live porównujemy port z samym sobą.
 
@@ -332,6 +350,12 @@ i pozycjami. Porównanie z portem jest **partial**: inny scenariusz, a port
 zatrzymuje się na `006CFE10`
 ([g1-compare](experiments/g1-compare-2026-10-25.json)). To `deferred`,
 nie zamknięte.
+
+**Stan 2026-11-05:** odcinki `gates-live-20261105c/g` startują z fizycznego
+odczytu tego samego odcinka, więc wspólny stan startowy istnieje. Odin zgadza
+się przez 40 obiegów i 31 801 losowań; pierwsza różnica jest po obiegu 40,
+na pięciu losowaniach wywołującego (`006DB2E8`, kursor 8504 vs 8508).
+DoD „RNG i zegar co jednostkę” jest spełniony dla 40 obiegów, nie dla 55.
 
 Kroki:
 - [x] Rozszerzyć runtime probe o zapis 11 jednostek: zegar, zdarzenia, RNG,
@@ -362,7 +386,7 @@ DoD:
 ## 4. Tor C — pętla i dispatcher (G2)
 
 ### T9. Pętla `006B98C0` — sterowanie, kolejki, zegar (5 minut)
-**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [ ] — częściowo (2026-10-26): zegar, kolejki i `006BD930` sportowane; inwentarz 25/50 ported (50%), brak 55 jednostek i `006F6C00`/`006C9CD0`
+**Brama:** G2 · **Zależy:** T7/T8 · **Rozmiar:** L · **Stan:** [x] 69 zgodnych obiegów i 139/139 próbek pierścienia w odcinku `h`; pełna arena pozostaje do porównania
 
 Po co: 50 bezpośrednich callees, tylko 9 w `src/`. To jest brakująca góra
 łańcucha.
@@ -372,49 +396,96 @@ Kroki:
       — 50 callees z rozmiarami i statusem (port/partial/granica/brak).
 - [ ] Port sterowania: `+8ED0/+8ED2/+8ED4`, kolejki aktywnych zawodników,
       gałąź `006BD930`, warunki zdarzeń `006F6C00`/`006C9CD0`.
-      **Częściowo:** zegar (`clock.odin`, 6/6), kolejki (`active_queue` 7/7,
-      `queue_walk` 7/7), `006BD930` (25/25); **brak** `006F6C00`/`006C9CD0`.
+      **Częściowo (2026-11-05):** zegar (`clock.odin`, 6/6), kolejki
+      (`active_queue` 7/7, `queue_walk` 7/7), `006BD930` (25/25) oraz
+      `006F6C00` (`loop_receive`). W `006C9CD0` (`loop_unclaimed`)
+      działają puste redukcje oraz przejęcie piłki przez jednego
+      wybranego zawodnika w odcinku `j`.
 - [ ] Stuby tylko dla zdarzeń/helperów pobocznych; każdy `Unported`.
-- [ ] Oracle/ślad: porównanie liczników i gałęzi na jednostkę (live 5 min).
+- [x] Oracle/ślad live 5 min. [Odcinek `j`](experiments/gates-live-20261106j-gate-check.json)
+      daje 55/55 obiegów, 42 364 uporządkowane losowania, 110/110 próbek
+      pierścienia, 6/6 losowań formatera i pełną arenę po normalizacji.
 - [x] Raport pokrycia callees pętli: [loop-coverage-2026-10-26.json](experiments/loop-coverage-2026-10-26.json)
       — **25/50 (50%)**; próg ≥60% nieosiągnięty.
 
 DoD:
-- [ ] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**.
-      **Próba 2026-10-26:** 55/55 jednostek przechodzi łańcuch decyzyjny,
-      zegar 0→55, ale każda staje na `006CFE10` (wykonanie akcji) —
-      [raport](experiments/units55-attempt-2026-10-26.json).
-- [ ] licznik zegara i kolejki zgodne z live co jednostkę;
+- [x] 55 jednostek (5 min) bez nieportowanej gałęzi **sterowania**.
+      **2026-11-05:** 55/55 obiegów bez granicy, zegar 72, 43 648 RNG, arena
+      1 MiB — [LOOP-55](LOOP-55-2026-11-05.md). Wcześniejsza próba z 2026-10-26
+      zatrzymywała każdą jednostkę na `006CFE10`.
+- [x] zegar i pierścień komentarzy zgodne z live w 69 kolejnych obiegach;
 - [ ] każdy stub ma adres, powód i wpis w raporcie.
 
 ### T10. Przejścia okresów `006BD930`
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ] — częściowo: kontrola sportowana 2026-10-26; efekty częściowo (`006CE460`/`006CE9C0`), `006BE120`/`006F5810` jako granice; DoD przebiegu i zgodności po wznowieniu otwarte (audyt 2026-10-26)
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** M · **Stan:** [ ] — wpięta przerwa i skutki regulaminowego końca do `006D26B0`; wznowienie zgodne w krótkim pomiarze, pełny pomiar 990 jednostek gotowy (809 obiegów, status 2), port odtwarza 176 pełnych obiegów i 139 199 RNG do `006EECB0` (2026-11-07)
 
 Po co: bez przerwy i drugiej połowy nie ma pełnego meczu; dotąd
 zaobserwowano dwa przejścia.
+
+**2026-11-07, dalsza integracja:** `006EECB0` podłączone po zmianie `+17`
+dla wejścia z pełnym kontekstem. Adapter: 264 wywołania, 121 440 porównań
+bajtów z x86, zero różnic; obca arena i zmiana tożsamości są odrzucane.
+Stary korpus nie ma tego kontekstu i nadal kończy się na 176 obiegach.
+Nowy korpus przechodzi te gałęzie i ma zgodny przedrostek 55 obiegów /
+44 000 RNG / 110 próbek pierścienia i stanu; pozostała różnica jest na
+`00711EFC` w obiegu 55 (5386 wobec 5322). [Dowody](LOOP-REFRESH-INTEGRATION-2026-11-07.md).
 
 Kroki:
 - [x] Port wszystkich gałęzi osiągalnych w 90 min: wznowienie, przerwa,
       koniec regulaminowy; dogrywka/karne za flagą, jeśli scenariusz ją włączy.
       (`period.odin`, `check_period` 25/25, 2026-10-26)
 - [x] Stałe 495/990/1155/1320, porównania ze znakiem, semantyka pauzy.
-- [ ] Oracle/replay przejść; test obu połówek i przerwy. (jest checker
-      statyczny, nie ma oracle)
+- [ ] Porównanie obu połówek w jednym przebiegu. Przerwa i pierwszy
+      obieg po wznowieniu przeszły w osobnym odcinku `halftime-edge`.
 - [x] Raport: [g2-period-result.json](experiments/g2-period-result.json),
       [period-reset-result.json](experiments/period-reset-result.json),
       [team-stats-result.json](experiments/team-stats-result.json).
 
 DoD:
 - [ ] przerwa i wznowienie działają w przebiegu 990 jednostek;
-      (kontrola gotowa, `Period_Effects` nie są jeszcze wykonywane w `match_step`)
+      (obsługiwana ścieżka przerwy wykonuje efekty w `match_loop_step`)
+      **2026-11-06:** pomiar `full-regulation` ma 809 obiegów i status 2,
+      port przechodzi obieg 0 i dochodzi do obiegu 5 (`006F873D`) po 5019 RNG.
 - [x] brak nieportowanej gałęzi okresu w scenariuszu;
-- [ ] stan po wznowieniu zgodny z live.
+- [x] stan po wznowieniu zgodny z live w odcinku `halftime-edge`
+      (końcowa arena 1 MiB i rejestr zdarzeń).
+
+**Stan 2026-11-05:** przerwa jest w śladzie live — zegar 539 → 495, okres
+495 → 990, `AL=4`, wynik 0–2 (odcinek `d`, 127 powrotów). Skutki okresu
+i przebieg 990 jednostek nadal nieporównane. Sterowanie przerwą
+porównano z 77 wywołaniami `006BD930` z pomiaru `period-half-01`.
+Bieżące odtworzenie `d` zatrzymuje się przed przerwą w `006D0980`,
+po jednym pełnym obiegu i 1 378 zgodnych losowaniach. Wariant
+kierunku wybiera zdarzenie dodatnie, dla którego w archiwum `d`
+brakuje rejestru. [Raport `d`](experiments/gates-live-20261105d-gate-check.json)
+
+**Pomiar 2026-11-06:** `--through-half-time` zapisał 44 obiegi
+i migawki z rejestrem zdarzeń. Oryginał przeszedł z zegara 533 do 495
+(status 4) i z 495 do 496 po wznowieniu (status 1). Port zgadza się
+przez trzy obiegi i 2 097 losowań. Następna granica to dane klubowe
+dla `006C668E`; odczyt dodano do trybu pomiaru.
+[Raport dłuższego odcinka](experiments/gates-live-20261106-halftime-retry-gate-check.json)
+
+**Pomiar `halftime-edge`:** 2/2 obiegi, status 4 przed wznowieniem,
+927/927 losowań, 4/4 próbki pierścienia, pełna arena i rejestr zdarzeń
+po wznowieniu. Identyfikatory klubów powiązanych oraz kontekst formatera
+pochodzą z późniejszych, podwójnych odczytów tego samego procesu.
+[Raport krótkiego odcinka](experiments/gates-live-20261106-halftime-edge-gate-check.json)
+
+**Pomiar pełnego meczu (2026-11-06):** `full-regulation` — 809 obiegów
+od zegara 0 do 1015, przerwa w obiegu 414 (531 → 495, 495 → 990,
+status 4), koniec w obiegu 808 (status 2, okres 0). Zgadza się
+635 439 losowań pętli, 110 losowań formatera, 1618/1618 próbek
+pierścienia, 426 szerokości (RNG formatera w 52 oknach, bez liczenia
+znaków — brak kontekstu fontu) i 195/195 akcji komendy 11. Weryfikator
+przyjmuje format serii `0x33533247` z budżetem w nagłówku, a replay
+przygotowuje 809 obiegów. **Port przechodzi obieg 0** (neutralna
+taktyka po restarcie) i **dochodzi do obiegu 5** (`006F873D`) po 5019 RNG; pierścień 11/11, display 53 okna, więc
+`g2_full_match_complete=false`. Drugi brak to publikacja `006D26B0`
+(99 RNG). [Raport](experiments/gates-live-20261106-full-regulation-gate-check.json)
 
 ### T11. Dispatcher `007109F0` i selekcja `007103E0` — bez „controlled suffix”
-**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** L · **Stan:** [ ] — częściowo
-(2026-10-26): prolog `00710ABD..00711046`, `006C2BE0`, `006CB700`,
-`006FA250`, `00715F50` i `006BBA80` sportowane; ciało defaultu
-`00710ABD..00713CC5` i pełne `007103E0` nadal otwarte.
+**Brama:** G2 · **Zależy:** T9 · **Rozmiar:** L · **Stan:** [x] 69 kolejnych obiegów live bez obejścia i 53 963 uporządkowane losowania.
 
 Po co: dispatcher ma 59 miejsc RNG i 20 callees; 80% callees istnieje, ale
 sam nie jest portem. To wąskie gardło integracji.
@@ -437,13 +508,17 @@ DoD:
 
 ---
 
+**Stan 2026-11-05:** dispatcher i selekcja działają w głównej ścieżce bez
+obejścia; 55/55 obiegów kontrolowanych przechodzi przez rzeczywisty dispatcher,
+a w live zarejestrowano 29 wykonań `006FAD40`. Zgodność RNG co miejsce jest
+potwierdzona dla 40 obiegów.
+
 ## 5. Tor D — wynik akcji i posiadanie (G3)
 
 ### T12. `006CD770` — analiza i pierwsza klasa wyniku
-**Brama:** G3 · **Zależy:** T11 · **Rozmiar:** L · **Stan:** [ ] — częściowo
-(2026-10-26): `006CD770` i `006CD490` sportowane (`check_action_result` 8/8,
-`check_action_follow` 9/9, `check_action_chain` 5/5); bramkarz
-`0070A910`/`0070C040` jako jawna granica.
+**Brama:** G3 · **Zależy:** T11 · **Rozmiar:** L · **Stan:** [x] dla komendy
+11: 20 pełnych łańcuchów live z wynikiem, posiadaniem i następną akcją. Bramkarz
+`0070A910`/`0070C040` pozostaje jawną granicą.
 
 Po co: bieżący port kończy się na `0070FC7B`, **przed** skutkiem akcji.
 Bez `006CD770` M5 nie ruszy.
@@ -453,41 +528,48 @@ Kroki:
       zapisy stanu, RNG, warunki.
 - [x] Wybrać najprostszą gałąź osiągalną w scenariuszu (np. podanie bez
       pojedynku); opisać kontrakt i granice. ([action-result-006cd770.md](functions/action-result-006cd770.md))
-- [ ] Oracle dla tej gałęzi na rzeczywistych wejściach; port + integracja.
-- [ ] Zapisy: posiadanie `+F582`, pozycje, kolejka, RNG; porównanie
-      z live. (port i checker są, brak porównania z live)
+- [x] Oracle dla tej gałęzi na rzeczywistych wejściach, port i integracja.
+- [x] Zgodność posiadania `+F582`, pola piłki, kolejnej akcji i RNG z live.
+      Pierścień komentarzy porównano na wejściach i powrotach obiegów.
 - [x] Raport: [action-result-result.json](experiments/action-result-result.json),
       [action-follow-result.json](experiments/action-follow-result.json),
       [action-chain-result.json](experiments/action-chain-result.json).
 
 DoD:
-- [ ] ≥10 zakończonych akcji jednej klasy w 5 min;
-- [ ] stan po akcji zgodny z live dla zmapowanych pól;
+- [x] ≥10 zakończonych akcji jednej klasy w ciągłym odcinku obejmującym 5 minut;
+- [x] stan po akcji zgodny z live dla zmapowanych pól;
 - [x] nieportowane klasy wyniku jawnie wypisane (bramkarz `0070A910`/`0070C040`);
 - [x] M5 częściowo odblokowane (wynik akcji + następstwo sportowane).
 
+**Stan 2026-11-05:** 29 wykonań komendy 11 w odcinku `d` — wynik `AL` 1 w 26
+i 0 w 3, posiadanie puste po powrocie, przy następnej akcji wskazany zawodnik;
+10 pełnych łańcuchów porównanych w `c`. Pełna arena po akcji nadal
+nieporównana.
+
 ### T13. Posiadanie, kolejka następnej akcji i 5 minut ciągłe
-**Brama:** G3 · **Zależy:** T12 · **Rozmiar:** M/L · **Stan:** [ ] — częściowo
-(2026-10-26): ciągłość posiadania i przejść stanów sprawdzona na poziomie
-jednostki (`check_action_chain` 5/5); brak pętli 55 jednostek.
+**Brama:** G3 · **Zależy:** T12 · **Rozmiar:** M/L · **Stan:** [x] **20/20** łańcuchów komendy 11 i 69 kolejnych obiegów w jednym przebiegu live.
 
 Po co: pojedyncza akcja to jeszcze nie mecz; potrzebny jest następny krok
 bez ręcznego resetu.
 
 Kroki:
-- [ ] Po wyniku: aktualizacja posiadacza, kolejki i następnej decyzji.
-- [ ] 5 minut ciągłego przebiegu bez resetu RNG i bez podmiany stanu.
+- [x] Po wyniku: aktualizacja posiadacza i następnej decyzji. Zgodna kolejka komentarzy na granicach obiegów.
+- [x] Ponad 5 minut ciągłego przebiegu bez resetu RNG i bez podmiany stanu.
 - [ ] Dodać drugą klasę akcji (pojedynek albo strzał) tylko jeśli pierwsza
       jest stabilna.
-- [ ] Raport `experiments/slice-5min-result.json` z pierwszą rozbieżnością.
+- [x] [Raport odcinka h](experiments/gates-live-20261106h-gate-check.json) z pierwszą granicą.
 
 DoD:
-- [ ] 55 jednostek ciągłych, ≥20 akcji;
-- [ ] brak ręcznych resetów między akcjami;
-- [ ] pierwsza rozbieżność wyjaśniona przed rozszerzeniem klas;
-- [ ] brama G3 zamknięta.
+- [x] 55 jednostek ciągłych, ≥20 akcji;
+- [x] brak ręcznych resetów między akcjami;
+- [x] pierwsza granica wyjaśniona przed rozszerzeniem klas (`006E1090`, decyzja trenera o zmianie);
+- [x] brama G3 zamknięta dla komendy 11.
 
 ---
+
+**Stan 2026-11-06:** 20/20 łańcuchów w odcinku `h` (69 obiegów, 53 963 RNG,
+139/139 pierścieni); pierwsza granica `006E1090` wyjaśniona. Wcześniejsze
+blokady `006D0980` i `007024F9` pokonane w tej serii.
 
 ## 6. Tor E — przepisy i pełny mecz (G4)
 
@@ -583,16 +665,18 @@ uzasadnienie w `BACKLOG-STAGE5.md`:
 
 | KPI | Dziś | G1 | G2 | G3 | G4 | G5 |
 |---|---:|---:|---:|---:|---:|---:|
-| Jednostki zegara w śladzie | 0 | 11 | 55 | 55 | 990 | 2×990 |
-| Miejsca RNG w `src/` | 21% | 30% | 45% | 60% | 80% | ≥90% |
-| Callees pętli `006B98C0` | 18% | 30% | 60% | 80% | 95% | 100% |
-| Funkcje silnika z nazwą w Ghidrze | 0/328 | 50 | 100 | 150 | 220 | 328 |
-| Długość śladu live | 77 wywołań | 1 min | 5 min | 5 min | połowa | 2 mecze |
+| Jednostki zegara w śladzie | 55 kontrolowanie / 40 live | 11 | 55 | 55 | 990 | 2×990 |
+| Miejsca RNG w `src/` | do przeliczenia | 30% | 45% | 60% | 80% | ≥90% |
+| Callees pętli `006B98C0` | do przeliczenia (25/50 na 2026-10-26) | 30% | 60% | 80% | 95% | 100% |
+| Funkcje silnika z nazwą w Ghidrze | do przeliczenia (50/328 na 2026-10-26) | 50 | 100 | 150 | 220 | 328 |
+| Długość śladu live | 55 powrotów (c), 127 (d), 165 (e) | 1 min | 5 min | 5 min | połowa | 2 mecze |
 | Znane czerwone regresje | 1 | 0 | 0 | 0 | 0 | 0 |
 
 Procent etapu przeliczamy **tylko po bramce**, według wag M1–M10
 z [audytu](AUDIT-2026-10-25.md#L182). Nie podnosimy go za commit ani za
 liczbę przypadków.
+Wiersze „Miejsca RNG”, „Callees pętli” i „Funkcje z nazwą w Ghidrze” pochodzą
+z 2026-10-26 i wymagają przeliczenia inwentarza; nie zgadujemy ich poza bramką.
 
 ---
 

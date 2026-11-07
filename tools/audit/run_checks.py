@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -30,6 +31,19 @@ def sha256(path: Path) -> str:
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
             h.update(chunk)
+    return h.hexdigest()
+
+
+def build_fingerprint(checker: Path, optimization: str) -> str | None:
+    """Reuse identical builds within this run; never reuse embedded-file builds."""
+    sources = sorted(set((ROOT / 'src').rglob('*.odin')) | set(checker.rglob('*.odin')))
+    h = hashlib.sha256((str(checker) + optimization + repr(STACK_FLAGS)).encode())
+    for path in sources:
+        data = path.read_bytes()
+        if b'#load' in data:
+            return None
+        h.update(str(path.relative_to(ROOT)).encode() + b'\0')
+        h.update(hashlib.sha256(data).digest())
     return h.hexdigest()
 
 
@@ -86,6 +100,7 @@ def main() -> int:
 
     BIN_DIR.mkdir(parents=True, exist_ok=True)
     results: list[dict] = []
+    compiled: dict[str, tuple[Path, str]] = {}
     for c in checks:
         cid = c["id"]
         checker = ROOT / c["checker"]
@@ -125,8 +140,18 @@ def main() -> int:
         if not c.get("binary"):
             if not (args.no_build and bin_path.exists()):
                 cmd = [ODIN, "build", str(checker), "-o:" + c.get("optimization", "speed"), "-out:" + str(bin_path), *STACK_FLAGS]
-                code, out, err, secs = run(cmd, args.timeout)
-                row["build"] = {"command": cmd, "exit": code, "stdout": out, "stderr": err, "seconds": round(secs, 3)}
+                fingerprint = build_fingerprint(checker, c.get("optimization", "speed"))
+                cached = compiled.get(fingerprint)
+                if cached and cached[0].is_file() and sha256(cached[0]) == cached[1]:
+                    shutil.copy2(cached[0], bin_path)
+                    code, out, err = 0, "", ""
+                    row["build"] = {"reused_from": str(cached[0].relative_to(ROOT)),
+                                    "source_fingerprint": fingerprint, "binary_sha256": cached[1]}
+                else:
+                    code, out, err, secs = run(cmd, args.timeout)
+                    row["build"] = {"command": cmd, "exit": code, "stdout": out, "stderr": err, "seconds": round(secs, 3)}
+                    if code == 0 and bin_path.is_file() and fingerprint is not None:
+                        compiled[fingerprint] = (bin_path, sha256(bin_path))
                 if code != 0:
                     build_error = err or out or f"Build exited {code} without diagnostics"
             if build_error is None and not bin_path.exists():

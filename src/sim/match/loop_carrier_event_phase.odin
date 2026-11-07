@@ -8,17 +8,38 @@ loop_carrier_event_phase :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_B
  a:=s.fixture.arena[:];event:=s.loop_carrier_apply
  if i32(event[3])> -1{return {ok=true,subject=p,boundary=0x006F17CC}}
  if event[2]!=0x1F79{return {ok=true,subject=p,boundary=0x006F1C5F}}
- best,selection:=loop_free_kick_taker(s,p)
- if !selection.ok||selection.boundary!=0{return selection}
  side:=a[p+0x27]
- s.loop_carrier_event_taker=FIXTURE_BASE+u32(best)
+ best:=-1
+ live_kind7:=read_u32(a,0xFF324)>=110&&event[0]==7
+ if live_kind7 {
+  taker,boundary,ok:=loop_kind7_select_taker(s,side)
+  if !ok||boundary!=0{return {ok=ok,subject=p,boundary=boundary}}
+  if taker!=0{best=taker}
+ }else{
+  taker,selection:=loop_free_kick_taker(s,p)
+  if !selection.ok||selection.boundary!=0{return selection}
+  best=taker
+ }
+ s.loop_carrier_event_taker=best<0?0:FIXTURE_BASE+u32(best)
  if read_u32(a,0xFF324)<88{return {ok=true,subject=p,boundary=0x006F1AF2}}
- if event[0]==7{return {ok=true,subject=p,boundary=0x006F1B28}}
- s.loop_action_message={event[2],FIXTURE_BASE,255,u32(side),255,255,0,1}
+ if event[0]==7&&!live_kind7{return {ok=true,subject=p,boundary=0x006F1B28}}
+ code:=live_kind7&&best>=0?u32(0x21E2):event[2]
+ actor:=live_kind7&&best>=0?u32(a[best+0x2E]):u32(255)
+ s.loop_action_message={code,FIXTURE_BASE,actor,u32(side),255,255,0,1}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  if read_u32(a,0xFF324)<89{return {ok=true,subject=p,boundary=0x006F1B43}}
- if s.loop_carrier_direction_values[2]!=0||i8(a[p+0x102])<2||i8(a[p+0x102])>6{return {ok=true,subject=p,boundary=0x006F1B4E}}
- py:=i8(a[p+0x103]);if side==1&&py<4||side==0&&py>7{return {ok=true,subject=p,boundary=0x006F1C3D}}
+ x,py:=i8(a[p+0x102]),i8(a[p+0x103])
+ if live_kind7 {
+  advanced:=side==1&&py<4||side==0&&py>7
+  goal_area:=x>=2&&x<=6&&(side==0&&py>=10&&py<=11||side==1&&py>=0&&py<=1)
+  if best>=0&&s.loop_carrier_direction_values[2]==0&&advanced&&!goal_area {
+   message=loop_commentary_apply(s,table,p,{0x21E1,FIXTURE_BASE,actor,u32(side),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+  }
+ }else{
+  if s.loop_carrier_direction_values[2]!=0||x<2||x>6{return {ok=true,subject=p,boundary=0x006F1B4E}}
+  if side==1&&py<4||side==0&&py>7{return {ok=true,subject=p,boundary=0x006F1C3D}}
+ }
  if !g.action_post_special(i8(s.loop_carrier_selected[2])){return {ok=true,subject=p,boundary=0x006F1C77}}
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=side;put_u32(a,0xF582,0)
  put_u16(a,q+0x35,read_u16(a,q+0x35)-25)

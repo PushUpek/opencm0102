@@ -133,6 +133,7 @@ Match_State :: struct {
 	loop_pressure: g.Decision_Result,
 	loop_dispatch_cached: int,
 	loop_choice_known: bool,
+	loop_refresh_context: ^Loop_Refresh_Context,
 	loop_choice_context: Loop_Choice_Context,
 	loop_choice_result: g.Decision_Choice_Result,
 	loop_neighbor_trace: g.Neighbor_Move_Result,

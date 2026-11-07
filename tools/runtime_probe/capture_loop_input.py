@@ -101,6 +101,15 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
     physical_rows=[{k:v for k,v in row.items() if k!='module'} for row in rows]
     assert reader.read([(r['label'],r['address'],r['size']) for r in rows]) == physical_rows
     readonly=commentary_readonly.copy()
+    if getattr(args,'through_half_time',False):
+        from capture_restart_club_context import capture_restart_alias_context, capture_restart_club_context
+        from capture_restart_story_context import capture_restart_story_context
+        meta=bytes.fromhex(next(r['hex'] for r in rows if r['label']=='meta'))
+        clubs=struct.unpack_from('<2I',meta,0x1C)
+        roots={'restart-world-root','restart-league-root','restart-club-limits','restart-finance-root'}
+        readonly.extend(dict(row,module=row['label'] in roots) for row in capture_restart_club_context(reader,clubs))
+        readonly.extend(capture_restart_alias_context(reader))
+        readonly.extend(dict(row,module=True) for row in capture_restart_story_context(reader))
     if args.choice:
         from capture_choice_input import capture_choice
         bundle,choice_table=capture_choice(wine,probe['pid'],dict(entry,code_base=0x400000),full_eligibility=True,all_sources=True)
@@ -112,4 +121,13 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         choice_context=dict(model=bundle['model'],sources=bundle['source_contexts'])
         if commentary is not None:choice_context.update(commentary=commentary,commentary_present=True)
         prefix.with_suffix('.choice.json').write_text(json.dumps(choice_context,separators=(',',':'))+'\n')
-    return dict(entry=entry,records=rows,readonly_records=readonly)
+    result = dict(entry=entry,records=rows,readonly_records=readonly)
+    if getattr(args, 'refresh_context', False):
+        from capture_loop_refresh_context import capture_loop_refresh_context
+        context = capture_loop_refresh_context(reader,raw,rows)
+        path = prefix.with_suffix('.refresh-input.json')
+        path.write_text(json.dumps(context,separators=(',',':'),allow_nan=False)+'\n')
+        import hashlib
+        result['refresh_context'] = dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                         players=len(context['bundle']['cases']),held_entry=entry)
+    return result

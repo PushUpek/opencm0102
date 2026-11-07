@@ -1877,12 +1877,13 @@
   "prepare_exit": 0,
   "odin_exit": 3,
   "odin_stdout": "live_event_registry_loaded=77\nlive-action entry 0 536901726 536901726 31 536902172 6 6 4 4\nlive-action entry 1 536902172 536902172 60 536900388 4 4 6 7\nlive-action entry 2 536893252 536893252 60 536893698 5 6 2 5\nlive-action entry 2 536893698 536893698 11 536892806 2 5 4 5\nlive-action return 2 536893698 0 1 4 5\nlive-action entry 3 536892806 536892806 11 536893698 4 5 2 5\nlive-action return 3 536892806 0 0 4 5\nlive-action entry 4 536900388 536900388 60 536902172 4 5 3 2\nlive-action entry 7 536902172 536902172 11 536900834 3 2 1 2\nlive-action return 7 536902172 0 1 1 2\nlive-action entry 7 536900834 536900834 31 536900388 1 2 4 2\n",
-  "odin_stderr": "early stop in continuous run 8 Match_Loop_Result{ok = true, boundary = 7349497, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 3, subject = 29476, clock_before = 509, clock_after = 510, reason = \"nested player-selection continuation is not integrated\"} observed 7006 arrival [393, 1073741824, 147, 12, 387, 2, 12, 261] dispatch rank -1533 phase 0 action args [1, 2, 31, 0, 536900388, 4, 2]\nRNG shared prefix 7006 port count 7006 original count 128916\nlive_root_returns_matched=8\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stderr": "early stop in continuous run 8 Match_Loop_Result{ok = true, boundary = 7355011, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 3, subject = 29476, clock_before = 509, clock_after = 510, reason = \"nested player-selection continuation is not integrated\"} observed 7015 arrival [393, 1073741824, 147, 12, 387, 2, 12, 261] dispatch rank -1533 phase 0 action args [1, 2, 31, 0, 536900388, 4, 2]\nRNG shared prefix 7015 port count 7015 original count 128916\nlive_root_returns_matched=8\nloop-prefix case=0 continuous invocation budget\n",
   "odin_action_comparison": {
     "port_events": 11,
     "live_events": 181,
     "matched_prefix_events": 11,
     "command11_matched_through_next_action": 3,
+    "command11_last_next_root": 7,
     "first_port": null,
     "first_live": [
       "entry",
@@ -1899,7 +1900,18 @@
       ]
     ]
   },
-  "g2_complete": false,
+  "g3_evidence": {
+    "complete_roots": 8,
+    "clock": [
+      501,
+      509
+    ],
+    "ordered_rng": 7015,
+    "first_boundary": "00703A83",
+    "boundary_root": 8,
+    "next_native_rng_site": "00703B32"
+  },
   "g3_complete": false,
+  "g2_complete": false,
   "scope": "Root samples and ordered RNG, with a separate action event prefix. Period effects require their own comparison."
 }

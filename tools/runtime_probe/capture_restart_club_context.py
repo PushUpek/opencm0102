@@ -1,9 +1,24 @@
-"""Bounded raw dependencies for the reached 0069EB50 club helper.
-
-No helper results are captured. Alias-enabled clubs remain explicit boundaries.
-World and finance roots, their base pointers and bounded indexed fields are read.
-"""
+"""Bounded raw dependencies for the reached 0069EB50 club helper."""
+import json
 import struct
+from run import ROOT
+
+
+ALIAS_NATIONS = (0x9cf488, 0x9cf314, 0x9cf434)
+
+
+def restart_alias_pairs():
+    path = ROOT/'research/structures/club-alias-table.json'
+    pairs = json.loads(path.read_text())['pairs']
+    return [(int(pair['source'], 16), int(pair['target'], 16)) for pair in pairs]
+
+
+def capture_restart_alias_context(reader):
+    addresses = sorted(set(ALIAS_NATIONS) | {a for pair in restart_alias_pairs() for a in pair})
+    plan = [(f'restart-alias-{address:x}', address, 4) for address in addresses]
+    rows = reader.read(plan)
+    assert reader.read(plan) == rows, 'Club alias globals changed during traversal'
+    return [dict(row, module=True) for row in rows]
 
 
 def capture_restart_club_context(reader, clubs):

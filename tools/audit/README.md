@@ -4,12 +4,18 @@ One command runs the selected checkers against their saved corpora and writes a
 report — including failing runs.
 
 ```bash
-make audit                 # 139 core checks, corpus/input hashes, report
+make audit                 # core checks, corpus/input hashes, report
 make audit-known-red       # the preserved case-63 corpus (expected red)
 make audit-all             # core + slow + known-red
 make check                 # odin check of all packages
 make install-hooks         # git hooks -> tools/audit/hooks
 ```
+
+Within one run, identical checker sources and build flags share a compiled
+binary. Every corpus still executes separately. Reuse checks the hash of all
+repository `src/**/*.odin` files and the checker sources, plus the binary
+checksum; the report records `reused_from` and `source_fingerprint`. Checkers
+using `#load` compile separately so embedded file changes are respected.
 
 ## Manifest
 

@@ -28,7 +28,7 @@ loop_restart_prefix :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  s.loop_restart_team=FIXTURE_BASE+0x9032
  if (s.loop_checkpoint==0x006DF460&&!s.loop_checkpoint_restart_team1)||read_u32(a,0xFF120)!=0x31545352{return {ok=true,boundary=0x006DF460}}
  first:=loop_restart_rating_entry(s,0x9032)
- if !first.ok||first.boundary!=0x006C56C6||!s.loop_checkpoint_restart_team1{return first}
+ if !first.ok||first.boundary!=0x006C56C6||s.loop_checkpoint!=0&&!s.loop_checkpoint_restart_team1{return first}
  previous:=a[0x1AB];value:=s.loop_restart_tactical_result
  if previous!=value||clock<2{s.loop_restart_changed[0]=true;s.loop_restart_previous[0]=previous;a[0x1AB]=value}
  s.loop_restart_team=FIXTURE_BASE+0x9102

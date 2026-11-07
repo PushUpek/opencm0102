@@ -593,3 +593,83 @@ Risk-return profiles compare their actual observed prefix locals and rerun
 with both neighbor and risk observers disabled to verify unchanged state/RNG.
 Guards detect 93/93 corruptions for `action-risk` (including lost caller scope)
 and 92/92 at `action-cost`. See `research/LOOP-SELECTOR-2026-10-27.md`.
+
+### Refresh context at a held loop entry
+
+Use `--refresh-context --until offball` with `run_loop_entry_capture.py` to
+capture the full refresh dependency graph before releasing the first root.
+The collector writes `<label>.refresh-input.json` (raw source groups, decoded
+reports and the existing refresh API bundle), and records its SHA-256 and
+held-entry identity in `<label>.input.json`. It re-reads every dependency and
+rejects changes during the hold. Missing records and unsupported source routes
+fail explicitly. This option does not yet integrate refresh into the loop port.
+
+Offline collector check using the saved `live-match-*` graph:
+
+```sh
+python3 -B tools/runtime_probe/check_loop_refresh_context.py
+```
+
+This checks 22 player cases and 502 records against the established input
+adapter, plus rejection of a changed snapshot and a missing dependency. It is
+not a new live capture or evidence that G2 is complete. Do not supplement an
+old root with mutable records read after the match has been published.
+
+Private native comparison of a newly captured held-entry context:
+
+```sh
+python3 -B tools/runtime_probe/replay_loop_refresh_context.py gates-live-20261107-refresh
+```
+
+This runs the existing value API and the original x86 caller on the same
+snapshot, with PC24/53/64 and update false/true, then repeats the native run
+and checks a single-bit mutation. It needs no attachment to a live game.
+See [integration status](../../research/LOOP-REFRESH-INTEGRATION-2026-11-07.md)
+for the remaining adapter work and the limits of the partial live trace.
+The prefix checker accepts recorded tracer timeouts 16/22 only when every
+saved root entry has a matching return and all breakpoint bytes were restored;
+it still requires a final snapshot to accept a complete G2 window.
+
+The mutable-arena adapter is now connected after the `+17` change in
+`loop_action_effects`. Replay preparation verifies the held context, rebuilds
+its value inputs from the raw records, and writes `.loop-refresh.json` bound
+to the initial arena hash. The loop checker accepts this as its optional
+tenth argument; the series runner supplies it automatically. Captures without
+this context retain the explicit `006EECB0` boundary.
+
+```sh
+python3 -B tools/runtime_probe/check_loop_refresh.py gates-live-20261107-refresh
+```
+
+This compares the complete player record, both team counters and shared RNG
+against private original execution in 264 calls. Half use the held snapshot;
+half change mutable fields and RNG after binding. The latter are synthetic
+coverage, not additional live roots. Unknown players or changed identities
+remain unsupported. The adapter rejects a different initial arena and does
+not reset the loop RNG to the captured seed.
+
+## Formatter context and a bounded replay window
+
+`capture_loop_formatter_context.py LABEL` reads commentary templates and font-5
+metrics twice from the same isolated process after the trace. It verifies the
+held definitions before and after reading. This collects immutable renderer
+inputs; it does not reconstruct earlier mutable match state. Preparation checks
+all recorded widths against the collected glyph metrics and includes ring
+changes without renderer RNG.
+
+The series checker additionally compares 40 `player+10A` bytes and 216 pitch-cell
+counters when the trace contains them. Series format `0x34533247` carries these
+observations after the clock/RNG and ring data. They are assertions in the
+checker, never inputs to engine decisions.
+
+```sh
+python3 -B tools/runtime_probe/prepare_loop_prefix_window.py gates-live-20261107-refresh 55
+python3 -B tools/audit/run_checks.py --only loop_refresh_prefix55_20261107 --hash
+```
+
+The prefix tool verifies source hashes, retains the original entry arena and
+uses actual paired native returns. It creates no terminal arena or registry;
+the checker reports `full_arena=false`. The current 55-root window matches
+44,000 ordered RNG calls and 110 ring/physical samples. The longer trace first
+differs at root 55, RNG site `00711EFC`, so this is not full G2 acceptance.
+See [selection evidence](../../research/LOOP-G2-SELECTION-2026-11-07.md).

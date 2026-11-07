@@ -3,20 +3,21 @@ import n "../numeric"
 import g "../geometry"
 import r "../random"
 
-// 006F979B: unopposed recovery, including ordered phase-1 commentary draws.
-loop_receive_uncontested :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+// 006F979B: recovery without an opponent or after beating one in an ordinary phase.
+loop_receive_uncontested :: proc(s:^Match_State,table:[]i32,p:int,opponent:int=0)->Loop_Off_Ball {
  a:=s.fixture.arena[:];phase:=i8(s.loop_arrival_values[5]);x,y:=i8(a[p+0x102]),i8(a[p+0x103])
  mid:=s.loop_receive_mid_seen&&phase>=2&&phase<4&&s.loop_receive_selected[0]==0
  needs_message:=phase<2&&s.loop_arrival_previous==FIXTURE_BASE+u32(p)&&((y!=0&&y!=11)||abs(4-int(x))<2)
  clear:=phase>=2&&!mid&&s.loop_receive_clear_seen&&read_u32(a,0xFF324)>=25
  free_phase4:=phase==4&&!clear&&s.loop_receive_selected[0]==0&&read_u32(a,0xFF324)>=38
- if phase>=2&&!mid&&!clear&&!free_phase4{return {ok=true,subject=p,boundary=0x006F979B}}
+ if phase>=2&&!mid&&!clear&&!free_phase4&&opponent==0{return {ok=true,subject=p,boundary=0x006F979B}}
  if s.loop_checkpoint==0x006F979B&&s.loop_receive_clear_seen&&read_u32(a,0xFF324)>=24&&read_u32(a,0xFF324)<37{return {ok=true,subject=p,boundary=0x006F979B}}
  if !set_carrier(a,p){return {subject=p}}
  put_u16(a,p+0x35,read_u16(a,p+0x35)+4);put_u16(a,p+0x198,u16(s.loop_arrival_values[3]))
  amount:=n.sb_ftol(n.sb_mul(n.sb_int(i32(i16(s.loop_arrival_values[0]))),n.sb_f64(0xBFC745D1745D1746),s.model.precision))
  put_u32(a,0x4782,read_u32(a,0x4782)-transmute(u32)amount)
  put_u32(a,0x4786,read_u32(a,0x4786)-transmute(u32)amount)
+ if opponent!=0 {a[opponent+0x2B]+=u8(s.loop_receive_selected[5])}
  if clear {
   s.loop_action_message={0x216E,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1}
   if read_u32(a,0xFF324)<26||s.loop_checkpoint==0x006F9AED{return {ok=true,subject=p,boundary=0x006F9AED}}

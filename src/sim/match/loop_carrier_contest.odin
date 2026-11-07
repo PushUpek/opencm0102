@@ -14,7 +14,10 @@ loop_carrier_contest :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   if read_u32(a,0xFF324)<82{return {ok=true,subject=p,boundary=0x006F0EA9}}
   if role_query(a,0,p)!=1{
    draw,ok:=r.bounded(&s.model.random,table,20,s.model.precision);if !ok{return {subject=p}}
-   if draw==0{return {ok=true,subject=p,boundary=0x006F0ED5}}
+   if draw==0{
+    message:=loop_carrier_position_message(s,table,p)
+    if !message.ok||message.boundary!=0{return message}
+   }
   }
   if read_u32(a,0xFF324)<83{return {ok=true,subject=p,boundary=0x006F124F}}
  }
@@ -58,11 +61,31 @@ loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Of
  if a[p+0x1D]!=0{return {ok=true,subject=p,boundary=0x006F39AF}}
  score:=i16(s.loop_carrier_values[1])
  if score<1{return {ok=true,subject=p,boundary=0x006F1EB1}}
+ return loop_carrier_outscore(s,table,p,q,score)
+}
+
+// Both direction outcomes reach 006F283A when the carrier keeps the ball.
+loop_carrier_outscore :: proc(s:^Match_State,table:[]i32,p,q:int,score:i16)->Loop_Off_Ball {
+ a:=s.fixture.arena[:]
  shared:=loop_carrier_advantage(s,table,p,score)
  if !shared.ok||shared.boundary!=0{return shared}
 
- if s.loop_carrier_values[2]!=18||role==1{return {ok=true,subject=p,boundary=0x006F2A65}}
- a[q+0x2B]+=u8(max(i8(2),i8(selected[4])))
+ command:=s.loop_carrier_values[2]
+ if command==15&&read_u32(a,0xFF324)>=110 {
+  a[q+0x2B]+=u8(s.loop_carrier_selected[4])
+  a[p+0x11]+=1
+  put_u16(a,p+0x35,read_u16(a,p+0x35)+75)
+  put_u32(a,0x4782,read_u32(a,0x4782)+300)
+  put_u32(a,0x4786,read_u32(a,0x4786)+300)
+  a[0x8EA9]=0
+  s.loop_action_message={0x1F49,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),u32(a[q+0x2E]),u32(a[q+0x27]),0,1}
+  message:=loop_commentary_apply(s,table,p,s.loop_action_message)
+  if !message.ok||message.boundary!=0{return message}
+  return {ok=true,subject=p,boundary=0x006F3A67}
+ }
+ ordinary_dribble:=read_u32(a,0xFF324)>=110&&command==17&&a[0x8EA9]!=4
+ if (command!=18&&!ordinary_dribble)||role_query(a,0,q)==1{return {ok=true,subject=p,boundary=0x006F2A65}}
+ a[q+0x2B]+=u8(max(i8(2),i8(s.loop_carrier_selected[4])))
  put_u32(a,0x4782,read_u32(a,0x4782)+400)
  put_u32(a,0x4786,read_u32(a,0x4786)+400)
  put_u16(a,p+0x35,read_u16(a,p+0x35)+100)
@@ -77,14 +100,14 @@ loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Of
  opponent,opponent_ok:=n.sb_f32(read_u32(a,q+0x71))
  if !source_ok||!opponent_ok{return {subject=p}}
  if n.sb_compare(source,n.sb_int(15))>0||n.sb_compare(n.sb_sub(source,opponent,pc),n.sb_int(10))>0{
-  return {ok=true,subject=p,boundary=0x006F2CD7}
+  return {ok=true,subject=p,boundary=ordinary_dribble?u32(0x006F3305):u32(0x006F2CD7)}
  }
  side:=a[p+0x27]
  s.loop_action_message={0x1F4A,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),u32(a[q+0x2E]),u32(a[q+0x27]),0,0}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message)
  if !message.ok||message.boundary!=0{return message}
  y:=i8(a[p+0x103]);x:=i8(a[p+0x102])
- if s.loop_carrier_args[4]!=0&&!g.position_box_target(u8(side==0),x,y)&&((side==1&&y<3)||(side==0&&y>8)){
+ if !ordinary_dribble&&s.loop_carrier_args[4]!=0&&!g.position_box_target(u8(side==0),x,y)&&((side==1&&y<3)||(side==0&&y>8)){
   return {ok=true,subject=p,boundary=0x006F2DF0}
  }
  return {ok=true,subject=p,boundary=0x006F3A67}

@@ -217,7 +217,7 @@ main :: proc() {
 	expect(r.found, "case12 lookup runs")
 	cases += 1
 
-	// 13. Gate with no possession pointer proceeds.
+	// 13. 006BABBF jumps to the blocked return when possession is null.
 	reset(8, 3)
 	set_player(0, 0, 4, 8, 2, true)
 	arena[m.LOOKUP_PENDING_FLAG] = 8
@@ -227,7 +227,7 @@ main :: proc() {
 	rng_values[0] = 1
 	rng_values[1] = 50
 	r = run(0, 5, 9)
-	expect(r.ok && !r.gate_blocked && r.found, "case13 gate proceeds")
+	expect(r.ok && r.gate_blocked && !r.found && rng_count == 0, "case13 gate without possession")
 	cases += 1
 
 	// 14. side 1, y == boundary + 2: -15.
