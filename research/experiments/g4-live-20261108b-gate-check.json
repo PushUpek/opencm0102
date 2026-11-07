@@ -192,17 +192,17 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 0 at 006D6F70: nested player-selection continuation is not integrated."
+    "The port stops in root 0 at 007103E0: invalid off-ball input."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
   "odin_stdout": "live-queue missing 0 0\nlive-action entry 0 536896374 536896374 11 536894144 2 4 2 5\nlive-queue samples 1 0\n",
-  "odin_stderr": "early stop in continuous run 0 Match_Loop_Result{ok = true, boundary = 7171952, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 19, subject = 25462, clock_before = 979, clock_after = 980, reason = \"nested player-selection continuation is not integrated\"} observed 620 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank 11265 phase 0 action args [2, 4, 11, 0, 536894144, 2, 5]\nRNG shared prefix 620 port count 620 original count 6216\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stderr": "early stop in continuous run 0 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 19, subject = 25462, clock_before = 979, clock_after = 980, reason = \"invalid off-ball input\"} observed 620 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank 11265 phase 0 action args [2, 4, 11, 0, 536894144, 2, 5]\nRNG shared prefix 620 port count 620 original count 6216\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
   "odin_early_stop": {
     "root": 0,
-    "ok": true,
-    "boundary": "006D6F70",
-    "reason": "nested player-selection continuation is not integrated"
+    "ok": false,
+    "boundary": "007103E0",
+    "reason": "invalid off-ball input"
   },
   "odin_matched_rng": 620,
   "odin_action_comparison": {
@@ -232,17 +232,6 @@
     },
     "compared": 1,
     "matched": 0
-  },
-  "g3_evidence": {
-    "complete_roots": 0,
-    "clock": [
-      979,
-      979
-    ],
-    "ordered_rng": 620,
-    "first_boundary": "006D6F70",
-    "boundary_root": 0,
-    "next_native_rng_site": "006D5D8A"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,
