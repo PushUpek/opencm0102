@@ -1,0 +1,151 @@
+{
+  "label": "g4-live-20261108",
+  "live_roots": 8,
+  "ordinary_returns": 8,
+  "live_rng": 6277,
+  "outside_rng": 0,
+  "live_clock": [
+    622,
+    630
+  ],
+  "periods": [
+    990
+  ],
+  "return_statuses": {
+    "1": 8
+  },
+  "action11_entries": 3,
+  "action11_returns": 3,
+  "action11_linked": 2,
+  "restored_breakpoints": {
+    "7051456": "81",
+    "7034683": "3c",
+    "9490368": "51",
+    "7318848": "81",
+    "7175569": "83",
+    "7175948": "83"
+  },
+  "action11_with_return_and_next": [
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 1,
+        "serial": 0,
+        "actor": 51420212,
+        "carrier": 51420212,
+        "caller": 7316108,
+        "command": 11,
+        "target": 51418428,
+        "from": [
+          3,
+          6
+        ],
+        "to": [
+          4,
+          5
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 1,
+        "serial": 0,
+        "actor": 51420212,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          5
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 2,
+        "serial": 1,
+        "actor": 51418428,
+        "carrier": 51418428,
+        "caller": 7316108,
+        "command": 11,
+        "target": 51418874,
+        "from": [
+          4,
+          5
+        ],
+        "to": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 2,
+        "serial": 1,
+        "actor": 51418428,
+        "carrier": 51418428,
+        "caller": 7316108,
+        "command": 11,
+        "target": 51418874,
+        "from": [
+          4,
+          5
+        ],
+        "to": [
+          2,
+          5
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 2,
+        "serial": 1,
+        "actor": 51418428,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          2,
+          5
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 3,
+        "serial": 2,
+        "actor": 51418874,
+        "carrier": 51418874,
+        "caller": 7316108,
+        "command": 31,
+        "target": 51418428,
+        "from": [
+          2,
+          5
+        ],
+        "to": [
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "trace_sha256": "671bc9e239e2a4b4f8c099f3d1962b228ac9d0a36bf4b47ad3d8308ba16e72c0",
+  "exit_snapshot_present": true,
+  "queue_ring_samples": 16,
+  "caller_rng_windows": [],
+  "formatter_width_comparison": {
+    "measurements": 0,
+    "below_300": 0,
+    "at_least_300": 0,
+    "samples": []
+  },
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "comparison_blockers": [],
+  "prepare_exit": 1,
+  "prepare_stderr": "Traceback (most recent call last):\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 446, in <module>\n    if __name__ == '__main__':main()\n                              ~~~~^^\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 165, in main\n    prepare_live_choice(prefix, before)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 53, in prepare_live_choice\n    choice = json.loads(prefix.with_suffix('.choice.json').read_text())\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py\", line 986, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py\", line 970, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/pushupek/Side Projects/cm-01-02/build/g4-live-20261108.choice.json'\n",
+  "g2_ordinary_window_complete": false,
+  "g2_complete": false,
+  "g3_complete": false,
+  "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
+}
