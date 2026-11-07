@@ -1,0 +1,1322 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-07T22:48:43.289276+00:00",
+  "profile": "core",
+  "only": [
+    "match_action_follow",
+    "loop_prefix",
+    "loop_live",
+    "loop_queue_run",
+    "loop_commentary_paused_v2_20261027_receive_choice_calls55",
+    "loop_commentary_paused_v2_20261027_receive_prefix_calls55",
+    "loop_commentary_paused_v2_20261027_receive_score_calls55",
+    "loop_commentary_paused_v3_20261027_receive_admission_calls55",
+    "loop_commentary_paused_v3_20261027_receive_complete_calls55",
+    "loop_commentary_paused_v3_20261027_receive_complete",
+    "loop_commentary_paused_v3_20261027_receive_direction_calls55",
+    "loop_commentary_paused_v3_20261027_receive_event_calls55",
+    "loop_commentary_paused_v3_20261027_receive_message_calls55",
+    "loop_commentary_paused_v3_20261027_receive_owner_calls55",
+    "loop_commentary_paused_v3_20261027_receive_return_calls55",
+    "loop_commentary_paused_v3_20261027_receive_risk_calls55",
+    "loop_commentary_paused_v3_20261027_receive_selected_calls55",
+    "loop_commentary_paused_v3_20261027_receive_low_calls55",
+    "loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+    "loop_commentary_paused_v3_20261027_receive_direction_power_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_direction_complete_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_direction_return_calls55",
+    "loop_commentary_paused_v3_20261027_direction_same_club_receive_direction_complete_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_mid_choice_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_mid_complete_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_mid_entry_calls55",
+    "loop_commentary_paused_v3_20261027_direction_null_receive_mid_selected_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_box_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_entry_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_return_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_complete_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_win_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_complete_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_entry_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_return_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receiver_notice_complete_calls55",
+    "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_recovery_draw_calls55"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "a12b0abcd43328eca62b7a491adc9f4b4487275957cf81ea414f5ff218a42ef2",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 37,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "match_action_follow",
+      "checker": "tools/check_action_follow",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=9\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_action_follow",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_follow",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.083
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=9 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.143,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_action_follow"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_prefix",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-prefix-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=36 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:none",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_prefix",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.002
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=36 guards=4 energy_calls=24 advanced=24 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.667,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_prefix",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-prefix-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_live",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-live-20261026.corpus.bin",
+      "args": [
+        "build/loop-live-20261026.table.bin",
+        "build/loop-live-20261026.rng.bin"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_prefix",
+        "source_fingerprint": "03b44874ecbf80f2898938b70070338f05c33a0e7f5caaea37d008aabe7c8d6d",
+        "binary_sha256": "a78b063abb14cf365652cc11bdda26a0b5790b6929b0b067f2d6273fbe309a6f"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=395 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.052,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_live",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-live-20261026.corpus.bin",
+        "build/loop-live-20261026.table.bin",
+        "build/loop-live-20261026.rng.bin"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_queue_run",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-queue-run-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=(1|36) guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-queue-run-2026-10-26.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_prefix",
+        "source_fingerprint": "03b44874ecbf80f2898938b70070338f05c33a0e7f5caaea37d008aabe7c8d6d",
+        "binary_sha256": "a78b063abb14cf365652cc11bdda26a0b5790b6929b0b067f2d6273fbe309a6f"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=36 guards=4 energy_calls=792 advanced=36 completed_ticks=0 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.487,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_queue_run",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-queue-run-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_choice_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-choice-calls55-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 19.634
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1285 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.264,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v2-20261027-receive-choice-calls55.corpus.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-choice-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_prefix_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-prefix-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1282 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.035,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v2_20261027_receive_prefix_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.corpus.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-prefix-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v2_20261027_receive_score_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v2-20261027-receive-score-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v2-20261027-receive-score-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1289 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.037,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v2_20261027_receive_score_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v2-20261027-receive-score-calls55.corpus.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.table.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.rng.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v2-20261027-receive-score-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_admission_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-admission-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1295 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_admission_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-admission-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-admission-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1463 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.032,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_complete",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-complete.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-complete.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-complete-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=800 mismatches=0\ncases=1 guards=4 energy_calls=22 advanced=1 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.035,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_complete",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-complete.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-complete.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_direction_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-direction-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1310 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.032,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_direction_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-direction-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_event_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-event-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-event-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1291 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.036,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_event_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-event-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-event-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_message_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-message-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-message-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1315 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_message_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-message-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-message-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_owner_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-owner-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1312 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.035,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_owner_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-owner-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-owner-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-return-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1319 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_return_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-return-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-return-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_risk_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-risk-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1308 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.04,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_risk_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-risk-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-risk-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_selected_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-selected-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=1302 mismatches=0\ncases=1 guards=4 energy_calls=44 advanced=2 completed_ticks=1 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.031,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_selected_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-selected-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-selected-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_low_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-low-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-low-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6001 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-low-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-low-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6029 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.036,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_low_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-low-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_receive_direction_power_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-receive-direction-power-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6030 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.042,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_receive_direction_power_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-receive-direction-power-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_direction_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6031 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.04,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_direction_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_direction_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6100 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.041,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_direction_return_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-direction-return-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_same_club_receive_direction_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6031 mismatches=0\ncases=1 guards=4 energy_calls=176 advanced=8 completed_ticks=7 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.039,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_same_club_receive_direction_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-same-club-receive-direction-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_mid_choice_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=8203 mismatches=0\ncases=1 guards=4 energy_calls=242 advanced=11 completed_ticks=10 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.037,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_mid_choice_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-choice-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_mid_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=8424 mismatches=0\ncases=1 guards=4 energy_calls=242 advanced=11 completed_ticks=10 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.041,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_mid_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_mid_entry_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=8203 mismatches=0\ncases=1 guards=4 energy_calls=242 advanced=11 completed_ticks=10 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.041,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_mid_entry_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-entry-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_commentary_paused_v3_20261027_direction_null_receive_mid_selected_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.corpus.bin",
+      "args": [
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=8209 mismatches=0\ncases=1 guards=4 energy_calls=242 advanced=11 completed_ticks=10 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.04,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_commentary_paused_v3_20261027_direction_null_receive_mid_selected_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.corpus.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.table.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.rng.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.dispatch.bin",
+        "build/loop-commentary-paused-v3-20261027-direction-null-receive-mid-selected-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_box_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6619 mismatches=0\ncases=1 guards=4 energy_calls=198 advanced=9 completed_ticks=8 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.039,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_box_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-box-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_entry_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6619 mismatches=0\ncases=1 guards=4 energy_calls=198 advanced=9 completed_ticks=8 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.037,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_entry_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-entry-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6621 mismatches=0\ncases=1 guards=4 energy_calls=198 advanced=9 completed_ticks=8 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_second_return_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-second-return-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6689 mismatches=0\ncases=1 guards=4 energy_calls=198 advanced=9 completed_ticks=8 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.036,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_win_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=6623 mismatches=0\ncases=1 guards=4 energy_calls=198 advanced=9 completed_ticks=8 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.037,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_later_receive_source_win_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-later-receive-source-win-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=22179 mismatches=0\ncases=1 guards=4 energy_calls=638 advanced=29 completed_ticks=28 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.041,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_entry_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=21992 mismatches=0\ncases=1 guards=4 energy_calls=638 advanced=29 completed_ticks=28 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.038,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_entry_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-entry-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_return_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=21996 mismatches=0\ncases=1 guards=4 energy_calls=638 advanced=29 completed_ticks=28 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.045,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_skip_return_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-skip-return-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receiver_notice_complete_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=22181 mismatches=0\ncases=1 guards=4 energy_calls=638 advanced=29 completed_ticks=28 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.044,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receiver_notice_complete_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receiver-notice-complete-calls55.choice.json"
+      ],
+      "matched": true
+    },
+    {
+      "id": "loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_recovery_draw_calls55",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.corpus.bin",
+      "args": [
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.choice.json"
+      ],
+      "expect": "cases=1 guards=4 .*full_arena=true boundary_latch=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55-result.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/loop_commentary_paused_v2_20261027_receive_choice_calls55",
+        "source_fingerprint": "aaa8ff4263deea8dc391d2f1eec562cee00894ba4f5cc8d9d86dcdc4aafe3683",
+        "binary_sha256": "259ff7fc0d526dd50c7a4f910934ac424f699f5bb7c0ecb3685be142f8d0f693"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "ordered_rng=32696 mismatches=0\ncases=1 guards=4 energy_calls=924 advanced=42 completed_ticks=41 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.044,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_restart_live_20261028c_calendar_later_20261029_club_later_story_later_receive_recovery_draw_calls55",
+        "/Users/pushupek/Side Projects/cm-01-02/build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.corpus.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.table.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.rng.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.dispatch.bin",
+        "build/loop-restart-live-20261028c-calendar-later-20261029-club-later-story-later-receive-recovery-draw-calls55.choice.json"
+      ],
+      "matched": true
+    }
+  ]
+}

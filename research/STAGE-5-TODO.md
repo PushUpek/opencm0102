@@ -12,9 +12,18 @@ mutacja jednego bitu wykryta. Check `foul_discipline` jest w profilu core.
 [Raport](experiments/foul-discipline-2026-11-07.json)
 [Kontrakt](functions/foul-discipline-006eab60.md)
 
-Funkcja nie jest jeszcze wpięta w pętlę: caller `00716CD4` z komentarzami
-`0x1FF7/0x1FF8/0x1FF9` pozostaje następnym krokiem, więc granice
-`006EACEF`/`006EAC3C`/`006EABFE` nadal obowiązują w przebiegu.
+
+Wpięcie: `loop_receive_foul_warning` woła `foul_discipline` i mapuje `out`
+na kod komentarza (`2 → 0x1FF9`, `3 → 0x1FF7`, `4 → 0x1FF8`,
+`9 → 0x210A`), potem wspólny ogon `bounded(8)`/`bounded(3)` i komentarz
+końcowy. Kody 3/4 kończą jawną granicą `006CDA20` (książka kartek).
+37 sprawdzeń odbioru PASS, pełny profil core **458/458 PASS**.
+
+Kody 3/4 wymagają jeszcze portu `006CDA20` (książka kartek); do tego czasu
+są jawną granicą. Wcześniejsze granice `006EACEF`/`006EAC3C`/`006EABFE`
+zniknęły ze ścieżki. Przebieg live `full-regulation` zawiera kartki
+(`0x1FF9` od obiegu 610), więc odbiór zachowania będzie możliwy po
+dojściu pętli do tych obiegów.
 
 ## Weryfikacja po zmianach 22:38 i diagnostyka obiegu 55 (2026-11-07)
 
