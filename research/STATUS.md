@@ -1,5 +1,35 @@
 # STATUS — 2026-11-07
 
+## G2: różnica 00711EFC nadal otwarta po diagnostyce (2026-11-07)
+
+Pomiar z instrumentacją `rank`/`pick`/`post_keeper` pokazał, że 64 punkty
+różnicy są już w polu `chosen` czytanym przez `rank` (port 3386, live
+3322), a nie powstają w rankingu, energii ani w `bounded`. Dla tego
+gracza `rank` jest zerowany przez `position_half`, więc zmiana kosztu
+nie zmieniłaby granicy. Izolowany replay natywny dawał 3386, czyli live
+miał inne wejście niż zapisana próbka korzenia — różnica leży w stanie
+między korzeniami. [Pomiar i wniosek](LOOP-G2-00711EFC-2026-11-07.md)
+
+## T14 — warunki DoD spełnione (2026-11-07)
+
+Raport [restarts-rules-result](experiments/restarts-rules-result.json)
+zbiera dowody z dopasowanego okna `gates-live-20261106-full-regulation`:
+
+- **3 klasy wznowień w przebiegu:** wrzut (selektor 54, korzenie 14/28/124),
+  rożny (52, korzeń 111), wolny (55, korzenie 6/12/45/68/78/108/110/122) —
+  wszystkie jako zgodne zdarzenia akcji.
+- **Faul:** komentarz `0x20DD` w korzeniach 110–112 (4 wystąpienia),
+  emitowany wyłącznie przez `loop_receive_foul_warning`.
+- **Stan po wznowieniu:** 353/353 próbek kolejki i stanu fizycznego,
+  220/220 zdarzeń akcji.
+- **Lista niepokrytych przepisów:** karny (tylko prefiks RNG), spalony
+  (tylko `offside_flag`), książka kartek `006CDA20` (granica), kontuzje
+  w meczu; wybicie od bramki (90) i kickoff portowane, ale poza oknem.
+
+Kartki w tym przebiegu są dopiero po korzeniu 610 (`0x1FF9` ×12), więc
+zachowanie kart w pętli wymaga dalszego przebiegu. T14 nie zamyka bramy:
+T15/T16 nadal wymagają 495/990 jednostek.
+
 ## Karta: funkcja dyscyplinarna 006EAB60 (2026-11-07)
 
 `006EAB60` jest sportowana w całości w `src/sim/match/loop_foul_discipline.odin`

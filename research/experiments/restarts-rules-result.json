@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-07T22:50:16.813026+00:00",
+  "run": "gates-live-20261106-full-regulation",
+  "matched_window": {
+    "roots": 176,
+    "stop": {
+      "root": 176,
+      "boundary": "006EECB0",
+      "reason": "nested player-selection continuation is not integrated"
+    },
+    "ordered_rng": 139199,
+    "action_events_matched": "220/220",
+    "queue_ring_samples_matched": "353/353",
+    "physical_state_samples_matched": "353/353"
+  },
+  "restart_classes_in_window": [
+    {
+      "class": "throw-in",
+      "selector": 54,
+      "original": "006C4290",
+      "port": "src/sim/match/loop_restart_throwin.odin",
+      "roots": [
+        14,
+        28,
+        124
+      ],
+      "matched": true
+    },
+    {
+      "class": "corner",
+      "selector": 52,
+      "original": "006C4470",
+      "port": "src/sim/match/loop_restart_corner.odin",
+      "roots": [
+        111
+      ],
+      "matched": true
+    },
+    {
+      "class": "free kick",
+      "selector": 55,
+      "original": "00710ABD path",
+      "port": "src/sim/match/loop_dispatch_free_kick",
+      "roots": [
+        6,
+        12,
+        45,
+        68,
+        78,
+        108,
+        110,
+        122
+      ],
+      "matched": true
+    }
+  ],
+  "foul_in_window": {
+    "commentary_code": "0x20DD",
+    "roots": [
+      110,
+      111,
+      112
+    ],
+    "events": 4,
+    "matched": true,
+    "note": "emitted only by loop_receive_foul_warning"
+  },
+  "card_codes_in_capture": {
+    "code": "0x1FF9",
+    "occurrences": 12,
+    "last_root": 610,
+    "in_matched_window": false,
+    "note": "first yellow appears only after the 176-root stop"
+  },
+  "uncovered_rules": [
+    "penalty kick: only the RNG prefix 0070C040/0070A910 is ported",
+    "offside: only the offside_flag predicate, no decision or restart",
+    "send-off bookkeeping 006CDA20 (second yellow / serious foul) is an explicit boundary",
+    "in-match injuries not ported",
+    "goal kick (selector 90) and kickoff are ported but absent from this matched window"
+  ],
+  "evidence": {
+    "gate_check": "research/experiments/gates-live-20261106-full-regulation-gate-check.json",
+    "discipline_port": "src/sim/match/loop_foul_discipline.odin",
+    "discipline_oracle": "research/experiments/foul-discipline-2026-11-07.json",
+    "contract": "research/functions/foul-discipline-006eab60.md"
+  },
+  "scope": "Matched prefix of one live regulation match. Restart classes and the foul are evidenced by matched action events and queue rings, not by a separate synthetic corpus."
+}
