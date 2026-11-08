@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--restart-context',action='store_true')
     parser.add_argument('--restart-calendar',action='store_true')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
+    parser.add_argument('--late-calendar',action='store_true',help='Also read the held competition calendar blocks for eligibility')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
     parser.add_argument('--entry-timeout', type=int, default=540, help='seconds to wait for the first root entry')
     parser.add_argument('--series-start-clock', type=int, choices=range(1101), metavar='0..1100',
@@ -69,6 +70,8 @@ def main():
         sources += ['tools/runtime_probe/capture_restart_club_context.py',
                     'tools/runtime_probe/capture_restart_story_context.py',
                     'research/structures/club-alias-table.json']
+    if args.late_calendar:
+        sources += ['tools/runtime_probe/capture_decision_full_input.py']
     if args.refresh_context:
         sources += ['tools/runtime_probe/capture_loop_refresh_context.py',
                     'tools/runtime_probe/build_refresh_input.py', 'tools/runtime_probe/capture_session.py',
@@ -140,6 +143,11 @@ def main():
     entry = wait('entry')
     from capture_loop_input import capture_event_registry, collect_loop_input
     bundle=collect_loop_input(reader,entry,args,wine,probe,prefix)
+    if args.late_calendar:
+        from capture_decision_full_input import capture_full
+        late_bundle,_=capture_full(wine,probe['pid'],dict(entry,code_base=0x400000),late=True)
+        bundle['late_calendar_blocks']=late_bundle['late_calendar_blocks']
+        bundle['late_record5c']=late_bundle.get('late_record5c')
     if args.event_registry:
         bundle['event_registry']=capture_event_registry(reader)
     base=entry['match'];rows=bundle['records'];readonly=bundle['readonly_records']

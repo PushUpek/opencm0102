@@ -21,7 +21,7 @@ loop_dispatch_post_keeper :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
  if half&&i8(a[0x8EA9])!= -1&&a[p+0x106]!=0&&i32(read_u32(frame,0x30))<4000-i32(i16(read_u16(a,0x8ED0))){
   meta,ok:=loop_record(a,read_u32(a,0x4792),80);if !ok{return {subject=p}}
   config:=s.loop_choice_context.model
-  allowed,allowed_ok:=rec.decision_fixture_gate({graph=config.external[side],side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags={read_u32(a,0x9766),read_u32(a,0xB049)}})
+  allowed,allowed_ok:=rec.decision_fixture_gate({graph=config.external[side],calendar_blocks=s.loop_choice_context.calendar_blocks,side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags={read_u32(a,0x9766),read_u32(a,0xB049)}})
   if !allowed_ok{return {subject=p}}
   if allowed{return {ok=true,subject=p,boundary=0x006FA490}}
  }

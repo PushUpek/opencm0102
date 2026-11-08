@@ -79,7 +79,7 @@ loop_dispatch_pressure :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_O
 
 
 Loop_Choice_Source :: struct{present,class_present:bool,class_id:i32,source_trait:i8,relations:g.Choice_Relations}
-Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32,corner_takers:[][4]i32}
+Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32,corner_takers:[][4]i32,calendar_blocks:[][2]u32}
 loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  a:=s.fixture.arena[:];config:=s.loop_choice_context.model
  subject:=(p-PLAYERS)/STRIDE;if subject<0||subject>=40{return {subject=p}}

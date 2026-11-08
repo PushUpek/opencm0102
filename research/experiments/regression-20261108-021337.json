@@ -1,0 +1,78 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-08T02:13:37.785512+00:00",
+  "profile": "core",
+  "only": [
+    "loop_refresh_prefix55_20261107"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "a12b0abcd43328eca62b7a491adc9f4b4487275957cf81ea414f5ff218a42ef2",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_refresh_prefix55_20261107",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/gates-live-20261107-refresh-prefix55.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix55.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix55.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=44000 mismatches=0.*live_root_returns_matched=55.*live-queue samples 110 110.*live-physical samples 110",
+      "known_red": false,
+      "report": "research/experiments/gates-live-20261107-refresh-prefix55-window.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_refresh_prefix55_20261107",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 20.255
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live_event_registry_loaded=75\nlive-action entry 0 536892806 536892806 11 536893252 3 5 5 5\nlive-action return 0 536892806 0 1 5 5\nlive-action entry 0 536893252 536893252 11 536892806 5 5 3 5\nlive-action return 0 536893252 0 1 3 5\nlive-action entry 1 536892806 536892806 31 536893252 3 5 5 6\nlive-action entry 2 536893252 536893252 93 0 4 7 1 9\nlive-action entry 3 536898604 536898604 60 536901280 1 9 3 6\nlive-action entry 3 536901280 536901280 61 536900388 3 6 4 6\nlive-action entry 5 536892360 536892360 31 536892806 4 6 2 7\nlive-action entry 5 536892806 536892806 11 536893698 2 7 1 7\nlive-action return 5 536892806 0 1 1 7\nlive-action entry 7 536893698 536893698 31 536892806 1 8 3 9\nlive-action entry 8 536892806 536892806 31 536892360 3 9 2 7\nlive-action entry 9 536892360 536892360 11 536893698 1 7 1 8\nlive-action return 9 536892360 0 1 1 8\nlive-action entry 9 536893698 536893698 60 536893252 1 8 4 10\nlive-action entry 10 536899050 536899050 61 536901726 4 9 4 7\nlive-action entry 11 536901726 536901726 11 536902618 4 7 6 7\nlive-action return 11 536901726 0 1 6 7\nlive-action entry 12 536902618 536902618 31 536902172 6 7 4 6\nlive-action entry 12 536902172 536902172 60 536900834 4 6 1 6\nlive-action entry 13 536900834 536900834 60 536901726 1 5 4 5\nlive-action entry 14 536901726 536901726 61 536902172 4 6 3 5\nlive-action entry 14 536902172 536902172 60 536902618 3 5 6 5\nlive-action entry 15 536902618 536902618 31 536902172 6 5 3 5\nlive-action entry 16 536902172 536902172 31 536900388 3 5 5 4\nlive-action entry 16 536900388 536900388 11 536902618 6 5 7 4\nlive-action return 16 536900388 0 1 7 4\nlive-action entry 19 536902618 536902618 31 536902172 7 2 4 2\nlive-action entry 20 536893698 536893698 61 536890576 4 1 4 1\nlive-action entry 21 536890576 536890576 9 0 4 1 3 7\nlive-action entry 22 536900388 536900388 31 536898604 4 4 2 3\nlive-action entry 25 536898604 536898604 54 536900834 0 1 0 2\nlive-action entry 25 536900834 536900834 8 536902172 0 2 3 0\nlive-action entry 25 536902172 536902172 92 0 3 0 1 0\nlive-action entry 27 536901280 536901280 11 536902172 2 1 2 0\nlive-action return 27 536901280 0 1 2 0\nlive-action entry 28 536902172 536902172 11 536901280 2 0 2 1\nlive-action return 28 536902172 0 1 2 1\nlive-action entry 28 536901280 536901280 7 536902618 2 1 5 0\nlive-action entry 29 536900834 536900834 52 536902172 0 0 4 0\nlive-action entry 29 536890576 536890576 91 0 4 0 3 3\nlive-action entry 32 536891468 536891468 60 536893252 3 3 4 6\nlive-action entry 32 536893252 536893252 61 536892806 4 6 3 6\nlive-display widths 35 16\nlive-action entry 35 536898158 536898158 62 0 4 11 4 3\nlive-action entry 36 536892360 536892360 61 536892806 4 7 3 8\nlive-action entry 36 536892806 536892806 31 536893252 3 8 5 8\nlive-action entry 36 536893252 536893252 11 536892806 5 8 4 9\nlive-action return 36 536893252 0 1 4 9\nlive-action entry 37 536892806 536892806 11 536892360 4 9 4 9\nlive-action return 37 536892806 0 1 4 9\nlive-action entry 38 536900388 536900388 11 536900834 4 9 3 9\nlive-action return 38 536900388 0 1 3 9\nlive-action entry 38 536900834 536900834 60 536899050 3 9 5 6\nlive-action entry 41 536899050 536899050 60 536900834 5 6 2 7\nlive-action entry 42 536900834 536900834 31 536902172 2 7 2 4\nlive-action entry 43 536890130 536890130 11 536890576 1 3 2 3\nlive-action return 43 536890130 0 1 2 3\nlive-action entry 43 536890576 536890576 60 536893698 2 3 1 6\nlive-action entry 45 536893698 536893698 11 536890130 0 5 0 3\nlive-action return 45 536893698 0 1 0 3\nlive-action entry 46 536890130 536890130 31 536893698 0 3 0 5\nlive-action entry 46 536893698 536893698 61 536890130 0 5 0 3\nlive-action entry 46 536890130 536890130 31 536893698 0 3 0 5\nlive-action entry 47 536893698 536893698 11 536890130 0 5 0 3\nlive-action return 47 536893698 0 0 -1 5\nlive-action entry 48 536893698 536893698 54 536890130 0 5 0 3\nlive-action entry 48 536890130 536890130 31 536893698 0 3 0 5\nlive-action entry 50 536893698 536893698 11 536890130 0 5 0 3\nlive-action return 50 536893698 0 1 0 3\nlive-action entry 51 536890130 536890130 11 536890576 0 3 2 3\nlive-action return 51 536890130 0 1 2 3\nlive-action entry 51 536890576 536890576 60 536892806 2 3 2 7\nlive-action entry 51 536892806 536892806 92 0 2 7 1 8\nlive-action entry 52 536898604 536898604 60 536900834 1 8 1 5\nlive-action entry 54 536900834 536900834 31 536902172 1 5 1 2\nordered_rng=44000 mismatches=0\nlive_root_returns_matched=55\nlive-queue samples 110 110\nlive-physical samples 110\ncases=1 guards=4 energy_calls=1210 advanced=55 completed_ticks=55 full_arena=false boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.597,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_refresh_prefix55_20261107",
+        "/Users/pushupek/Side Projects/cm-01-02/build/gates-live-20261107-refresh-prefix55.corpus.bin",
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix55.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix55.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh.json"
+      ],
+      "matched": true
+    }
+  ]
+}

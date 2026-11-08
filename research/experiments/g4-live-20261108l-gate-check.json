@@ -1,0 +1,892 @@
+{
+  "label": "g4-live-20261108l",
+  "live_roots": 40,
+  "ordinary_returns": 40,
+  "live_rng": 31124,
+  "outside_rng": 7,
+  "live_clock": [
+    242,
+    292
+  ],
+  "periods": [
+    495
+  ],
+  "return_statuses": {
+    "1": 40
+  },
+  "action11_entries": 5,
+  "action11_returns": 5,
+  "action11_linked": 5,
+  "restored_breakpoints": {
+    "7051456": "81",
+    "7034683": "3c",
+    "9490368": "51",
+    "7318848": "81",
+    "7175569": "83",
+    "7175948": "83"
+  },
+  "action11_with_return_and_next": [
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 17,
+        "serial": 9,
+        "actor": 48649192,
+        "carrier": 48649192,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48649638,
+        "from": [
+          4,
+          9
+        ],
+        "to": [
+          4,
+          10
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 17,
+        "serial": 9,
+        "actor": 48649192,
+        "result": 0,
+        "carrier": 0,
+        "ball": [
+          3,
+          8
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 17,
+        "serial": 10,
+        "actor": 48657220,
+        "carrier": 48657220,
+        "caller": 7316108,
+        "command": 31,
+        "target": 48659004,
+        "from": [
+          3,
+          8
+        ],
+        "to": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 19,
+        "serial": 11,
+        "actor": 48659004,
+        "carrier": 48659004,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48658558,
+        "from": [
+          3,
+          6
+        ],
+        "to": [
+          4,
+          5
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 19,
+        "serial": 11,
+        "actor": 48659004,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          5
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 20,
+        "serial": 12,
+        "actor": 48658558,
+        "carrier": 48658558,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48657666,
+        "from": [
+          4,
+          5
+        ],
+        "to": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 20,
+        "serial": 12,
+        "actor": 48658558,
+        "carrier": 48658558,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48657666,
+        "from": [
+          4,
+          5
+        ],
+        "to": [
+          3,
+          5
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 20,
+        "serial": 12,
+        "actor": 48658558,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          5
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 21,
+        "serial": 13,
+        "actor": 48657666,
+        "carrier": 48657666,
+        "caller": 7316108,
+        "command": 31,
+        "target": 48659004,
+        "from": [
+          3,
+          5
+        ],
+        "to": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 24,
+        "serial": 15,
+        "actor": 48647408,
+        "carrier": 48647408,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48649192,
+        "from": [
+          5,
+          3
+        ],
+        "to": [
+          5,
+          5
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 24,
+        "serial": 15,
+        "actor": 48647408,
+        "result": 0,
+        "carrier": 0,
+        "ball": [
+          5,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 26,
+        "serial": 16,
+        "actor": 48658558,
+        "carrier": 48658558,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48659004,
+        "from": [
+          5,
+          2
+        ],
+        "to": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 26,
+        "serial": 16,
+        "actor": 48658558,
+        "carrier": 48658558,
+        "caller": 7316108,
+        "command": 11,
+        "target": 48659004,
+        "from": [
+          5,
+          2
+        ],
+        "to": [
+          5,
+          1
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 26,
+        "serial": 16,
+        "actor": 48658558,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          5,
+          1
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 28,
+        "serial": 17,
+        "actor": 48646516,
+        "carrier": 48646516,
+        "caller": 7316108,
+        "command": 60,
+        "target": 48648746,
+        "from": [
+          5,
+          1
+        ],
+        "to": [
+          5,
+          4
+        ]
+      }
+    }
+  ],
+  "trace_sha256": "d0c4a841432e5341a30d30733e4a2a80f5bcf6af8106c17440f624c2bd7d0641",
+  "exit_snapshot_present": true,
+  "queue_ring_samples": 80,
+  "caller_rng_windows": [
+    {
+      "after_root": 3,
+      "draws": [
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8010,
+          "rendered_variant": 11,
+          "rendered_fragment": -1,
+          "rendered_actor": 2,
+          "rendered_side": 0,
+          "rendered_other_actor": 6,
+          "rendered_other_side": 1,
+          "template_token_offset": 0
+        },
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175983,
+          "renderer_return": 7448008,
+          "rendered_code": 8010,
+          "rendered_variant": 11,
+          "rendered_fragment": -1,
+          "rendered_actor": 2,
+          "rendered_side": 0,
+          "rendered_other_actor": 6,
+          "rendered_other_side": 1,
+          "template_token_offset": 16
+        },
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8081,
+          "rendered_variant": 0,
+          "rendered_fragment": -1,
+          "rendered_actor": 8,
+          "rendered_side": 0,
+          "rendered_other_actor": 255,
+          "rendered_other_side": 255,
+          "template_token_offset": 0
+        }
+      ],
+      "return_queue": {
+        "active": 1,
+        "write": 5,
+        "display_end": 4,
+        "read": 5,
+        "read_code": 8558,
+        "continuing": false,
+        "variant": 0,
+        "fragment": -1
+      },
+      "entry_queue": {
+        "active": 0,
+        "write": 5,
+        "display_end": 4,
+        "read": 4,
+        "read_code": 8055,
+        "continuing": false,
+        "variant": 4,
+        "fragment": -1
+      }
+    },
+    {
+      "after_root": 8,
+      "draws": [
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8070,
+          "rendered_variant": 0,
+          "rendered_fragment": -1,
+          "rendered_actor": 9,
+          "rendered_side": 1,
+          "rendered_other_actor": 255,
+          "rendered_other_side": 255,
+          "template_token_offset": 0
+        },
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8166,
+          "rendered_variant": 5,
+          "rendered_fragment": 0,
+          "rendered_actor": 0,
+          "rendered_side": 0,
+          "rendered_other_actor": 255,
+          "rendered_other_side": 255,
+          "template_token_offset": 9
+        },
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8166,
+          "rendered_variant": 5,
+          "rendered_fragment": 1,
+          "rendered_actor": 0,
+          "rendered_side": 0,
+          "rendered_other_actor": 255,
+          "rendered_other_side": 255,
+          "template_token_offset": 4
+        }
+      ],
+      "return_queue": {
+        "active": 1,
+        "write": 11,
+        "display_end": 11,
+        "read": 4,
+        "read_code": 8055,
+        "continuing": false,
+        "variant": 4,
+        "fragment": -1
+      },
+      "entry_queue": {
+        "active": 0,
+        "write": 11,
+        "display_end": 11,
+        "read": 11,
+        "read_code": 8544,
+        "continuing": false,
+        "variant": 1,
+        "fragment": -1
+      }
+    },
+    {
+      "after_root": 10,
+      "draws": [
+        {
+          "site": 7189224,
+          "bound": 5,
+          "formatter_return": 7175604,
+          "renderer_return": 7448008,
+          "rendered_code": 8549,
+          "rendered_variant": 2,
+          "rendered_fragment": 0,
+          "rendered_actor": 4,
+          "rendered_side": 0,
+          "rendered_other_actor": 255,
+          "rendered_other_side": 255,
+          "template_token_offset": 17
+        }
+      ],
+      "return_queue": {
+        "active": 1,
+        "write": 1,
+        "display_end": 1,
+        "read": 0,
+        "read_code": 8549,
+        "continuing": false,
+        "variant": 2,
+        "fragment": -1
+      },
+      "entry_queue": {
+        "active": 0,
+        "write": 1,
+        "display_end": 1,
+        "read": 1,
+        "read_code": 8081,
+        "continuing": false,
+        "variant": 0,
+        "fragment": -1
+      }
+    }
+  ],
+  "formatter_width_comparison": {
+    "measurements": 22,
+    "below_300": 7,
+    "at_least_300": 15,
+    "samples": [
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8558,
+        "rendered_variant": 0,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 391,
+        "text_hex": "3c70313e20636f6e74726f6c73207468652062616c6c206f6e20686973206368657374"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8008,
+        "rendered_variant": 1,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 470,
+        "text_hex": "3c70313e20757365732068697320666565742077656c6c20746f207475726e206f6e207468652062616c6c"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8013,
+        "rendered_variant": 2,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 6,
+        "rendered_other_side": 1,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 340,
+        "text_hex": "3c70313e206e6565647320746f206765742070617374203c70323e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175983,
+        "renderer_return": 7448008,
+        "rendered_code": 8013,
+        "rendered_variant": 2,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 6,
+        "rendered_other_side": 1,
+        "template_token_offset": 23,
+        "font": 5,
+        "width": 340,
+        "text_hex": "3c70313e206e6565647320746f206765742070617374203c70323e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8010,
+        "rendered_variant": 11,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 6,
+        "rendered_other_side": 1,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 252,
+        "text_hex": "3c70313e206a696e6b732070617374203c70323e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175983,
+        "renderer_return": 7448008,
+        "rendered_code": 8010,
+        "rendered_variant": 11,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 6,
+        "rendered_other_side": 1,
+        "template_token_offset": 16,
+        "font": 5,
+        "width": 252,
+        "text_hex": "3c70313e206a696e6b732070617374203c70323e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8544,
+        "rendered_variant": 1,
+        "rendered_fragment": -1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 478,
+        "text_hex": "3c70313e20697320746f20746865206c656674206f66203c74323e7b737d2070656e616c74792061726561"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8314,
+        "rendered_variant": 1,
+        "rendered_fragment": 0,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 8,
+        "rendered_other_side": 0,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 383,
+        "text_hex": "3c70313e20706173736573207468652062616c6c20696e746f207468652061726561"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175983,
+        "renderer_return": 7448008,
+        "rendered_code": 8314,
+        "rendered_variant": 1,
+        "rendered_fragment": 1,
+        "rendered_actor": 2,
+        "rendered_side": 0,
+        "rendered_other_actor": 8,
+        "rendered_other_side": 0,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 341,
+        "text_hex": "3c70323e206c6f6f6b7320746f207069636b207570207468652062616c6c"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8081,
+        "rendered_variant": 0,
+        "rendered_fragment": -1,
+        "rendered_actor": 8,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 291,
+        "text_hex": "3c70313e207769746820612062696379636c65206b69636b2121"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8127,
+        "rendered_variant": 0,
+        "rendered_fragment": -1,
+        "rendered_actor": 8,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 4,
+        "font": 5,
+        "width": 309,
+        "text_hex": "427574203c70313e20707574732069742077656c6c207769646521"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 3,
+        "formatter_return": 7175983,
+        "renderer_return": 7448008,
+        "rendered_code": 8532,
+        "rendered_variant": 1,
+        "rendered_fragment": 1,
+        "rendered_actor": 8,
+        "rendered_side": 0,
+        "rendered_other_actor": 1,
+        "rendered_other_side": 1,
+        "template_token_offset": 3,
+        "font": 5,
+        "width": 341,
+        "text_hex": "3c4f3e3c70323e20676176652068696d206e6f207370616365"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8062,
+        "rendered_variant": 5,
+        "rendered_fragment": -1,
+        "rendered_actor": 0,
+        "rendered_side": 1,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 358,
+        "text_hex": "3c70313e20726573746172747320776974682074686520676f616c206b69636b"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8006,
+        "rendered_variant": 1,
+        "rendered_fragment": -1,
+        "rendered_actor": 9,
+        "rendered_side": 1,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 398,
+        "text_hex": "3c70313e2074616b657320636f6e74726f6c206f6620746865206c6f6f73652062616c6c"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8402,
+        "rendered_variant": 5,
+        "rendered_fragment": -1,
+        "rendered_actor": 9,
+        "rendered_side": 1,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 375,
+        "text_hex": "3c70313e206d6f7665732075706669656c642077697468207468652062616c6c"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8016,
+        "rendered_variant": 4,
+        "rendered_fragment": -1,
+        "rendered_actor": 9,
+        "rendered_side": 1,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 365,
+        "text_hex": "3c70313e2074616b6573207468652062616c6c20696e746f2074686520626f78"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8070,
+        "rendered_variant": 0,
+        "rendered_fragment": -1,
+        "rendered_actor": 9,
+        "rendered_side": 1,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 260,
+        "text_hex": "3c70313e20776974682061206c6f7720647269766521"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8166,
+        "rendered_variant": 5,
+        "rendered_fragment": 0,
+        "rendered_actor": 0,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 9,
+        "font": 5,
+        "width": 195,
+        "text_hex": "5361766564206279203c70313e2e2e2e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 8,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8166,
+        "rendered_variant": 5,
+        "rendered_fragment": 1,
+        "rendered_actor": 0,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 4,
+        "font": 5,
+        "width": 291,
+        "text_hex": "427574203c70313e206c6574732069742072756e20667265652e2e2e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 9,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8006,
+        "rendered_variant": 1,
+        "rendered_fragment": -1,
+        "rendered_actor": 4,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 398,
+        "text_hex": "3c70313e2074616b657320636f6e74726f6c206f6620746865206c6f6f73652062616c6c"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 10,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8549,
+        "rendered_variant": 2,
+        "rendered_fragment": 0,
+        "rendered_actor": 4,
+        "rendered_side": 0,
+        "rendered_other_actor": 255,
+        "rendered_other_side": 255,
+        "template_token_offset": 17,
+        "font": 5,
+        "width": 273,
+        "text_hex": "4e6f206e6f6e73656e73652066726f6d203c70313e"
+      },
+      {
+        "event": "formatter_width",
+        "after_root": 11,
+        "formatter_return": 7175604,
+        "renderer_return": 7448008,
+        "rendered_code": 8059,
+        "rendered_variant": 1,
+        "rendered_fragment": -1,
+        "rendered_actor": 4,
+        "rendered_side": 1,
+        "rendered_other_actor": 6,
+        "rendered_other_side": 1,
+        "template_token_offset": 0,
+        "font": 5,
+        "width": 444,
+        "text_hex": "3c70313e206d6f766573206163726f737320746f2074616b6520746865207468726f772d696e"
+      }
+    ],
+    "odin_windows": 5,
+    "odin_output": "after_root=3 widths=12 draws=3 calculated=false\nafter_root=8 widths=7 draws=3 calculated=false\nafter_root=9 widths=1 draws=0 calculated=false\nafter_root=10 widths=1 draws=1 calculated=false\nafter_root=11 widths=1 draws=0 calculated=false\n",
+    "odin_calculated_widths": 0,
+    "missing_glyphs": []
+  },
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "comparison_blockers": [
+    "The port stops in root 0 at 007103E0: invalid off-ball input.",
+    "The caller consumes RNG between root calls."
+  ],
+  "prepare_exit": 0,
+  "odin_exit": 3,
+  "odin_stdout": "live-queue samples 1 1\n",
+  "odin_stderr": "early stop in continuous run 0 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 12, subject = 19218, clock_before = 242, clock_after = 243, reason = \"invalid off-ball input\"} observed 679 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank -4860 phase 0 action args [0, 0, 0, 0, 0, 0, 0]\nRNG shared prefix 679 port count 679 original count 31124\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_early_stop": {
+    "root": 0,
+    "ok": false,
+    "boundary": "007103E0",
+    "reason": "invalid off-ball input"
+  },
+  "odin_matched_rng": 679,
+  "odin_action_comparison": {
+    "port_events": 0,
+    "live_events": 27,
+    "matched_prefix_events": 0,
+    "command11_matched_through_next_action": 0,
+    "command11_last_next_root": null,
+    "first_port": null,
+    "first_live": [
+      "entry",
+      [
+        1,
+        536890130,
+        536890130,
+        60,
+        536892806,
+        1,
+        8,
+        3,
+        11
+      ]
+    ]
+  },
+  "odin_root_queue_comparison": {
+    "compared": 1,
+    "matched": 1
+  },
+  "g3_complete": false,
+  "g2_ordinary_window_complete": false,
+  "g2_complete": false,
+  "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
+}

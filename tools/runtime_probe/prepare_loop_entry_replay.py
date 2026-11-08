@@ -56,6 +56,8 @@ def prepare_live_choice(prefix, before):
                                   for offset in range(0, len(table), MANAGER_ROW_SIZE)]
     choice['corner_takers'] = [struct.unpack_from('<4i', table, offset+0x6e)
                                 for offset in range(0, len(table), MANAGER_ROW_SIZE)]
+    if 'late_calendar_blocks' in before:
+        choice['calendar_blocks'] = [[int(lo), int(hi)] for lo, hi in before['late_calendar_blocks']]
     prefix.with_suffix('.series-choice.json').write_text(json.dumps(choice,separators=(',',':'))+'\n')
 
 
