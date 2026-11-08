@@ -180,3 +180,26 @@ połowy macierzy wynik był niezmieniony i bezużyteczny do porównań.
 Po poprawce korpus ma **70 różnych trójek** (było 38 „pozornych") i nadal
 0 faultów; to jest teraz właściwy wzorzec dla portu.
 
+
+### Arytmetyka oceny: wzór z `0x6D3005` (runda G4-33)
+
+Ścieżka `param_8 == 0` miesza każdą z trzech ocen z wartością
+poprzednią, z dzielnikiem `n`:
+
+```
+wynik = ((n-1)*poprzednia + skladnik) / n     // dzielenie całkowite, idivl
+```
+
+Trzy niezależne trójki argumentów (z asm):
+
+| Składnik | Poprzednia | Dzielnik | Slot wyniku |
+|---|---|---|---|
+| `bx` (delta + score[0xb]) | `[esp+0x54]` | `[esp+0x38]` | `[esp+0x64]` |
+| `bp` (delta + score[9]) | `[esp+0x24]` | `[esp+0x2c]` | `[esp+0x10]` |
+| `si` (delta + score[0xd]) | `[esp+0x28]` | `[esp+0x20]` | `[esp+0x28]` |
+
+Czyli w C: `((local_c-1)*iVar8 + sVar4) / local_c` to dokładnie ten
+wzór, a nie „- iVar8" — dekompilator zgubił przypisanie. Następny krok:
+ustalić, czym są sloty `0x38`/`0x2c`/`0x20` (dzielniki) i
+`0x54`/`0x24`/`0x28` (poprzednie wartości) — kandydatem jest
+`local_c` oraz oceny sprzed delty.
