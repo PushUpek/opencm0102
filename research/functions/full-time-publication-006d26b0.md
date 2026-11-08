@@ -1,0 +1,89 @@
+# Publikacja ocen 006D26B0 (T16 / M8)
+
+Data: 2026-11-08. Źródło: dekompilacja Ghidry (`build/g4-decomp/g4-006d26b0.c`,
+253 linie) i disassembly `objdump` (1 125 linii, `0x6D26B0..0x6D35F2`).
+
+## Wejście i wyjście
+
+Wywołania: `0x6D2112` (pętla po składzie po `006D0F80`) i `0x4CAFC8`.
+Sygnatura (cdecl, 8 argumentów): `FUN_006d26b0(int team_a, int team_b,
+int fixture, int staff, int *player, float score, undefined4 ctx, char flag)`.
+
+Zapisuje trzy shorty ocen:
+
+- `param_1 == 0`: `*(short*)(team_b[0x61] + 9/0xB/0xD)`;
+- inaczej: `param_1[0x49]`, `[0x47]`, `[0x4B]`.
+
+Ocena jest ograniczana do `[-20, 20]`.
+
+## Losowania (4 miejsca)
+
+| Adres | Granica | Uwaga |
+|---|---|---|
+| `0x6D30B0` | 3 | gałąź oceny dodatniej |
+| `0x6D3100` | 3 | gałąź oceny ujemnej (korekta) |
+| `0x6D3136` | `player[0x58]` (signed char) | gdy ocena < 0 |
+| `0x6D317A` | ocena po przycięciu `[-20,20]` | zapis przez `FUN_00544710`/`FUN_007172d0` |
+
+W odcinku `k` cała publikacja zużywa **99 losowań**, pierwsze na
+`0x6D30B0` — zgodnie z tymi czterema miejscami razy skład.
+
+## Czego brakuje do portu
+
+- **26 miejsc `__ftol`** (adresy `0x6D2A89 … 0x6D3554`): dekompilator zgubił
+  argumenty x87. Każde trzeba odczytać z disassembly (sekwencje
+  `fild/fmul/fdiv/fadd` przed `call 0x945640`) i zapisać jako
+  `n.sb_*` + `sb_ftol`.
+- Zależności: `FUN_0076D940`, `FUN_0053B900`, `FUN_007172D0`,
+  `FUN_00544710`, `FUN_004CF5F0`, `FUN_00945FF0` — ustalić, które zużywają
+  RNG i które są czystymi zapisami.
+- Oracle: po sportowaniu porównać z odcinkiem `k` (99 losowań i końcowy
+  stan), tak jak przy `006EAB60`.
+
+## Kolejność
+
+1. Odczytać 26 operandów `__ftol` z disassembly.
+2. Sportować funkcję i dwie ścieżki zapisu.
+3. Oracle na odcinku `k`: 99 losowań + końcowe oceny.
+
+## Operandy `__ftol` (26 miejsc)
+
+Odczytane z disassembly: wyrażenie w ST0 jest budowane z `fildl/flds`
+locales i stałych, często z przycięciem przez `fcom*` + wybór stałej.
+Stałe (odczytane z obrazu):
+
+| Miejsce | Wyrażenie / stałe |
+|---|---|
+| `6D2A89` | `fildl[54] * (flds[10] - 6.5)`, clamp do 8000 |
+| `6D2B10`, `6D2D12` | `fildl[54] * (flds[10] - 7.0)`, clamp do 7000 |
+| `6D2B57`, `6D2D59` | `7000 * 2/3`, clamp do 5500 |
+| `6D2D7D` | `5500 * 2/3`, clamp do 5500 |
+| `6D2DFF` | `(flds[10] - 8.0) * 5/9` |
+| `6D2E18` | `(flds[10] - 8.0) * 5/9 * 1/3` |
+| `6D2E27` | `(flds[10] - 8.0) * 5/9 * 1/3 * 1/3` |
+| `6D2ED7` | `(X * 0.5 + 5.0) * 50` |
+| `6D2EEF` | `(X + 5.0) * 50` |
+| `6D2F04` | (bez stałych — wyrażenie z rejestrów) |
+| `6D2F7A`, `6D2FE5` | clamp do 6.8 |
+| `6D309B` | `(X * 300 + 1.0) * 0.5` |
+| `6D3114` | (bez stałych) |
+| `6D3151` | `* 0.25` |
+| `6D32B1` | `* 300.0f` |
+| `6D3343` | `* 375.0f` |
+| `6D33ED` | (bez stałych) |
+| `6D34AA` | `* 0.5 * 1.2` |
+| `6D34CA`, `6D34E4` | `* 1.2 * 1.1` |
+| `6D3504` | `* 1.1 * 0.8` |
+| `6D351E` | `* 0.8` |
+| `6D3554` | `* 0.1 * 0.9` |
+
+Stałe w obrazie: `0x968DC8=8000.0`, `0x96D470=7000.0`, `0x96D468=5500.0`,
+`0x96AF90=6.5f`, `0x968988=7.0f`, `0x968F10=8.0f`, `0x96A670=2/3`,
+`0x96AFD8=5/9`, `0x968A80=1/3`, `0x968968=0.5`, `0x96A6B0=300.0`,
+`0x967890=1.0`, `0x9688A0=5.0`, `0x968FF8=50.0`, `0x9689E0=0.25`,
+`0x96D20C=300.0f`, `0x96D208=375.0f`, `0x968998=6.8`, `0x968978=1.2`,
+`0x9689C0=1.1`, `0x9689B0=0.8`, `0x967880=0.1`, `0x9689D8=0.9`.
+
+To pełna lista operandów potrzebna do portu; pozostałe do ustalenia:
+kolejność `fildl/flds` lokalnych (0x54, 0x10) oraz znaczenie trzech
+zapisów ocen. Następny krok: port z tymi stałymi + oracle na odcinku `k`.
