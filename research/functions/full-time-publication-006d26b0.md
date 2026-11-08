@@ -100,3 +100,32 @@ funkcję i przypisać `[0x54]`/`[0x10]` do konkretnych zmiennych C
 
 To ostatni brakujący element przed portem; reszta (26 operandów i stałe)
 jest już odczytana.
+
+| C (linia) | asm | cel | wyrażenie |
+|---|---|---|---|
+| 94 | `6D2A89` | `local_2c` | fildl[54] * (flds[10] - 6.5), clamp 8000 |
+| 97 | `6D2B10` | `local_30` | fildl[54] * (flds[10] - 7.0), clamp 7000 |
+| 99 | `6D2B57` | `local_28` | 7000 * 2/3, clamp 5500 |
+| 113 | `6D2D12` | `local_2c` | fildl[54] * (flds[10] - 7.0), clamp 7000 |
+| 114 | `6D2D59` | `local_30` | 7000 * 2/3, clamp 5500 |
+| 131 | `6D2D7D` | `local_2c` | 5500 * 2/3, clamp 5500 |
+| 132 | `6D2DFF` | `local_30` | (flds[10] - 8.0) * 5/9 |
+| 137 | `6D2E18` | `local_28` | (flds[10] - 8.0) * 5/9 * 1/3 |
+| 140 | `6D2E27` | `local_2c` | (flds[10] - 8.0) * 5/9 * 1/3 * 1/3 |
+| 146 | `6D2ED7` | `—` | (X * 0.5 + 5.0) * 50 |
+| 148 | `6D2EEF` | `sVar4` | (X + 5.0) * 50 |
+| 149 | `6D2F04` | `—` | bez stałych |
+| 151 | `6D2F7A` | `sVar5` | clamp 6.8 |
+| 153 | `6D2FE5` | `sVar5` | clamp 6.8 |
+| 160 | `6D309B` | `sVar4` | (X * 300 + 1.0) * 0.5 |
+| 164 | `6D3114` | `sVar4` | bez stałych |
+| 175 | `6D3151` | `sVar4` | * 0.25 |
+| 194 | `6D32B1` | `sVar6` | * 300.0f |
+| 195 | `6D3343` | `sVar4` | * 375.0f |
+| 196 | `6D33ED` | `sVar5` | bez stałych |
+| 203 | `6D34AA` | `sVar7` | * 0.5 * 1.2 |
+| 206 | `6D34CA` | `sVar7` | * 1.2 * 1.1 |
+| 209 | `6D34E4` | `sVar7` | * 1.2 * 1.1 |
+| 212 | `6D3504` | `sVar7` | * 1.1 * 0.8 |
+| 215 | `6D351E` | `sVar7` | * 0.8 |
+| 221 | `6D3554` | `sVar6` | * 0.1 * 0.9 |
