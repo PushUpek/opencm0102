@@ -24,6 +24,8 @@ main :: proc() {
 		null_flag := rec[0] != 0
 		bit, bitv := int(rec[1]), rec[2]
 		sv, p69 := int(rec[4]), rec[5]
+		score_idx := int(rec[3])
+		score_table := [6]f32{0,6,7,7.5,8,10}
 		side, p16, pflag := rec[6], rec[7], rec[8]
 		for &b in arena {b = 0}
 		score_off, team_off, person_off, player_off := 0x2000, 0x1000, 0x7000, 0x6000
@@ -42,8 +44,8 @@ main :: proc() {
 		arena[player_off+0x3A] = 10
 		put_u32(arena, player_off, 0xFFFFFFFF)
 		state: r.State
-		input := m.Full_Time_Publication_Input{flags = null_flag ? 0 : u32(0x1F000), team = u32(team_off), fixture = 0x3000, staff = 0x4000, player = u32(player_off), person = u32(person_off), match = 0x9000, score = 0, flag = pflag}
-		out := m.full_time_publication(arena, input, &state)
+		input := m.Full_Time_Publication_Input{flags = null_flag ? 0 : u32(0x1F000), team = u32(team_off), fixture = 0x3000, staff = 0x4000, player = u32(player_off), person = u32(person_off), match = 0x9000, score = score_table[score_idx%6], flag = pflag}
+		out := m.full_time_publication(arena, input, m.Full_Time_Publication_Globals{}, &state)
 		want := [3]i16{i16(u16(rec[12]) | u16(rec[13])<<8), i16(u16(rec[14]) | u16(rec[15])<<8), i16(u16(rec[16]) | u16(rec[17])<<8)}
 		if out != want {
 			mismatches += 1
