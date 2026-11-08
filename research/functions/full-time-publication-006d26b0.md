@@ -159,3 +159,15 @@ Dodane poprawki: rekord osoby pod `player+0x14`, globalne limity
 Następny krok: dostarczyć tablicę `0xAE1050` dla `FUN_00544710` (ścieżka
 zapisu do rekordu zawodnika) albo zacząć port od ścieżki nie-NULL,
 która ma już pełny oracle.
+
+### Próba domknięcia ostatnich 1 280 (runda G4-26)
+
+Podstawienie wskaźnika meczu także pod `player+0x19E` i `person+0x19E`
+**nie zmieniło** liczby faultów (nadal 1 280, ten sam adres `0x7172E5`,
+odczyt `+0x477A` z zerowej bazy). Czyli `this` w tym wywołaniu to inny
+rekord niż drużyna/gracz/osoba — trzeba prześledzić, skąd `ecx`
+pochodzi w tej konkretnej kombinacji flag.
+
+Zmiana cofnięta; oracle pozostaje na 33 280/34 560 przypadków.
+Następny krok: instrumentacja wywołania `0x7172D0` w oracle (zapis `ecx`
+i `[ecx+0x19E]` przed wywołaniem) zamiast zgadywania rekordu.
