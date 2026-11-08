@@ -1,5 +1,24 @@
 # STATUS — 2026-11-07
 
+## G4: żywe okna i oracle publikacji (2026-11-08)
+
+**Żywe przechwyty** (mecz Man Utd – Charlton, pełny zestaw flag):
+`e` 128–201 (1 635 RNG), `i` 939–977 (3 993), `l` 242–292 (679),
+`m` 539–605 (2 424), `n` 932–983 (5 755 — 7 pełnych obiegów). Razem
+ponad 14 tysięcy uporządkowanych losowań zgodnych z żywym meczem, z
+kolejką i akcjami. Wszystkie okna zatrzymują się na `007103E0`; łańcuch
+prześledzony do `loop_pair_direction_input` (brak bloku `0xFF100`).
+
+**Zamknięte luki wejścia:** osoba (`player+0x14`), limity klubu,
+pogoda, kalendarz (bramka fikstury i późna bramka), blok kierunku
+(`--direction-context` czyta teraz `match+0xFF100`).
+
+**Publikacja `006D26B0`:** oracle izolowany działa na **34 560/34 560**
+przypadków (0 faultów, 70 trójek ocen; odczyt z rekordu, do którego
+funkcja faktycznie pisze). Port ma pierwszy blok (ocena bazowa, korekty,
+delta) i harness porównujący; pełna arytmetyka oceny jeszcze nie
+przetranskrybowana.
+
 ## G2: różnica 00711EFC nadal otwarta po diagnostyce (2026-11-07)
 
 Pomiar z instrumentacją `rank`/`pick`/`post_keeper` pokazał, że 64 punkty
