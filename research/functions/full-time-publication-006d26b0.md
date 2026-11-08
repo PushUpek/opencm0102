@@ -221,3 +221,25 @@ zapisu. To otwarta kwestia: albo slot jest ustawiany przez gałąź, której
 nie odczytaliśmy, albo `__ftol` w C odpowiada innemu miejscu. Dopóki to
 nie jest wyjaśnione, port nie odtworzy trójki ocen.
 
+
+### Dzielnik `0x38`: czytany bez zapisu w ramce (runda G4-36)
+
+Pełny przegląd zapisów do `[esp+0x30..0x3f]` w `0x6D26B0` pokazuje, że
+**`0x38` nie jest zapisywany przed odczytem**:
+
+- `movw %di,0x34` i `movw %cx,0x34` (0x34–0x35),
+- `movl %eax,0x3c` (0x3c–0x3f),
+- `movl %edx,0x30` (0x30–0x33),
+- `fstpl 0x38` dopiero pod `0x6D30D7` — **po** odczycie pod `0x6D3007`.
+
+Do bloku mieszania prowadzą dwa wejścia: `0x6D3005` (ścieżka
+`param_8 == 0`) i `0x6D3007` (ścieżka pogodowa, `jle` z `0x6D2FFF`);
+oba czytają `0x38` bez wcześniejszego zapisu w tej ramce.
+
+**Wniosek:** dzielnik pochodzi z pamięci stosu pozostawionej przez
+wywołującego (`0x6D2112` w pętli po składzie) — jest deterministyczny
+w grze, ale **nie odtwarzalny przez oracle**, który wywołuje funkcję z
+własnym stosem. Dlatego korpus oracle'a może nie odpowiadać grze
+w gałęzi mieszania; do wiarygodnego portu potrzebny jest albo odczyt
+rzeczywistego dzielnika z żywego wywołania, albo przeniesienie kontekstu
+wywołującego do harnessu.
