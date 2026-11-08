@@ -129,3 +129,22 @@ jest już odczytana.
 | 212 | `6D3504` | `sVar7` | * 1.1 * 0.8 |
 | 215 | `6D351E` | `sVar7` | * 0.8 |
 | 221 | `6D3554` | `sVar6` | * 0.1 * 0.9 |
+
+## Oracle WIP: czego brakuje w środowisku
+
+Szkielet oracle'a (`tools/penalty_oracle/full_time_publication.c`) mapuje
+obraz pod `0x20000000`, przepisuje 90 operandów i wywołuje funkcję na
+syntetycznych rekordach. Kolejne błędy odsłoniły wymagane zależności:
+
+1. `player+0x14` → wskaźnik na rekord osoby (`+0x69`) — poprawione.
+2. `0x53B900` czyta globalne limity `0xAE2350`/`0xAE235C` — dopisane do
+   listy operandów.
+3. `0xB74350` → wskaźnik na rekord pogody (`fldl +0x18/+0x20/+0x28`) —
+   podstawiony syntetyczny rekord.
+4. `0x7172D0` (ścieżka nie-NULL) dereferencjonuje globalny stan meczu
+   (`+0x477A`) — nadal brak.
+
+Oracle nie jest jeszcze użyteczny (faultuje); nie jest wpisany do
+manifesu audytu. Następny krok: dostarczyć globalny stan meczu dla
+`0x7172D0` i `0x544710` albo ograniczyć macierz do ścieżek, które nie
+wymagają tych globali — dopiero potem porównanie z portem.
