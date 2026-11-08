@@ -87,3 +87,16 @@ Stałe w obrazie: `0x968DC8=8000.0`, `0x96D470=7000.0`, `0x96D468=5500.0`,
 To pełna lista operandów potrzebna do portu; pozostałe do ustalenia:
 kolejność `fildl/flds` lokalnych (0x54, 0x10) oraz znaczenie trzech
 zapisów ocen. Następny krok: port z tymi stałymi + oracle na odcinku `k`.
+
+## Układ stosu (do ustalenia przed portem)
+
+Prolog: `subl $0x34,%esp`, potem `push ebx/ebp/esi/edi`. Po dwóch pushach
+`0x50(%esp)` to `param_5` (wskaźnik zawodnika), a `0x54(%esp)` to
+`param_7`, kopiowany do lokalnego `[esp+8]`. Po kolejnych pushach offsety
+przesuwają się o 8, więc `fildl 0x54(%esp)` w miejscach `__ftol` **nie
+jest** tym samym slotem co `param_7` — trzeba prześledzić `esp` przez całą
+funkcję i przypisać `[0x54]`/`[0x10]` do konkretnych zmiennych C
+(`local_34`, `local_30/2c/28`, `local_c`).
+
+To ostatni brakujący element przed portem; reszta (26 operandów i stałe)
+jest już odczytana.
