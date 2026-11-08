@@ -144,9 +144,11 @@ syntetycznych rekordach. Kolejne błędy odsłoniły wymagane zależności:
 4. `0x7172D0` (ścieżka nie-NULL) dereferencjonuje globalny stan meczu
    (`+0x477A`) — nadal brak.
 
-**Stan po rundzie G4-17:** ścieżka `param_1 != NULL` (zapis przez
-`FUN_007172D0`) działa w całości — **17 280/17 280 przypadków bez faultu**,
-11 różnych trójek ocen. Ścieżka `param_1 == NULL` (`FUN_00544710`) nadal
+**Stan po rundzie G4-25:** oracle działa na **33 280/34 560**
+przypadków (38 różnych trójek ocen); faultuje 1 280 (podzbiór ścieżki
+`param_1 == NULL` w `FUN_00544710` → `0x7172D0` czyta `+0x477A` z
+zerowego wskaźnika meczu). Ścieżka `param_1 != NULL` nadal 17 280/17 280
+bez faultu. Ścieżka `param_1 == NULL` (`FUN_00544710`) nadal
 faultuje na globalnej tablicy `0xAE1050` (15 520 przypadków).
 
 Dodane poprawki: rekord osoby pod `player+0x14`, globalne limity

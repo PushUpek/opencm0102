@@ -35,6 +35,9 @@ static const Patch patches[]={
     {0x6d2726,0xb74318},
     {0x53b97c,0xae2350},
     {0x53b988,0xae235c},
+    {0x5447e2,0xae1050},
+    {0x4cf610,0xae2364},
+    {0x4cf625,0xae2d0c},
     {0x90cfd1,0x00de1f60},{0x90cfd6,0x00de2798},{0x90cfe1,0x00de1f60},
     {0x90cfe9,0x00de1f60},{0x90cfed,0x00aa2454},{0x90cff8,0x00de1f60},
     {0x90d002,0x00de1f5c},{0x90d009,0x00de1f5c},{0x90d048,0x00970a70},
@@ -170,6 +173,13 @@ int main(int argc,char **argv){
         double *weather=(double*)((unsigned char*)mem+0x8000);
         weather[2]=10.0;weather[3]=20.0;weather[4]=0.5;weather[5]=1.0;
         put32(at(0xb74350),(uint32_t)(uintptr_t)weather);
+        unsigned char *world=(unsigned char*)mem+0x10000;
+        unsigned char *clubs=(unsigned char*)mem+0x11000;
+        put32(world,0);
+        put32(clubs,0);
+        put32(at(0xae1050),(uint32_t)(uintptr_t)world);
+        put32(at(0xae2364),1);
+        put32(at(0xae2d0c),(uint32_t)(uintptr_t)clubs);
         unsigned char *match=(unsigned char*)mem+0x9000;
         put32(match+0x477A,0xFFFFFFFFu);
         put32((unsigned char*)team+0x19E,(uint32_t)(uintptr_t)match);
@@ -190,6 +200,7 @@ int main(int argc,char **argv){
     for(int seed=0;seed<4;seed++){
         memset(mem,0,0x8000);
         put32((unsigned char*)team+0x61,(uint32_t)(uintptr_t)score);
+        put32((unsigned char*)team+0x19E,(uint32_t)(uintptr_t)((unsigned char*)mem+0x9000));
         put32((unsigned char*)player+0x14,(uint32_t)(uintptr_t)person);
         if(!flags_null) *(unsigned char*)((unsigned char*)flags+0xc+bit)=bitv?1:0;
         *(int16_t*)((unsigned char*)score+9)=score_vals[sv];
