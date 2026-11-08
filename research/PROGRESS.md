@@ -1,5 +1,30 @@
 # Postęp analizy CM 01/02
 
+## G4: sesja 2026-11-08 — żywe okna, luki wejścia, oracle publikacji
+
+**T14 domknięte** ([raport](experiments/restarts-rules-result.json)):
+trzy klasy wznowień w przebiegu, faul/kartka, 353/353 próbki kolejki
+i fizyki, 220/220 zdarzeń akcji, jawna lista niepokrytych przepisów.
+
+**Żywy mecz** (Man Utd – Charlton): pięć okien (`e` 128–201,
+`i` 939–977, `l` 242–292, `m` 539–605, `n` 932–983) — łącznie
+**13 812 zgodnych losowań**; `n` przechodzi 7 pełnych obiegów.
+Wszystkie zatrzymują się na `007103E0`.
+
+**Zamknięte luki wejścia:** osoba (`player+0x14`), limity klubu,
+pogoda, kalendarz (bramka fikstury i późna bramka), blok kierunku
+(`--direction-context` czyta `match+0xFF100`, prepare wstrzykuje).
+Po kalendarzu okno `n` przeszło z 7 do 10 obiegów.
+
+**Publikacja `006D26B0`:** oracle 34 560/34 560 (0 faultów, 70 trójek);
+port ma pierwszy blok i harness. Dzielnik mieszania (`[esp+0x38]`)
+pochodzi z pamięci stosu — oracle nie waliduje tej gałęzi; potrzebny
+odczyt z żywego wywołania.
+
+**Otwarte:** ciągły przebieg 495/990 (wymaga meczu) i dokończenie
+portu publikacji. [Handoff](HANDOFF-2026-11-08.md),
+[ocena bramy](GATE-ASSESSMENT-2026-10-26.md) (sekcja 2026-11-08).
+
 ## G2: różnica 00711EFC nadal otwarta po diagnostyce (2026-11-07)
 
 Pomiar z instrumentacją `rank`/`pick`/`post_keeper` pokazał, że 64 punkty
