@@ -144,7 +144,16 @@ syntetycznych rekordach. Kolejne błędy odsłoniły wymagane zależności:
 4. `0x7172D0` (ścieżka nie-NULL) dereferencjonuje globalny stan meczu
    (`+0x477A`) — nadal brak.
 
-Oracle nie jest jeszcze użyteczny (faultuje); nie jest wpisany do
-manifesu audytu. Następny krok: dostarczyć globalny stan meczu dla
-`0x7172D0` i `0x544710` albo ograniczyć macierz do ścieżek, które nie
-wymagają tych globali — dopiero potem porównanie z portem.
+**Stan po rundzie G4-17:** ścieżka `param_1 != NULL` (zapis przez
+`FUN_007172D0`) działa w całości — **17 280/17 280 przypadków bez faultu**,
+11 różnych trójek ocen. Ścieżka `param_1 == NULL` (`FUN_00544710`) nadal
+faultuje na globalnej tablicy `0xAE1050` (15 520 przypadków).
+
+Dodane poprawki: rekord osoby pod `player+0x14`, globalne limity
+`0xAE2350/0xAE235C`, rekord pogody `0xB74350`, wskaźnik meczu
+`team+0x19E` z `+0x477A = -1`, oraz **11 operandów helpera RNG**
+(`0x90CFC0`, `0x946A04`) — bez nich każde losowanie faultowało.
+
+Następny krok: dostarczyć tablicę `0xAE1050` dla `FUN_00544710` (ścieżka
+zapisu do rekordu zawodnika) albo zacząć port od ścieżki nie-NULL,
+która ma już pełny oracle.

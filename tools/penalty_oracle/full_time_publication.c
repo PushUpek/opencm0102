@@ -35,6 +35,10 @@ static const Patch patches[]={
     {0x6d2726,0xb74318},
     {0x53b97c,0xae2350},
     {0x53b988,0xae235c},
+    {0x90cfd1,0x00de1f60},{0x90cfd6,0x00de2798},{0x90cfe1,0x00de1f60},
+    {0x90cfe9,0x00de1f60},{0x90cfed,0x00aa2454},{0x90cff8,0x00de1f60},
+    {0x90d002,0x00de1f5c},{0x90d009,0x00de1f5c},{0x90d048,0x00970a70},
+    {0x946a05,0x00ad6c30},{0x946a15,0x00ad6c30},
     {0x6d2770,0x968f10},
     {0x6d2788,0x96d48c},
     {0x6d279d,0x96d488},
@@ -161,12 +165,15 @@ int main(int argc,char **argv){
     AddVectoredExceptionHandler(1,fault);
     unsigned char *mem=VirtualAlloc(NULL,0x40000,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);
     if(!mem)die("records");
+    void *flags=mem+0x0000,*team=mem+0x1000,*score=mem+0x2000,*fixture=mem+0x3000,*staff=mem+0x4000,*player=mem+0x6000,*person=mem+0x7000;
     {
         double *weather=(double*)((unsigned char*)mem+0x8000);
         weather[2]=10.0;weather[3]=20.0;weather[4]=0.5;weather[5]=1.0;
         put32(at(0xb74350),(uint32_t)(uintptr_t)weather);
+        unsigned char *match=(unsigned char*)mem+0x9000;
+        put32(match+0x477A,0xFFFFFFFFu);
+        put32((unsigned char*)team+0x19E,(uint32_t)(uintptr_t)match);
     }
-    void *flags=mem+0x0000,*team=mem+0x1000,*score=mem+0x2000,*fixture=mem+0x3000,*staff=mem+0x4000,*player=mem+0x6000,*person=mem+0x7000;
     put32((unsigned char*)team+0x61,(uint32_t)(uintptr_t)score);
     put32((unsigned char*)player+0x14,(uint32_t)(uintptr_t)person);
     FILE *out=fopen(argv[3],"wb");if(!out)die("output");
@@ -210,7 +217,7 @@ int main(int argc,char **argv){
         memcpy(rec+12,&a,2);memcpy(rec+14,&b,2);memcpy(rec+16,&c,2);
         put32(rec+20,get32(at(CRT_AT)));put32(rec+24,get32(at(CURSOR_AT)));put32(rec+28,get32(at(BIAS_AT)));
         fwrite(rec,1,32,out);
-        if(faulted&&total<5)fprintf(stderr,"fault eip=%x code=%x access=%x total=%u\n",fault_eip-REBASE,fault_code,fault_access,total);
+        if(faulted){static int printed=0;if(printed<4){fprintf(stderr,"fault eip=%x code=%x access=%x total=%u\n",fault_eip-REBASE,fault_code,fault_access,total);printed++;}}
         total++;
     }
     fseek(out,8,SEEK_SET);fwrite(&total,4,1,out);fclose(out);
