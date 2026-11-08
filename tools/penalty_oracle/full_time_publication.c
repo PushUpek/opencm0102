@@ -230,7 +230,12 @@ int main(int argc,char **argv){
         unsigned char rec[40];memset(rec,0,sizeof rec);
         rec[0]=flags_null?0:1;rec[1]=bit;rec[2]=bitv;rec[3]=(unsigned char)s;rec[4]=(unsigned char)sv;rec[5]=(unsigned char)p69;
         rec[6]=(unsigned char)side;rec[7]=(unsigned char)p16;rec[8]=(unsigned char)pflag;rec[9]=(unsigned char)seed;rec[10]=(unsigned char)faulted;
-        int16_t a=(int16_t)*(int16_t*)((unsigned char*)score+9),b=(int16_t)*(int16_t*)((unsigned char*)score+0xb),c=(int16_t)*(int16_t*)((unsigned char*)score+0xd);
+        int16_t a,b,c;
+        if(flags_null){
+            a=(int16_t)*(int16_t*)((unsigned char*)score+9);b=(int16_t)*(int16_t*)((unsigned char*)score+0xb);c=(int16_t)*(int16_t*)((unsigned char*)score+0xd);
+        }else{
+            a=(int16_t)*(int16_t*)((unsigned char*)flags+0x47);b=(int16_t)*(int16_t*)((unsigned char*)flags+0x49);c=(int16_t)*(int16_t*)((unsigned char*)flags+0x4b);
+        }
         memcpy(rec+12,&a,2);memcpy(rec+14,&b,2);memcpy(rec+16,&c,2);
         put32(rec+20,get32(at(CRT_AT)));put32(rec+24,get32(at(CURSOR_AT)));put32(rec+28,get32(at(BIAS_AT)));
         fwrite(rec,1,32,out);

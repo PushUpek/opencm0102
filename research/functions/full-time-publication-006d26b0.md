@@ -171,3 +171,12 @@ pochodzi w tej konkretnej kombinacji flag.
 Zmiana cofnięta; oracle pozostaje na 33 280/34 560 przypadków.
 Następny krok: instrumentacja wywołania `0x7172D0` w oracle (zapis `ecx`
 i `[ecx+0x19E]` przed wywołaniem) zamiast zgadywania rekordu.
+
+## Korekta korpusu (runda G4-29)
+
+Oracle zapisywał trzy shorty **z rekordu ocen** — ale przy
+`param_1 != NULL` funkcja pisze je do `param_1+0x47/0x49/0x4b`, więc dla
+połowy macierzy wynik był niezmieniony i bezużyteczny do porównań.
+Po poprawce korpus ma **70 różnych trójek** (było 38 „pozornych") i nadal
+0 faultów; to jest teraz właściwy wzorzec dla portu.
+

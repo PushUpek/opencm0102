@@ -3,37 +3,22 @@
  "tool": "tools/penalty_oracle/full_time_publication.c",
  "cases": 34560,
  "faults": 0,
- "distinct_outputs": 38,
- "corpus_sha256": "2a3dfd4ebcf2e9c034bfd7cc5bb60081456eed09ac8faa82e0d857b00c36bcad",
+ "distinct_outputs": 70,
+ "corpus_sha256": "d5bd07f03a4b9a4af38a387446ddf3df7fcb8441b0fedc0f057753855386e3f5",
+ "note": "outputs are read from the record the function actually writes (flags+0x47/0x49/0x4b when param_1!=NULL, score+9/0xb/0xd otherwise)",
  "top_outputs": [
-  [
-   [
-    0,
-    1000,
-    5000
-   ],
-   5760
-  ],
-  [
-   [
-    1000,
-    5000,
-    0
-   ],
-   5760
-  ],
-  [
-   [
-    5000,
-    0,
-    1000
-   ],
-   5760
-  ],
   [
    [
     4625,
     600,
+    1250
+   ],
+   2880
+  ],
+  [
+   [
+    600,
+    4625,
     1250
    ],
    2880
@@ -45,6 +30,22 @@
     4250
    ],
    2560
+  ],
+  [
+   [
+    1569,
+    750,
+    4250
+   ],
+   2560
+  ],
+  [
+   [
+    1712,
+    4625,
+    1250
+   ],
+   1760
   ]
  ]
 }
