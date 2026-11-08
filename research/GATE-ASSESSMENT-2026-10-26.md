@@ -223,3 +223,23 @@ w obiegu 5 na `006F873D` po 5019 RNG, więc G2/T10 pozostaje otwarta. Drugi brak
 `006D26B0` (99 RNG). [Raport](experiments/gates-live-20261106-full-regulation-gate-check.json)
 
 [Opis pomiaru i odtwarzanie](LOOP-LIVE-G2-G3-2026-11-05.md)
+
+## Pomiar z 2026-11-08 (G4)
+
+Twarde warunki G4 i dowody zebrane do tej daty:
+
+| Warunek | Dowód | Brakuje |
+|---|---|---|
+| T14: ≥3 klasy wznowień + faul/kartka w przebiegu | [restarts-rules-result](experiments/restarts-rules-result.json): wrzut 54, rożny 52, wolny 55, faul `0x20DD`; 353/353 próbki kolejki i fizyki, 220/220 zdarzeń akcji; jawna lista niepokrytych przepisów | — (warunek spełniony) |
+| T15: 495 jednostek bez nieportowanej gałęzi stanu zawodnika | żywe okna `e` (128–201), `m` (539–605), `n` (932–983) przechodzą całe obiegi bez różnic: łącznie **13 812 zgodnych losowań** i 5 okien; oceny i zmęczenie porównywane w punktach kontrolnych | okno musi przejść 495 jednostek **jednym ciągłym przebiegiem**; wszystkie okna zatrzymują się na `007103E0` |
+| T16: 990 jednostek, publikacja `006D26B0`, koniec meczu i statystyki | oracle publikacji **34 560/34 560** (0 faultów, 70 trójek); harness portu gotowy | port publikacji nie odtwarza jeszcze arytmetyki oceny; brak ciągłego przebiegu 990 |
+
+**Blokada pętli:** łańcuch `007103E0` → `loop_dispatch_pressure` →
+`loop_dispatch_choice` → `action_call` → `accept_*` → `receive_selector` →
+`accept_defender` → `loop_pair_direction_input` odrzuca wejście, bo
+`arena[0xFF100]` nie zawiera tokenu `0x31524944` — blok jest teraz
+przechwytywany (`--direction-context` czyta `match+0xFF100`), ale
+potrzebny jest **nowy mecz**, żeby zebrać prawdziwe dane.
+
+**Wniosek:** G4 pozostaje otwarta na dwóch warunkach: ciągły przebieg
+495/990 (wymaga żywego meczu) oraz ukończenie portu publikacji.
