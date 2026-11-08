@@ -254,6 +254,9 @@ def main():
             else:new = mapping.get(value,value)
             struct.pack_into('<I',arena,at,new)
 
+        if direction_block := before.get('direction_context_hex'):
+            data=bytes.fromhex(direction_block)
+            arena[0xFF100:0xFF100+len(data)] = data[:0x100]
         if restart_rows:struct.pack_into('<I',arena,0xFF120,0x31545352)
         if identity.get('restart_rating_aggregate'):
             by_label={r['label']:r for r in bundle['records']}

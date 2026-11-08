@@ -148,6 +148,9 @@ def main():
         late_bundle,_=capture_full(wine,probe['pid'],dict(entry,code_base=0x400000),late=True)
         bundle['late_calendar_blocks']=late_bundle['late_calendar_blocks']
         bundle['late_record5c']=late_bundle.get('late_record5c')
+    if args.direction_context:
+        block=reader.read([('direction-context',entry['match']+0xFF100,0x100)])
+        bundle['direction_context_hex']=block[0]['hex']
     if args.event_registry:
         bundle['event_registry']=capture_event_registry(reader)
     base=entry['match'];rows=bundle['records'];readonly=bundle['readonly_records']
