@@ -203,3 +203,21 @@ wzór, a nie „- iVar8" — dekompilator zgubił przypisanie. Następny krok:
 ustalić, czym są sloty `0x38`/`0x2c`/`0x20` (dzielniki) i
 `0x54`/`0x24`/`0x28` (poprzednie wartości) — kandydatem jest
 `local_c` oraz oceny sprzed delty.
+
+### Poprzednie wartości ustalone; dzielniki częściowo (runda G4-34)
+
+Wartości „poprzednie" w mieszaniu to **oceny sprzed delty**:
+
+| Składnik | Poprzednia | Skąd |
+|---|---|---|
+| `bx` (delta+ocena[0xb]) | ocena[0xb] | `movl %edx,0x54` po `movswl 0xb(%esi)` |
+| `bp` (delta+ocena[9]) | ocena[9] | `movl %ecx,0x24` po `movswl 9(%esi)` |
+| `si` (delta+ocena[0xd]) | ocena[0xd] | `movl %eax,0x28` po `movswl 0xd(%esi)` |
+
+Dzielniki: `0x2c` i `0x20` są ustawiane w blokach pozycji (`0x2c` = max(4, …),
+`0x20` = …), ale **`0x38` jest czytany pod `0x6D3007`, zanim w tej ścieżce
+zostanie zapisany** — w ścieżce `param_8 == 0` nie ma wcześniejszego
+zapisu. To otwarta kwestia: albo slot jest ustawiany przez gałąź, której
+nie odczytaliśmy, albo `__ftol` w C odpowiada innemu miejscu. Dopóki to
+nie jest wyjaśnione, port nie odtworzy trójki ocen.
+
