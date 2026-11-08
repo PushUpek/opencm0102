@@ -159,7 +159,12 @@ static void map_image(const char *path){
 }
 static jmp_buf escape;
 static int faulted;static uint32_t fault_eip, fault_code, fault_access;
-static LONG WINAPI fault(EXCEPTION_POINTERS *p){faulted=1;fault_eip=(uint32_t)(uintptr_t)p->ExceptionRecord->ExceptionAddress;fault_code=(uint32_t)p->ExceptionRecord->ExceptionCode;fault_access=(uint32_t)(uintptr_t)p->ExceptionRecord->ExceptionInformation[1];longjmp(escape,1);return EXCEPTION_EXECUTE_HANDLER;}
+static uint32_t fault_ecx;
+static LONG WINAPI fault(EXCEPTION_POINTERS *p){faulted=1;fault_eip=(uint32_t)(uintptr_t)p->ExceptionRecord->ExceptionAddress;fault_code=(uint32_t)p->ExceptionRecord->ExceptionCode;fault_access=(uint32_t)(uintptr_t)p->ExceptionRecord->ExceptionInformation[1];
+#if defined(_M_IX86) || defined(__i386__)
+fault_ecx=((CONTEXT*)p->ContextRecord)->Ecx;
+#endif
+longjmp(escape,1);return EXCEPTION_EXECUTE_HANDLER;}
 
 int main(int argc,char **argv){
     if(argc!=4){fprintf(stderr,"usage: full_time_publication original.exe rng-table.bin output.bin\n");return 1;}
@@ -201,6 +206,7 @@ int main(int argc,char **argv){
         memset(mem,0,0x8000);
         put32((unsigned char*)team+0x61,(uint32_t)(uintptr_t)score);
         put32((unsigned char*)team+0x19E,(uint32_t)(uintptr_t)((unsigned char*)mem+0x9000));
+        put32((unsigned char*)flags+0x19E,(uint32_t)(uintptr_t)((unsigned char*)mem+0x9000));
         put32((unsigned char*)player+0x14,(uint32_t)(uintptr_t)person);
         if(!flags_null) *(unsigned char*)((unsigned char*)flags+0xc+bit)=bitv?1:0;
         *(int16_t*)((unsigned char*)score+9)=score_vals[sv];
@@ -228,7 +234,7 @@ int main(int argc,char **argv){
         memcpy(rec+12,&a,2);memcpy(rec+14,&b,2);memcpy(rec+16,&c,2);
         put32(rec+20,get32(at(CRT_AT)));put32(rec+24,get32(at(CURSOR_AT)));put32(rec+28,get32(at(BIAS_AT)));
         fwrite(rec,1,32,out);
-        if(faulted){static int printed=0;if(printed<4){fprintf(stderr,"fault eip=%x code=%x access=%x total=%u\n",fault_eip-REBASE,fault_code,fault_access,total);printed++;}}
+        if(faulted){static int printed=0;if(printed<4){fprintf(stderr,"fault eip=%x access=%x ecx=%x membase=%x total=%u\n",fault_eip-REBASE,fault_access,fault_ecx,(uint32_t)(uintptr_t)mem,total);printed++;}}
         total++;
     }
     fseek(out,8,SEEK_SET);fwrite(&total,4,1,out);fclose(out);
