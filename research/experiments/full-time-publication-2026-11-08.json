@@ -47,5 +47,6 @@
    ],
    1760
   ]
- ]
+ ],
+ "caveat": "The blend divisor at [esp+0x38] is read before any write in the function frame, so it comes from leftover stack memory. The isolated harness has a different stack history than the game, so cases that reach the rating blend (both param_8 paths) may not reflect the live result."
 }
