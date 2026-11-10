@@ -259,7 +259,7 @@ Twarde warunki G4 i dowody zebrane do tej daty:
 | Warunek | Dowód | Brakuje |
 |---|---|---|
 | T14: ≥3 klasy wznowień + faul/kartka w przebiegu | [restarts-rules-result](experiments/restarts-rules-result.json): wrzut 54, rożny 52, wolny 55, faul `0x20DD`; 353/353 próbki kolejki i fizyki, 220/220 zdarzeń akcji; jawna lista niepokrytych przepisów | — (warunek spełniony) |
-| T15: 495 jednostek bez nieportowanej gałęzi stanu zawodnika | żywe okna `e` (128–201), `m` (539–605), `n` (932–983) przechodzą całe obiegi bez różnic: łącznie **13 812 zgodnych losowań** i 5 okien; oceny i zmęczenie porównywane w punktach kontrolnych | okno musi przejść 495 jednostek **jednym ciągłym przebiegiem**; wszystkie okna zatrzymują się na `007103E0` |
+| T15: 495 jednostek bez nieportowanej gałęzi stanu zawodnika | żywe okna `e` (128–201), `m` (539–605), `n` (932–983) przechodzą całe obiegi bez różnic: łącznie **14 486 zgodnych losowań** i 5 okien; oceny i zmęczenie porównywane w punktach kontrolnych | okno musi przejść 495 jednostek **jednym ciągłym przebiegiem**; wszystkie okna zatrzymują się na `007103E0` |
 | T16: 990 jednostek, publikacja `006D26B0`, koniec meczu i statystyki | oracle publikacji **34 560/34 560** (0 faultów, 70 trójek); harness portu gotowy | port publikacji nie odtwarza jeszcze arytmetyki oceny; brak ciągłego przebiegu 990 |
 
 **Blokada pętli:** łańcuch `007103E0` → `loop_dispatch_pressure` →
