@@ -270,7 +270,9 @@ sprawdzone, 95 130 wyników niezależnych i 3 174 jawne granice. Core **459/459*
 `e` 128–201 (1 635 RNG), `i` 939–977 (3 993), `l` 242–292 (679),
 `m` 539–605 (2 424), `n` 932–983 (5 755 — 7 pełnych obiegów). Razem
 ponad 14 tysięcy uporządkowanych losowań zgodnych z żywym meczem, z
-kolejką i akcjami. Wszystkie okna zatrzymują się na `007103E0`; łańcuch
+kolejką i akcjami. Okna z 2026-11-08 zatrzymują się na `007103E0`; późniejsze (`a`) idą
+dalej (23 obiegi, `006DF460`), a `h`/`i` stają w obiegu 0 na kolejności
+graczy. Łańcuch
 prześledzony do `loop_pair_direction_input` (brak bloku `0xFF100`).
 
 **Zamknięte luki wejścia:** osoba (`player+0x14`), limity klubu,

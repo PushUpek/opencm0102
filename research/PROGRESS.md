@@ -256,7 +256,9 @@ i fizyki, 220/220 zdarzeń akcji, jawna lista niepokrytych przepisów.
 **Żywy mecz** (Man Utd – Charlton): pięć okien (`e` 128–201,
 `i` 939–977, `l` 242–292, `m` 539–605, `n` 932–983) — łącznie
 **14 486 zgodnych losowań**; `n` przechodzi 7 pełnych obiegów.
-Wszystkie zatrzymują się na `007103E0`.
+W oknach 2026-11-08 wszystkie stają na `007103E0`; późniejsze okna
+(2026-11-10) sięgają dalej: `a` przechodzi 23 obiegi do `006DF460`,
+a `h`/`i` stają w obiegu 0 na różnicy kolejności graczy.
 
 **Zamknięte luki wejścia:** osoba (`player+0x14`), limity klubu,
 pogoda, kalendarz (bramka fikstury i późna bramka), blok kierunku
