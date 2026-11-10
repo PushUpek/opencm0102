@@ -69,6 +69,23 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
             club = struct.unpack_from('<I',meta,0x1c+side*4)[0]
             if club:extra.append((f'club-{side}',club,0x57))
         rows += reader.read(extra)
+        # Player club/nation pointers are raw external addresses; the replay
+        # needs their records to answer the receive relation lookups.
+        player_rows=[];seen=set()
+        for index in range(40):
+            at=0x4796+index*446
+            for offset,size,name in ((0x39,0x57,'player-club'),(0x1A,4,'player-nation'),(0x1E,4,'player-secondary')):
+                pointer=struct.unpack_from('<I',raw,at+offset)[0]
+                if 0x10000<=pointer<0x80000000 and pointer not in seen:
+                    seen.add(pointer);player_rows.append((f'{name}-{index}',pointer,size))
+        if player_rows:
+            try:
+                rows += reader.read(player_rows)
+            except RuntimeError:
+                # A freed club pointer aborts the batch; keep the readable ones.
+                for row in player_rows:
+                    try:rows += reader.read([row])
+                    except RuntimeError:pass
     if args.recovery:
         recovery_globals = reader.read([('recovery-manager-global',0xb63d28,4),
             ('recovery-count',0xae2364,4),('recovery-current',0xae2c90,8),
