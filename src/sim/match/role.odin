@@ -1,4 +1,6 @@
 package match
+import r "../random"
+import "core:fmt"
 
 // 006C38C0 — cm_role_query (42 B) and 00715F50 — role-driven direction adjust
 // (379 B).
@@ -35,7 +37,8 @@ draw_bounded :: proc(rng: proc "contextless" (int) -> int, source: ^Match_Random
 
 // 00715F50: returns the direction byte and an ok flag (false only when a needed
 // pointer is outside the arena; the original would dereference it).
-role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil) -> (value: i32, ok: bool) {
+role_adjust :: proc(arena: []u8, player_at: int, param: u8, rng: proc "contextless" (int) -> int, source: ^Match_Random_Source = nil, loc := #caller_location) -> (value: i32, ok: bool) {
+	if r.Debug_Draws {fmt.eprintln("ROLEADJ",player_at,loc.line,loc.file_path)}
 	if player_at < 0 || player_at+0x19E+4 > len(arena) {return 0, false}
 	match_pointer := read_u32(arena, player_at+0x19E)
 	match_at := 0
