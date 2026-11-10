@@ -220,6 +220,7 @@ observe_series_queue :: proc(s: ^m.Match_State, expected: []u8, root: int, retur
 }
 
 main :: proc() {
+	if v, ok := os.lookup_env("DSH_DRAW", context.allocator); ok && len(v)>0 {r.Debug_Draws = true}
 	if len(os.args) < 3 || len(os.args) > 10 {os.exit(1)}
 	if len(os.args) >= 4 {
 		trace, trace_error := os.read_entire_file(os.args[3], context.allocator)
