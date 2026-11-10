@@ -380,11 +380,68 @@
     "gaps": 0,
     "first_gap": null
   },
-  "comparison_blockers": [],
-  "prepare_exit": 1,
-  "prepare_stderr": "Traceback (most recent call last):\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 486, in <module>\n    if __name__ == '__main__':main()\n                              ~~~~^^\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 400, in main\n    last = normalize(after) if after else b''\n           ~~~~~~~~~^^^^^^^\n  File \"/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/prepare_loop_entry_replay.py\", line 259, in normalize\n    at = locations[row['address']]\n         ~~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 9306112\n",
+  "comparison_blockers": [
+    "The port diverges in root 0 at ordered RNG 450 (native bound 20, port bound 50)."
+  ],
+  "prepare_exit": 0,
+  "odin_exit": 3,
+  "odin_stdout": "live-action entry 0 536895928 536895928 31 536895036 5 7 7 8\nlive-action entry 0 536895036 536895036 92 0 7 8 3 8\nlive-queue samples 1 1\nlive-physical samples 1\n",
+  "odin_stderr": "series sample 4 port 398 live 420\nfirst ordered RNG divergence 450 port Observed{state = State{crt = 161457142, index = 58, bias = 2463}, bound = 50, precision = \"Bits_53\"} original State{crt = 161457142, index = 58, bias = 2463} bound 20\nlive_root_returns_matched=0\nloop-prefix case=0 live root return\n",
+  "odin_physical_state_comparison": {
+    "compared": 1,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
+  },
+  "odin_first_rng_divergence": {
+    "complete_roots": 0,
+    "ordered_rng": 450,
+    "native_root": 0,
+    "native_site": "007104CD",
+    "native_bound": 20,
+    "port_bound": 50
+  },
+  "odin_action_comparison": {
+    "port_events": 2,
+    "live_events": 35,
+    "matched_prefix_events": 1,
+    "command11_matched_through_next_action": 0,
+    "command11_last_next_root": null,
+    "first_port": [
+      "entry",
+      [
+        0,
+        536895036,
+        536895036,
+        92,
+        0,
+        7,
+        8,
+        3,
+        8
+      ]
+    ],
+    "first_live": [
+      "entry",
+      [
+        0,
+        536895036,
+        536895036,
+        92,
+        0,
+        7,
+        8,
+        3,
+        9
+      ]
+    ]
+  },
+  "odin_root_queue_comparison": {
+    "compared": 1,
+    "matched": 1
+  },
+  "g3_complete": false,
   "g2_ordinary_window_complete": false,
   "g2_complete": false,
-  "g3_complete": false,
   "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
 }
