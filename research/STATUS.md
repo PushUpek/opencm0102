@@ -1,5 +1,21 @@
 # STATUS — 2026-11-07
 
+## G4: stan po sesji 2026-11-10 (wieczór)
+
+**Zrobione:** T14 domknięte; pięć nowych okien live (w tym 23 obiegi /
+17 905 RNG w oknie `a`); przechwyt bloku kierunku `0xFF100` i rekordów
+klubów/nacji graczy; ślad losowań `DSH_DRAW` z miejscem wywołania;
+oracle publikacji 34 560/34 560; handoff i ocena bramy.
+
+**Otwarte (twarde):** port staje w **obiegu 0** okien `h`/`i` — kolejność
+graczy po sortowaniu listy różni się od natywnej, mimo że budowa listy,
+waga comparatora (0.005), priorytet `0x91DE`, carrier i znak są zgodne.
+Pozostaje permutacja remisów w qsortcie (`00945333/00945487`).
+Do tego: arytmetyka publikacji `006D26B0` (port nie odtwarza mieszania).
+
+**Czego brakuje do G4:** ciągłego przebiegu 495/990 (wymaga żywego meczu)
+oraz ukończenia portu publikacji.
+
 ## G2: graf ligi i nowy pełny pomiar F (2026-11-10)
 
 Natywny F zakończony: 824 obiegi, 1648 pełnych próbek, FT1019, 6/6 instrukcji
