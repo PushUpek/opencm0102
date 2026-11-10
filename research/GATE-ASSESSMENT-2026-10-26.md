@@ -259,15 +259,17 @@ Twarde warunki G4 i dowody zebrane do tej daty:
 | Warunek | Dowód | Brakuje |
 |---|---|---|
 | T14: ≥3 klasy wznowień + faul/kartka w przebiegu | [restarts-rules-result](experiments/restarts-rules-result.json): wrzut 54, rożny 52, wolny 55, faul `0x20DD`; 353/353 próbki kolejki i fizyki, 220/220 zdarzeń akcji; jawna lista niepokrytych przepisów | — (warunek spełniony) |
-| T15: 495 jednostek bez nieportowanej gałęzi stanu zawodnika | żywe okna `e` (128–201), `m` (539–605), `n` (932–983) przechodzą całe obiegi bez różnic: łącznie **14 486 zgodnych losowań** i 5 okien; oceny i zmęczenie porównywane w punktach kontrolnych | okno musi przejść 495 jednostek **jednym ciągłym przebiegiem**; wszystkie okna zatrzymują się na `007103E0` |
+| T15: 495 jednostek bez nieportowanej gałęzi stanu zawodnika | żywe okna `e`/`i`/`l`/`m`/`n` (2026-11-08) dają łącznie **14 486 zgodnych losowań**; okna 2026-11-10: `a` (23 obiegi, 17 905 RNG, stop `006DF460`), `b` (2), `c` (10), `h` i `i` (stop w obiegu 0); oceny i zmęczenie porównywane w punktach kontrolnych | okno musi przejść 495 jednostek **jednym ciągłym przebiegiem**; `a` staje na `006DF460`, `h`/`i` na różnicy kolejności graczy w `0x7103E0` |
 | T16: 990 jednostek, publikacja `006D26B0`, koniec meczu i statystyki | oracle publikacji **34 560/34 560** (0 faultów, 70 trójek); harness portu gotowy | port publikacji nie odtwarza jeszcze arytmetyki oceny; brak ciągłego przebiegu 990 |
 
-**Blokada pętli:** łańcuch `007103E0` → `loop_dispatch_pressure` →
-`loop_dispatch_choice` → `action_call` → `accept_*` → `receive_selector` →
-`accept_defender` → `loop_pair_direction_input` odrzuca wejście, bo
-`arena[0xFF100]` nie zawiera tokenu `0x31524944` — blok jest teraz
-przechwytywany (`--direction-context` czyta `match+0xFF100`), ale
-potrzebny jest **nowy mecz**, żeby zebrać prawdziwe dane.
+**Blokada pętli (2026-11-10):** blok kierunku `0xFF100` jest już
+przechwytywany i wstrzykiwany — dzięki temu okno `g4-live-20261110a`
+przeszło 23 obiegi i zatrzymało się dopiero na `006DF460`
+(przygotowanie taktyczne wznowienia). Świeże okna `h`/`i` stają
+wcześniej, w obiegu 0: port przetwarza innego gracza niż oryginał
+w `0x7103E0`/selekcji (kolejność po sortowaniu listy; waga, priorytet
+`0x91DE`, carrier i znak comparatora są zgodne — otwarta pozostaje
+permutacja remisów w qsortcie `00945333/00945487`).
 
 **Wniosek:** G4 pozostaje otwarta na dwóch warunkach: ciągły przebieg
 495/990 (wymaga żywego meczu) oraz ukończenie portu publikacji.
