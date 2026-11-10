@@ -45,13 +45,20 @@ int main(int argc,char**argv){
  unsigned char*arena=VirtualAlloc((void*)0x20000000,65536,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE),*snapshot=malloc(65536),*baseline=malloc(65536),*check=malloc(65536);if(arena!=(void*)0x20000000||!snapshot||!baseline||!check)die("arena");le_match=arena;entry=le_frame;le_entry=va(0x6d01fc);le_setter_entry=va(0x7160e0);le_registration_entry=va(0x62be00);le_admit_back=va(0x6d09f8);
  unsigned char admit_bytes[6];memcpy(admit_bytes,va(0x6d09f2),6);if(memcmp(admit_bytes,"\x8b\x44\x24\x1c\x85\xc0",6))die("admit");
  const unsigned calls[]={0x6d04c5,0x6d055f,0x6d0595,0x6d05b9,0x6d05dd,0x6d0601,0x6d0625,0x6d0649,0x6d066d,0x6d0691,0x6d06c1,0x6d06f1,0x6d0721,0x6d0751,0x6d0781,0x6d07b1,0x6d07e1,0x6d0811,0x6d0841};const unsigned rngsites[]={0x6d0394,0x6d03e0,0x6d0474,0x6d04e8,0x6d099d,0x6d09ae,0x6d0a41,0x6d0a6c};
- FILE*out=fopen(argv[2],"wb");if(!out)die("output");uint32_t h[]={0x31454c41,12288,sizeof(LoopActualRow),0};fwrite(h,4,4,out);unsigned short saved,modes[]={0x7f,0x27f,0x37f};__asm__ volatile("fnstcw %0":"=m"(saved));
+ FILE*out=fopen(argv[2],"wb");if(!out)die("output");uint32_t h[]={0x31454c41,12288,sizeof(LoopActualRow),0};
+#ifdef CM_LOOP_EVENT_ACTION_COMMANDS
+ h[3]=1;
+#endif
+ fwrite(h,4,4,out);unsigned short saved,modes[]={0x7f,0x27f,0x37f};__asm__ volatile("fnstcw %0":"=m"(saved));
  for(unsigned k=0;k<12288;k++){
   LoopActualRow row;memset(&row,0,sizeof(row));unsigned v=k/3,group=v/256,shape=(v/32+group)%8;row.id=k;row.pc=(unsigned[]){24,53,64}[k%3];
   row.tokens[0]=shape==0||shape==2?0:0x20001000;row.tokens[1]=shape==0||shape==1?0:shape==4?row.tokens[0]:0x20001200;
   row.designated=(unsigned[]){0,row.tokens[0],row.tokens[1],0x20001400}[v/8%4];row.mode=(unsigned[]){0,4,3,255}[group%4];
   for(unsigned i=0;i<2;i++){row.commands[i]=(unsigned[]){1,5,34,44,47,19,0,0xffff}[(v/8+group)%8];if(i)row.commands[i]=(unsigned[]){5,1,44,47,34,42,12,0xdead0005}[(v/16+group)%8];row.factors[i]=le_factors[i]=(unsigned[]){0x461c4000,0x47000000,0xc7000000,0x3fa66666,0x459c3fff,0x461c4000,0x461c4000,0x461c4000}[(group+i)%8];row.kind[i]=le_kind[i]=(v*(i?73:1)+i*11)&255;row.severity[i]=le_severity[i]=(v*(i?17:31)+i*29)&255;row.info[i]=(uint32_t)(int32_t)(int8_t)(v*13+i*37);row.ids[i]=i?222:111;}
   if(group==15){row.tokens[0]=0x20001000;row.tokens[1]=0;row.designated=0;row.mode=0;row.commands[0]=v%2?5:1;row.kind[0]=le_kind[0]=v%2?(unsigned[]){6,9,10}[v/2%3]:v/2%5+1;row.factors[0]=le_factors[0]=0x47000000;}
+#ifdef CM_LOOP_EVENT_ACTION_COMMANDS
+  if(row.tokens[0]&&!row.tokens[1])row.commands[0]=v%2?0x6c:16;
+#endif
   if(row.tokens[0]&&row.tokens[0]==row.tokens[1]){row.info[1]=row.info[0];row.ids[1]=row.ids[0];}
   row.counter_before=(uint32_t)(int32_t)(int16_t[]){-32768,0,3,4,5,6,7,32767}[v/64%8];row.flag_before=(unsigned[]){0,1,255}[v%3];row.before_rng[0]=0x8ab91234+v;row.before_rng[1]=(unsigned[]){0,50999,50998,(v*53)%51000}[v%4];row.before_rng[2]=(v*17)%32768;
   memset(arena,0x5a,65536);for(unsigned i=0;i<2;i++)if(row.tokens[i]){unsigned char*p=arena+row.tokens[i]-0x20000000;put32(p+0x4d,(unsigned[]){0x457a0000,0x459c4000,0x461c4000,0x47000000}[(group+i)%4]);put32(p+0xd5,(unsigned[]){0,0x80000000,0x47000000,0xc7000000}[(v+i)%4]);put32(p+0xd9,(unsigned[]){0x3f800000,0x41800000,0x42800000,0xbf800000}[v/4%4]);put32(p+0x79,(unsigned[]){0x3f800000,0x40000000,0x40000001,0x41000000}[v/16%4]);put16((char*)p+0x31,(uint16_t)(v*37+i));put32(p+0x69,(uint32_t)(arena+0x2000+i*0x100));put32(p+0x6d,(uint32_t)(arena+0x3000+i*0x100));put32(arena+0x2000+i*0x100,row.ids[i]);arena[0x3000+i*0x100+0x2d]=(unsigned char)row.info[i];}

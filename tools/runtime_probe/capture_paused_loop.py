@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--direction-context',action='store_true')
     parser.add_argument('--restart-context',action='store_true')
     parser.add_argument('--restart-calendar',action='store_true')
+    parser.add_argument('--coach-history',action='store_true')
     args=parser.parse_args()
     assert not args.restart_calendar or args.restart_context
     assert args.label.replace('-','').isalnum() and args.reference.replace('-','').isalnum()
@@ -24,8 +25,9 @@ def main():
     assert isolated_paths(probe,'cm-analysis')
     reader=Reader(wine,probe['pid']);match=args.match or json.loads(reference.with_suffix('.input.json').read_text())['entry']['match']
     entry=dict(match=match,cw=probe['threads'][0]['x87_control_word'],state=[probe['random']['crt'],probe['random']['cursor_va'],probe['random']['bias']],argument=1,**{'return':0})
-    bundle=collect_loop_input(reader,entry,SimpleNamespace(until='offball',recovery=True,choice=True,commentary=True,direction_context=args.direction_context,restart_context=args.restart_context,restart_calendar=args.restart_calendar),wine,probe,prefix)
-    assert reader.read([(r['label'],r['address'],r['size'])for r in bundle['records']])==bundle['records']
+    bundle=collect_loop_input(reader,entry,SimpleNamespace(until='offball',recovery=True,choice=True,commentary=True,direction_context=args.direction_context,restart_context=args.restart_context,restart_calendar=args.restart_calendar,coach_history=args.coach_history),wine,probe,prefix)
+    physical=[{k:v for k,v in r.items()if k!='module'}for r in bundle['records']]
+    assert reader.read([(r['label'],r['address'],r['size'])for r in physical])==physical
     expected=[{k:v for k,v in r.items()if k!='module'} for r in bundle['readonly_records']]
     assert reader.read([(r['label'],r['address'],r['size'])for r in expected])==expected
     after=json.loads(run(wine+[str(ROOT/'build/runtime_probe.exe')]))

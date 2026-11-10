@@ -18,6 +18,9 @@ Action_Direction_Complete_Result :: struct {
  random:r.State,draws:struct{count:u32,records:[16]r.Draw_Record},
  factor_bits:u64,adjustment:i8,
  suffix_called,energy_called:bool,discipline_calls:u32,
+ // An explicitly deferred score has both possible byte values. Only callers
+ // proving that subsequent effects agree may consume this result.
+ score_unknown:bool,alternative_score:u8,
 }
 @(private)
 direction_draw :: proc(o:^Action_Direction_Complete_Result,i:^Action_Direction_Complete_Input,table:[]i32,bound:i32,site:u32)->(i32,bool){
@@ -36,7 +39,7 @@ direction_alias :: proc(o:^Action_Direction_Complete_Result,i:^Action_Direction_
 
 // Complete006CFC60/006E9820 for the stated finite/valid-record domain. No
 // captured helper return, bound or outcome is an input to this composition.
-action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]i32,before_context:bool=false)->(o:Action_Direction_Complete_Result,ok:bool){
+action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]i32,before_context:bool=false,context_unknown:bool=false,defer_context_score:bool=false)->(o:Action_Direction_Complete_Result,ok:bool){
  i:=input
  if i.tokens[0]==0||i.players[0][0x27]>1||i.players[1][0x27]>1{return {},false}
  if i.tokens[0]==i.tokens[1]&&i.players[0]!=i.players[1]{return {},false}
@@ -73,7 +76,7 @@ action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]
  }
  // The loop can validate this prefix without inventing uncaptured globals.
  if before_context{o.prefix.boundary=0x006E9B8A;o.factor_bits=n.action_direction_double_bits(factor);return o,true}
- if i.human_context&&i.fixture_club&&(i.club_token==i.context_club||i.club_id>=i.club_count-127){o.adjustment=i8(u8(o.adjustment)-1)}
+ if !context_unknown&&i.human_context&&i.fixture_club&&(i.club_token==i.context_club||i.club_id>=i.club_count-127){o.adjustment=i8(u8(o.adjustment)-1)}
  floor:=n.sb_f64(0x3fb999999999999a);if n.sb_compare(factor,floor)<0{factor=floor};if n.sb_compare(factor,n.sb_int(10))>0{factor=n.sb_int(10)}
  o.factor_bits=n.action_direction_double_bits(factor)
  command:=i.prefix.command;minute:=o.prefix.minute;adj:=o.adjustment
@@ -91,6 +94,9 @@ action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]
   if command==46&&!success&&direction_role(source^,i.tactics)==1{d,v=direction_draw(&o,&i,table,100,0x6e9e04);if !v{return {},false};success=d!=0}
   if command==45&&success&&own_box{d,v=direction_draw(&o,&i,table,18,0x6e9d81);if !v{return {},false};success=d==0}
   if success {
+   // 005C6710 has no writes or RNG: its only effect here is adjustment-1.
+   // An unsuccessful action, or a command without that term, needs no graph.
+   if context_unknown&&command!=42&&command!=43{o.prefix.boundary=0x006E9B8A;return o,true}
    o.value=1;if command==43{o.value=7}
    bound=i32(target[0x14]);add,kind:=1,u8(4);draw_site:=u32(0x6e9e1f)
    switch command{case 42:add=4;draw_site=0x6e9c51;case 43:add=3;draw_site=0x6e9ca3;case 44:bound+=20;add=9+int(adj);kind=10;draw_site=0x6e9cfa;case 45:add=4+int(adj);kind=7;draw_site=0x6e9d98;case 46:add=1+int(adj);case 47:add=9+int(adj);kind=5;draw_site=0x6e9e92;case 48:add=20+int(adj);kind=11;draw_site=0x6e9fda;case 49:bound+=10;add=20+int(adj);kind=11;draw_site=0x6ea02c;case 50:add=18+int(adj);kind=11;draw_site=0x6ea07a;case 95:bound+=7;add=3+int(adj);kind=5;draw_site=0x6e9f0b;case 96:bound+=20;add=9+int(adj);kind=5;draw_site=0x6e9e92;case 97:add=20+int(adj);kind=5;draw_site=0x6e9f8c}
@@ -110,6 +116,12 @@ action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]
   if (command==19||command==33||command==34)&&!success&&i.argument4==108{bound=6;if o.outputs[2]!=0{bound=2};d,v=direction_draw(&o,&i,table,bound,0x6ea0cd);if !v{return {},false};success=d==0}
   if (command==19||command==33||command==34)&&success&&own_box{value,div_ok=n.sb_div(n.sb_int(18),factor,p);if !div_ok{return {},false};d,v=direction_draw(&o,&i,table,n.sb_ftol(value),0x6ea0fc);if !v{return {},false};success=d==0}
   if success {
+   if context_unknown&&(command==19||command==33||command==34){
+    if !defer_context_score{o.prefix.boundary=0x006E9B8A;return o,true}
+    // These commands have no energy suffix. The context changes only the
+    // byte score by -1; all writes and RNG remain common to both alternatives.
+    o.score_unknown=true
+   }
    o.value=1;if command==12{o.value=7}
    draw_site:=u32(0x6ea2de);switch command{case 1:draw_site=0x6ea379;case 12:draw_site=0x6ea1e8;case 19,33,34:draw_site=0x6ea117;case 35:draw_site=0x6ea1a1;case 36:draw_site=0x6ea22f;case 41:draw_site=0x6ea331}
    d,v=direction_draw(&o,&i,table,i32(target[0x14]),draw_site);if !v{return {},false}
@@ -117,6 +129,7 @@ action_direction_complete :: proc(input:Action_Direction_Complete_Input,table:[]
    switch command{case 19,33,34:second,valid:=direction_draw(&o,&i,table,5,0x6ea120);if !valid{return {},false};add=int(second)+int(adj);kind=7;case 41:add=2;kind=7}
    o.outputs[1]+=u8(d+i32(add));o.outputs[0]=kind
    if (command==19||command==33||command==34||command==36)&&o.outputs[2]!=0{bonus:=0;if command==36{if i.staff5c==1{bonus=3}else if i.staff5c<6{bonus=2}else if i.staff5c<10{bonus=1}}else{if i.staff5c==1{bonus=5}else if i.staff5c<6{bonus=3}else if i.staff5c<10{bonus=1}};o.outputs[1]+=u8(bonus)}
+   if o.score_unknown{o.alternative_score=o.outputs[1]-1}
    if (command==1||command==41)&&minute<10||(command==21||command==56)&&minute<15{d,v=direction_draw(&o,&i,table,i32(i8(o.outputs[1])),0x6ea39c);if !v{return {},false};o.outputs[1]=u8(d)}
   }
  }

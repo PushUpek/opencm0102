@@ -1,0 +1,22 @@
+{
+  "raw_rows_examined": 4293,
+  "roots": [
+    {
+      "name": "player_history_count",
+      "address": "00ae236c",
+      "covered": false,
+      "matches": []
+    },
+    {
+      "name": "history_manager_pointer",
+      "address": "00b74350",
+      "covered": false,
+      "matches": []
+    }
+  ],
+  "inputs_sha256": {
+    "build/g2-full-live-20261109b.input.json": "53d6e798362037b69a6f8d3f0d65fd5f6ec381c07887e41e200a0784f89a6c09",
+    "build/g2-full-live-20261109b.refresh-input.json": "353ddac3a339778f9cd37e88d531af79f6b614947cc9bb989f6d8c3e44fdeab4"
+  },
+  "scope": "Raw saved address coverage only. Does not infer absent counts/pointers from other globals, EXE initial values or later live reads. Covered roots alone would not prove full history graph coverage."
+}

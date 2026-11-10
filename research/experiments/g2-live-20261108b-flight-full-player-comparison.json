@@ -1,0 +1,21 @@
+{
+  "label": "g2-live-20261108b",
+  "samples": 120,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 21,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=34\nlive-action entry 0 536902172 536902172 60 536900834 4 6 0 6\nlive-action entry 1 536900834 536900834 11 536901280 0 6 2 6\nlive-action return 1 536900834 0 1 2 6\nlive-action entry 1 536901280 536901280 11 536900834 2 6 0 6\nlive-action return 1 536901280 0 1 0 6\nlive-action entry 2 536900834 536900834 11 536901280 0 6 2 6\nlive-action return 2 536900834 0 1 2 6\nlive-action entry 2 536901280 536901280 11 536900388 2 6 3 5\nlive-action return 2 536901280 0 1 3 5\nlive-action entry 3 536900388 536900388 60 536900834 3 5 0 5\nlive-action entry 4 536900834 536900834 92 0 0 4 3 2\nlive-action entry 5 536890130 536890130 60 536892806 3 2 3 6\nlive-action entry 5 536892806 536892806 92 0 3 6 1 8\nlive-action entry 6 536899942 536899942 60 536902172 1 8 3 5\nlive-action entry 6 536902172 536902172 61 536900388 3 5 2 4\nlive-action entry 8 536900388 536900388 93 0 2 4 4 0\nlive-queue samples 21 21\nlive-physical samples 21\n",
+  "stderr": "early stop in continuous run 10 Match_Loop_Result{ok = true, boundary = 7207072, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 517, clock_after = 517, reason = \"restart tactical preparation is not integrated\"} observed 7617 arrival [4294966522, 1083116093, 28, 12, 141, 2, 12, 222] dispatch rank 34308 phase 0 action args [2, 4, 93, 1, 0, 5, 0]\nRNG shared prefix 7617 port count 7617 original count 46314\nlive_root_returns_matched=10\nloop-prefix case=0 continuous invocation budget\n",
+  "checker_sha256": "1b55fee7567fb47bd68189ec37cdbc03d09278c8e149c280527249145c049c73",
+  "diagnostic_source_sha256": "fd64f3b177d6fb9f4b083b3da6612387738faf8e746d2192dbd1e93d3ccda377",
+  "inputs_sha256": {
+    "build/g2-live-20261108b.jsonl": "2959981c10548c853f0fae9022b966e6263ea55cebaa53362bfa01d3b6f2a10b",
+    "build/g2-live-20261108b.input.json": "8dc8ffdaf34c4d98efc7acc13db97d63a460772b93daded3b0057afc3b834d7b",
+    "build/g2-live-20261108b.corpus.bin": "40cdb32f029afe74c4adbb157389ae7c3d7e7af45a2c74e620023c1f8b943664",
+    "research/experiments/g2-live-20261108b-scenario.json": "95eee4ea3f92b50c83af68755bc60cbba9fa43e1d6c8ed035e6b52491d172670",
+    "build/g2-live-20261108b-flight-normalized-players.bin": "7219e11097bd36bc5d2b33f862390a18c69b45c13da8d5bf3dd259e472179cbe"
+  },
+  "source_sha256": "69f6676636a87cb50fbfafeb7f922d14ba15a1c88e3d1b1da767b4f823217b4f",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

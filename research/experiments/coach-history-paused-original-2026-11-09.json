@@ -1,0 +1,27 @@
+{
+  "cases": 1674,
+  "mismatches": 0,
+  "players": 31,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "exact80": true,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "corpus_sha256": "c3f3c7b28b1aa7f099daf73a45e7434b75c842aaa96b820a3319d83673408de2",
+  "fixture_sha256": "ea236f39cdea0b3cd666934dcf97f1e4bacef89f350f90ac08d1f4ac9663ac62",
+  "snapshot_sha256": "a66bffbf64e31f9feb27b8c64442ec11189885703bc346c289e7b4b717593e57",
+  "sources_sha256": {
+    "tools/runtime_probe/capture_coach_history_context.py": "301a2e552770e1b88428f29eaaaf1e0d8aec6ec135221207e163d8484bdda519",
+    "tools/runtime_probe/capture_paused_loop.py": "46d3556d568957aeb620d75ece45facec95640451bf35e2acaa1b8073eddc94b",
+    "tools/runtime_probe/prepare_coach_history_fixture.py": "5947f55c2f120f6ec7b7f66d22c70bce58e4dc6ad8d74de591900fc83cb8653e",
+    "tools/penalty_oracle/player_history.c": "fd7694f4d95094b433c9b31485ffb17520e1e4ea3a4262dbe07d5a84fb928b92",
+    "tools/penalty_oracle/run_player_history.py": "188ca07290681b19cf82fd403ef1fd34d2e9b1bfc365ecb24ea577e0b4c43f26",
+    "tools/check_player_history/main.odin": "03ec7270b02fa3d1e67ba8d7f25a08f6894c4a05b90e53b371fabcf23df42f3d",
+    "src/sim/records/player_history.odin": "0e543061240d33653b988e50f0a2463c8747d0e7f43cdafbbc3912ea15346b4b"
+  },
+  "native_oracle_sha256": "2c9102967b881e2fcb88bd18474923cd8a15a6157f8a594704731dfbc05a45a5",
+  "scope": "Separate stable paused snapshot at FT clock1022. Actual raw history records tested by original helpers in an isolated PE image. Synthetic invocations, no observed live getter calls and no new match trace. Not used to fill missing history in the kickoff B recording. Does not close G2."
+}

@@ -1,0 +1,93 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-08T07:39:30.693870+00:00",
+  "profile": "core",
+  "only": [
+    "loop_g4_live_20261108n_prefix14"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "576d9f37d80e313da6be9a16552965a4ae151d974b252a07c5f973efba51d16d",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_g4_live_20261108n_prefix14",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108n-prefix14.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108n-prefix14.rng.bin",
+        "build/g4-live-20261108n.dispatch.bin",
+        "build/g4-live-20261108n.series-choice.json",
+        "build/g4-live-20261108n-prefix14.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108n.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=10508 mismatches=0.*live_root_returns_matched=14.*live-queue samples 28 28.*live-physical samples 28.*full_arena=false",
+      "known_red": false,
+      "report": "research/experiments/g4-live-20261108n-prefix14-window.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g4_live_20261108n_prefix14",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 16.753
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live-action entry 1 536889238 536889238 60 536893252 4 0 5 3\nlive-action entry 1 536893252 536893252 31 536893698 5 3 3 4\nlive-action entry 2 536893698 536893698 60 536890130 3 4 0 4\nlive-action entry 2 536890130 536890130 91 0 0 4 5 7\nlive-action entry 4 536901280 536901280 60 536901726 5 7 6 4\nlive-action entry 7 536901726 536901726 60 536902172 7 4 4 3\nlive-action entry 8 536893698 536893698 61 536890130 5 3 3 3\nlive-action entry 10 536901280 536901280 11 536902172 4 2 4 1\nlive-action return 10 536901280 0 0 4 2\nlive-action entry 12 536893698 536893698 9 0 4 1 6 8\nlive-action entry 13 536899496 536899496 11 536899942 5 8 3 8\nlive-action return 13 536899496 0 1 3 8\nordered_rng=10508 mismatches=0\nlive_root_returns_matched=14\nlive-queue samples 28 28\nlive-physical samples 28\ncases=1 guards=4 energy_calls=308 advanced=14 completed_ticks=14 full_arena=false boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.206,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g4_live_20261108n_prefix14",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g4-live-20261108n-prefix14.corpus.bin",
+        "build/random-table.bin",
+        "build/g4-live-20261108n-prefix14.rng.bin",
+        "build/g4-live-20261108n.dispatch.bin",
+        "build/g4-live-20261108n.series-choice.json",
+        "build/g4-live-20261108n-prefix14.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108n.loop-refresh.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "a28ebb4ff0c38e2f216ad9135597b8ffadada78cf9a777b5a489bec7f54f81a5",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/g4-live-20261108n-prefix14.rng.bin": "a6c3471ac71a7b4354c096c05749a37797e603c3b784839d370ae42906c236a4",
+        "build/g4-live-20261108n.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/g4-live-20261108n.series-choice.json": "2aee55a73a82cc2a8036b8301edacd308f7097987c362c192ef09d587aa8f2e9",
+        "build/g4-live-20261108n-prefix14.series.bin": "5aa9206114376be23aeded1c642355d79ec57d1d619c308ec5642967b5869dbf",
+        "build/g4-live-20261108n.loop-refresh.json": "104715a80b18ea92985f268975fc439bcfa0a64421be524c3b7b61c1c20bbcdc"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/display.odin": "7a6b909f96f23acbdc6d52f76e95f7a10bb4156314fc238bc880faea0cdd3a73",
+        "tools/check_loop_prefix/main.odin": "227130e01b26f45e5aaeabb775f0659a4fd3ccabf61542f7c0da58e3d896a01c",
+        "tools/check_loop_prefix/refresh.odin": "d963f331aac22131d8cf2b0b5eb96f91a777bad9a6026b3c793db8a93aaba0ea",
+        "tools/check_loop_prefix/registry.odin": "4dfda8984d8620ad49b4fc88c043ab8b8a650480674496179ec5bb3b137fb7b3"
+      }
+    }
+  ]
+}

@@ -48,9 +48,15 @@ loop_pair_risk :: proc(s:^Match_State,table:[]i32,p:int,selected:[6]u32,source_c
  if len(row0)!=0{copy(row0,risk.first.recovery.row[:])};if len(row1)!=0{copy(row1,risk.second_recovery.row[:])}
  scratch,scratch_ok:=loop_record(a,read_u32(a,0xFF020),8);if !scratch_ok{return {subject=p}};copy(scratch,risk.second_recovery.date_scratch[:])
  s.model.random=risk.random
- field:=read_u32(a,p+0x4D);if field>>31!=0||field<0x457A0000{return {ok=true,subject=p,boundary=0x006D0980}}
+ field:=read_u32(a,p+0x4D)
+ if field&0x7F800000==0x7F800000{return {subject=p}}
+ if field>>31!=0||field<0x457A0000 {
+  if s.loop_checkpoint==0x006D0980{return {ok=true,subject=p,boundary=0x006D0980}}
+  if !loop_apply_single_event(s,table,p,-1,0){return {subject=p}}
+  return {ok=true,subject=p}
+ }
  commands:=[2]i16{source_command,i16(i8(selected[2]))};factors:=risk.factor_bits;severity:=risk.severity
- if s.loop_event_registry!=nil {
+ if s.loop_event_registry!=nil&&s.loop_checkpoint!=0x006D0980 {
   events,valid:=g.action_loop_events({players=players,tokens=tokens,record_ids=record_ids,
    info2d={info0,input.second_info2d},commands=commands,factors=factors,kind=risk.injury_kind,
    severity=severity,designated=read_u32(a,0xF582),match_mode=a[0x8EA9],

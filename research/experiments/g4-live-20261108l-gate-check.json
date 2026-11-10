@@ -836,54 +836,94 @@
       }
     ],
     "odin_windows": 5,
-    "odin_output": "after_root=3 widths=12 draws=3 calculated=false\nafter_root=8 widths=7 draws=3 calculated=false\nafter_root=9 widths=1 draws=0 calculated=false\nafter_root=10 widths=1 draws=1 calculated=false\nafter_root=11 widths=1 draws=0 calculated=false\n",
-    "odin_calculated_widths": 0,
+    "odin_output": "after_root=3 widths=12 draws=3 calculated=true\nafter_root=8 widths=7 draws=3 calculated=true\nafter_root=9 widths=1 draws=0 calculated=true\nafter_root=10 widths=1 draws=1 calculated=true\nafter_root=11 widths=1 draws=0 calculated=true\n",
+    "odin_calculated_widths": 22,
     "missing_glyphs": []
+  },
+  "display_queue_comparison": {
+    "exit": 0,
+    "output": "after_root=3 fragments=13 ring_bytes=216\nafter_root=8 fragments=8 ring_bytes=216\nafter_root=9 fragments=1 ring_bytes=216\nafter_root=10 fragments=2 ring_bytes=216\nafter_root=11 fragments=1 ring_bytes=216\nafter_root=17 fragments=1 ring_bytes=216\n",
+    "context_sha256": "4201ec72eb5e3d16b89443af1b63989844508dae70637de7936a9807742f85cf",
+    "roots": [
+      3,
+      8,
+      9,
+      10,
+      11,
+      17
+    ],
+    "matched_renderer_tokens": 7,
+    "matched_width_tokens": 22
   },
   "trace_rng_continuity": {
     "gaps": 0,
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 0 at 007103E0: invalid off-ball input.",
+    "The port stops in root 3 at 006DF460: restart tactical preparation is not integrated.",
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-queue samples 1 1\n",
-  "odin_stderr": "early stop in continuous run 0 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 12, subject = 19218, clock_before = 242, clock_after = 243, reason = \"invalid off-ball input\"} observed 679 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank -4860 phase 0 action args [0, 0, 0, 0, 0, 0, 0]\nRNG shared prefix 679 port count 679 original count 31124\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
-  "odin_early_stop": {
-    "root": 0,
-    "ok": false,
-    "boundary": "007103E0",
-    "reason": "invalid off-ball input"
+  "odin_stdout": "live-action entry 1 536890130 536890130 60 536892806 1 8 3 11\nlive-display draw 3 4000074255 44946 28268 5 53\nlive-display draw 3 4000074255 44947 28268 5 53\nlive-display draw 3 4000074255 44948 28268 5 53\nlive-display widths 3 12\nlive-queue samples 7 7\nlive-physical samples 7\n",
+  "odin_stderr": "early stop in continuous run 3 Match_Loop_Result{ok = true, boundary = 7205984, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 245, clock_after = 245, reason = \"restart tactical preparation is not integrated\"} observed 2255 arrival [71, 1068792545, 159, 12, 65504, 3, 12, 289] dispatch rank 24323 phase 0 action args [1, 8, 60, 1, 536892806, 3, 10]\nRNG shared prefix 2255 port count 2255 original count 31124\nlive_root_returns_matched=3\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 7,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
   },
-  "odin_matched_rng": 679,
+  "odin_early_stop": {
+    "root": 3,
+    "ok": true,
+    "boundary": "006DF460",
+    "reason": "restart tactical preparation is not integrated"
+  },
+  "odin_matched_rng": 2255,
+  "odin_caller_display": {
+    "port_draws": 3,
+    "live_draws": 7,
+    "widths_by_root": {
+      "3": 12
+    },
+    "matched": false
+  },
   "odin_action_comparison": {
-    "port_events": 0,
+    "port_events": 1,
     "live_events": 27,
-    "matched_prefix_events": 0,
+    "matched_prefix_events": 1,
     "command11_matched_through_next_action": 0,
     "command11_last_next_root": null,
     "first_port": null,
     "first_live": [
       "entry",
       [
-        1,
-        536890130,
-        536890130,
-        60,
-        536892806,
-        1,
-        8,
         3,
-        11
+        536898158,
+        536898158,
+        90,
+        0,
+        4,
+        11,
+        3,
+        4
       ]
     ]
   },
   "odin_root_queue_comparison": {
-    "compared": 1,
-    "matched": 1
+    "compared": 7,
+    "matched": 7
+  },
+  "g3_evidence": {
+    "complete_roots": 3,
+    "clock": [
+      242,
+      245
+    ],
+    "ordered_rng": 2255,
+    "first_boundary": "006DF460",
+    "boundary_root": 3,
+    "next_native_rng_site": "006C5821"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

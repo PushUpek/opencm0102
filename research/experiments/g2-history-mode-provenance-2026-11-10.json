@@ -1,0 +1,27 @@
+{
+  "sources_sha256": {
+    "src/sim/match/loop_dribble_contest.odin": "205962c1dfb53cbf620435dd52e8b4ae8641c8f377123a10fc77034e81eb893b",
+    "src/sim/records/coach_final_score.odin": "e85a9926f2eb9008084b306e96ca12afeae13e45fa94100be62523b0b7dacbca",
+    "src/sim/records/recovery_condition.odin": "c6b0e0146430fcb7eed174375127b02b914bb39cd8cdc3401391737037b38ab4",
+    "tools/penalty_oracle/coach_final_score.c": "9ce368e7530fadef98411baab608f1b9c0c6df5567d97aa2869e68e806ca5080",
+    "tools/penalty_oracle/recovery_condition.c": "f786a8c422cc80411b534242ac4a6455cb8dc806d8de8e165d0f45b06886aaaa",
+    "tools/penalty_oracle/run_recovery_condition.py": "0ef7d55fed22cef94056250c842dfa4f51ed2dd8ce07162de01936d2152a7563",
+    "tools/penalty_oracle/run_coach_score_components.py": "ad8e7543d2b052ecc2e5deadd92ff4e8684340d72ca91c3dab6ae200a1d6b6bd",
+    "tools/runtime_probe/run_loop_entry_capture.py": "849081f1e8c9c4a09db62baaa894ddb59106e9dd25ba4f9d8b64f8a535267c79",
+    "tools/runtime_probe/audit_coach_history_graph.py": "64242a910ee85d8b00d4fa83b2d6de30cc74a18452954ed9199d4384ac359451",
+    "tools/audit/checks.json": "cab66c238e3b25b0ba70a7672c38c454695c6496506cd0e673d8cad1c3a48aa5"
+  },
+  "reports_sha256": {
+    "regression-g2-history-mode-2026-11-10.json": "41e2cbb90c6bbc3af197d36d7c754b567d6d3e5a6481c314573d3e8581728338",
+    "g2-full-live-20261109d-gate-check.json": "4a1a7e9e554478410df066612bfe05adfb8cb4e96b3ff584828a9995ae7c4b9a",
+    "g2-full-live-20261109d-mode-20261110-full-player-comparison.json": "5a3eea7dd002fef7bad851b33d3a12936b129036fb2f096a9b8abb6b72c8712c",
+    "g2-full-live-20261109b-mode-20261110-full-player-comparison.json": "b7670605487e913a93eac0a8c5238b2aa7151acdf67052e56d1960582d71684d",
+    "g2-full-live-20261109d-acquisition-integrity.json": "83520614d9e4b2762c7219e9288f074561fb323ced859ca3311fa381e0cfbe47",
+    "g2-full-live-20261109d-full-players.json": "c2a785a0446d466e0a27b0441628ce76077bacb9ae407bc89c1c06bfb09cb22f",
+    "g2-full-live-20261109d-coach-history-graph.json": "3b62b21f455544218eb2744b2737577ea1eb590536d6bb3f192db984186384a6",
+    "g2-full-live-20261109d-prefix116-window.json": "9a426ab2f259b4d19154713fe73f265bb061072db5a7320358aa5752792dc134",
+    "g2-full-live-20261109d-partial91353-window.json": "c81e1285bf83be45468093fcc7c496dd7585a401050e3d60c348905d2ec67d08"
+  },
+  "native_acquisition_unchanged": true,
+  "scope": "Current mode adapter, two new raw-context components, explicit-PID coordinator and complete saved D history. Selected6 checks, B515 and D233 full samples. B257 and D116 complete roots, no complete coach selection or G2 closure."
+}

@@ -12,13 +12,15 @@ fail :: proc(k:int,s:string){fmt.eprintf("action-loop-events mismatch case=%d %s
 check_draw :: proc(k:int,d:r.Draw_Record,p:[]u8){if d.site!=u32le(p)||d.depth!=u32le(p[4:])||d.bound!=i32(u32le(p[8:]))||d.result!=i32(u32le(p[12:]))||d.before!=state(p[16:])||d.after!=state(p[28:]) {fail(k,"ordered global RNG")}}
 main :: proc(){
  if len(os.args)!=3 {os.exit(1)};raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil {os.exit(2)};defer delete(raw)
- if len(raw)!=16+12288*3816||u32le(raw)!=0x31454c41||u32le(raw[4:])!=12288||u32le(raw[8:])!=3816||u32le(raw[12:])!=0 {os.exit(2)}
+ if len(raw)!=16+12288*3816||u32le(raw)!=0x31454c41||u32le(raw[4:])!=12288||u32le(raw[8:])!=3816||u32le(raw[12:])>1 {os.exit(2)}
  tb,te:=os.read_entire_file(os.args[2],context.allocator);if te!=nil||len(tb)!=51000*4 {os.exit(2)};defer delete(tb);table:[51000]i32;for &v,i in table {v=i32(u32le(tb[i*4:]))}
  total,events,entered,allocations,frees,doubles,both_visited:=0,0,0,0,0,0,0
+ engine_cases:=0
  for k in 0..<12288 {
   b:=raw[16+k*3816:];if u32le(b)!=u32(k) {fail(k,"id")}
   input:g.Action_Loop_Events_Input;input.precision=r.Precision(u32le(b[4:]));input.designated=u32le(b[48:]);input.match_mode=u8(u32le(b[52:]));input.counter=i16(i32(u32le(b[72:])));input.match_flag=u8(u32le(b[80:]));input.random=state(b[88:])
   for side in 0..<2 {input.commands[side]=i16(u16(u32le(b[8+side*4:])));input.factors[side]=u32le(b[16+side*4:]);input.kind[side]=i8(u8(u32le(b[24+side*4:])));input.severity[side]=i8(u8(u32le(b[32+side*4:])));input.tokens[side]=u32le(b[40+side*4:]);input.info2d[side]=i8(u8(u32le(b[56+side*4:])));input.record_ids[side]=i32(u32le(b[64+side*4:]));copy(input.players[side][:],b[112+side*446:112+(side+1)*446])}
+  engine_cases+=int(check_engine_events(k,input,b,table[:]))
   t:=h.Tracking{backing=context.allocator};a:=mem.Allocator{procedure=h.track,data=&t};owner,nodes:=h.seed(&t,a,b[3176:3434]);seed:=h.snapshot(&t,owner,&nodes);for v,i in seed {if v!=b[3176+i] {fail(k,"seed")}};t.phase=true
   out,ok:=g.action_loop_events(input,table[:],&owner,a);if !ok {fail(k,"domain")}
   if out.counter!=i16(i32(u32le(b[76:])))||out.match_flag!=u8(u32le(b[84:]))||out.random!=state(b[100:])||out.count!=u32le(b[1896:]) {fail(k,"final state/count")}
@@ -71,4 +73,7 @@ main :: proc(){
   total+=draw_count;events+=int(out.count);entered+=entry_count;allocations+=count;frees+=t.free_count;both_visited+=int(out.visited[0]&&out.visited[1]);if out.count==2&&out.events[0].selected.site==0x6d04c5 {doubles+=1}
  }
  fmt.printf("cases=12288 events=%d admitted=%d allocations=%d frees=%d RNG=%d both_visited=%d double_calls=%d mismatches=0\n",events,entered,allocations,frees,total,both_visited,doubles)
+ if engine_state!=nil{free(engine_state)}
+ if engine_cases!=2208||engine_events==0||(u32le(raw[12:])==0&&engine_events!=1992){fail(0,"engine adapter coverage")}
+ fmt.printf("engine_cases=%d engine_events=%d mismatches=0\n",engine_cases,engine_events)
 }

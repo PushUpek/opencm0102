@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-09T07:44:11.247016+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "00703FF7",
+    "007040B5"
+  ],
+  "cases": 24576,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "actions": 256,
+  "input_patterns": 32,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "match+4786 only; full match/player footprint checked",
+  "checker_stdout": "cases=24576 mismatches=0",
+  "corpus_sha256": "6f087c6859208bfbd0c9caa652371497f7cb9c61b402c86e53474e3f3c620983",
+  "oracle_sha256": "264c3d38fbb73e2ac0ed35bb7a79ea86278fdc46b6d8048897832e47fde9f651",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_outcome_intensity.c": "8f9081fc2bac5a7458a7efe233aa3394d0bdfa9fd28fe8331d6a8c23e55aaef5",
+    "tools/penalty_oracle/run_shot_outcome_intensity.py": "0fe89d06f8f53ef4bd5beec35957b3608b430421ba63f0b8cf9a501c084fcc12",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_outcome_intensity/main.odin": "210b8c9d32b021350eb99e540a308a7c8ab320cff9cfea543deb102f47d6a05d",
+    "src/sim/numeric/shot_outcome_intensity.odin": "bbe7a86cd448191408ccab1b0c85d029c4177f17c948bb2dd8e00aae4ed2ecee",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/match/loop_shot_outcome_commentary.odin": "3492982e167425f7bf05263d636d3c06cdf5cb8f1a238e23c875eec1c7e7ee55"
+  },
+  "scope": "Original signed margin, action jump tables, constants, x87 operations and ftol. All action bytes, signed input patterns, both keeper flags and wrapping accumulator, PC24/53/64. No commentary or full match acceptance."
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Native ordered RNG prefix and five captured samples; two complete roots only. No terminal native arena exists.",
+  "stdout": "live-action entry 1 536890130 536890130 60 536892806 1 8 3 11\nlive-partial-boundary 00703ECA complete_roots=2\nordered_rng=2237 mismatches=0\nlive_root_returns_matched=2\nlive-queue samples 5 5\nlive-physical samples 5\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=2 full_arena=false boundary_latch=true mismatches=0\n",
+  "mutation_checks": [
+    {
+      "kind": "rng",
+      "offset": 44736,
+      "exit": 3,
+      "stderr": "RNG index 2236 Observed{state = State{crt = 4000074255, index = 44930, bias = 28268}, bound = 15, precision = \"Bits_53\"} State{crt = 4000074255, index = 44930, bias = 28268}\nlive_root_returns_matched=2\nloop-prefix case=0 ordered RNG entry\n"
+    },
+    {
+      "kind": "physical",
+      "offset": 2232,
+      "exit": 3,
+      "stderr": "series physical player10a 0 port 11 live 10\nRNG shared prefix 1657 port count 1657 original count 2237\nlive_root_returns_matched=2\nloop-prefix case=2 live root entry\n"
+    },
+    {
+      "kind": "boundary",
+      "offset": 44,
+      "exit": 3,
+      "stderr": "RNG shared prefix 2237 port count 2237 original count 2237\nlive_root_returns_matched=2\nloop-prefix case=2 partial root boundary\n"
+    }
+  ],
+  "source_sha256": {
+    "tools/check_loop_prefix/main.odin": "6591f63396b08a1615b31145c85dd0b060af91c7b7d6ec0d16341fd3eaf71532",
+    "tools/runtime_probe/prepare_loop_partial_window.py": "b38cc34306e119ff8a4a02c90cbae95038e87ae4c8b8e044227d87f94b1fd4cd",
+    "src/sim/match/loop_shot_goal_line.odin": "46326fc6a3ad47c42f18df0821aa5aab138866f3471c2664392b1016b4611a0b",
+    "src/sim/match/loop_shot_outcome_prefix.odin": "15edbca8ebf7b01db5e344ba2917d635329cf6f2631a26456a5c16f0e06bb8fa",
+    "src/sim/match/loop_dispatch_direct.odin": "d031988de89c4952417db6cea746c6b828b624e85bfa5fdd36a2f20402348c10",
+    "src/sim/numeric/shot_intercept_roll.odin": "5f96edbd3adf80fcf5e0d4a79ddee88c27fd0af230497ca8a2e2095ff20f2ffb",
+    "src/sim/numeric/shot_result_choice.odin": "07aa5b4d671585ca2ff7844f29cf38e099bde90406cc480b71d98103d8787052"
+  }
+}

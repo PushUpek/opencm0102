@@ -1,5 +1,33 @@
 # Ocena bram po sesji 2026-10-25/26 (G2/G3)
 
+## G2: pełne okno 60 obiegów (2026-11-09)
+
+Sparta–Man Utd, `g2-live-20261108f`: **60/60 pełnych zwykłych obiegów**,
+zegar **278→353**, **46 132 RNG pętli + 2 RNG wywołującego**,
+**końcowa arena 1 MiB zgodna**, 120/120 pełnych próbek 40×446 bajtów,
+120/120 kolejek i próbek fizycznych, 90/90 zdarzeń akcji, 35/35 szerokości.
+Mutacja wykryta; D nadal 35 obiegów / 71 pełnych próbek bez różnic.
+**Zwykłe okno G2 potwierdzone. G2/T10 otwarta**: pełny mecz od kickoffu,
+przejście okresów i końcowa publikacja w jednym odtworzeniu.
+**495/495 core PASS**, **9/9 pakietów PASS**; pełna świeża kompilacja,
+dwa poprawione adaptery ponownie zbudowane, końcowy przebieg bez pominięć.
+[Dowody i dalszy zakres](LOOP-G2-COMPLETE60-2026-11-09.md).
+
+## G2: krajowe wznowienie przy wyniku 0:3 (2026-11-08)
+
+Nowy `g2-live-20261108d`, Everton–Man Utd: **60 natywnych obiegów**,
+zegar **496→568**, **46 202 RNG**, **120 pełnych próbek 40×446 bajtów**.
+Port: **35 pełnych obiegów**, zegar **496→538**, **27 030 RNG**;
+dalej **27 039 RNG / 71 próbek**. Wszystkie 71 pełnych próbek zawodników
+zgodne bajtowo; mutacja wykryta. Przeniesiono przypadek 1 dispatchera,
+rank końcowej linii, komunikaty odbioru oraz osiągniętą krajową gałąź
+wznowienia. Dwa nowe oracle: **81 920 + 491 520 przypadków**, bez różnic.
+Granica **0084B8B0** wymaga niezapisanych ciągów nazw trenerów i ewentualnych
+aliasów; nowy kolektor `--restart-names` zbiera te surowe zależności.
+**G2 otwarta**: nadal brak porównania końcowej areny 60 obiegów i złożenia
+ze skutkami okresów. **492/492 core PASS**, **9/9 pakietów PASS**.
+[Dowody i zakres](LOOP-G2-DOMESTIC-TACTICS-2026-11-08.md).
+
 > Dokument historyczny. Najnowszy stan: sekcja „Aktualizacja — stan na
 > 2026-11-05” na końcu.
 
@@ -243,3 +271,113 @@ potrzebny jest **nowy mecz**, żeby zebrać prawdziwe dane.
 
 **Wniosek:** G4 pozostaje otwarta na dwóch warunkach: ciągły przebieg
 495/990 (wymaga żywego meczu) oraz ukończenie portu publikacji.
+
+## Uzupełnienie G2 — nowe zrzuty G4 (2026-11-08)
+
+`g4-live-20261108n`: 14 pełnych obiegów (932–946), 10 508 RNG,
+28/28 próbek pierścienia i pól `p10a`/liczników komórek. Dalszy prefiks
+11 038 RNG kończy się na `006D0980` bez uchwyconego rejestru zdarzeń.
+Core 459/459. Okno nie ma własnej końcowej areny/rejestru, więc **G2
+pozostaje otwarta**. Nie sumować go z innymi meczami.
+[Dowody](LOOP-G2-NEW-CAPTURES-2026-11-08.md).
+
+## G2: zdarzenia po ryzyku i dwa pełne obiegi okna l (2026-11-08)
+
+Okno `g4-live-20261108l`: **2 pełne obiegi / 1657 RNG / 4/4 próbek
+pierścienia i pól fizycznych**, zegar 242→244. Dłuższy prefiks: **2233 RNG**,
+granica `0070E0B8`; kolejny krok to argument odległości callbacku przechwycenia.
+Podłączono rejestrację zdarzeń po ryzyku (4416 sprawdzonych wywołań adaptera)
+i ścieżkę niskiej energii (24). Port rezerwy: **20 736/20 736** z oryginałem.
+Natywny dowód potwierdza sześć argumentów strzału i flagę z `frame+78`.
+Końcowa regresja: **463/463 core PASS**, **9/9 pakietów `make check` PASS**.
+
+**G2 otwarta.** Nowe zrzuty nie zawierają właściciela rejestru zdarzeń;
+nie zakładamy pustego stanu. [Zmiany, granice i dowody](LOOP-G2-EVENTS-RESERVE-2026-11-08.md).
+
+## G2: przechwycenie i klasyfikacja strzału (kolejna runda 2026-11-08)
+
+Okno l: prefiks **2233 → 2237 zgodnych RNG**, nadal **2 pełne obiegi**.
+Zapisane 5/5 próbek kolejki i pól fizycznych jest zgodnych. Przekazano
+odległość callbacku, odtworzono skalowanie x87 i klasyfikację wyniku strzału.
+Oracle: **207 552** oraz **524 288** przypadków bez różnic; nie są to nowe
+pełne obiegi meczu. Regresja partial2237 sprawdza też mutacje RNG, pola
+fizycznego i granicy. **G2 otwarta**; następny kod to kontynuacja `00703ECA`,
+korekta `4786` i wybór komentarza. [Dowody](LOOP-G2-SHOT-PREFIX-2026-11-08.md).
+Końcowa regresja: **466/466 core PASS**, **9/9 pakietów PASS**.
+
+## G2: trzeci pełny obieg okna l i wyświetlanie komentarzy (2026-11-08)
+
+Okno l ma **3 pełne obiegi**, zegar **242→245**, **2253 RNG / 6/6 próbek**
+pierścienia i pól fizycznych. Dalszy fragment: **2255 RNG** oraz **3 osobne
+losowania renderera**, **7/7 próbek**; granica **006DF460** przed czwartym zegarem.
+Podłączono korektę `4786` i niecelny strzał (oracle 24 576/24 576), adapter
+aktora (8448 wywołań z natywnego korpusu), teksty CFG i zachowane glify
+(22/22 szerokości zgodnych). **G2 otwarta.** Wznowienie wymaga niezapisanych
+rekordów trenerów/menedżerów i seeda; szczegóły w [raporcie](LOOP-G2-SHOT-OUTCOME-2026-11-08.md).
+Końcowa regresja: **469/469 core PASS**, **9/9 pakietów PASS**.
+
+## G2: 25 pełnych obiegów zapisanego okna i (2026-11-08)
+
+Okno i: **4→25 pełnych obiegów**, zegar **939→964**, **19 988 RNG** i
+**50/50 próbek** kolejki oraz pól fizycznych. Dłuższy fragment: **20 588 RNG**,
+**51/51 próbek**, naturalna granica **006E9B8A** w obiegu o indeksie 25.
+Brak kalendarza rozstrzygamy tylko przy identycznych wynikach obu gałęzi,
+bez tworzenia tabeli; 65 536 natywnych porównań i kontrole odrzuceń PASS.
+Iloraz skuteczności odbioru: 196 608 natywnych przypadków PASS.
+**473/473 core PASS**, **9/9 pakietów PASS**, cztery mutacje wykryte.
+**G2 otwarta**: dalszy odbiór wymaga niezapisanego grafu sterowania klubem;
+starsza rozbieżność `00711EFC` także pozostaje otwarta.
+[Dowody i zakres](LOOP-G2-CALENDAR-LAZY-2026-11-08.md).
+
+## G2: 26 pełnych obiegów bez wyboru brakującego kontekstu (2026-11-08)
+
+Okno i: **25→26 pełnych obiegów**, zegar **939→973**, **20 607 RNG** i
+**52/52 próbek** kolejki oraz pól fizycznych. Dalszy fragment: **20 616 RNG**,
+**53/53 próbek**, granica **006DF460** przed zegarem kolejnego obiegu.
+Brakujący kontekst pozostaje nieznany; dwie możliwości siły 1/0 dają tu
+identyczne pełne efekty i RNG. Oracle: 49 152 natywne przypadki w parach,
+22 437 zgodnych efektów i 2139 wymagających danych; zero różnic klasyfikacji.
+**477/477 core PASS**, **9/9 pakietów PASS**, pięć mutacji wykrytych.
+**G2 otwarta**: przygotowanie wznowienia wymaga niezapisanych rekordów i seeda;
+starsza rozbieżność `00711EFC` także pozostaje otwarta.
+[Dowody i zakres](LOOP-G2-CONTEXT-CONFLUENCE-2026-11-08.md).
+
+## G2: nowy zapis z pełnymi rekordami zawodników (2026-11-08)
+
+Na polecenie użytkownika nagrano **Man Utd–Blackburn**: **165 pełnych obiegów**,
+zegar **1→218**, **126 724 RNG + 22 losowania renderera**, **330 pełnych próbek
+40×446 bajtów**. Kierunek, restart, kalendarz, world/story, rejestr i refresh
+zostały zebrane z zatrzymanego wejścia; instrukcje przywrócone, debugger odłączony.
+W nowym meczu port osiąga **16 pełnych obiegów / 13 099 RNG prefiksu**;
+**33 pełne rekordy próbek** są zgodne bajtowo (wszystkie 40 rekordów w każdej).
+Granica **00706CBA**, następny RNG **00706D5F**: kontynuacja wyniku strzału.
+**479/479 core PASS**. **G2 otwarta**; starsze okno i nadal ma 26 pełnych obiegów.
+[Raport i dane](LOOP-G2-FRESH-CAPTURE-2026-11-08.md).
+
+## G2: poprawione oceny strzału i bramkarza (2026-11-08)
+
+Nowy mecz Man Utd–Blackburn: **50 pełnych obiegów**, zegar **1→56**,
+**39 026 RNG**, dalej **39 031 RNG / 101 próbek**. Wszystkie **40×446 bajtów
+w każdej ze 101 próbek** zgodne z nagraniem; kolejka i pola fizyczne także.
+Granica **006DF8A0**: krajowa gałąź przygotowania wznowienia.
+W starym `gates-live-20261107-refresh` poprawka arytmetyki bramkarza usuwa
+rozbieżność **00711EFC**: teraz **76 pełnych obiegów / 61 076 RNG prefiksu**,
+153/153 próbek, granica **006FAF59**. Brak pełnych rekordów i końcowej areny
+w tym starszym nagraniu; nie sumować obiegów różnych meczów.
+Trzy natywne oracle: **196 608 + 197 088 + 196 608 przypadków** bez różnic.
+**486/486 core PASS**, **9/9 pakietow PASS**.
+**G2 otwarta**: dalsze kontynuacje, końcowa arena i skutki okresów.
+[Zmiany, zakres i odtwarzanie](LOOP-G2-KEEPER-2026-11-08.md).
+
+## G2: zapis drugiej połowy i dane ligi (2026-11-08)
+
+Zebrano `g2-live-20261108b`: **60 natywnych pełnych obiegów**, zegar
+**499→567**, **46 314 RNG**, **120 pełnych próbek 40×446 bajtów** i oba
+zatrzymane końce. Port: **10 pełnych obiegów**, zegar **499→517**,
+**7612 RNG**, dalej **7617 RNG / 21 próbek**. Wszystkie 21 pełnych próbek
+graczy zgodne; granica **006DF8A0**, przed zegarem kolejnego obiegu.
+Dodano pionowy follow piłki oraz fizyczny odczyt tabeli statystyk ligi.
+Kolejny pomiar zbiera także pola konfiguracji `league+3E` i `competition+69`.
+**488/488 core PASS**, **9/9 pakietów PASS**, mutacja pełnego rekordu wykryta.
+**G2 otwarta**: gałąź krajowa wznowienia i porównanie końcowej areny.
+[Dowody i zakres](LOOP-G2-DOMESTIC-CAPTURE-2026-11-08.md).

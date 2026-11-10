@@ -41,7 +41,8 @@ loop_dispatch_lane :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
    put_u32(frame,0x14,read_u32(frame,0x14)+transmute(u32)n.sb_ftol(value))
   }
   if g.position_half(side,y){put_u32(frame,0x10,read_u32(frame,0x10)-3000)}
-  if g.position_box_target(side,x,y){put_u32(frame,0x44,read_u32(frame,0x44)-1000);put_u32(frame,0x10,read_u32(frame,0x10)+1000)}
+  // 0071212B..00712179 tests the attacking goal box.
+  if g.position_box_target(u8(side==0),x,y){put_u32(frame,0x44,read_u32(frame,0x44)-1000);put_u32(frame,0x10,read_u32(frame,0x10)+1000)}
  }
  return {ok=true,subject=p}
 }

@@ -3,7 +3,7 @@
 import capture_choice_input as choice_graph
 from capture_session import Reader
 
-def capture_full(wine,pid,entry,previous_plan=None,late=False):
+def capture_full(wine,pid,entry,previous_plan=None,late=False,all_sources=False):
     physical=Reader(wine,pid)
     initial=physical.read(previous_plan) if previous_plan else []
     cache={(r['address'],r['size']):r for r in initial}
@@ -17,7 +17,7 @@ def capture_full(wine,pid,entry,previous_plan=None,late=False):
     original=choice_graph.Reader
     try:
         choice_graph.Reader=HeldReader
-        bundle,table=choice_graph.capture_choice(wine,pid,entry,full_eligibility=late)
+        bundle,table=choice_graph.capture_choice(wine,pid,entry,full_eligibility=late,all_sources=all_sources)
     finally:choice_graph.Reader=original
     raw=b''.join(bytes.fromhex(r['hex']) for r in bundle['records'] if r['label'].startswith('match-'))
     pointer=int.from_bytes(raw[0x4792:0x4796],'little');extra=HeldReader(wine,pid).read([('dispatcher-fixture',pointer,80)])

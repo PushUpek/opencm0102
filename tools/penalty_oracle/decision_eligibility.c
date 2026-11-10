@@ -22,9 +22,11 @@ static void *observe_entry(unsigned char *p,const unsigned char *expected,unsign
  if(memcmp(p,expected,length))die("entry fingerprint");unsigned char *t=VirtualAlloc(NULL,32,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);if(!t)die("observer memory");memcpy(t,p,length);t[length]=0xe9;put32(t+length+1,(uint32_t)(p+length)-(uint32_t)(t+length+5));p[0]=0xe9;put32(p+1,(uint32_t)observer-(uint32_t)(p+5));memset(p+5,0x90,length-5);return t;
 }
 int main(int argc,char **argv){
- if((argc!=3&&argc!=4)||sizeof(Row)!=930)die("usage/layout");unsigned char *image=map_image(argv[1]);relocations(image);
+ if((argc!=3&&argc!=4&&argc!=5)||sizeof(Row)!=930)die("usage/layout");unsigned char *image=map_image(argv[1]);relocations(image);
  const unsigned char prefix10[]={0x8b,0x44,0x24,4,0x81,0xec,0,2,0,0},prefix6[]={0x81,0xec,0,2,0,0};
- int observed=argc==4;
+ int observed=argc>=4;
+ int calendar_profile=argc==5?(strcmp(argv[4],"clear")==0?1:strcmp(argv[4],"blocked")==0?2:0):0;
+ if(argc==5&&!calendar_profile)die("calendar profile");
  if(observed){parent_trampoline=observe_entry(image+0x13b3d0,prefix10,10,parent_observer);availability05_trampoline=observe_entry(image+0x1fd480,prefix10,10,availability05_observer);availability06_trampoline=observe_entry(image+0x1fd6b0,prefix6,6,availability06_observer);block_trampoline=observe_entry(image+0x1fe040,prefix10,10,block_observer);}
  typedef int (__attribute__((cdecl)) *Eligible)(void *,int,int,void *,int);typedef unsigned char (__attribute__((thiscall)) *Gate)(void *,int);
  Eligible eligible=(Eligible)(image+0x200a50);Gate gate=(Gate)(image+0x2d42a0);
@@ -48,6 +50,7 @@ int main(int argc,char **argv){
  for(unsigned c=0;c<17;c++){
  r.availability[c][0]=(uint8_t[]){0,1,128,255}[(k/19+c)%4];r.availability[c][1]=(uint8_t[]){255,128,1,0}[(k/23+c)%4];
  r.blocks[c][0]=(uint32_t[]){0,0,0,1,0x80000000u}[(k/29+c)%5];r.blocks[c][1]=(uint32_t[]){0,0,0,0xffffffffu,7}[(k/31+c)%5];
+ if(calendar_profile){r.blocks[c][0]=calendar_profile==2;r.blocks[c][1]=calendar_profile==2;}
  put32(calendar+c*0xa6ef+0x9ace,r.blocks[c][0]);put32(calendar+c*0xa6ef+0x9a01,r.blocks[c][1]);calendar[c*0xa6ef+0x9a05]=r.availability[c][0];calendar[c*0xa6ef+0x9a06]=r.availability[c][1];}
  for(unsigned i=0;i<160;i++)r.mapping[i]=3;
  for(unsigned c=0;c<3;c++)r.mapping[r.base-2*r.generated+c+1]=c+1;

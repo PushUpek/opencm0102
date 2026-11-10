@@ -21,9 +21,13 @@ loop_dispatch_post_keeper :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
  if half&&i8(a[0x8EA9])!= -1&&a[p+0x106]!=0&&i32(read_u32(frame,0x30))<4000-i32(i16(read_u16(a,0x8ED0))){
   meta,ok:=loop_record(a,read_u32(a,0x4792),80);if !ok{return {subject=p}}
   config:=s.loop_choice_context.model
-  allowed,allowed_ok:=rec.decision_fixture_gate({graph=config.external[side],calendar_blocks=s.loop_choice_context.calendar_blocks,side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags={read_u32(a,0x9766),read_u32(a,0xB049)}})
+  allowed,allowed_ok:=rec.decision_fixture_gate({graph=config.external[side],calendar_blocks=s.loop_choice_context.calendar_blocks,calendar_unknown=s.loop_choice_context.calendar_unknown,side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags={read_u32(a,0x9766),read_u32(a,0xB049)}})
   if !allowed_ok{return {subject=p}}
-  if allowed{return {ok=true,subject=p,boundary=0x006FA490}}
+  if allowed{
+   if read_u32(a,0xFF324)<111||s.loop_checkpoint==0x006FA490{return {ok=true,subject=p,boundary=0x006FA490}}
+   // 00711E3A pushes variant=1, then the current phase, before 006FA490.
+   return loop_selection_target(s,table,p,a[0x8EA9],1,0x00711E3F)
+  }
  }
  nearest,nearest_ok:=n.sb_f32(read_u32(frame,0x60));if !nearest_ok{return {subject=p}}
  if (g.position_box_target(side,x,y)&&n.sb_compare(nearest,n.sb_f64(0x3FF8000000000000))<=0)||(half&&n.sb_compare(nearest,n.sb_int(1))<0){

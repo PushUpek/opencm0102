@@ -1,0 +1,106 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-09T20:19:27.695871+00:00",
+  "profile": "core",
+  "only": [
+    "coach_final_score",
+    "recovery_condition"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "6087c60b96cc9dae20b17355e1f77b30f232c8deff53ba9afd12898d453a4bef",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac.lan",
+  "summary": {
+    "pass": 2,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "coach_final_score",
+      "checker": "tools/check_coach_final_score",
+      "corpus": "build/g2-coach-final-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_final_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-final-score-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_final_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_final_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.652
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_final_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.21,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_final_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-final-score-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "37ce4e48b3e09107d64c2fed5185bb6802df27e9722ec000505df34ff0323482",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_final_score/main.odin": "0adb2bf45361c0d315bd0804049e83b5b1f478ce1065d925a551e50f3883b9cc"
+      }
+    },
+    {
+      "id": "recovery_condition",
+      "checker": "tools/check_recovery_condition",
+      "corpus": "build/g2-recovery-condition-original.bin",
+      "args": [],
+      "expect": "cases=196608 recovery_condition=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/recovery-condition-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_recovery_condition",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/recovery_condition",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.81
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 recovery_condition=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.252,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/recovery_condition",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-recovery-condition-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "186d0edafae525cdef21efa418a96eee03358fa71268eabe063c0ed0af2d0bc5",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_recovery_condition/main.odin": "0bb3e582c2eb1f038450c880eb89fa1305fa6b6ffad2a43979586852c04cfd42"
+      }
+    }
+  ]
+}

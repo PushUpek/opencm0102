@@ -1,0 +1,139 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-09T07:37:21.796557+00:00",
+  "profile": "core",
+  "only": [
+    "commentary_actor",
+    "loop_g2_live_20261108f_complete60"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "c30649a34450ee970fdbc0b824fa584ccaa89ff51e50daa50d04f31d61ca96de",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac",
+  "summary": {
+    "pass": 2,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "commentary_actor",
+      "checker": "tools/check_commentary_actor",
+      "corpus": "build/commentary-actor-retry-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=12288 .*mismatches=0.*miss_rejections=2262 mismatches=0.*actor_engine_calls=8448 query_boundaries=948 scan_boundaries=117 mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/commentary-actor-retry-result.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_commentary_actor",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_actor",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.167
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=12288 accepted=1791 flags=45 queries=948 RNG=4863 mismatches=0\nmiss_rejections=2262 mismatches=0\nactor_engine_calls=8448 query_boundaries=948 scan_boundaries=117 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.188,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/commentary_actor",
+        "/Users/pushupek/Side Projects/cm-01-02/build/commentary-actor-retry-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "d71903ca17d9fa0739329eb4f14cf685330d6398fa82b0568e92bd76b911afd0",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_commentary_actor/engine.odin": "05fbff126750995fd1efd144de533c82da1d1c459a2bdab214b3ceffa779f67c",
+        "tools/check_commentary_actor/main.odin": "c5f62865c55f70946bba41ac498c929b61fa01c389b6ae015aa0e4a107216805"
+      }
+    },
+    {
+      "id": "loop_g2_live_20261108f_complete60",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108f.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108f.rng.bin",
+        "build/g2-live-20261108f.dispatch.bin",
+        "build/g2-live-20261108f.series-choice.json",
+        "build/g2-live-20261108f.series.bin",
+        "build/g2-live-20261108f.registry.bin",
+        "build/g2-live-20261108f.display-input.bin",
+        "build/g2-live-20261108f.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=46132 mismatches=0.*live_root_returns_matched=60.*live-queue samples 120 120.*live-physical samples 120.*advanced=60 completed_ticks=60 full_arena=true",
+      "known_red": false,
+      "report": "research/experiments/g2-live-20261108f-gate-check.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_live_20261108f_complete60",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 17.752
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live_event_registry_loaded=258\nlive-action entry 0 536902618 536902618 8 536902172 8 2 5 0\nlive-action entry 1 536891914 536891914 9 0 5 0 7 6\nlive-action entry 3 536899496 536899496 11 536902618 7 7 7 5\nlive-action return 3 536899496 0 1 7 5\nlive-action entry 3 536902618 536902618 31 536899050 7 5 7 3\nlive-action entry 5 536899050 536899050 8 536902172 7 2 5 0\nlive-action entry 6 536891022 536891022 91 0 5 0 6 2\nlive-action entry 7 536891914 536891914 60 536893252 6 2 5 5\nlive-action entry 8 536893252 536893252 11 536892806 5 5 3 5\nlive-action return 8 536893252 0 1 3 5\nlive-action entry 8 536892806 536892806 11 536893252 3 5 5 5\nlive-action return 8 536892806 0 1 5 5\nlive-action entry 9 536893252 536893252 11 536892360 5 5 4 4\nlive-action return 9 536893252 0 0 4 4\nlive-action entry 10 536898604 536898604 11 536902172 4 4 3 3\nlive-action return 10 536898604 0 1 3 3\nlive-action entry 13 536892806 536892806 31 536893252 3 4 5 6\nlive-action entry 13 536899496 536899496 61 536902618 5 7 6 6\nlive-action entry 15 536902618 536902618 31 536902172 5 5 4 3\nlive-action entry 15 536902172 536902172 61 536901280 4 3 3 4\nlive-display draw 16 714360151 17204 10900 5 53\nlive-display widths 16 18\nlive-action entry 16 536902172 536902172 55 536900388 3 4 3 0\nlive-action entry 17 536890130 536890130 91 0 3 0 2 2\nlive-action entry 18 536892360 536892360 9 0 2 2 6 8\nlive-action entry 20 536899050 536899050 60 536899496 6 8 6 5\nlive-action entry 20 536899496 536899496 92 0 6 5 2 3\nlive-action entry 21 536902172 536902172 11 536902618 2 3 4 3\nlive-action return 21 536902172 0 1 4 3\nlive-action entry 22 536902618 536902618 11 536901280 3 2 3 1\nlive-action return 22 536902618 0 1 3 1\nlive-action entry 23 536892360 536892360 60 536892806 3 1 3 5\nlive-action entry 24 536899942 536899942 92 0 3 5 2 2\nlive-action entry 25 536892360 536892360 60 536891914 2 2 5 4\nlive-action entry 26 536891914 536891914 31 536892806 5 4 4 6\nlive-action entry 27 536892806 536892806 11 536893252 4 6 5 7\nlive-action return 27 536892806 0 1 5 7\nlive-action entry 28 536893252 536893252 11 536891914 5 7 7 7\nlive-action return 28 536893252 0 1 7 7\nlive-display draw 32 714360151 29449 10900 5 53\nlive-display widths 32 17\nlive-action entry 33 536898158 536898158 31 536899496 4 11 6 9\nlive-action entry 33 536899496 536899496 9 0 6 9 1 5\nlive-action entry 35 536890130 536890130 11 536893698 0 5 1 6\nlive-action return 35 536890130 0 1 1 6\nlive-action entry 35 536893698 536893698 31 536892806 1 6 3 8\nlive-action entry 36 536892806 536892806 11 536892360 3 8 3 6\nlive-action return 36 536892806 0 1 2 5\nlive-action entry 37 536902172 536902172 31 536901726 2 5 4 4\nlive-action entry 37 536901726 536901726 92 0 4 4 5 2\nlive-action entry 39 536891468 536891468 60 536893252 5 2 5 6\nlive-action entry 41 536893252 536893252 11 536892806 5 6 4 6\nlive-action return 41 536893252 0 1 4 6\nlive-action entry 41 536892806 536892806 11 536893252 4 6 5 6\nlive-action return 41 536892806 0 1 5 6\nlive-action entry 41 536893252 536893252 11 536892806 5 6 4 6\nlive-action return 41 536893252 0 1 4 6\nlive-action entry 42 536892806 536892806 11 536891914 4 6 5 6\nlive-action return 42 536892806 0 1 5 6\nlive-action entry 43 536891914 536891914 11 536893252 5 6 5 7\nlive-action return 43 536891914 0 1 5 7\nlive-action entry 44 536893252 536893252 11 536891468 5 7 5 5\nlive-action return 44 536893252 0 0 5 7\nlive-action entry 45 536901280 536901280 11 536902618 5 7 5 6\nlive-action return 45 536901280 0 1 5 6\nlive-action entry 47 536902618 536902618 11 536901280 5 5 3 5\nlive-action return 47 536902618 0 1 3 5\nlive-action entry 48 536901280 536901280 31 536900388 3 5 5 4\nlive-action entry 48 536900388 536900388 61 536902618 5 4 4 4\nlive-action entry 49 536902618 536902618 11 536901726 4 4 4 4\nlive-action return 49 536902618 0 1 4 4\nlive-action entry 49 536901726 536901726 11 536900388 4 4 5 4\nlive-action return 49 536901726 0 1 5 4\nlive-action entry 50 536900388 536900388 11 536902618 5 4 5 3\nlive-action return 50 536900388 0 1 5 3\nlive-action entry 51 536902618 536902618 11 536900388 5 3 4 3\nlive-action return 51 536902618 0 1 4 3\nlive-action entry 52 536900388 536900388 11 536902618 4 3 5 2\nlive-action return 52 536900388 0 1 5 2\nlive-action entry 53 536902618 536902618 11 536901726 5 2 4 1\nlive-action return 53 536902618 0 1 4 1\nlive-action entry 53 536889684 536889684 60 536893252 4 1 5 4\nlive-action entry 53 536893252 536893252 11 536892806 5 4 3 4\nlive-action return 53 536893252 0 1 3 4\nlive-action entry 53 536892806 536892806 11 536893252 3 4 5 4\nlive-action return 53 536892806 0 1 5 4\nlive-action entry 54 536893252 536893252 11 536892360 5 4 5 3\nlive-action return 54 536893252 0 1 5 3\nlive-action entry 55 536892360 536892360 11 536891914 5 3 6 3\nlive-action return 55 536892360 0 1 6 3\nlive-action entry 55 536891914 536891914 11 536893252 6 3 6 5\nlive-action return 55 536891914 0 1 6 5\nlive-action entry 57 536892360 536892360 31 536892806 6 5 4 6\nlive-action entry 57 536892806 536892806 92 0 4 6 2 8\nordered_rng=46132 mismatches=0\nlive_root_returns_matched=60\nlive-queue samples 120 120\nlive-physical samples 120\ncases=1 guards=4 energy_calls=1260 advanced=60 completed_ticks=60 full_arena=true boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.213,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_live_20261108f_complete60",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-live-20261108f.corpus.bin",
+        "build/random-table.bin",
+        "build/g2-live-20261108f.rng.bin",
+        "build/g2-live-20261108f.dispatch.bin",
+        "build/g2-live-20261108f.series-choice.json",
+        "build/g2-live-20261108f.series.bin",
+        "build/g2-live-20261108f.registry.bin",
+        "build/g2-live-20261108f.display-input.bin",
+        "build/g2-live-20261108f.loop-refresh-v113.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "16874bd8b1ecc697c74e3d4a88ecf05d0ba95a64f65236349e6514d0d127ed3b",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/g2-live-20261108f.rng.bin": "df85aed902428945872754282b3ca39c59378f550010829602df932796b5f39c",
+        "build/g2-live-20261108f.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/g2-live-20261108f.series-choice.json": "2ce5e8683cf5779a1a1204437b4a62f309572815ecd9cc3cde354089fa503d00",
+        "build/g2-live-20261108f.series.bin": "236873f3b899406ad56eaee6cc27ecf50bd0cbddab6ba4f67f19ec5b91dffd7e",
+        "build/g2-live-20261108f.registry.bin": "a69037703ade8e65f3476c51ef418612bab297b29929c7500b33062c939311e9",
+        "build/g2-live-20261108f.display-input.bin": "8b83249bff7d2579fbbf0107bd93d91a0e383cb315116c92d3cea0fe8f3f67fd",
+        "build/g2-live-20261108f.loop-refresh-v113.json": "0145f00c2a82cb81a608718e4a6be04918a28259c8ed483bd194d8e7c2f882c7"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/display.odin": "0f121aa46cb4caf0e03d28cf3564948bf29e626551be65ce41f1851682a6fb41",
+        "tools/check_loop_prefix/main.odin": "07dfde86234e5fa38724657a913ddbf24151c11adeb9bda9e222cfb02fc1f362",
+        "tools/check_loop_prefix/refresh.odin": "d963f331aac22131d8cf2b0b5eb96f91a777bad9a6026b3c793db8a93aaba0ea",
+        "tools/check_loop_prefix/registry.odin": "cd22c9a4d1a0918d0eb0a50aac216a754965f3f2da30d4251b86a5b78ec784a3"
+      }
+    }
+  ]
+}

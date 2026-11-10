@@ -107,8 +107,14 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 				if !message.ok || message.boundary != 0 {
 					return loop_stop(s, out, message.boundary, "pending phase commentary is incomplete", message.ok)
 				}
-				if a[0x475A] != 8 || checkpoint == 0x006BAC40 {
+				if checkpoint == 0x006BAC40 {
 					return loop_stop(s, out, 0x006BAC40, "pending phase application is incomplete")
+				}
+				if a[0x475A] != 8 {
+					if read_u32(a,0xFF324)<113{return loop_stop(s,out,0x006BAC40,"pending phase application is incomplete")}
+					applied:=loop_pending_single(s,table,int(pending-FIXTURE_BASE))
+					if !applied.ok||applied.boundary!=0{return loop_stop(s,out,applied.boundary,"pending single-player phase is incomplete",applied.ok)}
+					continue
 				}
 				side := player[0x27]
 				if side > 1 {return loop_stop(s, out, 0x006BAD36, "invalid pending phase side", false)}
@@ -184,7 +190,7 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 			adjust := ball_adjust(a, nil, &s.model.random, table, s.model.precision, false)
 			if !adjust.ok {return loop_stop(s, out, 0x006BBE40, "invalid ball-adjust input", false)}
 			if adjust.boundary != 0 {
-				if read_u32(a, 0xFF324) < 110 || checkpoint == adjust.boundary || (adjust.x >= 0 && adjust.x < 9) {
+				if read_u32(a, 0xFF324) < 110 || checkpoint == adjust.boundary || (read_u32(a,0xFF324)<111 && adjust.x >= 0 && adjust.x < 9) {
 					return loop_stop(s, out, adjust.boundary, "out-of-pitch follow effects are not integrated")
 				}
 				follow := loop_follow_ball(s, table, 0, i8(a[0x8EAB]))

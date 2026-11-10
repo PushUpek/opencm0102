@@ -55,7 +55,11 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   a[0x8EB2]=6
  }
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=a[p+0x27];put_u32(a,0xF582,0)
- if secondary!=0xFFFFFFFF{return {ok=true,subject=p,boundary=0x006F7E2A}}
+ if secondary!=0xFFFFFFFF{
+  if read_u32(a,0xFF324)<113||result.flag!=2||s.loop_checkpoint==0x006F7E2A{return {ok=true,subject=p,boundary=0x006F7E2A}}
+  notice:=loop_receive_secondary_notice(s,table,p,q,secondary)
+  if !notice.ok||notice.boundary!=0{return notice}
+ }
  best,boundary,ok:=loop_kind7_select_taker(s,a[p+0x27]);if !ok{return {subject=p}}
  if boundary!=0{return {ok=true,subject=p,boundary=boundary}}
  code2:=u32(0x1F79);actor,side2:=u32(255),u32(a[p+0x27])
@@ -73,7 +77,12 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   follow:=loop_commentary_apply(s,table,p,s.loop_action_message);if !follow.ok||follow.boundary!=0{return follow}
  }
  // 006F8229 classifies the defender's command before the energy write.
- if !g.action_post_special(i8(v[2])){return {ok=true,subject=p,boundary=0x006F8236}}
+ if !g.action_post_special(i8(v[2])){
+  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006F8236{return {ok=true,subject=p,boundary=0x006F8236}}
+  // 006F809F overwrites local54 with the restart kind before the tail.
+  tail:=loop_dribble_foul_tail(s,table,p,q,values[2],a[0x8EB2],result.float_bits)
+  if !tail.ok||tail.boundary!=0{return tail}
+ }
  put_u16(a,q+0x35,read_u16(a,q+0x35)-25)
  return {ok=true,subject=p}
 }

@@ -11,14 +11,30 @@ def capture_event_registry(reader):
     if owner:
         rows += reader.read([('event-list', owner, 14)])
         count, node, tail, cursor = struct.unpack('<HIII', bytes.fromhex(rows[-1]['hex']))
-        assert count <= 256, 'event registry exceeds the capture budget'
+        assert count <= 4096, 'event registry exceeds the capture budget'
         seen = set()
         previous = 0
         payloads = []
+        pages = {}
+        def read_node(index,address):
+            # Held process: reuse raw pages only during this list walk. Keep
+            # exact 14-byte node records and independently reread every node
+            # below, so neither cached pages nor guessed links enter replay.
+            page=address&~4095
+            if address+14<=page+4096:
+                if page not in pages:
+                    try:
+                        pages[page]=bytes.fromhex(reader.read([('event-node-page',page,4096)])[0]['hex'])
+                    except RuntimeError:
+                        pages[page]=None
+                if pages[page] is not None:
+                    raw=pages[page][address-page:address-page+14]
+                    return dict(address=address,size=14,hex=raw.hex(),label=f'event-node-{index}')
+            return reader.read([(f'event-node-{index}',address,14)])[0]
         for index in range(count):
             assert node and node not in seen
             seen.add(node)
-            rows += reader.read([(f'event-node-{index}', node, 14)])
+            rows.append(read_node(index,node))
             payload, size, following, back = struct.unpack('<IHII', bytes.fromhex(rows[-1]['hex']))
             assert payload and size == 6 and back == previous
             payloads.append((f'event-payload-{index}', payload, size))
@@ -93,6 +109,21 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
     if getattr(args,'restart_calendar',False):
         from capture_restart_context import capture_restart_calendar_context
         rows += capture_restart_calendar_context(reader)
+    if getattr(args,'restart_names',False):
+        from capture_restart_name_context import capture_restart_name_context
+        rows += capture_restart_name_context(reader,raw)
+    if getattr(args,'shot_names',False):
+        from capture_shot_name_context import capture_shot_name_context
+        rows += capture_shot_name_context(reader,raw)
+    if getattr(args,'restart_domestic',False):
+        from capture_restart_domestic_context import capture_restart_domestic_context
+        rows += capture_restart_domestic_context(reader,raw)
+    if getattr(args,'coach_league',False):
+        from capture_coach_league_context import capture_coach_league_context
+        rows += capture_coach_league_context(reader,raw)
+    if getattr(args,'coach_history',False):
+        from capture_coach_history_context import capture_coach_history_context
+        rows += capture_coach_history_context(reader,rows)
     registry_base = struct.unpack('<I',bytes.fromhex(next(r['hex'] for r in rows if r['label']=='registry-base')))[0]
     for row in rows:
         if row['label'].startswith('staff-'):
@@ -101,7 +132,7 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
     physical_rows=[{k:v for k,v in row.items() if k!='module'} for row in rows]
     assert reader.read([(r['label'],r['address'],r['size']) for r in rows]) == physical_rows
     readonly=commentary_readonly.copy()
-    if getattr(args,'through_half_time',False):
+    if getattr(args,'through_half_time',False) or getattr(args,'restart_world',False):
         from capture_restart_club_context import capture_restart_alias_context, capture_restart_club_context
         from capture_restart_story_context import capture_restart_story_context
         meta=bytes.fromhex(next(r['hex'] for r in rows if r['label']=='meta'))

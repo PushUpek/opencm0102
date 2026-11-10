@@ -11,10 +11,12 @@ loop_accept_defender :: proc(s:^Match_State, table:[]i32, p:int) -> Loop_Off_Bal
  defender, known := loop_record(a,selected[0],STRIDE)
  if !known {return {subject=p}}
  command := u8(selected[2])
- input, valid := loop_pair_direction_input(s,p,{selected[0],FIXTURE_BASE+u32(p),selected[2],0x6C,0})
+ input, valid := loop_pair_direction_input(s,p,{selected[0],FIXTURE_BASE+u32(p),selected[2],0x6C,0},allow_missing_context=true)
  if !valid {return {subject=p}}
  input.argument4 = 0x6C
- direction, direction_ok := g.action_direction_complete(input,table)
+ // The human-club graph only changes the optional adjustment. Stop if a
+ // reached success actually needs it; otherwise the complete result is known.
+ direction, direction_ok := g.action_direction_complete(input,table,context_unknown=read_u32(a,0xFF100)!=0x31524944)
  if !direction_ok {return {subject=p}}
  copy(defender,direction.players[0][:])
  copy(a[p:p+STRIDE],direction.players[1][:])

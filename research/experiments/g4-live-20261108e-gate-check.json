@@ -746,8 +746,14 @@
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-action entry 0 536901280 536901280 31 536901726 6 8 4 7\nlive-action entry 0 536901726 536901726 61 536902172 4 7 5 6\nlive-queue samples 3 3\n",
+  "odin_stdout": "live-action entry 0 536901280 536901280 31 536901726 6 8 4 7\nlive-action entry 0 536901726 536901726 61 536902172 4 7 5 6\nlive-queue samples 3 3\nlive-physical samples 3\n",
   "odin_stderr": "early stop in continuous run 1 Match_Loop_Result{ok = true, boundary = 7145856, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 13, subject = 18772, clock_before = 129, clock_after = 130, reason = \"nested player-selection continuation is not integrated\"} observed 1635 arrival [61, 1086492508, 81, 13, 51, 1, 13, 305] dispatch rank 11524 phase 0 action args [4, 7, 61, 0, 536902172, 5, 6]\nRNG shared prefix 1635 port count 1635 original count 31622\nlive_root_returns_matched=1\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 3,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
+  },
   "odin_early_stop": {
     "root": 1,
     "ok": true,

@@ -79,7 +79,7 @@ loop_dispatch_pressure :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_O
 
 
 Loop_Choice_Source :: struct{present,class_present:bool,class_id:i32,source_trait:i8,relations:g.Choice_Relations}
-Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32,corner_takers:[][4]i32,calendar_blocks:[][2]u32}
+Loop_Choice_Context :: struct{model:g.Choice_Caller_Input,sources:[40]Loop_Choice_Source,commentary:g.Commentary_Dictionary,commentary_present:bool,free_kick_takers:[][4]i32,corner_takers:[][4]i32,calendar_blocks:[][2]u32,calendar_unknown:bool}
 loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off_Ball{
  a:=s.fixture.arena[:];config:=s.loop_choice_context.model
  subject:=(p-PLAYERS)/STRIDE;if subject<0||subject>=40{return {subject=p}}
@@ -132,7 +132,7 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),110);if !staff_ok{return {subject=p}}
  meta,meta_ok:=loop_record(a,read_u32(a,0x4792),80);if !meta_ok{return {subject=p}}
  side:=a[p+0x27]
- late,late_ok:=g.decision_late_gate({source=current,state=i8(a[0x8EA9]),clock=i16(read_u16(a,0x8ED0)),record5c=i8(staff[0x5C]),frame=s.loop_dispatch_frame,ebx=u32(distance.bl),eligibility={graph=config.external[side],calendar_blocks=s.loop_choice_context.calendar_blocks,side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags=config.match_tactics},score={side=side,mode=1,home=a[0xF5BD],away=a[0xF5F3],previous_home=meta[0x4B],previous_away=meta[0x4C],fixture_type=i16(read_u16(meta,0x30)),flags=read_u16(meta,0x38),period=i16(read_u16(a,0x8ED4))},random=s.model.random,precision=s.model.precision},table)
+ late,late_ok:=g.decision_late_gate({source=current,state=i8(a[0x8EA9]),clock=i16(read_u16(a,0x8ED0)),record5c=i8(staff[0x5C]),frame=s.loop_dispatch_frame,ebx=u32(distance.bl),eligibility={graph=config.external[side],calendar_blocks=s.loop_choice_context.calendar_blocks,calendar_unknown=s.loop_choice_context.calendar_unknown,side=side,fixture_type=meta[0x3A],fixture_byte=meta[0x40],side_state={a[0x1AB],a[0x1AC]},side_flags=config.match_tactics},score={side=side,mode=1,home=a[0xF5BD],away=a[0xF5F3],previous_home=meta[0x4B],previous_away=meta[0x4C],fixture_type=i16(read_u16(meta,0x30)),flags=read_u16(meta,0x38),period=i16(read_u16(a,0x8ED4))},random=s.model.random,precision=s.model.precision},table)
  // Missing calendar blocks are rejected by the existing eligibility model if reached.
  if !late_ok{return {subject=p}}
  s.loop_dispatch_frame=late.frame;s.model.random=late.random

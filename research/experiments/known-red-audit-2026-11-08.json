@@ -1,0 +1,50 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-08T22:18:17.454548+00:00",
+  "profile": "known-red",
+  "only": [],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "a30f44dc6615a627abac7fc1c7c339655cdff64d9df9645abb8ecf2444b158f2",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.15.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 0,
+    "known_red": 1,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "decision_follow_case63",
+      "checker": "build/evidence-g0/check-decision-follow-1020",
+      "corpus": "build/evidence-g0/decision-follow-original-1020.bin",
+      "args": [
+        "build/random-table.bin",
+        "execute"
+      ],
+      "expect": "mismatches=0",
+      "known_red": true,
+      "report": "research/experiments/decision-follow-case63-failure.json",
+      "reason": "Historical preserved binary reproduces the old failure; current-source regression decision_follow_regression must pass the same corpus.",
+      "status": "known_red",
+      "exit": 3,
+      "stdout": "",
+      "stderr": "decision-execution-commentary mismatch case=63 outgoing argc\n",
+      "seconds": 0.325,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/evidence-g0/check-decision-follow-1020",
+        "/Users/pushupek/Side Projects/cm-01-02/build/evidence-g0/decision-follow-original-1020.bin",
+        "build/random-table.bin",
+        "execute"
+      ],
+      "matched": false
+    }
+  ]
+}

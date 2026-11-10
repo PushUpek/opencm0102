@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-08T13:58:55.996173+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "native_cases_per_profile": 24576,
+  "native_cases": 49152,
+  "deferred_direction_cases": 98304,
+  "repeat_identical": true,
+  "default_corpus_unchanged": true,
+  "native_abi_cw_top_and_footprint_preserved": true,
+  "stdout": "cases=24576 phase=false RNG=49152 mismatches=0\npaired_agree=22437 paired_differ=2139 speculative_observer_entries=0 mismatches=0",
+  "other_stdout": "cases=24576 phase=false RNG=49056 mismatches=0",
+  "deferred_stdout": "cases=98304 suffix=90156 energy=4122 RNG=218094 mismatches=0\ncontext_free=95130 context_required=3174 alternatives=2 mismatches=0\ndeferred_scores=123 native_alternative_checked=true mismatches=0",
+  "mutation": {
+    "exit": 3,
+    "stderr": "0 4 1084227584 1 native [2864434181, 1084227584, 1, 1]\ndirection-apply case=0 outputs/PRNG\n"
+  },
+  "inputs_sha256": {
+    "build/direction-apply-confluence-0-original.bin": "38887506601226aca8dd95040d7f92607a90d5b6072a298b81e8e748f19514d0",
+    "build/direction-apply-confluence-1-original.bin": "790925616ead283a9d1ccf926945a67d81701224d9351a4dbd77250db867bec8",
+    "build/action-direction-complete-original.bin": "fb6fc7a94b80a916e5b778aaf9d70f45f02c1e7f5a64a8d583c0748a2fca1b84",
+    "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "sources_sha256": {
+    "src/sim/geometry/action_direction_apply.odin": "4ccff6758ad00c32bc30637576fcc2e58cb25927b815063859286c50b3bd53e8",
+    "src/sim/geometry/action_direction_complete.odin": "82813627a1e9bff01ac7f7739f5b39a8996b6a778847aea0bd82b359c94b0ecc",
+    "src/sim/match/loop_carrier_contest.odin": "8008956b470e960129a2d90dfb4fc27e13c7b37ee1175185cb8cc5560412dad5",
+    "src/sim/match/loop_carrier_apply.odin": "52f98706a0982a30c531198dc930c93b2977d5cf57c9d823b4b25200db0f4604",
+    "src/sim/match/loop_carrier_event_phase.odin": "742b198566558199f514e6eaaed8b5960d512d57a2e8f432e9ecac6da48878a2",
+    "src/sim/match/state.odin": "d496caf5a8a26b0d6eb43de6a4dc0173088f60083d5e1532e179ca7a8d7324c0",
+    "src/sim/match/loop_restart_prefix.odin": "76dcb30ca63f98828a1f7ef588e1f565dca7658606d02ffe8d424a2ce07245e7",
+    "src/sim/match/loop_dribble_foul_tail.odin": "a1fb4efc348775a716f3a13b6d506fb486999a3b7211ea92dd946994bf2812b3",
+    "tools/runtime_probe/prepare_loop_entry_replay.py": "1a3ab301a0b9abb022cf501211354fd9227aa4f4e5f512546e75e8d9b08a480f",
+    "tools/check_action_direction_apply/main.odin": "0fc6fe561c365d633da4a2f2cf89279e91501319a4925a1815b09a1ef301b7d6",
+    "tools/check_action_direction_complete/main.odin": "46ef858577b60ed24d3175a50d769644091e843bfbe5514d2ef3d776ceec0976",
+    "tools/penalty_oracle/action_direction_apply.c": "44beafdd8fc955e43285ea3717f5794836f93e520c2064aa7facf7bdc5914470",
+    "tools/penalty_oracle/action_direction_prefix.c": "bee2d1f65fad1f7bddc5cfaca6892df9d46e0bd2eb2436c9ab58c1deeb44f654",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_direction_apply_confluence.py": "99305107f4173a2d25124acaadb4ba233eb4e2b72ae0e0d3b93f4008d40f19b3"
+  },
+  "scope": "Both native score alternatives, full player records, counters, flag, float and ordered RNG. Separate native direction rows verify deferred score sets. Missing human context is never assigned a concrete value. This is controlled native evidence, not another completed live root."
+}

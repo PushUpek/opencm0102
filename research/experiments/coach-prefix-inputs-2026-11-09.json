@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-09T13:30:12.185204+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": "006E1090..006E1415",
+  "matched_words": 145,
+  "repeat_identical": true,
+  "arena_unchanged": true,
+  "cw_top_preserved": true,
+  "inputs_sha256": {
+    "build/g2-coach-prefix-arena.bin": "baf00c237e53c8a8509d4b907327bfbc26f1bd02bc6ba367e0004173e85d168c",
+    "build/g2-coach-prefix-port.bin": "b24e1ac857a287a961e4f2841e76e33096a6840dcfac6030272e853a14c567f5",
+    "build/g2-coach-inputs-diagnostic/tools/check_loop_prefix/main.odin": "4e9d709773d19bc185987cf505cd38a4b737874874419aecaa411a646fd9462b"
+  },
+  "native_output_sha256": "b24e1ac857a287a961e4f2841e76e33096a6840dcfac6030272e853a14c567f5",
+  "oracle_sha256": "b89436ac31f9e9a53e8fef61137e3e7019098a4fef8f1a6d1b424bd94bf5d825",
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_prefix_inputs.c": "d33b5118fce78e68f75d1577e643eecc776b69963609dc528cd54bd8b47ebe3e",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_coach_prefix_inputs.py": "f7ff20305ca71eed83ce83995841fdbf297bda5b0111e8fca7fca3e191423924",
+    "build/g2-coach-export.py": "a0c240cdd25857b7c7644a91d137cc11b4734e5ce2b930827066d9f872abb94a",
+    "src/sim/match/loop_coach_prepare.odin": "82c2ed6c7febc6285ca0c68ff19bb2f46a614aa9d3f9efd502c85d1658f6bfd7",
+    "src/sim/geometry/coach_candidate_compare.odin": "04e1ac9a9969bd9551dd9bcffdfd54c559a833c05a5331b6c3170590a0db8b2a"
+  },
+  "test_adapters": [
+    "Assignment entry only observes arguments; returns before any selected roster writes",
+    "Pure00600A50 result set0, dead because actual test club+CF is NULL",
+    "RNG2000 returns100; RNG-4000 returns-3000: controlled values selecting the same policy arm, not claimed recorded RNG return values"
+  ],
+  "scope": "Original candidate sort, roles, slot bytes/options and policy match all145 words of production preparation on a computed arena. Isolated exported source, not an original live intermediate arena. No assignment answer supplied to production. Does not validate006E2F20 ratings or close G2."
+}

@@ -36,6 +36,9 @@ def prepare_refresh_context(prefix, source, arena):
         ids[index], = struct.unpack_from('<i', bytes.fromhex(staff_row['hex']))
     output = dict(bundle=rebuilt, present=present, staff_record_ids=ids,
                   initial_arena_sha256=list(hashlib.sha256(arena).hexdigest().encode('ascii')))
-    destination = prefix.with_suffix('.loop-refresh.json')
+    # Keep earlier replay capabilities bound to their original arena. The
+    # reserved support word is part of that identity, not captured game data.
+    mode, = struct.unpack_from('<I', arena, 0xFF324)
+    destination = prefix.with_suffix(f'.loop-refresh-v{mode}.json' if mode >= 111 else '.loop-refresh.json')
     destination.write_text(json.dumps(output, separators=(',', ':'), allow_nan=False)+'\n')
     return destination

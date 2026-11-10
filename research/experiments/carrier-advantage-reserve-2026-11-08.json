@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-08T08:26:39.606605+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "006F2893",
+    "006F28EF"
+  ],
+  "cases": 20736,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "staff5d": [
+    -128,
+    127
+  ],
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "player+1A2 only",
+  "checker_stdout": "cases=20736 mismatches=0",
+  "corpus_sha256": "037451fd162952ea59fe12663d29debe35965023b366a41d76a9988f0612a978",
+  "oracle_sha256": "9b87c3ed80ee86126cada0c95c61a17e69933a6e027d5798a233ebac4ff388b9",
+  "sources_sha256": {
+    "tools/penalty_oracle/carrier_advantage_reserve.c": "8e606f07039a03b7e7bf617fab742d44b2d6d58122601bda1cdc6cab8bf211db",
+    "tools/penalty_oracle/run_carrier_advantage_reserve.py": "67781e0194c21087965e8b3e821f966b49a48fd60d6b60bc9b18fd45a504dde3",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_carrier_advantage_reserve/main.odin": "28730c7bbc0f0c7f0c0736704bd2ed7076b0e5a18193d09b2e3eded3a999d2e6",
+    "src/sim/numeric/carrier_advantage_reserve.odin": "01ee21c6701ce784469859d01858d2901fbb8e0be760a7a1a7beb4f1adb102b1",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b",
+    "src/sim/match/loop_carrier_outcome.odin": "4131caa4e98b5e88856a55cc92dfa2d25a2490ed5fe90587b691a16de5902afd"
+  },
+  "scope": "Original numeric block, stopping before commentary. Zero/normal finite inputs including signed zero, clipping thresholds and large finite values. No RNG, action/commentary acceptance or additional live roots."
+}

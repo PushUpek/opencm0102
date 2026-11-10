@@ -67,6 +67,7 @@ loop_ball_intercept :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if score<150{return {ok=true,subject=p}}
  if s.loop_checkpoint==0x006F6040{return {ok=true,subject=p,boundary=0x006F6040}}
  event:=loop_event(s,table,p,i16(command));if !event.ok{return {subject=p}};s.loop_intercept_event=event.event
- if s.loop_checkpoint==0x006F605B||event.event{return {ok=true,subject=p,boundary=0x006F605B}}
+ if s.loop_checkpoint==0x006F605B{return {ok=true,subject=p,boundary=0x006F605B}}
+ if event.event{return loop_intercept_foul(s,table,p,event.values)}
  return loop_intercept_outcome(s,table,p)
 }

@@ -1,0 +1,17 @@
+{
+  "format": "cm-held-shot-name-collector-v1",
+  "controlled_checks": 4,
+  "mismatches": 0,
+  "sources_sha256": {
+    "tools/runtime_probe/capture_shot_name_context.py": "402372c1d4ef90c4c64c05e0cfb509b232af4c238de9f20d46f2ddc73e2ba04a",
+    "tools/runtime_probe/check_shot_name_capture.py": "616223632a14f455a5333f29bc8cfecaf627682cb9a7daedcb4f6398fd2f17cf",
+    "tools/runtime_probe/capture_loop_input.py": "de0a944c3bb2458b527c029b8bbfda38c3afd83c784530897d15646c7b1742a0",
+    "tools/runtime_probe/run_loop_entry_capture.py": "301cb66ba8a908800fea3ec8656cb4cc8b5de26a8cb586739d229262314703d1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "tools/runtime_probe/check_shot_name_capture.py"
+  ],
+  "scope": "Controlled reader checks only: roster names preserve non-ASCII bytes, null pointers, bounded NUL string, repeated-held-read rejection. New --shot-names is opt-in. No native acquisition or replay adapter for these new strings yet; F remains unchanged and stops at00707529."
+}

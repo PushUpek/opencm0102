@@ -1,0 +1,136 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-08T15:05:50.046763+00:00",
+  "profile": "core",
+  "only": [
+    "loop_g2_live_20261108a_prefix16",
+    "loop_g2_live_20261108a_partial13099"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "c39384ce408b79f16b341f2a66506abfd628b088baf904aedbea38144ef2276b",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 2,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_g2_live_20261108a_prefix16",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-prefix16.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix16.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix16.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "expect": "ordered_rng=12515 mismatches=0.*live_root_returns_matched=16.*live-queue samples 32 32.*live-physical samples 32.*advanced=16 completed_ticks=16 full_arena=false",
+      "known_red": false,
+      "report": "research/experiments/g2-live-20261108a-prefix16-window.json",
+      "reason": null,
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live_event_registry_loaded=30\nlive-action entry 0 536893252 536893252 60 536892806 6 5 2 5\nlive-action entry 0 536892806 536892806 60 536893252 2 5 6 5\nlive-action entry 0 536893252 536893252 61 536891468 6 5 4 5\nlive-action entry 0 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 0 536891468 0 1 2 5\nlive-action entry 2 536892806 536892806 11 536891468 2 5 4 5\nlive-action return 2 536892806 0 1 4 5\nlive-action entry 2 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 2 536891468 0 1 2 5\nlive-action entry 3 536892806 536892806 60 536893252 2 5 5 5\nlive-action entry 5 536900834 536900834 60 536900388 1 6 4 5\nlive-action entry 5 536900388 536900388 92 0 4 5 3 2\nlive-action entry 6 536891022 536891022 60 536892806 3 1 3 5\nlive-action entry 7 536892806 536892806 60 536893252 3 5 6 7\nordered_rng=12515 mismatches=0\nlive_root_returns_matched=16\nlive-queue samples 32 32\nlive-physical samples 32\ncases=1 guards=4 energy_calls=352 advanced=16 completed_ticks=16 full_arena=false boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.029,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_live_20261108a_prefix16",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-live-20261108a-prefix16.corpus.bin",
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix16.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix16.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "8e5172a5a98c99b148d82a88f7dc69f52ea72b18deac80af9384eeb37de7cecf",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/g2-live-20261108a-prefix16.rng.bin": "5d2bfb3273e3b03b555d7fc617199f1876c737c3a445b826f235d5c581dec973",
+        "build/g2-live-20261108a.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/g2-live-20261108a.series-choice.json": "ab46b34c53a0170b15c0933d6630fcd657d04e7d1b2e24fd65858122b86fcd1f",
+        "build/g2-live-20261108a-prefix16.series.bin": "dac9cfcc8ac41c198f4044f7253fca1ce63e36d27392bf79eed6eded50039811",
+        "build/g2-live-20261108a.loop-refresh-v111.json": "1d531681d1f4667f1256b613af3a049290c1b3e6731d497460f7c7d2f5b155ed",
+        "build/g2-live-20261108a.registry-input.bin": "f626cd8540cb4de85f3d1c10961376bb322170c867cbf89eebb5974dc59afd29",
+        "build/g2-live-20261108a.display-input.bin": "107ba03d5de9228af8ba99033ae2f8dcbefeed08467ad624d5aa39f54d22908f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/display.odin": "7a6b909f96f23acbdc6d52f76e95f7a10bb4156314fc238bc880faea0cdd3a73",
+        "tools/check_loop_prefix/main.odin": "9b27480e93893880e53e06d4b515f3652c18e878b2b603bed208b3ed12053c54",
+        "tools/check_loop_prefix/refresh.odin": "d963f331aac22131d8cf2b0b5eb96f91a777bad9a6026b3c793db8a93aaba0ea",
+        "tools/check_loop_prefix/registry.odin": "4dfda8984d8620ad49b4fc88c043ab8b8a650480674496179ec5bb3b137fb7b3"
+      }
+    },
+    {
+      "id": "loop_g2_live_20261108a_partial13099",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-partial13099.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial13099.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial13099.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "expect": "live-partial-boundary 00706CBA complete_roots=16.*ordered_rng=13099 mismatches=0.*live_root_returns_matched=16.*live-queue samples 33 33.*live-physical samples 33.*advanced=17 completed_ticks=16 full_arena=false",
+      "known_red": false,
+      "report": "research/experiments/g2-live-20261108a-partial13099-window.json",
+      "reason": null,
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live_event_registry_loaded=30\nlive-action entry 0 536893252 536893252 60 536892806 6 5 2 5\nlive-action entry 0 536892806 536892806 60 536893252 2 5 6 5\nlive-action entry 0 536893252 536893252 61 536891468 6 5 4 5\nlive-action entry 0 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 0 536891468 0 1 2 5\nlive-action entry 2 536892806 536892806 11 536891468 2 5 4 5\nlive-action return 2 536892806 0 1 4 5\nlive-action entry 2 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 2 536891468 0 1 2 5\nlive-action entry 3 536892806 536892806 60 536893252 2 5 5 5\nlive-action entry 5 536900834 536900834 60 536900388 1 6 4 5\nlive-action entry 5 536900388 536900388 92 0 4 5 3 2\nlive-action entry 6 536891022 536891022 60 536892806 3 1 3 5\nlive-action entry 7 536892806 536892806 60 536893252 3 5 6 7\nlive-partial-boundary 00706CBA complete_roots=16\nordered_rng=13099 mismatches=0\nlive_root_returns_matched=16\nlive-queue samples 33 33\nlive-physical samples 33\ncases=1 guards=4 energy_calls=374 advanced=17 completed_ticks=16 full_arena=false boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.031,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_live_20261108a_partial13099",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-live-20261108a-partial13099.corpus.bin",
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial13099.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial13099.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "ad8c843bee87b696c64e51163ac9f04b34de7f867a6eafcbdceafdc04c16c260",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/g2-live-20261108a-partial13099.rng.bin": "40d7b0a5d65377c2aa434c44dd9e57fa60a8ef3f9dbee6ea58ec4778bf3697a3",
+        "build/g2-live-20261108a.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/g2-live-20261108a.series-choice.json": "ab46b34c53a0170b15c0933d6630fcd657d04e7d1b2e24fd65858122b86fcd1f",
+        "build/g2-live-20261108a-partial13099.series.bin": "27ffe84258a5cdaa4306a4de30e9f55df98d987b730e46de8ae15c25bdd993d0",
+        "build/g2-live-20261108a.loop-refresh-v111.json": "1d531681d1f4667f1256b613af3a049290c1b3e6731d497460f7c7d2f5b155ed",
+        "build/g2-live-20261108a.registry-input.bin": "f626cd8540cb4de85f3d1c10961376bb322170c867cbf89eebb5974dc59afd29",
+        "build/g2-live-20261108a.display-input.bin": "107ba03d5de9228af8ba99033ae2f8dcbefeed08467ad624d5aa39f54d22908f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/display.odin": "7a6b909f96f23acbdc6d52f76e95f7a10bb4156314fc238bc880faea0cdd3a73",
+        "tools/check_loop_prefix/main.odin": "9b27480e93893880e53e06d4b515f3652c18e878b2b603bed208b3ed12053c54",
+        "tools/check_loop_prefix/refresh.odin": "d963f331aac22131d8cf2b0b5eb96f91a777bad9a6026b3c793db8a93aaba0ea",
+        "tools/check_loop_prefix/registry.odin": "4dfda8984d8620ad49b4fc88c043ab8b8a650480674496179ec5bb3b137fb7b3"
+      }
+    }
+  ]
+}

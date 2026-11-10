@@ -8,7 +8,7 @@ loop_dribble_contest :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  q:=int(target-FIXTURE_BASE);if q<PLAYERS||q+STRIDE>len(a){return {subject=p}}
  players:[2][446]u8;copy(players[0][:],a[p:p+STRIDE]);copy(players[1][:],a[q:q+STRIDE])
  staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),0x5E);if !staff_ok{return {subject=p}}
- ctx:=g.Action_Post_Direction_Context{stop_before_direction=true,target_increment=u8(selected[5]),roster_base=FIXTURE_BASE+PLAYERS}
+ ctx:=g.Action_Post_Direction_Context{stop_before_direction=true,mode=a[0x8EBB],target_increment=u8(selected[5]),roster_base=FIXTURE_BASE+PLAYERS}
  for &player,j in ctx.roster{copy(player[:],a[PLAYERS+j*STRIDE:PLAYERS+(j+1)*STRIDE])}
  for side in 0..<2{roles,ok:=loop_record(a,read_u32(a,0x8EBC+side*4),22);if !ok{return {subject=p}};for j in 0..<11{ctx.tactics[side][j]=read_u16(roles,j*2)}}
  config:=g.Action_Post_Route_Input{players=players,tokens={FIXTURE_BASE+u32(p),target},winner_score=i16(selected[1]),command=i8(selected[2]),bp=s.loop_dribble_values[3],flag1c=u8(selected[3]),argument=0,counters={a[0x8D46],a[0x8D47]},match_side=a[0x8EAB],phase=i8(a[0x8EA9]),commentary_context=read_u32(a,0x8F7A),staff5d=i8(staff[0x5D]),random=s.model.random,precision=s.model.precision}

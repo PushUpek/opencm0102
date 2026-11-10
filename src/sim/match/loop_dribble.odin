@@ -76,11 +76,9 @@ loop_dribble_post :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  severity,ok:=g.action_severity_prefix(s.model.random,table,s.model.precision);if !ok{return {subject=p}}
  s.loop_severity=severity;s.model.random=severity.random
  represented,valid:=loop_first_risk(s,table,p);if !valid{return {subject=p}};if !represented{return {ok=true,subject=p,boundary=0x006CFEBB}}
- field:=read_u32(a,p+0x4D);if field>>31!=0||field<0x457A0000{return {ok=true,subject=p,boundary=0x006D0980}}
+ events:=loop_post_risk_events(s,table,p,16)
+ if !events.ok||events.boundary!=0{return events}
  players:[2][446]u8;copy(players[0][:],a[p:p+STRIDE]);tokens:=[2]u32{FIXTURE_BASE+u32(p),0}
- corrected,correction_ok:=g.action_loop_correction({players=players,tokens=tokens,designated=read_u32(a,0xF582),side=0,commands={16,0},factors=s.loop_first_risk.factor_bits,severity=s.loop_first_risk.severity,precision=s.model.precision});if !correction_ok{return {subject=p}}
- event,event_ok:=g.action_loop_selection({side=0,tokens=tokens,commands={16,0},kind=s.loop_first_risk.injury_kind,severity=corrected.severity,factor=corrected.factors[0],match_mode=a[0x8EA9],random=s.model.random,precision=s.model.precision},table);if !event_ok{return {subject=p}}
- s.model.random=event.random;if event.count!=0{return {ok=true,subject=p,boundary=0x006D0980}}
  staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),110);if !staff_ok{return {subject=p}}
  route,route_ok:=g.action_post_route({players=players,tokens=tokens,winner_score=i16(selected[1]),command=i8(selected[2]),bp=s.loop_dribble_values[3],flag1c=u8(selected[3]),flag2c=0,argument=0,counters={a[0x8D46],a[0x8D47]},match_side=a[0x8EAB],phase=i8(a[0x8EA9]),commentary_context=read_u32(a,0x8F7A),staff5d=i8(staff[0x5D]),random=s.model.random,precision=s.model.precision},table);if !route_ok{return {subject=p}}
  copy(a[p:p+STRIDE],route.players[0][:]);s.model.random=route.random;a[0x8D46]=route.counters[0];a[0x8D47]=route.counters[1];a[0x8EAB]=route.match_side

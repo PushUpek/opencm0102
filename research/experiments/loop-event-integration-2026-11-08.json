@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-08T08:27:03.012020+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "profiles": {
+    "standard": {
+      "cases": 12288,
+      "engine_cases": 2208,
+      "engine_events": 1992,
+      "stdout": "cases=12288 events=12546 admitted=5316 allocations=2340 frees=112932 RNG=48120 both_visited=7065 double_calls=282 mismatches=0\nengine_cases=2208 engine_events=1992 mismatches=0",
+      "repeat_identical": true,
+      "player_mutation_detected": true,
+      "mutation_case": 96,
+      "mutation_stderr": "engine player 77 0 1\naction-loop-events mismatch case=96 engine player writes\n",
+      "corpus": "build/g2-loop-events-standard.bin",
+      "corpus_sha256": "099ac99e57a4c9767d85cbb4af80082a24d5c627dd03bba943e217118189c434",
+      "oracle_sha256": "4b1845797e0270e463a55a7648482da0d8d16bc61c766e471d311c1bca2547c7"
+    },
+    "actions": {
+      "cases": 12288,
+      "engine_cases": 2208,
+      "engine_events": 2088,
+      "stdout": "cases=12288 events=12642 admitted=5346 allocations=2340 frees=112932 RNG=48663 both_visited=7065 double_calls=378 mismatches=0\nengine_cases=2208 engine_events=2088 mismatches=0",
+      "repeat_identical": true,
+      "player_mutation_detected": true,
+      "mutation_case": 96,
+      "mutation_stderr": "engine player 77 0 1\naction-loop-events mismatch case=96 engine player writes\n",
+      "corpus": "build/g2-loop-events-actions.bin",
+      "corpus_sha256": "0ce839a0a28c1f10d803fe3b0973b4b0f0b4ec5a0058dd84b9c4e58b288eda71",
+      "oracle_sha256": "06bb78b6ce3b2a43fd79049fa00e7ea38383666d7eb34bc5e992dd4f7a7f20f5"
+    }
+  },
+  "low_energy": {
+    "cases": 24576,
+    "engine_calls": 24,
+    "stdout": "cases=24576 entries=14787 setters=4448 RNG=46399 mismatches=0\nlow_engine_calls=24 mismatches=0",
+    "corpus": "build/action-event-original.bin",
+    "corpus_sha256": "5a5f840cae904b6d148226e3263050f9b4b565026fa6b191901959a97ac0cbb6",
+    "player_mutation_detected": true,
+    "mutation_stderr": "low engine byte 77 0 1\naction-event mismatch case=0 low engine player\n"
+  },
+  "sources_sha256": {
+    "src/sim/match/loop_action_events.odin": "3ca8d5f02132d028244044de1698cc9f1d6b4fa863f3fd78af3c06ae649dc9c6",
+    "src/sim/match/loop_action_selector.odin": "f0574c8db15d1d9b6187e7be59ff49e22641011b36ad1f19e2fc3050ef619316",
+    "src/sim/match/loop_dribble.odin": "a3632c389b61acfef9b3c108199a788fe86661ea819a5fe8d500c8498d6529a7",
+    "src/sim/match/loop_receive_risk.odin": "72306267645ce83d0ab5321a8b3604173122effd266bd3f5272da8e265a1db38",
+    "src/sim/match/loop_recovery.odin": "2faec0ebba422476481821746e94f4d05f74cf8a82a5ab30794bbab9a41718ea",
+    "src/sim/geometry/action_loop_events.odin": "f5ce0b4fb9192be80c6151f73e614cb5e9014cf565dd6fc42cee7002318da4d4",
+    "src/sim/geometry/action_event.odin": "9d07b1b34213f2df5fa2f02f8dba6f8a522c7aefd38a7d014f3a403eeee73f55",
+    "src/sim/records/event_registry.odin": "ba0cd451494fb08b3512acc125d304c423d06a38047b540416be6220a2ba1c2d",
+    "tools/penalty_oracle/action_loop_events.c": "18894842108eeb554f672cad625425df065e1680064b721646c6de6088a6f9ed",
+    "tools/penalty_oracle/action_loop_events_relocations.inc": "fb74971048ba1585afa4b735fb689fdb81d7875c37d014480f0db44db88b8024",
+    "tools/penalty_oracle/action_severity.c": "a8fec8f6c04c3eb14301dd36878dd1ca717002bf7cdaece078a3b8db8bac495d",
+    "tools/penalty_oracle/event_registration.inc": "a51c6b24ac6983f75ea76249f7914e3b21d285b12fee3c833b0dfb4cb9f57170",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_loop_event_integration.py": "e64247502fd9a547bf233068d2876f140d069a50f4e38d245052cd6a3a78e3af",
+    "tools/check_action_loop_events/main.odin": "cda33ce48bd076d5b85ca2077ef2074a43990368162b8473ec2d335ffd296119",
+    "tools/check_action_loop_events/engine.odin": "5b62fdce7ba6fafbd97b4f1142da15258b910585f3e770e126a5fbed7c2fcf70",
+    "tools/check_action_event/main.odin": "8b271a11573aaaeebb3c36f2089b07b9725e719566fe745c283afb4347e297b0",
+    "tools/check_action_event/engine.odin": "e273c2e0d4d7e23285fb841cf5ddfa772def13d010f71eb24d547cdc25905635"
+  },
+  "scope": "Real original post-risk loop, events and owned registry. The match adapter is compared on 2208 single-source cases in each profile; the actions profile uses commands 16/108. These are controlled private cases, not additional live roots or G2 acceptance."
+}

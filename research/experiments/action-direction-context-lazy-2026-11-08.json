@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-08T07:45:58.864722+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 98304,
+  "ordered_rng": 218094,
+  "mismatches": 0,
+  "context_free": 95130,
+  "context_required": 3174,
+  "alternatives_per_case": 2,
+  "checker_stdout": "cases=98304 suffix=90156 energy=4122 RNG=218094 mismatches=0\ncontext_free=95130 context_required=3174 alternatives=2 mismatches=0\n",
+  "corpus": "build/action-direction-complete-original.bin",
+  "corpus_sha256": "fb6fc7a94b80a916e5b778aaf9d70f45f02c1e7f5a64a8d583c0748a2fca1b84",
+  "original_report": "research/experiments/action-direction-complete-result.json",
+  "sources_sha256": {
+    "src/sim/geometry/action_direction_complete.odin": "1c77c523017399a9b42716175bb162c40142c1daadd744fc456cfebfebff4350",
+    "src/sim/match/loop_accept_defender.odin": "5569f19b8d8376951fc0f0468db5faa26b801fed2b8a30547fc681b8fcf2ac72",
+    "src/sim/match/loop_dribble_direction.odin": "be0b7c7be01b5543413ce9a601c60ed9946e45a75db981091d198fedfb10ca3d",
+    "tools/check_action_direction_complete/main.odin": "7176bdcd659467d9bfafdbee8e05e67087e7ccfcf0f38e48d3c2b3dc397c413e",
+    "tools/penalty_oracle/action_direction_complete.c": "5932cc80a97740883f2ed618bd78cbadf25f3e549899b3f2647f08e7a730c925",
+    "tools/penalty_oracle/action_direction_complete_relocations.inc": "7930dad70569ecc6364fa03e9a0ba8409bfb06d5250097f2ccd5c6c5055e18ec"
+  },
+  "scope": "Existing native x86 corpus still matches. Unknown-context runs additionally check both possible outcomes of the pure human-club predicate. Complete returns must match all observable writes, outputs and ordered draws for both; context-sensitive successes retain an explicit boundary."
+}

@@ -6,7 +6,7 @@ import rec "../../src/sim/records"
 registry_shape :: proc(data:[]u8)->bool {
  if len(data)<12{return false}
  present,cursor,count:=u32le(data),u32le(data[4:]),u32le(data[8:])
- return present<=1 && count<=256 && len(data)==12+6*int(count) &&
+ return present<=1 && count<=4096 && len(data)==12+6*int(count) &&
         (present!=0||count==0) && (cursor==0xffffffff||cursor<count)
 }
 

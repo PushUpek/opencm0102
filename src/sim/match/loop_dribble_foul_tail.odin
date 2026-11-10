@@ -38,6 +38,14 @@ loop_dribble_foul_tail :: proc(s:^Match_State, table:[]i32, p,q:int, extra,flag:
    if !result.ok || result.boundary!=0 {return result}
   }
  }
+ return loop_foul_scale_team(s,table,p,q,factor_bits)
+}
+
+// 006BB8D0 and the pending single-player caller share team scaling;
+// 00716E10 then performs the offender trials.
+loop_foul_scale_team :: proc(s:^Match_State,table:[]i32,p,q:int,factor_bits:u32)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];pc:=s.model.precision;defending_side:=a[q+0x27]
+ if defending_side>1{return {subject=p}}
  factor, factor_ok := n.sb_f32(factor_bits)
  if !factor_ok {return {subject=p}}
  active := n.action_direction_stored(n.sb_mul(n.sb_add(factor,n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))

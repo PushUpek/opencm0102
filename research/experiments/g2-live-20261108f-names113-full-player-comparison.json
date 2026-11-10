@@ -1,0 +1,21 @@
+{
+  "label": "g2-live-20261108f",
+  "samples": 120,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 1,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=258\nlive-action entry 0 536902618 536902618 8 536902172 8 2 5 0\nlive-queue samples 1 1\nlive-physical samples 1\n",
+  "stderr": "early stop in continuous run 0 Match_Loop_Result{ok = true, boundary = 7419355, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 21, condition_calls = 21, player_calls = 8, subject = 28138, clock_before = 278, clock_after = 279, reason = \"ball reception continuation is not integrated\"} observed 667 arrival [187, 1065353216, 135, 21, 383, 4, 21, 560] dispatch rank 23555 phase 4 action args [8, 2, 8, 0, 536902172, 5, 0]\nRNG shared prefix 667 port count 667 original count 46132\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
+  "checker_sha256": "27fb228b10c90ff2d7a9fa2a06428193acd723a9f047f0094ffa04b81bcebb54",
+  "diagnostic_source_sha256": "68bd228664f3d34e6a444d01991ed3d5bc2b204db7d64dfe04f125696ac525dd",
+  "inputs_sha256": {
+    "build/g2-live-20261108f.jsonl": "bd47cefd3950d208b664eb8dcd1d197846abff1f029d19bbeefa2da2aeeba996",
+    "build/g2-live-20261108f.input.json": "99e4df52728db051095adca3bb3ec0672698321704157705d7f8dc77006a8392",
+    "build/g2-live-20261108f.corpus.bin": "16874bd8b1ecc697c74e3d4a88ecf05d0ba95a64f65236349e6514d0d127ed3b",
+    "research/experiments/g2-live-20261108f-scenario.json": "f7e1555b08522b05155c1de221091858d74a24e33a4ccf84a2fb0f5b591ca6a2",
+    "build/g2-live-20261108f-names113-normalized-players.bin": "6b90aa8907dfa8b984523682ce5eae0be71e4c3fe508bd3f101267e053bae7d4"
+  },
+  "source_sha256": "20ca470d1f6abeafa3cd8dd270a255df1b3a67bfe9976465a4ee6ecf0f326cec",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

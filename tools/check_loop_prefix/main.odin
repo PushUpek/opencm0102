@@ -242,6 +242,7 @@ main :: proc() {
     series: []u8
     sample_size := 24
     series_full := false
+    series_partial := false
     defer delete(series)
     if len(os.args) >= 7 {
         series, err = os.read_entire_file(os.args[6], context.allocator)
@@ -256,6 +257,12 @@ main :: proc() {
         case 0x34533247:
             sample_size += g.COMMENTARY_RING_BYTES+40+216
             series_full = true
+            live_physical_diagnostics = true
+        case 0x35533247:
+            // Real entries/returns, ending at the entry of an incomplete root.
+            sample_size += g.COMMENTARY_RING_BYTES+40+216
+            series_full = true
+            series_partial = true
             live_physical_diagnostics = true
         case: os.exit(2)
         }
@@ -339,7 +346,8 @@ main :: proc() {
             budget=int(u32le(series[4:]))
             if budget<1 || budget>1200 {os.exit(2)}
         } else if budget>(len(series)>0?165:55) {os.exit(2)}
-        if len(series)>0 && (u32le(row[32:])!=0 || (!series_full && u32le(series[4:])!=u32(budget)) || len(series)!=8+2*sample_size*budget){os.exit(2)}
+        if series_partial&&(!prefix_only||u32le(row[32:])==0){os.exit(2)}
+        if len(series)>0 && ((!series_partial&&u32le(row[32:])!=0) || (!series_full && u32le(series[4:])!=u32(budget)) || len(series)!=8+sample_size*(2*budget-int(series_partial))){os.exit(2)}
         if len(series)>0{s.loop_action_observer=observe_action;live_root_returns=0}
         if len(registry_bytes)>0{s.loop_event_registry=&registry}
         got:m.Match_Loop_Result
@@ -349,14 +357,31 @@ main :: proc() {
             if len(series)>0 && !series_sample_matches(s,series[sample_at:]){show_rng_divergence();fail(attempt,"live root entry")}
             if sample_size>24 {observe_series_queue(s,series[sample_at+24:sample_at+24+g.COMMENTARY_RING_BYTES],attempt,false)}
             checkpoint:=u32le(row[32:])
+            // This partial window ends when the unknown human context is
+            // actually needed. Forcing the old pre-context probe would stop
+            // earlier calls whose results are independent of that context.
+            if series_partial&&checkpoint==0x006E9B8A&&m.read_u32(s.fixture.arena[:],0xFF324)>=110{checkpoint=0}
+            // Capability 111 partials validate the natural missing-dependency
+            // stop. Their expected endpoint must not steer earlier callers.
+            if series_partial&&m.read_u32(s.fixture.arena[:],0xFF324)>=111{checkpoint=0}
+            // Retain the archived pre-keeper prefix as an explicit probe only
+            // in its final root; newer windows follow the natural continuation.
+            if series_partial&&u32le(row[32:])==0x00706CBA&&attempt+1==budget{checkpoint=0x00706CBA}
+            // Archived pre-notice partial: probe only its final root.
+            if series_partial&&u32le(row[32:])==0x00706A32&&attempt+1==budget{checkpoint=0x00706A32}
             if ((checkpoint==0x00712EFE && m.read_u32(s.fixture.arena[:],0xFF324)>=100)||checkpoint==0x006F9D13||(checkpoint==0x006FD2A1&&m.read_u32(s.fixture.arena[:],0xFF324)>=107))&&attempt+1<budget{checkpoint=0}
             action_root=attempt
             got=m.match_loop_step(s,table[:],checkpoint)
             energy_calls+=got.energy_calls;advanced+=int(got.unit_advanced)
             if got.ok&&got.boundary==0{completed+=1}
+            if series_partial&&attempt+1==budget {
+                if !got.ok||got.boundary!=u32le(row[32:]){show_rng_divergence();fail(attempt,"partial root boundary")}
+                fmt.printf("live-partial-boundary %08X complete_roots=%d\n",got.boundary,completed)
+                break
+            }
             terminal := series_full && attempt+1==budget && got.ok &&
                 (got.boundary==0x00896290 || got.boundary==0x006D26B0 || got.boundary==0x006D1CC0)
-            if !got.ok||(got.boundary!=0&&!terminal){if attempt+1!=budget{fmt.eprintln("early stop in continuous run",attempt,got,"observed",observed_count,"arrival",s.loop_arrival_values,"dispatch rank",s.loop_dispatch_rank,"phase",s.fixture.arena[0x8EA9],"action args",s.loop_action_args);show_rng_divergence();fail(k,"continuous invocation budget")};break}
+            if !got.ok||(got.boundary!=0&&!terminal){if attempt+1!=budget{fmt.eprintln("early stop in continuous run",attempt,got,"observed",observed_count,"arrival",s.loop_arrival_values,"dispatch rank",s.loop_dispatch_rank,"phase",s.fixture.arena[0x8EA9],"action args",s.loop_action_args,"carrier event",s.loop_carrier_apply,"carrier selected",s.loop_carrier_selected);show_rng_divergence();fail(k,"continuous invocation budget")};break}
             if terminal {
                 fmt.printf("live-terminal-boundary %08X\n",got.boundary)
                 return_at := sample_at+sample_size
@@ -427,7 +452,15 @@ main :: proc() {
 		active := 0
 		for j in 0..<40 {if i8(s.fixture.arena[m.PLAYERS+j*m.STRIDE+0x19]) >= 0 {active += 1}}
 		expected_conditions:=u32le(row[32:]) == m.CONDITION_BOUNDARY ? 1 : active
-        if u32le(row[32:])==0x006C486B||u32le(row[32:])==0x006C49E4||u32le(row[32:])==0x006C49DF||u32le(row[32:])==0x006C68D6||u32le(row[32:])==0x006C4820||u32le(row[32:])==0x006B9BEC||u32le(row[32:])==0x006E86D0||u32le(row[32:])==0x006DF59D||u32le(row[32:])==0x006DF5C4||u32le(row[32:])==0x006DF7E4||u32le(row[32:])==0x006DFE06||u32le(row[32:])==0x006DFEA4||u32le(row[32:])==0x006C5985||u32le(row[32:])==0x006C598A||u32le(row[32:])==0x006C6297||u32le(row[32:])==0x006C626A||u32le(row[32:])==0x006C4290||u32le(row[32:])==0x006C6420||u32le(row[32:])==0x006C66A3||u32le(row[32:])==0x00540AF6||u32le(row[32:])==0x006C68D1||u32le(row[32:])==0x006C4316||u32le(row[32:])==0x006C68F3||u32le(row[32:])==0x006C668E||u32le(row[32:])==0x0084B8B0||u32le(row[32:])==0x0069EB50||u32le(row[32:])==0x006E019D||u32le(row[32:])==0x006C56C6||u32le(row[32:])==0x006DF460||u32le(row[32:])==0x006C55DB||u32le(row[32:])==0x006C56F1||u32le(row[32:])==0x006C54A0||u32le(row[32:])==0x006D1210||u32le(row[32:])==0x007166D5||u32le(row[32:])==0x0071677C||u32le(row[32:])==0x0071691F {
+        // 006B9F5F can spend the remaining root time after a ball-adjust
+        // exit and return before player condition preparation. Recorded clock,
+        // RNG and physical/queue samples still have to match the native root.
+        if series_full&&got.boundary==0&&got.unit_advanced&&got.energy_calls==active&&got.player_calls==0&&got.condition_calls==0&&s.fixture.arena[0x8EB2]!=0&&i32(got.clock_after)>i32(got.clock_before)+1{expected_conditions=0}
+        if u32le(row[32:])==0x006DF460||u32le(row[32:])==0x006E1090||u32le(row[32:])==0x006E1415||u32le(row[32:])==0x006E1318 {
+            expected_conditions=0
+            if got.energy_calls!=0||got.unit_advanced{fail(k,"restart boundary advanced the unit")}
+        }
+        if u32le(row[32:])==0x006C486B||u32le(row[32:])==0x006C49E4||u32le(row[32:])==0x006C49DF||u32le(row[32:])==0x006C68D6||u32le(row[32:])==0x006C4820||u32le(row[32:])==0x006B9BEC||u32le(row[32:])==0x006E86D0||u32le(row[32:])==0x006DF59D||u32le(row[32:])==0x006DF5C4||u32le(row[32:])==0x006DF7E4||u32le(row[32:])==0x006DF8A0||u32le(row[32:])==0x006DFE06||u32le(row[32:])==0x006DFEA4||u32le(row[32:])==0x006C5985||u32le(row[32:])==0x006C598A||u32le(row[32:])==0x006C6297||u32le(row[32:])==0x006C626A||u32le(row[32:])==0x006C4290||u32le(row[32:])==0x006C6420||u32le(row[32:])==0x006C66A3||u32le(row[32:])==0x00540AF6||u32le(row[32:])==0x006C68D1||u32le(row[32:])==0x006C4316||u32le(row[32:])==0x006C68F3||u32le(row[32:])==0x006C668E||u32le(row[32:])==0x0084B8B0||u32le(row[32:])==0x0069EB50||u32le(row[32:])==0x006E019D||u32le(row[32:])==0x006C56C6||u32le(row[32:])==0x006DF460||u32le(row[32:])==0x006C55DB||u32le(row[32:])==0x006C56F1||u32le(row[32:])==0x006C54A0||u32le(row[32:])==0x006D1210||u32le(row[32:])==0x007166D5||u32le(row[32:])==0x0071677C||u32le(row[32:])==0x0071691F {
             // This root stops before clock/energy/condition preparation.
             expected_conditions=0
             if got.energy_calls!=0||got.unit_advanced{fail(k,"pre-clock boundary advanced the unit")}

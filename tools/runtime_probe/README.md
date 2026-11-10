@@ -673,3 +673,89 @@ the checker reports `full_arena=false`. The current 55-root window matches
 44,000 ordered RNG calls and 110 ring/physical samples. The longer trace first
 differs at root 55, RNG site `00711EFC`, so this is not full G2 acceptance.
 See [selection evidence](../../research/LOOP-G2-SELECTION-2026-11-07.md).
+
+The G4 captures also provide a regression window for G2:
+`prepare_loop_prefix_window.py g4-live-20261108n 14`, followed by
+`run_checks.py --only loop_g4_live_20261108n_prefix14`. This preserves the
+actual entry and 14 recorded returns (10,508 ordered RNG calls); it does not
+invent a terminal arena or an initial event registry. Physical samples are
+now compared in ordinary shorter series as well as full-match series.
+
+`--direction-context` collects typed global/fixture records through
+`capture_direction_context.py`. Prepare builds the synthetic `0xFF100`
+descriptor from those records. That offset belongs to the replay arena;
+reading `native_match+0xFF100` does not capture this descriptor.
+
+`replay_loop_choice_state.py LABEL PREFIX` diagnoses an exported port choice
+state against private original x86 using the held raw dependency graph and
+the scenario's typed inverse pointer mapping. It reads `PREFIX-arena.bin`,
+`PREFIX-config.json`, `PREFIX-frame.bin` and `PREFIX-result.json`, repeats the
+native run and records hashes. Its result does not establish equality with
+the live choice-entry state, which was not recorded. See
+[new-capture evidence](../../research/LOOP-G2-NEW-CAPTURES-2026-11-08.md).
+
+
+The first event/reserve pass of held `g4-live-20261108l` reached two complete roots (1657 RNG,
+four commentary-ring and physical samples) and a longer 2233-draw prefix.
+`run_checks.py --only loop_g4_live_20261108l_prefix2` checks the shorter window.
+That pass stopped at 0070E0B8, whose continuation needed the original
+interception callback distance argument. No live process is needed for replay.
+
+`tools/penalty_oracle/run_loop_event_integration.py` checks the match adapter
+against native event-loop outputs for standard and command-16/108 inputs,
+including real registry mutations. `run_carrier_advantage_reserve.py` checks
+the x87 reserve block at 006F2893. `run_shot_caller_abi.py` observes the six
+arguments pushed by the real dispatcher, including its fifth argument from
+frame+78; it does not execute the complete shot callee.
+See [event/reserve evidence](../../research/LOOP-G2-EVENTS-RESERVE-2026-11-08.md).
+
+
+`prepare_loop_partial_window.py LABEL` retains the held entry, complete native
+root samples, the next root entry and the shared RNG prefix from a gate report.
+Series magic 0x35533247 deliberately omits the final return sample. The checker
+requires the explicit port boundary and verifies the boundary latch; this is
+not another completed native root or a terminal full-arena comparison.
+Current l replay: two complete roots and 2237 shared draws, stopping at 00703ECA.
+See [shot prefix evidence](../../research/LOOP-G2-SHOT-PREFIX-2026-11-08.md).
+
+
+The next outcome pass completes l/prefix3 (three native roots, 2253 root draws,
+six ring/physical samples). Partial2255 additionally computes three caller draws
+from original CFG text and preserved font metrics, compares seven samples and
+stops before restart preparation at 006DF460. `prepare_loop_formatter_assets.py`
+records the asset origins and verifies all 22 recorded template fragments; the
+width outputs are never supplied to the replay. Full replay still needs the
+missing restart coach/manager graph and current seed. See
+[shot outcome evidence](../../research/LOOP-G2-SHOT-OUTCOME-2026-11-08.md).
+
+### Complete player records in new G2 series
+
+New `trace_loop_entry.c` root samples also include `players`: 40 consecutive
+446-byte native records, hex encoded from the same read that supplies `p10a`.
+This preserves energy, arrival and choice inputs at each actual entry/return.
+It adds no breakpoint or read of the debuggee. Older captures without this
+field remain supported by the existing replay tools.
+
+`--restart-world` adds the bounded world/club/alias/story graph to an ordinary
+series without changing its stopping condition to a half-time window.
+For a new isolated kickoff, the complete ordinary capture is:
+
+```sh
+python3 -u -B tools/runtime_probe/run_loop_entry_capture.py --label LABEL \
+  --until offball --series-units 165 --refresh-context --recovery --choice \
+  --commentary --direction-context --restart-context --restart-calendar \
+  --restart-world --event-registry --late-calendar --entry-timeout 900
+```
+
+Run the same options with `--self-test` first. The recorder attaches unarmed;
+verify the visible kickoff before creating `build/LABEL.arm` and starting it.
+It validates full-record lengths, their `p10a` projections and equality with
+both repeated held snapshots. Then run:
+
+```sh
+python3 -B tools/runtime_probe/audit_full_player_capture.py LABEL
+```
+
+The audit retains exact byte changes between a return and the next entry.
+Those changes are outside the observed root invocations; they do not alone
+identify the responsible function or establish equality with the port.

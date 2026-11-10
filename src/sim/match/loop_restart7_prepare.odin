@@ -9,7 +9,7 @@ loop_restart7_prepare :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  y:=i8(a[0x8EA8]);if !((side==0&&y<3)||(side==1&&y>8)){
   if read_u32(a,0xFF324)>=92&&a[0x8EB2]==6&&((side==1&&y<5)||(read_u32(a,0xFF324)>=110&&side==0&&y>6)){return loop_restart6_layout(s,table,side)}
   mode:=read_u32(a,0xFF324)
-  if side==0&&((mode>=63&&a[0x8EA7]==2&&y==3)||(mode>=110&&a[0x8EA7]<=8&&y<=6)){
+  if (side==0&&((mode>=63&&a[0x8EA7]==2&&y==3)||(mode>=110&&a[0x8EA7]<=8&&y<=6)))||(mode>=110&&a[0x8EB2]==6&&side==1&&y>=5&&y<=8){
    return loop_restart7_mid(s,table,side)
   }
   if mode>=110&&a[0x8EB2]==7 {

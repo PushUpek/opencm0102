@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-09T18:30:03.190492+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_functions": [
+    "007C1E30",
+    "007C3920",
+    "007C2150"
+  ],
+  "cases": 196608,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "mismatches": 0,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "control_word_and_top_preserved": true,
+  "checker_stdout": "cases=196608 player_history=true exact80=true mismatches=0",
+  "corpus_sha256": "4500bbd296df2dfd1ef832c7162ab554b8ba39a9c7505f15209b342e44a0bdbb",
+  "oracle_sha256": "2c9102967b881e2fcb88bd18474923cd8a15a6157f8a594704731dfbc05a45a5",
+  "checker_sha256": "5ea6fead6773bb5b0136fc64bac711e47aaae0eb51a869d6edc2ca040df643e5",
+  "sources_sha256": {
+    "tools/penalty_oracle/player_history.c": "fd7694f4d95094b433c9b31485ffb17520e1e4ea3a4262dbe07d5a84fb928b92",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_player_history.py": "188ca07290681b19cf82fd403ef1fd34d2e9b1bfc365ecb24ea577e0b4c43f26",
+    "tools/check_player_history/main.odin": "03ec7270b02fa3d1e67ba8d7f25a08f6894c4a05b90e53b371fabcf23df42f3d",
+    "src/sim/records/player_history.odin": "0e543061240d33653b988e50f0a2463c8747d0e7f43cdafbbc3912ea15346b4b"
+  },
+  "exact80_results": true,
+  "memory_adapters": [
+    "player-count global rebased",
+    "13 immutable constant operands rebased",
+    "2 jump-table operands and28 entries rebased",
+    "raw test manager and39-byte index rows with32-byte history records"
+  ],
+  "scope": "Whole normal-kind path of007C1E30 with real007C3920 and007C2150. Kinds1..6 and fields1..22 except19. Covers absent rows, out-of-range player index, signed words/dword, zero/small/full appearance counts, fallback18/20 and exact80-bit x87 results at PC24/53/64. Composite kinds100..102,field19 and error-dialog paths remain unsupported. No supplied native history answers in production and no extra G2 roots."
+}

@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--label', default='loop-live-20261026')
+    parser.add_argument('--pid',type=int,help='Select an already verified Windows PID; isolated module and cwd checks still apply')
     parser.add_argument('--until', choices=['list','candidate','offball'], default='list')
     parser.add_argument('--refresh-context', action='store_true', help='Capture full refresh inputs at the held entry, before any root executes')
     parser.add_argument('--recovery', action='store_true', help='Capture recovery dependencies at the held root entry')
@@ -25,6 +26,12 @@ def main():
     parser.add_argument('--direction-context',action='store_true')
     parser.add_argument('--restart-context',action='store_true')
     parser.add_argument('--restart-calendar',action='store_true')
+    parser.add_argument('--restart-names',action='store_true',help='Capture both coaches raw names and current-human alias inputs at held roots')
+    parser.add_argument('--shot-names',action='store_true',help='Capture raw roster names and the goal-notice literal at held roots')
+    parser.add_argument('--restart-domestic',action='store_true',help='Capture raw league standings graph at both held roots')
+    parser.add_argument('--restart-world',action='store_true',help='Capture club/world/story dependencies without requiring a half-time series')
+    parser.add_argument('--coach-league',action='store_true',help='Capture full raw league policy graph at held roots')
+    parser.add_argument('--coach-history',action='store_true',help='Capture raw coach history count, manager, player indices and six history kinds at the held root')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
     parser.add_argument('--late-calendar',action='store_true',help='Also read the held competition calendar blocks for eligibility')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
@@ -38,6 +45,7 @@ def main():
     parser.add_argument('--half-time-entry', action='store_true',
                         help='In a half-time series, start when the period deadline is reached')
     args = parser.parse_args()
+    assert args.pid is None or args.pid>0
     if args.refresh_context:
         assert args.until == "offball", "--refresh-context requires --until offball"
     if args.full_match:
@@ -59,6 +67,7 @@ def main():
     if args.through_half_time:
         args.restart_context = True
     assert not args.restart_calendar or args.restart_context
+    assert not args.restart_domestic or args.restart_world
     assert not args.commentary or args.choice
     assert not args.choice or args.recovery
     assert not args.recovery or args.until == 'offball'
@@ -66,10 +75,20 @@ def main():
     exe = ROOT/'build/trace-loop-entry.exe'
     sources = ['tools/runtime_probe/trace_loop_entry.c', 'tools/runtime_probe/trace_match.c',
                'tools/runtime_probe/main.c', 'tools/runtime_probe/run_loop_entry_capture.py','tools/runtime_probe/capture_choice_input.py','tools/runtime_probe/capture_commentary_input.py','tools/runtime_probe/capture_loop_input.py','tools/runtime_probe/capture_direction_context.py','tools/runtime_probe/capture_restart_context.py']
-    if args.through_half_time:
+    if args.through_half_time or args.restart_world:
         sources += ['tools/runtime_probe/capture_restart_club_context.py',
                     'tools/runtime_probe/capture_restart_story_context.py',
                     'research/structures/club-alias-table.json']
+    if args.restart_names:
+        sources += ['tools/runtime_probe/capture_restart_name_context.py']
+    if args.shot_names:
+        sources += ['tools/runtime_probe/capture_shot_name_context.py']
+    if args.restart_domestic:
+        sources += ['tools/runtime_probe/capture_restart_domestic_context.py']
+    if args.coach_league:
+        sources += ['tools/runtime_probe/capture_coach_league_context.py']
+    if args.coach_history:
+        sources += ['tools/runtime_probe/capture_coach_history_context.py']
     if args.late_calendar:
         sources += ['tools/runtime_probe/capture_decision_full_input.py']
     if args.refresh_context:
@@ -97,18 +116,25 @@ def main():
     tested = json.loads(test_path.read_text())
     assert tested['sources_sha256'] == hashes and tested['exe_sha256'] == digest(exe)
     assert all(digest(ROOT/p) == TARGET for p in ['game/cm0102.exe','build/runtime-game/cm0102.exe'])
-    probe = json.loads(run(wine+[str(ROOT/'build/runtime_probe.exe')]))
+    probe_command=wine+[str(ROOT/'build/runtime_probe.exe')]+([str(args.pid)] if args.pid is not None else [])
+    probe = json.loads(run(probe_command))
+    if args.pid is not None:assert probe['pid']==args.pid
     assert isolated_paths(probe, 'cm-analysis')
     prefix = ROOT/'build'/args.label
     trace, arm = prefix.with_suffix('.jsonl'), prefix.with_suffix('.arm')
     assert not trace.exists() and not arm.exists()
     endpoint = dict(list=0x5b57c0,candidate=0x6bc030,offball=0x7103e0)[args.until]
     identity=dict(probe=probe, endpoint=0 if args.series_units else endpoint, target_sha256=TARGET, sources_sha256=hashes)
-    if args.series_units:identity['formatter_widths']=True
+    if args.pid is not None:identity['explicit_pid']=args.pid
+    if args.series_units:
+        identity.update(formatter_widths=True,full_player_records=True)
     if args.through_half_time:identity['through_half_time']=True
     if args.half_time_entry:identity['half_time_entry']=True
     if args.full_match:identity['full_match']=True
     if args.refresh_context:identity['refresh_context']=True
+    if args.coach_history:identity['coach_history']=True
+    if args.coach_league:identity['coach_league']=True
+    if args.shot_names:identity['shot_names']=True
     prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
     options=[] if args.until=='list' else [hex(endpoint)]
     if args.series_units:options+=['--series',str(args.series_units)]
@@ -145,12 +171,9 @@ def main():
     bundle=collect_loop_input(reader,entry,args,wine,probe,prefix)
     if args.late_calendar:
         from capture_decision_full_input import capture_full
-        late_bundle,_=capture_full(wine,probe['pid'],dict(entry,code_base=0x400000),late=True)
+        late_bundle,_=capture_full(wine,probe['pid'],dict(entry,code_base=0x400000),late=True,all_sources=True)
         bundle['late_calendar_blocks']=late_bundle['late_calendar_blocks']
         bundle['late_record5c']=late_bundle.get('late_record5c')
-    if args.direction_context:
-        block=reader.read([('direction-context',entry['match']+0xFF100,0x100)])
-        bundle['direction_context_hex']=block[0]['hex']
     if args.event_registry:
         bundle['event_registry']=capture_event_registry(reader)
     base=entry['match'];rows=bundle['records'];readonly=bundle['readonly_records']
@@ -181,12 +204,23 @@ def main():
     assert [r['hex'] for r in restored] == expected
     table_rows = reader.read([(f'table-{o}',0xaa2454+o,min(4096,204000-o)) for o in range(0,204000,4096)])
     prefix.with_suffix('.table.bin').write_bytes(b''.join(bytes.fromhex(r['hex']) for r in table_rows))
-    prefix.with_suffix('.cleanup.json').write_text(json.dumps(dict(restored=restored, probe=json.loads(run(wine+[str(ROOT/'build/runtime_probe.exe')]))),indent=2)+'\n')
+    prefix.with_suffix('.cleanup.json').write_text(json.dumps(dict(restored=restored, probe=json.loads(run(probe_command))),indent=2)+'\n')
     if args.series_units:
         events=[json.loads(line) for line in trace.read_text().splitlines()]
         entries=[e for e in events if e['event']=='root_entry']
         returns=[e for e in events if e['event']=='root_return']
         assert [r['root'] for r in entries]==[r['root'] for r in returns]==list(range(len(returns)))
+        samples=[e for e in events if e['event'] in ('root_entry','root_return')]
+        for sample in samples:
+            players=bytes.fromhex(sample['players'])
+            assert len(players)==40*446
+            assert players[0x10a::446]==bytes.fromhex(sample['p10a'])
+        def player_block(records):
+            raw=b''.join(bytes.fromhex(row['hex']) for row in records if row['label'].startswith('match-'))
+            assert len(raw)==65536
+            return raw[0x4796:0x4796+40*446]
+        assert bytes.fromhex(entries[0]['players'])==player_block(rows)
+        assert bytes.fromhex(returns[-1]['players'])==player_block(after)
         actions={e['serial']:e for e in events if e['event']=='action_entry'}
         outcomes={e['serial']:e for e in events if e['event']=='action_return'}
         assert all(actions[serial]['command']==11 and actions[serial]['actor']==row['actor']
@@ -204,6 +238,7 @@ def main():
                         source_kind='single attached live match',outside_rng=outside)
         prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
         report=dict(requested=args.series_units,returns=len(returns),ordinary_returns=sum(e['value']==1 for e in returns),
+                    full_player_samples=len(samples),full_player_bytes_per_sample=40*446,
                     continuous_rng_between_roots=all(a['state']==b['state'] for a,b in zip(returns,entries[1:])),
                     rng=sum(e['event']=='rng' for e in events),outside_rng=outside,
                     clock=[entries[0]['clock'],returns[-1]['clock']],periods=sorted({e['period'] for e in entries+returns}),

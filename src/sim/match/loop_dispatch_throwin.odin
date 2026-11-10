@@ -88,6 +88,24 @@ loop_dispatch_free_kick :: proc(s:^Match_State,table:[]i32,p:int,distance:f32)->
  bound:=n.sb_ftol(n.sb_add(ability,n.sb_int(20),s.model.precision))
  draw,ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !ok{return {subject=p}}
  strength:=(draw+i32(i8(a[p+0x109])))/3
- if f64(strength)>f64(distance){return {ok=true,subject=p,boundary=0x00710E8E}}
+ if f64(strength)>f64(distance){
+  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00710E8E{return {ok=true,subject=p,boundary=0x00710E8E}}
+  return loop_dispatch_free_shot(s,table,p)
+ }
  return loop_dispatch_throwin_choice(s,table,p,55,true)
+}
+
+// 00710E8E..00710EDD: the established shot helper, action53, then
+// the ordinary mode1 shot commit. The rare mode6 route remains explicit.
+loop_dispatch_free_shot :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];side:=a[p+0x27];end:=side==0?i8(11):i8(0)
+ a[0x8EB1]=6
+ keeper,valid:=loop_keeper_input(a);if !valid{return {subject=p}}
+ scored,ok:=g.shot_score({selection={players=keeper.players,tactics=keeper.tactics,cached=keeper.cached,subject=u8((p-PLAYERS)/STRIDE),action=53,match_state=i8(a[0x8EA9]),random=s.model.random,precision=s.model.precision},weather=i8(a[0x4756]),pitch=i8(a[1])},table)
+ if !ok{return {subject=p}}
+ loop_keeper_store(a,&scored.selection.keeper);s.model.random=scored.selection.random
+ s.loop_dispatch_frame[0x88]=53;put_u16(s.loop_dispatch_frame[:],0x64,scored.selection.message)
+ draw,known:=r.bounded(&s.model.random,table,100,s.model.precision);if !known{return {subject=p}}
+ if draw==0{return {ok=true,subject=p,boundary=0x00710EC4}}
+ return loop_dispatch_shot_commit(s,table,p,end,53,i32(scored.score))
 }

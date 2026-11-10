@@ -1795,20 +1795,26 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 2 at 007103E0: invalid off-ball input.",
+    "The port stops in root 2 at 006E9B8A: nested player-selection continuation is not integrated.",
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-action entry 0 536893252 536893252 11 536892806 4 8 3 9\nlive-action return 0 536893252 0 1 3 9\nlive-action entry 1 536892806 536892806 11 536893252 3 9 4 8\nlive-action return 1 536892806 0 1 4 8\nlive-action entry 1 536893252 536893252 11 536892806 4 8 3 9\nlive-action return 1 536893252 0 1 3 9\nlive-action entry 2 536892806 536892806 31 536893252 3 9 5 9\nlive-queue samples 5 5\n",
-  "odin_stderr": "early stop in continuous run 2 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 17, subject = 21894, clock_before = 541, clock_after = 542, reason = \"invalid off-ball input\"} observed 2424 arrival [19, 1074706514, 144, 13, 79, 0, 13, 305] dispatch rank 32513 phase 0 action args [3, 9, 31, 0, 536893252, 5, 9]\nRNG shared prefix 2424 port count 2424 original count 30474\nlive_root_returns_matched=2\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stdout": "live-action entry 0 536893252 536893252 11 536892806 4 8 3 9\nlive-action return 0 536893252 0 1 3 9\nlive-action entry 1 536892806 536892806 11 536893252 3 9 4 8\nlive-action return 1 536892806 0 1 4 8\nlive-action entry 1 536893252 536893252 11 536892806 4 8 3 9\nlive-action return 1 536893252 0 1 3 9\nlive-action entry 2 536892806 536892806 31 536893252 3 9 5 9\nlive-queue samples 5 5\nlive-physical samples 5\n",
+  "odin_stderr": "early stop in continuous run 2 Match_Loop_Result{ok = true, boundary = 7248778, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 17, subject = 21894, clock_before = 541, clock_after = 542, reason = \"nested player-selection continuation is not integrated\"} observed 2428 arrival [19, 1074706514, 144, 13, 79, 0, 13, 305] dispatch rank 32513 phase 0 action args [3, 9, 31, 0, 536893252, 5, 9]\nRNG shared prefix 2428 port count 2428 original count 30474\nlive_root_returns_matched=2\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 5,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
+  },
   "odin_early_stop": {
     "root": 2,
-    "ok": false,
-    "boundary": "007103E0",
-    "reason": "invalid off-ball input"
+    "ok": true,
+    "boundary": "006E9B8A",
+    "reason": "nested player-selection continuation is not integrated"
   },
-  "odin_matched_rng": 2424,
+  "odin_matched_rng": 2428,
   "odin_action_comparison": {
     "port_events": 7,
     "live_events": 44,
@@ -1834,6 +1840,17 @@
   "odin_root_queue_comparison": {
     "compared": 5,
     "matched": 5
+  },
+  "g3_evidence": {
+    "complete_roots": 2,
+    "clock": [
+      539,
+      541
+    ],
+    "ordered_rng": 2428,
+    "first_boundary": "006E9B8A",
+    "boundary_root": 2,
+    "next_native_rng_site": "006EA117"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-09T07:44:17.746618+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "0070E062",
+    "0070E0A3"
+  ],
+  "cases": 207552,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "distance_table_entries": 108,
+  "exhaustive_signed16_at": "f32 1.41",
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "scratch stack only",
+  "checker_stdout": "cases=207552 mismatches=0",
+  "corpus_sha256": "5bec20ab10dbb98195152206aa025e985c7368c4b424c7bf3a9f8fd599ddd220",
+  "oracle_sha256": "01692b5017a70b1e30d9a387744f1f9270e007aa702915162c79877966562359",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_intercept_roll.c": "821348547ce14f2dcd58ff51b069be9bd911d1cf4f1f2cb1bed38d8e4fc3e04b",
+    "tools/penalty_oracle/run_shot_intercept_roll.py": "8ce6524ad616d53bacd48e3100336526e7bb0059fbadaf3b524d0a68b37a88a9",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_intercept_roll/main.odin": "96574a8be62521b1cc8ad37259216b2594a8e99268e2e54b50cd47d0ad916a97",
+    "src/sim/numeric/shot_intercept_roll.odin": "5f96edbd3adf80fcf5e0d4a79ddee88c27fd0af230497ca8a2e2095ff20f2ffb",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/geometry/distance.odin": "02d849005730c55e74495b9040f3f471facfbe1d65467a499ecf832799eac74d",
+    "src/sim/match/loop_shot_goal_line.odin": "03d81b3727d188dc64a36d85d10b3314b4f8b46a9f8e4c11af98b314bcad5e2a"
+  },
+  "scope": "Original numeric block and original ftol helper. All 108 pitch distances, all signed16 rolls at f32 1.41, signed narrowing and nonpositive divisor paths, PC24/53/64. No full interception or match acceptance."
+}

@@ -17,6 +17,7 @@ main :: proc(){
   b:=raw[12+k*1140:];if u32le(b)!=u32(k) {fail(k,"id")}
   input:g.Action_Event_Input;input.precision=r.Precision(u32le(b[4:]));input.code=u32le(b[8:]);input.severity=u32le(b[12:]);input.source_token=u32le(b[16:]);input.other_token=u32le(b[20:]);input.info2d=i8(i32(u32le(b[24:])));input.counter=i16(i32(u32le(b[28:])));input.match_flag=u8(u32le(b[36:]));input.other31=i16(i32(u32le(b[44:])));input.random=state(b[52:]);copy(input.player[:],b[88:534])
   out,ok:=g.action_event(input,table[:]);if !ok {fail(k,"domain")}
+  check_low_engine(k,input,b,table[:])
   for v,i in out.player {if v!=b[534+i] {fmt.eprintf("player offset=%x expected=%x actual=%x\n",i,b[534+i],v);fail(k,"player")}}
   if out.counter!=i16(i32(u32le(b[32:])))||out.match_flag!=u8(u32le(b[40:]))||out.other31!=i16(i32(u32le(b[48:]))) {fail(k,"counter/flag/alias")}
   if out.random!=state(b[64:]) {fail(k,"final RNG")}
@@ -34,4 +35,7 @@ main :: proc(){
   }
  }
  fmt.printf("cases=24576 entries=%d setters=%d RNG=%d mismatches=0\n",entries,setters,total)
+ if low_engine_cases!=24{fail(0,"low engine coverage")}
+ if low_engine_state!=nil{free(low_engine_state)}
+ fmt.printf("low_engine_calls=%d mismatches=0\n",low_engine_cases)
 }

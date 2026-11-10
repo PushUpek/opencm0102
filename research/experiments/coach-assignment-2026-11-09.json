@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-09T13:19:53.049892+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "006E2000",
+  "cases": 8192,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "original_heap_adapters": [
+    "00945501 uses calloc",
+    "009452CA uses free"
+  ],
+  "test_rating_adapter": "006E2F20 uses a deterministic controlled matrix in this oracle only",
+  "checker_stdout": "cases=8192 coach_assignment=true mismatches=0",
+  "corpus_sha256": "f392441dbaf757ab509ae4f17bb013b3ef0d396f0ce72126ad009ad41396e549",
+  "oracle_sha256": "56b4f0821d28544903738c7748e283cda6668634dcd6929e3ee115554c8cc1b4",
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_assignment.c": "23278186ab89774e5119c6f26537fa02d900adea65b41821723f2608a1c39ba6",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_coach_assignment.py": "f29f02c0d9291f57a072a00e31fe56e9fbf431746298102582f1c20a5734e93b",
+    "tools/check_coach_assignment/main.odin": "9fbda7b613fdcebf116e5989a631e9b97f3e89e39c65b5c233cfa8a04f00a08e",
+    "src/sim/geometry/coach_assignment.odin": "be6270f3e651224327c3937fe1441c449a930179c54e27efa67e8b9a5fba6681"
+  },
+  "scope": "Validates original assignment for candidate_count>=position_count, enough valid candidates, no reserve recursion, no human preference list. Includes greedy choices, duplicate resolution, signed-short loss and pair swaps. Does not validate006E2F20 player ratings and supplies no recorded native answers to production G2."
+}

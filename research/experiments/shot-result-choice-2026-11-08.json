@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-09T07:44:21.077653+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "00703B25",
+    "00703BEB"
+  ],
+  "cases": 524288,
+  "mismatches": 0,
+  "score_range": [
+    -32768,
+    32767
+  ],
+  "thresholds": [
+    120,
+    240
+  ],
+  "styles": [
+    false,
+    true
+  ],
+  "controlled_draw_variants": 2,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "scratch stack only",
+  "checker_stdout": "cases=524288 mismatches=0",
+  "corpus_sha256": "5f3c01fc99d635a5e19ab48845f71e2f7b190012f38d4ae21e2caf2166594721",
+  "oracle_sha256": "fa87d08815dfb6aa8e7a53771aa331c6491d90475c537975c29fe52301db315d",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_result_choice.c": "01fad3e46f5f4ecc0070298d037453c7d0785d238cd17d7cd300bf6cb16b3d47",
+    "tools/penalty_oracle/run_shot_result_choice.py": "15f3354dd87076c6dc412866bcbc82213003eba971cc2504a2f3e0ab9aa11337",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_result_choice/main.odin": "76d181196ab86d8126a4bea96befa6848267563b7dcc4170e30c448b8a286a00",
+    "src/sim/numeric/shot_result_choice.odin": "07aa5b4d671585ca2ff7844f29cf38e099bde90406cc480b71d98103d8787052",
+    "src/sim/match/loop_shot_outcome_prefix.odin": "120090c1e3692672b739ddd4740e90e34258fecc5835659803d6f87d14b165c7",
+    "src/sim/match/loop_dispatch_direct.odin": "4bded84887b2f23f990167c97688149021d83eea082570f5456707117439e657",
+    "src/sim/match/loop_shot_goal_line.odin": "03d81b3727d188dc64a36d85d10b3314b4f8b46a9f8e4c11af98b314bcad5e2a"
+  },
+  "scope": "Original classification instructions with a controlled RNG return provider. Exhaustive signed16 score, both native thresholds, both styles, zero and nonzero/ten returns. Checks requested bound and draw count. Not an oracle for RNG implementation, shot effects or full match acceptance."
+}

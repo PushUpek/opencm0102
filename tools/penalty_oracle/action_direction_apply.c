@@ -7,7 +7,7 @@ __attribute__((used))static uint32_t apply_args[9],apply_argc;
 static int __cdecl apply_rng(int bound){if(apply_count>=8)die("apply trace capacity");Draw*d=apply_logs+apply_count++;d->site=(uint32_t)__builtin_return_address(0)-(uint32_t)image+0x400000-5;d->bound=bound;d->padding=apply_depth++;state(d->before);d->result=((int(__cdecl*)(int))va(0x90cfc0))(bound);state(d->after);apply_depth--;return d->result;}
 __attribute__((naked))static void apply_execute(void){__asm__ volatile("pushl %ebp\n pushl %ebx\n pushl %esi\n pushl %edi\n movl %esp,_saved_sp\n movl $0x12345678,%ebp\n movl $0x23456789,%ebx\n movl $0x3456789a,%esi\n movl $0x456789ab,%edi\n cmpl $9,_apply_argc\n jne 1f\n pushl _apply_args+32\n 1: pushl _apply_args+28\n pushl _apply_args+24\n pushl _apply_args+20\n pushl _apply_args+16\n pushl _apply_args+12\n pushl _apply_args+8\n pushl _apply_args+4\n pushl _apply_args\n movl _match_pointer,%ecx\n call *_entry\n movl $0,_abi_ok\n cmpl _saved_sp,%esp\n jne 2f\n cmpl $0x12345678,%ebp\n jne 2f\n cmpl $0x23456789,%ebx\n jne 2f\n cmpl $0x3456789a,%esi\n jne 2f\n cmpl $0x456789ab,%edi\n jne 2f\n movl $1,_abi_ok\n 2: popl %edi\n popl %esi\n popl %ebx\n popl %ebp\n ret");}
 int main(int argc,char**argv){
- if(argc!=4||sizeof(ApplyRow)!=2232)die("apply usage/layout");unsigned phase=atoi(argv[3]);if(phase>1)die("apply mode");image=map_image(argv[1]);entry=va(phase?0x6bb9a0:0x6cfcd0);apply_argc=phase?9:8;
+ if((argc!=4&&argc!=5)||sizeof(ApplyRow)!=2232)die("apply usage/layout");unsigned phase=atoi(argv[3]);if(phase>1)die("apply mode");int pair=argc==5?atoi(argv[4]):-1;if(argc==5&&(phase||pair<0||pair>1))die("apply pair profile");image=map_image(argv[1]);entry=va(phase?0x6bb9a0:0x6cfcd0);apply_argc=phase?9:8;
  const uint32_t relocs[][2]={
 #include "choice_relocations.inc"
  };for(unsigned j=0;j<sizeof(relocs)/sizeof(*relocs);j++){if(get32(va(relocs[j][0]))!=relocs[j][1])die("relocation");put32(va(relocs[j][0]),(uint32_t)va(relocs[j][1]));}
@@ -19,8 +19,10 @@ int main(int argc,char**argv){
   ApplyRow row={0};uint32_t*v=row.v;unsigned profile=k/3;v[0]=k;v[1]=(unsigned[]){24,53,64}[k%3];v[2]=profile%11==0;v[3]=1;v[4]=profile%256;v[5]=profile*73;v[6]=(uint32_t)(int32_t)(int8_t)(profile/17);v[7]=profile/256%2;v[8]=profile/7%2;v[9]=profile/13%3;v[10]=(uint32_t)(int32_t)(int16_t)(profile*97);v[11]=profile*7919&65535;v[12]=0x1248acef+profile*7919;v[13]=(unsigned[]){0,50999,50998,profile*37%51000}[profile%4];v[14]=profile*13%32768;v[22]=phase;
   if(!phase&&profile>=4096){v[4]=1;v[7]=profile%2;v[6]=(uint32_t)(int32_t)(int8_t[]){-128,-1,0,1,5,6,7,8,10,20,127}[profile%11];v[9]=0;v[10]=(uint32_t)(int32_t)(int16_t[]){0,495,506,990,-32768,32767}[profile%6];}
   if(phase)for(unsigned j=0;j<9;j++)v[4+j]=profile*7919+j*0x98765432;
+  if(pair>=0){int8_t score=profile%2?1:(int8_t)((profile/2)%131-128);v[4]=1;v[7]=0;v[9]=0;v[6]=(uint32_t)(int32_t)(int8_t)(score-pair);}
   memset(match,0,65536);unsigned char*t=match+0x4796,*s=v[2]?t:match+0x6a6e;
   for(unsigned j=0;j<446;j++){t[j]=profile*13+j*7;s[j]=profile*17+j*3;}t[0x19]=!phase&&profile>=4096?0:profile/3;if(!phase&&profile>=4096)t[0x24]=(unsigned char[]){0,1,2,255}[profile%4];t[0x27]=profile%2;t[0x102]=profile/9%9;t[0x103]=profile/11%12;put32(t+0x19e,(uint32_t)match);put32(s+0x19e,(uint32_t)match);put32(match+0xf5b2,(uint32_t)match);match[0x8eb3]=v[9];put16(match+0x8ed0,v[10]);match[0xf5c9]=v[11];match[0xf5ff]=v[11]>>8;
+  if(pair>=0)t[0x19]=0;
   for(unsigned j=0;j<16;j++)row.phase[0][j]=profile+j*17;if(profile%2==0)put32(row.phase[0]+7,0);memcpy(match+0x475a,row.phase[0],16);memcpy(row.players[0],t,446);memcpy(row.players[1],s,446);memcpy(input,match,65536);
   uint32_t baseline_state[6];for(unsigned pass=0;pass<2;pass++){
    memcpy(match,input,65536);uint32_t flag=0xaabbcc00|v[4],floating=0x88776655;

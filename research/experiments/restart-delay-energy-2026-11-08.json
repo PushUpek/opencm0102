@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-08T20:26:17.098592+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "006C578D..006C57A8",
+    "00716450..007164AD"
+  ],
+  "cases": 491520,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "staff_field": [
+    -128,
+    127
+  ],
+  "delay": [
+    0,
+    9
+  ],
+  "energy_variants": 64,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "only player+1A2..1A5 and scratch stack",
+  "checker_stdout": "cases=491520 restart_delay_energy=true mismatches=0",
+  "corpus_sha256": "ca817a32eb1bf7a1cdc97fbc8f3174f225bbe79e7a5f06d92a9e0cd31f8f572a",
+  "oracle_sha256": "d4f3d6066947dd68de7bed844f595d0550f05cd2a5a3de94d11c0211d0bf67d8",
+  "sources_sha256": {
+    "tools/penalty_oracle/restart_delay_energy.c": "c38a2aa92663366d88a28ff751a47bd6ff5677ad0cb584669d09bc40ca0399a7",
+    "tools/penalty_oracle/run_restart_delay_energy.py": "3c9cc99d961033876b9e3c16cab687815741608ebc1dd095ec896add325ed643",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_restart_delay_energy/main.odin": "d11e69ba72d7c01ca31e8422f3eaccaf9e2f41c43ce2e143c210dbef3704d287",
+    "src/sim/numeric/restart_delay_energy.odin": "bfe9c8e3c7837c21232841ab652e559067c1d4fcd6ad90f6c11ed349c841637e",
+    "src/sim/match/loop_restart_coach_gate.odin": "fde272333f90f344f95df1a8f0d36861ae43768896bb8c300db9a817b5295879"
+  },
+  "scope": "Original restart delay factor and player energy helper. All signed staff fields, delays 0..9, 64 normal energy values including signed zero and cap neighbors, PC24/53/64. Exact f32 output, full player write footprint, repeat and CW/TOP checks. Not additional live match roots."
+}

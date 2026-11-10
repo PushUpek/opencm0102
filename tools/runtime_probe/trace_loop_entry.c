@@ -33,6 +33,16 @@ static int series_event(FILE *out,const char *kind,unsigned root,CONTEXT *c,uint
  if(fputs("\",\"cellcounts\":\"",out)<0)return 0;
  for(size_t i=0;i<108;i++)for(int side=0;side<2;side++)
   if(fprintf(out,"%02x",(unsigned)digest_cells[i*0x5a+0x58+side])<0)return 0;
+ // Preserve the already-read complete records. The earlier one-byte digest
+ // cannot locate a divergence in energy, arrival score or choice inputs.
+ if(fputs("\",\"players\":\"",out)<0)return 0;
+ static char encoded_players[2*sizeof(digest_players)];
+ static const char hex[]="0123456789abcdef";
+ for(size_t i=0;i<sizeof(digest_players);i++){
+  encoded_players[2*i]=hex[digest_players[i]>>4];
+  encoded_players[2*i+1]=hex[digest_players[i]&15];
+ }
+ if(fwrite(encoded_players,1,sizeof(encoded_players),out)!=sizeof(encoded_players))return 0;
  return fputs("\"}\n",out)>=0;
 }
 
@@ -154,7 +164,8 @@ int main(int argc,char**argv){
  }
  if(!full_match&&budget>165)return 1;
  // A half-time series snapshots the full choice graph and event registry.
- const ULONGLONG hold_timeout_ms=through_half?600000:180000;
+ /* Large series graphs can exceed three minutes before the initial ACK. */
+ const ULONGLONG hold_timeout_ms=(through_half||budget)?600000:180000;
  DWORD pid=strtoul(argv[2],NULL,0),tid=strtoul(argv[3],NULL,0);const char*arm=argv[4],*path=argv[5];
  if(GetFileAttributesA(arm)!=INVALID_FILE_ATTRIBUTES)return 2;
  target_process=OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ|PROCESS_VM_WRITE|PROCESS_VM_OPERATION,FALSE,pid);

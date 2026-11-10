@@ -158,7 +158,12 @@ loop_selected_body :: proc(s:^Match_State,table:[]i32,p:int,role:u16,bit4:bool,b
   if ball_x==own_x&&ball_y==own_y{
    if match_side!= -1 || i8(a[0x8EA9])>4 || a[0x1C5]!=0{return {ok=true,subject=p}}
    if !loop_turn(s,table,p,4,side==0 ? 11 : 0){return {subject=p}}
-   return {ok=true,subject=p,boundary=0x006D6F70}
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006D6F70{return {ok=true,subject=p,boundary=0x006D6F70}}
+   message:=loop_commentary_apply(s,table,p,{0x1F46,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+   if !set_carrier(a,p){return {subject=p}}
+   put_u16(a,p+0x35,read_u16(a,p+0x35)+4);put_u16(a,p+0x198,0x103)
+   return {ok=true,subject=p}
   }
   offside,valid:=offside_flag(a,0,p);if !valid{return {subject=p}}
   distance,distance_ok:=g.pitch_distance(own_x,own_y,ball_x,ball_y);if !distance_ok{return {subject=p}}
@@ -203,7 +208,12 @@ loop_selected_body :: proc(s:^Match_State,table:[]i32,p:int,role:u16,bit4:bool,b
   if match_side== -1 && i8(a[0x8EA9])<5 && a[0x1C5]==0{
    put_u16(a,p+0x35,u16(i32(i16(read_u16(a,p+0x35)))+4));put_u16(a,p+0x198,0x100)
    if !loop_turn(s,table,p,4,side==0 ? 11 : 0){return {subject=p}}
-   return {ok=true,subject=p,boundary=0x006D6F70}
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006D6F70{return {ok=true,subject=p,boundary=0x006D6F70}}
+   special:=a[0x1CD]!=0&&own_x>=3&&own_x<=5&&((side==0&&own_y>=10)||(side==1&&own_y<=1))
+   message:=loop_commentary_apply(s,table,p,{special?u32(0x2113):u32(0x1F46),FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+   if !set_carrier(a,p){return {subject=p}}
+   return {ok=true,subject=p}
   }
   put_u16(a,p+0x198,0x104);return {ok=true,subject=p}
  }

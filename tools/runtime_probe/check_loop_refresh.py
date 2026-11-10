@@ -66,7 +66,6 @@ def main():
     original = ROOT/'game/cm0102.exe'
     assert digest(original) == TARGET
     source = json.loads(stem.with_suffix('.input.json').read_text())
-    context_path = stem.with_suffix('.loop-refresh.json')
     snapshot = json.loads(stem.with_suffix('.refresh-input.json').read_text())
     indices = [case['index'] for case in snapshot['bundle']['cases']]
     assert len(indices) == len(set(indices)) == 22
@@ -75,6 +74,8 @@ def main():
     corpus = stem.with_suffix('.corpus.bin').read_bytes()
     assert struct.unpack_from('<3I', corpus) == (0x31504d43 if options else 0x504c4d43, 1, 1048576)
     baseline_arena = corpus[48:48+1048576]
+    support, = struct.unpack_from('<I', baseline_arena, 0xFF324)
+    context_path = stem.with_suffix(f'.loop-refresh-v{support}.json' if support >= 111 else '.loop-refresh.json')
     match = sorted((row for row in source['records'] if row['label'].startswith('match-')), key=lambda r:r['address'])
     prefix = b''.join(bytes.fromhex(row['hex']) for row in match)
     assert len(prefix) == 65536

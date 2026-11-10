@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-08T07:46:31.607147+00:00",
+  "label": "gates-live-20261107-refresh",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "subject": 3,
+  "clock": 94,
+  "native_score": 3386,
+  "port_score": 3386,
+  "selected": 51410846,
+  "repeat_identical": true,
+  "baseline_observer_equal": true,
+  "inputs_sha256": {
+    "build/gates-live-20261107-refresh.input.json": "19a84a57cea8f38d18158f9f656bb0367e93a62a75cb631ae2f3b9006c4a3950",
+    "research/experiments/gates-live-20261107-refresh-scenario.json": "d07da2a9069f97867619dff213391f656de5afcfbdd892da8401c42d4578c723",
+    "build/g2-root55-choice-94-arena.bin": "94e52899033fb2e3ff745ad7856b6fac363651481813e4d3b82122ae8f444cb7",
+    "build/g2-root55-choice-94-config.json": "c4107bc7d69c0d9128326f0ac5ef4ebc565017ce030a429de64965d6b4d02db2",
+    "build/g2-root55-choice-94-frame.bin": "ca6ff51634beee4071f4d2dad6583b19927de4c05bdefbdeea0279dd8ec5ac5b",
+    "build/g2-root55-choice-94-result.json": "a37868f577f823cc7cceaac475d32505b066b484f7d90eb220fd7b1f8380599d",
+    "build/g2-root55-choice-94-native-input.bin": "8cb6801dceb431560a4bb653dca83ff0abe35068834d6cbb08b7c87edc11cd79",
+    "build/g2-root55-choice-94-native-stages.json": "f4ce55a6c1ff95462e1b2044097f4caf4ea0e86029ca95c7844b31ddbc46d277"
+  },
+  "sources_sha256": {
+    "tools/runtime_probe/replay_loop_choice_state.py": "3488ccd0a2b3b6cd0caf78cb975bca3f00bb29dc4acb2b98503b2da31a7dc6a6",
+    "tools/penalty_oracle/replay_choice_snapshot.c": "89872180a92c0b2a4236578194cafc47e8865b4b0a107a38d618222f26c10991",
+    "tools/penalty_oracle/choice_caller.c": "dc822ab198a510bae7a9869721c6f8c962569d53d4804e595908399bcfa45259",
+    "tools/penalty_oracle/choice_relocations.inc": "124eef08004ab8b114fa07a5d9e6b7a78a714230ece8e9e91a5a5b7a77bb42b5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814"
+  },
+  "scope": "Original choice on exported port state and held external records. This does not establish equality with the unrecorded live choice-entry state or locate where that state diverged."
+}

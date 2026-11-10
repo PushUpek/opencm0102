@@ -1,0 +1,229 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-10T10:11:37.152248+00:00",
+  "profile": "core",
+  "only": [
+    "coach_league_eligibility",
+    "coach_domestic_score",
+    "coach_domestic_assignment",
+    "loop_g2_full_20261109d_coach115_prefix172"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "15db61f7527057fc848ad779a8b35648e05bef5c3a09505804bb8361c3c416e9",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac",
+  "summary": {
+    "pass": 4,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "coach_domestic_score",
+      "checker": "tools/check_coach_domestic_score",
+      "corpus": "build/g2-coach-domestic-original.bin",
+      "args": [],
+      "expect": "cases=49152 coach_domestic_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-domestic-score-2026-11-10.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_domestic_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_domestic_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 3.058
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=49152 coach_domestic_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.391,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_domestic_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-domestic-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "2f8f1000242346efe86074fa7ef0d9dbfc887ff8d383ec2edcceb4f2d78df08b",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_domestic_score/main.odin": "e8ed56208adb76417127bcefca301d971701f6d73cafed295ea9226429e556f2"
+      }
+    },
+    {
+      "id": "coach_domestic_assignment",
+      "checker": "tools/check_coach_domestic_assignment",
+      "corpus": "build/g2-d-coach-matrix-v4-args.bin",
+      "args": [
+        "build/g2-d-coach-matrix-v4-port.bin",
+        "build/g2-d-coach-matrix-v4-effects.bin",
+        "build/g2-d-coach-assignment-validated-trace.bin",
+        "build/g2-d-coach-matrix-v4-arena.bin"
+      ],
+      "expect": "candidates=18 positions=9 original_rating_calls=387 selected=true order=true recovery_date=true link_cache=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-domestic-assignment-2026-11-10.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_domestic_assignment",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_domestic_assignment",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.056
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "candidates=18 positions=9 original_rating_calls=387 selected=true order=true recovery_date=true link_cache=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.163,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_domestic_assignment",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-d-coach-matrix-v4-args.bin",
+        "build/g2-d-coach-matrix-v4-port.bin",
+        "build/g2-d-coach-matrix-v4-effects.bin",
+        "build/g2-d-coach-assignment-validated-trace.bin",
+        "build/g2-d-coach-matrix-v4-arena.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "1e552317d888f01452e1f70b36f4b901c7c9945925d594f583b3050832eaa225",
+      "inputs_sha256": {
+        "build/g2-d-coach-matrix-v4-port.bin": "9cf05c4ed8734056d7b4f728ee02ad54d78e3c916800e13441661ca6fe71e6b3",
+        "build/g2-d-coach-matrix-v4-effects.bin": "cd32899dcc6c1b99895e3bd98461d3d33dc90be9215d541d29ba07eeb86789c2",
+        "build/g2-d-coach-assignment-validated-trace.bin": "e476e62e1519d9794b9af544adf645a519f0bfa0ad07db3cd9ff77abea6b4371",
+        "build/g2-d-coach-matrix-v4-arena.bin": "164f35bc78f8744dc7c94202003426ac476a7c2b77fd55e59c0728b224d91043"
+      },
+      "sources_sha256": {
+        "tools/check_coach_domestic_assignment/main.odin": "5553bc5d37dbb971668708dbf27e30f4fa3f6afc534f6ce4343eb1607886b387"
+      }
+    },
+    {
+      "id": "loop_g2_full_20261109d_coach115_prefix172",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109d-coach115-prefix172.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "expect": "ordered_rng=135079 mismatches=0.*live_root_returns_matched=172.*live-queue samples 344 344.*live-physical samples 344.*advanced=172 completed_ticks=172 full_arena=false",
+      "known_red": false,
+      "report": "research/experiments/g2-full-live-20261109d-coach115-prefix172-window.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_full_20261109d_coach115_prefix172",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 19.292
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "live_event_registry_loaded=69\nlive-action entry 0 536892806 536892806 11 536893252 3 5 5 5\nlive-action return 0 536892806 0 1 5 5\nlive-action entry 0 536893252 536893252 11 536892806 5 5 4 6\nlive-action return 0 536893252 0 1 4 6\nlive-action entry 1 536892806 536892806 11 536892360 4 6 4 4\nlive-action return 1 536892806 0 1 4 4\nlive-action entry 1 536892360 536892360 60 536893252 4 4 5 7\nlive-action entry 2 536893252 536893252 60 536890576 5 7 3 4\nlive-action entry 4 536890576 536890576 11 536893698 1 4 1 4\nlive-action return 4 536890576 0 1 1 4\nlive-action entry 4 536893698 536893698 31 536892360 1 4 3 5\nlive-action entry 4 536892360 536892360 61 536891914 3 5 5 5\nlive-action entry 4 536891914 536891914 91 0 5 5 1 6\nlive-action entry 6 536900388 536900388 31 536902172 1 6 1 3\nlive-action entry 7 536902172 536902172 11 536901726 1 2 3 2\nlive-action return 7 536902172 0 1 3 2\nlive-action entry 8 536901726 536901726 31 536902172 3 2 1 2\nlive-action entry 8 536902172 536902172 61 536901280 1 2 3 2\nlive-action entry 10 536890576 536890576 60 536892806 3 1 3 4\nlive-action entry 12 536892806 536892806 60 536891914 3 4 6 3\nlive-action entry 12 536891914 536891914 61 536889684 7 3 6 3\nlive-action entry 12 536889684 536889684 11 536891914 6 3 7 3\nlive-action return 12 536889684 0 1 7 3\nlive-action entry 12 536891914 536891914 11 536891468 7 3 5 3\nlive-action return 12 536891914 0 1 5 3\nlive-action entry 13 536891468 536891468 11 536889684 5 3 6 3\nlive-action return 13 536891468 0 1 6 3\nlive-action entry 13 536889684 536889684 11 536891022 6 3 5 3\nlive-action return 13 536889684 0 1 5 3\nlive-action entry 13 536891022 536891022 60 536893252 5 3 5 7\nlive-action entry 13 536893252 536893252 61 536892360 5 7 5 5\nlive-action entry 13 536892360 536892360 61 536893252 5 5 5 7\nlive-action entry 17 536899050 536899050 60 536901726 5 9 6 6\nlive-action entry 17 536901726 536901726 31 536902172 6 6 3 6\nlive-action entry 17 536902172 536902172 61 536901280 3 6 4 7\nlive-action entry 18 536901280 536901280 11 536902172 4 7 3 6\nlive-action return 18 536901280 0 1 3 6\nlive-action entry 22 536902172 536902172 60 536902618 3 6 6 5\nlive-action entry 22 536902618 536902618 60 536901726 6 5 5 2\nlive-action entry 25 536890576 536890576 11 536890130 3 3 1 3\nlive-action return 25 536890576 0 1 1 3\nlive-action entry 26 536890130 536890130 11 536891022 1 3 3 3\nlive-action return 26 536890130 0 1 3 3\nlive-action entry 27 536891022 536891022 11 536891468 3 3 5 3\nlive-action return 27 536891022 0 1 5 3\nlive-action entry 27 536891468 536891468 11 536889684 5 3 7 3\nlive-action return 27 536891468 0 1 7 3\nlive-action entry 28 536889684 536889684 11 536891468 6 3 5 3\nlive-action return 28 536889684 0 1 5 3\nlive-action entry 28 536891468 536891468 11 536889684 5 3 6 3\nlive-action return 28 536891468 0 1 6 3\nlive-action entry 29 536889684 536889684 60 536893252 6 3 6 7\nlive-action entry 29 536893252 536893252 61 536892806 6 7 5 6\nlive-action entry 32 536893252 536893252 60 536893698 6 7 3 7\nlive-action entry 32 536893698 536893698 92 0 2 7 4 9\nlive-action entry 34 536900834 536900834 9 0 4 9 5 4\nlive-action entry 34 536891022 536891022 60 536889684 4 5 7 5\nlive-action entry 34 536889684 536889684 11 536891468 7 5 6 4\nlive-action return 34 536889684 0 1 6 4\nlive-action entry 35 536891468 536891468 11 536891914 6 4 7 5\nlive-action return 35 536891468 0 1 7 5\nlive-action entry 36 536891914 536891914 60 536892360 7 5 5 8\nlive-action entry 36 536892360 536892360 60 536892806 5 8 3 11\nlive-action entry 38 536901280 536901280 9 0 3 10 4 2\nlive-action entry 40 536889238 536889238 90 0 4 0 4 7\nlive-action entry 41 536900388 536900388 60 536902172 4 7 2 4\nlive-action entry 42 536902172 536902172 31 536902618 2 4 4 5\nlive-action entry 43 536902618 536902618 60 536902172 4 5 3 2\nlive-action entry 45 536890130 536890130 61 536890576 1 4 2 3\nlive-action entry 45 536890576 536890576 31 536892360 2 3 3 5\nlive-action entry 46 536892360 536892360 31 536893252 3 5 5 7\nlive-action entry 47 536893252 536893252 11 536892806 5 7 4 8\nlive-action return 47 536893252 0 1 4 8\nlive-action entry 47 536892806 536892806 60 536891914 4 8 7 6\nlive-action entry 48 536891914 536891914 92 0 7 6 4 8\nlive-action entry 50 536901280 536901280 9 0 4 9 5 2\nlive-action entry 51 536893252 536893252 60 536893698 5 7 2 7\nlive-action entry 51 536893698 536893698 61 536892360 2 7 4 7\nlive-action entry 51 536892360 536892360 60 536891914 4 7 7 8\nlive-action entry 53 536891914 536891914 60 536893698 7 8 4 7\nlive-action entry 53 536893698 536893698 61 536892360 4 7 5 7\nlive-action entry 54 536892360 536892360 11 536893698 5 7 4 7\nlive-action return 54 536892360 0 1 4 7\nlive-action entry 54 536893698 536893698 60 536891914 4 7 7 8\nlive-action entry 55 536891914 536891914 60 536892806 6 7 3 9\nlive-action entry 57 536901280 536901280 31 536899050 3 7 5 6\nlive-action entry 57 536899050 536899050 61 536901726 5 6 6 5\nlive-action entry 57 536901726 536901726 60 536900834 6 5 3 5\nlive-action entry 58 536900834 536900834 11 536900388 4 5 4 4\nlive-action return 58 536900834 0 1 4 4\nlive-action entry 61 536900388 536900388 11 536899050 4 4 5 4\nlive-action return 61 536900388 0 1 5 4\nlive-action entry 63 536899050 536899050 7 536900834 5 2 3 1\nlive-action entry 64 536893698 536893698 60 536892806 3 1 3 5\nlive-action entry 64 536892806 536892806 91 0 3 5 0 7\nlive-action entry 66 536898604 536898604 54 536901280 0 7 1 7\nlive-action entry 66 536901280 536901280 60 536902618 1 7 4 5\nlive-action entry 68 536902618 536902618 31 536902172 4 4 2 3\nlive-action entry 68 536890576 536890576 61 536893698 2 3 1 4\nlive-action entry 68 536893698 536893698 91 0 1 4 4 7\nlive-action entry 70 536900388 536900388 60 536900834 4 7 2 4\nlive-action entry 71 536900834 536900834 31 536902172 2 4 2 1\nlive-action entry 71 536902172 536902172 92 0 2 1 0 1\nlive-action entry 75 536890576 536890576 11 536893698 0 1 1 1\nlive-action return 75 536890576 0 1 1 1\nlive-action entry 75 536893698 536893698 11 536890576 1 1 0 1\nlive-action return 75 536893698 0 1 0 1\nlive-action entry 76 536890576 536890576 11 536893698 0 1 1 1\nlive-action return 76 536890576 0 1 1 1\nlive-action entry 76 536893698 536893698 9 0 1 1 -6 4\nlive-action entry 77 536899496 536899496 54 536900834 0 4 0 3\nlive-action entry 77 536900834 536900834 60 536901726 0 3 3 1\nlive-action entry 79 536890130 536890130 9 0 3 0 1 4\nlive-action entry 80 536899496 536899496 60 536902172 1 4 2 1\nlive-action entry 80 536902172 536902172 61 536901726 2 1 3 0\nlive-action entry 82 536890130 536890130 9 0 1 1 -1 6\nlive-action entry 83 536890130 536890130 54 536893698 0 2 1 3\nlive-action entry 83 536893698 536893698 60 536892806 1 3 2 6\nlive-action entry 84 536892806 536892806 31 536893252 2 6 4 6\nlive-action entry 86 536900388 536900388 60 536901280 4 7 3 4\nlive-action entry 87 536901280 536901280 31 536900834 3 4 1 4\nlive-action entry 87 536900834 536900834 61 536902172 1 4 2 3\nlive-action entry 87 536902172 536902172 60 536902618 2 3 5 4\nlive-action entry 88 536891468 536891468 61 536892360 5 4 4 4\nlive-action entry 89 536892360 536892360 60 536893252 4 4 5 7\nlive-action entry 89 536893252 536893252 11 536892806 5 7 4 7\nlive-action return 89 536893252 0 1 4 7\nlive-action entry 95 536892806 536892806 11 536893252 3 9 3 11\nlive-action return 95 536892806 0 1 3 11\nlive-action entry 96 536893252 536893252 11 536892806 3 11 4 10\nlive-action return 96 536893252 0 1 4 10\nlive-action entry 97 536892806 536892806 11 536893252 4 10 3 11\nlive-action return 97 536892806 0 1 3 11\nlive-display draw 98 1835468539 15992 28007 5 53\nlive-display draw 98 1835468539 15993 28007 5 53\nlive-display draw 98 1835468539 15994 28007 5 53\nlive-display draw 98 1835468539 15995 28007 5 53\nlive-display draw 98 1835468539 15996 28007 5 53\nlive-display draw 98 1835468539 15997 28007 5 53\nlive-display draw 98 1835468539 15998 28007 5 53\nlive-display draw 98 1835468539 15999 28007 5 53\nlive-display draw 98 1835468539 16000 28007 5 53\nlive-display widths 98 18\nlive-action entry 98 536898158 536898158 90 0 4 11 5 5\nlive-action entry 99 536900388 536900388 60 536902172 4 6 2 3\nlive-action entry 100 536902172 536902172 60 536901726 2 3 5 3\nlive-action entry 100 536901726 536901726 92 0 5 2 2 1\nlive-action entry 102 536891468 536891468 9 0 2 0 4 4\nlive-action entry 103 536900388 536900388 60 536902172 4 4 2 1\nlive-action entry 104 536890576 536890576 91 0 2 1 2 3\nlive-action entry 105 536892806 536892806 31 536892360 2 3 4 5\nlive-action entry 105 536892360 536892360 61 536893252 4 5 3 5\nlive-action entry 106 536893252 536893252 11 536892360 3 5 4 5\nlive-action return 106 536893252 0 1 4 5\nlive-action entry 107 536892360 536892360 11 536893252 4 5 3 5\nlive-action return 107 536892360 0 1 3 5\nlive-action entry 107 536893252 536893252 60 536891914 3 5 6 5\nlive-action entry 107 536891914 536891914 61 536892360 6 5 4 5\nlive-action entry 108 536901280 536901280 31 536902172 4 5 4 3\nlive-action entry 108 536902172 536902172 92 0 4 3 2 1\nlive-action entry 110 536890576 536890576 9 0 2 1 3 5\nlive-action entry 110 536900388 536900388 61 536899050 3 5 5 5\nlive-action entry 110 536899050 536899050 61 536902618 5 5 4 5\nlive-action entry 110 536902618 536902618 60 536901726 4 5 4 1\nlive-action entry 111 536891022 536891022 61 536891468 4 1 4 1\nlive-action entry 112 536891468 536891468 11 536891022 4 1 4 1\nlive-action return 112 536891468 0 1 4 1\nlive-action entry 112 536891022 536891022 9 0 4 1 10 4\nlive-action entry 113 536899050 536899050 54 536902618 8 4 8 3\nlive-action entry 114 536902618 536902618 60 536900834 7 2 3 2\nlive-action entry 115 536900834 536900834 7 536901726 3 2 5 0\nlive-action entry 116 536889238 536889238 90 0 4 0 3 7\nlive-action entry 117 536892360 536892360 11 536893698 3 7 1 7\nlive-action return 117 536892360 0 1 1 7\nlive-action entry 117 536893698 536893698 31 536892360 1 7 3 7\nlive-action entry 118 536892360 536892360 31 536890130 3 7 1 5\nlive-action entry 119 536902172 536902172 61 536900388 3 4 4 5\nlive-action entry 121 536890130 536890130 31 536893252 2 5 4 7\nlive-action entry 123 536893252 536893252 11 536891022 4 7 4 5\nlive-action return 123 536893252 0 0 3 8\nlive-action entry 123 536899942 536899942 60 536901726 3 8 5 5\nlive-action entry 124 536901726 536901726 61 536901280 5 5 4 6\nlive-action entry 124 536901280 536901280 11 536901726 4 6 5 5\nlive-action return 124 536901280 0 1 5 5\nlive-action entry 125 536901726 536901726 31 536902172 5 5 2 5\nlive-action entry 126 536902172 536902172 61 536901280 2 6 3 5\nlive-action entry 126 536901280 536901280 61 536902618 3 5 4 4\nlive-action entry 126 536902618 536902618 60 536900834 4 4 1 4\nlive-action entry 126 536900834 536900834 92 0 1 4 4 2\nlive-action entry 128 536891022 536891022 60 536893252 4 2 5 5\nlive-action entry 129 536893252 536893252 61 536892360 6 4 5 3\nlive-action entry 129 536892360 536892360 11 536893252 5 3 6 4\nlive-action return 129 536892360 0 1 6 4\nlive-action entry 131 536893252 536893252 60 536892806 6 4 4 7\nlive-action entry 131 536892806 536892806 92 0 4 7 6 8\nlive-action entry 132 536899496 536899496 60 536900388 6 8 7 5\nlive-action entry 133 536900388 536900388 31 536902172 7 5 5 4\nlive-action entry 133 536902172 536902172 61 536902618 5 4 6 4\nlive-action entry 134 536902618 536902618 11 536901726 5 3 5 2\nlive-action return 134 536902618 0 1 5 2\nlive-action entry 134 536901726 536901726 11 536902172 5 2 4 3\nlive-action return 134 536901726 0 1 4 3\nlive-action entry 135 536902172 536902172 60 536900834 4 3 1 3\nlive-action entry 135 536900834 536900834 92 0 1 3 4 2\nlive-action entry 135 536901280 536901280 61 536902172 4 2 4 3\nlive-action entry 138 536902172 536902172 11 536902618 4 2 5 1\nlive-action return 138 536902172 0 1 5 1\nlive-action entry 139 536891022 536891022 9 0 5 1 6 8\nlive-action entry 141 536901280 536901280 31 536900834 4 2 2 0\nlive-action entry 142 536900834 536900834 7 536902618 2 0 4 0\nlive-display draw 144 717043154 1893 10941 5 53\nlive-display draw 144 717043154 1894 10941 5 53\nlive-display draw 144 717043154 1895 10941 5 53\nlive-display widths 144 12\nlive-action entry 144 536892360 536892360 9 0 4 0 5 7\nlive-display draw 145 717043154 2697 10941 5 53\nlive-display widths 145 1\nlive-display widths 146 1\nlive-action entry 147 536898158 536898158 62 0 5 11 4 4\nlive-action entry 148 536889684 536889684 55 536891022 6 3 4 5\nlive-action entry 148 536891022 536891022 31 536893252 4 5 4 7\nlive-action entry 149 536893252 536893252 60 536891914 4 7 7 7\nlive-action entry 149 536891914 536891914 92 0 7 7 7 9\nlive-action entry 151 536902618 536902618 9 0 7 9 7 2\nlive-action entry 152 536899496 536899496 54 536899050 8 8 8 8\nlive-action entry 152 536899050 536899050 60 536902618 8 8 7 5\nlive-action entry 153 536902618 536902618 60 536901726 7 5 7 2\nlive-action entry 153 536901726 536901726 92 0 6 2 3 1\nlive-action entry 155 536890130 536890130 11 536893698 2 3 2 4\nlive-action return 155 536890130 0 1 2 4\nlive-action entry 156 536893698 536893698 60 536891914 2 4 5 5\nlive-action entry 157 536891914 536891914 60 536893252 6 4 4 7\nlive-action entry 157 536893252 536893252 60 536892806 5 7 2 8\nlive-action entry 159 536900834 536900834 61 536901280 0 7 1 7\nlive-action entry 159 536901280 536901280 31 536902172 1 7 1 5\nlive-action entry 159 536902172 536902172 92 0 1 5 0 3\nlive-action entry 162 536890130 536890130 11 536890576 0 3 2 3\nlive-action return 162 536890130 0 1 2 3\nlive-action entry 163 536890576 536890576 60 536892806 2 3 1 6\nlive-action entry 163 536892806 536892806 61 536893698 1 6 1 4\nlive-action entry 164 536893698 536893698 60 536892806 1 4 2 7\nlive-action entry 165 536898604 536898604 61 536900388 1 7 3 7\nlive-action entry 167 536892806 536892806 31 536893252 2 8 4 8\nlive-action entry 168 536893252 536893252 61 536891914 3 7 4 7\nlive-action entry 168 536891914 536891914 60 536893698 4 7 1 7\nlive-action entry 169 536893698 536893698 60 536892806 1 8 3 11\nlive-action entry 171 536898158 536898158 62 0 3 11 4 4\nordered_rng=135079 mismatches=0\nlive_root_returns_matched=172\nlive-queue samples 344 344\nlive-physical samples 344\ncases=1 guards=4 energy_calls=3784 advanced=172 completed_ticks=172 full_arena=false boundary_latch=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.214,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g2_full_20261109d_coach115_prefix172",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-full-live-20261109d-coach115-prefix172.corpus.bin",
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "matched": true,
+      "corpus_sha256": "7f9f34851c9ea001275d343c829c5fa44820e3a6137e6db24de94bc0f2aefb9a",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin": "c830f08159455778088b04658215b1ae2f517bb82e9256765d08ea70cce599c8",
+        "build/g2-full-live-20261109d.dispatch.bin": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979",
+        "build/g2-full-live-20261109d.series-choice.json": "94182d0a07a86c2ed9e0877af213bb04fd70a1bef011e13ea7b954ba8b2c929c",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin": "ff9470fa1124af1645a4c9559542368b83379af8399d069442aef91ebf30b51f",
+        "build/g2-full-live-20261109d.registry-input.bin": "5a1d47fb7c0715628d0f5fa82f1cfa742251cf5c7c4a9ea4355075a4e8d3bbb8",
+        "build/g2-full-live-20261109d.display-input.bin": "0547aa20ebed1a1fbae39d612153cff65b1d0f69ac58971057fb293efa37d0cd",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json": "c7b35cf9c7ed2632a77a41bd92b886326b35db9f6584e252886cdc619930c98f"
+      },
+      "sources_sha256": {
+        "tools/check_loop_prefix/display.odin": "0f121aa46cb4caf0e03d28cf3564948bf29e626551be65ce41f1851682a6fb41",
+        "tools/check_loop_prefix/main.odin": "b9dbc92cc344be0dc0a519aa45b37891b462adf07a6185d8e65c95aa1cf6cf6e",
+        "tools/check_loop_prefix/refresh.odin": "d963f331aac22131d8cf2b0b5eb96f91a777bad9a6026b3c793db8a93aaba0ea",
+        "tools/check_loop_prefix/registry.odin": "cd22c9a4d1a0918d0eb0a50aac216a754965f3f2da30d4251b86a5b78ec784a3"
+      }
+    },
+    {
+      "id": "coach_league_eligibility",
+      "checker": "tools/check_coach_league_eligibility",
+      "corpus": "build/g2-coach-league-original.bin",
+      "args": [],
+      "expect": "cases=32768 coach_league_eligibility=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-league-eligibility-2026-11-10.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_league_eligibility",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_league_eligibility",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.761
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=32768 coach_league_eligibility=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.165,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_league_eligibility",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-league-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "acf9dc9df09c0fde3ddf81b79e5b02d7cb0003b7865650fe1cd84901f389d56e",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_league_eligibility/main.odin": "cb24f30b48e490bf594c95e883f1dc06238e238b4ec3d8ffdf1dd20b814d1667"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "label": "g2-full-live-20261109d",
+  "capability": 115,
+  "complete_roots": 172,
+  "complete_ordered_rng": 135079,
+  "ordered_rng_with_partial": 135085,
+  "full_player_samples": 345,
+  "bytes_per_sample": 17840,
+  "first_player_difference": null,
+  "first_rng_divergence": null,
+  "boundary": "006E1318",
+  "boundary_root": 172,
+  "clock": [
+    0,
+    238
+  ],
+  "next_work": "Resolve0048F150 league path with complete held-entry league/global context; no later snapshot stitched into D.",
+  "evidence_sha256": {
+    "research/experiments/g2-full-live-20261109d-teamdisplay-20261110-full-player-comparison.json": "8b0fe3bf7b3eae535c5de3cc25add18b1605a33cf7f706c148f6b7ffd0a9ddb9",
+    "build/g2-full-live-20261109d.coach115.corpus.bin": "656a3888da7ed1e644a1bf982f18a88127c4b5ae6bf2b124761539ce5600f0a7",
+    "build/g2-full-live-20261109d.loop-refresh-v115.json": "c7b35cf9c7ed2632a77a41bd92b886326b35db9f6584e252886cdc619930c98f",
+    "build/g2-full-live-20261109d.jsonl": "7daa747613daf7641a171049425d0aa07c6bf620573defc5882ca0c35e40e15f",
+    "research/experiments/g2-full-live-20261109d-coach115-context.json": "5c6ed87813483fd3d039d49eb3b8d8c676586a6f0388eb7e8e7c2b2bb5c1d904",
+    "build/g2-d-team-refresh-display-continuous-20261110.log": "1a758e8fa978e0c9156349ad365e4ac3000dce183c83441a70e9fba83a0207e8"
+  },
+  "sources_sha256": {
+    "src/sim/match/loop_team_refresh.odin": "ec9dca39297a74fcdb4b9c02f359645404b693dcf51970374916b5d36c24f5a0",
+    "src/sim/match/loop_restart_coach_gate.odin": "48f042ef2e1917b6cab289af51f2f4c4f729aaac7a9af828b21b026b18e761f5",
+    "src/sim/match/loop_coach_assignment.odin": "1cf6e3d47b97fd96fa80af8fc45bc0363eae336da6d996d44464db6ae3f80f5d",
+    "src/sim/match/loop_coach_rating.odin": "4124b40d3213743f0025d79558268e458ff3506d105814ef7db1c397d360d416",
+    "src/sim/geometry/coach_assignment.odin": "e34ebc7f4ed724bd47d9388bd175914dd940aff57e962ce2c0b325bc67b4a583",
+    "src/sim/geometry/coach_domestic_score.odin": "a0def567ca42302eabb6b19a16842c0cdcb059e32599352211e8f8c95d6a76fc",
+    "src/sim/geometry/commentary_display.odin": "3e91d2488bf3c7ef16b7c2be1b6a67430f2a09051e8fb94c21463135efd76dad"
+  },
+  "scope": "Whole held-entry D replay stopped honestly at a new bounded dependency. Prefix172 passes, next entry and6 further ordered RNG match. Full player records checked independently. No full exit arena, HT/FT port, substitution application or G2 acceptance is claimed."
+}

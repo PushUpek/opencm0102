@@ -7,6 +7,16 @@ Action_Direction_Apply_Input :: struct {
  match_present:bool,match_mode:u8,clock:i16,counters:[2]u8,random:r.State,precision:r.Precision,
 }
 Action_Direction_Apply_Result :: struct {players:[2][446]u8,flag:u8,float_bits:u32,counters:[2]u8,random:r.State,draws:r.Draw_Trace}
+// Compare both pure effects without emitting speculative observer entries.
+// The caller still executes the common effect once on its actual stream.
+action_direction_apply_agrees :: proc(input:Action_Direction_Apply_Input,alternative:i8,table:[]i32)->(same:bool,ok:bool){
+ observer:=r.bounded_entry_observer;r.bounded_entry_observer=nil
+ defer {r.bounded_entry_observer=observer}
+ left,ok0:=action_direction_apply(input,table)
+ other:=input;other.score=alternative
+ right,ok1:=action_direction_apply(other,table)
+ return left==right,ok0&&ok1
+}
 @(private)
 direction_apply_alias :: proc(o:^Action_Direction_Apply_Result,i:^Action_Direction_Apply_Input){if i.tokens[0]==i.tokens[1]{o.players[1]=o.players[0]}}
 @(private)

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-09T07:30:25.461788+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "007008CF..00700919",
+    "00700AB4..00700B88"
+  ],
+  "cases": 196608,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "ability_words": [
+    -32768,
+    32767
+  ],
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "scratch stack and controlled RNG recorder only",
+  "checker_stdout": "cases=196608 keeper_rating=true mismatches=0",
+  "corpus_sha256": "f3cef0160d8235ef9361183ab26be177d9ac09f6abadfc8205c8de5dbead35bb",
+  "oracle_sha256": "910fe72db4302a4921f4374e4f36f815415859a1413f35f321c9b00a814ee06f",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_keeper_rating.c": "fcdf718859fe3bf0b60caa038ac2490ae1c187999838c66aff0c9330b3fce66f",
+    "tools/penalty_oracle/run_shot_keeper_rating.py": "a28f21d566520c37208e49ba07bbd80c50f994d1d26d5c7c9ec6544dd6eb68d6",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_keeper_rating/main.odin": "02df16613c8d618f5b5e8b36ba2f2061e4d84b6617887d2fea9542bec15d124f",
+    "src/sim/numeric/shot_keeper_rating.odin": "78ee1395f53fee28e7d4a1f1bc2f0761e062d62466052afe6c7de87c706f49c2",
+    "src/sim/match/loop_dispatch_direct.odin": "4bded84887b2f23f990167c97688149021d83eea082570f5456707117439e657"
+  },
+  "scope": "Original rating boost with a controlled RNG and final rating arithmetic. All signed ability words, varied signed variance, valid endpoint/interior RNG results, PC24/53/64. Original FTOL calls and CW/TOP preserved. Not additional live match roots."
+}

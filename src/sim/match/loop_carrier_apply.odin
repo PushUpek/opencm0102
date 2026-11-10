@@ -11,11 +11,22 @@ loop_carrier_apply :: proc(s:^Match_State,table:[]i32,p,q:int,prelude_done:=fals
   return {ok=true,subject=p,boundary=0x006F137A}
  }
  if v[0]==0{return loop_carrier_return(s,table,p)}
+ // The later secondary-comment comparison is score > RNG(7)+2. Both
+ // alternatives <=2 guarantee the same false result, including signed wrap.
+ if s.loop_carrier_score_unknown&&(i8(v[1])>2||i8(s.loop_carrier_score_alternative)>2){return {ok=true,subject=p,boundary=0x006F13D5}}
  draw,ok:=r.bounded(&s.model.random,table,30,s.model.precision);if !ok{return {subject=p}}
  if draw==0&&selected[3]==0{return {ok=true,subject=p,boundary=0x006F13F7}}
  input:=g.Action_Direction_Apply_Input{tokens={selected[0],FIXTURE_BASE+u32(p)},flag=u8(v[0]),kind=u8(v[3]),score=i8(v[1]),special=u8(selected[3]),extra=u8(v[2]),match_present=read_u32(a,0xF5B2)!=0,match_mode=a[0x8EB3],clock=i16(read_u16(a,0x8ED0)),counters={a[0xF5C9],a[0xF5FF]},random=s.model.random,precision=s.model.precision}
  copy(input.players[0][:],a[q:q+STRIDE]);copy(input.players[1][:],a[p:p+STRIDE])
+ if s.loop_carrier_score_unknown {
+  // Evaluate the pure alternatives on copied RNG state. Diagnostic probes
+  // must not appear as additional calls in the actual ordered RNG stream.
+  same,known:=g.action_direction_apply_agrees(input,i8(s.loop_carrier_score_alternative),table)
+  if !known{return {subject=p}}
+  if !same{return {ok=true,subject=p,boundary=0x006F142F}}
+ }
  result,valid:=g.action_direction_apply(input,table);if !valid{return {subject=p}}
+ s.loop_carrier_score_unknown=false
  copy(a[q:q+STRIDE],result.players[0][:]);copy(a[p:p+STRIDE],result.players[1][:])
  a[0xF5C9]=result.counters[0];a[0xF5FF]=result.counters[1];s.model.random=result.random
  s.loop_carrier_apply={u32(result.flag),result.float_bits,0,0,0}
@@ -39,7 +50,7 @@ loop_carrier_apply :: proc(s:^Match_State,table:[]i32,p,q:int,prelude_done:=fals
  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  if read_u32(a,0xFF324)<86{return {ok=true,subject=p,boundary=0x006F161E}}
  secondary:=u32(0xFFFFFFFF)
- switch result.flag{case 2:secondary=0x1FF6;case 3:secondary=0x1FF7;case 4:secondary=0x1FF9;case 5:secondary=0x1FF8;case:
+ switch result.flag{case 2:secondary=0x1FF9;case 3:secondary=0x1FF7;case 4:secondary=0x1FF8;case 5:secondary=0x1FF6;case:
   draw,ok:=r.bounded(&s.model.random,table,7,s.model.precision);if !ok{return {subject=p}}
   if i32(i8(v[1]))>draw+2{secondary=0x210A}
  }

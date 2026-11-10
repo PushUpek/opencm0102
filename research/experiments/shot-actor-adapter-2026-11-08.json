@@ -1,0 +1,19 @@
+{
+  "scope": "Match actor adapter against original full actor corpus; query/scan inputs remain unknown and produce explicit boundaries. Not new live roots.",
+  "native_cases": 12288,
+  "adapter_calls": 8448,
+  "query_boundaries": 948,
+  "scan_boundaries": 117,
+  "context_free_miss_rejections": 2262,
+  "stdout": "cases=12288 accepted=1791 flags=45 queries=948 RNG=4863 mismatches=0\nmiss_rejections=2262 mismatches=0\nactor_engine_calls=8448 query_boundaries=948 scan_boundaries=117 mismatches=0\n",
+  "corpus_sha256": "d71903ca17d9fa0739329eb4f14cf685330d6398fa82b0568e92bd76b911afd0",
+  "sources_sha256": {
+    "tools/check_commentary_actor/main.odin": "c5f62865c55f70946bba41ac498c929b61fa01c389b6ae015aa0e4a107216805",
+    "tools/check_commentary_actor/engine.odin": "05fbff126750995fd1efd144de533c82da1d1c459a2bdab214b3ceffa779f67c",
+    "src/sim/geometry/commentary_actor.odin": "bfe787ddf1c790d0862886011a466ec67776710e883f30b2a272b6473177c305",
+    "src/sim/geometry/commentary_miss_reject.odin": "47378f955797e7108fc4c59d11edd61e3a8ae11a1efb8c3dbeadf02e28d34a40",
+    "src/sim/match/loop_shot_actor_value.odin": "1d95c637ca6a5bcad8580dcd1e2591419688d71610477c53ad95547f88934626"
+  },
+  "revalidated_from": "research/experiments/regression-g2-complete60-final-core-2026-11-09.json",
+  "revalidation_note": "Corrected side-dependent marked address agrees with original addressing. Complete native corpus and adapter passed on frozen production sources."
+}

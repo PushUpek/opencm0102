@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-09T07:44:14.472531+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "00703C88",
+    "00703CE6"
+  ],
+  "cases": 196608,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "initial_rating_words": [
+    0,
+    65535
+  ],
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "player +0B byte and +35 word only",
+  "checker_stdout": "cases=196608 target_bonus=true mismatches=0",
+  "corpus_sha256": "ae08e8f187ddfd4ef9113113b2e0bac0942cf692bbbe4174194e6f9e7e862b1a",
+  "oracle_sha256": "dee06cdfdee5160469cc864461c770b34480cb72b5d459136cfdef6db1c6b962",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_target_bonus.c": "1d435be087971bd23e94e909fd79ae628a90a9589bdf16e57dddf72d148e04e9",
+    "tools/penalty_oracle/run_shot_target_bonus.py": "25954dc74f97a8aacabe2115261135a4269da0092ac0ebf3df62034c979f7de4",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_target_bonus/main.odin": "72f7cee6b6b09976fcf6edeeab6fedc7b6802a7dd4c9f20401304b031a71f79c",
+    "src/sim/numeric/shot_target_bonus.odin": "f184841b8b1552de84eddf4b3f0f0d8951c1227f1fb3d7cf4397cd494f04669d",
+    "src/sim/match/loop_shot_outcome_prefix.odin": "120090c1e3692672b739ddd4740e90e34258fecc5835659803d6f87d14b165c7",
+    "src/sim/match/loop_shot_goal_line.odin": "03d81b3727d188dc64a36d85d10b3314b4f8b46a9f8e4c11af98b314bcad5e2a"
+  },
+  "scope": "Original on-target counter and bonus block, including the original FTOL. All initial rating words, cycling results 1/14/15 and action bytes including penalty 51, PC24/53/64, word/byte wrapping, full player footprint and CW/TOP. No complete match acceptance."
+}

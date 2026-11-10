@@ -4,6 +4,7 @@ import n "../numeric"
 // Reached level-score, international-club paths through 006DF460.
 // Other score/competition routes and manager inputs retain explicit boundaries.
 loop_restart_tactical_simple :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
+ if read_u32(s.fixture.arena[:],0xFF324)>=113{return loop_restart_tactical_domestic(s,team)}
  a:=s.fixture.arena[:];pc:=s.model.precision;side:=int(a[team+0x18]);c:=s.loop_rating_context
  if side>1{return {}}
  own,ok:=loop_record(a,read_u32(a,team+0x2F),0x82);other,good:=loop_record(a,read_u32(a,team+0x33),0x82);if !ok||!good{return {}}

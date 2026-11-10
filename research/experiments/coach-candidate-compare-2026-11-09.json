@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-09T13:15:27.797192+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_functions": [
+    "006E0FE0",
+    "00717410",
+    "006C38C0",
+    "00945640",
+    "00945333",
+    "00945487"
+  ],
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "cases": [
+    {
+      "kind": "compare",
+      "cases": 196608,
+      "corpus": "build/g2-coach-candidate-compare-original.bin",
+      "corpus_sha256": "77262466f96de17224b9aa5bf746cc839b19a63844060b584dc1d2686f83a2e3",
+      "stdout": "cases=196608 coach_candidate_compare=true mismatches=0",
+      "repeat_identical": true,
+      "single_bit_mutation_detected": true
+    },
+    {
+      "kind": "sort",
+      "cases": 12288,
+      "corpus": "build/g2-coach-candidate-sort-original.bin",
+      "corpus_sha256": "b523ebe3c2c15401f512d4e127a677002d96a0d6cb3c4c3b8dc5fda7d17cc450",
+      "stdout": "cases=12288 coach_candidate_sort=true mismatches=0",
+      "repeat_identical": true,
+      "single_bit_mutation_detected": true
+    }
+  ],
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_candidate_compare.c": "823ded7a2a24dece50912fdf2866d678bc2b7bb276e0540d14d375cb1a705e59",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_coach_candidate_compare.py": "cad2dec8a0999b42b9701346cd3388a73a881bb01ae14b2ba3a05835ea7388ec",
+    "tools/check_coach_candidate_compare/main.odin": "f15a270b6222ba96773685e03b07855aa66c5795b5fd704f05c7b880bdcfc115",
+    "src/sim/geometry/coach_candidate_compare.odin": "04e1ac9a9969bd9551dd9bcffdfd54c559a833c05a5331b6c3170590a0db8b2a",
+    "src/sim/match/loop_coach_prepare.odin": "82c2ed6c7febc6285ca0c68ff19bb2f46a614aa9d3f9efd502c85d1658f6bfd7"
+  },
+  "oracle_sha256": "c7d79ce35ecb26a53d42b66d99fa52723c1926db47df9d9774e4aa667a8ba356",
+  "checker_sha256": "3085b6be38c88a69f7f4bf93dd8f538dbaeca5e68056db6e24060fe6262d1ca5",
+  "scope": "Private PE execution; no attachment to game and no native results supplied to production. Exact comparator outputs and whole CRT sort permutations including equal values, aux-null, slots-2, and keeper priorities. CW/TOP preserved. Does not validate the unported006E2000 assignment or G2 full match."
+}

@@ -50,8 +50,13 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  minute:=i16(read_u16(a,0x8ED0))/11
  if v[2]!=21{
   if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006F9320}}
+  ratio,known:=n.reception_success_ratio(a[q+5],a[q+4],pc);if !known{return {subject=p}}
+  s.loop_arrival_args[1]=ratio&255
   draw,ok:=r.bounded(&s.model.random,table,20,pc);if !ok{return {subject=p}}
-  if i8(minute)>i8(u8(draw)+65){return {ok=true,subject=p,boundary=0x006F9437}}
+  if i8(minute)>i8(u8(draw)+65){
+   if loop_receive_checkpoint(s,0x006F9437){return {ok=true,subject=p,boundary=0x006F9437}}
+   message:=loop_receive_clean_sheet(s,table,p,q,ratio,false);if !message.ok||message.boundary!=0{return message}
+  }
   a[p+0x2B]+=u8(v[4]);s.loop_arrival_args[0]=0;s.loop_arrival_values[4]=0
   if i8(s.loop_arrival_values[5])==4{
    put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
@@ -68,6 +73,21 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
  if i8(s.loop_arrival_values[5])!=4{return {ok=true,subject=p,boundary=0x006F94E6}}
  return loop_receive_phase_four_reward(s,table,p,q,false)
+}
+
+// Optional late clean-sheet commentary, 006F9437 / 006F936B. A source event
+// does not change possession; mark the receiver only after enqueue succeeds.
+loop_receive_clean_sheet :: proc(s:^Match_State,table:[]i32,p,q:int,ratio:u32,heading:bool)->Loop_Off_Ball {
+ a:=s.fixture.arena[:];side:=a[q+0x27];if side>1{return {subject=p}}
+ if a[0xF5BD+int(side==0)*0x36]!=0{return {ok=true,subject=p}}
+ value,valid:=n.sb_f32(ratio);if !valid{return {subject=p}}
+ if n.sb_compare(value,n.sb_f64(0x3FE7333333333333))<=0||
+    i16(read_u16(a,q+0x35))<=6750||a[q+0xFD]!=0{return {ok=true,subject=p}}
+ if heading{if a[q+8]<=3||a[q+9]==0{return {ok=true,subject=p}}}else if a[q+6]<=1{return {ok=true,subject=p}}
+ message:=loop_commentary_apply(s,table,p,{heading?u32(0x21CE):u32(0x21CD),FIXTURE_BASE,u32(a[q+0x2E]),u32(side),u32(a[p+0x2E]),u32(a[p+0x27]),0,1})
+ if !message.ok||message.boundary!=0{return message}
+ a[q+0xFD]=1
+ return {ok=true,subject=p}
 }
 
 // 006F962D: successful contest after receiving in phase 4.

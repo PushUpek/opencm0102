@@ -6,12 +6,17 @@ import rec "../records"
 //006F1AC7: reached primary1F79/secondary-1 and central, far kind6 taker.
 loop_carrier_event_phase :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];event:=s.loop_carrier_apply
- if i32(event[3])> -1{return {ok=true,subject=p,boundary=0x006F17CC}}
+ if i32(event[3])> -1{
+  secondary:=loop_carrier_secondary_notice(s,table,p,q)
+  if !secondary.ok||secondary.boundary!=0{return secondary}
+ }
  if event[2]!=0x1F79{return {ok=true,subject=p,boundary=0x006F1C5F}}
  side:=a[p+0x27]
  best:=-1
  live_kind7:=read_u32(a,0xFF324)>=110&&event[0]==7
- if live_kind7 {
+ // The shared selector implements close kind 6 as well, including actual
+ // captured manager takers. Retain kind-specific commentary below.
+ if live_kind7||read_u32(a,0xFF324)>=111 {
   taker,boundary,ok:=loop_kind7_select_taker(s,side)
   if !ok||boundary!=0{return {ok=ok,subject=p,boundary=boundary}}
   if taker!=0{best=taker}
@@ -40,7 +45,14 @@ loop_carrier_event_phase :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_B
   if s.loop_carrier_direction_values[2]!=0||x<2||x>6{return {ok=true,subject=p,boundary=0x006F1B4E}}
   if side==1&&py<4||side==0&&py>7{return {ok=true,subject=p,boundary=0x006F1C3D}}
  }
- if !g.action_post_special(i8(s.loop_carrier_selected[2])){return {ok=true,subject=p,boundary=0x006F1C77}}
+ if !g.action_post_special(i8(s.loop_carrier_selected[2])){
+  if read_u32(a,0xFF324)<111||s.loop_checkpoint==0x006F1C77{return {ok=true,subject=p,boundary=0x006F1C77}}
+  // Same optional foul notices, 006BB8D0 team scaling and 00716E10
+  // discipline trials as the established dribble caller. Primary is 1F79,
+  // so the extra 1F7A follow-up alternative is not applicable here.
+  tail:=loop_dribble_foul_tail(s,table,p,q,u8(s.loop_carrier_direction_values[2]),u8(event[0]),event[1])
+  if !tail.ok||tail.boundary!=0{return tail}
+ }
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=side;put_u32(a,0xF582,0)
  put_u16(a,q+0x35,read_u16(a,q+0x35)-25)
  s.loop_carrier_event_completed=true

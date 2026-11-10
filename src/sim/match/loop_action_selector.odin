@@ -61,15 +61,10 @@ loop_action_risk :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
 }
 
 // Post-risk parent loop with second=NULL, command0x6C and flag0.
-// Event registration remains a boundary when a real event is selected.
+// Execute registration/effects when the held registry is available.
 loop_action_risk_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
- a:=s.fixture.arena[:];field:=read_u32(a,p+0x4D)
- if field>>31!=0||field<0x457A0000{return {ok=true,subject=p,boundary=0x006D0980}}
- players:[2][446]u8;copy(players[0][:],a[p:p+STRIDE]);tokens:=[2]u32{FIXTURE_BASE+u32(p),0}
- corrected,ok:=g.action_loop_correction({players=players,tokens=tokens,designated=read_u32(a,0xF582),side=0,commands={0x6C,0},factors=s.loop_first_risk.factor_bits,severity=s.loop_first_risk.severity,precision=s.model.precision});if !ok{return {subject=p}}
- selected,valid:=g.action_loop_selection({side=0,tokens=tokens,commands={0x6C,0},kind=s.loop_first_risk.injury_kind,severity=corrected.severity,factor=corrected.factors[0],match_mode=a[0x8EA9],random=s.model.random,precision=s.model.precision},table);if !valid{return {subject=p}}
- s.model.random=selected.random
- if selected.count!=0{return {ok=true,subject=p,boundary=0x006D0980}}
+ events:=loop_post_risk_events(s,table,p,0x6C)
+ if !events.ok||events.boundary!=0{return events}
  if loop_action_checkpoint(s,0x006FB517){return {ok=true,subject=p,boundary=0x006FB517}}
  return loop_action_effects(s,table,p)
 }

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-10T10:07:34.261739+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32768,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutation_detected": true,
+  "checker_stdout": "cases=32768 coach_league_eligibility=true mismatches=0",
+  "corpus_sha256": "acf9dc9df09c0fde3ddf81b79e5b02d7cb0003b7865650fe1cd84901f389d56e",
+  "oracle_sha256": "7202b3996b4c3aefac64f766fd8445d75ce09df60b1096a7c76d4ca70fb41e84",
+  "checker_sha256": "436b4fd57e0247129ef6851d8b63a3e33ad82ff01fcf7b0a96e4ca8dd8be6bdd",
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_league_eligibility.c": "5be5c63cdef3efbf15efe7d3deb7097439b872a553da6973ef3954c66f7a7185",
+    "tools/penalty_oracle/coach_league_relocations.inc": "6e6aa7aa3cd10e266130a050f29ab9150ae0dbd7460240f4d22322bc4133f23e",
+    "tools/penalty_oracle/run_coach_league_eligibility.py": "5c77adb52b4503c69df96df988b94a5cac0630647d9529ff9854dd77f448f33b",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_coach_league_eligibility/main.odin": "cb24f30b48e490bf594c95e883f1dc06238e238b4ec3d8ffdf1dd20b814d1667",
+    "src/sim/records/coach_league_eligibility.odin": "7c4d32163191dd3a70a05440fa56e77174a35fd136ddc2ff203161dee40ec0ac"
+  },
+  "scope": "Actual0048F150 invoking actual007E6F20/005C6710; exact absolute operand relocations, no substituted helper return. Raw null/non-null roots, six special IDs, secondary competition pointer/count, signed child slots, member types1/2, flags and draws. Reached statistics object must be NULL; sorting/standings paths unsupported. Component validation only, not live integration or G2 closure."
+}

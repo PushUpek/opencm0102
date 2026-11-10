@@ -30,7 +30,7 @@ action_target_final :: proc(i:Action_Target_Final_Input,table:[]i32)->(out:Actio
   second,second_ok:=r.bounded_traced(&out.random,table,n.sb_ftol(n.sb_add(distance,distance,n.Precision(i.precision))),i.precision,&out.draws,0x70d79c);if !second_ok{return out,false}
   if first<second {out.score= -20;return out,true}
  }
- if !i.carrier_present&&i.command!=21&&i.command!=37 {return out,false}
+ if !i.carrier_present&&i.command!=21&&i.command!=37&&!action_post_special(i8(i.command)) {return out,false}
  penalty:i32;if i.carrier_self {penalty=final_word(p,0x19c)}
  condition,condition_ok:=n.sb_f32(choice_u32(p,0x4d));if !condition_ok{return out,false}
  delta:=i32(10000)-i32(i16(u16(n.sb_ftol(condition))))

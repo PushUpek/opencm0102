@@ -60,12 +60,16 @@ loop_single_action :: proc(s:^Match_State,table:[]i32,p:int)->(u32,bool){
  a:=s.fixture.arena[:]
  field:=read_u32(a,p+0x4D)
  if field&0x7f800000==0x7f800000 {return 0,false}
- if field>>31!=0 || field<0x457a0000 {return 0x006D0980,true}
+ if field>>31!=0 || field<0x457a0000 {
+  if s.loop_checkpoint==0x006D0980{return 0x006D0980,true}
+  if !loop_apply_single_event(s,table,p,-1,0){return 0,false}
+  return 0x006F0B11,true
+ }
  selection,ok:=g.action_single_selection(s.loop_first_risk.factor_bits[0],s.loop_first_risk.injury_kind[0],s.loop_first_risk.severity[0],s.model.random,table,s.model.precision)
  if !ok {return 0,false}
  s.model.random=selection.random
  if selection.selected {
-  if s.loop_event_registry==nil{return 0x006D0980,true}
+  if s.loop_event_registry==nil||s.loop_checkpoint==0x006D0980{return 0x006D0980,true}
   if !loop_apply_single_event(s,table,p,selection.code,selection.severity){return 0,false}
  }
  return 0x006F0B11,true
@@ -74,14 +78,20 @@ loop_single_action :: proc(s:^Match_State,table:[]i32,p:int)->(u32,bool){
 // The flagged single-player call passes no second player to 006D0980.
 loop_apply_single_event :: proc(s:^Match_State,table:[]i32,p:int,code,severity:i8)->bool {
  a:=s.fixture.arena[:]
- staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),4)
- aux,aux_ok:=loop_record(a,read_u32(a,p+0x6D),0x2E)
- if !staff_ok||!aux_ok{return false}
- input:=g.Action_Event_Input{source_token=FIXTURE_BASE+u32(p),info2d=i8(aux[0x2D]),
+ input:=g.Action_Event_Input{source_token=FIXTURE_BASE+u32(p),
   counter=i16(read_u16(a,0xF639)),match_flag=a[0x8EB5],code=u32(u8(code)),severity=u32(u8(severity)),
   precision=s.model.precision,random=s.model.random}
+ record_id:i32
+ field:=read_u32(a,p+0x4D)
+ low_return:=code<0&&severity==0&&(field>>31!=0||field<0x457A0000)
+ if !low_return {
+  staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),4)
+  aux,aux_ok:=loop_record(a,read_u32(a,p+0x6D),0x2E)
+  if !staff_ok||!aux_ok{return false}
+  input.info2d=i8(aux[0x2D]);record_id=read_i32(staff,0)
+ }
  copy(input.player[:],a[p:p+STRIDE])
- event,ok:=g.action_event_registered(input,table,s.loop_event_registry,read_i32(staff,0))
+ event,ok:=g.action_event_registered(input,table,s.loop_event_registry,record_id)
  if !ok{return false}
  copy(a[p:p+STRIDE],event.player[:])
  put_u16(a,0xF639,u16(event.counter));a[0x8EB5]=event.match_flag

@@ -1,0 +1,39 @@
+{
+  "stdout": "live-action entry 1 536890130 536890130 60 536892806 1 8 3 11\nlive-display draw 3 4000074255 44946 28268 5 53\nlive-display draw 3 4000074255 44947 28268 5 53\nlive-display draw 3 4000074255 44948 28268 5 53\nlive-display widths 3 12\nlive-partial-boundary 006DF460 complete_roots=3\nordered_rng=2255 mismatches=0\nlive_root_returns_matched=3\nlive-queue samples 7 7\nlive-physical samples 7\ncases=1 guards=4 energy_calls=66 advanced=3 completed_ticks=3 full_arena=false boundary_latch=true mismatches=0\n",
+  "mutations": [
+    {
+      "kind": "rng",
+      "exit": 3,
+      "stderr": "RNG index 2254 Observed{state = State{crt = 4000074255, index = 44950, bias = 28268}, bound = 20, precision = \"Bits_53\"} State{crt = 4000074255, index = 44950, bias = 28268}\nlive_root_returns_matched=3\nloop-prefix case=0 ordered RNG entry\n"
+    },
+    {
+      "kind": "physical",
+      "exit": 3,
+      "stderr": "series physical player10a 0 port 17 live 16\nRNG shared prefix 2253 port count 2253 original count 2255\nlive_root_returns_matched=3\nloop-prefix case=3 live root entry\n"
+    },
+    {
+      "kind": "boundary",
+      "exit": 3,
+      "stderr": "RNG shared prefix 2255 port count 2255 original count 2255\nlive_root_returns_matched=3\nloop-prefix case=3 partial root boundary\n"
+    },
+    {
+      "kind": "font",
+      "exit": 3,
+      "stderr": "series sample 4 port 44958 live 44949\nRNG shared prefix 2253 port count 2253 original count 2255\nlive_root_returns_matched=3\nloop-prefix case=3 live root entry\n"
+    }
+  ],
+  "scope": "Three complete roots, seven native samples, root RNG prefix and separately calculated caller display. No native terminal full arena.",
+  "source_sha256": {
+    "tools/check_loop_prefix/main.odin": "044d93919428618a8e07b299a3a1b4fdd87937d4e2903ab49cb1cb30f927af6f",
+    "tools/runtime_probe/prepare_loop_partial_window.py": "8bbeb49862dcc8f14f2224b6187e8b504b3ce971ad431c4776e60943370d67b7",
+    "tools/runtime_probe/prepare_loop_formatter_assets.py": "138035ff9542f88b09756dfe0973166f560ca736a02df8d9780fd3820bebde0d",
+    "src/sim/match/loop_shot_outcome_commentary.odin": "a0284bcd257ea21293771fd8a87372f412bc58cae4536ac8d4f16e98dcb03b8d",
+    "src/sim/match/loop_shot_after_contest.odin": "6161a69615a0426a8367ebdd38f572aa60191c7f1ee52d88b64af6179893e860",
+    "src/sim/match/loop_shot_goal_line.odin": "1ada256022dc450785161ac39aad9c70990edabe4d98b1986806d505b38ec354",
+    "src/sim/match/loop_shot_outcome_prefix.odin": "bca7a3b425d67559635fc9afcf3d27657b33e7bc7eaa7fcd4799a40f6916afbe",
+    "src/sim/match/loop_shot_miss_low.odin": "96766412d67bf0347db7a6a6b6af49cf0e969610722b25c8bb798d2fd77ea266",
+    "src/sim/match/loop_shot_actor_value.odin": "e8d51f2461cb130f1ffd625bb3fe1b83cf57c1dcbd0186427c8cce6a9c523724",
+    "src/sim/geometry/commentary_display.odin": "4b8dde26e3e5bf80b670f28aba3ae05d2c227ef5fb11b6d579256a1ff6143cea",
+    "src/sim/numeric/shot_outcome_intensity.odin": "bbe7a86cd448191408ccab1b0c85d029c4177f17c948bb2dd8e00aae4ed2ecee"
+  }
+}

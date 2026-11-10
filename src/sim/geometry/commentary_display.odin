@@ -127,9 +127,26 @@ commentary_display_names :: proc(text, entry: []u8, glyphs: map[u16]Commentary_G
 	random: ^r.State, table: []i32, precision: r.Precision) -> (width_calls: int, ok: bool) {
 	for at := 0; at < len(text); at += 1 {
 		if text[at] != '<' {continue}
+		//006D81E9: <d> formats entry+9 (the <d1> form adds one).
+		// This numeric expansion consumes no name-mode draw or width call.
+		if at+2 < len(text) && text[at+1] == 'd' && text[at+2] == '>' {
+			at += 2
+			continue
+		}
+		if at+3 < len(text) && text[at+1] == 'd' && text[at+2] == '1' && text[at+3] == '>' {
+			at += 3
+			continue
+		}
 		// 006D8034: <t>/<T> expands the team name, without a name-mode roll.
 		if at+2 < len(text) && (text[at+1] == 't' || text[at+1] == 'T') && text[at+2] == '>' {
 			at += 2
+			continue
+		}
+		// 006D8043 chooses the opposing team for suffix 2; both team
+		// expansions leave the original width input intact and draw no RNG.
+		if at+3 < len(text) && (text[at+1] == 't' || text[at+1] == 'T') &&
+			(text[at+2] == '1' || text[at+2] == '2') && text[at+3] == '>' {
+			at += 3
 			continue
 		}
 		if at+2 < len(text) && (text[at+1] == 'Y' || text[at+1] == 'O') && text[at+2] == '>' {

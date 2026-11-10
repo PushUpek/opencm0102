@@ -1,0 +1,21 @@
+{
+  "label": "g2-live-20261108a",
+  "samples": 330,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 63,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=30\nlive-action entry 0 536893252 536893252 60 536892806 6 5 2 5\nlive-action entry 0 536892806 536892806 60 536893252 2 5 6 5\nlive-action entry 0 536893252 536893252 61 536891468 6 5 4 5\nlive-action entry 0 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 0 536891468 0 1 2 5\nlive-action entry 2 536892806 536892806 11 536891468 2 5 4 5\nlive-action return 2 536892806 0 1 4 5\nlive-action entry 2 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 2 536891468 0 1 2 5\nlive-action entry 3 536892806 536892806 60 536893252 2 5 5 5\nlive-action entry 5 536900834 536900834 60 536900388 1 6 4 5\nlive-action entry 5 536900388 536900388 92 0 4 5 3 2\nlive-action entry 6 536891022 536891022 60 536892806 3 1 3 5\nlive-action entry 7 536892806 536892806 60 536893252 3 5 6 7\nlive-action entry 16 536899942 536899942 9 0 4 11 3 5\nlive-display draw 17 433832108 19969 6619 5 53\nlive-display draw 17 433832108 19970 6619 5 53\nlive-display draw 17 433832108 19971 6619 5 53\nlive-display draw 17 433832108 19972 6619 5 53\nlive-display widths 17 16\nlive-display widths 18 1\nlive-action entry 19 536890576 536890576 60 536893252 4 5 4 9\nlive-action entry 19 536893252 536893252 11 536892806 4 9 3 10\nlive-action return 19 536893252 0 1 3 10\nlive-action entry 20 536900388 536900388 60 536902618 3 10 5 7\nlive-action entry 20 536902618 536902618 91 0 5 7 3 4\nlive-action entry 23 536890576 536890576 60 536891914 3 5 6 6\nlive-action entry 25 536891914 536891914 31 536891468 5 7 3 9\nlive-action entry 25 536891468 536891468 61 536892806 3 9 4 10\nlive-action entry 26 536901726 536901726 9 0 4 9 5 4\nlive-action entry 28 536891022 536891022 60 536891914 5 3 7 6\nlive-action entry 29 536891914 536891914 60 536890130 6 5 3 3\nlive-action entry 30 536890130 536890130 60 536891914 3 3 6 5\nlive-queue samples 63 63\nlive-physical samples 63\n",
+  "stderr": "early stop in continuous run 31 Match_Loop_Result{ok = true, boundary = 7288509, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 16, subject = 21002, clock_before = 32, clock_after = 33, reason = \"nested player-selection continuation is not integrated\"} observed 25199 arrival [394, 1086995825, 166, 13, 134, 1, 13, 315] dispatch rank 4 phase 0 action args [3, 3, 60, 0, 536891914, 6, 5]\nRNG shared prefix 25199 port count 25199 original count 126724\nlive_root_returns_matched=31\nloop-prefix case=0 continuous invocation budget\n",
+  "checker_sha256": "e461a4aaaf5bca747e67e0482690e5b57e83cd8992ce3feccb6fbead592fb773",
+  "diagnostic_source_sha256": "7512f4d04608db1fff6daa6693025026f432dc7e7d9a5cd25332a4824b0f90cc",
+  "inputs_sha256": {
+    "build/g2-live-20261108a.jsonl": "b14d2df9c31ff55e77892593d1df418a70496935612ea8d606d700dadd53a1fc",
+    "build/g2-live-20261108a.input.json": "506f9f49d01fe6990f11052c467d358099086a33a8fa57cb210dbdb2715879e8",
+    "build/g2-live-20261108a.corpus.bin": "c77ba6c0942b7b08a434d9f5637a9d5400a1e16908d9d2ba55beee3adb2da66c",
+    "research/experiments/g2-live-20261108a-scenario.json": "0ce6e8f2260c4dac6d08184bf5f112aa5d969c2353a0e32240a1270b8dfe1e81",
+    "build/g2-live-20261108a-keeper-bonus-normalized-players.bin": "0c66dcae2dc0e03e5cc9d5ad16d805dd44f1d93e0fc6374f4ad055307e6141fe"
+  },
+  "source_sha256": "949afdb5f63e6df6eb141523fd9b241667dbef4b2e197e542cf9e41c2798c600",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

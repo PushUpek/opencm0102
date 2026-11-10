@@ -22,7 +22,7 @@
       "args": [
         "build/random-table.bin"
       ],
-      "expect": "cases=24576 .*mismatches=0",
+      "expect": "cases=24576 .*mismatches=0.*low_engine_calls=24 mismatches=0",
       "report": "research/experiments/action-event-result.json",
       "profile": "core"
     },
@@ -130,7 +130,7 @@
       "args": [
         "build/random-table.bin"
       ],
-      "expect": "cases=12288 .*mismatches=0",
+      "expect": "cases=12288 .*mismatches=0.*miss_rejections=2262 mismatches=0.*actor_engine_calls=8448 query_boundaries=948 scan_boundaries=117 mismatches=0",
       "report": "research/experiments/commentary-actor-retry-result.json",
       "profile": "core"
     },
@@ -8026,6 +8026,1278 @@
       "expect": "ordered_rng=44000 mismatches=0.*live_root_returns_matched=55.*live-queue samples 110 110.*live-physical samples 110",
       "report": "research/experiments/gates-live-20261107-refresh-prefix55-window.json",
       "profile": "core"
+    },
+    {
+      "id": "loop_g4_live_20261108n_prefix14",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108n-prefix14.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108n-prefix14.rng.bin",
+        "build/g4-live-20261108n.dispatch.bin",
+        "build/g4-live-20261108n.series-choice.json",
+        "build/g4-live-20261108n-prefix14.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108n.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108n-prefix14.rng.bin",
+        "build/g4-live-20261108n.dispatch.bin",
+        "build/g4-live-20261108n.series-choice.json",
+        "build/g4-live-20261108n-prefix14.series.bin",
+        "build/g4-live-20261108n.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=10508 mismatches=0.*live_root_returns_matched=14.*live-queue samples 28 28.*live-physical samples 28.*full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108n-prefix14-window.json",
+      "validation": "Actual 14-root window from the held live entry, clock 932..946. Checks both sampled physical fields and commentary ring. No final arena or event registry exists for this shorter prefix; not G2 acceptance."
+    },
+    {
+      "id": "loop_event_integration_standard",
+      "checker": "tools/check_action_loop_events",
+      "corpus": "build/g2-loop-events-standard.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=12288 .*mismatches=0.*engine_cases=2208 engine_events=1992 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/loop-event-integration-2026-11-08.json",
+      "validation": "Private original post-risk loop with real owned registration. Match adapter checks complete player writes, global RNG and registry state for 2208 single-source cases; no new live roots."
+    },
+    {
+      "id": "loop_event_integration_actions",
+      "checker": "tools/check_action_loop_events",
+      "corpus": "build/g2-loop-events-actions.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=12288 .*mismatches=0.*engine_cases=2208 engine_events=2088 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/loop-event-integration-2026-11-08.json",
+      "validation": "Private original post-risk loop with real owned registration. Match adapter checks complete player writes, global RNG and registry state for 2208 single-source cases; no new live roots."
+    },
+    {
+      "id": "carrier_advantage_reserve",
+      "checker": "tools/check_carrier_advantage_reserve",
+      "corpus": "build/g2-carrier-reserve-original.bin",
+      "args": [],
+      "expect": "cases=20736 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/carrier-advantage-reserve-2026-11-08.json",
+      "validation": "Original 006F2893 x87 block, all staff bytes, signed zero, finite extremes and three precision modes. Complete player write footprint checked by native generator."
+    },
+    {
+      "id": "loop_g4_live_20261108l_prefix2",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108l-prefix2.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-prefix2.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-prefix2.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-prefix2.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-prefix2.series.bin",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=1657 mismatches=0.*live_root_returns_matched=2.*live-queue samples 4 4.*live-physical samples 4.*full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108l-prefix2-window.json",
+      "validation": "Actual two-root window from held live entry, clock 242..244. Commentary ring and sampled physical fields checked; no terminal arena or registry exists. Not G2 acceptance."
+    },
+    {
+      "id": "shot_intercept_roll",
+      "checker": "tools/check_shot_intercept_roll",
+      "corpus": "build/g2-shot-intercept-roll-original.bin",
+      "args": [],
+      "expect": "cases=207552 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-intercept-roll-2026-11-08.json",
+      "validation": "Private original x86 fragment; see report for bounded domain and controlled RNG scope. No additional complete match roots."
+    },
+    {
+      "id": "shot_result_choice",
+      "checker": "tools/check_shot_result_choice",
+      "corpus": "build/g2-shot-result-choice-original.bin",
+      "args": [],
+      "expect": "cases=524288 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-result-choice-2026-11-08.json",
+      "validation": "Private original x86 fragment; see report for bounded domain and controlled RNG scope. No additional complete match roots."
+    },
+    {
+      "id": "loop_g4_live_20261108l_partial2237",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108l-partial2237.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-partial2237.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-partial2237.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-partial2237.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-partial2237.series.bin",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "expect": "live-partial-boundary 00703ECA complete_roots=2.*ordered_rng=2237 mismatches=0.*live_root_returns_matched=2.*live-queue samples 5 5.*live-physical samples 5.*advanced=3 completed_ticks=2 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108l-partial2237-window.json",
+      "validation": "Two actual completed roots, the recorded third entry and 2237 ordered native RNG draws. Explicit incomplete third root, no fabricated return or final arena; not G2 acceptance."
+    },
+    {
+      "id": "shot_outcome_intensity",
+      "checker": "tools/check_shot_outcome_intensity",
+      "corpus": "build/g2-shot-outcome-intensity-original.bin",
+      "args": [],
+      "expect": "cases=24576 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-outcome-intensity-2026-11-08.json",
+      "validation": "Original margin, action tables and x87 adjustment; only match+4786 can change. Controlled input cases, not complete match acceptance."
+    },
+    {
+      "id": "loop_g4_live_20261108l_prefix3",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108l-prefix3.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-prefix3.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-prefix3.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-prefix3.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-prefix3.series.bin",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=2253 mismatches=0.*live_root_returns_matched=3.*live-queue samples 6 6.*live-physical samples 6.*full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108l-prefix3-window.json",
+      "validation": "Three actual completed roots, clock 242..245, 2253 root RNG, six commentary-ring/physical samples. No final full arena or event registry; not G2 acceptance."
+    },
+    {
+      "id": "loop_g4_live_20261108l_partial2255",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108l-partial2255.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-partial2255.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-partial2255.series.bin",
+        "",
+        "build/g4-live-20261108l.display-input.bin",
+        "build/g4-live-20261108l.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108l-partial2255.rng.bin",
+        "build/g4-live-20261108l.dispatch.bin",
+        "build/g4-live-20261108l.series-choice.json",
+        "build/g4-live-20261108l-partial2255.series.bin",
+        "build/g4-live-20261108l.loop-refresh.json",
+        "build/g4-live-20261108l.display-input.bin"
+      ],
+      "expect": "live-display widths 3 12.*live-partial-boundary 006DF460 complete_roots=3.*ordered_rng=2255 mismatches=0.*live_root_returns_matched=3.*live-queue samples 7 7.*live-physical samples 7.*advanced=3 completed_ticks=3 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108l-partial2255-window.json",
+      "validation": "Three recorded complete roots plus fourth entry. Root RNG prefix 2255 and three separately calculated caller draws from CFG/font assets. Seven physical/ring samples; explicit pre-clock restart boundary, no synthetic return."
+    },
+    {
+      "id": "loop_g4_live_20261108i_prefix25",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108i-prefix25.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-prefix25.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-prefix25.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108i.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-prefix25.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-prefix25.series.bin",
+        "build/g4-live-20261108i.loop-refresh.json"
+      ],
+      "expect": "ordered_rng=19988 mismatches=0.*live_root_returns_matched=25.*live-queue samples 50 50.*live-physical samples 50.*full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108i-prefix25-window.json",
+      "validation": "Actual 25 complete roots, clock 939..964; 19988 ordered RNG and 50 ring/physical samples. No final arena or G2 acceptance."
+    },
+    {
+      "id": "loop_g4_live_20261108i_partial20588",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108i-partial20588.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-partial20588.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-partial20588.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108i.loop-refresh.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-partial20588.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-partial20588.series.bin",
+        "build/g4-live-20261108i.loop-refresh.json"
+      ],
+      "expect": "live-partial-boundary 006E9B8A complete_roots=25.*ordered_rng=20588 mismatches=0.*live_root_returns_matched=25.*live-queue samples 51 51.*live-physical samples 51.*advanced=26 completed_ticks=25 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108i-partial20588-window.json",
+      "validation": "25 actual complete roots plus the next recorded entry, 20588 root RNG and 51 ring/physical samples. Explicit required human-context boundary; no synthetic return or caller draws."
+    },
+    {
+      "id": "decision_calendar_lazy",
+      "checker": "tools/check_decision_eligibility",
+      "corpus": "build/decision-calendar-clear-original.bin",
+      "args": [
+        "build/decision-calendar-blocked-original.bin"
+      ],
+      "inputs": [
+        "build/decision-calendar-blocked-original.bin"
+      ],
+      "expect": "cases=32768 comparisons=65536 mismatches=0.*resolved=1881 required=1840 strict_guards=11163 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/decision-calendar-lazy-2026-11-08.json",
+      "validation": "Both native calendar alternatives, explicit unknown context, identical final fixture gate outcomes only. Known-empty, invalid index and parent traversal remain rejected."
+    },
+    {
+      "id": "reception_success_ratio",
+      "checker": "tools/check_reception_success_ratio",
+      "corpus": "build/g2-reception-success-ratio-original.bin",
+      "args": [],
+      "expect": "cases=196608 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/reception-success-ratio-2026-11-08.json",
+      "validation": "Exhaustive byte success/attempt pairs against native x87 division and f32 store at PC24/53/64; controlled kernel cases."
+    },
+    {
+      "id": "loop_g4_live_20261108i_prefix26",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108i-prefix26.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-prefix26.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-prefix26.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108i.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-prefix26.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-prefix26.series.bin",
+        "build/g4-live-20261108i.loop-refresh-v111.json"
+      ],
+      "expect": "ordered_rng=20607 mismatches=0.*live_root_returns_matched=26.*live-queue samples 52 52.*live-physical samples 52.*advanced=26 completed_ticks=26 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108i-prefix26-window.json",
+      "validation": "Actual 26 complete saved roots, clock 939..973; 20607 RNG and 52 ring/physical samples. Unknown context score is retained as both possibilities until all effects agree. No full arena or G2 acceptance."
+    },
+    {
+      "id": "loop_g4_live_20261108i_partial20616",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261108i-partial20616.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-partial20616.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-partial20616.series.bin",
+        "",
+        "",
+        "build/g4-live-20261108i.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261108i-partial20616.rng.bin",
+        "build/g4-live-20261108i.dispatch.bin",
+        "build/g4-live-20261108i.series-choice.json",
+        "build/g4-live-20261108i-partial20616.series.bin",
+        "build/g4-live-20261108i.loop-refresh-v111.json"
+      ],
+      "expect": "live-partial-boundary 006DF460 complete_roots=26.*ordered_rng=20616 mismatches=0.*live_root_returns_matched=26.*live-queue samples 53 53.*live-physical samples 53.*advanced=26 completed_ticks=26 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261108i-partial20616-window.json",
+      "validation": "26 actual complete roots and next real entry, 20616 RNG and 53 samples; boundary before clock on missing restart context. No synthetic terminal return."
+    },
+    {
+      "id": "direction_apply_confluence",
+      "checker": "tools/check_action_direction_apply",
+      "corpus": "build/direction-apply-confluence-0-original.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/direction-apply-confluence-1-original.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/direction-apply-confluence-1-original.bin"
+      ],
+      "expect": "cases=24576 phase=false RNG=49152 mismatches=0.*paired_agree=22437 paired_differ=2139 speculative_observer_entries=0 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/direction-apply-confluence-2026-11-08.json",
+      "validation": "Paired native effects for score and score-1: complete player records, flag, float, counters and ordered RNG. Both agreement and required-context cases; speculative comparisons emit no observer calls."
+    },
+    {
+      "id": "direction_apply_confluence_other",
+      "checker": "tools/check_action_direction_apply",
+      "corpus": "build/direction-apply-confluence-1-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=24576 phase=false RNG=49056 mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/direction-apply-confluence-2026-11-08.json",
+      "validation": "Second native score alternative checked independently for all outputs and ordered RNG."
+    },
+    {
+      "id": "loop_g2_live_20261108a_prefix16",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-prefix16.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix16.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix16.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix16.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix16.series.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin"
+      ],
+      "expect": "ordered_rng=12515 mismatches=0.*live_root_returns_matched=16.*live-queue samples 32 32.*live-physical samples 32.*advanced=16 completed_ticks=16 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108a-prefix16-window.json",
+      "validation": "New Man Utd-Blackburn held live capture with complete dependency graph. Actual 16 complete roots plus next entry for partial; 40-byte p10a and cell/ring samples and ordered RNG. Separate diagnostic checks all 40 complete player records; not G2 acceptance."
+    },
+    {
+      "id": "loop_g2_live_20261108a_partial13099",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-partial13099.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial13099.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial13099.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial13099.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial13099.series.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin"
+      ],
+      "expect": "live-partial-boundary 00706CBA complete_roots=16.*ordered_rng=13099 mismatches=0.*live_root_returns_matched=16.*live-queue samples 33 33.*live-physical samples 33.*advanced=17 completed_ticks=16 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108a-partial13099-window.json",
+      "validation": "New Man Utd-Blackburn held live capture with complete dependency graph. Actual 16 complete roots plus next entry for partial; 40-byte p10a and cell/ring samples and ordered RNG. Separate diagnostic checks all 40 complete player records; not G2 acceptance."
+    },
+    {
+      "id": "shot_keeper_ratio",
+      "checker": "tools/check_shot_keeper_ratio",
+      "corpus": "build/g2-shot-keeper-ratio-original.bin",
+      "args": [],
+      "expect": "cases=197088 ratio_and_flags=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-keeper-ratio-2026-11-08.json",
+      "validation": "Private original x86 fragment; exact bounded scope, PC24/53/64, unchanged record footprint, repeat and mutation checks documented in report. No additional live match roots."
+    },
+    {
+      "id": "shot_target_bonus",
+      "checker": "tools/check_shot_target_bonus",
+      "corpus": "build/g2-shot-target-bonus-original.bin",
+      "args": [],
+      "expect": "cases=196608 target_bonus=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-target-bonus-2026-11-08.json",
+      "validation": "Private original x86 fragment; exact bounded scope, PC24/53/64, unchanged record footprint, repeat and mutation checks documented in report. No additional live match roots."
+    },
+    {
+      "id": "loop_g2_live_20261108a_prefix50",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-prefix50.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix50.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix50.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-prefix50.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-prefix50.series.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin"
+      ],
+      "expect": "ordered_rng=39026 mismatches=0.*live_root_returns_matched=50.*live-queue samples 100 100.*live-physical samples 100.*advanced=50 completed_ticks=50 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108a-prefix50-window.json",
+      "validation": "Actual Man Utd-Blackburn continuous 50-root window, clock 1..56, with computed caller renderer RNG and widths. Initial-only event registry, no invented intermediate end arena. Separate diagnostic compares 101 samples of all 40 full player records. Not G2 acceptance."
+    },
+    {
+      "id": "loop_g2_live_20261108a_partial39031",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108a-partial39031.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial39031.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial39031.series.bin",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108a-partial39031.rng.bin",
+        "build/g2-live-20261108a.dispatch.bin",
+        "build/g2-live-20261108a.series-choice.json",
+        "build/g2-live-20261108a-partial39031.series.bin",
+        "build/g2-live-20261108a.loop-refresh-v111.json",
+        "build/g2-live-20261108a.registry-input.bin",
+        "build/g2-live-20261108a.display-input.bin"
+      ],
+      "expect": "live-partial-boundary 006DF8A0 complete_roots=50.*ordered_rng=39031 mismatches=0.*live_root_returns_matched=50.*live-queue samples 101 101.*live-physical samples 101.*advanced=50 completed_ticks=50 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108a-partial39031-window.json",
+      "validation": "Actual Man Utd-Blackburn continuous 50-root window, clock 1..56, with computed caller renderer RNG and widths. Initial-only event registry, no invented intermediate end arena. Separate diagnostic compares 101 samples of all 40 full player records. Not G2 acceptance."
+    },
+    {
+      "id": "shot_keeper_rating",
+      "checker": "tools/check_shot_keeper_rating",
+      "corpus": "build/g2-shot-keeper-rating-original.bin",
+      "args": [],
+      "expect": "cases=196608 keeper_rating=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-keeper-rating-2026-11-08.json",
+      "validation": "Two original x86 keeper rating blocks with a controlled RNG call; all signed ability words, valid sampled draws, preserved initial variance, PC24/53/64, CW/TOP, repeat and mutation proof. Not live coverage."
+    },
+    {
+      "id": "loop_refresh_prefix76_20261107",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/gates-live-20261107-refresh-prefix76.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix76.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix76.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-prefix76.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-prefix76.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh-v111.json"
+      ],
+      "expect": "ordered_rng=60339 mismatches=0.*live_root_returns_matched=76.*live-queue samples 152 152.*live-physical samples 152.*advanced=76 completed_ticks=76 full_arena=false",
+      "report": "research/experiments/gates-live-20261107-refresh-prefix76-window.json",
+      "profile": "core",
+      "validation": "Actual historical continuous capture: 76 complete roots, clock 0..114, ordered RNG, sampled player/cell fields and commentary ring. The old root-55 RNG difference is absent after original keeper arithmetic correction. No full player records or final arena were captured; not G2 acceptance."
+    },
+    {
+      "id": "loop_refresh_partial61076_20261107",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/gates-live-20261107-refresh-partial61076.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-partial61076.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-partial61076.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/gates-live-20261107-refresh-partial61076.rng.bin",
+        "build/gates-live-20261107-refresh.dispatch.bin",
+        "build/gates-live-20261107-refresh.series-choice.json",
+        "build/gates-live-20261107-refresh-partial61076.series.bin",
+        "build/gates-live-20261107-refresh.registry.bin",
+        "build/gates-live-20261107-refresh.display-input.bin",
+        "build/gates-live-20261107-refresh.loop-refresh-v111.json"
+      ],
+      "expect": "live-partial-boundary 006FAF59 complete_roots=76.*ordered_rng=61076 mismatches=0.*live_root_returns_matched=76.*live-queue samples 153 153.*live-physical samples 153.*advanced=77 completed_ticks=76 full_arena=false",
+      "report": "research/experiments/gates-live-20261107-refresh-partial61076-window.json",
+      "profile": "core",
+      "validation": "Actual historical continuous capture: 76 complete roots, clock 0..114, ordered RNG, sampled player/cell fields and commentary ring. The old root-55 RNG difference is absent after original keeper arithmetic correction. No full player records or final arena were captured; not G2 acceptance."
+    },
+    {
+      "id": "loop_g2_live_20261108b_prefix10",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108b-prefix10.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108b-prefix10.rng.bin",
+        "build/g2-live-20261108b.dispatch.bin",
+        "build/g2-live-20261108b.series-choice.json",
+        "build/g2-live-20261108b-prefix10.series.bin",
+        "build/g2-live-20261108b.registry-input.bin",
+        "",
+        "build/g2-live-20261108b.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108b-prefix10.rng.bin",
+        "build/g2-live-20261108b.dispatch.bin",
+        "build/g2-live-20261108b.series-choice.json",
+        "build/g2-live-20261108b-prefix10.series.bin",
+        "build/g2-live-20261108b.loop-refresh-v111.json",
+        "build/g2-live-20261108b.registry-input.bin"
+      ],
+      "expect": "ordered_rng=7612 mismatches=0.*live_root_returns_matched=10.*live-queue samples 20 20.*live-physical samples 20.*advanced=10 completed_ticks=10 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108b-prefix10-window.json",
+      "validation": "Actual second-half Man Utd-Blackburn capture with 60 complete native roots and held snapshots; port window has 10 complete roots, clock 499..517, and an optional pre-clock restart prefix. No renderer calls occurred. Full player diagnostic checks 21 samples; final arena of 60 roots remains unverified. Not G2 closure."
+    },
+    {
+      "id": "loop_g2_live_20261108b_partial7617",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108b-partial7617.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108b-partial7617.rng.bin",
+        "build/g2-live-20261108b.dispatch.bin",
+        "build/g2-live-20261108b.series-choice.json",
+        "build/g2-live-20261108b-partial7617.series.bin",
+        "build/g2-live-20261108b.registry-input.bin",
+        "",
+        "build/g2-live-20261108b.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108b-partial7617.rng.bin",
+        "build/g2-live-20261108b.dispatch.bin",
+        "build/g2-live-20261108b.series-choice.json",
+        "build/g2-live-20261108b-partial7617.series.bin",
+        "build/g2-live-20261108b.loop-refresh-v111.json",
+        "build/g2-live-20261108b.registry-input.bin"
+      ],
+      "expect": "live-partial-boundary 006DF8A0 complete_roots=10.*ordered_rng=7617 mismatches=0.*live_root_returns_matched=10.*live-queue samples 21 21.*live-physical samples 21.*advanced=10 completed_ticks=10 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108b-partial7617-window.json",
+      "validation": "Actual second-half Man Utd-Blackburn capture with 60 complete native roots and held snapshots; port window has 10 complete roots, clock 499..517, and an optional pre-clock restart prefix. No renderer calls occurred. Full player diagnostic checks 21 samples; final arena of 60 roots remains unverified. Not G2 closure."
+    },
+    {
+      "id": "restart_manager",
+      "checker": "tools/check_restart_manager",
+      "corpus": "build/g2-restart-manager-original.bin",
+      "args": [],
+      "expect": "cases=81920 restart_manager=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/restart-manager-2026-11-08.json",
+      "validation": "Original x86 blocks in a private PE process; exact output bits, CW/TOP, repeat and single-bit mutation. No added live coverage."
+    },
+    {
+      "id": "restart_delay_energy",
+      "checker": "tools/check_restart_delay_energy",
+      "corpus": "build/g2-restart-delay-energy-original.bin",
+      "args": [],
+      "expect": "cases=491520 restart_delay_energy=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/restart-delay-energy-2026-11-08.json",
+      "validation": "Original x86 blocks in a private PE process; exact output bits, CW/TOP, repeat and single-bit mutation. No added live coverage."
+    },
+    {
+      "id": "loop_g2_live_20261108d_prefix35",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108d-prefix35.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108d-prefix35.rng.bin",
+        "build/g2-live-20261108d.dispatch.bin",
+        "build/g2-live-20261108d.series-choice.json",
+        "build/g2-live-20261108d-prefix35.series.bin",
+        "build/g2-live-20261108d.registry-input.bin",
+        "build/g2-live-20261108d.display-input.bin",
+        "build/g2-live-20261108d.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108d-prefix35.rng.bin",
+        "build/g2-live-20261108d.dispatch.bin",
+        "build/g2-live-20261108d.series-choice.json",
+        "build/g2-live-20261108d-prefix35.series.bin",
+        "build/g2-live-20261108d.registry-input.bin",
+        "build/g2-live-20261108d.display-input.bin",
+        "build/g2-live-20261108d.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=27030 mismatches=0.*live_root_returns_matched=35.*live-queue samples 70 70.*live-physical samples 70.*advanced=35 completed_ticks=35 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108d-prefix35-window.json",
+      "validation": "Actual Everton-Man Utd second-half trace: 35 complete roots and native ordered RNG, queue/physical samples; separate 71-sample full-player and mutation diagnostics. Current boundary needs uncaptured staff-name strings. No final arena or G2 acceptance."
+    },
+    {
+      "id": "loop_g2_live_20261108d_partial27039",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108d-partial27039.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108d-partial27039.rng.bin",
+        "build/g2-live-20261108d.dispatch.bin",
+        "build/g2-live-20261108d.series-choice.json",
+        "build/g2-live-20261108d-partial27039.series.bin",
+        "build/g2-live-20261108d.registry-input.bin",
+        "build/g2-live-20261108d.display-input.bin",
+        "build/g2-live-20261108d.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108d-partial27039.rng.bin",
+        "build/g2-live-20261108d.dispatch.bin",
+        "build/g2-live-20261108d.series-choice.json",
+        "build/g2-live-20261108d-partial27039.series.bin",
+        "build/g2-live-20261108d.registry-input.bin",
+        "build/g2-live-20261108d.display-input.bin",
+        "build/g2-live-20261108d.loop-refresh-v113.json"
+      ],
+      "expect": "live-partial-boundary 0084B8B0 complete_roots=35.*ordered_rng=27039 mismatches=0.*live_root_returns_matched=35.*live-queue samples 71 71.*live-physical samples 71.*advanced=35 completed_ticks=35 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108d-partial27039-window.json",
+      "validation": "Actual Everton-Man Utd second-half trace: 35 complete roots and native ordered RNG, queue/physical samples; separate 71-sample full-player and mutation diagnostics. Current boundary needs uncaptured staff-name strings. No final arena or G2 acceptance."
+    },
+    {
+      "id": "action_target_final_null",
+      "checker": "tools/check_action_target_final",
+      "corpus": "build/action-target-final-null-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=24576 .*mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/action-target-final-null-result.json"
+    },
+    {
+      "id": "shot_intercept_margin",
+      "checker": "tools/check_shot_intercept_margin",
+      "corpus": "build/g2-shot-intercept-margin-original.bin",
+      "args": [],
+      "expect": "cases=196608 shot_intercept_margin=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/shot-intercept-margin-2026-11-08.json"
+    },
+    {
+      "id": "loop_g2_live_20261108f_complete60",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-live-20261108f.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-live-20261108f.rng.bin",
+        "build/g2-live-20261108f.dispatch.bin",
+        "build/g2-live-20261108f.series-choice.json",
+        "build/g2-live-20261108f.series.bin",
+        "build/g2-live-20261108f.registry.bin",
+        "build/g2-live-20261108f.display-input.bin",
+        "build/g2-live-20261108f.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-live-20261108f.rng.bin",
+        "build/g2-live-20261108f.dispatch.bin",
+        "build/g2-live-20261108f.series-choice.json",
+        "build/g2-live-20261108f.series.bin",
+        "build/g2-live-20261108f.registry.bin",
+        "build/g2-live-20261108f.display-input.bin",
+        "build/g2-live-20261108f.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=46132 mismatches=0.*live_root_returns_matched=60.*live-queue samples 120 120.*live-physical samples 120.*advanced=60 completed_ticks=60 full_arena=true",
+      "profile": "core",
+      "report": "research/experiments/g2-live-20261108f-gate-check.json",
+      "validation": "Actual Sparta-Man Utd window, 60 ordinary roots, clock278 to353, complete terminal arena, ordered native and caller RNG; initial registry restored, terminal registry compared. Period transition effects require separate validation."
+    },
+    {
+      "id": "loop_g2_full_20261109b_prefix118",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-prefix118.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix118.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix118.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix118.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix118.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=92582 mismatches=0.*live_root_returns_matched=118.*live-queue samples 236 236.*live-physical samples 236.*advanced=118 completed_ticks=118 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-prefix118-window.json",
+      "validation": "Actual HSV-Man Utd from kickoff: 118 ordinary roots clock0 to149. Initial registry only. Separate diagnostic compares all40 full player records; no terminal arena is available for this derived prefix. Not G2 full match acceptance."
+    },
+    {
+      "id": "loop_g2_full_20261109b_partial93372",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-partial93372.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial93372.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial93372.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial93372.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial93372.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "expect": "live-partial-boundary 00706A32 complete_roots=118.*ordered_rng=93372 mismatches=0.*live_root_returns_matched=118.*live-queue samples 237 237.*live-physical samples 237.*advanced=119 completed_ticks=118 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-partial93372-window.json",
+      "validation": "Actual HSV-Man Utd from kickoff: 118 ordinary roots clock0 to149. Initial registry only. Separate diagnostic compares all40 full player records; no terminal arena is available for this derived prefix. Not G2 full match acceptance. Historical pre-notice endpoint retained as an explicit checkpoint only in the final partial root; the production full match uses no checkpoint."
+    },
+    {
+      "id": "loop_g2_full_20261109b_prefix256",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-prefix256.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix256.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix256.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix256.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix256.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=201517 mismatches=0.*live_root_returns_matched=256.*live-queue samples 512 512.*live-physical samples 512.*advanced=256 completed_ticks=256 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-prefix256-window.json",
+      "validation": "Actual HSV-Man Utd from kickoff:256 ordinary roots clock0 to308, plus one partial root where requested. Initial registry only, no invented terminal arena. Independent full-player diagnostic checks all40 records. Not G2 closure."
+    },
+    {
+      "id": "loop_g2_full_20261109b_partial202114",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-partial202114.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial202114.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial202114.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial202114.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial202114.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v113.json"
+      ],
+      "expect": "live-partial-boundary 00704772 complete_roots=256.*ordered_rng=202114 mismatches=0.*live_root_returns_matched=256.*live-queue samples 513 513.*live-physical samples 513.*advanced=257 completed_ticks=256 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-partial202114-window.json",
+      "validation": "Actual HSV-Man Utd from kickoff:256 ordinary roots clock0 to308, plus one partial root where requested. Initial registry only, no invented terminal arena. Independent full-player diagnostic checks all40 records. Not G2 closure."
+    },
+    {
+      "id": "coach_candidate_compare",
+      "checker": "tools/check_coach_candidate_compare",
+      "corpus": "build/g2-coach-candidate-compare-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=196608 coach_candidate_compare=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-candidate-compare-2026-11-09.json",
+      "validation": "Private original code oracle; exact comparator or CRT permutations. Assignment uses controlled test matrices only, candidate_count>=position_count, no reserves; does not supply player ratings or close G2."
+    },
+    {
+      "id": "coach_candidate_sort",
+      "checker": "tools/check_coach_candidate_compare",
+      "corpus": "build/g2-coach-candidate-sort-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=12288 coach_candidate_sort=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-candidate-compare-2026-11-09.json",
+      "validation": "Private original code oracle; exact comparator or CRT permutations. Assignment uses controlled test matrices only, candidate_count>=position_count, no reserves; does not supply player ratings or close G2."
+    },
+    {
+      "id": "coach_assignment",
+      "checker": "tools/check_coach_assignment",
+      "corpus": "build/g2-coach-assignment-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=8192 coach_assignment=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-assignment-2026-11-09.json",
+      "validation": "Private original code oracle; exact comparator or CRT permutations. Assignment uses controlled test matrices only, candidate_count>=position_count, no reserves; does not supply player ratings or close G2."
+    },
+    {
+      "id": "loop_g2_full_20261109b_prefix257",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-prefix257.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix257.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix257.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v114.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-prefix257.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-prefix257.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v114.json"
+      ],
+      "expect": "ordered_rng=202121 mismatches=0.*live_root_returns_matched=257.*live-queue samples 514 514.*live-physical samples 514.*advanced=257 completed_ticks=257 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-prefix257-window.json",
+      "validation": "Same recorded HSV-Man Utd kickoff; capability114 opts into typed team pointers and prepared coach inputs. 257 ordinary roots clock0 to318; no invented terminal arena or assignment outputs. Partial next root stops before006E2000, before advancing the unit. Not G2 closure."
+    },
+    {
+      "id": "loop_g2_full_20261109b_partial202126",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109b-partial202126.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial202126.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial202126.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v114.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109b-partial202126.rng.bin",
+        "build/g2-full-live-20261109b.dispatch.bin",
+        "build/g2-full-live-20261109b.series-choice.json",
+        "build/g2-full-live-20261109b-partial202126.series.bin",
+        "build/g2-full-live-20261109b.registry-input.bin",
+        "build/g2-full-live-20261109b.display-input.bin",
+        "build/g2-full-live-20261109b.loop-refresh-v114.json"
+      ],
+      "expect": "live-partial-boundary 006E1415 complete_roots=257.*ordered_rng=202126 mismatches=0.*live_root_returns_matched=257.*live-queue samples 515 515.*live-physical samples 515.*advanced=257 completed_ticks=257 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109b-partial202126-window.json",
+      "validation": "Same recorded HSV-Man Utd kickoff; capability114 opts into typed team pointers and prepared coach inputs. 257 ordinary roots clock0 to318; no invented terminal arena or assignment outputs. Partial next root stops before006E2000, before advancing the unit. Not G2 closure."
+    },
+    {
+      "id": "coach_role_fit",
+      "checker": "tools/check_coach_role_fit",
+      "corpus": "build/g2-coach-role-fit-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_role_fit=true mismatches=0",
+      "report": "research/experiments/coach-role-fit-2026-11-09.json",
+      "profile": "core",
+      "validation": "Original006E3076..006E3623 position component, PC24/53/64, synthetic raw fields; no full coach or extra G2 roots."
+    },
+    {
+      "id": "player_history",
+      "checker": "tools/check_player_history",
+      "corpus": "build/g2-player-history-original.bin",
+      "args": [],
+      "expect": "cases=196608 player_history=true exact80=true mismatches=0",
+      "report": "research/experiments/player-history-2026-11-09.json",
+      "profile": "core",
+      "validation": "Original007C1E30/007C3920/007C2150 regular kinds1..6 and fields except19, PC24/53/64, exact80-bit results; no live coach continuation."
+    },
+    {
+      "id": "player_history_paused_raw",
+      "checker": "tools/check_player_history",
+      "corpus": "build/g2-coach-history-paused-native.bin",
+      "args": [],
+      "expect": "cases=1674 player_history=true exact80=true mismatches=0",
+      "report": "research/experiments/coach-history-paused-original-2026-11-09.json",
+      "profile": "core",
+      "validation": "Separate stable paused snapshot at FT clock1022. Actual raw history records tested by original helpers in an isolated PE image. Synthetic invocations, no observed live getter calls and no new match trace. Not used to fill missing history in the kickoff B recording. Does not close G2."
+    },
+    {
+      "id": "coach_history_score",
+      "checker": "tools/check_coach_history_score",
+      "corpus": "build/g2-coach-history-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_history_score=true mismatches=0",
+      "report": "research/experiments/coach-history-score-2026-11-09.json",
+      "profile": "core",
+      "validation": "Isolated original scoring fragment, actual callees and PC24/53/64; bounded raw context, not complete006E2F20 or extra G2 roots. See report for supported scope."
+    },
+    {
+      "id": "coach_ability_score",
+      "checker": "tools/check_coach_ability_score",
+      "corpus": "build/g2-coach-ability-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_ability_score=true mismatches=0",
+      "report": "research/experiments/coach-ability-score-2026-11-09.json",
+      "profile": "core",
+      "validation": "Isolated original scoring fragment, actual callees and PC24/53/64; bounded raw context, not complete006E2F20 or extra G2 roots. See report for supported scope."
+    },
+    {
+      "id": "coach_tactical_score",
+      "checker": "tools/check_coach_tactical_score",
+      "corpus": "build/g2-coach-tactical-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_tactical_score=true mismatches=0",
+      "report": "research/experiments/coach-tactical-score-2026-11-09.json",
+      "profile": "core",
+      "validation": "Isolated original scoring fragment, actual callees and PC24/53/64; bounded raw context, not complete006E2F20 or extra G2 roots. See report for supported scope."
+    },
+    {
+      "id": "coach_condition_score",
+      "checker": "tools/check_coach_condition_score",
+      "corpus": "build/g2-coach-condition-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_condition_score=true mismatches=0",
+      "report": "research/experiments/coach-condition-score-2026-11-09.json",
+      "profile": "core",
+      "validation": "Isolated original scoring fragment, actual callees and PC24/53/64; bounded raw context, not complete006E2F20 or extra G2 roots. See report for supported scope."
+    },
+    {
+      "id": "coach_final_score",
+      "checker": "tools/check_coach_final_score",
+      "corpus": "build/g2-coach-final-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_final_score=true mismatches=0",
+      "report": "research/experiments/coach-final-score-2026-11-09.json",
+      "profile": "core",
+      "validation": "Actual006E6092..006E615F, binary64 spill and real CRT FISTP QWORD low32 conversion; component input score/position, not full006E2F20 or extra completed G2 roots."
+    },
+    {
+      "id": "recovery_condition",
+      "checker": "tools/check_recovery_condition",
+      "corpus": "build/g2-recovery-condition-original.bin",
+      "args": [],
+      "expect": "cases=196608 recovery_condition=true mismatches=0",
+      "report": "research/experiments/recovery-condition-2026-11-09.json",
+      "profile": "core",
+      "validation": "Actual0062C590/0062C400/0062C680/0054CC30, full return and recovery/date effects in the bounded refresh domain; cold club/injury unsupported. Not full006E2F20 or extra G2 roots."
+    },
+    {
+      "id": "loop_g2_full_20261109d_prefix116",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109d-prefix116.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-prefix116.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-prefix116.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v114.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-prefix116.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-prefix116.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v114.json"
+      ],
+      "expect": "ordered_rng=91345 mismatches=0.*live_root_returns_matched=116.*live-queue samples 232 232.*live-physical samples 232.*advanced=116 completed_ticks=116 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109d-prefix116-window.json",
+      "validation": "New full native D with kickoff history. Actual ordinary roots0..115 and optional root116 entry/RNG prefix; adapter passes match+8EBB and preserves the zero-bound call at0070EEA9. No fabricated terminal arena or extra completed root. Stops006E1415; G2 remains open."
+    },
+    {
+      "id": "loop_g2_full_20261109d_partial91353",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109d-partial91353.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-partial91353.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-partial91353.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v114.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-partial91353.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-partial91353.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v114.json"
+      ],
+      "expect": "live-partial-boundary 006E1415 complete_roots=116.*ordered_rng=91353 mismatches=0.*live_root_returns_matched=116.*live-queue samples 233 233.*live-physical samples 233.*advanced=116 completed_ticks=116 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109d-partial91353-window.json",
+      "validation": "New full native D with kickoff history. Actual ordinary roots0..115 and optional root116 entry/RNG prefix; adapter passes match+8EBB and preserves the zero-bound call at0070EEA9. No fabricated terminal arena or extra completed root. Stops006E1415; G2 remains open."
+    },
+    {
+      "id": "coach_domestic_score",
+      "checker": "tools/check_coach_domestic_score",
+      "corpus": "build/g2-coach-domestic-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=49152 coach_domestic_score=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-domestic-score-2026-11-10.json",
+      "validation": "Whole bounded original006E2F20 with real callees; PC24/53/64, warm recovery, direct/absent first link; no original helper answers in production."
+    },
+    {
+      "id": "coach_domestic_assignment",
+      "checker": "tools/check_coach_domestic_assignment",
+      "corpus": "build/g2-d-coach-matrix-v4-args.bin",
+      "args": [
+        "build/g2-d-coach-matrix-v4-port.bin",
+        "build/g2-d-coach-matrix-v4-effects.bin",
+        "build/g2-d-coach-assignment-validated-trace.bin",
+        "build/g2-d-coach-matrix-v4-arena.bin"
+      ],
+      "inputs": [
+        "build/g2-d-coach-matrix-v4-port.bin",
+        "build/g2-d-coach-matrix-v4-effects.bin",
+        "build/g2-d-coach-assignment-validated-trace.bin",
+        "build/g2-d-coach-matrix-v4-arena.bin"
+      ],
+      "expect": "candidates=18 positions=9 original_rating_calls=387 selected=true order=true recovery_date=true link_cache=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-domestic-assignment-2026-11-10.json",
+      "validation": "Own matrix checked independently against actual006E2F20; actual original006E2000 trace and production callback projection. No original rating matrix fed to production."
+    },
+    {
+      "id": "loop_g2_full_20261109d_coach115_prefix172",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109d-coach115-prefix172.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "expect": "ordered_rng=135079 mismatches=0.*live_root_returns_matched=172.*live-queue samples 344 344.*live-physical samples 344.*advanced=172 completed_ticks=172 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109d-coach115-prefix172-window.json",
+      "validation": "Same held D with input-only115 context, whole score/assignment, unchanged roster continuation, team/player refresh and scalar <d> marker. Ordinary roots0..171; no invented exit arena. G2 remains open at later006E1318 league dependency."
+    },
+    {
+      "id": "coach_league_eligibility",
+      "checker": "tools/check_coach_league_eligibility",
+      "corpus": "build/g2-coach-league-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=32768 coach_league_eligibility=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/coach-league-eligibility-2026-11-10.json",
+      "validation": "Actual0048F150 with original007E6F20/005C6710, NULL reached standings, signed child slots and member types1/2. Component only; no live integration/G2 closure."
+    },
+    {
+      "id": "loop_g2_full_20261109d_coach115_partial135085",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261109d-coach115-partial135085.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-partial135085.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-partial135085.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-partial135085.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-partial135085.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "expect": "live-partial-boundary 006E1318 complete_roots=172.*ordered_rng=135085 mismatches=0.*live_root_returns_matched=172.*live-queue samples 345 345.*live-physical samples 345.*advanced=172 completed_ticks=172 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261109d-coach115-partial135085-window.json",
+      "validation": "Actual held D input-only115,172 full roots and the next recorded entry/RNG prefix. Native league-policy dependency is reached before clock/energy/condition preparation; no invented terminal arena or G2 acceptance."
+    },
+    {
+      "id": "loop_g2_full_20261110f_coach116_prefix196",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261110f-coach116-prefix196.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261110f-coach116-prefix196.rng.bin",
+        "build/g2-full-live-20261110f.dispatch.bin",
+        "build/g2-full-live-20261110f.series-choice.json",
+        "build/g2-full-live-20261110f-coach116-prefix196.series.bin",
+        "build/g2-full-live-20261110f.registry-input.bin",
+        "build/g2-full-live-20261110f.display-input.bin",
+        "build/g2-full-live-20261110f.loop-refresh-v116.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "expect": "ordered_rng=154104 mismatches=0.*live_root_returns_matched=196.*live-queue samples 392 392.*live-physical samples 392.*advanced=196 completed_ticks=196 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261110f-coach116-prefix196-window.json",
+      "validation": "Same held D with input-only115 context, whole score/assignment, unchanged roster continuation, team/player refresh and scalar <d> marker. Ordinary roots0..171; no invented exit arena. G2 remains open at later006E1318 league dependency."
+    },
+    {
+      "id": "loop_g2_full_20261110f_coach116_partial154732",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-full-live-20261110f-coach116-partial154732.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261110f-coach116-partial154732.rng.bin",
+        "build/g2-full-live-20261110f.dispatch.bin",
+        "build/g2-full-live-20261110f.series-choice.json",
+        "build/g2-full-live-20261110f-coach116-partial154732.series.bin",
+        "build/g2-full-live-20261110f.registry-input.bin",
+        "build/g2-full-live-20261110f.display-input.bin",
+        "build/g2-full-live-20261110f.loop-refresh-v116.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-full-live-20261109d-coach115-prefix172.rng.bin",
+        "build/g2-full-live-20261109d.dispatch.bin",
+        "build/g2-full-live-20261109d.series-choice.json",
+        "build/g2-full-live-20261109d-coach115-prefix172.series.bin",
+        "build/g2-full-live-20261109d.registry-input.bin",
+        "build/g2-full-live-20261109d.display-input.bin",
+        "build/g2-full-live-20261109d.loop-refresh-v115.json"
+      ],
+      "expect": "ordered_rng=154732 mismatches=0.*live_root_returns_matched=196.*live-queue samples 393 393.*live-physical samples 393.*advanced=197 completed_ticks=196 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g2-full-live-20261110f-coach116-partial154732-window.json",
+      "validation": "Same held D with input-only115 context, whole score/assignment, unchanged roster continuation, team/player refresh and scalar <d> marker. Ordinary roots0..171; no invented exit arena. G2 remains open at later006E1318 league dependency."
     }
   ]
 }

@@ -29,7 +29,7 @@ loop_receive_direction :: proc(s:^Match_State,table:[]i32,p:int,after_shot:bool=
  if pending:=read_u32(a,0x4761);pending!=0{record,ok:=loop_record(a,pending,STRIDE);if !ok{return {subject=p}};i.phase_player_side=i8(record[0x27])}
  if carrier:=read_u32(a,0xF582);carrier!=0{record,ok:=loop_record(a,carrier,STRIDE);if !ok{return {subject=p}};i.carrier_present=true;i.carrier_side=i8(record[0x27])}
  if pointer:=read_u32(a,0xF5B6);pointer!=0{official,ok:=loop_record(a,pointer,0x29);if !ok{return {subject=p}};i.referee_present=true;i.referee24=i8(official[0x24]);i.referee28=i8(official[0x28])}
- if s.loop_checkpoint==0x006E9B8A||read_u32(a,0xFF100)==0x31524944{return loop_receive_direction_power(s,table,p,i,after_shot)}
+ if s.loop_checkpoint==0x006E9B8A||read_u32(a,0xFF100)==0x31524944||read_u32(a,0xFF324)>=110{return loop_receive_direction_power(s,table,p,i,after_shot)}
  result,ok:=g.action_direction_prefix(i,table);if !ok{return {subject=p}}
  copy(a[0x475A:0x476A],result.phase[:]);put_u16(a,0xF5BA,u16(result.balance));s.model.random=result.random
  if result.boundary!=0{return {ok=true,subject=p,boundary=result.boundary}}
@@ -109,7 +109,18 @@ loop_receive_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   case 34,44: code=0x2150
   case 42,43: code=0x1F64
   case 45: code=0x1F62
-  case: return {ok=true,subject=p,boundary=0x006F8DD1}
+  case 19,33:
+   if read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x006F8DD1}}
+   code=0x1F62
+  case 41:
+   if read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x006F8DD1}}
+   code=0x1F61
+  case:
+   if read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x006F8DD1}}
+   if v[2]==1{return {ok=true,subject=p,boundary=0x006F8DEF}}
+   // The remaining entries of 006F9ED0, including out-of-range signed
+   // commands, jump directly to the common suffix without a message.
+   return loop_receive_finish(s,table,p)
   }
  }
  s.loop_action_message={code,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),u32(a[p+0x2E]),u32(a[p+0x27]),0,1}

@@ -592,44 +592,61 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 4 at 007103E0: invalid off-ball input."
+    "The port stops in root 26 at 006DF460: restart tactical preparation is not integrated."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-action entry 0 536899496 536899496 11 536901280 3 10 3 8\nlive-action return 0 536899496 0 1 3 8\nlive-action entry 1 536901280 536901280 11 536900834 3 8 4 8\nlive-action return 1 536901280 0 1 4 8\nlive-action entry 2 536900834 536900834 60 536901726 4 8 2 5\nlive-action entry 2 536901726 536901726 92 0 2 5 1 2\nlive-queue samples 9 9\n",
-  "odin_stderr": "early stop in continuous run 4 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 21, subject = 19664, clock_before = 943, clock_after = 944, reason = \"invalid off-ball input\"} observed 3993 arrival [4294966457, 1085024502, 50, 21, 64976, 4, 21, 395] dispatch rank 31235 phase 0 action args [2, 5, 92, 1, 0, 1, 2]\nRNG shared prefix 3993 port count 3993 original count 24194\nlive_root_returns_matched=4\nloop-prefix case=0 continuous invocation budget\n",
-  "odin_early_stop": {
-    "root": 4,
-    "ok": false,
-    "boundary": "007103E0",
-    "reason": "invalid off-ball input"
+  "odin_stdout": "live-action entry 0 536899496 536899496 11 536901280 3 10 3 8\nlive-action return 0 536899496 0 1 3 8\nlive-action entry 1 536901280 536901280 11 536900834 3 8 4 8\nlive-action return 1 536901280 0 1 4 8\nlive-action entry 2 536900834 536900834 60 536901726 4 8 2 5\nlive-action entry 2 536901726 536901726 92 0 2 5 1 2\nlive-action entry 4 536890576 536890576 11 536890130 1 2 1 2\nlive-action return 4 536890576 0 1 1 2\nlive-action entry 5 536890130 536890130 60 536895928 1 2 2 5\nlive-action entry 7 536895928 536895928 11 536890130 2 5 2 3\nlive-action return 7 536895928 0 1 2 3\nlive-action entry 7 536890130 536890130 60 536895036 2 3 2 6\nlive-action entry 7 536895036 536895036 92 0 2 6 5 7\nlive-action entry 11 536900834 536900834 60 536904848 6 8 6 5\nlive-action entry 12 536904848 536904848 11 536900388 6 5 6 6\nlive-action return 12 536904848 0 1 6 6\nlive-action entry 12 536900388 536900388 60 536904402 6 6 3 5\nlive-action entry 14 536904402 536904402 31 536901280 2 5 3 3\nlive-action entry 14 536901280 536901280 11 536904848 3 3 5 3\nlive-action return 14 536901280 0 1 5 4\nlive-action entry 16 536904848 536904848 11 536900834 5 4 6 3\nlive-action return 16 536904848 0 1 6 3\nlive-action entry 17 536900834 536900834 11 536900388 6 3 5 3\nlive-action return 17 536900834 0 1 5 3\nlive-action entry 18 536900388 536900388 31 536900834 5 3 7 2\nlive-action entry 20 536900834 536900834 60 536900388 8 2 4 2\nlive-action entry 21 536895928 536895928 11 536893698 4 1 4 3\nlive-action return 21 536895928 0 1 4 3\nlive-queue samples 53 53\nlive-physical samples 53\n",
+  "odin_stderr": "early stop in continuous run 26 Match_Loop_Result{ok = true, boundary = 7205984, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 973, clock_after = 973, reason = \"restart tactical preparation is not integrated\"} observed 20616 arrival [314, 1090519040, 30, 13, 500, 0, 13, 325] dispatch rank -16892 phase 0 action args [4, 1, 11, 0, 536893698, 4, 3]\nRNG shared prefix 20616 port count 20616 original count 24194\nlive_root_returns_matched=26\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 53,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
   },
-  "odin_matched_rng": 3993,
+  "odin_early_stop": {
+    "root": 26,
+    "ok": true,
+    "boundary": "006DF460",
+    "reason": "restart tactical preparation is not integrated"
+  },
+  "odin_matched_rng": 20616,
   "odin_action_comparison": {
-    "port_events": 6,
+    "port_events": 28,
     "live_events": 35,
-    "matched_prefix_events": 6,
-    "command11_matched_through_next_action": 2,
-    "command11_last_next_root": 2,
+    "matched_prefix_events": 28,
+    "command11_matched_through_next_action": 8,
+    "command11_last_next_root": 18,
     "first_port": null,
     "first_live": [
       "entry",
       [
+        26,
+        536893252,
+        536893252,
+        55,
+        536891914,
         4,
-        536890576,
-        536890576,
-        11,
-        536890130,
-        1,
-        2,
-        1,
-        2
+        7,
+        5,
+        8
       ]
     ]
   },
   "odin_root_queue_comparison": {
-    "compared": 9,
-    "matched": 9
+    "compared": 53,
+    "matched": 53
+  },
+  "g3_evidence": {
+    "complete_roots": 26,
+    "clock": [
+      939,
+      973
+    ],
+    "ordered_rng": 20616,
+    "first_boundary": "006DF460",
+    "boundary_root": 26,
+    "next_native_rng_site": "006C59CA"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

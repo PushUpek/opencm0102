@@ -58,6 +58,7 @@ def prepare_live_choice(prefix, before):
                                 for offset in range(0, len(table), MANAGER_ROW_SIZE)]
     if 'late_calendar_blocks' in before:
         choice['calendar_blocks'] = [[int(lo), int(hi)] for lo, hi in before['late_calendar_blocks']]
+    choice['calendar_unknown'] = 'calendar_blocks' not in choice
     prefix.with_suffix('.series-choice.json').write_text(json.dumps(choice,separators=(',',':'))+'\n')
 
 
@@ -75,7 +76,7 @@ def pack_event_registry(rows):
     packed = bytearray(struct.pack('<III', bool(owner), 0xffffffff, 0))
     if owner:
         count, node, tail, cursor = read('event-list', owner, '<HIII')
-        assert count <= 256
+        assert count <= 4096
         previous = 0
         seen = set()
         payloads = set()
@@ -138,6 +139,7 @@ def main():
     parser.add_argument('label')
     parser.add_argument('--live-series', action='store_true')
     parser.add_argument('--prefix-only', action='store_true')
+    parser.add_argument('--coach-context', action='store_true', help='Opt-in typed team pointers and capability114 for coach selection')
     args = parser.parse_args()
     assert not args.prefix_only or args.live_series
     prefix = ROOT/'build'/args.label
@@ -169,12 +171,20 @@ def main():
         readonly = {r['label'] for r in before.get('readonly_records', [])}
         has_restart = {'restart-seed','restart-staff-limit'} <= captured
         has_calendar = {'restart-calendar-root','restart-calendar-header'} <= captured
-        identity.update(score_zero_mode=110, restart_throwin=has_restart, restart_case2_return=has_restart,
+        domestic = {'restart-domestic-competition','restart-domestic-stats','restart-domestic-league'} <= captured
+        identity.update(score_zero_mode=111, restart_throwin=has_restart, restart_case2_return=has_restart,
                         restart_rating_graph=has_restart, restart_rating_aggregate=has_restart, restart_rating_relations=has_restart,
                         restart_calendar_entry=has_calendar, restart_calendar_rows=has_calendar, checkpoint_selection_phase4=True,
                         raw_dispatch_hex=struct.pack('<II',0x31474C44,0).hex(), dispatch_pointer_fields=[])
         if 'restart-world-root' in readonly:
             identity['restart_club_context'] = True
+        if domestic:
+            identity.update(score_zero_mode=113,restart_domestic_context=True)
+        if {'restart-name-session-root','restart-name-current-human','restart-name-staff-count'} <= captured:
+            identity.update(score_zero_mode=113,restart_end_rank_context=True)
+        if args.coach_context:
+            assert identity['score_zero_mode']==113 and 'refresh_context' in before and has_restart and has_calendar
+            identity.update(score_zero_mode=114, coach_context=True)
         if 'restart-story-id-0x9d0230' in readonly:
             identity['restart_story_context'] = True
         if 'event_registry' in before:
@@ -231,7 +241,13 @@ def main():
     if restart_rows:
         fields += [0x9032+side*0xD0+off for side in range(2) for off in [0x12,0x1B,0x2F,0x33]]
 
+    if identity.get('restart_domestic_context') or identity.get('restart_end_rank_context'):
+        fields += [0x9032+side*0xD0+0x37 for side in range(2)]
+        fields += [0x4796+index*446+0xF9 for index in range(40)]
+
     if identity.get('restart_rating_relations'):fields += [0x9032+side*0xD0+0x1F for side in range(2)]
+    if identity.get('coach_context'):
+        fields += [0x9032+side*0xD0+off for side in range(2) for off in (0x23,0x2B,0x3B)]
 
     def normalize(bundle):
         arena = bytearray(1048576)
@@ -244,7 +260,10 @@ def main():
                 arena[at:at+row['size']] = bytes.fromhex(row['hex'])
                 if row['label'] == 'angles':
                     struct.pack_into('<II',arena,0xFF000,0x314B4E4C,0x20000000+at)
-                elif row['label'] == 'meta':
+                elif row['label'] in ('meta','restart-domestic-fixture','coach-league-fixture'):
+                    if row['label']!='meta':
+                        original=next(r for r in bundle['records'] if r['label']=='meta')
+                        assert (row['address'],row['size'],row['hex'])==(original['address'],original['size'],original['hex']), 'Domestic fixture alias must match captured meta exactly'
                     for field in ([0x14] if direction_context else [])+([0x18,0x1c,0x20] if any(r["label"]=="commentary-competition-context" for r in before["records"]) else [0x1c,0x20]):
                         value = struct.unpack_from('<I',bytes.fromhex(row['hex']),field)[0]
                         struct.pack_into('<I',arena,at+field,mapping.get(value,value))
@@ -254,9 +273,6 @@ def main():
             else:new = mapping.get(value,value)
             struct.pack_into('<I',arena,at,new)
 
-        if direction_block := before.get('direction_context_hex'):
-            data=bytes.fromhex(direction_block)
-            arena[0xFF100:0xFF100+len(data)] = data[:0x100]
         if restart_rows:struct.pack_into('<I',arena,0xFF120,0x31545352)
         if identity.get('restart_rating_aggregate'):
             by_label={r['label']:r for r in bundle['records']}
@@ -331,6 +347,25 @@ def main():
                 struct.pack_into('<5I',arena,0xFF274+index*20,mapping[row['address']],
                     token('restart-world-country-'+hex(nation)),token('restart-world-slot-'+hex(league)),
                     token('restart-world-rating-'+hex(row['address'])),token('restart-world-balance-'+hex(row['address'])))
+
+        if identity.get('restart_domestic_context'):
+            domestic={r['label']:r for r in bundle['records'] if r['label'].startswith('restart-domestic-')}
+            def domestic_pointer(label):
+                return mapping[domestic[label]['address']] if label in domestic else 0
+            fixture=domestic['restart-domestic-fixture'];league=domestic['restart-domestic-league'];stats=domestic['restart-domestic-stats']
+            assert league['size']==0x40 and domestic['restart-domestic-competition']['size']==0x6b
+            assert struct.unpack_from('<I',bytes.fromhex(league['hex']),4)[0]==domestic['restart-domestic-competition']['address']
+            for row,offsets in [(league,[4,8]),(stats,[0x0c,0x566]),(domestic['restart-domestic-slot'],[0])]:
+                for field in offsets:
+                    value=struct.unpack_from('<I',bytes.fromhex(row['hex']),field)[0]
+                    assert value==0 or value in mapping,('Uncaptured domestic pointer',row['label'],field,hex(value))
+                    struct.pack_into('<I',arena,locations[row['address']]+field,mapping.get(value,value))
+            count=struct.unpack_from('<I',bytes.fromhex(stats['hex']),0x14)[0]
+            assert count<=128
+            struct.pack_into('<6I',arena,0xFF700,0x314D4F44,domestic_pointer('restart-domestic-fixture'),
+                             domestic_pointer('restart-domestic-league'),domestic_pointer('restart-domestic-stats'),count,domestic_pointer('restart-domestic-cache'))
+            for index in range(count):
+                struct.pack_into('<I',arena,0xFF718+index*4,domestic_pointer('restart-domestic-row-'+str(index)))
 
         by_label = {r['label']:r for r in bundle['records']}
         if direction_context:

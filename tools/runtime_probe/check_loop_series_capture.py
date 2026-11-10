@@ -7,6 +7,7 @@ import re
 import struct
 import subprocess
 import sys
+from pathlib import Path
 
 from run import ROOT, digest
 from prepare_loop_entry_replay import load_partial_capture
@@ -231,7 +232,7 @@ def compare_display_queue(prefix, report, samples):
     if width_samples:
         report['display_queue_comparison']['matched_width_tokens'] = len(width_samples)
     assert result.returncode == 0, result.stdout+result.stderr
-    if (width_samples or report.get('half_time_window')) and context.get('font_metrics'):
+    if (width_samples or report.get('half_time_window') or context.get('templates_only')) and context.get('font_metrics'):
         glyphs = formatter_glyphs(context['font_metrics'])
         assets = bytearray(struct.pack('<II', len(templates), len(glyphs)))
         for code, metrics in sorted(glyphs.items()):
@@ -414,10 +415,24 @@ def full_match_window(samples):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('label')
+    parser.add_argument('--coach-context', action='store_true', help='Enable opt-in capability114 from the same saved entry')
     parser.add_argument('--prefix-only', action='store_true', help='Compare archived root and action samples without a final arena')
+    parser.add_argument('--derived-context',type=Path,help='Verify and replay an already prepared opt-in context; keep the canonical gate report')
     args = parser.parse_args()
     assert args.label.replace('-', '').isalnum()
     prefix = ROOT / 'build' / args.label
+    replay_corpus=prefix.with_suffix('.corpus.bin')
+    report_label=args.label
+    derived_manifest=None
+    if args.derived_context:
+        derived_manifest=args.derived_context.resolve()
+        derived=json.loads(derived_manifest.read_text())
+        assert derived['label']==args.label
+        for key in ('inputs_sha256','outputs_sha256'):
+            for name,expected in derived[key].items():assert digest(ROOT/name)==expected
+        replay_corpus=prefix.with_suffix('.coach'+str(derived['capability'])+'.corpus.bin')
+        assert str(replay_corpus.relative_to(ROOT)) in derived['outputs_sha256']
+        report_label+='-coach'+str(derived['capability'])
     identity = json.loads(prefix.with_suffix('.identity.json').read_text())
     trace = prefix.with_suffix('.jsonl')
     events = [json.loads(line) for line in trace.read_text().splitlines()]
@@ -524,7 +539,7 @@ def main():
     if full_match:
         assert include_ring
     series_format = 0x33533247 if full_match else 0x32533247 if include_ring else 0x31533247
-    physical_diagnostics = full_match and all('p10a' in sample and 'cellcounts' in sample for sample in samples)
+    physical_diagnostics = include_ring and all('p10a' in sample and 'cellcounts' in sample for sample in samples)
     if physical_diagnostics:
         series_format = 0x34533247
     payload = bytearray(struct.pack('<II', series_format, roots))
@@ -547,15 +562,20 @@ def main():
     sample_path = prefix.with_suffix('.series.bin')
     sample_path.write_bytes(payload)
     options = ['--prefix-only'] if args.prefix_only else []
-    prepared = subprocess.run([sys.executable, 'tools/runtime_probe/prepare_loop_entry_replay.py', args.label, '--live-series'] + options,
-                              cwd=ROOT, capture_output=True, text=True)
+    if args.coach_context:options.append('--coach-context')
+    if derived_manifest:
+        prepared=subprocess.CompletedProcess([],0,'','')
+        report['derived_context']=dict(manifest=str(derived_manifest.relative_to(ROOT)),sha256=digest(derived_manifest),corpus=str(replay_corpus.relative_to(ROOT)),corpus_sha256=digest(replay_corpus))
+    else:
+        prepared = subprocess.run([sys.executable, 'tools/runtime_probe/prepare_loop_entry_replay.py', args.label, '--live-series'] + options,
+                                  cwd=ROOT, capture_output=True, text=True)
     report['prepare_exit'] = prepared.returncode
     if prepared.returncode == 0:
         checker = ROOT / 'build' / 'check-loop-live-series'
         subprocess.run(['/opt/homebrew/bin/odin', 'build', 'tools/check_loop_prefix', '-o:speed',
                         '-out:'+str(checker), '-extra-linker-flags:-Wl,-stack_size,0x4000000'],
                        cwd=ROOT, check=True)
-        command = [str(checker), str(prefix.with_suffix('.corpus.bin')), str(table)] + [str(prefix.with_suffix('.'+part)) for part in
+        command = [str(checker), str(replay_corpus), str(table)] + [str(prefix.with_suffix('.'+part)) for part in
                                    ('rng.bin','dispatch.bin','series-choice.json','series.bin')]
         if 'event_registry' in captured_input or display_assets:
             command.append(str(prefix.with_suffix('.registry.bin')) if 'event_registry' in captured_input else '')
@@ -564,7 +584,10 @@ def main():
         if 'refresh_context' in captured_input:
             while len(command) < 9:
                 command.append('')
-            command.append(str(prefix.with_suffix('.loop-refresh.json')))
+            prepared_arena = replay_corpus.read_bytes()[48:48+1048576]
+            support, = struct.unpack_from('<I', prepared_arena, 0xFF324)
+            suffix = f'.loop-refresh-v{support}.json' if support >= 111 else '.loop-refresh.json'
+            command.append(str(prefix.with_suffix(suffix)))
         compared = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         report.update(odin_exit=compared.returncode, odin_stdout=compared.stdout, odin_stderr=compared.stderr)
         if physical_diagnostics:
@@ -628,7 +651,7 @@ def main():
         report['prepare_stderr'] = prepared.stderr
     if (series['outside_rng'] or not series['continuous_rng_between_roots']) and not report.get('odin_caller_display', {}).get('matched'):
         blockers.append('The caller consumes RNG between root calls.')
-    return write_report(args.label, report, not blockers and report.get('odin_exit')==0)
+    return write_report(report_label, report, not blockers and report.get('odin_exit')==0)
 
 
 def write_report(label, report, compared):

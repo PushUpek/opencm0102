@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-09T07:44:01.160415+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "result": {
+    "cases": 8,
+    "mismatches": 0,
+    "arguments": 6,
+    "fifth_source": "frame+78",
+    "callee_cleanup_bytes": 24
+  },
+  "repeat_identical": true,
+  "oracle_sha256": "42fe924bc0aee787df16f2e4e961a399251dab55c5b0e744ddc0b59659494c86",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_caller_abi.c": "d430ee1e804a47bf61a52000afd68b75b77178e0033b52fa6ba4589eb9c93fda",
+    "tools/penalty_oracle/run_shot_caller_abi.py": "ad29d320884bde58464b9a4b43e2ff4b6ce0d63b7781eca2752166d2673686e9",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "src/sim/match/loop_dispatch_direct.odin": "4bded84887b2f23f990167c97688149021d83eea082570f5456707117439e657",
+    "src/sim/match/loop_shot_after_contest.odin": "cb0107f19ad30c31f2f072458a4dcde07a364c1c8234a3afbc0644164f5ada82"
+  },
+  "scope": "Real dispatcher push instructions and original empty pending-slot selector. The final shot callee is an ABI observer, not an execution of shot behavior. Checks full argument words, frame+78 pointee and stack restoration."
+}

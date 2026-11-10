@@ -1,0 +1,21 @@
+{
+  "label": "g2-live-20261108a",
+  "samples": 330,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 33,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=30\nlive-action entry 0 536893252 536893252 60 536892806 6 5 2 5\nlive-action entry 0 536892806 536892806 60 536893252 2 5 6 5\nlive-action entry 0 536893252 536893252 61 536891468 6 5 4 5\nlive-action entry 0 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 0 536891468 0 1 2 5\nlive-action entry 2 536892806 536892806 11 536891468 2 5 4 5\nlive-action return 2 536892806 0 1 4 5\nlive-action entry 2 536891468 536891468 11 536892806 4 5 2 5\nlive-action return 2 536891468 0 1 2 5\nlive-action entry 3 536892806 536892806 60 536893252 2 5 5 5\nlive-action entry 5 536900834 536900834 60 536900388 1 6 4 5\nlive-action entry 5 536900388 536900388 92 0 4 5 3 2\nlive-action entry 6 536891022 536891022 60 536892806 3 1 3 5\nlive-action entry 7 536892806 536892806 60 536893252 3 5 6 7\nlive-queue samples 33 33\nlive-physical samples 33\n",
+  "stderr": "early stop in continuous run 16 Match_Loop_Result{ok = true, boundary = 7367866, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 6, subject = 22340, clock_before = 17, clock_after = 18, reason = \"nested player-selection continuation is not integrated\"} observed 13099 arrival [265, 1083116093, 144, 12, 471, 3, 12, 315] dispatch rank -4605 phase 0 action args [3, 5, 60, 0, 536893252, 6, 7]\nRNG shared prefix 13099 port count 13099 original count 126724\nlive_root_returns_matched=16\nloop-prefix case=0 continuous invocation budget\n",
+  "checker_sha256": "563d1a14d1374fa9c523a46011dc4bbb38eccd1b8ab449b02c30b8a13c6a0a78",
+  "diagnostic_source_sha256": "33d01070aa99947b8872910142c9107f710297668edc538987d62b6bf7e2d444",
+  "inputs_sha256": {
+    "build/g2-live-20261108a.jsonl": "b14d2df9c31ff55e77892593d1df418a70496935612ea8d606d700dadd53a1fc",
+    "build/g2-live-20261108a.input.json": "506f9f49d01fe6990f11052c467d358099086a33a8fa57cb210dbdb2715879e8",
+    "build/g2-live-20261108a.corpus.bin": "c77ba6c0942b7b08a434d9f5637a9d5400a1e16908d9d2ba55beee3adb2da66c",
+    "research/experiments/g2-live-20261108a-scenario.json": "0ce6e8f2260c4dac6d08184bf5f112aa5d969c2353a0e32240a1270b8dfe1e81",
+    "build/g2-live-20261108a-normalized-players.bin": "0c66dcae2dc0e03e5cc9d5ad16d805dd44f1d93e0fc6374f4ad055307e6141fe"
+  },
+  "source_sha256": "b4ba224d1a88ca00cc95ecbfaae8b585499abcbc6af3d395649e9635d5ff51ff",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

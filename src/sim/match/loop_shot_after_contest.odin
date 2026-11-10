@@ -23,7 +23,11 @@ loop_shot_after_contest :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_
  activity:=u16(70)
  if role&0x30!=0&&role&0x880!=0{activity=59}
  put_u16(defender,0x35,read_u16(defender,0x35)-activity)
- if shot.score<=i16(selected[1]){return {ok=true,subject=p,boundary=0x00702F35}}
+ if shot.score<=i16(selected[1]){
+  if read_u32(a,0xFF324)>=113&&s.loop_checkpoint!=0x00702F35{return loop_shot_defender_win(s,table,p,q,shot)}
+  return {ok=true,subject=p,boundary=0x00702F35}
+ }
+ // 0070353C uses selector argument5 (local4D), final.output2.
  defender[0x2B]+=u8(selected[5])
  return loop_shot_release(s,table,p,shot)
 }
@@ -38,13 +42,20 @@ loop_shot_without_defender :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Sh
   in_box:=g.position_box_target(u8(side==0),x,y)
   previous:=read_u16(a,p+0x198)
   if in_box&&(previous==13||previous==12||previous==21||previous==46||previous==59||previous==37) {
-   // 00703596 also consults a caller argument for this announcement.
-   return {ok=true,subject=p,boundary=0x00703596}
+   // A nonzero fifth argument suppresses the optional 0070A8C0 query.
+   if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x00703596||(shot.caller_flag==0&&read_u32(a,0xFF324)<111){return {ok=true,subject=p,boundary=0x00703596}}
+   if shot.caller_flag==0 {
+    // 0070A8C0 is the command predicate above; 007002F0 wraps the full commentary call.
+    message:=loop_commentary_apply(s,table,p,{0x1F43,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1})
+    if !message.ok||message.boundary!=0{return message}
+    return loop_shot_release(s,table,p,shot)
+   }
   }
   draw,ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !ok{return {subject=p}}
-  if draw==0&&!in_box&&x>2&&x<6 {
-   // The optional announcement uses a distance class computed earlier in 00702050.
-   return {ok=true,subject=p,boundary=0x007035DA}
+  if draw==0&&shot.distance_class>=20&&shot.distance_class<=35&&!in_box&&x>2&&x<6 {
+   if s.loop_checkpoint==0x007035DA{return {ok=true,subject=p,boundary=0x007035DA}}
+   message:=loop_commentary_apply(s,table,p,{0x2161,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,u32(u8(shot.distance_class)),1})
+   if !message.ok||message.boundary!=0{return message}
   }
  }
  return loop_shot_release(s,table,p,shot)
@@ -60,9 +71,13 @@ loop_shot_release :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contes
   if roll!=0{direction=255}
  }
  f:=s.loop_dispatch_frame[:];action:=f[0x88]
- if action==3||action==0x1A||action==0x1B{return {ok=true,subject=p,boundary=0x00703659}}
+ if (action==3&&read_u32(a,0xFF324)<113)||action==0x1A||action==0x1B{return {ok=true,subject=p,boundary=0x00703659}}
+ // 0070365D..00703693: an unopposed action 3 with a zero fifth
+ // argument announces the original message with extra 7, before direction remapping.
+ unopposed:=action==3&&shot.caller_flag==0&&s.loop_receive_selected[0]==0
+ extra:=unopposed?u32(7):u32(0)
  code:=u32(read_u16(f,0x64))
- if direction!=255 {
+ if direction!=255&&!unopposed {
   case_code:=u32(0)
   switch code {
   case 0x1F86:case_code=0x1F87
@@ -73,11 +88,14 @@ loop_shot_release :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contes
   }
   if case_code!=0{code=case_code+u32(direction!=0)}
  }
- s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
+ s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,extra,1}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message)
  if !message.ok||message.boundary!=0{return message}
  put_u16(a,p+0x198,0x6D)
- if action==0x33||action==0x35{return {ok=true,subject=p,boundary=0x00703916}}
+ if action==0x33||action==0x35{
+  if action==0x35&&read_u32(a,0xFF324)>=113&&s.loop_checkpoint!=0x00703916{return loop_shot_goal_line(s,table,p,shot)}
+  return {ok=true,subject=p,boundary=0x00703916}
+ }
  other:=read_u32(a,0xF5B6);attribute:=i8(0)
  if other!=0{record,valid:=loop_record(a,other,0x2A);if !valid{return {subject=p}};attribute=i8(record[0x29])}
  distances:[108]f32

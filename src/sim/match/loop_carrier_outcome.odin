@@ -4,7 +4,8 @@ import n "../numeric"
 import r "../random"
 
 // No opponent: 006F0E7A -> 006F1EA2 -> 006F283A, reached command-15 recovery.
-loop_carrier_outcome :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+loop_carrier_outcome :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:];pc:=s.model.precision
  action:=read_u16(a,p+0x198)
  if action!=15&&action!=16&&action!=17&&action!=18&&role_query(a,0,p)!=1{
@@ -37,7 +38,8 @@ loop_carrier_outcome :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 }
 
 // 006F0ED5 computes the same positional message as the acceptance caller.
-loop_carrier_position_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+loop_carrier_position_message :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:];side:=a[p+0x27];if side>1{return {subject=p}}
  if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F0ED5{return {ok=true,subject=p,boundary=0x006F0ED5}}
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
@@ -52,13 +54,21 @@ loop_carrier_position_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Of
 }
 
 // 006F283A..006F2A65 runs for both an absent and an outscored opponent.
-loop_carrier_advantage :: proc(s:^Match_State,table:[]i32,p:int,score:i16)->Loop_Off_Ball {
+loop_carrier_advantage :: proc(s:^Match_State,table:[]i32,p:int,score:i16) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:];pc:=s.model.precision
  side:=a[p+0x27];if side>1{return {subject=p}}
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
  if !g.position_box_target(u8(side==0),x,y){
   draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,p+0x31))),pc);if !ok{return {subject=p}}
-  if draw< -10{return {ok=true,subject=p,boundary=0x006F2893}}
+  if draw< -10{
+   if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006F2893{return {ok=true,subject=p,boundary=0x006F2893}}
+   staff,known:=loop_record(a,read_u32(a,p+0x69),0x5E);if !known{return {subject=p}}
+   reserve,valid:=n.carrier_advantage_reserve(read_u32(a,p+0x1A2),i8(staff[0x5D]),pc);if !valid{return {subject=p}}
+   put_u32(a,p+0x1A2,reserve)
+   message:=loop_commentary_apply(s,table,p,{0x211D,FIXTURE_BASE,255,u32(side==0),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+  }
  }
  a[0x8EAB]=side;a[0x8D46+int(side)]+=1
  if i8(a[0x8D46+int(side==0)])>0{a[0x8D46+int(side==0)]-=10}
@@ -76,7 +86,8 @@ loop_carrier_advantage :: proc(s:^Match_State,table:[]i32,p:int,score:i16)->Loop
 
 // NULL opponent, command17/18, zero extra context/mode. Classify the commentary
 // from actual next-cell geometry; nonzero companion context stays a boundary.
-loop_carrier17_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+loop_carrier17_message :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:];side:=a[p+0x27];x,y:=i8(a[p+0x102]),i8(a[p+0x103]);tx,ty:=s.loop_move[0],s.loop_move[1]
  command18:=s.loop_carrier_values[2]==18
  live:=read_u32(a,0xFF324)>=110
@@ -115,7 +126,7 @@ loop_carrier17_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball 
  }
  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),other_player,other_side,0,1}
  if read_u32(a,0xFF324)<12||s.loop_checkpoint==caller{return {ok=true,subject=p,boundary=caller}}
- live_transition:=live&&(code==0x1F50||code==0x1F51||code==0x1F52||code==0x1F53||code==0x20D3||code==0x1F4C||code==0x2172)
+ live_transition:=live&&(code==0x1F50||code==0x1F51||code==0x1F52||code==0x1F53||code==0x20D3||code==0x1F4C||code==0x2172||(read_u32(a,0xFF324)>=111&&code==0x1F54))
  if code!=0x20D2&&!(command18&&(code==0x1F4C||code==0x2172))&&!live_transition{return {ok=true,subject=p,boundary=caller}}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  return {ok=true,subject=p,boundary=0x006F3A67}

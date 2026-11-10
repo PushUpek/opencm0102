@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-08T13:28:51.338358+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "006F93F8",
+    "006F9427"
+  ],
+  "cases": 196608,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "successes_range": [
+    0,
+    255
+  ],
+  "attempts_range": [
+    0,
+    255
+  ],
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "scratch stack only",
+  "checker_stdout": "cases=196608 mismatches=0",
+  "corpus_sha256": "d9edbc0c78b11d969c97f252ca0dcec6a1f8f27e454398fa35dcb39a9def6783",
+  "oracle_sha256": "6c7b243e6d21996160b8c6f85aa97bd9611eace721a98807351118c938ae6065",
+  "sources_sha256": {
+    "tools/penalty_oracle/reception_success_ratio.c": "63dcfce29b9db782e15a8502d04c1049644005901f52903837f1eddefbcadc6e",
+    "tools/penalty_oracle/run_reception_success_ratio.py": "1eeb3f7f9cd80ff9a19d77b7899ff4c77e2d131ff9dc3f440b6fa64f9f903e24",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_reception_success_ratio/main.odin": "59583f8fe030f338c858b86792111140174af310b90042c383c4bde5a3e46cf8",
+    "src/sim/numeric/reception_success_ratio.odin": "961f9becde45b386fa28f827cad683ad30ba8bb0212ef9f0e35e7fffb4bf3af0",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b",
+    "src/sim/match/loop_receive_finish.odin": "c3e56284b947e175a9bf11794d4bf05a25fbc8c6d0fe69a4e76c479c177b9ef0"
+  },
+  "scope": "Original unsigned-byte success ratio, x87 division and f32 store. Exhaustive byte pairs, including no attempts, PC24/53/64; player footprint and CW/TOP preserved. No commentary or full-match acceptance."
+}

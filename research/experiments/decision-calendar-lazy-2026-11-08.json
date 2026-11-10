@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-08T13:25:56.630816+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "native_cases_per_profile": 32768,
+  "profiles": [
+    "clear",
+    "blocked"
+  ],
+  "repeat_identical": true,
+  "original_profile_unchanged": true,
+  "native_state_preserved": true,
+  "stdout": "cases=32768 comparisons=65536 mismatches=0\ncalendar_lazy_cases=32768 resolved=1881 required=1840 strict_guards=11163 mismatches=0",
+  "helper_counts": {
+    "clear": "parent_calls=50828 availability05_calls=7446 availability06_calls=8767 block_calls=27212",
+    "blocked": "parent_calls=60480 availability05_calls=0 availability06_calls=0 block_calls=27212"
+  },
+  "mutations": {
+    "clear": {
+      "exit": 3,
+      "stderr": "eligibility mismatch case=0 eligible=false allowed=false valid=true/true expected=0/1\n"
+    },
+    "blocked": {
+      "exit": 3,
+      "stderr": "calendar lazy mismatch 0 native alternatives\n"
+    }
+  },
+  "corpus_sha256": {
+    "clear": "046c473864abd3a9d8d0727b677312a5e14fa22ca0969de46eb6c3552bf781a8",
+    "blocked": "f7f43e2e6257832975db362db61a41087ee1b5f5fd9cc19e9036a5533f963c0b"
+  },
+  "sources_sha256": {
+    "src/sim/records/decision_eligibility.odin": "aa55efa94a5ddf1d9d26070474a641f4591b0d289ca39bd542cc18ddb2861ef2",
+    "src/sim/match/loop_dispatch.odin": "0d366ca6498344c3b49109ec9985f324cfadc1b09f1be2b5467f415c6320b99a",
+    "src/sim/match/loop_dispatch_post_keeper.odin": "45e133e527b58d32c2405263bdfbf72d30e852177c20be1f261a7a72e9ba32b5",
+    "tools/check_decision_eligibility/main.odin": "7a91be462f66d01a368d8c72ac2b01379a38a8e98b7ae13b62ceecd749ad978a",
+    "tools/check_decision_eligibility/calendar_lazy.odin": "e40a4fe9242402bb432e5137b3b3538100acbd90fcdc946f502253336adf6343",
+    "tools/penalty_oracle/decision_eligibility.c": "4f8cec777c97e38ae9de5d7d0aefff74fae4ce3ae6d9884567092089c4a0bf26",
+    "tools/penalty_oracle/external_lookup_relocations.inc": "d21b9fff348373a6a75b7dc8064fa0a18991fb71481db8d5f987242481a6a550",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_decision_calendar_lazy.py": "69aa629f2993e16207c1adfc902c276b5fe976301fe9fc6b189522321494477e",
+    "tools/runtime_probe/prepare_loop_entry_replay.py": "690ae5fd3d966e1057cb4f783cbabf793a61be3b36157462c6ac7d262a7902db"
+  },
+  "scope": "Original eligibility and fixture-gate with both concrete calendar predicates. Unknown calendar is explicit. Only a valid leaf/index with identical final outcomes can resolve; known-empty tables, invalid indices and parent traversal remain rejected. No synthesized calendar values or full-match acceptance."
+}

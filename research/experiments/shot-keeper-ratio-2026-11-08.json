@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-09T07:44:04.892583+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "00706CBA",
+    "00706D2C"
+  ],
+  "cases": 197088,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "score_range": [
+    -32768,
+    32767
+  ],
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "scratch stack only",
+  "checker_stdout": "cases=197088 ratio_and_flags=true mismatches=0",
+  "corpus_sha256": "e80f05627d9187b0a5506998166059733a066b219c0617e4a2a47b1aeeaa1824",
+  "oracle_sha256": "a36a502ee4ef9876b29eaf1a7aa22ee14fab2e0a6f77ef39bcdb4ed74c81e960",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_keeper_ratio.c": "56930a58e85152530d8898d720326fbaaecc1dd97f462bdcb598e4a902df80de",
+    "tools/penalty_oracle/run_shot_keeper_ratio.py": "b6c45fd403ede5b34a8c807dac47a043b093f46ebce60392bf637d82583e746f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_keeper_ratio/main.odin": "786c95613481bb95e2a3e43fc9815c2922b49ee5ce3e0ecf81d385855d8cde60",
+    "src/sim/numeric/shot_keeper_ratio.odin": "86d1120016becf466da1ba205396e4d7344b1a6688bc90ea160776a31c5cddb3",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "src/sim/numeric/action_injury_risk.odin": "dc263d7e0143ad2a299231c64630378c3afec77a217a85e9d7b4e23fb160fe5b",
+    "src/sim/match/loop_shot_keeper_outcome.odin": "81b8c16aadaadc0d53c6535076b09c99a7ebe591ad760d05f41f5446254f19bc",
+    "src/sim/match/loop_shot_outcome_commentary.odin": "3492982e167425f7bf05263d636d3c06cdf5cb8f1a238e23c875eec1c7e7ee55"
+  },
+  "scope": "Original 00706CBA ratio, two f32 stores, conditional mode 2/8 boost for ratio <=68, and 0070241B flags. All signed shot words with varied keeper/context inputs plus explicit threshold pairs, PC24/53/64; player/match footprint and CW/TOP preserved. No commentary or full-match acceptance."
+}

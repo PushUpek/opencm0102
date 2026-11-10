@@ -2,6 +2,7 @@ package match
 import r "../random"
 import rec "../records"
 import g "../geometry"
+import n "../numeric"
 
 // 006C56F1 onward, through the reached second-coach 005FD210 caller.
 loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
@@ -13,7 +14,16 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}}
    delay:=i8(draw);put_u16(a,0x8ED0,read_u16(a,0x8ED0)+u16(i16(delay)))
    added,valid:=r.bounded(&s.model.random,table,i32(delay)/2,pc);if !valid{return {}};a[0x8EB7]+=u8(added)
-   if a[0x1AB+int(side==0)]==1{return {ok=true,boundary=0x00716450}}
+   if a[0x1AB+int(side==0)]==1{
+    if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00716450{return {ok=true,boundary=0x00716450}}
+    for index in 0..<20{
+     p:=PLAYERS+(int(side==0)*20+index)*STRIDE
+     token:=read_u32(a,p+0x69);if token==0{continue}
+     staff,found:=loop_record(a,token,0x5E);if !found{return {subject=p}}
+     energy,valid:=n.restart_delay_energy(read_u32(a,p+0x1A2),i8(staff[0x5D]),delay,pc);if !valid{return {subject=p}}
+     put_u32(a,p+0x1A2,energy)
+    }
+   }
   }
  }
  limit:=read_u32(a,0xFF174)
@@ -44,7 +54,11 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    }
   }
   draw,ok:=r.bounded(&s.model.random,table,50,pc);if !ok{return {}}
-  if draw+10<i32(s.loop_restart_minute)&&i32(i16(read_u16(a,0x8ED0)))-i32(i16(read_u16(a,0x8ECC+which*2)))>55{return {ok=true,boundary=0x006E1090}}
+  if draw+10<i32(s.loop_restart_minute)&&i32(i16(read_u16(a,0x8ED0)))-i32(i16(read_u16(a,0x8ECC+which*2)))>55{
+   coach:=loop_coach_prepare(s,table,which);if !coach.ok||coach.boundary!=0{return coach}
+   put_u16(a,0x8ECC+which*2,read_u16(a,0x8ED0))
+   refreshed:=loop_team_refresh(s,table,which);if !refreshed.ok||refreshed.boundary!=0{return refreshed}
+  }
   if which==0{
    period:=read_u16(a,0x8ED4);minute:=s.loop_restart_minute
    if period==495&&minute>39&&minute<46&&a[0x8D48]==0{return {ok=true,boundary=0x006D6F70}}

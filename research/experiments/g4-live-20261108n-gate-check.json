@@ -904,42 +904,62 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 10 at 007103E0: invalid off-ball input.",
+    "The port stops in root 14 at 006D0980: nested player-selection continuation is not integrated.",
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-action entry 1 536889238 536889238 60 536893252 4 0 5 3\nlive-action entry 1 536893252 536893252 31 536893698 5 3 3 4\nlive-action entry 2 536893698 536893698 60 536890130 3 4 0 4\nlive-action entry 2 536890130 536890130 91 0 0 4 5 7\nlive-action entry 4 536901280 536901280 60 536901726 5 7 6 4\nlive-action entry 7 536901726 536901726 60 536902172 7 4 4 3\nlive-action entry 8 536893698 536893698 61 536890130 5 3 3 3\nlive-action entry 10 536901280 536901280 11 536902172 4 2 4 1\nlive-queue samples 21 21\n",
-  "odin_stderr": "early stop in continuous run 10 Match_Loop_Result{ok = false, boundary = 7406560, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 10, subject = 30368, clock_before = 942, clock_after = 943, reason = \"invalid off-ball input\"} observed 8134 arrival [4294967068, 1090581955, 137, 21, 65386, 4, 21, 171] dispatch rank 13313 phase 0 action args [4, 2, 11, 0, 536902172, 4, 1]\nRNG shared prefix 8134 port count 8134 original count 31557\nlive_root_returns_matched=10\nloop-prefix case=0 continuous invocation budget\n",
-  "odin_early_stop": {
-    "root": 10,
-    "ok": false,
-    "boundary": "007103E0",
-    "reason": "invalid off-ball input"
+  "odin_stdout": "live-action entry 1 536889238 536889238 60 536893252 4 0 5 3\nlive-action entry 1 536893252 536893252 31 536893698 5 3 3 4\nlive-action entry 2 536893698 536893698 60 536890130 3 4 0 4\nlive-action entry 2 536890130 536890130 91 0 0 4 5 7\nlive-action entry 4 536901280 536901280 60 536901726 5 7 6 4\nlive-action entry 7 536901726 536901726 60 536902172 7 4 4 3\nlive-action entry 8 536893698 536893698 61 536890130 5 3 3 3\nlive-action entry 10 536901280 536901280 11 536902172 4 2 4 1\nlive-action return 10 536901280 0 0 4 2\nlive-action entry 12 536893698 536893698 9 0 4 1 6 8\nlive-action entry 13 536899496 536899496 11 536899942 5 8 3 8\nlive-action return 13 536899496 0 1 3 8\nlive-queue samples 29 29\nlive-physical samples 29\n",
+  "odin_stderr": "early stop in continuous run 14 Match_Loop_Result{ok = true, boundary = 7145856, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 9, subject = 20110, clock_before = 946, clock_after = 947, reason = \"nested player-selection continuation is not integrated\"} observed 11038 arrival [308, 1090581955, 93, 13, 340, 0, 13, 305] dispatch rank 1 phase 0 action args [5, 8, 11, 0, 536899942, 3, 8]\nRNG shared prefix 11038 port count 11038 original count 31557\nlive_root_returns_matched=14\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 29,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
   },
-  "odin_matched_rng": 8134,
+  "odin_early_stop": {
+    "root": 14,
+    "ok": true,
+    "boundary": "006D0980",
+    "reason": "nested player-selection continuation is not integrated"
+  },
+  "odin_matched_rng": 11038,
   "odin_action_comparison": {
-    "port_events": 8,
+    "port_events": 12,
     "live_events": 56,
-    "matched_prefix_events": 8,
-    "command11_matched_through_next_action": 0,
-    "command11_last_next_root": null,
+    "matched_prefix_events": 12,
+    "command11_matched_through_next_action": 1,
+    "command11_last_next_root": 12,
     "first_port": null,
     "first_live": [
-      "return",
+      "entry",
       [
-        10,
-        536901280,
-        0,
-        0,
-        4,
-        2
+        14,
+        536899942,
+        536899942,
+        31,
+        536899050,
+        3,
+        8,
+        5,
+        7
       ]
     ]
   },
   "odin_root_queue_comparison": {
-    "compared": 21,
-    "matched": 21
+    "compared": 29,
+    "matched": 29
+  },
+  "g3_evidence": {
+    "complete_roots": 14,
+    "clock": [
+      932,
+      946
+    ],
+    "ordered_rng": 11038,
+    "first_boundary": "006D0980",
+    "boundary_root": 14,
+    "next_native_rng_site": "006D0A41"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

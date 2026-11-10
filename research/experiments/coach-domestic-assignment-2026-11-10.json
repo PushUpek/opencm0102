@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-10T09:07:19.692643+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "candidates": 18,
+  "positions": 9,
+  "whole_rating_cases": 162,
+  "original_rating_calls": 387,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "control_word_and_top_preserved": true,
+  "selected_and_call_order_and_date_and_cache": true,
+  "production_projection_matches": true,
+  "mutations_detected": [
+    20,
+    56,
+    64,
+    68
+  ],
+  "stdout": "candidates=18 positions=9 original_rating_calls=387 selected=true order=true recovery_date=true link_cache=true mismatches=0",
+  "artifacts_sha256": {
+    "build/g2-d-coach-matrix-v4-arena.bin": "164f35bc78f8744dc7c94202003426ac476a7c2b77fd55e59c0728b224d91043",
+    "build/g2-d-coach-matrix-v4-args.bin": "1e552317d888f01452e1f70b36f4b901c7c9945925d594f583b3050832eaa225",
+    "build/g2-d-coach-matrix-v4-port.bin": "9cf05c4ed8734056d7b4f728ee02ad54d78e3c916800e13441661ca6fe71e6b3",
+    "build/g2-d-coach-matrix-v4-effects.bin": "cd32899dcc6c1b99895e3bd98461d3d33dc90be9215d541d29ba07eeb86789c2",
+    "build/g2-d-coach-assigned-projection.bin": "7344e1e19513153d5e0a0bb61fca4a3d61690ef1e4cd9e933431485bf05a1b8f",
+    "build/coach_domestic_matrix_original.exe": "329a8abbc1717885766a476258ef6f92b00a3bd7b694eb157166e28e07b4c092",
+    "build/g2-check-coach-domestic-assignment": "06989806e33e08711f97ac04dd352b2a864960c58b8406533d34349a9895b34f",
+    "build/g2-d-coach-assignment-validated-matrix.bin": "9cf05c4ed8734056d7b4f728ee02ad54d78e3c916800e13441661ca6fe71e6b3",
+    "build/g2-d-coach-assignment-validated-trace.bin": "e476e62e1519d9794b9af544adf645a519f0bfa0ad07db3cd9ff77abea6b4371",
+    "build/g2-d-coach-assignment-validated-repeat-matrix.bin": "9cf05c4ed8734056d7b4f728ee02ad54d78e3c916800e13441661ca6fe71e6b3",
+    "build/g2-d-coach-assignment-validated-repeat-trace.bin": "e476e62e1519d9794b9af544adf645a519f0bfa0ad07db3cd9ff77abea6b4371"
+  },
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_domestic_matrix.c": "d6cc17d3eaeafb0fb9983643bd1952f51b51e68b5edc843504d33838ec2de9a8",
+    "tools/penalty_oracle/coach_domestic_relocations.inc": "435007c48bac089e5bf4b544a40c66b5d3b71545f6bfcc4f1ec7a27da353a83d",
+    "tools/penalty_oracle/run_coach_domestic_assignment.py": "c0546729e0a1fe02afa46c02b6c12a45509c880eaab102e60d0b9f5a85970f95",
+    "tools/check_coach_domestic_assignment/main.odin": "5553bc5d37dbb971668708dbf27e30f4fa3f6afc534f6ce4343eb1607886b387",
+    "src/sim/geometry/coach_assignment.odin": "e34ebc7f4ed724bd47d9388bd175914dd940aff57e962ce2c0b325bc67b4a583",
+    "src/sim/geometry/coach_domestic_score.odin": "a0def567ca42302eabb6b19a16842c0cdcb059e32599352211e8f8c95d6a76fc",
+    "src/sim/match/loop_coach_rating.odin": "4124b40d3213743f0025d79558268e458ff3506d105814ef7db1c397d360d416",
+    "src/sim/match/loop_coach_assignment.odin": "1cf6e3d47b97fd96fa80af8fc45bc0363eae336da6d996d44464db6ae3f80f5d"
+  },
+  "scope": "Actual original006E2000 invoking actual original006E2F20, allocator adapters only. Input arena computed by the port from held D. Own computed matrix is compared to the original and supplies no native ratings to production. Warm recovery closure, unchanged native recovery rows and arena checked. Validates assignment/effects, not the whole coach continuation or G2 acceptance."
+}

@@ -1,6 +1,7 @@
 package match
 
 import g "../geometry"
+import n "../numeric"
 import r "../random"
 
 // 00703916 and the ordinary grid traversal through 006CC540.
@@ -11,7 +12,7 @@ loop_shot_goal_line :: proc(s: ^Match_State, table: []i32, shooter: int, shot: L
 	side := a[shooter+0x27]
 	end, step := 11, 1
 	if side == 1 {end, step = 0, -1}
-	if side > 1 || a[shooter+0x102] > 8 || y < 0 || y > 11 || y == end ||
+	if side > 1 || a[shooter+0x102] > 8 || y < 0 || y > 11 || (y == end && read_u32(a,0xFF324)<111) ||
 		(side == 0 && read_u32(a, 0xFF324) < 110) {
 		return {ok=true, subject=shooter, boundary=0x00703916}
 	}
@@ -27,6 +28,8 @@ loop_shot_goal_line :: proc(s: ^Match_State, table: []i32, shooter: int, shot: L
 		if dx==0&&dy==0{break}
 		if dx>=dy{if error>=dx{error-=dx;row+=step}}else{if error>=dy{error-=dy;x+=step_x}}
 		if x<0||x>8||row<0||row>11{break}
+		distance,known:=g.pitch_distance(i8(x),i8(row),i8(a[shooter+0x102]),i8(y))
+		if !known{return {subject=shooter}}
 		first, ok := r.bounded(&s.model.random, table, 2, s.model.precision)
 		if !ok {return {subject=shooter}}
 		cell := 0x215E+(x*12+row)*90
@@ -38,7 +41,7 @@ loop_shot_goal_line :: proc(s: ^Match_State, table: []i32, shooter: int, shot: L
 				player, valid := link_pointer(a, cell+side*44+index*4, STRIDE)
 				if !valid {return {subject=shooter}}
 				if i8(a[player+0x2B]) > 1 || i8(a[player+0x19]) < 0 {continue}
-				result := loop_shot_intercept(s, table, player, max(0, shot.score),(s.loop_dispatch_frame[0x88]==0x39||s.loop_dispatch_frame[0x88]==3)?i8(5):i8(6))
+				result := loop_shot_intercept(s, table, player, max(0, shot.score),(s.loop_dispatch_frame[0x88]==0x39||s.loop_dispatch_frame[0x88]==3)?i8(5):i8(6),transmute(u32)distance,s.loop_dispatch_frame[0x88]==0x35)
 				if !result.ok || result.boundary != 0 {return result}
 				if result.accepted{
 					// 006CD471: the bucket caller adds a second interception count.
@@ -55,7 +58,8 @@ loop_shot_goal_line :: proc(s: ^Match_State, table: []i32, shooter: int, shot: L
 // The ordinary on-target shot with an intermediate keeper rating and a clear trajectory.
 loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_Shot_Contest, previous_control: i16, y, end: int) -> Loop_Off_Ball {
 	a := s.fixture.arena[:]
-	if s.loop_checkpoint == 0x00703A83 || s.loop_dispatch_frame[0x88] != 0x17 || shot.keeper == 0 || shot.keeper_rating <= 260 || shot.score <= 120 {
+	if s.loop_checkpoint == 0x00703A83 || s.loop_dispatch_frame[0x88] != 0x17 || shot.keeper == 0 || shot.keeper_rating <= 260 || (read_u32(a,0xFF324)>=111&&shot.keeper_rating>375) || shot.score <= 120 {
+		if read_u32(a,0xFF324)>=110&&s.loop_checkpoint!=0x00703A83{return loop_shot_outcome_prefix(s,table,shooter,shot,y,end,previous_control)}
 		return {ok=true, subject=shooter, boundary=0x00703A83}
 	}
 	if a[0x8EB2] != 0 {return {ok=true, subject=shooter, boundary=0x00704B02}}
@@ -67,9 +71,7 @@ loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_
 	if !ok {return {subject=shooter}}
 	a[shooter+0xA] += 1
 	a[shooter+0xB] += 1
-	activity := u16(476)
-	// 00703CC4 masks AL alone, retaining the upper bits of the negative mask.
-	if draw < 10 {activity = 110}
+	activity := n.shot_target_bonus(draw<10?u8(14):u8(1),s.loop_dispatch_frame[0x88])
 	put_u16(a, shooter+0x35, read_u16(a, shooter+0x35)+activity-150)
 	a[0x8EA7], a[0x8EA8] = 4, u8(end)
 
@@ -78,14 +80,17 @@ loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_
 	distance_class := i32(i8(i32(f64(distance)*9+2.5)))/5*5
 	draw, ok = r.bounded(&s.model.random, table, 15, pc)
 	if !ok {return {subject=shooter}}
-	if distance_class > 25+draw {return {ok=true, subject=shooter, boundary=0x00703E37}}
+	if distance_class > 25+draw {
+  reactions:=loop_shot_long_reactions(s,table,shooter);if !reactions.ok||reactions.boundary!=0{return reactions}
+ }
 
 	margin := keeper_rating-i32(i16(read_u16(a, shooter+0x39)))+score-100
 	intensity := margin*2
 	if margin < 0 {intensity = margin/2}
 	put_u32(a, 0x4786, read_u32(a, 0x4786)+u32(intensity))
-	ratio := f32(f64(100*score)/f64(score+keeper_rating))
-	if ratio > 68 && (a[1] == 2 || a[1] == 8) {ratio += 2}
+	ratio_bits, ratio_ok := n.shot_keeper_ratio(shot.score, shot.keeper_rating, read_u32(a,shooter+0x19E)!=0, a[1], pc)
+	if !ratio_ok {return {subject=shooter}}
+	ratio := transmute(f32)ratio_bits
 	if ratio > 71 {return {ok=true, subject=shooter, boundary=0x00706DFD}}
 	if role_query(a, 0, keeper) != 1 {return {ok=true, subject=shooter, boundary=0x00706D8D}}
 	put_u16(a, keeper+0x35, read_u16(a, keeper+0x35)+350)
@@ -132,32 +137,42 @@ loop_shot_save_actor :: proc(s: ^Match_State, table: []i32, shooter: int) -> Loo
 	codes := [2]i16{0x21A1, 0x21A2}
 	for code in codes {
 		input.code = code
-		input.marked = read_u32(a, int(code)*4+int(side)*1000-0x7AE2)
+		input.marked = read_u32(a, 4*(int(code)+int(side)*1000)-0x7AE2)
 		input.random = s.model.random
 		result, ok := g.commentary_actor(input, table)
 		if !ok {return {subject=shooter}}
 		s.model.random = result.random
 		if result.queries != 0 {return {ok=true, subject=shooter, boundary=0x007179E4}}
+		if result.value {
+			message:=loop_commentary_apply(s,table,shooter,{u32(code),FIXTURE_BASE,u32(a[shooter+0x2E]),u32(side),255,255,0,1})
+			if !message.ok||message.boundary!=0{return message}
+		}
 	}
 	return {ok=true, subject=shooter}
 }
 
 // 0070DFD0 admission and the opposing outfield player's rejection path.
-loop_shot_intercept :: proc(s: ^Match_State, table: []i32, player: int, score: i16,style:i8=6) -> Loop_Off_Ball {
+loop_shot_intercept :: proc(s: ^Match_State, table: []i32, player: int, score: i16,style:i8=6,distance:u32=0,free_kick:bool=false) -> Loop_Off_Ball {
 	a := s.fixture.arena[:]
 	side := a[player+0x27]
 	if side > 1 {return {subject=player}}
 	keeper, ok := loop_keeper(a, int(side))
 	if !ok {return {subject=player}}
-	if keeper == player || read_u32(a, 0xF582) == FIXTURE_BASE+u32(player) || a[player+0x10D] == 0 {
+	if keeper == player || read_u32(a, 0xF582) == FIXTURE_BASE+u32(player) || (a[0x8EAE]!=side&&a[player+0x10D] == 0) {
 		return {ok=true, subject=player}
 	}
 	mode := a[0x8EA9]
 	if mode > 4 {return {ok=true, subject=player, boundary=0x0070EBE5}}
 	bounds := [5]i32{300, 400, 500, 1000, 1800}
-	_, drawn := r.bounded(&s.model.random, table, bounds[mode], s.model.precision)
+	initial, drawn := r.bounded(&s.model.random, table, bounds[mode], s.model.precision)
 	if !drawn {return {subject=player}}
-	if side == a[0x8EAB] {return {ok=true, subject=player, boundary=0x0070E0B8}}
+	scaled,scaled_ok:=n.shot_intercept_roll(initial,distance,s.model.precision);if !scaled_ok{return {subject=player}}
+	if side == a[0x8EAB] {
+		if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x0070E0B8{return {ok=true, subject=player, boundary=0x0070E0B8}}
+		roll,valid_draw:=r.bounded(&s.model.random,table,i32(i16(scaled))+100,s.model.precision);if !valid_draw{return {subject=player}}
+		if roll==0{return {ok=true,subject=player,boundary=0x0070E0CF}}
+		return {ok=true,subject=player}
+	}
 
 	role := role_query(a, 0, player)
 	in_box := g.position_box_target(side, i8(a[player+0x102]), i8(a[player+0x103]))
@@ -183,10 +198,15 @@ loop_shot_intercept :: proc(s: ^Match_State, table: []i32, player: int, score: i
 			modifier = 36
 		}
 	}
+ // 0070E2A7: a nonzero fourth argument scales the interception
+ // skill by the original binary64 0.85 before the low-word draw.
+ if free_kick{rating=i16(n.sb_ftol(n.sb_mul(n.sb_int(i32(rating)),n.sb_f64(0x3FEB333333333333),s.model.precision)))}
 	attempt, valid := r.bounded(&s.model.random, table, i32(rating), s.model.precision)
 	if !valid {return {subject=player}}
-	margin := i16(attempt-i32(score)/3-modifier)
-	if margin >= 0 {return loop_shot_intercept_result(s,table,player,i16(modifier),margin,style)}
+	// 0070E2E2 reads the scaled initial roll while the RNG argument
+	// still occupies the stack, rather than the command at the next local.
+	margin := n.shot_intercept_margin(score,attempt,scaled)
+	if margin >= 0 {return loop_shot_intercept_result(s,table,player,i16(modifier),margin,style,free_kick)}
 	if margin < -100 {
 		delay, delay_ok := r.bounded(&s.model.random, table, 2, s.model.precision)
 		if !delay_ok {return {subject=player}}
@@ -196,7 +216,7 @@ loop_shot_intercept :: proc(s: ^Match_State, table: []i32, player: int, score: i
 }
 
 // 0070E324: reached outfield block without a referee event, below control threshold.
-loop_shot_intercept_result :: proc(s:^Match_State,table:[]i32,p:int,command,margin:i16,style:i8)->Loop_Off_Ball {
+loop_shot_intercept_result :: proc(s:^Match_State,table:[]i32,p:int,command,margin:i16,style:i8,free_kick:bool=false)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision
  _,ok:=r.bounded(&s.model.random,table,150,pc);if !ok{return {subject=p}}
  event:=loop_event(s,table,p,command);if !event.ok{return {subject=p}}
@@ -204,7 +224,7 @@ loop_shot_intercept_result :: proc(s:^Match_State,table:[]i32,p:int,command,marg
  if margin>=400{return {ok=true,subject=p,boundary=0x0070EB0F}}
  code:=u32(0x1F84)
  if a[p+0x102]==4&&(a[p+0x103]==0||a[p+0x103]==11)&&margin>200{return {ok=true,subject=p,boundary=0x0070E9E8}}
- if style==5{code=0x1F85}
+ if free_kick{code=0x21D8}else if style==5{code=0x1F85}
  message:=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(style),1})
  if !message.ok||message.boundary!=0{return message}
  put_u32(a,0x4782,read_u32(a,0x4782)-300)
@@ -226,14 +246,30 @@ loop_shot_blocked :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contes
  if a[0x8EB2]!=0{return {ok=true,subject=p,boundary=0x00704B02}}
  if read_u32(a,0xF582)==FIXTURE_BASE+u32(p){put_u32(a,0xF582,0)}
  action:=s.loop_dispatch_frame[0x88]
- if action==0x33||shot.score<=240{return {ok=true,subject=p,boundary=0x00703B25}}
- draw,ok:=r.bounded(&s.model.random,table,i32(shot.score),s.model.precision);if !ok{return {subject=p}}
+ if action==0x33||shot.score<=240&&read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x00703B25}}
+ value,bound,needs_draw:=n.shot_result_choice(shot.score,240,shot.style,0)
+ if needs_draw{
+  draw,ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !ok{return {subject=p}}
+  value,_,_=n.shot_result_choice(shot.score,240,shot.style,draw)
+ }
  // The reached dispatcher caller passes the pending-comment gate result (1).
  blocker,known:=loop_record(a,read_u32(a,0xF5AE),STRIDE);if !known{return {subject=p}}
+ on_target:=value==1||value==14||value==15
  if blocker[0x102]==4&&(blocker[0x103]==0||blocker[0x103]==11){
-  a[p+0xA]+=1;a[p+0xB]+=1
-  bonus:=u16(476);if draw<10{bonus=110}
-  put_u16(a,p+0x35,read_u16(a,p+0x35)-150+bonus)
+  a[p+0xA]+=1;put_u16(a,p+0x35,read_u16(a,p+0x35)-150)
+  if on_target{
+   a[p+0xB]+=1
+   put_u16(a,p+0x35,read_u16(a,p+0x35)+n.shot_target_bonus(value,action))
+  }
+ }
+ if !on_target{
+  // 00703CE6: this penalty is outside the central-blocker statistics gate.
+  delta:=i16(read_u16(a,p+0x39))-shot.score
+  penalty:=clamp(i32(i16(u16(delta)+240)),0,200)
+  put_u16(a,p+0x35,read_u16(a,p+0x35)-u16(penalty))
+  staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),0x5B);if !staff_ok{return {subject=p}}
+  draw,ok:=r.bounded(&s.model.random,table,i32(i8(staff[0x5A])),s.model.precision);if !ok{return {subject=p}}
+  if draw==0{return {ok=true,subject=p,boundary=0x00703D3B}}
  }
  if i8(a[0x8EA7])<0||i8(a[0x8EA7])>=9||i8(a[0x8EA8])<0||i8(a[0x8EA8])>=12{
   follow:=loop_follow_ball(s,table,p,i8(a[p+0x27]==0));if !follow.ok||follow.boundary!=0{return follow}

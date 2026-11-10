@@ -92,21 +92,34 @@ loop_accept_rank :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  if goal_kick{rank=i32(u16(read_u16(a,p+0x156)-u16(s.loop_accept_values[3])+300))}
  if action==54{rank=i32(u16(read_u16(a,p+0x186)-u16(s.loop_accept_values[3]*2)))}
  // Table slot7 (command94) uses p12A even though its opcode is 0x5E.
+ end_rank:=false
  if cross{
   y:=i8(a[p+0x103]);side:=a[p+0x27];role:=role_query(a,0,p)
-  if (y==0||y==11)&&role&0x880!=0&&role_query_secondary(a,0,p)&0x880!=0{return {ok=true,subject=p,boundary=0x006FAF8D}}
+  if (y==0||y==11)&&role&0x880!=0&&role_query_secondary(a,0,p)&0x880!=0{
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006FAF8D{return {ok=true,subject=p,boundary=0x006FAF8D}}
+   step:Loop_Off_Ball;rank,step=loop_accept_end_rank(s,p);if !step.ok||step.boundary!=0{return step};end_rank=true
+  }
   skill:=read_u16(a,p+0x12A)
+  if !end_rank {
   if y==0||y==11||(((side==1&&y<3)||(side==0&&y>8))&&role&0x880!=0){rank=i32(u16(skill-u16(s.loop_accept_values[5])))+25
   }else{rank=transmute(i32)(u32(u16(skill-u16(i32(i16(s.loop_accept_values[3]))/3)))-s.loop_accept_values[5])}
+  }
  }
  if action==7||wide_pass{
   y:=i8(a[p+0x103]);role:=role_query(a,0,p)
-  if (y==0||y==11)&&role&0x880!=0{return {ok=true,subject=p,boundary=0x006FAF59}}
+  if (y==0||y==11)&&role&0x880!=0{
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006FAF59{return {ok=true,subject=p,boundary=0x006FAF59}}
+   if role_query_secondary(a,0,p)&0x880!=0{
+    step:Loop_Off_Ball;rank,step=loop_accept_end_rank(s,p);if !step.ok||step.boundary!=0{return step};end_rank=true
+   }
+  }
+  if !end_rank {
   if y==0||y==11||(((a[p+0x27]==1&&y<3)||(a[p+0x27]==0&&y>8))&&role&0x880!=0){
    rank=i32(u16(base+25))
   }else{
    skill:=read_u16(a,p+0x11A+int(action)*2)
    rank=transmute(i32)(u32(u16(skill-u16(i32(i16(s.loop_accept_values[3]))/3)))-s.loop_accept_values[5])
+  }
   }
  }
  if i8(a[0x8EA9])==5{return {ok=true,subject=p,boundary=0x006FB3C5}}

@@ -1,0 +1,1072 @@
+{
+  "label": "g2-live-20261108d",
+  "live_roots": 60,
+  "ordinary_returns": 60,
+  "live_rng": 46202,
+  "outside_rng": 0,
+  "live_clock": [
+    496,
+    568
+  ],
+  "periods": [
+    990
+  ],
+  "return_statuses": {
+    "1": 60
+  },
+  "action11_entries": 20,
+  "action11_returns": 20,
+  "action11_linked": 19,
+  "restored_breakpoints": {
+    "7051456": "81",
+    "7034683": "3c",
+    "9490368": "51",
+    "7318848": "81",
+    "7175569": "83",
+    "7175948": "83"
+  },
+  "action11_with_return_and_next": [
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 6,
+        "serial": 2,
+        "actor": 91660206,
+        "carrier": 91660206,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91661098,
+        "from": [
+          5,
+          4
+        ],
+        "to": [
+          6,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 6,
+        "serial": 2,
+        "actor": 91660206,
+        "result": 0,
+        "carrier": 0,
+        "ball": [
+          5,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 7,
+        "serial": 3,
+        "actor": 91658868,
+        "carrier": 91658868,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91660652,
+        "from": [
+          5,
+          4
+        ],
+        "to": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 11,
+        "serial": 8,
+        "actor": 91648164,
+        "carrier": 91648164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650394,
+        "from": [
+          7,
+          4
+        ],
+        "to": [
+          8,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 11,
+        "serial": 8,
+        "actor": 91648164,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          8,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 12,
+        "serial": 9,
+        "actor": 91650394,
+        "carrier": 91650394,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91650840,
+        "from": [
+          8,
+          4
+        ],
+        "to": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 15,
+        "serial": 13,
+        "actor": 91650394,
+        "carrier": 91650394,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649502,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          5,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 15,
+        "serial": 13,
+        "actor": 91650394,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          5,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 15,
+        "serial": 14,
+        "actor": 91649502,
+        "carrier": 91649502,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650394,
+        "from": [
+          5,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 15,
+        "serial": 14,
+        "actor": 91649502,
+        "carrier": 91649502,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650394,
+        "from": [
+          5,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 15,
+        "serial": 14,
+        "actor": 91649502,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          6,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 16,
+        "serial": 15,
+        "actor": 91650394,
+        "carrier": 91650394,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91648164,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 16,
+        "serial": 15,
+        "actor": 91650394,
+        "carrier": 91650394,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91648164,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 16,
+        "serial": 15,
+        "actor": 91650394,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          6,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 17,
+        "serial": 16,
+        "actor": 91648164,
+        "carrier": 91648164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649502,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 17,
+        "serial": 16,
+        "actor": 91648164,
+        "carrier": 91648164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649502,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          5,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 17,
+        "serial": 16,
+        "actor": 91648164,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          5,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 18,
+        "serial": 17,
+        "actor": 91649502,
+        "carrier": 91649502,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91648164,
+        "from": [
+          5,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 18,
+        "serial": 17,
+        "actor": 91649502,
+        "carrier": 91649502,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91648164,
+        "from": [
+          5,
+          3
+        ],
+        "to": [
+          6,
+          3
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 18,
+        "serial": 17,
+        "actor": 91649502,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          6,
+          3
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 18,
+        "serial": 18,
+        "actor": 91648164,
+        "carrier": 91648164,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91648610,
+        "from": [
+          6,
+          3
+        ],
+        "to": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 25,
+        "serial": 24,
+        "actor": 91651286,
+        "carrier": 91651286,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650840,
+        "from": [
+          4,
+          11
+        ],
+        "to": [
+          4,
+          11
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 25,
+        "serial": 24,
+        "actor": 91651286,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          11
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 27,
+        "serial": 25,
+        "actor": 91656638,
+        "carrier": 91656638,
+        "caller": 7316108,
+        "command": 55,
+        "target": 0,
+        "from": [
+          4,
+          10
+        ],
+        "to": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 30,
+        "serial": 29,
+        "actor": 91660206,
+        "carrier": 91660206,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91660652,
+        "from": [
+          6,
+          4
+        ],
+        "to": [
+          4,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 30,
+        "serial": 29,
+        "actor": 91660206,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 31,
+        "serial": 30,
+        "actor": 91660652,
+        "carrier": 91660652,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91661098,
+        "from": [
+          4,
+          4
+        ],
+        "to": [
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 35,
+        "serial": 34,
+        "actor": 91659314,
+        "carrier": 91659314,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91657084,
+        "from": [
+          0,
+          6
+        ],
+        "to": [
+          0,
+          6
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 35,
+        "serial": 34,
+        "actor": 91659314,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          0,
+          6
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 36,
+        "serial": 35,
+        "actor": 91657084,
+        "carrier": 91657084,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91660652,
+        "from": [
+          0,
+          6
+        ],
+        "to": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 39,
+        "serial": 39,
+        "actor": 91649948,
+        "carrier": 91649948,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649056,
+        "from": [
+          1,
+          3
+        ],
+        "to": [
+          0,
+          2
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 39,
+        "serial": 39,
+        "actor": 91649948,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          0,
+          2
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 40,
+        "serial": 40,
+        "actor": 91649056,
+        "carrier": 91649056,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649948,
+        "from": [
+          0,
+          2
+        ],
+        "to": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 40,
+        "serial": 40,
+        "actor": 91649056,
+        "carrier": 91649056,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649948,
+        "from": [
+          0,
+          2
+        ],
+        "to": [
+          1,
+          2
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 40,
+        "serial": 40,
+        "actor": 91649056,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          1,
+          2
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 41,
+        "serial": 41,
+        "actor": 91649948,
+        "carrier": 91649948,
+        "caller": 7318366,
+        "command": 9,
+        "target": 0,
+        "from": [
+          1,
+          2
+        ],
+        "to": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 44,
+        "serial": 44,
+        "actor": 91658868,
+        "carrier": 91658868,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91659760,
+        "from": [
+          6,
+          6
+        ],
+        "to": [
+          4,
+          6
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 44,
+        "serial": 44,
+        "actor": 91658868,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          6
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 45,
+        "serial": 45,
+        "actor": 91659760,
+        "carrier": 91659760,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91658422,
+        "from": [
+          4,
+          6
+        ],
+        "to": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 45,
+        "serial": 45,
+        "actor": 91659760,
+        "carrier": 91659760,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91658422,
+        "from": [
+          4,
+          6
+        ],
+        "to": [
+          4,
+          8
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 45,
+        "serial": 45,
+        "actor": 91659760,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          4,
+          8
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 45,
+        "serial": 46,
+        "actor": 91658422,
+        "carrier": 91658422,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91657976,
+        "from": [
+          4,
+          8
+        ],
+        "to": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 45,
+        "serial": 46,
+        "actor": 91658422,
+        "carrier": 91658422,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91657976,
+        "from": [
+          4,
+          8
+        ],
+        "to": [
+          5,
+          8
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 45,
+        "serial": 46,
+        "actor": 91658422,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          5,
+          8
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 46,
+        "serial": 47,
+        "actor": 91657976,
+        "carrier": 91657976,
+        "caller": 7316108,
+        "command": 60,
+        "target": 91657084,
+        "from": [
+          5,
+          8
+        ],
+        "to": [
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 47,
+        "serial": 49,
+        "actor": 91649056,
+        "carrier": 91649056,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91652178,
+        "from": [
+          1,
+          3
+        ],
+        "to": [
+          1,
+          4
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 47,
+        "serial": 49,
+        "actor": 91649056,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          1,
+          4
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 48,
+        "serial": 50,
+        "actor": 91652178,
+        "carrier": 91652178,
+        "caller": 7318366,
+        "command": 9,
+        "target": 0,
+        "from": [
+          1,
+          4
+        ],
+        "to": [
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 57,
+        "serial": 58,
+        "actor": 91648164,
+        "carrier": 91648164,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650840,
+        "from": [
+          3,
+          4
+        ],
+        "to": [
+          3,
+          6
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 57,
+        "serial": 58,
+        "actor": 91648164,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          6
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 57,
+        "serial": 59,
+        "actor": 91650840,
+        "carrier": 91650840,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649948,
+        "from": [
+          3,
+          6
+        ],
+        "to": [
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 57,
+        "serial": 59,
+        "actor": 91650840,
+        "carrier": 91650840,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91649948,
+        "from": [
+          3,
+          6
+        ],
+        "to": [
+          1,
+          6
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 57,
+        "serial": 59,
+        "actor": 91650840,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          1,
+          6
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 58,
+        "serial": 60,
+        "actor": 91649948,
+        "carrier": 91649948,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650840,
+        "from": [
+          1,
+          6
+        ],
+        "to": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "entry": {
+        "event": "action_entry",
+        "root": 58,
+        "serial": 60,
+        "actor": 91649948,
+        "carrier": 91649948,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650840,
+        "from": [
+          1,
+          6
+        ],
+        "to": [
+          3,
+          6
+        ]
+      },
+      "outcome": {
+        "event": "action_return",
+        "root": 58,
+        "serial": 60,
+        "actor": 91649948,
+        "result": 1,
+        "carrier": 0,
+        "ball": [
+          3,
+          6
+        ]
+      },
+      "next_action": {
+        "event": "action_entry",
+        "root": 59,
+        "serial": 61,
+        "actor": 91650840,
+        "carrier": 91650840,
+        "caller": 7316108,
+        "command": 11,
+        "target": 91650394,
+        "from": [
+          3,
+          6
+        ],
+        "to": [
+          5,
+          6
+        ]
+      }
+    }
+  ],
+  "trace_sha256": "c2f2877c5553af7f53cf61296279fff08c22a82fcec6152fcc876a8be089ab78",
+  "exit_snapshot_present": true,
+  "queue_ring_samples": 120,
+  "caller_rng_windows": [],
+  "formatter_width_comparison": {
+    "measurements": 0,
+    "below_300": 0,
+    "at_least_300": 0,
+    "samples": []
+  },
+  "display_queue_comparison": {
+    "exit": 0,
+    "output": "after_root=28 fragments=1 ring_bytes=216\nafter_root=36 fragments=1 ring_bytes=216\nafter_root=40 fragments=1 ring_bytes=216\nafter_root=55 fragments=1 ring_bytes=216\n",
+    "context_sha256": "705f32a5b75c5f66988547660f208445a172cabde9678a7263757bf86a0a9865",
+    "roots": [
+      28,
+      36,
+      40,
+      55
+    ]
+  },
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "comparison_blockers": [
+    "The port stops in root 35 at 0084B8B0: restart tactical preparation is not integrated."
+  ],
+  "prepare_exit": 0,
+  "odin_exit": 3,
+  "odin_stdout": "live_event_registry_loaded=229\nlive-action entry 0 536892806 536892806 60 536893252 2 5 5 6\nlive-action entry 4 536899050 536899050 60 536901726 6 8 5 5\nlive-action entry 6 536901726 536901726 11 536902618 5 4 6 4\nlive-action return 6 536901726 0 0 5 4\nlive-action entry 7 536900388 536900388 60 536902172 5 4 4 1\nlive-action entry 9 536889238 536889238 31 536891022 4 1 5 3\nlive-action entry 9 536891022 536891022 61 536890576 5 3 3 3\nlive-action entry 10 536890576 536890576 31 536891022 3 3 5 4\nlive-action entry 10 536891022 536891022 61 536889684 5 4 7 4\nlive-action entry 11 536889684 536889684 11 536891914 7 4 8 4\nlive-action return 11 536889684 0 1 8 4\nlive-action entry 12 536891914 536891914 60 536892360 8 4 5 6\nlive-action entry 13 536900834 536900834 61 536901280 4 6 5 5\nlive-action entry 14 536901280 536901280 60 536901726 5 5 4 2\nlive-action entry 15 536891022 536891022 61 536891914 5 3 6 3\nlive-action entry 15 536891914 536891914 11 536891022 6 3 5 3\nlive-action return 15 536891914 0 1 5 3\nlive-action entry 15 536891022 536891022 11 536891914 5 3 6 3\nlive-action return 15 536891022 0 1 6 3\nlive-action entry 16 536891914 536891914 11 536889684 6 3 6 3\nlive-action return 16 536891914 0 1 6 3\nlive-action entry 17 536889684 536889684 11 536891022 6 3 5 3\nlive-action return 17 536889684 0 1 5 3\nlive-action entry 18 536891022 536891022 11 536889684 5 3 6 3\nlive-action return 18 536891022 0 1 6 3\nlive-action entry 18 536889684 536889684 60 536890130 6 3 3 4\nlive-action entry 18 536890130 536890130 31 536891468 3 4 4 6\nlive-action entry 18 536891468 536891468 61 536892360 4 6 4 7\nlive-action entry 19 536892360 536892360 60 536892806 4 7 4 10\nlive-action entry 19 536892806 536892806 92 0 4 10 1 10\nlive-action entry 24 536893698 536893698 7 536893252 0 11 4 11\nlive-action entry 25 536892806 536892806 11 536892360 4 11 4 11\nlive-action return 25 536892806 0 1 4 11\nlive-action entry 27 536898158 536898158 55 0 4 10 4 6\nlive-action entry 27 536891468 536891468 61 536892360 4 6 5 7\nlive-action entry 29 536902618 536902618 60 536902172 7 6 4 4\nlive-action entry 29 536902172 536902172 61 536901726 4 4 6 4\nlive-action entry 30 536901726 536901726 11 536902172 6 4 4 4\nlive-action return 30 536901726 0 1 4 4\nlive-action entry 31 536902172 536902172 60 536902618 4 4 7 3\nlive-action entry 32 536902618 536902618 31 536902172 7 4 5 3\nlive-action entry 33 536891468 536891468 9 0 5 2 0 6\nlive-queue samples 71 71\nlive-physical samples 71\n",
+  "odin_stderr": "early stop in continuous run 35 Match_Loop_Result{ok = true, boundary = 8698032, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 538, clock_after = 539, reason = \"restart tactical preparation is not integrated\"} observed 27039 arrival [201, 1084227584, 92, 12, 65533, 3, 12, 325] dispatch rank 8705 phase 0 action args [5, 2, 9, 1, 0, 0, 6]\nRNG shared prefix 27039 port count 27039 original count 46202\nlive_root_returns_matched=35\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_physical_state_comparison": {
+    "compared": 71,
+    "player10a_bytes": 40,
+    "cellcount_bytes": 216,
+    "first_difference": null
+  },
+  "odin_early_stop": {
+    "root": 35,
+    "ok": true,
+    "boundary": "0084B8B0",
+    "reason": "restart tactical preparation is not integrated"
+  },
+  "odin_matched_rng": 27039,
+  "odin_caller_display": {
+    "port_draws": 0,
+    "live_draws": 0,
+    "widths_by_root": {},
+    "matched": false
+  },
+  "odin_action_comparison": {
+    "port_events": 42,
+    "live_events": 82,
+    "matched_prefix_events": 42,
+    "command11_matched_through_next_action": 9,
+    "command11_last_next_root": 31,
+    "first_port": null,
+    "first_live": [
+      "entry",
+      [
+        35,
+        536898604,
+        536898604,
+        54,
+        536900834,
+        0,
+        6,
+        0,
+        6
+      ]
+    ]
+  },
+  "odin_root_queue_comparison": {
+    "compared": 71,
+    "matched": 71
+  },
+  "g3_evidence": {
+    "complete_roots": 35,
+    "clock": [
+      496,
+      538
+    ],
+    "ordered_rng": 27039,
+    "first_boundary": "0084B8B0",
+    "boundary_root": 35,
+    "next_native_rng_site": "006C63E2"
+  },
+  "g3_complete": false,
+  "g2_ordinary_window_complete": false,
+  "g2_complete": false,
+  "scope": "Root samples and ordered RNG, with separate evidence for action events and caller display when captured. Period effects require their own comparison."
+}

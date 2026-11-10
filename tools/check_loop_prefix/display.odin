@@ -18,7 +18,7 @@ load_display :: proc(path: string, display: ^Live_Display) -> bool {
  if err!=nil || len(data)<8 {return false}
  templates, glyphs := int(u32le(data)), int(u32le(data[4:]))
  pos := 8
- if templates<1 || templates>4096 || glyphs<1 || glyphs>(len(data)-pos)/16 {return false}
+ if templates<1 || templates>4096 || glyphs<0 || glyphs>(len(data)-pos)/16 {return false}
  display.glyphs = make(map[u16]g.Commentary_Glyph_Metrics)
  for _ in 0..<glyphs {
   code := u32le(data[pos:])

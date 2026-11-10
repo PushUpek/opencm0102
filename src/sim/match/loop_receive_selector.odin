@@ -59,7 +59,7 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_C
    variant,valid_variant:=r.bounded(&s.model.random,table,4,pc);if !valid_variant||variant<0||variant>3{return {subject=p}}
    codes:=[4]u8{42,45,43,46};first_command=codes[variant];fallback_command=34;bonus_command=44
    cover_ok:bool;cover,ahead,cover_ok=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}
-  }else if context_command==21 {
+  }else if context_command==21||read_u32(a,0xFF324)>=113&&context_command==46 {
    distance:=n.action_target_reload(initial.distance)
    bound:=i32(0)
    needs_contest:=role==1
@@ -82,6 +82,7 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_C
     if admission_value<=third{continue}
    }
    variant,variant_ok:=r.bounded(&s.model.random,table,5,pc);if !variant_ok{return {subject=p}};bonus_command=variant==0?i8(47):i8(-1)
+   if context_command==46{cover_ok:bool;cover,ahead,cover_ok=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}}
   }else if after_shot {
    if role!=1||g.position_box_target(initial.side,i8(record[0x102]),i8(record[0x103])) {
     base:=i32(4);if read_u16(record,0x198)&0x100!=0{base=2}

@@ -1,0 +1,297 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-09T19:07:28.737980+00:00",
+  "profile": "core",
+  "only": [
+    "coach_role_fit",
+    "player_history",
+    "player_history_paused_raw",
+    "coach_history_score",
+    "coach_ability_score",
+    "coach_tactical_score",
+    "coach_condition_score"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "24414ee6f9e2bbc26477db1b5cf8e4ce52c4bae9662671ad113cf6425c8683af",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "Mac.lan",
+  "summary": {
+    "pass": 7,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "coach_role_fit",
+      "checker": "tools/check_coach_role_fit",
+      "corpus": "build/g2-coach-role-fit-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_role_fit=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-role-fit-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_role_fit",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_role_fit",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.715
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_role_fit=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.206,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_role_fit",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-role-fit-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "e1074a6305621fb859dd303404cd49339206a12f2b3c281b53f08dfb820dd61f",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_role_fit/main.odin": "cf3ed8bbea53ad5a1b14a564b114ee8e78d2f76ed1dd48d616841e2ef393b343"
+      }
+    },
+    {
+      "id": "player_history",
+      "checker": "tools/check_player_history",
+      "corpus": "build/g2-player-history-original.bin",
+      "args": [],
+      "expect": "cases=196608 player_history=true exact80=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/player-history-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_player_history",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/player_history",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.759
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 player_history=true exact80=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.236,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/player_history",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-player-history-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "4500bbd296df2dfd1ef832c7162ab554b8ba39a9c7505f15209b342e44a0bdbb",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_player_history/main.odin": "03ec7270b02fa3d1e67ba8d7f25a08f6894c4a05b90e53b371fabcf23df42f3d"
+      }
+    },
+    {
+      "id": "player_history_paused_raw",
+      "checker": "tools/check_player_history",
+      "corpus": "build/g2-coach-history-paused-native.bin",
+      "args": [],
+      "expect": "cases=1674 player_history=true exact80=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-history-paused-original-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "reused_from": "build/audit-bin/player_history",
+        "source_fingerprint": "5a9378336a67195bf8a8ec8ed0f4a4b78ae527c4db3b3ec8c3544fdd92ec040b",
+        "binary_sha256": "2596aaa74533eb2426aa33c4303655fcd1cce67ca543a8ca5ab4f489159634e1"
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=1674 player_history=true exact80=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.02,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/player_history_paused_raw",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-history-paused-native.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "c3f3c7b28b1aa7f099daf73a45e7434b75c842aaa96b820a3319d83673408de2",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_player_history/main.odin": "03ec7270b02fa3d1e67ba8d7f25a08f6894c4a05b90e53b371fabcf23df42f3d"
+      }
+    },
+    {
+      "id": "coach_history_score",
+      "checker": "tools/check_coach_history_score",
+      "corpus": "build/g2-coach-history-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_history_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-history-score-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_history_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_history_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.907
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_history_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.23,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_history_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-history-score-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "b5416137336dcdd2850452749aa46c84688739e60ddc427962a005d0bdaa4225",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_history_score/main.odin": "3ea96b5c93c7c8ccc3f31ced60db2e269335c54297986800433644be6db5e463"
+      }
+    },
+    {
+      "id": "coach_ability_score",
+      "checker": "tools/check_coach_ability_score",
+      "corpus": "build/g2-coach-ability-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_ability_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-ability-score-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_ability_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_ability_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.807
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_ability_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.221,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_ability_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-ability-score-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "62cf0e26a04243121d537763fdc210dad7ec73628a2ded9a617a8a4a5d3f194d",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_ability_score/main.odin": "76e5cfcd85c80d8fca1ae47b8f778c8043be7d49404127816279080778baf2a4"
+      }
+    },
+    {
+      "id": "coach_tactical_score",
+      "checker": "tools/check_coach_tactical_score",
+      "corpus": "build/g2-coach-tactical-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_tactical_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-tactical-score-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_tactical_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_tactical_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.74
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_tactical_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.229,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_tactical_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-tactical-score-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "3ce66ea08d4420d5abac642a9e337efe8eef2ee6018b749555e928cfada9e2e1",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_tactical_score/main.odin": "3fd9ae63e1302731483a73dd90de53f88f8a27f010488f5d604196126db75605"
+      }
+    },
+    {
+      "id": "coach_condition_score",
+      "checker": "tools/check_coach_condition_score",
+      "corpus": "build/g2-coach-condition-score-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_condition_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-condition-score-2026-11-09.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_condition_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_condition_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.761
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 coach_condition_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.208,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_condition_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g2-coach-condition-score-original.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "6f79b5dfcd408f455f20d28d446d9392bc02abc71d3ecef5c36d11657cab1002",
+      "inputs_sha256": {},
+      "sources_sha256": {
+        "tools/check_coach_condition_score/main.odin": "b9ae061d5babb61360294e085eeb981bbfb27f570b11107618f6527561be916f"
+      }
+    }
+  ]
+}

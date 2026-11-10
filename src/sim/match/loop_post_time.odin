@@ -9,6 +9,6 @@ loop_post_time :: proc(s:^Match_State,table:[]i32,p:int,after_action:bool)->Loop
  bound:=n.sb_ftol(n.sb_mul(n.sb_int(value),n.sb_f64(0x3FE999999999999A),s.model.precision))
  second,valid:=r.bounded(&s.model.random,table,bound,s.model.precision);if !valid{return {subject=p}}
  a[0x8EB7]+=u8(second)
- if after_action&&a[0x8EB5]!=0{return {ok=true,subject=p,boundary=0x006D0B60}}
+ if after_action&&a[0x8EB5]!=0{return loop_injury_notice(s,table,p)}
  return {ok=true,subject=p}
 }

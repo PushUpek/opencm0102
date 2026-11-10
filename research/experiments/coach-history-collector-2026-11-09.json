@@ -1,0 +1,19 @@
+{
+  "sparse_graph": true,
+  "unaligned_39_byte_index": true,
+  "negative_record_indices_are_absent": true,
+  "player_out_of_range_skipped": true,
+  "duplicate_info_pointer_deduplicated": true,
+  "records": 9,
+  "detected": [
+    "changed_snapshot",
+    "unbounded_record_index"
+  ],
+  "sources_sha256": {
+    "tools/runtime_probe/capture_coach_history_context.py": "301a2e552770e1b88428f29eaaaf1e0d8aec6ec135221207e163d8484bdda519",
+    "tools/runtime_probe/check_coach_history_capture.py": "3712fc4ff1c3fbe9ee2fb9f5f2517096014d81e7ced5470b9175560d925b0947",
+    "tools/runtime_probe/capture_loop_input.py": "bc1b18915d2ff27619053ce016fa3620c9d1fd351e05c22e9f106af0b62d99b1",
+    "tools/runtime_probe/run_loop_entry_capture.py": "43b75478121866be34e8e2ed5d47cde6915b00208cdf345f99798433addfae05"
+  },
+  "scope": "Collector contract test with artificial memory reader. No native capture and no live G2 coverage."
+}

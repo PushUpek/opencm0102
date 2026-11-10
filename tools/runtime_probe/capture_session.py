@@ -3,7 +3,9 @@
 import argparse
 import json
 import struct
+import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
 from capture_match import isolated_paths
 from capture_records import u32
 from run import ROOT, TARGET, WINE, CC, digest, run
@@ -21,10 +23,13 @@ class Reader:
         result = []
         for start in range(0, len(plan), 128):
             chunk = plan[start:start + 128]
-            path = ROOT / 'build/session-read-plan.txt'
-            path.write_text(''.join(f'{address} {size}\n' for _, address, size in chunk))
-            records = json.loads(run(self.wine + [str(ROOT / 'build/read_records.exe'), str(self.pid),
-                                                 'Z:' + str(path).replace('/', '\\')]))
+            # Concurrent captures must never overwrite another reader's plan
+            # while its Wine process is opening the file.
+            with tempfile.TemporaryDirectory(prefix='session-read-',dir=ROOT/'build') as directory:
+                path = Path(directory)/'plan.txt'
+                path.write_text(''.join(f'{address} {size}\n' for _, address, size in chunk))
+                records = json.loads(run(self.wine + [str(ROOT / 'build/read_records.exe'), str(self.pid),
+                                                     'Z:' + str(path).replace('/', '\\')]))
             assert len(records) == len(chunk)
             for item, (label, address, size) in zip(records, chunk):
                 assert item['address'] == address and item['size'] == size

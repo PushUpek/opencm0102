@@ -5,8 +5,10 @@ import r "../random"
 
 // Selected opponent after006CFE10 returns at006F0E7A. Reached source state17
 // branches to006F124F, then announces the duel unless the opponent is a keeper.
-loop_carrier_contest :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+loop_carrier_contest :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:];selected:=s.loop_carrier_selected;target:=selected[0]
+ s.loop_carrier_score_unknown=false
  q:=int(target-FIXTURE_BASE);if q<PLAYERS||q+STRIDE>len(a){return {subject=p}}
  prior:=read_u16(a,p+0x198)
  prior_other:=prior!=15&&prior!=16&&prior!=17&&prior!=18
@@ -34,11 +36,15 @@ loop_carrier_contest :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   }
  }
  s.loop_carrier_direction_args={target,FIXTURE_BASE+u32(p),selected[2],0xFFFFFFFF,0}
- input,ok:=loop_pair_direction_input(s,p,s.loop_carrier_direction_args);if !ok{return {subject=p}}
- result,valid:=g.action_direction_complete(input,table);if !valid{return {subject=p}}
+ input,ok:=loop_pair_direction_input(s,p,s.loop_carrier_direction_args,allow_missing_context=true);if !ok{return {subject=p}}
+ // A successful 19/33/34 reaches apply through either carrier route. The
+ // optional prelude reads only the common result and special flag.
+ defer_score:=read_u32(a,0xFF324)>=111
+ result,valid:=g.action_direction_complete(input,table,context_unknown=read_u32(a,0xFF100)!=0x31524944,defer_context_score=defer_score);if !valid{return {subject=p}}
  copy(a[q:q+STRIDE],result.players[0][:]);copy(a[p:p+STRIDE],result.players[1][:])
  copy(a[0x475A:0x476A],result.prefix.phase[:]);put_u16(a,0xF5BA,u16(result.prefix.balance));s.model.random=result.random
  s.loop_carrier_direction_values={u32(result.value),u32(result.outputs[1]),u32(result.outputs[2]),u32(result.outputs[0])}
+ s.loop_carrier_score_unknown=result.score_unknown;s.loop_carrier_score_alternative=result.alternative_score
  if result.prefix.boundary!=0{return {ok=true,subject=p,boundary=result.prefix.boundary}}
  if prior_other&&read_u32(a,0xFF324)>=83{
   if read_u32(a,0xFF324)<84{return {ok=true,subject=p,boundary=0x006F131F}}
@@ -49,7 +55,8 @@ loop_carrier_contest :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 }
 
 // 006F12B4 -> 006F1E59. The direction call was skipped and its flag is zero.
-loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_Ball {
+loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:]
  selected:=s.loop_carrier_selected
  put_u16(a,q+0x198,u16(i16(i8(selected[2]))))
@@ -65,7 +72,8 @@ loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Of
 }
 
 // Both direction outcomes reach 006F283A when the carrier keeps the ball.
-loop_carrier_outscore :: proc(s:^Match_State,table:[]i32,p,q:int,score:i16)->Loop_Off_Ball {
+loop_carrier_outscore :: proc(s:^Match_State,table:[]i32,p,q:int,score:i16) -> Loop_Off_Ball {
+
  a:=s.fixture.arena[:]
  shared:=loop_carrier_advantage(s,table,p,score)
  if !shared.ok||shared.boundary!=0{return shared}

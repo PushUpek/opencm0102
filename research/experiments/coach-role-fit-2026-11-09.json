@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-09T19:06:13.778784+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "006E3076",
+    "006E3623"
+  ],
+  "cases": 196608,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "mismatches": 0,
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "control_word_and_top_preserved": true,
+  "checker_stdout": "cases=196608 coach_role_fit=true mismatches=0",
+  "corpus_sha256": "e1074a6305621fb859dd303404cd49339206a12f2b3c281b53f08dfb820dd61f",
+  "oracle_sha256": "40d7d4953239c51ea45ec7392edaaeda17f2aeb617519c3555bc8b7a32d23e68",
+  "checker_sha256": "a6c5b2481cac700effd3bb90c6d7ff898b463d7ce349d19bc9871c75b78daa69",
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_role_fit.c": "a4cb32e5209e2c587118a886f4127c03e6cf8fba3ab948ccebf937491f2e25d2",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_coach_role_fit.py": "29a71957e1141afc7028dcc82531580500340c9acfe9307f815f5870de8b947e",
+    "tools/check_coach_role_fit/main.odin": "cf3ed8bbea53ad5a1b14a564b114ee8e78d2f76ed1dd48d616841e2ef393b343",
+    "src/sim/geometry/coach_role_fit.odin": "762d011ad165bd9a518887c43abb1c27e0440198f31221780fd88eb0e6c866a2",
+    "src/sim/records/player_actual_role.odin": "c063837ce8db65a46d358438dfbe660037ab82f46c591a9054c53a2a78a7006c"
+  },
+  "memory_adapters": [
+    "explicit register and stack slice inputs",
+    "19 immutable role-weight operands rebased",
+    "2 immutable half operands rebased",
+    "jump out before006E3623"
+  ],
+  "scope": "Original005B7D20 actual role plus position suitability arithmetic inside006E2F20. Includes all13-bit target role masks, missing/goalkeeper/outfield actual-role classes, secondary roles, policy200/400, attribute0..20 and signed side bonuses. Actual role is a component input, not a replacement in production. Executes real CRT FTOL. No complete006E2F20, no live coach continuation, no extra completed G2 roots."
+}

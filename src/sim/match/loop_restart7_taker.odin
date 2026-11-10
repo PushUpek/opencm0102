@@ -11,7 +11,10 @@ loop_restart7_taker :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  wide:=x<2||x>6
  own_goal_line:=side==0&&y<=1||side==1&&y>=10
  full_kind7:=kind==7&&mode>=110
- if side>1||x<0||x>8||((wide||own_goal_line)&&!full_kind7)||(kind!=7&&(kind!=6||mode<93)){return {ok=true,boundary=0x006CEB90}}
+ // 006CEC77 admits the keeper for both kind 6 and 7 on the central
+ // own goal line; both use the ordinary 006CF556 distance score below.
+ defensive_free:=kind==6&&mode>=113&&own_goal_line&&!wide
+ if side>1||x<0||x>8||((wide||own_goal_line)&&!full_kind7&&!defensive_free)||(kind!=7&&(kind!=6||mode<93)){return {ok=true,boundary=0x006CEB90}}
  goal_distance,ok:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !ok{return {}}
  d,valid:=n.sb_f32(transmute(u32)goal_distance);if !valid{return {}}
  best:=-1

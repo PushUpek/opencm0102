@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-09T07:44:08.040811+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_range": [
+    "0070E2DB..0070E2F4"
+  ],
+  "cases": 196608,
+  "mismatches": 0,
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "score_words": [
+    -32768,
+    32767
+  ],
+  "scaled_roll_domain": "varied signed32 including wrapping",
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "write_footprint": "registers and scratch stack only",
+  "checker_stdout": "cases=196608 shot_intercept_margin=true mismatches=0",
+  "corpus_sha256": "9d23f6174efd180f8db7ad87f6a893fb8c5c4f2c5656c96cc9320526ec2f22bf",
+  "oracle_sha256": "ed9f10ba4e143ba17738838413151cd5e176e928dd1e61320fd0a9ce9c868b95",
+  "sources_sha256": {
+    "tools/penalty_oracle/shot_intercept_margin.c": "db8839ddeb50fdcc2afc3735f4f0188f1c97203a0a133e147b221ba3616f614d",
+    "tools/penalty_oracle/run_shot_intercept_margin.py": "783a036b895c7875f4afaa298b6bff8630da079526d52eb69fa516eba13dc0a5",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_shot_intercept_margin/main.odin": "07b92751256fb02032efbd899f8f7b8f3773a661c5d93347988b02b394168f20",
+    "src/sim/numeric/shot_intercept_margin.odin": "622c1ba0f5741dcbb8e5db62681e0217e949dcf1782bddc92bc0b3bacc0dd311",
+    "src/sim/match/loop_shot_goal_line.odin": "03d81b3727d188dc64a36d85d10b3314b4f8b46a9f8e4c11af98b314bcad5e2a"
+  },
+  "scope": "Original signed division and low-word interception margin. All signed score words, varied attempts and signed32 scaled rolls. The fake next local contains a distinct command value. PC24/53/64 CW/TOP, identical repeat and output-bit mutation. Not additional live match roots."
+}
