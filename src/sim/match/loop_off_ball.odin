@@ -27,6 +27,7 @@ loop_scan_reactions :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_B
 // its call and before any later state/condition/energy writes in the caller.
 loop_off_ball :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_Ball {
 	a := s.fixture.arena[:];pc := s.model.precision
+	r.Debug_Player = (p-PLAYERS)/STRIDE
 	carrier := read_u32(a,0xF582) == FIXTURE_BASE+u32(p)
 	role := role_query(a,0,p)
 	side := a[p+0x27];if side > 1 {return {subject=p}}

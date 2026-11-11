@@ -29,11 +29,12 @@ valid :: proc(state: State,table: []i32,precision: Precision) -> bool {
 // 0x0090CFC0, including signed bounds, recursive large-bound branch and zero no-op.
 // Table must contain the verified nonnegative values from the target EXE.
 Debug_Draws: bool
+Debug_Player: int
 
 bounded :: proc(state: ^State,table: []i32,bound: i32,precision: Precision,loc := #caller_location) -> (result: i32,ok: bool) {
 	if bounded_entry_observer != nil {bounded_entry_observer(state^, bound, precision)}
 	if !valid(state^,table,precision) {return 0,false}
-	if Debug_Draws {fmt.eprintln("DRAW",bound,loc.line,loc.file_path)}
+	if Debug_Draws {fmt.eprintln("DRAW",bound,loc.line,loc.file_path,Debug_Player)}
 	if bound==0 {return 0,true}
 	state.index+=1
 	if state.index==TABLE_COUNT {state.index=0;state.bias=crt_next(&state.crt)&65535}
