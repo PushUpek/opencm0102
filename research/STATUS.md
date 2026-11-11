@@ -1,5 +1,23 @@
 # STATUS — 2026-11-07
 
+## G4: stan po sesji 2026-11-11 (noc)
+
+**Nowe:** okno `g4-live-20261111b` (druga połowa, 40 obiegów, zegar
+228–274, 32 237 RNG) — kolejka i stan fizyczny zgodne, ale rozjazd RNG
+w obiegu 0 przy 456 (`0x7104CD`, 20 vs 50).
+
+**Narzędzia:** `random.Debug_Player` — każde losowanie `DSH_DRAW` ma
+granicę, miejsce i gracza; poprawione porównanie trybu na strict
+less-than (`8ef1ed4`).
+
+**Zweryfikowane i wierne:** filtr `0x1AA`, filtr pozycji piłki (nie na
+ścieżce), rzut monetą `0x8EAE`, operandy trybu, stała `0.0078125`,
+bramka kandydatów `0x6F4600`.
+
+**Otwarte:** 2 × 900 dla p29 — oryginał ich tam nie ma; potrzebny ślad
+stosu wywołań `loop_scan_reactions`. Do tego T15/T16 (ciągły przebieg)
+i arytmetyka publikacji.
+
 ## G4: stan po sesji 2026-11-10 (wieczór)
 
 **Zrobione:** T14 domknięte; pięć nowych okien live (w tym 23 obiegi /
