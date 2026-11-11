@@ -23,6 +23,10 @@ w kolejności **przed sortowaniem**.
 `make player-list`.
 
 Granice: `00945333` (qsort) i zapis globalnego `DAT_00B67A64` — zwracane
-jako `sort_boundary`/`global_write`, nie wykonane.
+jako `sort_boundary`/`global_write`, nie wykonane w `build_player_list`.
+Sam sort wykonuje `sort_player_list` (`00945333` z komparatorem
+`006BD840`); **zweryfikowany oracle'em 12 288/0** (równe wagi, carrier,
+priorytet, trzy precyzje) — check `player_list_sort` w profilu core.
+[Dowody](../experiments/player-list-sort-2026-11-11.json).
 
 Pokrycie callees pętli: **14/51 (27%)**.

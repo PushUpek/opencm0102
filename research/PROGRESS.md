@@ -1,5 +1,17 @@
 # Postęp analizy CM 01/02
 
+## G4: sort listy graczy oracle 12 288/0 (2026-11-11)
+
+Oryginalne `00945333/00945487` z komparatorem `006BD840` w prywatnym
+procesie (obraz pod bazą zadeklarowaną, przeliczone trzy absolutne
+operandy) porównane z `player_list_qsort`/`player_list_compare`:
+12 288 przypadków / 0 różnic — równe wagi, carrier, priorytet `0x91DE`,
+2–40 pozycji, trzy precyzje x87; powtórka identyczna, mutacja wykryta.
+Check `player_list_sort` w profilu core (523 checki).
+**Hipoteza permutacji remisów odrzucona** — rozjazd `h`/`i` w obiegu 0
+pochodzi ze stanu wejściowego sortowania, nie z sortu.
+[Dowody](experiments/player-list-sort-2026-11-11.json).
+
 ## G2: graf ligi i nowy pełny pomiar F (2026-11-10)
 
 Natywny F zakończony: 824 obiegi, 1648 pełnych próbek, FT1019, 6/6 instrukcji

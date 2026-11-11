@@ -9298,6 +9298,17 @@
       "profile": "core",
       "report": "research/experiments/g2-full-live-20261110f-coach116-partial154732-window.json",
       "validation": "Same held D with input-only115 context, whole score/assignment, unchanged roster continuation, team/player refresh and scalar <d> marker. Ordinary roots0..171; no invented exit arena. G2 remains open at later006E1318 league dependency."
+    },
+    {
+      "id": "player_list_sort",
+      "checker": "tools/check_player_list_sort",
+      "corpus": "build/player-list-sort-original.bin",
+      "args": [],
+      "inputs": [],
+      "expect": "cases=12288 player_list_sort=true mismatches=0",
+      "profile": "core",
+      "report": "research/experiments/player-list-sort-2026-11-11.json",
+      "validation": "Private original code oracle; exact 00945333/00945487 permutation with the 006BD840 comparator, including equal weights, carrier, 0x91DE priority and all three x87 precisions. Synthetic 64 KiB match arena; does not attach to the game."
     }
   ]
 }

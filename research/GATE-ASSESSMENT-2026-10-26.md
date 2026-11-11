@@ -268,8 +268,15 @@ przeszło 23 obiegi i zatrzymało się dopiero na `006DF460`
 (przygotowanie taktyczne wznowienia). Świeże okna `h`/`i` stają
 wcześniej, w obiegu 0: port przetwarza innego gracza niż oryginał
 w `0x7103E0`/selekcji (kolejność po sortowaniu listy; waga, priorytet
-`0x91DE`, carrier i znak comparatora są zgodne — otwarta pozostaje
-permutacja remisów w qsortcie `00945333/00945487`).
+`0x91DE`, carrier i znak comparatora są zgodne).
+
+**Aktualizacja (2026-11-11):** sort listy `00945333/00945487` z
+komparatorem `006BD840` zweryfikowany oracle'em z oryginalnego x86 —
+**12 288 przypadków / 0 różnic**, w tym równe wagi, carrier, priorytet
+i trzy precyzje x87. Check `player_list_sort` w profilu core (523).
+**Permutacja remisów nie jest** przyczyną rozjazdu `h`/`i`; pozostaje
+stan wejściowy sortowania (pola zawodników, carrier/priorytet, skład
+listy). [Dowody](experiments/player-list-sort-2026-11-11.json).
 
 **Wniosek:** G4 pozostaje otwarta na dwóch warunkach: ciągły przebieg
 495/990 (wymaga żywego meczu) oraz ukończenie portu publikacji.

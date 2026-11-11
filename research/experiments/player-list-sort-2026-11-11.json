@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-11T22:16:06.273198+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_functions": [
+    "00945333",
+    "00945487",
+    "009454D5",
+    "006BD840",
+    "00945640"
+  ],
+  "precision": [
+    24,
+    53,
+    64
+  ],
+  "cases": 12288,
+  "scope": "Private PE execution with the image mapped at its declared 0x400000 base; the original sort and comparator run on a synthetic 64 KiB match arena. Covers equal weights, carrier, 0x91DE priority, 2..40 entries and all three x87 precisions. Does not attach to the game or feed native results to production.",
+  "corpus": "build/player-list-sort-original.bin",
+  "corpus_sha256": "76d7b730a550c681bbde91b023be4e52fcc1a0d9538c518f2e4c1a712548093f",
+  "repeat_identical": true,
+  "single_bit_mutation_detected": true,
+  "sources_sha256": {
+    "tools/penalty_oracle/player_list_sort.c": "1a8927219c25cc1451236b0915c2bfbe126d34be05065868e6731b4572401220",
+    "tools/penalty_oracle/run_player_list_sort.py": "a6af3406ab5cf85da3fa9d293bb950c4ef4405f3e0a90454de8bca4cb74f14ae",
+    "tools/check_player_list_sort/main.odin": "374e1c5e3fa119060e19a7f777053994273c5243cd2777092c34b9d13d2e7d34",
+    "src/sim/match/player_list.odin": "5b34e4b976698b8e3cc360111cc147f697546c3414e7bd53bdf65e263be651fb"
+  },
+  "oracle_sha256": "b453f8d92dc25271381e0c01c5c1283aa4e51a12672605959a2ad556df7d3ed3",
+  "checker_sha256": "786034fc161e227e31ffb667d825983eb16012311588d3f05a7cee1cf62af267",
+  "stdout": "cases=12288 player_list_sort=true mismatches=0"
+}

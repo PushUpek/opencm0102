@@ -1,5 +1,27 @@
 # STATUS — 2026-11-07
 
+## G4: sort listy graczy zweryfikowany oracle'em (2026-11-11, noc)
+
+**Zrobione:** oryginalne `00945333/00945487` z komparatorem `006BD840`
+uruchomione w prywatnym procesie (obraz pod zadeklarowaną bazą, trzy
+absolutne operandy przeliczone) i porównane z `player_list_qsort` /
+`player_list_compare`: **12 288 przypadków / 0 różnic** — równe wagi,
+carrier, priorytet `0x91DE`, 2–40 pozycji i trzy precyzje x87; powtórka
+identyczna, mutacja wykryta. Check `player_list_sort` w profilu core
+(523 checki). [Dowody](experiments/player-list-sort-2026-11-11.json),
+[narzędzie](../tools/penalty_oracle/run_player_list_sort.py).
+
+**Wniosek:** hipoteza „permutacja remisów w qsortcie bibliotecznym różni
+kolejność graczy" jest **odrzucona** — port sortuje tak samo jak
+oryginał, także przy równych wagach. Rozjazd okien `h`/`i` w obiegu 0
+musi pochodzić ze **stanu wejściowego sortowania** (pola zawodników
+`+0x3B/+0x4D/+0x104/+0x105`, carrier `0xF582`, priorytet `0x91DE` albo
+skład listy `0x8EB8`), a nie z samego sortu.
+
+**Następny krok:** zrzucić w porcie listę i wagi w punkcie `0x6BD760`
+i porównać je z natywnym przebiegiem na tej samej arenie; dopiero potem
+szukać różnicy w `accumulate`/`condition_update`.
+
 ## G4: stan po sesji 2026-11-11 (noc)
 
 **Nowe:** okno `g4-live-20261111b` (druga połowa, 40 obiegów, zegar
