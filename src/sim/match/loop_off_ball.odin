@@ -37,7 +37,7 @@ loop_off_ball :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_Ball {
 		second, second_ok := r.bounded(&s.model.random,table,10,pc)
 		if !first_ok || !second_ok {return {subject=p}}
 		value := n.sb_add(n.sb_mul(weight,n.sb_f64(0x3F80000000000000),pc),n.sb_int(second),pc)
-		if n.sb_compare(value,n.sb_int(first)) <= 0 {mode=1}
+		if n.sb_compare(value,n.sb_int(first)) < 0 {mode=1}
 	}
 	match_side := i8(a[0x8EAE])
 	last_same := false
