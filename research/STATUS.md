@@ -16,6 +16,13 @@ Do tego: arytmetyka publikacji `006D26B0` (port nie odtwarza mieszania).
 **Czego brakuje do G4:** ciągłego przebiegu 495/990 (wymaga żywego meczu)
 oraz ukończenia portu publikacji.
 
+**Doprecyzowanie (2026-11-11):** okno `g4-live-20261111b` (40 obiegów,
+zegar 228–274) ma zgodną kolejkę i stan fizyczny, ale port **nie emituje
+zdarzeń akcji** (natyw 49), bo wpis akcji `0x6F09F0` jest w porcie wołany
+tylko ze ścieżki carriera. Oryginał woła go z kodu decyzji
+(`0x7139xx–0x7142xx`, np. `0x71395C` z kodem `0xF`) — tego fragmentu
+port nie ma. To pierwszy brak do uzupełnienia przed dalszymi obiegami.
+
 ## G2: graf ligi i nowy pełny pomiar F (2026-11-10)
 
 Natywny F zakończony: 824 obiegi, 1648 pełnych próbek, FT1019, 6/6 instrukcji
