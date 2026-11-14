@@ -47,7 +47,10 @@ loop_accept_defender :: proc(s:^Match_State, table:[]i32, p:int) -> Loop_Off_Bal
   // 006FB61E consumes one rng(10) before the acceptance split.
   draw,draw_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !draw_ok{return {subject=p}}
   if draw!=0||flagged {return {ok=true,subject=p,boundary=0x006FB66C}}
-  return {ok=true,subject=p,boundary=0x006FB630}
+  // 006FB630: commentary slot from the direction outputs, then 006FC0E5.
+  // code = the 006CFC60 third argument (command), player = selected[0],
+  // arg3 = the acting player, arg5 = the 006CFC60 status byte.
+  _ = commentary_slot_write(a,u16(command),selected[0],FIXTURE_BASE+u32(p),0,1,a[p+0x102],a[p+0x103],direction.outputs[0],direction.outputs[1])
  }
  put_u16(defender,0x198,u16(i16(i8(command))))
  defender[4]+=1

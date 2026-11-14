@@ -1,5 +1,20 @@
 # STATUS — 2026-11-07
 
+## G4: okno b — obiegi 0–18 po wpięciu komentarza 0x6FB630 (2026-11-14)
+
+**Poprawka:** w `loop_accept_defender` gałąź `0x6FB630` (draw==0, flaga
+pusta) nie zwraca już granicy, tylko woła `commentary_slot_write`
+z mapowaniem odtworzonym z `0x6E9820`: kod = trzeci argument
+`0x6CFC60` (`selected[2]`), `player_id = selected[0]`,
+`arg3 = FIXTURE_BASE+p`, `arg5 = 1` (bajt statusu), `x,y` z `p`,
+`arg8/arg9 = direction.outputs[0..1]`, a potem kontynuuje od
+`0x6FC0E5`.
+
+**Wynik:** okno `b` — brak rozjazdu RNG, **obiegi 0–18** (było 0–9),
+wszystkie próbki fizyczne zgodne; stop w obiegu 19 na `0x7135DB`
+(kolejne wejście do bloku wyboru z `choice==3`, do dopięcia).
+Okno `h` bez zmian: obiegi 0–6, stop `0x6F936B`.
+
 ## G4: okno b — obiegi 0–9 po dopięciu gałęzi y-side (2026-11-14)
 
 **Poprawka:** w `loop_dispatch_direct` na końcu bloku `choice==3` dodana
