@@ -43,7 +43,12 @@ loop_accept_defender :: proc(s:^Match_State, table:[]i32, p:int) -> Loop_Off_Bal
    }
   }
  }
- if direction.value!=0 {return {ok=true,subject=p,boundary=0x006FB61E}}
+ if direction.value!=0 {
+  // 006FB61E consumes one rng(10) before the acceptance split.
+  draw,draw_ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !draw_ok{return {subject=p}}
+  if draw!=0||flagged {return {ok=true,subject=p,boundary=0x006FB66C}}
+  return {ok=true,subject=p,boundary=0x006FB630}
+ }
  put_u16(defender,0x198,u16(i16(i8(command))))
  defender[4]+=1
  role := role_query(a,0,q)
