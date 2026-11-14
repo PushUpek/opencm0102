@@ -1,5 +1,53 @@
 # STATUS — 2026-11-07
 
+## G4: błąd normalizacji `+0x39` — rozjazd okna b usunięty (2026-11-14)
+
+**Znaleziona przyczyna (nie w porcie):** `prepare_loop_entry_replay.py`
+normalizował `player+0x39` jako **4-bajtowy wskaźnik**, a to nie jest
+wskaźnik — to para 16-bitowych wartości, z których druga (`+0x3B`) jest
+składnikiem wagi comparatora listy graczy. Nadpisanie 4 bajtów psuło
+`+0x3B` (8193 zamiast 156 u natywu) **w każdej arenie replayu**, więc
+port sortował na ~30× większych wagach i dostawał inną kolejność.
+
+**Poprawka:** usunięcie `0x39` z listy pól do normalizacji w
+`prepare_loop_entry_replay.py`.
+
+**Wynik (okno `b`):** replay nie ma już rozjazdu RNG
+(`odin_first_rng_divergence: null`), pierwsze **7 próbek fizycznych**
+zgodnych, port przechodzi obiegi 0–2. Zatrzymuje się dopiero na
+początku obiegu 3 na granicy `0x7135DB` („nested player-selection
+continuation is not integrated", `player_calls=2`).
+
+**Następny krok:** dopiąć kontynuację selekcji za `0x7135DB` (decyzja
+w `loop_dispatch_direct`), potem kolejne obiegi.
+
+## G4: okno b — rozjazd na bramce gracza 30 (2026-11-12)
+
+**Narzędzie:** `match_roll` wyłącza `Debug_Draws` i drukuje `ROLL`, więc
+strumień portu to `DRAW` **plus** `ROLL`. Porównywanie tylko `DRAW` dawało
+fałszywy rozjazd przy 411. Po zsumowaniu obu: prefiks zgadza się do **455**,
+pierwsza różnica to **456**.
+
+**Pomiar (456):** port robi `ROLL(50)` w `selection_entry2.odin:134`
+(próg selekcji), natyw robi `20` w bramce off-ball `0x7104CD`.
+Gracz: **30** (side 1, rola 2064). Port ma `match_side = 1` → bramka
+fałszywa; natyw bramkę przechodzi, więc jego `0x8EAE` ≠ 1 — zmieniło się
+wcześniej w tej samej jednostce, w łańcuchu akcji poprzedniego gracza
+(losowania 441–454: 25/21/10/150, 102/13/102/92, 50000/1000/120).
+
+**Wykluczone:** kolejność listy z sortu — wagi portu w korzeniu 0 są
+monotoniczne, a odstępy 30/26/9 to ~35 tys. i ~80 tys., więc różnica
+1 ulp energii nie zamienia ich miejscami (`action_result` też odpada:
+natyw odpala go przy RNG 782–795, po rozjeździe).
+
+**Następny krok:** w łańcuchu akcji gracza 5 natyw przechodzi na
+posiadanie side 0 (`match_side == (side==0)` → losowanie 20, potem
+gałąź SELECTED → `rng(25)`, zgodne ze śladem). Główny podejrzany:
+`loop_receive_apply` (`0x6F7B20`) — jedyna funkcja portu ustawiająca
+`a[0x8EAE]=a[p+0x27]` i zerująca `0xF582`. Sprawdzić, czy natyw wchodzi
+w `0x6F7B20` w tym łańcuchu i podłączyć apply w porcie. Po naprawie
+replay `b` ma przejść 456.
+
 ## G4: sort listy graczy zweryfikowany oracle'em (2026-11-11, noc)
 
 **Zrobione:** oryginalne `00945333/00945487` z komparatorem `006BD840`

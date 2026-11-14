@@ -234,7 +234,8 @@ def main():
     if any(r['label']=='commentary-queue-0' for r in before['records']):fields += [0x477E,0x8F7A]
     if any(r['label']=='reception-official-context' for r in before['records']):fields += [0xF5B2,0xF5B6]
     fields += [0x8F7E+j*4 for j in range(40)]
-    fields += [0x4796+j*446+off for j in range(40) for off in [0x39,0x1A,0x1E,0x69,0x6D,0x19E,0x1AA,0x1AE,0x1B2,0x1B6]]
+    # +0x39 is not a pointer: it is a 16-bit value pair with the ability at +0x3B.
+    fields += [0x4796+j*446+off for j in range(40) for off in [0x1A,0x1E,0x69,0x6D,0x19E,0x1AA,0x1AE,0x1B2,0x1B6]]
     if endpoint==0x006E9B8A or direction_context:fields += [0x4796+j*446+0x1A6 for j in range(40)]
     fields += [0x215E+cell*90+(side*11+j)*4 for cell in range(108) for side in range(2) for j in range(11)]
 
