@@ -381,64 +381,61 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port diverges in root 0 at ordered RNG 450 (native bound 20, port bound 50)."
+    "The port stops in root 7 at 006F936B: ball reception continuation is not integrated."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live-action entry 0 536895928 536895928 31 536895036 5 7 7 8\nlive-action entry 0 536895036 536895036 92 0 7 8 3 8\nlive-queue samples 1 1\nlive-physical samples 1\n",
-  "odin_stderr": "series sample 4 port 398 live 420\nfirst ordered RNG divergence 450 port Observed{state = State{crt = 161457142, index = 58, bias = 2463}, bound = 50, precision = \"Bits_53\"} original State{crt = 161457142, index = 58, bias = 2463} bound 20\nlive_root_returns_matched=0\nloop-prefix case=0 live root return\n",
+  "odin_stdout": "live-action entry 0 536895928 536895928 31 536895036 5 7 7 8\nlive-action entry 0 536895036 536895036 92 0 7 8 3 9\nlive-action entry 2 536896374 536896374 11 536895928 3 9 4 9\nlive-action return 2 536896374 0 1 4 9\nlive-action entry 2 536900388 536900388 31 536902172 4 9 3 7\nlive-action entry 3 536902172 536902172 11 536900834 3 7 3 8\nlive-action return 3 536902172 0 1 3 8\nlive-action entry 4 536900834 536900834 31 536902172 3 8 2 6\nlive-action entry 6 536902172 536902172 11 536900834 2 6 2 7\nlive-action return 6 536902172 0 1 2 7\nlive-action entry 6 536900834 536900834 11 536901280 2 7 1 7\nlive-action return 6 536900834 0 1 1 7\nlive-action entry 7 536901280 536901280 31 536902172 1 7 1 5\nlive-queue samples 15 15\nlive-physical samples 15\n",
+  "odin_stderr": "early stop in continuous run 7 Match_Loop_Result{ok = true, boundary = 7312235, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 12, subject = 30814, clock_before = 850, clock_after = 851, reason = \"ball reception continuation is not integrated\"} observed 6404 arrival [185, 1085401989, 39, 21, 4, 4, 21, 563] dispatch rank 12289 phase 4 action args [1, 7, 31, 0, 536902172, 1, 5] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 6404 port count 6404 original count 31830\nlive_root_returns_matched=7\nloop-prefix case=0 continuous invocation budget\n",
   "odin_physical_state_comparison": {
-    "compared": 1,
+    "compared": 15,
     "player10a_bytes": 40,
     "cellcount_bytes": 216,
     "first_difference": null
   },
-  "odin_first_rng_divergence": {
-    "complete_roots": 0,
-    "ordered_rng": 450,
-    "native_root": 0,
-    "native_site": "007104CD",
-    "native_bound": 20,
-    "port_bound": 50
+  "odin_early_stop": {
+    "root": 7,
+    "ok": true,
+    "boundary": "006F936B",
+    "reason": "ball reception continuation is not integrated"
   },
+  "odin_matched_rng": 6404,
   "odin_action_comparison": {
-    "port_events": 2,
+    "port_events": 13,
     "live_events": 35,
-    "matched_prefix_events": 1,
-    "command11_matched_through_next_action": 0,
-    "command11_last_next_root": null,
-    "first_port": [
-      "entry",
-      [
-        0,
-        536895036,
-        536895036,
-        92,
-        0,
-        7,
-        8,
-        3,
-        8
-      ]
-    ],
+    "matched_prefix_events": 13,
+    "command11_matched_through_next_action": 4,
+    "command11_last_next_root": 7,
+    "first_port": null,
     "first_live": [
       "entry",
       [
-        0,
-        536895036,
-        536895036,
-        92,
-        0,
-        7,
         8,
-        3,
-        9
+        536891468,
+        536891468,
+        61,
+        536895482,
+        1,
+        5,
+        0,
+        6
       ]
     ]
   },
   "odin_root_queue_comparison": {
-    "compared": 1,
-    "matched": 1
+    "compared": 15,
+    "matched": 15
+  },
+  "g3_evidence": {
+    "complete_roots": 7,
+    "clock": [
+      843,
+      850
+    ],
+    "ordered_rng": 6404,
+    "first_boundary": "006F936B",
+    "boundary_root": 7,
+    "next_native_rng_site": "00710411"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

@@ -18,8 +18,12 @@ zgodnych, port przechodzi obiegi 0–2. Zatrzymuje się dopiero na
 początku obiegu 3 na granicy `0x7135DB` („nested player-selection
 continuation is not integrated", `player_calls=2`).
 
-**Następny krok:** dopiąć kontynuację selekcji za `0x7135DB` (decyzja
-w `loop_dispatch_direct`), potem kolejne obiegi.
+**Okno `h` (ta sama poprawka):** również **brak rozjazdu RNG**; port
+przechodzi obiegi 0–6 i zatrzymuje się w obiegu 7 na granicy `0x6F936B`.
+To zamyka pierwotny objaw „obieg 0 okien h/i" z punktu 1–2.
+
+**Następny krok:** dopiąć `0x7135DB` (okno `b`, obieg 3) i `0x6F936B`
+(okno `h`, obieg 7), potem kolejne obiegi.
 
 ## G4: okno b — rozjazd na bramce gracza 30 (2026-11-12)
 
