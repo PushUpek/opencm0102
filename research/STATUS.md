@@ -1,5 +1,21 @@
 # STATUS — 2026-11-07
 
+## G4: okno b — obiegi 0–9 po dopięciu gałęzi y-side (2026-11-14)
+
+**Poprawka:** w `loop_dispatch_direct` na końcu bloku `choice==3` dodana
+gałąź natywu `0x713640/0x713690`: gdy `(side==1 && y>=6) || (side==0 &&
+y<6)`, `f[0x2BC]!=4` i `f[0x58]!=0`, wybór to case 1 → akcja
+(`loop_dispatch_action_call`) **bez progu `0xFF324>=112`**. Wcześniej port
+zwracał tu granicę `0x7135DB`.
+
+**Wynik (okno `b`):** brak rozjazdu RNG, port przechodzi **obiegi 0–9**
+(wcześniej 0–2) i zatrzymuje się na początku obiegu 10 na granicy
+`0x6FB61E` (`loop_accept_defender.odin:46`, `direction.value!=0`).
+Natyw w tym miejscu zaczyna od `rng(10)` (`0x6FB620`).
+
+**Następny krok:** dopiąć kontynuację `0x6FB61E` — losowanie `rng(10)`,
+gałąź `0x6FB66C` i dalsze; potem kolejne obiegi.
+
 ## G4: błąd normalizacji `+0x39` — rozjazd okna b usunięty (2026-11-14)
 
 **Znaleziona przyczyna (nie w porcie):** `prepare_loop_entry_replay.py`

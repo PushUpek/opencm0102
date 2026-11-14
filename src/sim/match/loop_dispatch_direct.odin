@@ -58,6 +58,14 @@ loop_dispatch_direct :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball 
      return loop_selection_target(s,table,p,a[0x8EA9],0,0x00713722)
     }
    }
+   // 00713640/00713690: y-side entry into the frame+58 fallback; a held
+   // teammate selects case 1 regardless of the phase counter.
+   if (side==1&&y>=6)||(side==0&&y<6) {
+    if f[0x2BC]!=4&&read_u32(f,0x58)!=0 {
+     s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|1)
+     return loop_dispatch_action_call(s,table,p)
+    }
+   }
    return {ok=true,subject=p,boundary=0x007135DB}
   }
   if a[0x8EA9]==3 {
