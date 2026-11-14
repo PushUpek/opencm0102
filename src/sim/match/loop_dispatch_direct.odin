@@ -323,6 +323,20 @@ loop_dispatch_route :: proc(s:^Match_State,table:[]i32,p:int,choice:u8) -> Loop_
   result,valid:=g.angle_gate({corridor={match_side=a[0x8EAE],x=x,y=y,target_x=4,target_y=end},current_angle=i16(read_u16(a,p+0x19A)),target_angle=s.model.angles[index],mode=0,random=s.model.random,precision=s.model.precision},table)
   if !valid{return false,false};s.model.random=result.random;return result.accepted,true
  }
+ // 00713777: a chosen teammate routes case 1 to 007137B1; the executor
+ // acceptance draws the energy bound then 0x29/2+0x19C minus that draw.
+ if choice==1&&read_u32(f,0x58)!=0 {
+  energy,en_ok:=n.sb_f32(read_u32(a,p+0x4D));if !en_ok{return {subject=p}}
+  missing:=i64(10000-i32(i16(n.sb_ftol(energy))))
+  bound1:=i32((missing*missing*0x14F8B589)>>44)
+  first,d1_ok:=r.bounded(&s.model.random,table,bound1,s.model.precision);if !d1_ok{return {subject=p}}
+  action:=i32(read_u32(f,0x8C))
+  if action==0x35{return {ok=true,subject=p,boundary=0x007014C7}}
+  base:=i16(i16(read_u16(a,p+0x29))/2+i16(read_u16(a,p+0x19C)))
+  put_u16(a,p+0x39,u16(i32(base)-first))
+  _,d2_ok:=r.bounded(&s.model.random,table,first,s.model.precision);if !d2_ok{return {subject=p}}
+  return {ok=true,subject=p,boundary=0x00701502}
+ }
  if choice==2&&read_u32(a,0xFF324)>=29{return loop_dribble(s,table,p)}
  if choice==1&&read_u32(a,0xFF324)>=112&&s.loop_checkpoint!=0x00713769{
   // 007135A9 rejection in phase 4 selects dispatcher case 1.
