@@ -9311,31 +9311,35 @@
       "validation": "Private original code oracle; exact 00945333/00945487 permutation with the 006BD840 comparator, including equal weights, carrier, 0x91DE priority and all three x87 precisions. Synthetic 64 KiB match arena; does not attach to the game."
     },
     {
-      "id": "loop_g4_live_20261111b_partial15772",
+      "id": "loop_g4_live_20261111b_prefix20",
       "checker": "tools/check_loop_prefix",
-      "corpus": "build/g4-live-20261111b-partial15772.corpus.bin",
+      "corpus": "build/g4-live-20261111b.corpus.bin",
       "args": [
         "build/random-table.bin",
-        "build/g4-live-20261111b-partial15772.rng.bin",
+        "build/g4-live-20261111b.rng.bin",
         "build/g4-live-20261111b.dispatch.bin",
         "build/g4-live-20261111b.series-choice.json",
-        "build/g4-live-20261111b-partial15772.series.bin",
+        "build/g4-live-20261111b.series.bin",
         "",
         "",
         "build/g4-live-20261111b.loop-refresh-v111.json"
       ],
       "inputs": [
         "build/random-table.bin",
-        "build/g4-live-20261111b-partial15772.rng.bin",
+        "build/g4-live-20261111b.rng.bin",
         "build/g4-live-20261111b.dispatch.bin",
         "build/g4-live-20261111b.series-choice.json",
-        "build/g4-live-20261111b-partial15772.series.bin",
+        "build/g4-live-20261111b.series.bin",
         "build/g4-live-20261111b.loop-refresh-v111.json"
       ],
-      "expect": "live-partial-boundary 007092D0 complete_roots=19.*ordered_rng=15772 mismatches=0.*live_root_returns_matched=19.*live-queue samples 39 39.*live-physical samples 39.*advanced=20 completed_ticks=19 full_arena=false",
+      "expect": "live_root_returns_matched=20.*ordered_rng=15779 mismatches=0.*live-queue samples 40 40.*live-physical samples 40",
       "profile": "core",
-      "report": "research/experiments/g4-live-20261111b-partial15772-window.json",
-      "validation": "19 actual complete roots, 15772 ordered RNG and 39 ring/physical samples; the port stops at 007092D0 (clean-save ratio above 51). No synthetic terminal return."
+      "known_red": true,
+      "reason": "Root 19 now completes with its queue ring and physical samples; the root 20 entry needs the caller display draws, which this capture does not include.",
+      "failure_exit": 3,
+      "failure_expect": "loop-prefix case=20 live root entry",
+      "report": "research/experiments/g4-live-20261111b-gate-check.json",
+      "validation": "19 roots to 007092D0 are replaced by a full root 19 return; the only remaining mismatch is the caller RNG between root 19 and root 20."
     }
   ]
 }

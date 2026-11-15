@@ -1,5 +1,33 @@
 # STATUS — 2026-11-07
 
+## G4: okno b przechodzi obieg 19 — stop na losowaniach między obiegami (2026-11-15)
+
+**Odblokowanie błędu z rundy 51:** adres tablicy liczników `00717470` to
+`match + (code+side*1000)*4 - 0x7AE2` — w poprzedniej rundzie zgubiłem
+mnożenie przez 4. Wpisy dla naszych kodów leżą **w arenie** (np.
+`0x21A2` → `+2982`), więc bramkę da się odtworzyć z przechwytu.
+
+**Bramka staffu:** limit z `0x00ae2364` to **15893** (odczyt z żywego
+procesu); gracz 7 ma 8149 < 15893, więc bramka przepuszcza. Przypadek
+`0x21A2` (`0x7178EF`) wymaga `gracz == match[0xF5AA]`,
+`match[0xF5A6] != 0`, `player[0xA] ∈ 1..2` i rysuje `rng(25)`
+(`0x717924`) — zgodne ze śladem (losowanie 15774).
+
+**Emisje:** `0x210F` niesie slot i stronę **bramkarza** (`player=0,
+side=1` w pierścieniu), `0x1F75` — `player=255, side=strzelec,
+other=255`.
+
+**Wynik okna `b`:** **20 powrotów obiegów** (było 19 z granicą),
+**15779** zgodnych losowań, pierścień komentarzy 40/40, próbki
+fizyczne 40/40, **brak granicy** (`early stop = null`). Jedyny
+mismatch: stan RNG na wejściu obiegu 20 (port 38150 vs natyw 38154) —
+natyw zużywa jedno losowanie **między obiegami** (renderer/display),
+którego port jeszcze nie modeluje.
+
+**Check:** `loop_g4_live_20261111b_prefix20` (known-red) z
+`failure_expect = "loop-prefix case=20 live root entry"`; po
+zamodelowaniu losowań wywołującego check wraca do core.
+
 ## G4: okno b zamknięte w audycie (524 checki, 2026-11-15)
 
 Nowy check core `loop_g4_live_20261111b_partial15772` odtwarza 19 pełnych

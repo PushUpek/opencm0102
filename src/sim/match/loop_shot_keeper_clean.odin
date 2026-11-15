@@ -14,7 +14,7 @@ loop_shot_keeper_clean :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_C
  raw,valid:=n.shot_keeper_ratio(shot.score,shot.keeper_rating,read_u32(a,p+0x19E)!=0,a[1],s.model.precision)
  if !valid{return {subject=p}}
  ratio,known:=n.action_direction_load(raw);if !known{return {subject=p}}
- if n.sb_compare(ratio,n.sb_int(51))>0{return {ok=true,subject=p,boundary=0x007092D0}}
+ if n.sb_compare(ratio,n.sb_int(51))>0{return loop_shot_clean_high(s,table,p,q)}
  busy,ok:=r.bounded(&s.model.random,table,3,s.model.precision);if !ok{return {subject=p}}
  a[q+0x2B]+=u8(busy)
  put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
