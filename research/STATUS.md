@@ -1,5 +1,17 @@
 # STATUS — 2026-11-07
 
+## G4: restart wymaga nowego przechwytu (`--restart-domestic`) — 2026-11-15
+
+Instrumentacja pokazała, że `0x6DF7E4` nie jest błędem kodu: model
+`loop_restart_domestic_factor` potrzebuje **rekordu `0x50` pod
+`team+0x37`** (fixture drużyny), którego przechwyt `20261116a` nie ma
+(są tylko `meta` i `direction-fixture-club`; 337 rekordów).
+
+**To jest moment „potrzeba nowego przechwytu”**: restart przy
+nie-remisie (okna `a` i `e`) wymaga nagrania z `--restart-domestic`
+(dociąga graf fixture'ów ligi). Okno `f` nadal wymaga tylko
+modelowania komponentu `0x714xxx`.
+
 ## G4: `0x6CF4D7` — stałe odczytane, potrzebna zmiana sygnatury (2026-11-15)
 
 Gałąź `x<2||x>6` używa `DISTANCE_BITS[dy*9+dx]` (lub 1000.0 poza
