@@ -1,5 +1,17 @@
 # STATUS — 2026-11-07
 
+## G4: okno `f` — pierwsze brakujące losowanie `0x71433F` (2026-11-15)
+
+Porównanie sekwencji port↔natyw: przy porcie #396 port losuje `65`
+(`loop_off_ball.odin:37`), a natyw `50` w **`0x71433F`** — natyw ma
+**jedno dodatkowe losowanie** (bound 50 lub 276 z `al&0x40`), przez co
+cała dalsza sekwencja jest przesunięta (port 649, natyw 686 losowań
+w obiegu 1). Port nie ma modelu `0x714xxx` — kod do sportowania
+(`0x7142E8..0x71434B`) jest w HANDOFF-ie.
+
+**Następny krok:** dodać ten krok (losowanie + porównanie float
+w `0x71434B`) przed `loop_off_ball`.
+
 ## G4: port bierze gałąź kierunku z `-1` zamiast helpera (2026-11-15)
 
 Z licznikiem losowań: port wykonuje **1553** losowania, ostatnie
