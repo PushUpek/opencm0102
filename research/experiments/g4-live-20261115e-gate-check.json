@@ -1229,9 +1229,27 @@
       }
     ],
     "odin_windows": 5,
-    "odin_output": "after_root=10 widths=15 draws=1 calculated=false\nafter_root=11 widths=4 draws=2 calculated=false\nafter_root=12 widths=2 draws=0 calculated=false\nafter_root=56 widths=10 draws=2 calculated=false\nafter_root=57 widths=3 draws=3 calculated=false\n",
-    "odin_calculated_widths": 0,
+    "odin_output": "after_root=10 widths=15 draws=1 calculated=true\nafter_root=11 widths=4 draws=2 calculated=true\nafter_root=12 widths=2 draws=0 calculated=true\nafter_root=56 widths=10 draws=2 calculated=true\nafter_root=57 widths=3 draws=3 calculated=true\n",
+    "odin_calculated_widths": 34,
     "missing_glyphs": []
+  },
+  "display_queue_comparison": {
+    "exit": 0,
+    "output": "after_root=10 fragments=11 ring_bytes=216\nafter_root=11 fragments=5 ring_bytes=216\nafter_root=12 fragments=2 ring_bytes=216\nafter_root=15 fragments=1 ring_bytes=216\nafter_root=30 fragments=1 ring_bytes=216\nafter_root=48 fragments=1 ring_bytes=216\nafter_root=53 fragments=1 ring_bytes=216\nafter_root=56 fragments=10 ring_bytes=216\nafter_root=57 fragments=2 ring_bytes=216\n",
+    "context_sha256": "2db95b589982d8020c74307aeb8984bf74c0f7f260f0304aa12c619db7cd9cbd",
+    "roots": [
+      10,
+      11,
+      12,
+      15,
+      30,
+      48,
+      53,
+      56,
+      57
+    ],
+    "matched_renderer_tokens": 8,
+    "matched_width_tokens": 34
   },
   "trace_rng_continuity": {
     "gaps": 0,
@@ -1258,6 +1276,12 @@
     "reason": "ball reception continuation is not integrated"
   },
   "odin_matched_rng": 8124,
+  "odin_caller_display": {
+    "port_draws": 0,
+    "live_draws": 8,
+    "widths_by_root": {},
+    "matched": false
+  },
   "odin_action_comparison": {
     "port_events": 13,
     "live_events": 62,
