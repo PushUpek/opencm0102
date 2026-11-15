@@ -9430,6 +9430,33 @@
       "failure_expect": "early stop in continuous run 3",
       "report": "research/experiments/g4-live-20261116a-gate-check.json",
       "validation": "First live window with the event registry and the RST1/RTA1 restart tables: three complete roots, 1897 ordered RNG and 7 ring/physical samples."
+    },
+    {
+      "id": "loop_g4_live_20261116e_partial2748",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261116e-partial2748.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261116e-partial2748.rng.bin",
+        "build/g4-live-20261116e.dispatch.bin",
+        "build/g4-live-20261116e.series-choice.json",
+        "build/g4-live-20261116e-partial2748.series.bin",
+        "",
+        "",
+        "build/g4-live-20261116e.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261116e-partial2748.rng.bin",
+        "build/g4-live-20261116e.dispatch.bin",
+        "build/g4-live-20261116e.series-choice.json",
+        "build/g4-live-20261116e-partial2748.series.bin",
+        "build/g4-live-20261116e.loop-refresh-v111.json"
+      ],
+      "expect": "live-partial-boundary 006CF4D7 complete_roots=3.*ordered_rng=2748 mismatches=0.*live_root_returns_matched=3.*live-queue samples 7 7.*live-physical samples 7.*advanced=4 completed_ticks=3 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261116e-gate-check.json",
+      "validation": "New friendly match from kick-off (0:0, clock 165..266, 80 roots) with the event registry and restart tables; the port matches 3 complete roots, 2748 ordered RNG and 7 ring/physical samples and stops at 006CF4D7 (set-piece taker selection outside the box)."
     }
   ]
 }

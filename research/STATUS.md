@@ -1,5 +1,23 @@
 # STATUS — 2026-11-07
 
+## G4: nowe okno `e` (20261116e) — mecz od kick-offu, 0:0 (2026-11-15)
+
+Po restarcie gry nagrane `g4-live-20261116e`: **80 obiegów, zegar
+165..266**, `period 495`, `outside_rng=12`, `action11` 10/10,
+`restored` 6/6, z rejestrem zdarzeń i tablicami `RST1`/`RTA1`.
+
+**Replay:** **2748 losowań bez rozjazdu**, 3 pełne obiegi, pierścień
+7/7, fizyczne 7/7; stop w obiegu 3 na **`0x6CF4D7`** — selekcja
+wykonawcy stałego fragmentu, gdy `x<2 || x>6` w
+`loop_kind7_select_taker` (ten podprzypadek nie jest jeszcze
+sportowany).
+
+Nowy check core: `loop_g4_live_20261116e_partial2748` (**530 checków**
+w manifeście).
+
+**Uwaga operacyjna:** gra po restarcie ma nowy pid (7868) i nowe okno
+(173128); tracer podpiął się poprawnie i przechwyt przeszedł w całości.
+
 ## G4: nowe okno `a` (20261116a) z rejestrem zdarzeń i tablicami restartu (2026-11-15)
 
 Przechwyt `g4-live-20261116a` (pierwsza połowa, zegar 308..406, 60
