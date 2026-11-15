@@ -1,5 +1,18 @@
 # STATUS — 2026-11-07
 
+## G4: brakujący komponent — krok reakcji `0x714xxx` (2026-11-15)
+
+Trace okna `f` pokazuje **357** losowań na `0x71433F` (w obiegu 1 już
+na pozycjach 395, 398, 411, 426…), a port nie ma **żadnego** modelu
+`0x714xxx` — w całym przebiegu rysuje granicę 50 tylko dwa razy
+(w `action_severity`). To brakujący **komponent** (krok reakcji
+zawodnika przed off-ballem), nie pojedyncze losowanie.
+
+Pełny opis łańcucha (0x5B5270 → rng(age)/rng(5) → 0x6BCE80 → blok
+0x7142E8 z rng(50/276) i porównaniem float → 0x6F09F0/0x6C2BE0) jest
+w HANDOFF-ie. Wymaga wielogodzinnego modelowania, **nie** nowego
+przechwytu.
+
 ## G4: `0x71433F` jest warunkowe — dowód przez regresję (2026-11-15)
 
 Bezwarunkowe dodanie losowania `50` przed `loop_off_ball` **pogarsza**
