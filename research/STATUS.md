@@ -1,5 +1,26 @@
 # STATUS — 2026-11-07
 
+## G4: nowe okno `a` (20261116a) z rejestrem zdarzeń i tablicami restartu (2026-11-15)
+
+Przechwyt `g4-live-20261116a` (pierwsza połowa, zegar 308..406, 60
+obiegów) jest **pierwszym**, który ma:
+
+- `event_registry` w `input.json` (klasa granicy `0x6D0980` z okna `c`),
+- `'RST1'` pod `0xFF120` i `'RTA1'` pod `0xFF130` (klasa restartu z okna `e`).
+
+**Replay:** 3 pełne obiegi, **1897 losowań** bez rozjazdu, pierścień 7/7,
+fizyczne 7/7; stop w obiegu 3 na **`0x6DF7E4`** — mecz **0:1**, a
+`loop_restart_tactical_simple` modeluje tylko remis (kontekst
+`c[0..4] == 0`); gałąź „domestic” (v113) przy wymuszonym wywołaniu
+kończy się błędem (`ok=false`), więc wymaga osobnej pracy.
+
+Nowy check: `loop_g4_live_20261116a_prefix3` (**known-red**).
+
+**Wniosek:** do przejścia `0x6DF7E4` potrzebny jest restart przy
+**remisie** (ścieżka prosta, w pełni sportowana) albo naprawa modelu
+domestic. Rejestr zdarzeń jest już w przechwycie, więc granica
+`0x6D0980` będzie testowalna, gdy port dojdzie do obiegu z rejestrem.
+
 ## G4: wszystkie trzy okna wyczerpane — potrzeba nowego meczu (2026-11-15)
 
 Sprawdzone, czego brakuje każdej otwartej granicy:

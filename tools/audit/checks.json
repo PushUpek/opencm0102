@@ -9399,6 +9399,37 @@
       "failure_expect": "early stop in continuous run 10",
       "report": "research/experiments/g4-live-20261115e-gate-check.json",
       "validation": "Second-half window with the display input: ten roots, 8143 ordered RNG, 21 ring/physical samples; the remaining stop needs the restart tactical preparation."
+    },
+    {
+      "id": "loop_g4_live_20261116a_prefix3",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261116a.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261116a.rng.bin",
+        "build/g4-live-20261116a.dispatch.bin",
+        "build/g4-live-20261116a.series-choice.json",
+        "build/g4-live-20261116a.series.bin",
+        "",
+        "",
+        "build/g4-live-20261116a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261116a.rng.bin",
+        "build/g4-live-20261116a.dispatch.bin",
+        "build/g4-live-20261116a.series-choice.json",
+        "build/g4-live-20261116a.series.bin",
+        "build/g4-live-20261116a.loop-refresh-v111.json"
+      ],
+      "expect": "live_root_returns_matched=3.*ordered_rng=1897 mismatches=0.*live-queue samples 7 7.*live-physical samples 7",
+      "profile": "core",
+      "known_red": true,
+      "reason": "Restart with a non-level score (Bolton 0-1 Man Utd) stops at 006DF7E4: the level-score tactical model does not apply and the domestic model still errors on this state.",
+      "failure_exit": 3,
+      "failure_expect": "early stop in continuous run 3",
+      "report": "research/experiments/g4-live-20261116a-gate-check.json",
+      "validation": "First live window with the event registry and the RST1/RTA1 restart tables: three complete roots, 1897 ordered RNG and 7 ring/physical samples."
     }
   ]
 }
