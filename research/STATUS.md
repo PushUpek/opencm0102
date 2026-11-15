@@ -1,5 +1,37 @@
 # STATUS — 2026-11-07
 
+## G4: okno b — obiegi 0–18, stop dopiero na 0x713CAA (2026-11-15)
+
+**Przyczyna rozjazdu 317/402 (obieg 19):** to nie egzekutor `0x6FA250`.
+Natyw wchodzi w **przypadek 3** przełącznika `0x71373A`, bo test
+`8EA9==4` w `0x7135E7` porównuje dystans instrukcją `FCOMP qword
+[0x00968950]`, czyli z **double 2.0**, a nie z zerem. Gracz 7 jest 1.0
+jednostki od celu (`pitch_distance`), więc `1.0 < 2.0` → `bl=1` nie
+zapala się; kod idzie `0x713640 → 0x71373A` z `bl=3` →
+`0x713BC3 → 0x713C83` → `shot_base 0x700BD0`.
+
+W `0x700BD0` selekcja przy stanie meczu 4 ustawia akcję **3** bez
+losowań, więc ogon `0x7014E8..` liczy
+`p[0x11A+3*2] (=435) − d2 (=0) + d3 (=−33) = 402` — dokładnie tyle, ile
+ma ślad natywny w `0x701707`. Port (runda 42) brał `action=0x3D`
+i czytał `p+0x11A+0x3D*2 = 350`, stąd 317.
+
+**Zmiany:**
+1. `loop_dispatch_route`: `choice==3` → `loop_dispatch_finish` gdy
+   `f[0x2BC]==4`, inaczej `loop_dispatch_shot_score` (istniejący port
+   `0x713C4D..0x713CDB`).
+2. `loop_dispatch_choice_7135db`: próg dystansu **2.0** zamiast `0`
+   (`FCOMP qword [0x00968950]`; dekompilacja: `2.0 <= fVar23`).
+
+**Wynik (okno `b`):** brak rozjazdu RNG przez **15750** losowań (było
+15749 z rozjazdem), obiegi **0–18**, próbki fizyczne 39/39, akcje
+zgodne (22 zdarzenia), stop w obiegu 19 na `0x713CAA` — wywołanie
+`0x6BBA80` przed `0x702050` (wcześniej stop na `0x701502`).
+
+**Następny krok:** `0x6BBA80` — rozstrzygnięcie oczekującego zdarzenia
+(`match+0x475A`/`0x4761`, `rng(200)` w `0x6BBB00`, czyszczenie slotu),
+potem `0x702050` (`loop_dispatch_shot_commit`).
+
 ## G4: okno b — obiegi 0–18 po wpięciu komentarza 0x6FB630 (2026-11-14)
 
 **Poprawka:** w `loop_accept_defender` gałąź `0x6FB630` (draw==0, flaga

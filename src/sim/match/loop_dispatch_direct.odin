@@ -343,7 +343,12 @@ loop_dispatch_route :: proc(s:^Match_State,table:[]i32,p:int,choice:u8) -> Loop_
   s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|1)
   return loop_dispatch_action_call(s,table,p)
  }
- if choice==3&&f[0x2BC]==4{return loop_dispatch_finish(s,p)}
+ // 00713BC3: case 3 either finishes the dispatch (phase 4) or runs the
+ // independent shot helper 00700BD0 and commits the result through 00702050.
+ if choice==3 {
+  if f[0x2BC]==4{return loop_dispatch_finish(s,p)}
+  return loop_dispatch_shot_score(s,table,p,end)
+ }
  if choice!=4{return {ok=true,subject=p,boundary=0x00713769}}
  if a[0x8EA9]==4||a[0x8EA9]==255{return {ok=true,subject=p,boundary=0x00713639}}
  s.loop_dispatch_rank=transmute(i32)((transmute(u32)s.loop_dispatch_rank&0xFFFFFF00)|4)
@@ -371,7 +376,9 @@ loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice
  choice=3
  cl:=a[0x8EA9]
  distance,dok:=n.sb_f32(read_u32(f,0x18));if !dok{return 0,true}
- if cl==4&&n.sb_compare(distance,n.sb_int(0))>=0 {choice=1}
+ // 007135EC/007135F0: FCOMP compares against the double 2.0 at 00968950,
+ // not against zero. A player closer than two cells keeps case 3.
+ if cl==4&&n.sb_compare(distance,n.sb_int(2))>=0 {choice=1}
  else if cl==0xFF {choice=1}
  else {
   keep:=false

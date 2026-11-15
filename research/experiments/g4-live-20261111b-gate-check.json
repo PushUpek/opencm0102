@@ -1134,13 +1134,13 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 19 at 00701502: ball reception continuation is not integrated.",
+    "The port stops in root 19 at 00713CAA: ball reception continuation is not integrated.",
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
   "odin_stdout": "live-action entry 2 536889684 536889684 31 536893252 7 2 7 5\nlive-action entry 2 536893252 536893252 11 536892360 7 5 6 5\nlive-action return 2 536893252 0 1 6 5\nlive-action entry 2 536892360 536892360 11 536893252 6 5 7 5\nlive-action return 2 536892360 0 1 7 5\nlive-action entry 3 536893252 536893252 11 536891914 7 5 6 4\nlive-action return 3 536893252 0 1 6 4\nlive-action entry 3 536891914 536891914 60 536893698 6 4 3 4\nlive-action entry 4 536893698 536893698 31 536892360 3 4 4 6\nlive-action entry 5 536892360 536892360 11 536892806 4 6 3 7\nlive-action return 5 536892360 0 1 3 7\nlive-action entry 5 536892806 536892806 31 536893252 3 7 5 7\nlive-action entry 6 536893252 536893252 11 536892806 5 7 3 7\nlive-action return 6 536893252 0 0 5 7\nlive-action entry 8 536892360 536892360 31 536892806 5 8 3 9\nlive-action entry 8 536892806 536892806 61 536893252 3 9 4 8\nlive-action entry 9 536893252 536893252 11 536892806 4 9 3 9\nlive-action return 9 536893252 0 0 4 9\nlive-action entry 10 536891468 536891468 60 536891914 4 9 7 9\nlive-action entry 13 536899050 536899050 9 0 6 9 3 4\nlive-action entry 15 536890576 536890576 60 536893698 3 3 1 6\nlive-action entry 19 536893698 536893698 8 536892360 1 9 3 11\nlive-queue samples 39 39\nlive-physical samples 39\n",
-  "odin_stderr": "early stop in continuous run 19 Match_Loop_Result{ok = true, boundary = 7345410, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 6, subject = 21894, clock_before = 247, clock_after = 248, reason = \"ball reception continuation is not integrated\"} observed 15747 arrival [150, 1065353216, 147, 21, 123, 4, 21, 343] dispatch rank 18947 phase 4 action args [1, 9, 8, 0, 536892360, 3, 11] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 15747 port count 15747 original count 32237\nlive_root_returns_matched=19\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stderr": "early stop in continuous run 19 Match_Loop_Result{ok = true, boundary = 7421098, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 6, subject = 21894, clock_before = 247, clock_after = 248, reason = \"ball reception continuation is not integrated\"} observed 15750 arrival [150, 1065353216, 147, 21, 123, 4, 21, 343] dispatch rank 18947 phase 4 action args [1, 9, 8, 0, 536892360, 3, 11] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 15750 port count 15750 original count 32237\nlive_root_returns_matched=19\nloop-prefix case=0 continuous invocation budget\n",
   "odin_physical_state_comparison": {
     "compared": 39,
     "player10a_bytes": 40,
@@ -1150,10 +1150,10 @@
   "odin_early_stop": {
     "root": 19,
     "ok": true,
-    "boundary": "00701502",
+    "boundary": "00713CAA",
     "reason": "ball reception continuation is not integrated"
   },
-  "odin_matched_rng": 15747,
+  "odin_matched_rng": 15750,
   "odin_action_comparison": {
     "port_events": 22,
     "live_events": 49,
@@ -1186,10 +1186,10 @@
       228,
       247
     ],
-    "ordered_rng": 15747,
-    "first_boundary": "00701502",
+    "ordered_rng": 15750,
+    "first_boundary": "00713CAA",
     "boundary_root": 19,
-    "next_native_rng_site": "007014F2"
+    "next_native_rng_site": "006BBB00"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,
