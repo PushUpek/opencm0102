@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: port bierze gałąź kierunku z `-1` zamiast helpera (2026-11-15)
+
+Z licznikiem losowań: port wykonuje **1553** losowania, ostatnie
+`bound -1` w `loop_shot_after_contest.odin` (gałąź kierunku), gdy natyw
+jest w `0x7024B4` i woła `0x6CFE10` (`rng(102)`). `defender[0x31]`
+ma `0xFFFF` — port czyta pole nieustawione w tym stanie.
+
+**Następny krok:** prześledzić `0x702400..0x7024F9` i wstawić segment
+przed gałęzią kierunku w `loop_receive_selector`.
+
 ## G4: okno `f` — rozjazd to ścieżka w obiegu 1, nie caller (2026-11-15)
 
 Pierwsza różnica to **pierścień komentarzy na wejściu obiegu 1**
