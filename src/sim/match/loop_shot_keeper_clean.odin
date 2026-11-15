@@ -7,7 +7,10 @@ import r "../random"
 // higher keeper flag remain explicit boundaries.
 loop_shot_keeper_clean :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,previous_control:i16)->Loop_Off_Ball {
  a:=s.fixture.arena[:];q:=shot.keeper;action:=s.loop_dispatch_frame[0x88]
- if read_u32(a,0xFF324)<113||q==0||shot.keeper_rating>375||action==0x33||action==0x1A{return {ok=true,subject=p,boundary=0x007092D0}}
+ if q==0||shot.keeper_rating>375||action==0x33||action==0x1A{return {ok=true,subject=p,boundary=0x007092D0}}
+ // 007092D0: the branch above 51 keeps the ball with the keeper and runs the
+ // 00717470 explanation chain; that chain is not modelled yet, so the boundary
+ // is the modelling gap, not a capture-capability limit.
  raw,valid:=n.shot_keeper_ratio(shot.score,shot.keeper_rating,read_u32(a,p+0x19E)!=0,a[1],s.model.precision)
  if !valid{return {subject=p}}
  ratio,known:=n.action_direction_load(raw);if !known{return {subject=p}}

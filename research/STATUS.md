@@ -5,10 +5,12 @@
 Nowy check core `loop_g4_live_20261111b_partial15772` odtwarza 19 pełnych
 obiegów okna `b`, 15772 losowania i 39 próbek fizycznych i **wymaga**
 stopu na `0x7092D0`; każdy dalszy postęp musi tę asercję zaktualizować.
-Dekodowanie pierścienia komentarzy z `root_return` 19 pokazało, że
-w obiegu 19 natyw wyemitował dokładnie dwie wiadomości: `0x210F`, potem
-`0x1F75` (między nimi losowanie `rng(25)` przypadku `0x21A2`
-z `0x717470`); emisji `0x2020` nie było. Szczegóły w HANDOFF runda 49.
+Stop `0x7092D0` jest teraz przypisany do brakującego modelu gałęzi
+`ratio > 51` (zdjęty fałszywy warunek capability). Pomiar stanu:
+`a[0x4782]=939 < 1680` — emisja `0x2020` nie może zajść; gracz
+oczekujący = 25 (strona 1, slot 5), strzelec = 7, bramkarz = 20,
+`rating 344`, `score 456`, ratio 57. Szczegóły w HANDOFF runda 50
+(wcześniejsze wnioski z pierścienia komentarzy wycofane).
 
 ## G4: okno b — 15772 losowania, stop na 0x7092D0 (2026-11-15, runda 2)
 

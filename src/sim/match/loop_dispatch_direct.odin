@@ -109,6 +109,7 @@ loop_dispatch_shot_score :: proc(s:^Match_State,table:[]i32,p:int,end:i8) -> Loo
  f[0x88]=score.selection.action;put_u16(f,0x64,score.selection.message)
  // 00713CAA: 006BBA80 resolves the pending commentary slot before 00702050;
  // its return value is argument 4 of 00702050.
+
  pending,known_pending:=loop_pending_event(s,table);if !known_pending{return {subject=p}}
  final_score := i32(score.score)
  if f[0x37]!=0 {
