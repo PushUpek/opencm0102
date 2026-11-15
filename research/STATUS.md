@@ -1,5 +1,19 @@
 # STATUS — 2026-11-07
 
+## G4: plan trzech zadań modelowych (2026-11-15)
+
+W HANDOFF-ie runda 71 zawiera pełny plan i fakty dla trzech otwartych
+celów (wszystkie na istniejących przechwytach, bez nowego meczu):
+
+1. **okno `f`** — krok reakcji `0x714xxx` (flaga `0x5B5270&0x200000`,
+   `rng(age)`, `rng(5)`, `0x6BCE80`, blok `0x7142E8` z `rng(50/276)`,
+   porównanie float, `0x6F09F0`/`0x6C2BE0`),
+2. **okno `e`** — `0x6CF4D7`: tablica `DISTANCE_BITS` (9×12) zamiast
+   granicy dla `x<2||x>6` i porównanie z `0x96D310`,
+3. **okno `a`** — `0x6DF7E4`: diagnoza błędu w modelu domestic.
+
+Każde to osobny, kilkugodzinny komponent; żadne nie wymaga przechwytu.
+
 ## G4: brakujący komponent — krok reakcji `0x714xxx` (2026-11-15)
 
 Trace okna `f` pokazuje **357** losowań na `0x71433F` (w obiegu 1 już
