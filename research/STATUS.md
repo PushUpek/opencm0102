@@ -1,5 +1,33 @@
 # STATUS — 2026-11-07
 
+## G4: wszystkie trzy okna wyczerpane — potrzeba nowego meczu (2026-11-15)
+
+Sprawdzone, czego brakuje każdej otwartej granicy:
+
+| okno | stop | czego wymaga | skąd |
+|---|---|---|---|
+| `b` (1111b) | obieg 20, wejście | losowania wywołującego `0x6DB2E8` (`rng(5)`) | kontekst formatera **tej samej instancji** (pid 296 już nie istnieje) |
+| `c` (1115c) | `0x6D0980` | `loop_event_registry` (rejestr zdarzeń) | przechwyt z `--event-registry` |
+| `e` (1115e) | `0x6DF460` | tablica restartu `'RST1'` pod `0xFF120` | przechwyt z `--restart-context` |
+
+**Sprawdzone w danych:** żaden z 28 korpusów w `build/` nie ma
+`0xFF120 == 'RST1'`, a żadne z okien `b`/`c`/`e` nie ma
+`event_registry` w `input.json`. `prepare_loop_entry_replay.py` wpisuje
+`'RST1'` tylko gdy przechwyt zawierał `--restart-context`.
+
+**Wniosek:** dalszy postęp wymaga **nowego meczu** i przechwytu z
+rozszerzonym zestawem kontekstów. Zalecana komenda:
+
+```
+python3 tools/runtime_probe/run_loop_entry_capture.py --label g4-live-20261116a \
+  --until offball --series-units 60 \
+  --refresh-context --recovery --choice --commentary --late-calendar --direction-context \
+  --event-registry --restart-context --restart-calendar --entry-timeout 3600
+```
+
+Kontekst formatera trzeba zebrać **po ostatnim gwizdku** (przy aktywnym
+meczu odczyt się zmienia).
+
 ## G4: okno `e` — dwie bramki odbioru zdjęte, stop w obiegu 10 (2026-11-15)
 
 Po zdjęciu dwóch nadmiarowych warunków capability w
