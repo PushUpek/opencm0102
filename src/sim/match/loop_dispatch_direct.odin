@@ -153,7 +153,9 @@ loop_dispatch_shot_commit :: proc(s:^Match_State,table:[]i32,p:int,end:i8,action
  penalty,drawn:=r.bounded(&s.model.random,table,i32(direction.output),pc);if !drawn{return {subject=p}}
  score_after:=score-penalty
  assist_awarded:=false
- if read_u32(a,0xF5AA)==FIXTURE_BASE+u32(p)&&read_u32(a,0xF5A6)!=0 {
+ // 00702299: the award block only runs for the delivered code 1; the clean
+ // save re-entry (00704AE4) passes 1, the outer call carries the pending code.
+ if pending==1&&read_u32(a,0xF5AA)==FIXTURE_BASE+u32(p)&&read_u32(a,0xF5A6)!=0 {
   previous:=read_u16(a,p+0x198)
   if previous!=17&&previous!=18&&(i16(read_u16(a,p+0x29))> -100||i16(score_after)>100) {
    assist_awarded=true
