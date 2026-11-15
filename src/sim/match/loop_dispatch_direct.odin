@@ -396,7 +396,8 @@ loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice
     match:=read_u32(a,p+0x19E)
     if match!=0&&i8(a[0x8EA9])>=3 {return 0,true}
     distance2,ok2:=n.sb_f32(read_u32(f,0x60));if !ok2{return 0,true}
-    if n.sb_compare(distance2,n.sb_int(0))<=0 {return 0,true}
+    // 007136C0/007136C4: FCOMP qword [00968940] compares with 1.5.
+    if n.sb_compare(distance2,n.sb_f64(0x3FF8000000000000))<=0 {return 0,true}
     if read_u16(a,p+0x198)==2 {choice=4} else {
      value,okv:=n.sb_f32(read_u32(a,p+0x95));if !okv{return 0,true}
      bound:=i32(n.sb_ftol(value))
