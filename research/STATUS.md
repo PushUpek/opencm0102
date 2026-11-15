@@ -1,5 +1,19 @@
 # STATUS — 2026-11-07
 
+## G4: okno `f` — rozjazd to ścieżka w obiegu 1, nie caller (2026-11-15)
+
+Pierwsza różnica to **pierścień komentarzy na wejściu obiegu 1**
+(bajty `+5`: port 1 / natyw 0; `+12`: port 0 / natyw 2 — licznik
+odczytu). Jedno losowanie wywołującego (`0x6DB2E8`, `rng(5)`) jest
+dopiero na pozycji **1756**, czyli po rozjeździe 1592 — więc przyczyną
+jest inna gałąź w obiegu 1, nie brakujące losowanie.
+
+Wstawienie `action_severity_prefix` w `loop_receive_selector` nie
+zostało wykonane (port nie wchodzi w tę gałąź) — eksperyment wycofany.
+
+**Następny krok:** porównać kody w slotach pierścienia na wejściu
+obiegu 1 i prześledzić rozgałęzienie w `0x702050`.
+
 ## G4: `0x6CFE35` — helper poprawny, winna ścieżka (2026-11-15)
 
 `tools/sev_probe` na stanie z natywnego losowania 1592 odtwarza
