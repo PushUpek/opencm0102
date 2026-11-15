@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: `0x71433F` jest warunkowe — dowód przez regresję (2026-11-15)
+
+Bezwarunkowe dodanie losowania `50` przed `loop_off_ball` **pogarsza**
+wynik: rozjazd przenosi się z obiegu 1 (1592) do **obiegu 0 (396)**.
+Czyli blok `0x7142E8..0x71434B` to **jedna z kilku gałęzi akcji**
+(bliźniak `0x7141E8..0x71424B`), a nie krok bezwarunkowy. Wynik
+losowania jest argumentem `0x6F09F0`; stałe to 2.5 i 1.02e-4.
+
+**Następny krok:** znaleźć switch wybierający te bloki i podłączyć
+właściwą gałąź z warunkiem wejścia.
+
 ## G4: okno `f` — pierwsze brakujące losowanie `0x71433F` (2026-11-15)
 
 Porównanie sekwencji port↔natyw: przy porcie #396 port losuje `65`
