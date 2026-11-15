@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: `0x6CF4D7` — stałe odczytane, potrzebna zmiana sygnatury (2026-11-15)
+
+Gałąź `x<2||x>6` używa `DISTANCE_BITS[dy*9+dx]` (lub 1000.0 poza
+zakresem), progu **6.1** (double) i formuły `2·player[0xA1] −
+0.5·player[0xAD]` albo `0x6F09B0(player,x,y)` (ta sama tabela
+z pozycji zawodnika). Natywne `0x6CEB90` dostaje zawodnika w `edi`,
+a portowa `loop_kind7_select_taker(s, side)` go nie ma — potrzebna
+zmiana sygnatury i przekazanie z `loop_receive_apply`.
+
+Kod niezmieniony, brak regresji.
+
 ## G4: plan trzech zadań modelowych (2026-11-15)
 
 W HANDOFF-ie runda 71 zawiera pełny plan i fakty dla trzech otwartych
