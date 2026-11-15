@@ -1,5 +1,25 @@
 # STATUS — 2026-11-07
 
+## G4: druga połowa złapana — okno `e` (2026-11-15)
+
+Preflight (`2` obiegi) potwierdził gotowość pipeline'u i stan meczu
+(`period 990` = druga połowa). Następnie nagrane
+`g4-live-20261115e`: **60 obiegów, zegar 757..877**, 8 losowań
+wywołującego, `action11` 8/8, `restored` 6/6, 34 zdarzenia
+`formatter_width`.
+
+**Replay:** brak rozjazdu RNG przez **8124** losowania, **9 pełnych
+obiegów**, pierścień 19/19, fizyczne 19/19; stop w obiegu 9 na
+**`0x6F7E2A`** („ball reception continuation is not integrated”).
+Nowy check core: `loop_g4_live_20261115e_partial8124` (**528 checków**).
+
+**Kontekst formatera:** `capture_loop_formatter_context.py` nie
+przechodzi na żywym meczu — powtórny odczyt „immutable renderer inputs
+changed during read”. Definicje i rekordy fontu są stabilne
+(sprawdzone), więc zmienia się któryś z odczytów szablonów/glifów
+podczas aktywnej gry. Do modelu `0x6DB2E8` potrzebny jest odczyt przy
+zatrzymanej grze (np. po zakończeniu meczu albo z pauzą).
+
 ## G4: świeże okno `c` na żywym meczu — 40 obiegów, 3933 losowania (2026-11-15)
 
 Nagrane `g4-live-20261115c` (druga połowa, zegar 132..178, 40 obiegów,
