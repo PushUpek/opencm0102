@@ -1,5 +1,22 @@
 # STATUS — 2026-11-07
 
+## G4: druga połowa nagrana (okno `f`), rozjazd w obiegu 1 (2026-11-15)
+
+Przechwyt `g4-live-20261116f`: **60 obiegów, zegar 671..737**,
+`period 990`, `outside_rng=1`, `action11` 6/6, `restored` 6/6 —
+tracer podpięty na ekranie Half Time i uzbrojony przed „Re-start
+Match”.
+
+**Replay:** 1 pełny obieg, potem **rozjazd RNG przy 1592**: natyw
+`bound 102` na `0x6CFE35`, port `0`; stop w obiegu 1 na `0x702F35`
+(„positioned actor reception”). Pierścień różni się na wejściu obiegu 1.
+
+Check: `loop_g4_live_20261116f_secondhalf` (**known-red**). Manifest:
+531 pozycji; audyt core: 525 pass + 5 known-red.
+
+**Do zrobienia:** wyjaśnić `0x6CFE35` (dlaczego bound 0 zamiast 102) —
+najpewniej stan po restarcie połowy.
+
 ## G4: nowe okno `e` (20261116e) — mecz od kick-offu, 0:0 (2026-11-15)
 
 Po restarcie gry nagrane `g4-live-20261116e`: **80 obiegów, zegar

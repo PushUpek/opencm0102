@@ -9457,6 +9457,37 @@
       "profile": "core",
       "report": "research/experiments/g4-live-20261116e-gate-check.json",
       "validation": "New friendly match from kick-off (0:0, clock 165..266, 80 roots) with the event registry and restart tables; the port matches 3 complete roots, 2748 ordered RNG and 7 ring/physical samples and stops at 006CF4D7 (set-piece taker selection outside the box)."
+    },
+    {
+      "id": "loop_g4_live_20261116f_secondhalf",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261116f.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261116f.rng.bin",
+        "build/g4-live-20261116f.dispatch.bin",
+        "build/g4-live-20261116f.series-choice.json",
+        "build/g4-live-20261116f.series.bin",
+        "",
+        "",
+        "build/g4-live-20261116f.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261116f.rng.bin",
+        "build/g4-live-20261116f.dispatch.bin",
+        "build/g4-live-20261116f.series-choice.json",
+        "build/g4-live-20261116f.series.bin",
+        "build/g4-live-20261116f.loop-refresh-v111.json"
+      ],
+      "expect": "live_root_returns_matched=60.*mismatches=0",
+      "profile": "core",
+      "known_red": true,
+      "reason": "Second-half window (clock 671..737): the port takes a different path in root 1 and draws bound 0 where the native draws 102 at 006CFE35; the run then stops at 00702F35.",
+      "failure_exit": 3,
+      "failure_expect": "first ordered RNG divergence 1592",
+      "report": "research/experiments/g4-live-20261116f-gate-check.json",
+      "validation": "60 roots of the second half (period 990) captured after the half-time restart; one root matches before the divergence."
     }
   ]
 }
