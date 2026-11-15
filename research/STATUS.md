@@ -1,5 +1,18 @@
 # STATUS — 2026-11-07
 
+## G4: świeże okno `c` na żywym meczu — 40 obiegów, 3933 losowania (2026-11-15)
+
+Nagrane `g4-live-20261115c` (druga połowa, zegar 132..178, 40 obiegów,
+**0 losowań wywołującego** — to okno nie wyświetla komentarzy między
+obiegami). Port bez rozjazdu RNG przechodzi **4 pełne obiegi** (3933
+losowania, pierścień 9/9, fizyczne 9/9) i zatrzymuje się w obiegu 4 na
+**`0x6D0980`** — „nested player-selection continuation”. Nowy check:
+`loop_g4_live_20261115c_partial3933` (core, **527 checków**).
+
+To okno jest niezależnym testem zmian z tej sesji na świeżym przebiegu:
+brak rozjazdu przez 4 obiegi potwierdza, że poprawki `00700BD0`/`00702050`
+nie psują innych ścieżek.
+
 ## G4: okno b przechodzi obieg 19 — stop na losowaniach między obiegami (2026-11-15)
 
 **Odblokowanie błędu z rundy 51:** adres tablicy liczników `00717470` to

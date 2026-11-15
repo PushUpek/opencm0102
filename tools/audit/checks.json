@@ -9340,6 +9340,33 @@
       "failure_expect": "loop-prefix case=20 live root entry",
       "report": "research/experiments/g4-live-20261111b-gate-check.json",
       "validation": "19 roots to 007092D0 are replaced by a full root 19 return; the only remaining mismatch is the caller RNG between root 19 and root 20."
+    },
+    {
+      "id": "loop_g4_live_20261115c_partial3933",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261115c-partial3933.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261115c-partial3933.rng.bin",
+        "build/g4-live-20261115c.dispatch.bin",
+        "build/g4-live-20261115c.series-choice.json",
+        "build/g4-live-20261115c-partial3933.series.bin",
+        "",
+        "",
+        "build/g4-live-20261115c.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261115c-partial3933.rng.bin",
+        "build/g4-live-20261115c.dispatch.bin",
+        "build/g4-live-20261115c.series-choice.json",
+        "build/g4-live-20261115c-partial3933.series.bin",
+        "build/g4-live-20261115c.loop-refresh-v111.json"
+      ],
+      "expect": "live-partial-boundary 006D0980 complete_roots=4.*ordered_rng=3933 mismatches=0.*live_root_returns_matched=4.*live-queue samples 9 9.*live-physical samples 9.*advanced=5 completed_ticks=4 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261115c-gate-check.json",
+      "validation": "Fresh 40-unit live window (second half, clock 132..178) with no caller draws; the port matches 4 complete roots, 3933 ordered RNG and 9 ring/physical samples and stops at 006D0980 (nested player-selection continuation)."
     }
   ]
 }
