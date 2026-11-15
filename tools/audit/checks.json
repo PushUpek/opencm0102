@@ -9369,31 +9369,36 @@
       "validation": "Fresh 40-unit live window (second half, clock 132..178) with no caller draws; the port matches 4 complete roots, 3933 ordered RNG and 9 ring/physical samples and stops at 006D0980 (nested player-selection continuation)."
     },
     {
-      "id": "loop_g4_live_20261115e_partial8124",
+      "id": "loop_g4_live_20261115e_prefix10",
       "checker": "tools/check_loop_prefix",
-      "corpus": "build/g4-live-20261115e-partial8124.corpus.bin",
+      "corpus": "build/g4-live-20261115e.corpus.bin",
       "args": [
         "build/random-table.bin",
-        "build/g4-live-20261115e-partial8124.rng.bin",
+        "build/g4-live-20261115e.rng.bin",
         "build/g4-live-20261115e.dispatch.bin",
         "build/g4-live-20261115e.series-choice.json",
-        "build/g4-live-20261115e-partial8124.series.bin",
+        "build/g4-live-20261115e.series.bin",
         "",
-        "",
+        "build/g4-live-20261115e.display-input.bin",
         "build/g4-live-20261115e.loop-refresh-v111.json"
       ],
       "inputs": [
         "build/random-table.bin",
-        "build/g4-live-20261115e-partial8124.rng.bin",
+        "build/g4-live-20261115e.rng.bin",
         "build/g4-live-20261115e.dispatch.bin",
         "build/g4-live-20261115e.series-choice.json",
-        "build/g4-live-20261115e-partial8124.series.bin",
+        "build/g4-live-20261115e.series.bin",
+        "build/g4-live-20261115e.display-input.bin",
         "build/g4-live-20261115e.loop-refresh-v111.json"
       ],
-      "expect": "live-partial-boundary 006F7E2A complete_roots=9.*ordered_rng=8124 mismatches=0.*live_root_returns_matched=9.*live-queue samples 19 19.*live-physical samples 19.*advanced=10 completed_ticks=9 full_arena=false",
+      "expect": "live_root_returns_matched=10.*ordered_rng=8143 mismatches=0.*live-queue samples 21 21.*live-physical samples 21",
       "profile": "core",
+      "known_red": true,
+      "reason": "The 006F7E2A and 006F8236 guards are ported; the run now returns ten roots and stops inside root 10 at 006DF460 (restart tactical preparation).",
+      "failure_exit": 3,
+      "failure_expect": "early stop in continuous run 10",
       "report": "research/experiments/g4-live-20261115e-gate-check.json",
-      "validation": "Second-half live window (clock 757..877, 60 roots, 8 caller draws): the port matches 9 complete roots, 8124 ordered RNG and 19 ring/physical samples and stops at 006F7E2A (ball reception continuation)."
+      "validation": "Second-half window with the display input: ten roots, 8143 ordered RNG, 21 ring/physical samples; the remaining stop needs the restart tactical preparation."
     }
   ]
 }

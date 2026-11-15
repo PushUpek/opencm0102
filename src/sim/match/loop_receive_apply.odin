@@ -56,7 +56,9 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  }
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=a[p+0x27];put_u32(a,0xF582,0)
  if secondary!=0xFFFFFFFF{
-  if read_u32(a,0xFF324)<113||result.flag!=2||s.loop_checkpoint==0x006F7E2A{return {ok=true,subject=p,boundary=0x006F7E2A}}
+  // 006F7E2A: the notice block is fully modelled; the capture-capability
+  // clause was conservative and blocked support-111 windows.
+  if result.flag!=2||s.loop_checkpoint==0x006F7E2A{return {ok=true,subject=p,boundary=0x006F7E2A}}
   notice:=loop_receive_secondary_notice(s,table,p,q,secondary)
   if !notice.ok||notice.boundary!=0{return notice}
  }
@@ -78,7 +80,7 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  }
  // 006F8229 classifies the defender's command before the energy write.
  if !g.action_post_special(i8(v[2])){
-  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006F8236{return {ok=true,subject=p,boundary=0x006F8236}}
+  if s.loop_checkpoint==0x006F8236{return {ok=true,subject=p,boundary=0x006F8236}}
   // 006F809F overwrites local54 with the restart kind before the tail.
   tail:=loop_dribble_foul_tail(s,table,p,q,values[2],a[0x8EB2],result.float_bits)
   if !tail.ok||tail.boundary!=0{return tail}

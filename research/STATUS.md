@@ -1,5 +1,20 @@
 # STATUS — 2026-11-07
 
+## G4: okno `e` — dwie bramki odbioru zdjęte, stop w obiegu 10 (2026-11-15)
+
+Po zdjęciu dwóch nadmiarowych warunków capability w
+`loop_receive_apply` (bramka `0x6F7E2A` → `loop_receive_secondary_notice`
+i `0x6F8236` → `loop_dribble_foul_tail`, oba modele już istniały):
+
+- okno `e` przechodzi **cały obieg 9** i wchodzi w obieg 10,
+- **8143 zgodne losowania** (było 8124), pierścień **21/21**, fizyczne **21/21**,
+- nowy stop: **`0x6DF460`** w obiegu 10 — „restart tactical preparation”.
+
+Model display (kontekst formatera zebrany po ostatnim gwizdku) konsumuje
+losowania wywołującego między obiegami. Check okna `e` zmieniony z
+partial-8124 na **known-red** `loop_g4_live_20261115e_prefix10`
+(oczekuje `early stop in continuous run 10`).
+
 ## G4: druga połowa złapana — okno `e` (2026-11-15)
 
 Preflight (`2` obiegi) potwierdził gotowość pipeline'u i stan meczu
