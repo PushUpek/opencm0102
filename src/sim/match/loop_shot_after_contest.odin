@@ -71,7 +71,7 @@ loop_shot_release :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contes
   if roll!=0{direction=255}
  }
  f:=s.loop_dispatch_frame[:];action:=f[0x88]
- if (action==3&&read_u32(a,0xFF324)<113)||action==0x1A||action==0x1B{return {ok=true,subject=p,boundary=0x00703659}}
+ if action==0x1A||action==0x1B{return {ok=true,subject=p,boundary=0x00703659}}
  // 0070365D..00703693: an unopposed action 3 with a zero fifth
  // argument announces the original message with extra 7, before direction remapping.
  unopposed:=action==3&&shot.caller_flag==0&&s.loop_receive_selected[0]==0

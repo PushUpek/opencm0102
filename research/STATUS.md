@@ -1,5 +1,28 @@
 # STATUS — 2026-11-07
 
+## G4: okno b — 15772 losowania, stop na 0x7092D0 (2026-11-15, runda 2)
+
+**Poprawki:**
+1. `006BBA80` sportowane w nowym `loop_pending_event.odin`: rozstrzyga
+   oczekujący slot komentarza przed `00702050`. Jedyne RNG to `rng(200)`
+   (`0x6BBB00`), wołane tylko gdy slot jest zajęty, gracz z innej strony
+   i pozycja poza strefą (typ 8 pomija strefę); niezerowy wynik czyści
+   slot. Zwracane 1/2 jest argumentem 4 `00702050` — w porcie trafia do
+   `Loop_Shot_Contest.pending_event`.
+2. `loop_shot_release`: usunięty nadmiarowy warunek
+   `action==3 && 0xFF324<113`; gałąź `0x70365D..0x703693` jest w porcie
+   i odtwarza kolejne losowania natywne (bez rozjazdu).
+
+**Wynik okna `b`:** brak rozjazdu RNG przez **15772** losowania (było
+15750), obiegi 0–18, próbki fizyczne 39/39, akcje 22/22 w prefiksie;
+stop w obiegu 19 na `0x7092D0` (strażnik `loop_shot_keeper_clean`:
+capability 111 < 113; po zdjęciu warunku capability ten sam adres
+przez `ratio > 51`). Wcześniej `0x713CAA`.
+
+**Następny krok:** `0x7092D0` — gałąź czystej obrony dla `ratio > 51`
+i wyższa flaga bramkarza (`007097A9`), potem `0x70A54B`/`0x70A042`/
+`0x709BE3`.
+
 ## G4: okno b — obiegi 0–18, stop dopiero na 0x713CAA (2026-11-15)
 
 **Przyczyna rozjazdu 317/402 (obieg 19):** to nie egzekutor `0x6FA250`.

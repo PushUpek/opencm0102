@@ -107,13 +107,15 @@ loop_dispatch_shot_score :: proc(s:^Match_State,table:[]i32,p:int,end:i8) -> Loo
  loop_keeper_store(a,&score.selection.keeper)
  s.model.random=score.selection.random
  f[0x88]=score.selection.action;put_u16(f,0x64,score.selection.message)
- if a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00713CAA}}
+ // 00713CAA: 006BBA80 resolves the pending commentary slot before 00702050;
+ // its return value is argument 4 of 00702050.
+ pending,known_pending:=loop_pending_event(s,table);if !known_pending{return {subject=p}}
  final_score := i32(score.score)
  if f[0x37]!=0 {
   // x86 truncates each half separately before adding the ranking score.
   final_score = final_score/2+i32(read_u32(f,0xA4))/2
  }
- return loop_dispatch_shot_commit(s,table,p,end,score.selection.action,final_score)
+ return loop_dispatch_shot_commit(s,table,p,end,score.selection.action,final_score,pending)
 }
 
 Loop_Shot_Contest :: struct {
@@ -122,6 +124,7 @@ Loop_Shot_Contest :: struct {
  keeper: int,
  keeper_rating: i16,
  caller_flag: u8,
+ pending_event: u8,
  distance_class: i8,
  assist_awarded: bool,
  high_pressure: bool,
@@ -129,7 +132,7 @@ Loop_Shot_Contest :: struct {
 }
 
 // 00702050 through the directional penalty and the opposing keeper lookup.
-loop_dispatch_shot_commit :: proc(s:^Match_State,table:[]i32,p:int,end:i8,action:u8,score:i32) -> Loop_Off_Ball {
+loop_dispatch_shot_commit :: proc(s:^Match_State,table:[]i32,p:int,end:i8,action:u8,score:i32,pending:u8) -> Loop_Off_Ball {
 
  a:=s.fixture.arena[:];pc:=s.model.precision
  side:=a[p+0x27];x,y:=i8(a[p+0x102]),i8(a[p+0x103])
@@ -170,7 +173,7 @@ loop_dispatch_shot_commit :: proc(s:^Match_State,table:[]i32,p:int,end:i8,action
  // then integer truncation to a multiple of five.
  scaled:=n.sb_add(n.sb_mul(operand,n.sb_int(9),pc),n.sb_f64(0x4004000000000000),pc)
  distance_class:=i8(i32(i8(n.sb_ftol(scaled)))/5*5)
- contest:=Loop_Shot_Contest{score=i16(score_after),direction=direction.value,caller_flag=u8(read_u32(s.loop_dispatch_frame[:],0x78)),distance_class=distance_class,assist_awarded=assist_awarded,high_pressure=read_i32(a,0x4786)>=1680}
+ contest:=Loop_Shot_Contest{score=i16(score_after),direction=direction.value,caller_flag=u8(read_u32(s.loop_dispatch_frame[:],0x78)),pending_event=pending,distance_class=distance_class,assist_awarded=assist_awarded,high_pressure=read_i32(a,0x4786)>=1680}
  return loop_dispatch_keeper_response(s,table,p,keeper,action,&contest)
 }
 

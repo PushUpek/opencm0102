@@ -107,5 +107,6 @@ loop_dispatch_free_shot :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball
  s.loop_dispatch_frame[0x88]=53;put_u16(s.loop_dispatch_frame[:],0x64,scored.selection.message)
  draw,known:=r.bounded(&s.model.random,table,100,s.model.precision);if !known{return {subject=p}}
  if draw==0{return {ok=true,subject=p,boundary=0x00710EC4}}
- return loop_dispatch_shot_commit(s,table,p,end,53,i32(scored.score))
+ // 00710ED3: the nonzero 00710EB1 roll passes 1 as argument 4 of 00702050.
+ return loop_dispatch_shot_commit(s,table,p,end,53,i32(scored.score),1)
 }
