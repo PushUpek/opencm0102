@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: `0x6CFE35` — helper poprawny, winna ścieżka (2026-11-15)
+
+`tools/sev_probe` na stanie z natywnego losowania 1592 odtwarza
+dokładnie **102, 4, 102, 57** (granice natywne 1592..1595) — czyli
+`action_severity_prefix` jest poprawny, a rozjazd w oknie `f` wynika
+wyłącznie z niepodłączonego segmentu `0x7024A0..0x7024F9` (wywołanie
+helpera przy `0x7024B4`).
+
+Do zrobienia: podłączyć ten segment (helper + `edi==0` → `0x70354D` +
+porównanie `0x70(esp)` z `match[0x19C]` → `0x702644`).
+
 ## G4: druga połowa nagrana (okno `f`), rozjazd w obiegu 1 (2026-11-15)
 
 Przechwyt `g4-live-20261116f`: **60 obiegów, zegar 671..737**,
