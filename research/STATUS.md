@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: okno b zamknięte w audycie (524 checki, 2026-11-15)
+
+Nowy check core `loop_g4_live_20261111b_partial15772` odtwarza 19 pełnych
+obiegów okna `b`, 15772 losowania i 39 próbek fizycznych i **wymaga**
+stopu na `0x7092D0`; każdy dalszy postęp musi tę asercję zaktualizować.
+Dekodowanie pierścienia komentarzy z `root_return` 19 pokazało, że
+w obiegu 19 natyw wyemitował dokładnie dwie wiadomości: `0x210F`, potem
+`0x1F75` (między nimi losowanie `rng(25)` przypadku `0x21A2`
+z `0x717470`); emisji `0x2020` nie było. Szczegóły w HANDOFF runda 49.
+
 ## G4: okno b — 15772 losowania, stop na 0x7092D0 (2026-11-15, runda 2)
 
 **Poprawki:**
