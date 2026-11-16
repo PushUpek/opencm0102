@@ -1,5 +1,22 @@
 # STATUS — 2026-11-07
 
+## G4: pierwsze okno ligowe z restartem domestic (20261117c) — 2026-11-16
+
+Nowy przechwyt `g4-live-20261117c` (Bolton – Man Utd, **Premier
+Division**, zegar 352..441, `outside_rng = 0`) z
+`--restart-world --restart-domestic`.
+
+**Replay:** 6 obiegów, **4222 losowania bez rozjazdu**, pierścień 13/13,
+fizyczne 13/13 — port **po raz pierwszy wchodzi w ścieżkę domestic**
+(obie drużyny w tych samych rozgrywkach). Stop: **`0x6DF9C8`**
+w `loop_restart_domestic_factor`.
+
+**Natyw przy `0x6DF9C8` NIE kończy** — woła `0x4A4850` (lookup klubu
+przez tablicę `0xADADFC`) i idzie dalej; port tej funkcji nie ma.
+
+Check: `loop_g4_live_20261117c_domestic` (known-red, manifest **533**).
+Uwaga: okno ma refresh **v113**, nie v111.
+
 ## G4: `0x600A50` — błędy baz w end-rank i rozjazd 410 vs 397 (2026-11-16)
 
 Disasembler pokazał, że natyw przy `0x6FAFFB` czyta **`match[0xF9]`**

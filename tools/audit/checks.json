@@ -9521,6 +9521,38 @@
       "failure_expect": "loop-prefix case=0 continuous invocation budget",
       "report": "research/experiments/g4-live-20261117a-gate-check.json",
       "validation": "Kickoff window with the display input: 43872 ordered RNG draws, 111 ring and 111 physical samples all match; the caller-draw blocker is gone."
+    },
+    {
+      "id": "loop_g4_live_20261117c_domestic",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117c.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117c.rng.bin",
+        "build/g4-live-20261117c.dispatch.bin",
+        "build/g4-live-20261117c.series-choice.json",
+        "build/g4-live-20261117c.series.bin",
+        "build/g4-live-20261117c.registry.bin",
+        "",
+        "build/g4-live-20261117c.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117c.rng.bin",
+        "build/g4-live-20261117c.dispatch.bin",
+        "build/g4-live-20261117c.series-choice.json",
+        "build/g4-live-20261117c.series.bin",
+        "build/g4-live-20261117c.registry.bin",
+        "build/g4-live-20261117c.loop-refresh-v113.json"
+      ],
+      "expect": "live_root_returns_matched=6.*ordered_rng=4222 mismatches=0.*live-queue samples 13 13.*live-physical samples 13",
+      "profile": "core",
+      "known_red": true,
+      "reason": "First league window that reaches the domestic restart: six roots match, then 006DF9C8 needs the 004A4850 club lookup that the port does not model.",
+      "failure_exit": 3,
+      "failure_expect": "early stop in continuous run 6",
+      "report": "research/experiments/g4-live-20261117c-gate-check.json",
+      "validation": "Bolton - Man Utd Premier Division window (clock 352..441): the domestic restart path is reached for the first time."
     }
   ]
 }
