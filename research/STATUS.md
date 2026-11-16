@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: restart domestic = łańcuch nieopisanych fragmentów (2026-11-16)
+
+`0x6C5ABF` to **realny kod** (porównanie stylu/taktyk z globalnymi
+tabelami `0xA15934`/`0xA1594C`), a nie marker. Czyli po zdjęciu
+`0x6DF9C8` odsłania się kolejny nieopisany fragment, i tak dalej.
+
+Formuła domestic jest gotowa na papierze (stałe, `pow(v,1.5)`,
+mnożnik 10.0), ale **przejście root 0 wymaga domknięcia łańcucha** —
+to nie jedna funkcja.
+
 ## G4: formuła domestic gotowa — brakuje `pow(v,1.5)` (2026-11-16)
 
 Pełna kolejność operacji gałęzi `0x6DF9FC` odczytana:
