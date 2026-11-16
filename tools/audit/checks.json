@@ -9490,7 +9490,7 @@
       "validation": "60 roots of the second half (period 990) captured after the half-time restart; one root matches before the divergence."
     },
     {
-      "id": "loop_g4_live_20261117a_prefix55",
+      "id": "loop_g4_live_20261117a_prefix56",
       "checker": "tools/check_loop_prefix",
       "corpus": "build/g4-live-20261117a.corpus.bin",
       "args": [
@@ -9513,10 +9513,10 @@
         "build/g4-live-20261117a.display-input.bin",
         "build/g4-live-20261117a.loop-refresh-v111.json"
       ],
-      "expect": "live_root_returns_matched=55.*ordered_rng=43872 mismatches=0.*live-queue samples 111 111.*live-physical samples 111",
+      "expect": "live_root_returns_matched=56.*ordered_rng=44723 mismatches=0.*live-queue samples 113 113.*live-physical samples 113",
       "profile": "core",
       "known_red": true,
-      "reason": "With the captured formatter context the caller draws are modelled (3/3) and the port returns 55 roots before stopping at 006F361C (nested player-selection continuation).",
+      "reason": "Code 0x2156 now continues to 006F3A67 and the 006FAF59 gate is relaxed, so the port returns 56 roots and stops inside root 56 at 00600A50 (the end-rank club comparison, where the player club reads as a raw pointer).",
       "failure_exit": 3,
       "failure_expect": "loop-prefix case=0 continuous invocation budget",
       "report": "research/experiments/g4-live-20261117a-gate-check.json",

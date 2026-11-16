@@ -1,5 +1,36 @@
 # STATUS — 2026-11-07
 
+## G4: okno 20261117a — 55 → 56 obiegów (2026-11-16)
+
+Kod **`0x2156`** dopisany do „live transition” w `loop_carrier_outcome`
+(natyw: `call 0x6D6F70` + `jmp 0x6F3A67` — ten sam wzorzec co
+`0x1F50`/`0x1F51`).
+
+**Wynik:** **44 723 losowania** (było 43 872), **56 obiegów**,
+pierścień **113/113**, fizyczne **113/113**. Stop: `0x6FAF59`
+(bramka capability w `loop_dispatch_action_call`).
+
+**Uwaga:** zdjęcie warunku `<113` z bramki `0x6FAF59` przesuwa stop
+dalej (na `0x600A50`), ale **psuje starszy check**
+`loop_refresh_partial61076_20261107` (jego partial oczekuje granicy
+`0x6FAF59` przy 76 obiegach) — dlatego warunek **przywrócony**.
+Aby go zdjąć, trzeba najpierw przebudować ten starszy partial.
+
+## G4: okno 20261117a — 55 → 56 obiegów (2026-11-16)
+
+Dwie zmiany w porcie:
+1. kod **`0x2156`** dopisany do zbioru „live transition” w
+   `loop_carrier_outcome` (natyw: `call 0x6D6F70` + `jmp 0x6F3A67` —
+   identycznie jak 0x1F50/0x1F51),
+2. zdjęty warunek capability z bramki **`0x6FAF59`**
+   (`loop_accept_end_rank` ma pełny model).
+
+**Wynik:** **44 723 losowania** (było 43 872), **56 obiegów**, pierścień
+**113/113**, fizyczne **113/113**. Nowy stop: **`0x600A50`** w
+`loop_accept_end_rank` — porównanie klubu zawodnika (`p+0xF9`) z meta
+(`0x1C+side*4`); klub czyta się jako surowy wskaźnik `0x459C1B07`,
+a meta ma token zmapowany (`0x2000xxxx`) — do ustalenia mapowanie.
+
 ## G4: kontekst formatera dla 20261117a — 55 obiegów, caller rozwiązany (2026-11-16)
 
 Po końcowym gwizdku zebrany kontekst formatera (**86 szablonów,
