@@ -1,5 +1,17 @@
 # STATUS — 2026-11-07
 
+## G4: `0x600A50` — błędy baz w end-rank i rozjazd 410 vs 397 (2026-11-16)
+
+Disasembler pokazał, że natyw przy `0x6FAFFB` czyta **`match[0xF9]`**
+(nie `player[0xF9]`) i woła `0x600A50(club,0,1,0,0)`; port czytał
+`a[p+0xF9]` — poprawione. Portowy warunek `club!=meta[...]` nie
+istnieje w natywie — usunięty. Po odblokowaniu bramki `0x6FAF59` port
+idzie dalej (**120/120 próbek**, było 113), ale pojawia się rozjazd:
+natyw `bound 410`, port `397` (różnica 13 w `rank`).
+
+Bramka `0x6FAF59` przywrócona (inaczej psuje
+`loop_refresh_partial61076_20261107`); poprawka `0xF9` uśpiona.
+
 ## G4: okno 20261117a — 55 → 56 obiegów (2026-11-16)
 
 Kod **`0x2156`** dopisany do „live transition” w `loop_carrier_outcome`
