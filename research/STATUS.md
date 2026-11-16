@@ -1,5 +1,24 @@
 # STATUS — 2026-11-07
 
+## G4: pierwszy PEŁNY MECZ przechwycony (20261117e) — 2026-11-16
+
+`g4-live-20261117e`: Bolton – Man Utd, Premier Division, `--full-match`
+(1200 obiegów), start **root 0 na zegarze 0** ✔:
+
+- **830 obiegów**, zegar **0 → 1016**, okresy **[0, 495, 990]**,
+- **645 642 losowania**, `outside_rng = 82`, `action11` 150/150,
+- **okno przerwy**: root 410, zegar 495 → 496 ✔,
+- kontekst formatera zebrany po gwizdku: **499 szablonów, 77 glifów**
+  (odczyt powtórzony identyczny).
+
+**Replay:** port zatrzymuje się **w root 0** na **`0x6DF9C8`** — bo
+mecz **ligowy** (obie drużyny w Premier Division) kieruje kickoffowy
+restart na ścieżkę **domestic**, a ta wymaga modelu buildera
+`0x4A4850`. Czyli pełnomeczowe okno jest zablokowane tą samą granicą,
+co okno `17c`.
+
+Check: `loop_g4_live_20261117e_fullmatch` (known-red, manifest **534**).
+
 ## G4: `0x4A4850` to builder struktury (0x27C), nie lookup (2026-11-16)
 
 `0x4A4850` buduje na stosie strukturę (`sub $0x27C`, seria

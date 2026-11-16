@@ -9553,6 +9553,39 @@
       "failure_expect": "early stop in continuous run 6",
       "report": "research/experiments/g4-live-20261117c-gate-check.json",
       "validation": "Bolton - Man Utd Premier Division window (clock 352..441): the domestic restart path is reached for the first time."
+    },
+    {
+      "id": "loop_g4_live_20261117e_fullmatch",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117e.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e.series.bin",
+        "build/g4-live-20261117e.registry.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e.series.bin",
+        "build/g4-live-20261117e.registry.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "expect": "live_root_returns_matched=830.*mismatches=0",
+      "profile": "core",
+      "known_red": true,
+      "reason": "First full-match window (clock 0..1016, both halves and half-time); the league kickoff restart takes the domestic path and stops immediately at 006DF9C8 until the 004A4850 builder is modelled.",
+      "failure_exit": 3,
+      "failure_expect": "early stop in continuous run 0",
+      "report": "research/experiments/g4-live-20261117e-gate-check.json",
+      "validation": "830 roots, 645642 ordered draws, periods 0/495/990 and a captured half-time window at root 410; the port stops in the first root at 006DF9C8."
     }
   ]
 }
