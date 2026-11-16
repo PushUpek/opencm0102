@@ -1,5 +1,14 @@
 # STATUS — 2026-11-07
 
+## G4: plan pełnego meczu towarzyskiego (2026-11-16)
+
+Friendly omija łańcuch domestic (restart ścieżką prostą, sportowaną —
+okno `17a` przeszło 56 obiegów bez granicy). Plan: `--full-match` od
+zegara 0, slow komentarz, pełne konteksty, po gwizdku kontekst
+formatera → replay całego meczu.
+
+Specyfikacja domestic (dla późniejszej sesji): HANDOFF rundy 83–90.
+
 ## G4: bramka trenera — zmierzone wejścia (2026-11-16)
 
 `CG which 0 style 1 mgr 537126672 clock 0 prev 255 flags true ckpt 0
