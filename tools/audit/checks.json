@@ -9490,7 +9490,7 @@
       "validation": "60 roots of the second half (period 990) captured after the half-time restart; one root matches before the divergence."
     },
     {
-      "id": "loop_g4_live_20261117a_kickoff12",
+      "id": "loop_g4_live_20261117a_prefix55",
       "checker": "tools/check_loop_prefix",
       "corpus": "build/g4-live-20261117a.corpus.bin",
       "args": [
@@ -9499,8 +9499,8 @@
         "build/g4-live-20261117a.dispatch.bin",
         "build/g4-live-20261117a.series-choice.json",
         "build/g4-live-20261117a.series.bin",
-        "",
-        "",
+        "build/g4-live-20261117a.registry.bin",
+        "build/g4-live-20261117a.display-input.bin",
         "build/g4-live-20261117a.loop-refresh-v111.json"
       ],
       "inputs": [
@@ -9509,16 +9509,18 @@
         "build/g4-live-20261117a.dispatch.bin",
         "build/g4-live-20261117a.series-choice.json",
         "build/g4-live-20261117a.series.bin",
+        "build/g4-live-20261117a.registry.bin",
+        "build/g4-live-20261117a.display-input.bin",
         "build/g4-live-20261117a.loop-refresh-v111.json"
       ],
-      "expect": "live_root_returns_matched=12.*ordered_rng=9626 mismatches=0.*live-queue samples 24 24.*live-physical samples 24",
+      "expect": "live_root_returns_matched=55.*ordered_rng=43872 mismatches=0.*live-queue samples 111 111.*live-physical samples 111",
       "profile": "core",
       "known_red": true,
-      "reason": "The first kickoff window from clock 1: the port returns twelve roots with no boundary and no RNG divergence, then needs the caller draw the display consumes.",
+      "reason": "With the captured formatter context the caller draws are modelled (3/3) and the port returns 55 roots before stopping at 006F361C (nested player-selection continuation).",
       "failure_exit": 3,
-      "failure_expect": "loop-prefix case=12 live root entry",
+      "failure_expect": "loop-prefix case=0 continuous invocation budget",
       "report": "research/experiments/g4-live-20261117a-gate-check.json",
-      "validation": "Captured with --restart-world --restart-domestic from the kickoff: the level-score restart passes with no boundary (9626 draws, queue 24/24, physical 24/24)."
+      "validation": "Kickoff window with the display input: 43872 ordered RNG draws, 111 ring and 111 physical samples all match; the caller-draw blocker is gone."
     }
   ]
 }

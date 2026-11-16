@@ -1,5 +1,22 @@
 # STATUS — 2026-11-07
 
+## G4: kontekst formatera dla 20261117a — 55 obiegów, caller rozwiązany (2026-11-16)
+
+Po końcowym gwizdku zebrany kontekst formatera (**86 szablonów,
+75 glifów**, odczyt powtórzony identyczny). Raport przebudowany:
+
+- **display zgodny**: `port_draws 3 = live_draws 3` — losowania
+  wywołującego są wreszcie **modelowane**,
+- **43 872 losowania bez rozjazdu**, **55 obiegów**,
+- pierścień **111/111**, fizyczne **111/111**,
+- brak blokera „caller consumes RNG between root calls”,
+- stop w obiegu 55 na **`0x6F361C`** („nested player-selection
+  continuation”).
+
+Check `loop_g4_live_20261117a_kickoff12` zastąpiony przez
+`loop_g4_live_20261117a_prefix55` (known-red) z rejestrem i wejściem
+display.
+
 ## G4: okno od kick-offu (20261117a) — restart przy 0:0 BEZ granicy (2026-11-16)
 
 Przechwyt `g4-live-20261117a` (HSV – Man Utd, zegar **1..90**, od
