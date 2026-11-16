@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: `0x6DF9FC` rozłożone — stałe 5.0 / 0.0002 / 1.0 (2026-11-16)
+
+Gałąź dodatkowa domestic: `value = league[0x3E]/5.0` (albo 1.0), a przy
+`fixture[0x14]→[0x69] >= 10` i `club_id > field*500` mnożnik
+`((club-field) + (club-5000))*0.0002 + 1.0`. Do dopisania w
+`loop_restart_domestic_factor`: porównanie buildera, ta gałąź
+i mnożnik 0.825 przy `c[0]+c[1] > 6`.
+
+Eksperymenty wycofane, drzewo czyste.
+
 ## G4: restart ma łańcuch bramek — `0x6DF9C8` → `0x6C5ABF` (2026-11-16)
 
 Test: pominięcie gałęzi buildera (`built[0x72] <= row[0x72]`) pozwala
