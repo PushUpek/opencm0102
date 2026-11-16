@@ -1,5 +1,14 @@
 # STATUS — 2026-11-07
 
+## G4: bramka trenera — zmierzone wejścia (2026-11-16)
+
+`CG which 0 style 1 mgr 537126672 clock 0 prev 255 flags true ckpt 0
+support 113`: styl = 1 (bramka „neutral” wymaga 2), menedżer niezerowy,
+zegar 0. Natyw porównuje styl z tabelami `0xA15934`/`0xA1594C`
+(statyczne dane gry, poza areną).
+
+To kolejna warstwa: model tabel globalnych z EXE.
+
 ## G4: restart domestic = łańcuch nieopisanych fragmentów (2026-11-16)
 
 `0x6C5ABF` to **realny kod** (porównanie stylu/taktyk z globalnymi
