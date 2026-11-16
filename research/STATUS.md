@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: `0x6DF9C8` — stałe odczytane, zakres pracy mniejszy (2026-11-16)
+
+Stałe z `0x6DFB2E`: `0x968EF8` (0.0114), 1.0, 0.25, 5.0 — **już
+w porcie** (scale + clamp). Brakuje tylko: (a) builder/porównanie
+`built[0x72]` vs `row[0x72]`, (b) gałęzi `built > row`
+(`0x6DF9FC..`), (c) mnożnika **0.825** (`0x96AFB8`) przy
+`c[0]+c[1] > 6`.
+
+To zawęża implementację w `loop_restart_domestic_factor` do trzech
+punktów — reszta łańcucha jest już sportowana.
+
 ## G4: pierwszy PEŁNY MECZ przechwycony (20261117e) — 2026-11-16
 
 `g4-live-20261117e`: Bolton – Man Utd, Premier Division, `--full-match`
