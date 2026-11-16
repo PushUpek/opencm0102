@@ -1,5 +1,24 @@
 # STATUS — 2026-11-07
 
+## G4: okno od kick-offu (20261117a) — restart przy 0:0 BEZ granicy (2026-11-16)
+
+Przechwyt `g4-live-20261117a` (HSV – Man Utd, zegar **1..90**, od
+pierwszego gwizdka) z pełnym zestawem kontekstów, w tym
+**`--restart-world --restart-domestic`**.
+
+**Replay:** **12 obiegów bez żadnej granicy**, **9626 losowań bez
+rozjazdu**, pierścień **24/24**, fizyczne **24/24**. Pierwszy restart
+przy **0:0** przechodzi ścieżką `loop_restart_tactical_simple` — ta
+granica (`0x6DF460`/`0x6DF7E4`) **nie występuje**. Pozostaje tylko
+znane ograniczenie: losowania wywołującego (display) — stop na wejściu
+obiegu 12 (`loop-prefix case=12 live root entry`).
+
+Nowy check: `loop_g4_live_20261117a_kickoff12` (known-red, 532 pozycje
+w manifeście).
+
+**Do zrobienia:** kontekst formatera dla tego okna po końcowym
+gwizdku → wtedy caller draws zostaną modelowane i okno pójdzie dalej.
+
 ## G4: restart wymaga nowego przechwytu (`--restart-domestic`) — 2026-11-15
 
 Instrumentacja pokazała, że `0x6DF7E4` nie jest błędem kodu: model

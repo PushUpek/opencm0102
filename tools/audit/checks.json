@@ -9488,6 +9488,37 @@
       "failure_expect": "first ordered RNG divergence 1592",
       "report": "research/experiments/g4-live-20261116f-gate-check.json",
       "validation": "60 roots of the second half (period 990) captured after the half-time restart; one root matches before the divergence."
+    },
+    {
+      "id": "loop_g4_live_20261117a_kickoff12",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117a.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117a.rng.bin",
+        "build/g4-live-20261117a.dispatch.bin",
+        "build/g4-live-20261117a.series-choice.json",
+        "build/g4-live-20261117a.series.bin",
+        "",
+        "",
+        "build/g4-live-20261117a.loop-refresh-v111.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117a.rng.bin",
+        "build/g4-live-20261117a.dispatch.bin",
+        "build/g4-live-20261117a.series-choice.json",
+        "build/g4-live-20261117a.series.bin",
+        "build/g4-live-20261117a.loop-refresh-v111.json"
+      ],
+      "expect": "live_root_returns_matched=12.*ordered_rng=9626 mismatches=0.*live-queue samples 24 24.*live-physical samples 24",
+      "profile": "core",
+      "known_red": true,
+      "reason": "The first kickoff window from clock 1: the port returns twelve roots with no boundary and no RNG divergence, then needs the caller draw the display consumes.",
+      "failure_exit": 3,
+      "failure_expect": "loop-prefix case=12 live root entry",
+      "report": "research/experiments/g4-live-20261117a-gate-check.json",
+      "validation": "Captured with --restart-world --restart-domestic from the kickoff: the level-score restart passes with no boundary (9626 draws, queue 24/24, physical 24/24)."
     }
   ]
 }
