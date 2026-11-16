@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: formuła domestic gotowa — brakuje `pow(v,1.5)` (2026-11-16)
+
+Pełna kolejność operacji gałęzi `0x6DF9FC` odczytana:
+`v = league[0x3E]/5`, opcjonalny mnożnik klubowy, `x = pow(v,1.5)·d`,
+`z = 1 + x³/(y·50+250)`, a przy `z < 1` mnożnik **10.0** (stała
+`0x9688B0`) na zapisany factor.
+
+**Blokada:** natyw potęguje wykładnikiem **ułamkowym** (1.5), a portowy
+`n.sb_power` obsługuje tylko całkowite. Potrzebna nowa procedura
+w `src/sim/numeric`.
+
 ## G4: formuła `0x6DFA94` — `_CIpow` i stałe 1.5/50/250 (2026-11-16)
 
 `0x945FF0` to CRT `_CIpow` (power), więc gałąź liczy `pow(value,1.5)`
