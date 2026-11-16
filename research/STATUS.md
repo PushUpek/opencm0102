@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: `0x4A4850` to builder struktury (0x27C), nie lookup (2026-11-16)
+
+`0x4A4850` buduje na stosie strukturę (`sub $0x27C`, seria
+`call 0x54A110`) ze źródła `[league_record+8]`; port potrzebuje tylko
+bajtu `[built+0x72]` (porównanie z `row[0x72]`), ale builder robi
+konwersję — nie da się założyć równości. To wielogodzinne modelowanie
+bez nowego przechwytu.
+
+Priorytet: najpierw **rank 13** w oknie 17a, potem builder.
+
 ## G4: pierwsze okno ligowe z restartem domestic (20261117c) — 2026-11-16
 
 Nowy przechwyt `g4-live-20261117c` (Bolton – Man Utd, **Premier
