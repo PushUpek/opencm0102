@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: formuła `0x6DFA94` — `_CIpow` i stałe 1.5/50/250 (2026-11-16)
+
+`0x945FF0` to CRT `_CIpow` (power), więc gałąź liczy `pow(value,1.5)`
+ze stałymi `0x968940`=1.5, `0x968FF8`=50.0, `0x968898`=250.0. Różnica
+bajtów `esp[0x1c]-esp[0x18]` i pola `match[0x12]/0x18/0x1AD` wchodzą
+w dalsze mnożenia — kolejność operacji w `0x6DFAD2..` do potwierdzenia.
+
+Łańcuch domestic jest zmapowany na poziomie stałych i wywołań; brakuje
+kolejności operacji i buildera.
+
 ## G4: zmierzone wejścia domestic (root 0 pełnego meczu) — 2026-11-16
 
 Z instrumentacji: `row[0x72]` = **16** (strona 0) i **3** (strona 1),
