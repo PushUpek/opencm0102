@@ -77,6 +77,11 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    }
   }
   if s.loop_restart_changed[which] {
+   if read_u32(a,0xFF324)>=113&&s.loop_checkpoint==0&&a[0x1AB+which]==1{
+    attacking:=loop_restart_attacking_style(s,table,which)
+    if !attacking.ok||attacking.boundary!=0{return attacking}
+    continue
+   }
    // 006C5D28: an AI side with no manager record takes the neutral option
    // group without consulting the previous style.
    neutral := a[0x1AB+which]==2 && read_u32(a,0x9051+which*0xD0)==0 &&

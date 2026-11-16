@@ -29,7 +29,13 @@ loop_contest_ball :: proc(s:^Match_State,table:[]i32,p,q:int,command:u8)->Loop_O
   draw,draw_ok:=r.bounded(&s.model.random,table,7,s.model.precision);if !draw_ok{return {subject=p}}
   if draw==0{
    s.loop_action_message={0x1F41,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1}
-   return {ok=true,subject=p,boundary=0x0070FFE7}
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x0070FFE7{return {ok=true,subject=p,boundary=0x0070FFE7}}
+   message:=loop_commentary_apply(s,table,p,s.loop_action_message)
+   if !message.ok||message.boundary!=0{return message}
+   // 0070FFEC returns from0070EC80; its dispatcher caller007139D2
+   // still writes command16, including this early commentary return.
+   put_u16(a,p+0x198,16)
+   return loop_dispatch_finish(s,p)
   }
  }
  put_u16(a,p+0x198,16);return loop_dispatch_finish(s,p)

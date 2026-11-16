@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-16T13:46:52.920015+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "results": [
+    {
+      "component": "lookup",
+      "cases": 8192,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutation_detected": true,
+      "stdout": "cases=8192 domestic_lookup=true mismatches=0",
+      "corpus": "build/domestic-lookup-original.bin",
+      "corpus_sha256": "094593bd10a271342448ac5b3bc57d1b1248165d94003492a362cf51b3098c4f",
+      "oracle_sha256": "e62253eea9364f87e936a196e8676e6a5170c8104b9c5dfcb206d7a6420e452d",
+      "checker_sha256": "b080e06b37e0b44b3291af947fe30b464ee38d1ce98f5f5a7e8ae781ef7912d0"
+    },
+    {
+      "component": "power",
+      "cases": 8192,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutation_detected": true,
+      "stdout": "cases=8192 domestic_power=true mismatches=0",
+      "corpus": "build/domestic-power-original.bin",
+      "corpus_sha256": "821a8fceed60a66448361d37d2226d7b9c1668020571e159c0881bf03bcdc3fb",
+      "oracle_sha256": "4f65984293921f72308eb70b3f443b111404183bbbffbb0f79d0f6254c019997",
+      "checker_sha256": "0be0d77eabe6b5a89b4026be7b41740af1d3f381120dd7d39b894be5ddb69100"
+    },
+    {
+      "component": "rank-factor",
+      "cases": 8192,
+      "mismatches": 0,
+      "repeat_identical": true,
+      "mutation_detected": true,
+      "stdout": "cases=8192 domestic_rank_factor=true mismatches=0",
+      "corpus": "build/domestic-rank-factor-original.bin",
+      "corpus_sha256": "c29bf3e4e1a7ff88e32888c41d2d34cd77635628fe5068bc958efa27fc374dbd",
+      "oracle_sha256": "1bcd4d3d1e810d7536d1cc26048df73b6bbcf60b2b16ce36fdcc15ce79363044",
+      "checker_sha256": "c8433a9381355dafe8082be80fced5bcbdf8872beb3f1dfa6495aef2b0ca44be"
+    }
+  ],
+  "total_cases": 24576,
+  "mismatches": 0,
+  "sources_sha256": {
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_domestic_rank.py": "af016e7f991b8d1528a9860013404c602fbc10e6b4d07f53f508ae6b734a6caa",
+    "src/sim/records/domestic_standings_lookup.odin": "a7d9fda7e84524ddcc3bc7337009ae80cd0d1ae88d5f16de5ca672b85e0fd3d8",
+    "src/sim/numeric/domestic_power.odin": "7591d4ddf33c8c2b67bb66a8d79e148021fc036703ef3f2b4cd6ec42289731fb",
+    "src/sim/numeric/domestic_rank_factor.odin": "3a944c53921bc852097a171c2c1dd12b9bc6b6646fa89e65ccc3bc164dbbe1be",
+    "src/sim/numeric/action_direction_power.odin": "698ea424316bd6fc7ec7a2dcc40f7522d3258be2337c8845ce08deaa3a28f1d5",
+    "src/sim/numeric/shot_binary.odin": "f31af7300e7f9755f6c65ff3a89543b88d91f828bf10b6a2b69783cc2fd0db59",
+    "tools/penalty_oracle/domestic_lookup.c": "eded9168ff3cbeec9bea0043bed8448c39a9cb19470e40f9124b8e2b0f2a3c7a",
+    "tools/penalty_oracle/domestic_power.c": "d59b2c484be5e7329818cc38db0fc5acea9696571d8d72d07ab8f12a13f778c1",
+    "tools/penalty_oracle/domestic_rank_factor.c": "145030b0afc73c38de8636b7044ef7766ff1536366d6e3d1664ca9a7f5fb0e87",
+    "tools/penalty_oracle/domestic_lookup_relocations.inc": "f58acfd75480d4ad9bcdacd1c0c314e9a4a036cb77e49a7ae0b9610a1726a9a3",
+    "tools/penalty_oracle/domestic_factor_relocations.inc": "fdba50693587d9a1f87a542542f958a423945a455be269a0a7b1fbcdc5cdce42",
+    "tools/check_domestic_lookup/main.odin": "456a66ea4742dc7a91b3be13a2d07ab5d8475614bd1a35c93af10a480c519caf",
+    "tools/check_domestic_power/main.odin": "382eb56b88c3157dc31969bf5fe6f4f7d208ff2c1ae5aa3f2a385c8aac25dd64",
+    "tools/check_domestic_rank_factor/main.odin": "72a40fff7dd43b73288008af4603a21b49d98cd99866e4cfba865aebb3af5cb6"
+  },
+  "scope": "Actual004A4850 with constructors,004AD1A0 and bsearch; positive actual CRT00945FF0; actual006DF9FC..006DFB74 including CRT. Private rebased PE, exact operand fingerprints, no game entrypoint or native answer in production. Unique signed-ID ordered tables up to128 rows, no cache or sorting; PC53 rank arithmetic and positive bounded power. Power/rank preserve CW and x87 TOP. Component evidence; full live match remains separate."
+}

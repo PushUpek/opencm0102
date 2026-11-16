@@ -69,13 +69,15 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
             club = struct.unpack_from('<I',meta,0x1c+side*4)[0]
             if club:extra.append((f'club-{side}',club,0x57))
         rows += reader.read(extra)
-        # Player club/nation pointers are raw external addresses; the replay
-        # needs their records to answer the receive relation lookups.
+        # Club/nation/secondary pointers belong to staff, not the player
+        # counters at+1A/+1E/+39 (player rating itself is the byte+1B).
         player_rows=[];seen=set()
         for index in range(40):
-            at=0x4796+index*446
+            staff_row=next((r for r in rows if r['label']=='staff-'+str(index)),None)
+            if staff_row is None:continue
+            staff_data=bytes.fromhex(staff_row['hex'])
             for offset,size,name in ((0x39,0x57,'player-club'),(0x1A,4,'player-nation'),(0x1E,4,'player-secondary')):
-                pointer=struct.unpack_from('<I',raw,at+offset)[0]
+                pointer=struct.unpack_from('<I',staff_data,offset)[0]
                 if 0x10000<=pointer<0x80000000 and pointer not in seen:
                     seen.add(pointer);player_rows.append((f'{name}-{index}',pointer,size))
         if player_rows:

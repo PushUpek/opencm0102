@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-16T14:17:52.587559+00:00",
+  "controlled_checks": 5,
+  "mismatches": 0,
+  "stdout": "loop_staff_capture controlled_checks=5 mismatches=0\n",
+  "source_sha256": {
+    "tools/runtime_probe/capture_loop_input.py": "3e81b88bda81820dff1e545e51ce02f310f2161489546485387d2ee0828b2da1",
+    "tools/runtime_probe/check_loop_staff_capture.py": "c148e1289fa7eaa86a45da30f770f2536955abbcefa86edcfeca252d45eebc8a"
+  },
+  "scope": "Controlled raw memory graph and held reread only. Staff club/nation pointers are followed, aliased addresses deduplicated, missing staff skipped, pointer-shaped player scalar values never dereferenced. No new live acquisition."
+}

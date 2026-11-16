@@ -542,61 +542,68 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 6 at 006DF9C8: restart tactical preparation is not integrated."
+    "The port stops in root 17 at 007100CE: nested player-selection continuation is not integrated."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live_event_registry_loaded=265\nlive-action entry 4 536891914 536891914 9 0 4 2 8 5\nlive-queue samples 13 13\nlive-physical samples 13\n",
-  "odin_stderr": "early stop in continuous run 6 Match_Loop_Result{ok = true, boundary = 7207368, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 365, clock_after = 365, reason = \"restart tactical preparation is not integrated\"} observed 4222 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank 4 phase 0 action args [4, 2, 9, 1, 0, 8, 5] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 4222 port count 4222 original count 47008\nlive_root_returns_matched=6\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stdout": "live_event_registry_loaded=265\nlive-action entry 4 536891914 536891914 9 0 4 2 8 5\nlive-action entry 6 536899050 536899050 54 536902618 8 5 8 3\nlive-action entry 6 536902618 536902618 31 536901280 8 3 6 3\nlive-queue difference 7 0 5 1 0\nlive-action entry 8 536891914 536891914 11 536892360 6 3 5 4\nlive-action return 8 536891914 0 1 5 4\nlive-action entry 10 536892360 536892360 31 536889684 5 5 5 7\nlive-action entry 15 536901280 536901280 11 536900388 2 7 3 7\nlive-action return 15 536901280 0 0 2 7\nlive-queue samples 35 14\nlive-physical samples 35\n",
+  "odin_stderr": "early stop in continuous run 17 Match_Loop_Result{ok = true, boundary = 7405774, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 16, subject = 29922, clock_before = 376, clock_after = 377, reason = \"nested player-selection continuation is not integrated\"} observed 13502 arrival [294, 1082382090, 106, 12, 454, 2, 12, 237] dispatch rank 2 phase 0 action args [2, 7, 11, 0, 536900388, 3, 7] carrier event [0, 0, 0, 0, 0] carrier selected [536902172, 126, 33, 0, 2, 2]\nRNG shared prefix 13502 port count 13502 original count 47008\nlive_root_returns_matched=17\nloop-prefix case=0 continuous invocation budget\n",
   "odin_physical_state_comparison": {
-    "compared": 13,
+    "compared": 35,
     "player10a_bytes": 40,
     "cellcount_bytes": 216,
     "first_difference": null
   },
   "odin_early_stop": {
-    "root": 6,
+    "root": 17,
     "ok": true,
-    "boundary": "006DF9C8",
-    "reason": "restart tactical preparation is not integrated"
+    "boundary": "007100CE",
+    "reason": "nested player-selection continuation is not integrated"
   },
-  "odin_matched_rng": 4222,
+  "odin_matched_rng": 13502,
   "odin_action_comparison": {
-    "port_events": 1,
+    "port_events": 8,
     "live_events": 47,
-    "matched_prefix_events": 1,
-    "command11_matched_through_next_action": 0,
-    "command11_last_next_root": null,
+    "matched_prefix_events": 8,
+    "command11_matched_through_next_action": 1,
+    "command11_last_next_root": 10,
     "first_port": null,
     "first_live": [
       "entry",
       [
-        6,
-        536899050,
-        536899050,
-        54,
-        536902618,
-        8,
-        5,
-        8,
-        3
+        18,
+        536900834,
+        536900834,
+        11,
+        536901280,
+        2,
+        7,
+        2,
+        6
       ]
     ]
   },
   "odin_root_queue_comparison": {
-    "compared": 13,
-    "matched": 13
+    "first_difference": {
+      "root": 7,
+      "stage": "entry",
+      "offset": 5,
+      "port": 1,
+      "live": 0
+    },
+    "compared": 35,
+    "matched": 14
   },
   "g3_evidence": {
-    "complete_roots": 6,
+    "complete_roots": 17,
     "clock": [
       352,
-      365
+      376
     ],
-    "ordered_rng": 4222,
-    "first_boundary": "006DF9C8",
-    "boundary_root": 6,
-    "next_native_rng_site": "006C5821"
+    "ordered_rng": 13502,
+    "first_boundary": "007100CE",
+    "boundary_root": 17,
+    "next_native_rng_site": "006D5D8A"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

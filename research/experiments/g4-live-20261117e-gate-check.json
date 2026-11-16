@@ -14722,51 +14722,55 @@
     "first_gap": null
   },
   "comparison_blockers": [
-    "The port stops in root 0 at 006DF9C8: restart tactical preparation is not integrated.",
+    "The port stops in root 122 at 00708A46: nested player-selection continuation is not integrated.",
     "The caller consumes RNG between root calls."
   ],
   "prepare_exit": 0,
   "odin_exit": 3,
-  "odin_stdout": "live_event_registry_loaded=281\nlive-queue samples 1 1\nlive-physical samples 1\n",
-  "odin_stderr": "early stop in continuous run 0 Match_Loop_Result{ok = true, boundary = 7207368, return_code = 0, blocked_before = false, unit_advanced = false, energy_calls = 0, condition_calls = 0, player_calls = 0, subject = 0, clock_before = 0, clock_after = 0, reason = \"restart tactical preparation is not integrated\"} observed 4 arrival [0, 0, 0, 0, 0, 0, 0, 0] dispatch rank 0 phase 0 action args [0, 0, 0, 0, 0, 0, 0] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 4 port count 4 original count 645642\nlive_root_returns_matched=0\nloop-prefix case=0 continuous invocation budget\n",
+  "odin_stdout": "live_event_registry_loaded=281\nlive-action entry 0 536901726 536901726 60 536902172 6 6 2 6\nlive-action entry 0 536902172 536902172 91 0 2 6 4 3\nlive-action entry 1 536891468 536891468 11 536891914 4 3 5 4\nlive-action return 1 536891468 0 1 5 4\nlive-action entry 1 536891914 536891914 11 536891468 5 4 4 3\nlive-action return 1 536891914 0 1 4 3\nlive-action entry 2 536891468 536891468 11 536890576 4 3 5 3\nlive-action return 2 536891468 0 1 5 3\nlive-action entry 2 536890576 536890576 11 536891914 5 3 5 3\nlive-action return 2 536890576 0 1 5 3\nlive-action entry 9 536902172 536902172 11 536901280 4 6 3 5\nlive-action return 9 536902172 0 1 3 5\nlive-action entry 10 536901280 536901280 60 536900834 3 5 0 5\nlive-action entry 11 536893698 536893698 61 536891022 0 6 2 6\nlive-action entry 12 536891022 536891022 60 536892806 2 6 2 10\nlive-action entry 13 536898604 536898604 91 0 0 10 3 11\nlive-action entry 15 536899496 536899496 9 0 3 11 2 5\nlive-action entry 16 536891022 536891022 60 536892806 1 7 1 11\nlive-action entry 17 536892806 536892806 8 536893252 1 11 4 11\nlive-action entry 19 536901280 536901280 91 0 3 10 0 10\nlive-action entry 22 536900834 536900834 9 0 0 10 0 2\nlive-action entry 27 536889238 536889238 90 0 4 0 4 6\nlive-action entry 28 536891914 536891914 31 536892806 4 6 4 8\nlive-action entry 30 536892806 536892806 31 536891468 4 8 4 6\nlive-action entry 30 536891468 536891468 31 536892806 4 6 4 8\nlive-action entry 32 536901280 536901280 31 536900388 3 8 5 7\nlive-action entry 32 536900388 536900388 61 536902618 5 7 5 6\nlive-action entry 33 536902618 536902618 60 536900834 5 6 2 5\nlive-action entry 33 536900834 536900834 92 0 2 5 4 2\nlive-action entry 34 536889238 536889238 90 0 4 0 3 7\nlive-action entry 35 536892360 536892360 55 536893252 4 7 5 8\nlive-action entry 35 536893252 536893252 31 536890130 5 8 3 8\nlive-action entry 35 536890130 536890130 31 536893252 3 8 5 8\nlive-action entry 36 536893252 536893252 31 536890130 5 8 3 8\nlive-action entry 36 536890130 536890130 61 536892806 3 8 4 9\nlive-action entry 38 536892360 536892360 11 536893252 5 9 5 11\nlive-action return 38 536892360 0 1 5 11\nlive-action entry 39 536899496 536899496 9 0 5 11 6 3\nlive-action entry 42 536889238 536889238 60 536891914 6 2 6 6\nlive-action entry 43 536901280 536901280 91 0 6 6 2 4\nlive-action entry 44 536893698 536893698 31 536892806 2 4 2 6\nlive-action entry 44 536892806 536892806 31 536890130 2 6 4 6\nlive-action entry 45 536890130 536890130 31 536892360 4 6 4 8\nlive-action entry 45 536892360 536892360 11 536893252 4 8 4 10\nlive-action return 45 536892360 0 0 4 7\nlive-action entry 46 536901280 536901280 11 536898604 4 7 2 7\nlive-action return 46 536901280 0 1 2 7\nlive-action entry 46 536898604 536898604 11 536900388 2 7 4 7\nlive-action return 46 536898604 0 1 4 7\nlive-action entry 47 536900388 536900388 11 536898604 4 7 2 7\nlive-action return 47 536900388 0 1 2 7\nlive-action entry 48 536898604 536898604 60 536900834 2 7 2 4\nlive-action entry 48 536900834 536900834 31 536902172 2 4 4 3\nlive-action entry 49 536902172 536902172 61 536901726 5 2 4 1\nlive-action entry 50 536890576 536890576 9 0 3 1 -4 3\nlive-action entry 51 536898604 536898604 54 536902172 0 3 1 1\nlive-action entry 52 536902172 536902172 7 536900834 0 0 3 0\nlive-action entry 53 536900834 536900834 7 536901726 2 1 5 0\nlive-action entry 55 536889238 536889238 31 536890576 5 0 5 3\nlive-display draw 59 2746272871 19138 9136 5 53\nlive-display draw 59 2746272871 19139 9136 5 53\nlive-display draw 59 2746272871 19140 9136 5 53\nlive-display widths 59 12\nlive-action entry 59 536889238 536889238 90 0 4 0 3 7\nlive-action entry 59 536890130 536890130 61 536891914 3 7 4 7\nlive-action entry 60 536891914 536891914 11 536892360 4 7 4 9\nlive-action return 60 536891914 0 1 4 9\nlive-action entry 61 536899942 536899942 31 536900388 3 10 3 8\nlive-action entry 61 536900388 536900388 11 536899050 3 8 5 8\nlive-action return 61 536900388 0 1 5 8\nlive-action entry 62 536899050 536899050 11 536902618 5 8 7 8\nlive-action return 62 536899050 0 1 7 8\nlive-action entry 63 536902618 536902618 60 536900834 7 6 4 4\nlive-action entry 63 536900834 536900834 61 536902172 4 4 3 3\nlive-action entry 64 536902172 536902172 11 536901726 3 3 4 2\nlive-action return 64 536902172 0 1 4 2\nlive-action entry 68 536890130 536890130 31 536891468 5 1 4 3\nlive-action entry 69 536891468 536891468 11 536890130 4 3 4 2\nlive-action return 69 536891468 0 1 4 2\nlive-action entry 70 536890130 536890130 9 0 4 2 3 7\nlive-action entry 72 536900834 536900834 60 536901280 1 4 3 1\nlive-action entry 75 536889238 536889238 62 0 3 0 3 5\nlive-action entry 77 536890130 536890130 11 536892360 4 6 4 7\nlive-action return 77 536890130 0 1 4 7\nlive-action entry 78 536892360 536892360 60 536893698 4 7 1 6\nlive-action entry 78 536893698 536893698 91 0 0 5 4 8\nlive-action entry 80 536900388 536900388 60 536901280 5 8 3 5\nlive-action entry 81 536901280 536901280 60 536900834 3 5 0 4\nlive-action entry 83 536900834 536900834 8 536902172 1 2 3 0\nlive-display draw 84 2746272871 38420 9136 5 53\nlive-display draw 84 2746272871 38421 9136 5 53\nlive-display draw 84 2746272871 38422 9136 5 53\nlive-display widths 84 12\nlive-action entry 84 536889238 536889238 90 0 4 0 3 8\nlive-action entry 85 536901280 536901280 31 536900388 4 8 4 6\nlive-action entry 86 536900388 536900388 11 536899050 4 6 5 6\nlive-action return 86 536900388 0 0 3 5\nlive-action entry 87 536898604 536898604 11 536900834 3 5 2 4\nlive-action return 87 536898604 0 1 2 4\nlive-action entry 89 536900834 536900834 7 536901726 1 2 4 1\nlive-action entry 91 536890576 536890576 60 536893252 5 1 5 5\nlive-action entry 92 536893252 536893252 11 536892360 5 5 5 4\nlive-action return 92 536893252 0 1 5 4\nlive-action entry 93 536892360 536892360 31 536893252 5 4 4 6\nlive-action entry 93 536893252 536893252 92 0 4 6 6 8\nlive-action entry 96 536901280 536901280 60 536900834 6 8 3 6\nlive-action entry 96 536900834 536900834 91 0 3 6 5 3\nlive-display draw 99 2746272871 49686 9136 5 53\nlive-display draw 99 2746272871 49687 9136 5 53\nlive-display widths 99 13\nlive-action entry 99 536889238 536889238 90 0 4 0 2 7\nlive-action entry 100 536890130 536890130 31 536892806 2 7 2 9\nlive-action entry 101 536892806 536892806 60 536889684 2 9 5 7\nlive-action entry 101 536889684 536889684 31 536892360 5 8 3 10\nlive-action entry 102 536892360 536892360 7 536891914 3 10 5 10\nlive-action entry 104 536890130 536890130 8 536893252 3 10 5 11\nlive-action entry 105 536899050 536899050 9 0 4 11 3 3\nlive-action entry 107 536889238 536889238 60 536891468 3 2 4 5\nlive-action entry 108 536891468 536891468 9 0 4 5 0 8\nlive-action entry 110 536899942 536899942 9 0 2 11 1 5\nlive-action entry 111 536891022 536891022 31 536893698 1 4 0 6\nlive-action entry 112 536893698 536893698 31 536890576 0 6 3 6\nlive-action entry 113 536901726 536901726 61 536900388 3 6 4 7\nlive-action entry 113 536900388 536900388 11 536898604 3 8 1 8\nlive-action return 113 536900388 0 1 1 8\nlive-action entry 114 536898604 536898604 31 536899496 1 8 3 8\nlive-action entry 114 536899496 536899496 60 536902618 3 8 5 5\nlive-action entry 116 536902618 536902618 31 536901280 5 4 3 5\nlive-action entry 117 536901280 536901280 31 536899050 3 5 5 5\nlive-action entry 118 536899050 536899050 60 536901726 5 5 5 1\nlive-action entry 119 536889684 536889684 9 0 6 2 0 5\nlive-action entry 122 536901280 536901280 31 536902172 1 1 3 0\nlive-queue samples 245 245\nlive-physical samples 245\n",
+  "odin_stderr": "early stop in continuous run 122 Match_Loop_Result{ok = true, boundary = 7375430, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 14, subject = 31260, clock_before = 157, clock_after = 158, reason = \"nested player-selection continuation is not integrated\"} observed 95413 arrival [199, 1065353216, 167, 59, 411, 2, 59, 133] dispatch rank 16643 phase 2 action args [1, 1, 31, 0, 536902172, 3, 0] carrier event [0, 0, 0, 0, 0] carrier selected [0, 0, 0, 0, 0, 0]\nRNG shared prefix 95413 port count 95413 original count 645642\nlive_root_returns_matched=122\nloop-prefix case=0 continuous invocation budget\n",
   "odin_physical_state_comparison": {
-    "compared": 1,
+    "compared": 245,
     "player10a_bytes": 40,
     "cellcount_bytes": 216,
     "first_difference": null
   },
   "odin_early_stop": {
-    "root": 0,
+    "root": 122,
     "ok": true,
-    "boundary": "006DF9C8",
-    "reason": "restart tactical preparation is not integrated"
+    "boundary": "00708A46",
+    "reason": "nested player-selection continuation is not integrated"
   },
-  "odin_matched_rng": 4,
+  "odin_matched_rng": 95413,
   "odin_caller_display": {
-    "port_draws": 0,
+    "port_draws": 8,
     "live_draws": 82,
-    "widths_by_root": {},
+    "widths_by_root": {
+      "59": 12,
+      "84": 12,
+      "99": 13
+    },
     "matched": false
   },
   "odin_action_comparison": {
-    "port_events": 0,
+    "port_events": 121,
     "live_events": 864,
-    "matched_prefix_events": 0,
-    "command11_matched_through_next_action": 0,
-    "command11_last_next_root": null,
+    "matched_prefix_events": 121,
+    "command11_matched_through_next_action": 20,
+    "command11_last_next_root": 114,
     "first_port": null,
     "first_live": [
       "entry",
       [
-        0,
-        536901726,
-        536901726,
-        60,
-        536902172,
+        124,
+        536892360,
+        536892360,
+        31,
+        536893252,
+        4,
+        5,
         6,
-        6,
-        2,
-        6
+        7
       ]
     ]
   },
@@ -14785,19 +14789,19 @@
     "matched": false
   },
   "odin_root_queue_comparison": {
-    "compared": 1,
-    "matched": 1
+    "compared": 245,
+    "matched": 245
   },
   "g3_evidence": {
-    "complete_roots": 0,
+    "complete_roots": 122,
     "clock": [
       0,
-      0
+      157
     ],
-    "ordered_rng": 4,
-    "first_boundary": "006DF9C8",
-    "boundary_root": 0,
-    "next_native_rng_site": "006C5821"
+    "ordered_rng": 95413,
+    "first_boundary": "00708A46",
+    "boundary_root": 122,
+    "next_native_rng_site": "006D4CA2"
   },
   "g3_complete": false,
   "g2_ordinary_window_complete": false,

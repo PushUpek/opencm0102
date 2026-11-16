@@ -76,7 +76,20 @@ loop_action_effects :: proc(s:^Match_State,table:[]i32,p:int,defender_score:i16=
  x,y:=i8(a[p+0x102]),i8(a[p+0x103]);box:=x>=2&&x<=6&&((side==0&&y>=10&&y<=11)||(side==1&&y>=0&&y<=1))
  if !box{
   draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,p+0x31))),pc);if !ok{return {subject=p}}
-  if draw< -10{return {ok=true,subject=p,boundary=0x006FC9E4}}
+  if draw< -10{
+   if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006FC9E4{return {ok=true,subject=p,boundary=0x006FC9E4}}
+   staff,known:=loop_record(a,read_u32(a,p+0x69),110);if !known{return {subject=p}}
+   reserve,valid:=n.carrier_advantage_reserve(read_u32(a,p+0x1A2),i8(staff[0x5D]),pc);if !valid{return {subject=p}}
+   put_u32(a,p+0x1A2,reserve)
+   message:=loop_commentary_apply(s,table,p,{0x211D,FIXTURE_BASE,255,u32(side==0),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+   trial,good:=r.bounded(&s.model.random,table,10+i32(i8(staff[0x5A]))*20,pc);if !good{return {subject=p}}
+   if trial==0{
+    change,drawn:=r.bounded(&s.model.random,table,3,pc);if !drawn{return {subject=p}}
+    changed,valid_change:=loop_attribute17(s,table,p,-i8(change));if !valid_change{return {subject=p}}
+    if changed&&!loop_refresh_player(s,table,p,false){return {ok=true,subject=p,boundary=0x006EECB0}}
+   }
+  }
  }
  put_u32(a,0xF576,FIXTURE_BASE+u32(p));put_u16(a,0x8D4A,u16(s.loop_accept_values[6]));a[p+1]+=1
  staff,valid:=loop_record(a,read_u32(a,p+0x69),110);if !valid{return {subject=p}}

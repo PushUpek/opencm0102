@@ -84,7 +84,18 @@ loop_off_ball :: proc(s: ^Match_State, table: []i32, p: int) -> Loop_Off_Ball {
 	if s.loop_checkpoint==OFF_BALL_DISPATCH {return {ok=true,boundary=OFF_BALL_DISPATCH,subject=p}}
  result:=loop_dispatch(s,table,p,0)
  // Actual00710659 after the carrier dispatcher returns.
- if result.ok&&result.boundary==0{a[0x1A7]=0}
+ if result.ok&&result.boundary==0{
+  a[0x1A7]=0
+  // 00710666..007106CF: a carrier who lost the ball can immediately
+  // re-enter007103E8. This is still the same scheduled player.
+  if read_u32(a,0xFF324)>=113&&read_u32(a,0xF582)!=FIXTURE_BASE+u32(p)&&
+     read_u16(a,p+0x198)!=0x6D&&a[p+0x2B]==0&&a[0x8EB2]==0&&a[p+0x107]!=0{
+   weight,valid:=n.sb_f32(read_u32(a,p+0x7D));if !valid{return {subject=p}}
+   first,first_ok:=r.bounded(&s.model.random,table,n.sb_ftol(weight),pc);if !first_ok{return {subject=p}}
+   second,second_ok:=r.bounded(&s.model.random,table,5,pc);if !second_ok{return {subject=p}}
+   if first>second{return loop_off_ball(s,table,p)}
+  }
+ }
  return result
 }
 

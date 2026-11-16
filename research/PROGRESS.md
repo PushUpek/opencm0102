@@ -1,5 +1,39 @@
 # Postęp analizy CM 01/02
 
+## G2: prefiks gola do00708A46 (2026-11-16)
+
+**G2 otwarta.** Ligowy17e:122 pełne obiegi/94578 RNG;95413 zgodnych
+losowań z początkiem kolejnego.245 pełnych próbek zawodników bez różnic.
+Osiągnięto zapis wyniku przed predykatami komentarzy drużyny006D4B70.
+Zapis areny w częściowym obiegu nie ma jeszcze porównanego wyjścia.
+Świeża regresja363 wpisów:356 PASS/7 KNOWN-RED/0 FAIL;9 pakietów PASS.
+[Zakres zmian, walidacja i następny krok](LOOP-G2-GOAL-PUBLICATION-2026-11-16.md).
+
+## G2: ligowy17e od Kick Off —122 pełne obiegi (2026-11-16)
+
+**G2 otwarta.** Nowe nagranie G4 wykorzystane:0→122 pełne obiegi,
+clock0→157,94578 RNG w zakończonym oknie;95399 z początkiem gola.
+245 pełnych próbek zawodników, kolejki i fizyki bez różnic.
+Granica00707582: dalsze komentarze, publikacja gola i wznowienie wymagają portu.
+Domestic:3×8192 przypadki oryginału/0 różnic, powtórzenia i mutacje PASS.
+Pełna regresja:531 PASS/7 KNOWN-RED/0 FAIL;9 pakietów PASS.
+Wcześniejsze G2:okno60 z areną, B257, D172 i F partial154732 zachowane.
+Naprawiono typowanie scalarów gracza i napisów formacji; stare ustalenia
+count/5 oraz builder004A4850 zostały skorygowane na22/count i lookup.
+[Zakres dowodów i dalsza granica](LOOP-G2-DOMESTIC-2026-11-16.md).
+Poniższy audyt opisuje stan sprzed tego portu.
+
+## Audyt G2 po pracach G4 (2026-11-16)
+
+**G2/G4 otwarte.** Nowy pełny ligowy17e ma831 obiegów/1662 pełne próbki
+(830 to ostatni indeks), ale port kończy w root0 na006DF9C8 po4 RNG.
+17c:6 obiegów/4222 RNG, ta sama granica;17a:56/44723 RNG,006FAF59.
+Świeżo zachowane G2: pełna arena okna60, B257, D172 i F196/partial154732.
+10 wybranych checkerów:7 PASS/3 KNOWN-RED/0 FAIL;9 pakietów PASS.
+Nowe nagrania nie mają shot-names/historii/kwalifikacji ligi; nie usuwają
+braku tekstów F00707529. Można od razu użyć17c/e do portu domestic.
+[Pełny audyt, zakres dowodów i dalsza kolejność](G2-G4-AUDIT-2026-11-16.md).
+
 ## G4: sort listy graczy oracle 12 288/0 (2026-11-11)
 
 Oryginalne `00945333/00945487` z komparatorem `006BD840` w prywatnym

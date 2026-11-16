@@ -83,6 +83,19 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_C
    }
    variant,variant_ok:=r.bounded(&s.model.random,table,5,pc);if !variant_ok{return {subject=p}};bonus_command=variant==0?i8(47):i8(-1)
    if context_command==46{cover_ok:bool;cover,ahead,cover_ok=loop_selector_cover(s,p);if !cover_ok{return {subject=p}}}
+  }else if read_u32(a,0xFF324)>=113&&context_command==59 {
+   // 006C9366: source keeper uses3; candidate command-bit100 selects20/60.
+   base:=i32(60)
+   if source_present&&role_query(a,0,p)==1{base=3}else if read_u16(record,0x198)&0x100!=0{base=20}
+   raw_factor,valid_factor:=n.sb_f32(factor.factor);if !valid_factor{return {subject=p}}
+   quotient,valid_quotient:=n.sb_div(n.sb_int(base),raw_factor,pc);if !valid_quotient{return {subject=p}}
+   admission_value,ok=r.bounded(&s.model.random,table,n.sb_ftol(quotient),pc);if !ok{return {subject=p}}
+   attributes:=n.sb_int(i32(i8(record[0x10D]))+i32(i8(record[0x10A])))
+   threshold,valid_threshold:=loop_stored(n.sb_sub(attributes,n.action_target_reload(initial.distance),pc))
+   if !valid_threshold{return {subject=p}}
+   if n.sb_compare(n.sb_int(admission_value),threshold)>=0{continue}
+   first_command=50;fallback_command=12;bonus_command=50
+   // Context59 skips the cover calculation at006C8CE7.
   }else if after_shot {
    if role!=1||g.position_box_target(initial.side,i8(record[0x102]),i8(record[0x103])) {
     base:=i32(4);if read_u16(record,0x198)&0x100!=0{base=2}

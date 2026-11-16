@@ -34,7 +34,10 @@ loop_unclaimed_pair :: proc(s:^Match_State,table:[]i32,home,away:[6]u32,x,y:i8)-
    }
   }
  }
- if direction.value!=0{return {ok=true,subject=p,boundary=0x006C9F51}}
+ if direction.value!=0{
+  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006C9F51{return {ok=true,subject=p,boundary=0x006C9F51}}
+  return loop_unclaimed_first_foul(s,table,first,second,direction,x,y)
+ }
  event:=loop_event(s,table,p,i16(i8(first[2])));if !event.ok{return {subject=p}}
  if event.event{return {ok=true,subject=p,boundary=0x006CA0F6}}
  other,step2:=loop_unclaimed_direction(s,table,q,p,i16(i8(second[2])),direction.outputs)

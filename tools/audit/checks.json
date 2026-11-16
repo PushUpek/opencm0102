@@ -9545,12 +9545,12 @@
         "build/g4-live-20261117c.registry.bin",
         "build/g4-live-20261117c.loop-refresh-v113.json"
       ],
-      "expect": "live_root_returns_matched=6.*ordered_rng=4222 mismatches=0.*live-queue samples 13 13.*live-physical samples 13",
+      "expect": "ordered_rng=47008 mismatches=0.*live_root_returns_matched=60.*live-queue samples 120 120.*live-physical samples 120.*full_arena=true",
       "profile": "core",
       "known_red": true,
-      "reason": "First league window that reaches the domestic restart: six roots match, then 006DF9C8 needs the 004A4850 club lookup that the port does not model.",
+      "reason": "Domestic lookup/rank path is now integrated. RNG agrees through17 roots, but caller queue drainage first differs at root7 entry (no formatter context); later player continuation7100CE remains open. Not a completed17-root state comparison.",
       "failure_exit": 3,
-      "failure_expect": "early stop in continuous run 6",
+      "failure_expect": "(?s)live-queue difference 7 0 5 1 0.*early stop in continuous run 17.*observed 13502",
       "report": "research/experiments/g4-live-20261117c-gate-check.json",
       "validation": "Bolton - Man Utd Premier Division window (clock 352..441): the domestic restart path is reached for the first time."
     },
@@ -9578,14 +9578,154 @@
         "build/g4-live-20261117e.display-input.bin",
         "build/g4-live-20261117e.loop-refresh-v113.json"
       ],
-      "expect": "live_root_returns_matched=830.*mismatches=0",
+      "expect": "ordered_rng=645642 mismatches=0.*live_root_returns_matched=831.*live-queue samples 1662 1662.*live-physical samples 1662.*full_arena=true",
       "profile": "core",
       "known_red": true,
-      "reason": "First full-match window (clock 0..1016, both halves and half-time); the league kickoff restart takes the domestic path and stops immediately at 006DF9C8 until the 004A4850 builder is modelled.",
+      "reason": "122 complete roots,95413 ordered RNG with partial goal publication;245 queue/physical samples. Stops at00708A46 before team commentary predicate006D4B70. No HT/FT or terminal arena comparison.",
       "failure_exit": 3,
-      "failure_expect": "early stop in continuous run 0",
+      "failure_expect": "early stop in continuous run 122.*boundary = 7375430.*observed 95413",
       "report": "research/experiments/g4-live-20261117e-gate-check.json",
-      "validation": "830 roots, 645642 ordered draws, periods 0/495/990 and a captured half-time window at root 410; the port stops in the first root at 006DF9C8."
+      "validation": "831 native roots (last index830); own league kickoff122 complete/94578 RNG,95413 with partial goal. G2 remains open."
+    },
+    {
+      "id": "domestic_lookup",
+      "checker": "tools/check_domestic_lookup",
+      "corpus": "build/domestic-lookup-original.bin",
+      "args": [],
+      "expect": "cases=8192 domestic_lookup=true mismatches=0",
+      "report": "research/experiments/domestic-rank-factor-2026-11-16.json"
+    },
+    {
+      "id": "domestic_power",
+      "checker": "tools/check_domestic_power",
+      "corpus": "build/domestic-power-original.bin",
+      "args": [],
+      "expect": "cases=8192 domestic_power=true mismatches=0",
+      "report": "research/experiments/domestic-rank-factor-2026-11-16.json"
+    },
+    {
+      "id": "domestic_rank_factor",
+      "checker": "tools/check_domestic_rank_factor",
+      "corpus": "build/domestic-rank-factor-original.bin",
+      "args": [],
+      "expect": "cases=8192 domestic_rank_factor=true mismatches=0",
+      "report": "research/experiments/domestic-rank-factor-2026-11-16.json"
+    },
+    {
+      "id": "loop_g2_league_20261117e_prefix34",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117e-prefix34.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-prefix34.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-prefix34.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-prefix34.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-prefix34.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=26087 mismatches=0.*live_root_returns_matched=34.*live-queue samples 68 68.*live-physical samples 68.*advanced=34 completed_ticks=34 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261117e-prefix34-window.json",
+      "validation": "League17e held kickoff, ordinary native roots0..33,26087 ordered RNG and68 queue/physical samples. Initial-only event registry; no invented terminal arena. G2 remains open beyond the prefix."
+    },
+    {
+      "id": "loop_g2_league_20261117e_prefix122",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117e-prefix122.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-prefix122.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-prefix122.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-prefix122.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-prefix122.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=94578 mismatches=0.*live_root_returns_matched=122.*live-queue samples 244 244.*live-physical samples 244.*advanced=122 completed_ticks=122 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261117e-prefix122-window.json",
+      "validation": "League17e held kickoff, ordinary native roots0..121 and244 queue/physical samples. Initial-only event registry; no invented terminal arena. Separate complete-player comparison covers245 samples through root122 entry."
+    },
+    {
+      "id": "loop_g2_league_20261117e_partial95399",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117e-partial95399.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-partial95399.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-partial95399.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-partial95399.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-partial95399.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=95399 mismatches=0.*live_root_returns_matched=122.*live-queue samples 245 245.*live-physical samples 245.*advanced=123 completed_ticks=122 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261117e-partial95399-window.json",
+      "validation": "Held league kickoff plus122 complete native roots and next entry,95399 RNG through goal notice. No synthetic goal exit or terminal arena. Boundary00707582 is preserved explicitly."
+    },
+    {
+      "id": "loop_g2_league_20261117e_partial95413",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117e-partial95413.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-partial95413.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-partial95413.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-live-20261117e-partial95413.rng.bin",
+        "build/g4-live-20261117e.dispatch.bin",
+        "build/g4-live-20261117e.series-choice.json",
+        "build/g4-live-20261117e-partial95413.series.bin",
+        "build/g4-live-20261117e.registry-input.bin",
+        "build/g4-live-20261117e.display-input.bin",
+        "build/g4-live-20261117e.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=95413 mismatches=0.*live_root_returns_matched=122.*live-queue samples 245 245.*live-physical samples 245.*advanced=123 completed_ticks=122 full_arena=false",
+      "profile": "core",
+      "report": "research/experiments/g4-live-20261117e-partial95413-window.json",
+      "validation": "Held league kickoff:122 complete roots plus next entry and95413 RNG. Goal comments and initial score publication before006D4B70. Boundary00708A46; no goal root exit or terminal arena is supplied."
     }
   ]
 }

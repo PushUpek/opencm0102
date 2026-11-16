@@ -17,12 +17,15 @@ loop_shot_outcome_commentary :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_
  put_u32(a,0x4786,read_u32(a,0x4786)+u32(adjustment))
  if value==1||value==14||value==15{
   if read_u32(a,0xFF324)<111||s.loop_checkpoint==0x00706CBA{return {ok=true,subject=p,boundary=0x00706CBA}}
-  return loop_shot_keeper_outcome(s,table,p,shot,previous_control)
+  return loop_shot_keeper_outcome(s,table,p,shot,previous_control,value)
  }
  if value<2||value>13{return {ok=true,subject=p,boundary=0x00704A34}}
  // 007044F8 jump table. Later cases first perform keeper/error RNG logic.
  if value>=8&&!((read_u32(a,0xFF324)>=114||read_u32(a,0xFF324)>=113&&value>=12)){branches:=[6]u32{0x007046E6,0x00704772,0x007047FE,0x0070488A,0x00704916,0x007049A2};return {ok=true,subject=p,boundary=branches[value-8]}}
- if value==3||value==4{return {ok=true,subject=p,boundary=value==3?u32(0x00704588):u32(0x007045C4)}}
+ if value==3||value==4 {
+  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00704588||s.loop_checkpoint==0x007045C4{return {ok=true,subject=p,boundary=value==3?u32(0x00704588):u32(0x007045C4)}}
+  return loop_shot_miss_close(s,table,p,shot,value,previous_control,high_pressure)
+ }
  if value>=8&&value<=13 {
   if action==51||action==58{return {ok=true,subject=p,boundary=0x00704916}}
   draw,ok:=r.bounded(&s.model.random,table,50,s.model.precision);if !ok{return {subject=p}}

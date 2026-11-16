@@ -370,6 +370,9 @@ main :: proc() {
             if series_partial&&u32le(row[32:])==0x00706CBA&&attempt+1==budget{checkpoint=0x00706CBA}
             // Archived pre-notice partial: probe only its final root.
             if series_partial&&u32le(row[32:])==0x00706A32&&attempt+1==budget{checkpoint=0x00706A32}
+            // Archived goal partials are explicit final-root probes. The
+            // full replay keeps checkpoint0 and runs the own continuation.
+            if series_partial&&attempt+1==budget&&(u32le(row[32:])==0x00707582||u32le(row[32:])==0x00708A46){checkpoint=u32le(row[32:])}
             if ((checkpoint==0x00712EFE && m.read_u32(s.fixture.arena[:],0xFF324)>=100)||checkpoint==0x006F9D13||(checkpoint==0x006FD2A1&&m.read_u32(s.fixture.arena[:],0xFF324)>=107))&&attempt+1<budget{checkpoint=0}
             action_root=attempt
             got=m.match_loop_step(s,table[:],checkpoint)

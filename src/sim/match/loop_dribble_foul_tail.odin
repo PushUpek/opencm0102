@@ -44,29 +44,8 @@ loop_dribble_foul_tail :: proc(s:^Match_State, table:[]i32, p,q:int, extra,flag:
 // 006BB8D0 and the pending single-player caller share team scaling;
 // 00716E10 then performs the offender trials.
 loop_foul_scale_team :: proc(s:^Match_State,table:[]i32,p,q:int,factor_bits:u32)->Loop_Off_Ball {
- a:=s.fixture.arena[:];pc:=s.model.precision;defending_side:=a[q+0x27]
- if defending_side>1{return {subject=p}}
- factor, factor_ok := n.sb_f32(factor_bits)
- if !factor_ok {return {subject=p}}
- active := n.action_direction_stored(n.sb_mul(n.sb_add(factor,n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))
- inactive := n.action_direction_stored(n.sb_add(n.sb_mul(factor,n.sb_f64(0x3FC5555555555555),pc),n.sb_f64(0x3FEA8F5C28F5C28F),pc))
- first := int(defending_side)*20
- for j in first..<first+20 {
-  at := PLAYERS+j*STRIDE
-  staff_token := read_u32(a,at+0x69)
-  if staff_token==0 {continue}
-  staff, staff_ok := loop_record(a,staff_token,0x5E)
-  energy, energy_ok := n.sb_f32(read_u32(a,at+0x1A2))
-  if !staff_ok || !energy_ok {return {subject=p}}
-  scale := at==q?factor:i8(a[at+0x19])<0?inactive:active
-  adjusted := n.sb_mul(energy,scale,pc)
-  minimum := n.sb_int(2*(25-i32(i8(staff[0x5D]))))
-  if n.sb_compare(adjusted,minimum)<=0 {adjusted=minimum}
-  if n.sb_compare(adjusted,n.sb_int(100))>0 {adjusted=n.sb_int(100)}
-  bits, stored := n.action_risk_store(adjusted)
-  if !stored {return {subject=p}}
-  put_u32(a,at+0x1A2,bits)
- }
+ if !loop_team_scale_reserve(s,q,factor_bits){return {subject=p}}
+ a:=s.fixture.arena[:];pc:=s.model.precision
  // The last trial uses the raw energy byte. The others divide by trunc(energy²).
  energy, energy_ok := n.sb_f32(read_u32(a,q+0x1A2))
  if !energy_ok {return {subject=p}}
@@ -86,4 +65,32 @@ loop_foul_scale_team :: proc(s:^Match_State,table:[]i32,p,q:int,factor_bits:u32)
   }
  }
  return {ok=true,subject=p}
+}
+
+// 006BB8D0 only: no offender trials from00716E10. Shared by goals and fouls.
+loop_team_scale_reserve :: proc(s:^Match_State,p:int,factor_bits:u32)->bool {
+ a:=s.fixture.arena[:];pc:=s.model.precision;side:=a[p+0x27]
+ if side>1{return false}
+ factor, factor_ok := n.sb_f32(factor_bits)
+ if !factor_ok {return false}
+ active := n.action_direction_stored(n.sb_mul(n.sb_add(factor,n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))
+ inactive := n.action_direction_stored(n.sb_add(n.sb_mul(factor,n.sb_f64(0x3FC5555555555555),pc),n.sb_f64(0x3FEA8F5C28F5C28F),pc))
+ first := int(side)*20
+ for j in first..<first+20 {
+  at := PLAYERS+j*STRIDE
+  staff_token := read_u32(a,at+0x69)
+  if staff_token==0 {continue}
+  staff, staff_ok := loop_record(a,staff_token,0x5E)
+  energy, energy_ok := n.sb_f32(read_u32(a,at+0x1A2))
+  if !staff_ok || !energy_ok {return false}
+  scale := at==p?factor:i8(a[at+0x19])<0?inactive:active
+  adjusted := n.sb_mul(energy,scale,pc)
+  minimum := n.sb_int(2*(25-i32(i8(staff[0x5D]))))
+  if n.sb_compare(adjusted,minimum)<=0 {adjusted=minimum}
+  if n.sb_compare(adjusted,n.sb_int(100))>0 {adjusted=n.sb_int(100)}
+  bits, stored := n.action_risk_store(adjusted)
+  if !stored {return false}
+  put_u32(a,at+0x1A2,bits)
+ }
+ return true
 }

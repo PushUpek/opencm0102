@@ -4,9 +4,11 @@ import r "../random"
 // 00706DFD..00707291: clear trajectory, dispatcher argument4=1,
 // non-penalty shot, and the keeper response with zero output flags.
 // Goal publication remains an explicit boundary.
-loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest)->Loop_Off_Ball {
+loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,value:u8=1)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision;q:=shot.keeper
- if read_u32(a,0xFF324)<116||s.loop_checkpoint==0x00706DFD||s.loop_dispatch_frame[0x88]==0x33{return {ok=true,subject=p,boundary=0x00706DFD}}
+ // This prefix reads the held match/meta/player graph, without the116
+ // league-eligibility context. Domestic113 captures carry those same records.
+ if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00706DFD||s.loop_dispatch_frame[0x88]==0x33{return {ok=true,subject=p,boundary=0x00706DFD}}
  meta,valid:=loop_record(a,read_u32(a,0x4792),0x39);if !valid{return {subject=p}}
  if a[0x475A]!=0&&read_u32(a,0x4761)!=0{
   _,known:=loop_record(a,read_u32(a,0x4761),STRIDE);if !known{return {subject=p}}
@@ -65,12 +67,12 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  if !message.ok||message.boundary!=0{return message}
  put_u32(a,0x4782,read_u32(a,0x4782)-read_u32(a,0x4786))
  if s.loop_checkpoint==0x00707291{return {ok=true,subject=p,boundary=0x00707291}}
- return loop_shot_goal_notice(s,table,p,shot)
+ return loop_shot_goal_notice(s,table,p,shot,value)
 }
 
 // 00707291, ordinary clear trajectory. More elaborate notices stop before
 // their score or actor queries; no story-registry answer is supplied as input.
-loop_shot_goal_notice :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest)->Loop_Off_Ball {
+loop_shot_goal_notice :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,value:u8=1)->Loop_Off_Ball {
  a:=s.fixture.arena[:];code:=u32(0x1FCC);change_bound:=i32(0);boundary:=u32(0x00707582)
  pressure,intensity:=read_i32(a,0x4782),read_i32(a,0x4786)
  if shot.high_pressure{code=0x201A;boundary=0x007072C2
@@ -90,5 +92,6 @@ loop_shot_goal_notice :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   draw,good:=r.bounded(&s.model.random,table,3,s.model.precision);if !good{return {subject=p}}
   if draw!=0{boundary=0x00707529}
  }
+ if boundary==0x00707582&&s.loop_checkpoint!=boundary{return loop_shot_goal_marking(s,table,p,shot,value)}
  return {ok=true,subject=p,boundary=boundary}
 }

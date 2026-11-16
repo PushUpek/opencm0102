@@ -1,0 +1,78 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-16T14:01:10.911670+00:00",
+  "profile": "core",
+  "only": [
+    "loop_g4_live_20261117c_domestic"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "402053301066542916d5ac401027e4f5fa63146dd36048f72512850d00b469c5",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 0,
+    "known_red": 1,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "loop_g4_live_20261117c_domestic",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-live-20261117c.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-live-20261117c.rng.bin",
+        "build/g4-live-20261117c.dispatch.bin",
+        "build/g4-live-20261117c.series-choice.json",
+        "build/g4-live-20261117c.series.bin",
+        "build/g4-live-20261117c.registry.bin",
+        "",
+        "build/g4-live-20261117c.loop-refresh-v113.json"
+      ],
+      "expect": "ordered_rng=47008 mismatches=0.*live_root_returns_matched=60.*live-queue samples 120 120.*live-physical samples 120.*full_arena=true",
+      "known_red": true,
+      "report": "research/experiments/g4-live-20261117c-gate-check.json",
+      "reason": "Domestic lookup/rank path is now integrated. RNG agrees through17 roots, but caller queue drainage first differs at root7 entry (no formatter context); later player continuation7100CE remains open. Not a completed17-root state comparison.",
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_loop_prefix",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g4_live_20261117c_domestic",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 22.786
+      },
+      "status": "known_red",
+      "exit": 3,
+      "stdout": "live_event_registry_loaded=265\nlive-action entry 4 536891914 536891914 9 0 4 2 8 5\nlive-action entry 6 536899050 536899050 54 536902618 8 5 8 3\nlive-action entry 6 536902618 536902618 31 536901280 8 3 6 3\nlive-queue difference 7 0 5 1 0\nlive-action entry 8 536891914 536891914 11 536892360 6 3 5 4\nlive-action return 8 536891914 0 1 5 4\nlive-action entry 10 536892360 536892360 31 536889684 5 5 5 7\nlive-action entry 15 536901280 536901280 11 536900388 2 7 3 7\nlive-action return 15 536901280 0 0 2 7\nlive-queue samples 35 14\nlive-physical samples 35\n",
+      "stderr": "early stop in continuous run 17 Match_Loop_Result{ok = true, boundary = 7405774, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 16, subject = 29922, clock_before = 376, clock_after = 377, reason = \"nested player-selection continuation is not integrated\"} observed 13502 arrival [294, 1082382090, 106, 12, 454, 2, 12, 237] dispatch rank 2 phase 0 action args [2, 7, 11, 0, 536900388, 3, 7] carrier event [0, 0, 0, 0, 0] carrier selected [536902172, 126, 33, 0, 2, 2]\nRNG shared prefix 13502 port count 13502 original count 47008\nlive_root_returns_matched=17\nloop-prefix case=0 continuous invocation budget\n",
+      "seconds": 0.385,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/loop_g4_live_20261117c_domestic",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g4-live-20261117c.corpus.bin",
+        "build/random-table.bin",
+        "build/g4-live-20261117c.rng.bin",
+        "build/g4-live-20261117c.dispatch.bin",
+        "build/g4-live-20261117c.series-choice.json",
+        "build/g4-live-20261117c.series.bin",
+        "build/g4-live-20261117c.registry.bin",
+        "",
+        "build/g4-live-20261117c.loop-refresh-v113.json"
+      ],
+      "matched": false
+    }
+  ]
+}

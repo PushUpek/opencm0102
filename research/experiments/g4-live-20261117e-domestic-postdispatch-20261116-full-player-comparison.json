@@ -1,0 +1,21 @@
+{
+  "label": "g4-live-20261117e",
+  "samples": 1662,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 65,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=281\nlive-action entry 0 536901726 536901726 60 536902172 6 6 2 6\nlive-action entry 0 536902172 536902172 91 0 2 6 4 3\nlive-action entry 1 536891468 536891468 11 536891914 4 3 5 4\nlive-action return 1 536891468 0 1 5 4\nlive-action entry 1 536891914 536891914 11 536891468 5 4 4 3\nlive-action return 1 536891914 0 1 4 3\nlive-action entry 2 536891468 536891468 11 536890576 4 3 5 3\nlive-action return 2 536891468 0 1 5 3\nlive-action entry 2 536890576 536890576 11 536891914 5 3 5 3\nlive-action return 2 536890576 0 1 5 3\nlive-action entry 9 536902172 536902172 11 536901280 4 6 3 5\nlive-action return 9 536902172 0 1 3 5\nlive-action entry 10 536901280 536901280 60 536900834 3 5 0 5\nlive-action entry 11 536893698 536893698 61 536891022 0 6 2 6\nlive-action entry 12 536891022 536891022 60 536892806 2 6 2 10\nlive-action entry 13 536898604 536898604 91 0 0 10 3 11\nlive-action entry 15 536899496 536899496 9 0 3 11 2 5\nlive-action entry 16 536891022 536891022 60 536892806 1 7 1 11\nlive-action entry 17 536892806 536892806 8 536893252 1 11 4 11\nlive-action entry 19 536901280 536901280 91 0 3 10 0 10\nlive-action entry 22 536900834 536900834 9 0 0 10 0 2\nlive-action entry 27 536889238 536889238 90 0 4 0 4 6\nlive-action entry 28 536891914 536891914 31 536892806 4 6 4 8\nlive-action entry 30 536892806 536892806 31 536891468 4 8 4 6\nlive-action entry 30 536891468 536891468 31 536892806 4 6 4 8\nlive-action entry 32 536901280 536901280 31 536900388 3 8 5 7\nlive-action entry 32 536900388 536900388 61 536902618 5 7 5 6\nlive-queue samples 65 65\nlive-physical samples 65\n",
+  "stderr": "early stop in continuous run 32 Match_Loop_Result{ok = true, boundary = 7326180, return_code = 0, blocked_before = false, unit_advanced = true, energy_calls = 22, condition_calls = 22, player_calls = 18, subject = 30814, clock_before = 41, clock_after = 42, reason = \"ball reception continuation is not integrated\"} observed 25275 arrival [409, 1088568689, 124, 21, 213, 4, 21, 343] dispatch rank 1 phase 4 action args [5, 7, 61, 0, 536902618, 5, 6] carrier event [0, 0, 0, 0, 0] carrier selected [536900388, 344, 45, 0, 2, 2]\nRNG shared prefix 25275 port count 25275 original count 645642\nlive_root_returns_matched=32\nloop-prefix case=0 continuous invocation budget\n",
+  "checker_sha256": "336c29b15a77637c44f8f97705b357c368d724045c81ada5ad85d9eb0480780c",
+  "diagnostic_source_sha256": "7a5fa4d3b7af069724f62a97f66045bf0a3593870068d9ec97611598e24abb46",
+  "inputs_sha256": {
+    "build/g4-live-20261117e.jsonl": "17e475aa36ad84420804570813e56606384ac7b06e988151872cca83d50dfcf1",
+    "build/g4-live-20261117e.input.json": "fa4b4566a1ab2865a18712429d4b6fd6d6ce68543587395125903f1e995f4957",
+    "build/g4-live-20261117e.corpus.bin": "7613d035adf59be36c7716e494023682301a5bd3594ba2b4d8d5be83db90bbc7",
+    "research/experiments/g4-live-20261117e-scenario.json": "1db28c8291ebde2eec46b83b3a84b528d70d0a860b4c8a5ba546d084a62d7bfa",
+    "build/g4-live-20261117e-domestic-postdispatch-20261116-normalized-players.bin": "ca15711f44d46ed0ae0f0fce5536f2a5abae18905592bcf3abf94a019143107e"
+  },
+  "source_sha256": "a510b336f7499a59a883be8ca69afbbf025a7877b2c4687f79298d18fc383f42",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

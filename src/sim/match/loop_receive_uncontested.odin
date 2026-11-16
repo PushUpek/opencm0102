@@ -67,6 +67,13 @@ loop_receive_recovery_tail :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_B
  if g.position_box_target(u8(a[p+0x27]==0),i8(a[p+0x102]),i8(a[p+0x103])){return {ok=true,subject=p}}
  if s.loop_checkpoint==0x006F9D13{return {ok=true,subject=p,boundary=0x006F9D13}}
  draw,good:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,p+0x31))),s.model.precision);if !good{return {subject=p}}
- if draw< -10{return {ok=true,subject=p,boundary=0x006F9CFB}}
+ if draw< -10{
+  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006F9CFB{return {ok=true,subject=p,boundary=0x006F9CFB}}
+  staff,known:=loop_record(a,read_u32(a,p+0x69),0x5E);if !known{return {subject=p}}
+  reserve,valid:=n.carrier_advantage_reserve(read_u32(a,p+0x1A2),i8(staff[0x5D]),s.model.precision);if !valid{return {subject=p}}
+  put_u32(a,p+0x1A2,reserve)
+  message:=loop_commentary_apply(s,table,p,{0x211D,FIXTURE_BASE,255,u32(a[p+0x27]==0),255,255,0,1})
+  if !message.ok||message.boundary!=0{return message}
+ }
  return {ok=true,subject=p}
 }
