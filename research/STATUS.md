@@ -1,5 +1,16 @@
 # STATUS — 2026-11-07
 
+## G4: restart ma łańcuch bramek — `0x6DF9C8` → `0x6C5ABF` (2026-11-16)
+
+Test: pominięcie gałęzi buildera (`built[0x72] <= row[0x72]`) pozwala
+przejść `0x6DF9C8` (4 → 5 losowań), ale root 0 i tak się nie domyka —
+nowy stop **`0x6C5ABF`** w `loop_restart_coach_gate` (bramka „neutral
+option”). Czyli restart ma **łańcuch bramek**, a pełny mecz stoi na
+pierwszej.
+
+Eksperyment wycofany (założenie niezweryfikowane). Wniosek: bez modelu
+buildera `0x4A4850` dalsze obchodzenie bramek nie ma sensu.
+
 ## G4: `0x6DF9C8` — stałe odczytane, zakres pracy mniejszy (2026-11-16)
 
 Stałe z `0x6DFB2E`: `0x968EF8` (0.0114), 1.0, 0.25, 5.0 — **już
