@@ -1,5 +1,17 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
+
+## G2: nowy pełny pomiar i własny prefiks70 (2026-11-16)
+
+**G2 otwarta.** Nowy natyw761 obiegów/1522 pełne próbki,HT/FT,0 luk RNG,
+6/6 instrukcji przywrócone. Port:70 pełnych obiegów/54943 RNG,55548 z
+początkiem następnego;141 pełnych próbek bez różnic. Granica006F8427
+przed korzyścią006BB9A0. Model komentarzy drużyny006D4B70:19968
+przypadków oryginału/0 różnic, powtórzenie i3 mutacje PASS.
+Nowe dane zawierają nazwiska, graf ligi/historii i2 surowe rekordy story.
+Własne HT/FT i końcowa arena nadal nieporównane; ligowy122 i B/D/F zachowane.
+[Zakres dowodów i dalszy krok](LOOP-G2-TEAM-EARLY-2026-11-16.md).
+
 ## G2: prefiks gola do00708A46 (2026-11-16)
 
 **G2 otwarta.** Ligowy17e:122 pełne obiegi/94578 RNG;95413 zgodnych

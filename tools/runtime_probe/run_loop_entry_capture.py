@@ -32,6 +32,7 @@ def main():
     parser.add_argument('--restart-world',action='store_true',help='Capture club/world/story dependencies without requiring a half-time series')
     parser.add_argument('--coach-league',action='store_true',help='Capture full raw league policy graph at held roots')
     parser.add_argument('--coach-history',action='store_true',help='Capture raw coach history count, manager, player indices and six history kinds at the held root')
+    parser.add_argument('--story-registry',action='store_true',help='Capture the complete raw23-byte story registry at held roots in a separate packet')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
     parser.add_argument('--late-calendar',action='store_true',help='Also read the held competition calendar blocks for eligibility')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
@@ -89,6 +90,8 @@ def main():
         sources += ['tools/runtime_probe/capture_coach_league_context.py']
     if args.coach_history:
         sources += ['tools/runtime_probe/capture_coach_history_context.py']
+    if args.story_registry:
+        sources += ['tools/runtime_probe/capture_story_registry_context.py']
     if args.late_calendar:
         sources += ['tools/runtime_probe/capture_decision_full_input.py']
     if args.refresh_context:
@@ -133,6 +136,7 @@ def main():
     if args.full_match:identity['full_match']=True
     if args.refresh_context:identity['refresh_context']=True
     if args.coach_history:identity['coach_history']=True
+    if args.story_registry:identity['story_registry']=True
     if args.coach_league:identity['coach_league']=True
     if args.shot_names:identity['shot_names']=True
     prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
@@ -192,6 +196,9 @@ def main():
         print(f'{len(changes)} presumed read-only records changed; raw exit data retained', flush=True)
     if args.event_registry:
         output['event_registry']=capture_event_registry(reader)
+    if args.story_registry:
+        from capture_story_registry_context import write_story_registry_context
+        output['story_context']=write_story_registry_context(reader,exit_row,prefix,'output')
     prefix.with_suffix('.output.json').write_text(json.dumps(output,separators=(',',':'))+'\n')
     Path(str(trace)+'.exit.ack').touch()
     assert process.wait(timeout=30) == 0

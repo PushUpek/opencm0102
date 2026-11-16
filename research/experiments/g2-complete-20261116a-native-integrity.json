@@ -1,0 +1,112 @@
+{
+  "label": "g2-complete-20261116a",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "counts": {
+    "started": 1,
+    "armed": 1,
+    "root_entry": 761,
+    "scope_armed": 1,
+    "rng": 577222,
+    "action_entry": 671,
+    "root_return": 761,
+    "formatter_width": 363,
+    "action_return": 146,
+    "outside_rng": 82,
+    "finished": 1
+  },
+  "terminal_statuses": [
+    {
+      "root": 363,
+      "clock": 495,
+      "period": 990,
+      "value": 4
+    },
+    {
+      "root": 760,
+      "clock": 1022,
+      "period": 0,
+      "value": 2
+    }
+  ],
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "restored": [
+    {
+      "address": 7051456,
+      "size": 1,
+      "hex": "81",
+      "label": "root"
+    },
+    {
+      "address": 7034683,
+      "size": 1,
+      "hex": "3c",
+      "label": "return"
+    },
+    {
+      "address": 9490368,
+      "size": 1,
+      "hex": "51",
+      "label": "rng"
+    },
+    {
+      "address": 7318848,
+      "size": 1,
+      "hex": "81",
+      "label": "action"
+    },
+    {
+      "address": 7175569,
+      "size": 1,
+      "hex": "83",
+      "label": "formatter-width-p1"
+    },
+    {
+      "address": 7175948,
+      "size": 1,
+      "hex": "83",
+      "label": "formatter-width-p2"
+    }
+  ],
+  "story_packets": [
+    {
+      "phase": "input",
+      "count": 2,
+      "table_sha256": "b6b279268c38825440c273ea9294625c9e027d0ff07d4045ba7d55d61899560f",
+      "packet_sha256": "5112dc237bfc9f2f1925a771ede94b4e960a09e0e30763d81ea5915ccb922b02"
+    },
+    {
+      "phase": "output",
+      "count": 2,
+      "table_sha256": "b6b279268c38825440c273ea9294625c9e027d0ff07d4045ba7d55d61899560f",
+      "packet_sha256": "5112dc237bfc9f2f1925a771ede94b4e960a09e0e30763d81ea5915ccb922b02"
+    }
+  ],
+  "acquisition_source_count": 24,
+  "raw_sha256": {
+    "build/g2-complete-20261116a.input.json": "ba8399ce0039e3a02af2f8aa6ce21f813da30cba6eebc72a85bcd7a1f1dd85a2",
+    "build/g2-complete-20261116a.output.json": "9d270a4488395e0da7c0444a0cf3d40f9e450c6ed5cfe4bfbf059acd5ee9c80a",
+    "build/g2-complete-20261116a.jsonl": "2c16f6aa7b0d133661a3bbbdf77a0153bec76f8420c9fb52bf5bd1cf91eaa7d6",
+    "build/g2-complete-20261116a.identity.json": "02e2e6992545265714c3c04b8cde3fa2ded58456f830d8b00d99b2f2804d0a38",
+    "build/g2-complete-20261116a.cleanup.json": "fb420378a9aa28c8d5d2f1a9b6214c2b93e882d4ab4e530f7317a7ab404f492c",
+    "build/g2-complete-20261116a.series.json": "1124bfac4898e0adcb0bd539748f7c180603ac9a3c58a9ebfb1495fb8183af86",
+    "build/g2-complete-20261116a.choice.json": "04b072f33ea49c4842a690ab118b414fc593b5b0c25ae6f5805860e690160b75",
+    "build/g2-complete-20261116a.refresh-input.json": "27f3fceb447988de426d9fcfd5c0a04741cd01461b533aef1a7a64aa4dc0027c",
+    "build/g2-complete-20261116a.story-input.json": "5112dc237bfc9f2f1925a771ede94b4e960a09e0e30763d81ea5915ccb922b02",
+    "build/g2-complete-20261116a.story-output.json": "5112dc237bfc9f2f1925a771ede94b4e960a09e0e30763d81ea5915ccb922b02",
+    "build/g2-complete-20261116a.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+  },
+  "scope": "Native capture integrity only. Kickoff to regulation terminal return, actual HT/FT statuses, complete raw samples, explicit caller draws and no trace RNG gaps. Entry/exit story tables are distinct immutable packets. This does not establish own-port HT/FT or terminal arena equivalence.",
+  "raw_scores": {
+    "input": [
+      0,
+      0
+    ],
+    "output": [
+      0,
+      2
+    ]
+  }
+}

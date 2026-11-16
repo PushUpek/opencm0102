@@ -172,6 +172,11 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         if commentary is not None:choice_context.update(commentary=commentary,commentary_present=True)
         prefix.with_suffix('.choice.json').write_text(json.dumps(choice_context,separators=(',',':'))+'\n')
     result = dict(entry=entry,records=rows,readonly_records=readonly)
+    if getattr(args, 'story_registry', False):
+        from capture_story_registry_context import write_story_registry_context
+        # Keep a separate raw packet: the complete story table can exceed the
+        # simulator's1MiB fixture arena. No filtering or synthetic empty table.
+        result['story_context'] = write_story_registry_context(reader,entry,prefix,'input')
     if getattr(args, 'refresh_context', False):
         from capture_loop_refresh_context import capture_loop_refresh_context
         context = capture_loop_refresh_context(reader,raw,rows)

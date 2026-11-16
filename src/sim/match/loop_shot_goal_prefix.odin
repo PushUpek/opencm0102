@@ -92,6 +92,16 @@ loop_shot_goal_notice :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   draw,good:=r.bounded(&s.model.random,table,3,s.model.precision);if !good{return {subject=p}}
   if draw!=0{boundary=0x00707529}
  }
+ if boundary==0x00707529&&s.loop_checkpoint!=boundary {
+  equal,known:=loop_shot_goal_name(s,p)
+  if known {
+   if equal {
+    surname_message:=loop_commentary_apply(s,table,p,{0x216C,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+    if !surname_message.ok||surname_message.boundary!=0{return surname_message}
+   }
+   boundary=0x00707582
+  }
+ }
  if boundary==0x00707582&&s.loop_checkpoint!=boundary{return loop_shot_goal_marking(s,table,p,shot,value)}
  return {ok=true,subject=p,boundary=boundary}
 }

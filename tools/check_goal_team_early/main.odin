@@ -1,0 +1,34 @@
+package main
+import "core:os"
+import "core:fmt"
+import g "../../src/sim/geometry"
+import r "../../src/sim/random"
+u32le :: proc(b:[]u8)->u32{return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])<<24}
+state :: proc(b:[]u8)->r.State{return {crt=u32le(b),index=int(u32le(b[4:])),bias=u32le(b[8:])}}
+fail :: proc(k:int,reason:string){fmt.eprintln("goal-team-early",k,reason);os.exit(3)}
+main :: proc(){
+ if len(os.args)!=3{os.exit(1)}
+ raw,e:=os.read_entire_file(os.args[1],context.allocator);if e!=nil||len(raw)!=12+19968*148||u32le(raw)!=0x31544547||u32le(raw[4:])!=19968||u32le(raw[8:])!=148{os.exit(2)};defer delete(raw)
+ tb,te:=os.read_entire_file(os.args[2],context.allocator);if te!=nil||len(tb)!=204000{os.exit(2)};defer delete(tb)
+ table:[51000]i32;for &x,j in table{x=i32(u32le(tb[j*4:]))}
+ draws,queries:=0,0
+ for k in 0..<19968 {
+  b:=raw[12+k*148:];v:[27]u32;for &x,j in v{x=u32le(b[j*4:])}
+  // The real native qualification call is excluded by these raw root/header
+  // inputs. Its observer still checks exactly when the own prefix requests it.
+  if v[7]!=0&&v[8]!=0&&v[9]==0{fail(k,"qualification fixture domain")}
+  input:=g.Goal_Team_Early_Input{code=v[1],marked=v[3],competition_present=v[4]!=0,club_competition_matches=v[5]!=0,club_league_matches=v[6]!=0,
+   scores={side=u8(v[2]),mode=0,home=u8(v[10]),away=u8(v[11]),previous_home=u8(v[12]),previous_away=u8(v[13]),fixture_type=i16(v[14]),flags=u16(v[15]),period=i16(v[16])},
+   clock=i16(v[17]),random=state(b[72:]),precision=r.Precision(v[0])}
+  o,ok:=g.goal_team_early(input,table[:]);if !ok{fail(k,"domain")}
+  if v[24]!=0||o.random!=state(b[84:])||o.draws.count!=v[25]||u32(o.qualification)!=v[26]||o.boundary!=(o.qualification?u32(0x0048F150):u32(0)) {
+   fmt.eprintln(v[1],input.scores,o.random,state(b[84:]),o.draws.count,v[25],o.qualification,v[26]);fail(k,"result/state/qualification")
+  }
+  for j in 0..<int(o.draws.count) {
+   d:=o.draws.records[j];a:=b[108+j*40:]
+   if d.site!=u32le(a)||d.bound!=i32(u32le(a[4:]))||d.result!=i32(u32le(a[8:]))||d.before!=state(a[12:])||d.after!=state(a[24:])||d.depth!=u32le(a[36:]){fail(k,"ordered RNG")}
+  }
+  draws+=int(o.draws.count);queries+=int(o.qualification)
+ }
+ fmt.printf("cases=19968 goal_team_early=true RNG=%d qualification_calls=%d mismatches=0\n",draws,queries)
+}

@@ -1,0 +1,13 @@
+{
+  "controlled_checks": 9,
+  "staff_checks": 5,
+  "engine_hits": 16,
+  "child_exit": 0,
+  "sources_sha256": {
+    "tools/runtime_probe/capture_story_registry_context.py": "25f0ad7e82dc11b1341d962015232ecc8d769f36d74cea9aa073ca22fd1279f9",
+    "tools/runtime_probe/check_story_registry_capture.py": "a23d8beb39dce9ad0396aaedaf4343b27687525e31b13cd46608a7ab426faec7",
+    "tools/runtime_probe/capture_loop_input.py": "5819ce309b8accf3617260ec7dfdba7d19cb90ce4d938d689285c809e4f002d3",
+    "tools/runtime_probe/run_loop_entry_capture.py": "3e2d0fbe2c7ece858492133ecdf911f54d0bbe316a44153b4d356eb68a12ff31"
+  },
+  "scope": "Controlled story-table capture checks and tracer engine child test only. Full raw23-byte table with duplicates/order, separate stable entry/exit packets, NULL/empty/budget/span/stability/overwrite checks. No live capture or replay integration yet."
+}

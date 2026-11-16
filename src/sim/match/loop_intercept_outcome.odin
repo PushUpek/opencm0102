@@ -17,7 +17,10 @@ loop_intercept_outcome :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball 
   return {ok=true,subject=p,boundary=0x006F60EB}
  }
  if args[4]!=0{put_u16(a,p+0x35,read_u16(a,p+0x35)+10);a[p+0x12]+=1}
- if role_query(a,0,p)==1&&g.position_box_target(a[p+0x27],i8(a[p+0x102]),i8(a[p+0x103])){return {ok=true,subject=p,boundary=0x006F69E5}}
+ if role_query(a,0,p)==1&&g.position_box_target(a[p+0x27],i8(a[p+0x102]),i8(a[p+0x103])){
+  if read_u32(a,0xFF324)>=116&&s.loop_checkpoint==0{return loop_intercept_keeper_deflect(s,table,p)}
+  return {ok=true,subject=p,boundary=0x006F69E5}
+ }
  s.loop_action_message={s.loop_intercept_values[1]<3?u32(0x213E):u32(0x1F71),FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1}
  if s.loop_checkpoint==0x006F6ACC{return {ok=true,subject=p,boundary=0x006F6ACC}}
  deflect:=loop_intercept_deflect(s,table,p);if !deflect.ok||deflect.boundary!=0{return deflect}

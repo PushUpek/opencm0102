@@ -9596,6 +9596,42 @@
       "report": "research/experiments/domestic-rank-factor-2026-11-16.json"
     },
     {
+      "id": "goal_team_early",
+      "checker": "tools/check_goal_team_early",
+      "corpus": "build/goal-team-early-original.bin",
+      "args": ["build/random-table.bin"],
+      "expect": "cases=19968 goal_team_early=true RNG=14607 qualification_calls=917 mismatches=0",
+      "report": "research/experiments/goal-team-early-2026-11-16.json"
+    },
+    {
+      "id": "loop_g2_complete_20261116a_prefix70",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-complete-20261116a-coach117-prefix70.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach117-prefix70.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach117-prefix70.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v117.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach117-prefix70.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach117-prefix70.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v117.json"
+      ],
+      "expect": "ordered_rng=54943 mismatches=0.*live_root_returns_matched=70.*live-queue samples 140 140.*live-physical samples 140.*advanced=70 completed_ticks=70 full_arena=false",
+      "report": "research/experiments/g2-complete-20261116a-coach117-prefix70-window.json",
+      "validation": "70 actual complete roots, no terminal arena for this shorter window. Full capture has761 native roots; own replay stops in root70 at006F8427."
+    },
+    {
       "id": "domestic_power",
       "checker": "tools/check_domestic_power",
       "corpus": "build/domestic-power-original.bin",

@@ -77,6 +77,25 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    }
   }
   if s.loop_restart_changed[which] {
+   if read_u32(a,0xFF324)>=116&&s.loop_checkpoint==0&&a[0x1AB+which]==3 {
+    defensive:=loop_restart_defensive_style(s,table,which)
+    if !defensive.ok||defensive.boundary!=0{return defensive}
+    continue
+   }
+   //006C5C67: a manager in this signed-byte band selects neutral
+   // regardless of formation. Announcement paths retain their boundary.
+   if read_u32(a,0xFF324)>=116&&s.loop_checkpoint==0&&a[0x1AB+which]==2 {
+    if manager:=read_u32(a,0x9051+which*0xD0);manager!=0 {
+     coach,valid:=loop_record(a,manager,0x14);if !valid{return {}}
+     field:=i32(i8(coach[0xE]));threshold:=i8(a[0x1AD+which])>0?i32(18):i32(15)
+     previous:=s.loop_restart_previous[which]
+     announcement:=read_u16(a,0x8ED0)>1&&((previous>=3&&previous<=5)||(previous==1&&s.loop_restart_flags[which]))
+     if field>5&&field<=threshold&&!announcement {
+      loop_restart_neutral_flags(a,which)
+      continue
+     }
+    }
+   }
    if read_u32(a,0xFF324)>=113&&s.loop_checkpoint==0&&a[0x1AB+which]==1{
     attacking:=loop_restart_attacking_style(s,table,which)
     if !attacking.ok||attacking.boundary!=0{return attacking}
@@ -148,11 +167,20 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
 
 // 006C5D28: neutral tactics without manager overrides or an announcement.
 loop_restart_neutral_flags :: proc(a: []u8, side: int) {
+ loop_restart_tactical_options(a,side,0x20000,0x800)
+ loop_restart_neutral_runs(a,side)
+}
+
+loop_restart_tactical_options :: proc(a:[]u8,side:int,option,passing:u32) {
  tactics := 0x91E2+side*0x18E3
  team_flags := tactics+0x584
  // The three calls to 005B50D0 replace separate option groups.
- put_u32(a,team_flags,(read_u32(a,team_flags)&~u32(0x3F800))|0x22800)
+ put_u32(a,team_flags,(read_u32(a,team_flags)&~u32(0x3F800))|option|passing|0x2000)
  put_u32(a,tactics+0x187F,0)
+}
+
+loop_restart_neutral_runs :: proc(a:[]u8,side:int) {
+ tactics:=0x91E2+side*0x18E3
  for index in 0..<20 {
   player := PLAYERS+(side*20+index)*STRIDE
   slot := int(i8(a[player+0x19]))

@@ -61,5 +61,6 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   put_u16(a,q+0x35,read_u16(a,q+0x35)+u16(delta))
  }
  a[0xF5BD+int(a[p+0x27])*54]+=1
- return {ok=true,subject=p,boundary=0x00708A46}
+ if s.loop_checkpoint==0x00708A46||read_u32(a,0xFF324)<116{return {ok=true,subject=p,boundary=0x00708A46}}
+ return loop_goal_team_comments(s,table,p)
 }

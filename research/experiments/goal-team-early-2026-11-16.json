@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-16T19:33:35.985241+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 19968,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations": [
+    {
+      "kind": "return",
+      "offset": 108,
+      "exit": 3
+    },
+    {
+      "kind": "qualification",
+      "offset": 7072,
+      "exit": 3
+    },
+    {
+      "kind": "rng-bound",
+      "offset": 1012,
+      "exit": 3
+    }
+  ],
+  "stdout": "cases=19968 goal_team_early=true RNG=14607 qualification_calls=917 mismatches=0\n",
+  "corpus_sha256": "63e60bb7dd90de9ff3692be3faf07db50b123e637296aab56a654ba8de607d37",
+  "native_exe_sha256": "fc77523f43a313c74cad4abcc8eca14c64b33deebd67022a48cd89b5230c3a8d",
+  "checker_sha256": "10faaf32245434bfa7718f383915d1c342c79d9eb6814afae3b474995ac33dd7",
+  "sources_sha256": {
+    "src/sim/geometry/goal_team_early.odin": "45f21ee78f645b1a229a1c323ae73e874d7ff1eb13a48ece14116249d30e38b6",
+    "tools/check_goal_team_early/main.odin": "8bad067763fb9a81229fef1819f9ebc048dda13f1602e5c581c89ea665b31dd1",
+    "tools/penalty_oracle/goal_team_early.c": "33ecb479436920ad648adcd37a0f4e181ae5f7252d3a89f76dacda57edc48422",
+    "tools/penalty_oracle/prepare_goal_team_early.py": "dc770019be112a25163bed84b3f688215d65211f6b051f67ca9b73ecb7a20cee",
+    "tools/penalty_oracle/run_goal_team_early.py": "98405a14c4d6f06cf8bb5830990e5afbbc34e445c59ba9f714f44f3a26144207"
+  },
+  "scope": "Full original006D4B70 in a private relocated PE. Clock0..330, all13 goal-team codes, three x87 precisions, marked/competition guards, raw manager/secondary inputs excluding qualification. Exact outer RNG and actual0048F150 call counts. Original and observed passes agree; ABI/SEH/CW/TOP and match footprint checked. No live-game helper answer or substituted helper implementation. Later history/statistics and minute31+ remain unsupported."
+}
