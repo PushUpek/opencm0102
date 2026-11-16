@@ -1,5 +1,15 @@
 # STATUS — 2026-11-07
 
+## G4: zmierzone wejścia domestic (root 0 pełnego meczu) — 2026-11-16
+
+Z instrumentacji: `row[0x72]` = **16** (strona 0) i **3** (strona 1),
+`stats[0x72]` = 40, `c` = (0,0), `own[0x80]` = 5993/9999,
+`league[0x3E]` = 20. Natyw: strona 0 pomija gałąź (`16>=5`), strona 1
+wchodzi w builder i przy `built[0x72] > 3` w `0x6DF9FC`.
+
+Reszta (`0x6DFA94..`) to długa formuła float na `match[0x12/0x18/0x1AD]`
+i różnicy `row[0x72]`, do zdekodowania.
+
 ## G4: `0x6DF9FC` rozłożone — stałe 5.0 / 0.0002 / 1.0 (2026-11-16)
 
 Gałąź dodatkowa domestic: `value = league[0x3E]/5.0` (albo 1.0), a przy
