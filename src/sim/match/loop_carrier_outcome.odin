@@ -126,7 +126,9 @@ loop_carrier17_message :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Bal
  }
  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),other_player,other_side,0,1}
  if read_u32(a,0xFF324)<12||s.loop_checkpoint==caller{return {ok=true,subject=p,boundary=caller}}
- live_transition:=live&&(code==0x1F50||code==0x1F51||code==0x1F52||code==0x1F53||code==0x2156||code==0x20D3||code==0x1F4C||code==0x2172||(read_u32(a,0xFF324)>=111&&code==0x1F54))
+ //006F390A..006F392C: the box movement message has the same actor/side
+ // ABI and shared continuation as20D2/20D3.123 preserves earlier probes.
+ live_transition:=live&&(code==0x1F50||code==0x1F51||code==0x1F52||code==0x1F53||code==0x2156||code==0x20D3||code==0x1F4C||code==0x2172||(read_u32(a,0xFF324)>=111&&code==0x1F54)||(read_u32(a,0xFF324)>=123&&code==0x20D1))
  if code!=0x20D2&&!(command18&&(code==0x1F4C||code==0x2172))&&!live_transition{return {ok=true,subject=p,boundary=caller}}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
  return {ok=true,subject=p,boundary=0x006F3A67}

@@ -9849,6 +9849,146 @@
       "expect": "live-partial-boundary 006E1AA0 complete_roots=210.*ordered_rng=165068 mismatches=0.*live_root_returns_matched=210.*live-queue samples 421 421.*live-physical samples 421.*advanced=210 completed_ticks=210 full_arena=false",
       "report": "research/experiments/g2-complete-20261116a-coach120-partial165068-window.json",
       "validation": "210 complete roots plus partialroot210 through substitution notices and independently computed captain update. Natural stop006E1AA0 before formation selection, no terminal arena or own HT/FT."
+    },
+    {
+      "id": "coach_formation_score",
+      "checker": "tools/check_coach_domestic_score",
+      "corpus": "build/coach-formation-original.bin",
+      "expect": "cases=49152 coach_domestic_score=true mismatches=0",
+      "report": "research/experiments/coach-formation-score-2026-11-17.json",
+      "validation": "Whole original006E2F20 with raw8C1/8800 policies; recovery/injury bypass and2000 captain gate; three x87 modes, repeat/CW/TOP/3 mutations. No full formation chooser or live-match closure."
+    },
+    {
+      "id": "loop_g2_complete_20261116a_reserve121_partial165068",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-complete-20261116a-coach121-partial165068.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach121-partial165068.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach121-partial165068.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v121.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach121-partial165068.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach121-partial165068.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v121.json"
+      ],
+      "expect": "live-partial-boundary 006E1AA0 complete_roots=210.*ordered_rng=165068 mismatches=0.*live_root_returns_matched=210.*live-queue samples 421 421.*live-physical samples 421.*advanced=210 completed_ticks=210 full_arena=false",
+      "report": "research/experiments/g2-complete-20261116a-coach121-partial165068-window.json",
+      "validation": "Same partial boundary006E1AA0/210 complete roots with31 same-entry refresh templates. Nine reserve templates initialized and active22 unchanged; no claim that newly added reserve refresh has executed."
+    },
+    {
+      "id": "coach_formation_balance",
+      "checker": "tools/check_coach_formation_balance",
+      "corpus": "build/coach-formation-balance53-original.bin",
+      "args": [],
+      "expect": "cases=32768 coach_formation_balance=true mismatches=0",
+      "report": "research/experiments/coach-formation-balance-2026-11-17.json",
+      "profile": "core",
+      "validation": "Bounded original006E0A9A..006E0B81 and actual CRT00945FF0; PC53 only; repeat/CW/TOP/frame footprint/three mutations; isolated numeric evidence, no full match claim"
+    },
+    {
+      "id": "coach_formation_template",
+      "checker": "tools/check_coach_formation_template",
+      "corpus": "build/coach-formation-template-original.bin",
+      "args": [],
+      "expect": "cases=8192 coach_formation_template=true mismatches=0",
+      "report": "research/experiments/coach-formation-template-2026-11-17.json",
+      "profile": "core",
+      "validation": "Original006E0609..006E0B81 with actual template/role/CRT callees; PC53, no explicit manager, controlled raw caller inputs; repeat/CW/TOP/template/matrix footprint/three mutations. Not a live formation selection."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_notice122_partial53265",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach122-partial53265.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach122-partial53265.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach122-partial53265.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v122.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach122-partial53265.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach122-partial53265.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v122.json"
+      ],
+      "expect": "live-partial-boundary 006F3927 complete_roots=68.*ordered_rng=53265 mismatches=0.*live_root_returns_matched=68.*live-queue samples 137 137.*live-physical samples 137.*advanced=69 completed_ticks=68 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach122-partial53265-window.json",
+      "validation": "New independent full native capture17a; own68 complete roots plus partial68 after reception team notices20DF/20E0/20D9. No native decision or cross-session mutable state supplied. Stops before006F3927, no own HT/FT or terminal arena."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_box123_partial64586",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach123-partial64586.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach123-partial64586.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach123-partial64586.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v123.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach123-partial64586.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach123-partial64586.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v123.json"
+      ],
+      "expect": "live-partial-boundary 006FD4DE complete_roots=83.*ordered_rng=64586 mismatches=0.*live_root_returns_matched=83.*live-queue samples 167 167.*live-physical samples 167.*advanced=84 completed_ticks=83 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach123-partial64586-window.json",
+      "validation": "New independent full native17a; own83 complete roots plus partial83 after actual20D1 box movement notice. No original decision or cross-session mutable input. Stops before goal-line classification006FD4DE; no own HT/FT or terminal arena."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_goalline124_partial64602",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach124-partial64602.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach124-partial64602.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach124-partial64602.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v124.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach124-partial64602.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach124-partial64602.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v124.json"
+      ],
+      "expect": "live-partial-boundary 006FFE37 complete_roots=83.*ordered_rng=64602 mismatches=0.*live_root_returns_matched=83.*live-queue samples 167 167.*live-physical samples 167.*advanced=84 completed_ticks=83 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach124-partial64602-window.json",
+      "validation": "Same83 complete roots plus16 further RNG in partial83 through deferred211F goal-line notice; stops006FFE37 before0070A910 keeper body.167 samples end at entry83 before the new continuation. No whole return83, own HT/FT or terminal arena claim."
     }
   ]
 }

@@ -73,8 +73,14 @@ loop_team_scale_reserve :: proc(s:^Match_State,p:int,factor_bits:u32)->bool {
  if side>1{return false}
  factor, factor_ok := n.sb_f32(factor_bits)
  if !factor_ok {return false}
- active := n.action_direction_stored(n.sb_mul(n.sb_add(factor,n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))
- inactive := n.action_direction_stored(n.sb_add(n.sb_mul(factor,n.sb_f64(0x3FC5555555555555),pc),n.sb_f64(0x3FEA8F5C28F5C28F),pc))
+ //006BB920/006BB932 store the adjusted factors as binary32 arguments
+ // before00716450 multiplies energy. A binary64 temporary changes bench
+ // energy by one binary32 ULP in the new full-match root62.
+ active_bits,active_ok := n.action_risk_store(n.sb_mul(n.sb_add(factor,n.sb_int(1),pc),n.sb_f64(0x3FE0000000000000),pc))
+ inactive_bits,inactive_ok := n.action_risk_store(n.sb_add(n.sb_mul(factor,n.sb_f64(0x3FC5555555555555),pc),n.sb_f64(0x3FEA8F5C28F5C28F),pc))
+ if !active_ok||!inactive_ok{return false}
+ active,active_valid:=n.sb_f32(active_bits);inactive,inactive_valid:=n.sb_f32(inactive_bits)
+ if !active_valid||!inactive_valid{return false}
  first := int(side)*20
  for j in first..<first+20 {
   at := PLAYERS+j*STRIDE

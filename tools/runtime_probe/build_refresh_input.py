@@ -17,7 +17,7 @@ def s16(data, offset):
     return struct.unpack_from('<h', data, offset)[0]
 
 
-def make_bundle(prefix, groups, reports, expected_cases=22):
+def make_bundle(prefix, groups, reports, expected_cases=22, include_bench=False):
     raw = [{r['label']: bytes.fromhex(r['hex']) for r in group} for group in groups]
     baseline, session, links, context = raw
     limits = reports['session']['values']['limits']
@@ -95,9 +95,14 @@ def make_bundle(prefix, groups, reports, expected_cases=22):
         obj = prefix[off:off + 0x1be]
         slot = s8(obj, 0x19)
         if slot < 0:
-            continue  # Complete caller's slot-flag reader requires an on-pitch slot.
+            if not include_bench:
+                continue  # Historical bundles contain only active callers.
+            assert slot == -1, 'Only unplayed reserves have deferred slot inputs'
         assert slot < 11 and obj[0x27] == side
-        first = positions['tactics'][side]['first'][slot]
+        # A reserve template has no current role. loop_refresh_player requires
+        # an active slot and binds both fields from the actual runtime tactic
+        # before calling the refresh API; zero here is an unused placeholder.
+        first = positions['tactics'][side]['first'][slot] if slot >= 0 else 0
         src = source(index)
         database = links.get(f'database_{i32(staff)}')
         link_index = routes[index]['direct_link_index']
@@ -138,7 +143,7 @@ def make_bundle(prefix, groups, reports, expected_cases=22):
                                                 clubs=[u32(fixture, 0x1c), u32(fixture, 0x20)], managers=[u32(prefix, 0x904d), u32(prefix, 0x911d)]),
                           balance=dict(present=link is not None, denominator=i32(link, 0xc) if link else 0,
                                        negative=i32(link, 0x10) if link else 0, positive=i32(link, 0x14) if link else 0),
-                          penalty=dict(attributes=attributes, tactical_flag=bool(positions['slot_flags'][side][slot] & 0x200000), team_counter=positions['counters'][side]),
+                          penalty=dict(attributes=attributes, tactical_flag=bool(slot >= 0 and positions['slot_flags'][side][slot] & 0x200000), team_counter=positions['counters'][side]),
                           field4d=field4d))
     assert expected_cases is None or len(cases) == expected_cases
     table_bytes = b''.join(context[f'random_table_{offset}'] for offset in range(0, TABLE_BYTES, 4096))

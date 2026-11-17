@@ -185,4 +185,7 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         import hashlib
         result['refresh_context'] = dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                          players=len(context['bundle']['cases']),held_entry=entry)
+    if getattr(args, 'formation_context', False):
+        from capture_coach_formation_context import write_coach_formation_context
+        result['formation_context']=write_coach_formation_context(reader,entry,prefix,'input')
     return result

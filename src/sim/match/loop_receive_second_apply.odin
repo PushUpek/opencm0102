@@ -77,7 +77,25 @@ loop_receive_second_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
  if g.action_post_special(i8(s.loop_arrival_values[6])){put_u16(a,p+0x35,read_u16(a,p+0x35)-25);return {ok=true,subject=p}}
  if values[2]!=0{return {ok=true,subject=p,boundary=0x006F8B9E}}
  draw,draw_ok:=r.bounded(&s.model.random,table,9,s.model.precision);if !draw_ok{return {subject=p}}
- if draw==0{return {ok=true,subject=p,boundary=0x006F8C30}}
+ if draw==0{
+  if read_u32(a,0xFF324)<122{return {ok=true,subject=p,boundary=0x006F8C30}}
+  //006F8C30..006F8CD0: team reaction, then the original conditional
+  // follow-up. No actor is attached to these three team messages.
+  announced=loop_commentary_apply(s,table,p,{0x20DF,FIXTURE_BASE,255,u32(a[p+0x27]),255,255,0,1})
+  if !announced.ok||announced.boundary!=0{return announced}
+  reaction,good:=r.bounded(&s.model.random,table,3,s.model.precision);if !good{return {subject=p}}
+  if reaction==0{
+   announced=loop_commentary_apply(s,table,p,{0x20E0,FIXTURE_BASE,255,u32(a[p+0x27]),255,255,0,1})
+   if !announced.ok||announced.boundary!=0{return announced}
+  }
+  if applied.flag>=3&&applied.flag<=6||code==0x1F7A{
+   reaction,good=r.bounded(&s.model.random,table,2,s.model.precision);if !good{return {subject=p}}
+   if reaction!=0{
+    announced=loop_commentary_apply(s,table,p,{0x20D9,FIXTURE_BASE,255,u32(a[p+0x27]),255,255,0,1})
+    if !announced.ok||announced.boundary!=0{return announced}
+   }
+  }
+ }
  scaled:=loop_foul_scale_team(s,table,p,p,applied.float_bits);if !scaled.ok||scaled.boundary!=0{return scaled}
  put_u16(a,p+0x35,read_u16(a,p+0x35)-25)
  return {ok=true,subject=p}

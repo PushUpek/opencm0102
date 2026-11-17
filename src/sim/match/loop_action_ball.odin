@@ -6,7 +6,11 @@ import n "../numeric"
 // 006FFABC..006FFD85 for the 0x1F/0x3C family, after the real message return.
 loop_action_ball :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];args:=s.loop_action_args
- if i16(s.loop_accept_values[2])> -1{return {ok=true,subject=p,boundary=0x006FFAC6}}
+ if i16(s.loop_accept_values[2])> -1{
+  if read_u32(a,0xFF324)<124||s.loop_checkpoint==0x006FFAC6{return {ok=true,subject=p,boundary=0x006FFAC6}}
+  extra:=loop_commentary_apply(s,table,p,{s.loop_accept_values[2],FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1})
+  if !extra.ok||extra.boundary!=0{return extra}
+ }
  wide_pass:=args[2]==8&&read_u32(a,0xFF324)>=110
  lateral:=args[2]==93&&read_u32(a,0xFF324)>=110
  cross:=args[2]==94&&read_u32(a,0xFF324)>=110

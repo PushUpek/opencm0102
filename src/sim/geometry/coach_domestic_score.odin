@@ -36,16 +36,19 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
  i:=input
  o.recovery.row=i.recovery.row;o.recovery.date_scratch=i.recovery.date_scratch
  if !i.staff_present||!i.info_present{o.value= -10000;return o,true}
- if i.policy!=0x8A0CB&&i.policy!=0x8A1CB&&i.policy!=0xA0CB&&i.policy!=0xA1CB{return o,false}
+ if i.policy!=0x8A0CB&&i.policy!=0x8A1CB&&i.policy!=0xA0CB&&i.policy!=0xA1CB&&i.policy!=0x8C1&&i.policy!=0x8800{return o,false}
  if !i.club_present||choice_u32_from_slice(i.club[:],0xCF)!=0{return o,false}
  pc:=i.precision
  id:=transmute(i32)choice_u32_from_slice(i.staff[:],0)
  recovery:=i.recovery;recovery.record_present=true;recovery.id=id;recovery.record_count=i.staff_limit
  recovery.info_present=true;recovery.precision=pc
  initial:i16
+ //006E2FB1..006E2FF1 skips initial recovery for the formation policies.
+ if i.policy&0x800==0||i.policy&0x210000!=0{
  o.recovery,initial,ok=rec.recovery_condition_clubless(recovery,i.injuries,false);if !ok{return o,false}
  recovery.row=o.recovery.row;recovery.date_scratch=o.recovery.date_scratch
  o.date_scratch_written=o.recovery.updated||(id<i.staff_limit&&transmute(i32)rec.recovery_u32(recovery.row[14:])>=0)
+ }
  link_present:=false
  if i.database_present&&id<i.staff_limit{
   index:=transmute(i32)choice_u32_from_slice(i.database_row[:],0)
@@ -80,13 +83,16 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
   recovery_delta=id<i.staff_limit?i16(rec.recovery_u16(recovery.row[12:])):0,staff_id=id,staff_limit=i.staff_limit,options=i.options,team_options=i.team_options,precision=pc})
  if !condition_ok{return o,false};o.score=condition.score
  if condition.terminal{o.value=condition.value;return o,true}
+ //006E50B3 also skips the later injury lookup through006E526F.
+ if i.policy&0x800==0{
  token:u32;o.recovery,token,ok=rec.recovery_lookup_clubless(recovery,len(i.injuries)/48);if !ok{return o,false}
  if token!=0{
   row:=i.injuries[(int(token)-1)*48:][:48];duration:=i32(i16(rec.recovery_u16(row[0x28:])))
   if duration<=10{o.score-=duration*2}else{o.score-=20+duration}
  }
+ }
  if i.team_present{
-  if choice_u32_from_slice(i.team[:],0x3B)==i.staff_token{o.score+=100}
+  if i.policy&0x2000!=0&&choice_u32_from_slice(i.team[:],0x3B)==i.staff_token{o.score+=100}
   offsets:=[3]int{6,10,14}
   if i.policy&0x80000!=0{for offset,j in offsets{if choice_u32_from_slice(i.team[:],offset)==i.staff_token{o.score+=30-i32(j)*10;break}}}
  }

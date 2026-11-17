@@ -300,7 +300,18 @@ loop_action_classify :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
    if (side==0&&tx<sx&&tx<2)||(side==1&&tx>sx&&tx>6){flags|=0x20}else if(side==0&&tx>sx&&tx>6)||(side==1&&tx<sx&&tx<2){flags|=0x40}
   }
  }
- if tx==4&&(ty== -1||ty==12){return {ok=true,subject=p,boundary=0x006FD4DE}}
+ if tx==4&&(ty== -1||ty==12){
+  if read_u32(a,0xFF324)<124{return {ok=true,subject=p,boundary=0x006FD4DE}}
+  //006FD4DE..006FD5BA uses the actual stored path distance, including
+  // any prior scatter. The deferred211F message is caller local+54.
+  distance,valid:=n.sb_f32(s.loop_accept_values[1]);if !valid{return {subject=p}}
+  attacking_end:=side==0&&ty==12||side==1&&ty== -1
+  if attacking_end&&n.sb_compare(distance,n.sb_int(2))<0{
+   s.loop_action_args[2]=action==61?u32(92):u32(93)
+  }else if i8(a[0x8EA9])<4&&action!=92&&action!=93{
+   s.loop_accept_values[2]=0x211F
+  }
+ }
  s.loop_action_flags=flags;s.loop_selector_values[0]=transmute(u32)i32(tx)
  s.loop_accept_values[3]=transmute(u32)i32(ty)
  if loop_action_checkpoint(s,0x006FD647){return {ok=true,subject=p,boundary=0x006FD647}}

@@ -1,5 +1,21 @@
 # STATUS — 2026-11-07
 
+## G2: bank i ocena formacji (2026-11-17)
+
+**G2 otwarta.** Oceny8C1/8800:49152 przypadki oryginału/0 różnic;
+równowaga32768 i cały szablon8192/0 różnic, obydwa PC53. Powtórki,
+CW/TOP i mutacje PASS. Adapter121 ma31 szablonów refresh z tego samego
+wejścia; zgodny prefiks16a pozostaje210 pełnych obiegów/165068 RNG
+z częścią następnego, granica006E1AA0. Nowy pełny natyw:788 obiegów,1576 próbek,
+0 luk RNG,6/6 instrukcji przywrócone;45 surowych formacji ze statystykami
+zapisano przed Kick Off i po FT. Nowy123/124:83 pełne obiegi,64602 RNG
+z częścią następnego,167 pełnych próbek bez różnic do wejścia83;
+granica006FFE37 przed bramkarzem0070A910.
+Poprawiono przechowanie współczynników energii jako binary32.
+Wyboru formacji, własnego HT/FT
+i końcowej areny jeszcze nie potwierdzono.
+[Zakres i następny krok](LOOP-G2-FORMATION-2026-11-17.md).
+
 ## G2: zmiana i kapitan,częściowy krok210 (2026-11-17)
 
 **G2 otwarta.** Ten sam zapis16a:210 pełnych obiegów,165068 zgodnych RNG

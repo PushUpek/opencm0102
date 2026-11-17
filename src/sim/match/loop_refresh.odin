@@ -32,7 +32,7 @@ loop_refresh_identities_match :: proc(s:^Match_State,c:^Loop_Refresh_Context)->b
 }
 
 loop_refresh_context_init :: proc(s:^Match_State,c:^Loop_Refresh_Context)->bool {
- if c==nil||c.ready||c.bundle.limits.clubs<=0||c.bundle.limits.clubs>100_000||len(c.bundle.cases)==0||len(c.bundle.cases)>22{return false}
+ if c==nil||c.ready||c.bundle.limits.clubs<=0||c.bundle.limits.clubs>100_000||len(c.bundle.cases)==0||len(c.bundle.cases)>40{return false}
  if sha256_hex(s.fixture.arena[:])!=c.initial_arena_sha256{return false}
  if !loop_refresh_identities_match(s,c){return false}
  seen:[40]bool
