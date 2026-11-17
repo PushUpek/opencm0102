@@ -1,0 +1,80 @@
+{
+  "archive_sha256": "91c45f9e5a224ff7cec0d7e3cf78535ce75e575b238756cda915e341c1f484b3",
+  "restored_inputs": {
+    "build/captain-score.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "d8a36ea8dd7039138bb3da0ba162710215213a8b0080ae8386baf67d3df68ee5"
+    },
+    "build/coach-sub-grid.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "6eb14235774be774f5bc8d2fe84ab6f2eb1f69c1664e834366ba8e71cc53dacc"
+    },
+    "build/g2-complete-20261116a-coach120-partial165068.corpus.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "a2ec16da55d4bda99f3ed84699364c6955a689b183f8625f21997fafe790d9e5"
+    },
+    "build/g2-complete-20261116a-coach120-partial165068.rng.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "268a6467744f92410f4f7ce16bd8230a9e92843a4cbf26768e3553dc3c20db75"
+    },
+    "build/g2-complete-20261116a-coach120-partial165068.series.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "ff76dd7d628976681175af51f127c23124b3fa96e716e869db79aea30acd070a"
+    },
+    "build/g2-complete-20261116a.dispatch.bin": {
+      "archive": "research/fixtures/loop-g2-team-capture-2026-11-16.zip",
+      "sha256": "99414f36848454da85790ea14f1214b0170f21f46c783cff3500630457baa979"
+    },
+    "build/g2-complete-20261116a.display-input.bin": {
+      "archive": "research/fixtures/loop-g2-team-capture-2026-11-16.zip",
+      "sha256": "7075fa70c0e07439cfcf634e0cae0997da80dd8a65a8038759e440fc2badf4a1"
+    },
+    "build/g2-complete-20261116a.loop-refresh-v120.json": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "6ad879bd5394fabb9cb8172eb86a07bb0b8744d294ba89f4f5c2a3f8654f823b"
+    },
+    "build/g2-complete-20261116a.registry-input.bin": {
+      "archive": "research/fixtures/loop-g2-team-capture-2026-11-16.zip",
+      "sha256": "ad39de2b72b79fff0859759765d20146cd68faa22a4c8f5f7d0f4108c82ebaa1"
+    },
+    "build/g2-complete-20261116a.series-choice.json": {
+      "archive": "research/fixtures/loop-g2-team-capture-2026-11-16.zip",
+      "sha256": "59914d7f986e67052daefe2248e0c05d9f3f18325663f5824e63b934d6528e5b"
+    },
+    "build/random-table.bin": {
+      "archive": "research/fixtures/loop-g2-domestic-2026-11-16.zip",
+      "sha256": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+    },
+    "build/source-setter.bin": {
+      "archive": "research/fixtures/loop-g2-substitution-2026-11-17.zip",
+      "sha256": "fed46aed247ca9761d6edb5304d33d904654fcfc9e8b97f1e29a6e0c16fac225"
+    }
+  },
+  "results": [
+    {
+      "id": "captain_score",
+      "returncode": 0,
+      "matched": true,
+      "stdout_tail": "86016\n"
+    },
+    {
+      "id": "source_setter",
+      "returncode": 0,
+      "matched": true,
+      "stdout_tail": "336000\n"
+    },
+    {
+      "id": "coach_sub_grid",
+      "returncode": 0,
+      "matched": true,
+      "stdout_tail": "cases=132 full_arena=true mismatches=0\n"
+    },
+    {
+      "id": "loop_g2_complete_20261116a_partial165068",
+      "returncode": 0,
+      "matched": true,
+      "stdout_tail": "834 3 4 2 3\nlive-action return 206 536901280 0 1 2 3\nlive-action entry 208 536900834 536900834 8 536900388 1 1 3 1\nlive-action entry 208 536900388 536900388 61 536900834 3 1 1 1\nlive-action entry 209 536900834 536900834 8 536902172 1 1 3 0\nlive-display widths 210 12\nlive-partial-boundary 006E1AA0 complete_roots=210\nordered_rng=165068 mismatches=0\nlive_root_returns_matched=210\nlive-queue samples 421 421\nlive-physical samples 421\ncases=1 guards=4 energy_calls=4620 advanced=210 completed_ticks=210 full_arena=false boundary_latch=true mismatches=0\n"
+    }
+  ],
+  "scope": "All four new checks run on inputs restored from immutable archive24 and its preserved archive chain, matching member and workspace SHA256; existing current checker binaries."
+}

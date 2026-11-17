@@ -80,6 +80,6 @@ loop_coach_prepare :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball {
  // Human ownership and player-preference options need the full closure.
  if read_u32(own,0xCF)!=0{return {ok=true,boundary=0x006E1372}}
  c.team_options=read_u32(a,int(tactics-FIXTURE_BASE)+0x584)
- if read_u32(a,0xFF324)>=115&&s.loop_checkpoint!=0x006E1415{return loop_coach_assignment(s)}
+ if read_u32(a,0xFF324)>=115&&s.loop_checkpoint!=0x006E1415{return loop_coach_assignment(s,table)}
  return {ok=true,boundary=0x006E1415}
 }

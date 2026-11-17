@@ -26,7 +26,7 @@ loop_coach_rating_observer :: proc(ctx:rawptr,candidate,column:int)->bool{
 // 006E2000 on actually computed006E2F20 scores. The current warm-record
 // closure guarantees rating values are stable; the observer repeats effects
 // in the original call order instead of copying an original score matrix.
-loop_coach_assignment :: proc(s:^Match_State)->Loop_Off_Ball{
+loop_coach_assignment :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
  c:=&s.loop_coach
  plan:=g.Coach_Assignment_Input{count=c.count,positions=c.positions}
  for candidate in 0..<c.count{for column in 0..<c.positions{
@@ -40,12 +40,13 @@ loop_coach_assignment :: proc(s:^Match_State)->Loop_Off_Ball{
  selected,ok:=g.coach_assignment(plan);if !ok||selected.returned!=1{return {}}
  for column in 0..<c.positions{index:=selected.selected[column];if index<0||index>=c.count{return {}};c.selected[column]=c.candidates[index]}
  if s.loop_checkpoint==0x006E141A{return {ok=true,boundary=0x006E141A}}
- return loop_coach_apply_selected(s)
+ return loop_coach_apply_selected(s,table)
 }
 
 //006E141A..006E16E4 without substitutions.119 also permits a computed
 // permutation of active slots; all candidates are checked before any write.
-loop_coach_apply_selected :: proc(s:^Match_State)->Loop_Off_Ball{
+loop_coach_apply_selected :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
+ if read_u32(s.fixture.arena[:],0xFF324)>=120{return loop_coach_substitute(s,table)}
  a:=s.fixture.arena[:];c:=&s.loop_coach;team,team_ok:=loop_record(a,c.team,208);if !team_ok{return {}}
  side:=int(team[0x18]);if side>1{return {}}
  roster:=PLAYERS+side*20*STRIDE

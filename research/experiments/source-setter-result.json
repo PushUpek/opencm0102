@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-17T06:00:58.308572+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_functions": [
+    "0x00897760",
+    "0x008982B0",
+    "0x00600A50 (managed/no-parent paths)",
+    "0x005409B0",
+    "0x0053B900"
+  ],
+  "cases": 336000,
+  "repeat_identical": true,
+  "mutations_rejected": 3,
+  "comparisons": 1008000,
+  "mismatches": 0,
+  "sources_sha256": {
+    "src/legacy/match/source_selection.odin": "fb768e58f2cd892b53e5b8755d0a022f509c6a951110f8f9314a1feaa8717a66",
+    "research/experiments/source-selector-static.json": "837f268fe3584524144b9a6a55e4156b64c93aff5f4fafc606d4ca94e23209e6",
+    "tools/check_source_setter/main.odin": "086b28ee837e14a828c1207ac92926397ee23e048bdddf69e8dd41ef8ee69607",
+    "tools/penalty_oracle/source_setter.c": "ed38f5ea995767bc1a708828f516eb55cc4b30af3a217a1a573539a8e83836f4",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_source_setter.py": "d6b4fb177cc8a5ea72b60f9ebd5c6bdae9a404d2ef15c64f90f64c26ba0a633b",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "fed46aed247ca9761d6edb5304d33d904654fcfc9e8b97f1e29a6e0c16fac225",
+  "limitations": [
+    "Valid non-null club and in-range staff records",
+    "Parent-club chain traversal remains unsupported",
+    "Invalid mapped rows triggering original diagnostic UI not tested",
+    "Finite profiles; no live game state"
+  ]
+}

@@ -1,5 +1,17 @@
 # Postęp analizy CM 01/02
 
+## G2: zmiana i kapitan,częściowy krok210 (2026-11-17)
+
+**G2 otwarta.** Ten sam zapis16a:210 pełnych obiegów,165068 zgodnych RNG
+z częścią następnego. Nowa granica006E1AA0 po zmianie/komunikatach/wyborze
+kapitana, przed doborem formacji006E0230.421 pełnych próbek bez różnic
+kończy się na wejściu210; brak jeszcze zgodności stanu po całym kroku210.
+Oryginał: siatka132 pełne areny/0, kapitan86016/0, zapis336000/0;
+powtórzenia i3 mutacje każdego oracle PASS.4 nowe regresje i9 pakietów PASS.
+Własne HT/FT oraz końcowa arena nadal otwarte.
+[Dowody i następny krok](LOOP-G2-SUBSTITUTION-2026-11-17.md).
+
+
 
 ## G2: pierwszy gol i wznowienie,210 pełnych obiegów (2026-11-17)
 

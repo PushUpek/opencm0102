@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17T06:01:41.809271+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 132,
+  "full_arena_bytes": 65536,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations_rejected": [
+    74098,
+    83922,
+    94397
+  ],
+  "corpus_sha256": "6eb14235774be774f5bc8d2fe84ab6f2eb1f69c1664e834366ba8e71cc53dacc",
+  "source_sha256": {
+    "tools/penalty_oracle/run_coach_sub_grid.py": "34746e46aa3d577715495e7d4a5a3d775c0204c1b0cdb2c3211d2b6bbedceb19",
+    "tools/penalty_oracle/coach_sub_grid.c": "b0a3d4cd5c9ba2f380e612c1d9953008870353e79868d8582b2fe13011f1745f",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730",
+    "tools/check_coach_sub_grid/main.odin": "4456fd7b40bc2f7de59dd435790a5125d0db8803260ef3d8e4d27f58a5089a7f",
+    "src/sim/match/loop_coach_substitute.odin": "7df3b2a7c2aecfddfc5f8ce910d9371122bd3d7179169f7150aeb85fc46a84e1",
+    "src/sim/match/grid_move.odin": "8be3a9c5e1a6be4234ecb30608adc2582e4ddc574301740436e607b50d9d75cc"
+  },
+  "scope": "Whole original006CDD00 and006CDD50 with actual00714C60/00714CA0, no helper substitution or instruction patches. Both sides,1..11 occupants, first/middle/last removal, bench stale coordinates, three marking links and target-list swaps. Add tests keep count below native capacity. All65536 bytes after each operation compared. FlagFF only, no keeper-emergency path and no live match completion."
+}

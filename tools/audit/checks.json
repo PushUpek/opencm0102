@@ -9599,7 +9599,9 @@
       "id": "goal_team_early",
       "checker": "tools/check_goal_team_early",
       "corpus": "build/goal-team-early-original.bin",
-      "args": ["build/random-table.bin"],
+      "args": [
+        "build/random-table.bin"
+      ],
       "expect": "cases=19968 goal_team_early=true RNG=14607 qualification_calls=917 mismatches=0",
       "report": "research/experiments/goal-team-early-2026-11-16.json"
     },
@@ -9798,6 +9800,55 @@
       "profile": "core",
       "report": "research/experiments/g4-live-20261117e-partial95413-window.json",
       "validation": "Held league kickoff:122 complete roots plus next entry and95413 RNG. Goal comments and initial score publication before006D4B70. Boundary00708A46; no goal root exit or terminal arena is supplied."
+    },
+    {
+      "id": "captain_score",
+      "checker": "tools/check_captain_score",
+      "corpus": "build/captain-score.bin",
+      "expect": "86016",
+      "report": "research/experiments/captain-score-result.json"
+    },
+    {
+      "id": "source_setter",
+      "checker": "tools/check_source_setter",
+      "corpus": "build/source-setter.bin",
+      "expect": "336000",
+      "report": "research/experiments/source-setter-result.json"
+    },
+    {
+      "id": "coach_sub_grid",
+      "checker": "tools/check_coach_sub_grid",
+      "corpus": "build/coach-sub-grid.bin",
+      "expect": "cases=132 full_arena=true mismatches=0",
+      "report": "research/experiments/coach-sub-grid-2026-11-17.json"
+    },
+    {
+      "id": "loop_g2_complete_20261116a_partial165068",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-complete-20261116a-coach120-partial165068.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach120-partial165068.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach120-partial165068.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v120.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach120-partial165068.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach120-partial165068.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v120.json"
+      ],
+      "expect": "live-partial-boundary 006E1AA0 complete_roots=210.*ordered_rng=165068 mismatches=0.*live_root_returns_matched=210.*live-queue samples 421 421.*live-physical samples 421.*advanced=210 completed_ticks=210 full_arena=false",
+      "report": "research/experiments/g2-complete-20261116a-coach120-partial165068-window.json",
+      "validation": "210 complete roots plus partialroot210 through substitution notices and independently computed captain update. Natural stop006E1AA0 before formation selection, no terminal arena or own HT/FT."
     }
   ]
 }

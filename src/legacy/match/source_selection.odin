@@ -2,6 +2,17 @@ package legacy_match
 Source_Row :: struct {staff_indices:[20]i32,target_id:i32}
 Source_Club :: struct {id:i32,has_human,has_parent:bool,human_staff_id:i32}
 Source_Limits :: struct {staff,clubs,extra_clubs:i32}
+//00897760, valid club and roster slot. The stored target is the raw source
+// row index value, rather than a staff ID resolved through another table.
+set_source_slot :: proc(club:Source_Club,alternate:bool,slot:int,limits:Source_Limits,rows:[]Source_Row)->(returned:i32,ok:bool){
+ if slot<0||slot>=20{return 0,false}
+ row,valid:=source_row_index(club,alternate,limits);if !valid{return 0,false}
+ if row== -1{return 0,true}
+ if row<0||int(row)>=len(rows){return 0,false}
+ value:=rows[row].staff_indices[slot];if value== -1{return 0,true}
+ rows[row].target_id=value
+ return 1,true
+}
 // 0x008982B0 with its fixed 0x00600A50(club,1,1,NULL,0) call.
 // Parent-chain traversal is explicitly unsupported until its resolver is ported.
 source_row_index :: proc(club:Source_Club,alternate:bool,limits:Source_Limits)->(row:i32,ok:bool) {

@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17T06:01:01.139456+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "original_function": "0x006E1CF0",
+  "cases": 86016,
+  "repeat_identical": true,
+  "mutations_rejected": 3,
+  "comparisons": 172032,
+  "mismatches": 0,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "sources_sha256": {
+    "src/sim/penalty/captain_score.odin": "3172aeb8ff65068f0fbbcf407ffa508cf68683a19d5227851cacbe119852a8b1",
+    "src/sim/penalty/refresh_source.odin": "ec4e36b4c87c0e455649fc6a2f599b313b585f7585dc8232622afec24f09863c",
+    "src/sim/penalty/refresh_modifier.odin": "d140ad93d0d1da74f2ab83d3971276f257fb80346b6bd993f5ba2c50febd7891",
+    "src/sim/penalty/refresh_common.odin": "ef8e60991f1d315a7975c20c98917d69421bf8d10e1930977d0fb18cf614c0d3",
+    "src/legacy/date/difference.odin": "2e787709bbe8599f3b4063586f61de426795ec8006e6c65d4d323c178d695b87",
+    "src/sim/penalty/refresh_float.odin": "a7420563c24ff3211698d944420b3f2d82bea08578a9ba3878303d948e16b449",
+    "src/sim/penalty/penalty.odin": "b087144e621ca2a02913708ee5c03ef0a38bdf6254fd4eb233ab5deed136315e",
+    "tools/check_captain_score/main.odin": "7a00675d3404ef057ec327445f533c103a1b90c0fecc04f65ed44e390369935e",
+    "tools/penalty_oracle/captain_score.c": "cc25899782cf4d211971dbeba4c8ed91a77055e1795a9c895205eacbe2abf7a4",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/penalty_oracle/run_captain_score.py": "ca2fe3567e84f1f2bc492564e0e569a6bc9ce141e91e68344e211f85aafdd749",
+    "tools/penalty_oracle/run.py": "390d13be1d765a92c749ee3b2b51f037d58ac01c6901cc0f5f95b89d0d7b0730"
+  },
+  "output_sha256": "d8a36ea8dd7039138bb3da0ba162710215213a8b0080ae8386baf67d3df68ee5",
+  "limitations": [
+    "Original full helper exercised on finite synthetic valid records",
+    "General club aliases remain unported; no-alias path only",
+    "Date static initialization flag pre-set to skip CRT registration",
+    "Signed16 captain score and signed8 link adjustment compared; three precision modes",
+    "Original CW and x87 TOP preserved",
+    "No live match"
+  ]
+}

@@ -456,6 +456,12 @@ main :: proc() {
 		active := 0
 		for j in 0..<40 {if i8(s.fixture.arena[m.PLAYERS+j*m.STRIDE+0x19]) >= 0 {active += 1}}
 		expected_conditions:=u32le(row[32:]) == m.CONDITION_BOUNDARY ? 1 : active
+        //006E1AA0 is reached within restart preparation after substitution
+        // notices/captain update, before this root's energy/condition pass.
+        if u32le(row[32:])==0x006E1AA0 {
+            expected_conditions=0
+            if got.energy_calls!=0||got.unit_advanced{fail(k,"coach boundary advanced the unit")}
+        }
         // 006B9F5F can spend the remaining root time after a ball-adjust
         // exit and return before player condition preparation. Recorded clock,
         // RNG and physical/queue samples still have to match the native root.
