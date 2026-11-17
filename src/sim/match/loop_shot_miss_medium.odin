@@ -12,7 +12,10 @@ loop_shot_miss_medium :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   if previous_control< -135&&action!=58{return {ok=true,subject=p,boundary=0x00705DB6}}
  }else{
   if read_i32(a,0x4782)>1680 {
-   if previous_control< -135&&action!=58{return {ok=true,subject=p,boundary=0x00706060}}
+   if previous_control< -135&&action!=58{
+    if read_u32(a,0xFF324)<119||s.loop_checkpoint!=0{return {ok=true,subject=p,boundary=0x00706060}}
+    pressure:=loop_shot_miss_pressure_notice(s,table,p,shot);if !pressure.ok||pressure.boundary!=0{return pressure}
+   }
    message:=loop_commentary_apply(s,table,p,{0x201F,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
    if !message.ok||message.boundary!=0{return message}
   }else{

@@ -9604,6 +9604,42 @@
       "report": "research/experiments/goal-team-early-2026-11-16.json"
     },
     {
+      "id": "coach_preference_score",
+      "checker": "tools/check_coach_domestic_score",
+      "corpus": "build/coach-preferences-original.bin",
+      "args": [],
+      "expect": "cases=49152 coach_domestic_score=true mismatches=0",
+      "report": "research/experiments/coach-preference-score-2026-11-17.json"
+    },
+    {
+      "id": "loop_g2_complete_20261116a_prefix210",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-complete-20261116a-coach119-prefix210.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach119-prefix210.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach119-prefix210.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v119.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-complete-20261116a-coach119-prefix210.rng.bin",
+        "build/g2-complete-20261116a.dispatch.bin",
+        "build/g2-complete-20261116a.series-choice.json",
+        "build/g2-complete-20261116a-coach119-prefix210.series.bin",
+        "build/g2-complete-20261116a.registry-input.bin",
+        "build/g2-complete-20261116a.display-input.bin",
+        "build/g2-complete-20261116a.loop-refresh-v119.json"
+      ],
+      "expect": "ordered_rng=165050 mismatches=0.*live_root_returns_matched=210.*live-queue samples 420 420.*live-physical samples 420.*advanced=210 completed_ticks=210 full_arena=false",
+      "report": "research/experiments/g2-complete-20261116a-coach119-prefix210-window.json",
+      "validation": "210 complete roots including first goal/root167 and subsequent kickoff; no terminal arena for this shorter window. Full replay remains bounded at006E141A in root210 before substitutions."
+    },
+    {
       "id": "loop_g2_complete_20261116a_prefix70",
       "checker": "tools/check_loop_prefix",
       "corpus": "build/g2-complete-20261116a-coach117-prefix70.corpus.bin",

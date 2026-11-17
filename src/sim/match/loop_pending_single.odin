@@ -6,6 +6,7 @@ import r "../random"
 // Positions come from the original pending slot, not the player's later cell.
 loop_pending_single :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  a:=s.fixture.arena[:];pc:=s.model.precision;side:=a[p+0x27]
+ if read_u32(a,0xFF324)>=117&&read_u32(a,0x4765)!=0&&s.loop_checkpoint==0{return loop_pending_pair(s,table,p)}
  if read_u32(a,0xFF324)<113||a[0x475A]!=1||read_u32(a,0x4765)!=0{return {ok=true,subject=p,boundary=0x006BADA4}}
  applied:=loop_single_foul_low(s,table,p,i8(a[0x475E]));if !applied.ok||applied.boundary!=0{return applied}
  message:=loop_commentary_apply(s,table,p,{0x20FB,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1})

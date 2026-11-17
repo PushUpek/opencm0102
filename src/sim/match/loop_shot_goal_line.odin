@@ -269,7 +269,12 @@ loop_shot_blocked :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contes
   put_u16(a,p+0x35,read_u16(a,p+0x35)-u16(penalty))
   staff,staff_ok:=loop_record(a,read_u32(a,p+0x69),0x5B);if !staff_ok{return {subject=p}}
   draw,ok:=r.bounded(&s.model.random,table,i32(i8(staff[0x5A])),s.model.precision);if !ok{return {subject=p}}
-  if draw==0{return {ok=true,subject=p,boundary=0x00703D3B}}
+  if draw==0{
+   if read_u32(a,0xFF324)<117||s.loop_checkpoint!=0{return {ok=true,subject=p,boundary=0x00703D3B}}
+   // Signed multiply-high sequence at00703D3B truncates -penalty/50.
+   changed,known_change:=loop_attribute17(s,table,p,i8(-penalty/50));if !known_change{return {subject=p}}
+   if changed&&!loop_refresh_player(s,table,p,false){return {subject=p}}
+  }
  }
  if i8(a[0x8EA7])<0||i8(a[0x8EA7])>=9||i8(a[0x8EA8])<0||i8(a[0x8EA8])>=12{
   follow:=loop_follow_ball(s,table,p,i8(a[p+0x27]==0));if !follow.ok||follow.boundary!=0{return follow}

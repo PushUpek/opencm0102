@@ -36,7 +36,7 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
  i:=input
  o.recovery.row=i.recovery.row;o.recovery.date_scratch=i.recovery.date_scratch
  if !i.staff_present||!i.info_present{o.value= -10000;return o,true}
- if i.policy!=0x8A0CB&&i.policy!=0x8A1CB{return o,false}
+ if i.policy!=0x8A0CB&&i.policy!=0x8A1CB&&i.policy!=0xA0CB&&i.policy!=0xA1CB{return o,false}
  if !i.club_present||choice_u32_from_slice(i.club[:],0xCF)!=0{return o,false}
  pc:=i.precision
  id:=transmute(i32)choice_u32_from_slice(i.staff[:],0)
@@ -88,7 +88,7 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
  if i.team_present{
   if choice_u32_from_slice(i.team[:],0x3B)==i.staff_token{o.score+=100}
   offsets:=[3]int{6,10,14}
-  for offset,j in offsets{if choice_u32_from_slice(i.team[:],offset)==i.staff_token{o.score+=30-i32(j)*10;break}}
+  if i.policy&0x80000!=0{for offset,j in offsets{if choice_u32_from_slice(i.team[:],offset)==i.staff_token{o.score+=30-i32(j)*10;break}}}
  }
  final,final_ok:=rec.coach_final_score({score=o.score,position=o.position,policy=i.policy,staff_id=id,staff_limit=i.staff_limit,
   club_present=true,nation_present=i.nation_present,nation11c=i.nation11c,same_club=same_club,precision=pc})

@@ -1,6 +1,19 @@
 # STATUS — 2026-11-07
 
 
+## G2: pierwszy gol i wznowienie,210 pełnych obiegów (2026-11-17)
+
+**G2 otwarta.** Zapis16a:port210 pełnych obiegów/165050 RNG,clock0→292;
+165058 RNG z początkiem następnego;421 pełnych próbek bez różnic.
+Pierwszy gol/root167, wyświetlenie komentarzy i wznowienie przeszły.
+Surowa historia2 rekordów podłączona w118; NULL standings w119.
+Ocena trenera A0CB/A1CB:49152 przypadki oryginału/0 różnic,powtórzenie
+oraz3 mutacje PASS. Regresja:361 PASS/7 KNOWN-RED/0 FAIL;9 pakietów PASS.
+Następna granica006E141A:rzeczywista zmiana zawodnika i jej dalsze skutki.
+Własne HT/FT i końcowa arena nadal niepotwierdzone; ligowy122 oraz B/D/F zachowane.
+[Dowody i następny krok](LOOP-G2-FIRST-GOAL-2026-11-17.md).
+
+
 ## G2: nowy pełny pomiar i własny prefiks70 (2026-11-16)
 
 **G2 otwarta.** Nowy natyw761 obiegów/1522 pełne próbki,HT/FT,0 luk RNG,

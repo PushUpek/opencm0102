@@ -20,13 +20,17 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  }
  draw,valid=r.bounded(&s.model.random,table,3,s.model.precision);if !valid{return {subject=p}}
  if draw!=0&&a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00707FE7}}
- if a[p+0x30]==0||a[p+0x0C]!=1{return {ok=true,subject=p,boundary=0x0070808B}}
  player:[446]u8;copy(player[:],a[p:p+STRIDE])
- present,step:=loop_shot_actor_value(s,table,p,player,0x21B6)
- if !step.ok||step.boundary!=0{return step}
- if present{return {ok=true,subject=p,boundary=0x0070805B}}
- message:=loop_commentary_apply(s,table,p,{0x2010,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i16(read_u16(a,p+0x3D))),1})
- if !message.ok||message.boundary!=0{return message}
+ if a[p+0x30]!=0&&a[p+0x0C]==1 {
+  present,step:=loop_shot_actor_value(s,table,p,player,0x21B6)
+  if !step.ok||step.boundary!=0{return step}
+  if present{return {ok=true,subject=p,boundary=0x0070805B}}
+  message:=loop_commentary_apply(s,table,p,{0x2010,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i16(read_u16(a,p+0x3D))),1})
+  if !message.ok||message.boundary!=0{return message}
+ }else{
+  if read_u32(a,0xFF324)<117{return {ok=true,subject=p,boundary=0x0070808B}}
+  career:=loop_shot_goal_career(s,table,p);if !career.ok||career.boundary!=0{return career}
+ }
  codes:=[7]i16{0x219F,0x21A0,0x21A1,0x21B0,0x21B3,0x21B4,0x21B5}
  for code in codes {
   found,result:=loop_shot_actor_value(s,table,p,player,code)
@@ -62,5 +66,5 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  }
  a[0xF5BD+int(a[p+0x27])*54]+=1
  if s.loop_checkpoint==0x00708A46||read_u32(a,0xFF324)<116{return {ok=true,subject=p,boundary=0x00708A46}}
- return loop_goal_team_comments(s,table,p)
+ return loop_goal_team_comments(s,table,p,score)
 }

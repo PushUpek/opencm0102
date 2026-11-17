@@ -66,8 +66,11 @@ loop_dispatch_direct :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball 
      return loop_dispatch_action_call(s,table,p)
     }
    }
-   choice2,terminal:=loop_dispatch_choice_7135db(s,table,p)
-   if terminal{return {ok=true,subject=p,boundary=0x0071370E}}
+   choice2,terminal,selection:=loop_dispatch_choice_7135db(s,table,p)
+   if terminal{
+    if selection&&read_u32(a,0xFF324)>=117&&s.loop_checkpoint==0&&read_u32(a,p+0x19E)!=0{return loop_selection_target(s,table,p,a[0x8EA9],0,0x00713722)}
+    return {ok=true,subject=p,boundary=0x0071370E}
+   }
    return loop_dispatch_route(s,table,p,choice2)
   }
   if a[0x8EA9]==3 {
@@ -332,6 +335,9 @@ loop_dispatch_route :: proc(s:^Match_State,table:[]i32,p:int,choice:u8) -> Loop_
  // 00713777: a chosen teammate routes case 1 to 007137B1; the executor
  // acceptance draws the energy bound then 0x29/2+0x19C minus that draw.
  if choice==1&&read_u32(f,0x58)!=0 {
+  //007137B1 calls006FA250 with the selected teammate. The historical
+  // partial stub below describes a different executor's score prefix.
+  if read_u32(a,0xFF324)>=117&&s.loop_checkpoint==0{return loop_dispatch_action_call(s,table,p)}
   energy,en_ok:=n.sb_f32(read_u32(a,p+0x4D));if !en_ok{return {subject=p}}
   missing:=i64(10000-i32(i16(n.sb_ftol(energy))))
   bound1:=i32((missing*missing*0x14F8B589)>>44)
@@ -376,37 +382,40 @@ loop_dispatch_route :: proc(s:^Match_State,table:[]i32,p:int,choice:u8) -> Loop_
 // 007135DB/00713640: the choice (bl) before the 0071373A switch. The
 // terminal case is the unported 0071370E call into 006FA490.
 @(private)
-loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice:u8,terminal:bool) {
+loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice:u8,terminal:bool,selection:bool) {
  a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:];pc:=s.model.precision
  side:=a[p+0x27];x:=i8(a[p+0x102]);y:=i8(a[p+0x103])
  choice=3
  cl:=a[0x8EA9]
- distance,dok:=n.sb_f32(read_u32(f,0x18));if !dok{return 0,true}
+ distance,dok:=n.sb_f32(read_u32(f,0x18));if !dok{return 0,true,false}
  // 007135EC/007135F0: FCOMP compares against the double 2.0 at 00968950,
  // not against zero. A player closer than two cells keeps case 3.
  if cl==4&&n.sb_compare(distance,n.sb_int(2))>=0 {choice=1}
  else if cl==0xFF {choice=1}
  else {
   keep:=false
-  if (side==1&&y>=6)||(side==0&&y<6) {keep=false} else if x>=2&&x<=6 {keep=true}
-  if !keep {
+  own_half:=(side==1&&y>=6)||(side==0&&y<6)
+  if own_half {keep=false} else if x>=2&&x<=6 {keep=true}
+  //0071364E/0071365B jump directly to the fallback in the own half;
+  // they do not enter the winger's RNG120 trial at0071367B.
+  if !keep&&!(own_half&&read_u32(a,0xFF324)>=117) {
    bob:=i32(i8(a[p+0x109]))
-   draw,ok:=r.bounded(&s.model.random,table,120,pc);if !ok{return 0,true}
+   draw,ok:=r.bounded(&s.model.random,table,120,pc);if !ok{return 0,true,false}
    if bob>=draw{keep=true}
   }
   if !keep {
    if f[0x2BC]==4 {keep=true} else if read_u32(f,0x58)!=0 {choice=1;keep=true} else {
     match:=read_u32(a,p+0x19E)
-    if match!=0&&i8(a[0x8EA9])>=3 {return 0,true}
-    distance2,ok2:=n.sb_f32(read_u32(f,0x60));if !ok2{return 0,true}
+    if match!=0&&i8(a[0x8EA9])>=3 {return 0,true,true}
+    distance2,ok2:=n.sb_f32(read_u32(f,0x60));if !ok2{return 0,true,false}
     // 007136C0/007136C4: FCOMP qword [00968940] compares with 1.5.
-    if n.sb_compare(distance2,n.sb_f64(0x3FF8000000000000))<=0 {return 0,true}
+    if n.sb_compare(distance2,n.sb_f64(0x3FF8000000000000))<=0 {return 0,true,true}
     if read_u16(a,p+0x198)==2 {choice=4} else {
-     value,okv:=n.sb_f32(read_u32(a,p+0x95));if !okv{return 0,true}
+     value,okv:=n.sb_f32(read_u32(a,p+0x95));if !okv{return 0,true,false}
      bound:=i32(n.sb_ftol(value))
-     first,okf:=r.bounded(&s.model.random,table,bound,pc);if !okf{return 0,true}
+     first,okf:=r.bounded(&s.model.random,table,bound,pc);if !okf{return 0,true,false}
      bob:=i32(i8(a[p+0x109]))
-     second,oks:=r.bounded(&s.model.random,table,50,pc);if !oks{return 0,true}
+     second,oks:=r.bounded(&s.model.random,table,50,pc);if !oks{return 0,true,false}
      if first+bob<second {choice=2} else {choice=4}
     }
    }
@@ -414,5 +423,5 @@ loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice
  }
  if read_u16(a,p+0x198)==0x3B {choice=3}
  if f[0x2BC]==4&&(choice==1||choice==2||f[0x43]==0) {choice=3}
- return choice,false
+ return choice,false,false
 }

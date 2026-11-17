@@ -34,9 +34,15 @@ loop_coach_rating_input :: proc(s:^Match_State,candidate,column:int)->(i:g.Coach
  player:=-1
  for j in 0..<40{p:=PLAYERS+j*STRIDE;if read_u32(a,p+0x69)==staff_token{if player>=0{return i,false};player=j;i.live_present=true;copy(i.live[:],a[p:p+STRIDE])}}
  if player<0{return i,false}
- recovery,rec_ok:=loop_record(a,read_u32(a,0xFF040+player*4),31);current,date_ok:=loop_record(a,read_u32(a,0xFF01C),8);scratch,scratch_ok:=loop_record(a,read_u32(a,0xFF020),8)
- if !rec_ok||!date_ok||!scratch_ok{return i,false}
- copy(i.recovery.row[:],recovery);copy(i.recovery.current[:],current);copy(i.recovery.date_scratch[:],scratch)
+ current,date_ok:=loop_record(a,read_u32(a,0xFF01C),8);scratch,scratch_ok:=loop_record(a,read_u32(a,0xFF020),8)
+ if !date_ok||!scratch_ok{return i,false}
+ //0062C590/0062ED70 return before touching a row for generated staff.
+ // An absent in-range row remains unknown; out-of-range needs no row.
+ if read_i32(staff,0)<i.staff_limit {
+  recovery,rec_ok:=loop_record(a,read_u32(a,0xFF040+player*4),31);if !rec_ok{return i,false}
+  copy(i.recovery.row[:],recovery)
+ }
+ copy(i.recovery.current[:],current);copy(i.recovery.date_scratch[:],scratch)
  i.recovery.club24=read_u32(staff,0x24)!=0;i.recovery.club39=read_u32(staff,0x39)!=0;i.recovery.info34=i8(info[0x34]);i.recovery.index_limit=read_i32(a,0xFF02C)-1
  count:=int(read_u32(a,0xFF02C));if count<0||count>100000{return i,false}
  if count>0{i.injuries,ok=loop_record(a,read_u32(a,0xFF028),count*48);if !ok{return i,false}}

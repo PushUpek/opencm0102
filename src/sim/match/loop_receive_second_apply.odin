@@ -8,7 +8,13 @@ loop_receive_second_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
  a:=s.fixture.arena[:];q:=int(s.loop_receive_selected[0]-FIXTURE_BASE)
  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x006F8419{return {ok=true,subject=p,boundary=0x006F8419}}
  roll,valid:=r.bounded(&s.model.random,table,10,s.model.precision);if !valid{return {subject=p}}
- if roll==0{return {ok=true,subject=p,boundary=0x006F8427}}
+ if roll==0{
+  if read_u32(a,0xFF324)<117||s.loop_checkpoint!=0||s.loop_receive_direction_values[2]!=0{return {ok=true,subject=p,boundary=0x006F8427}}
+  values:=s.loop_receive_direction_values
+  _=commentary_slot_write(a,u16(s.loop_arrival_values[6]),FIXTURE_BASE+u32(p),FIXTURE_BASE+u32(q),0,u8(s.loop_receive_direction_result),a[p+0x102],a[p+0x103],values[0],values[1])
+  s.loop_receive_direction_result=0;s.loop_arrival_args[1]=0
+  return loop_receive_after_direction(s,table,p)
+ }
  values:=s.loop_receive_direction_values
  input:=g.Action_Direction_Apply_Input{
   tokens={FIXTURE_BASE+u32(p),FIXTURE_BASE+u32(q)},flag=u8(s.loop_receive_direction_result),

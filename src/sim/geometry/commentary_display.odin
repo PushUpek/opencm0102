@@ -142,10 +142,11 @@ commentary_display_names :: proc(text, entry: []u8, glyphs: map[u16]Commentary_G
 			at += 2
 			continue
 		}
-		// 006D8043 chooses the opposing team for suffix 2; both team
-		// expansions leave the original width input intact and draw no RNG.
+		//006D8043 chooses the opposing team for suffix2;006D8193..006D81E4
+		// uppercases suffixc/C through0090C2D0. These team expansions leave
+		// the original width input intact and draw no name-mode RNG.
 		if at+3 < len(text) && (text[at+1] == 't' || text[at+1] == 'T') &&
-			(text[at+2] == '1' || text[at+2] == '2') && text[at+3] == '>' {
+			(text[at+2] == '1' || text[at+2] == '2' || text[at+2] == 'c' || text[at+2] == 'C') && text[at+3] == '>' {
 			at += 3
 			continue
 		}

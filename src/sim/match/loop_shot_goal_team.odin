@@ -48,12 +48,13 @@ loop_goal_team_early :: proc(s:^Match_State,table:[]i32,p:int,side:u8,code:u32)-
  return {ok=true,subject=p}
 }
 
-loop_goal_team_comments :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
+loop_goal_team_comments :: proc(s:^Match_State,table:[]i32,p:int,before_goal:g.Score_Context_Result)->Loop_Off_Ball {
  side:=s.fixture.arena[p+0x27]
  for code in u32(0x21A3)..=0x21AF {
   opposite:=code>=0x21A6&&code<=0x21A9||code==0x21AC||code>=0x21AE
   result:=loop_goal_team_early(s,table,p,opposite?u8(side==0):side,code)
   if !result.ok||result.boundary!=0{return result}
  }
+ if read_u32(s.fixture.arena[:],0xFF324)>=118{return loop_shot_goal_finish(s,table,p,before_goal)}
  return {ok=true,subject=p,boundary=0x00708D16}
 }
