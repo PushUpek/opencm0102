@@ -107,11 +107,17 @@ loop_carrier_outscore :: proc(s:^Match_State,table:[]i32,p,q:int,score:i16) -> L
  source,source_ok:=n.sb_f32(read_u32(a,p+0x71))
  opponent,opponent_ok:=n.sb_f32(read_u32(a,q+0x71))
  if !source_ok||!opponent_ok{return {subject=p}}
+ code:=u32(0x1F4A)
  if n.sb_compare(source,n.sb_int(15))>0||n.sb_compare(n.sb_sub(source,opponent,pc),n.sb_int(10))>0{
-  return {ok=true,subject=p,boundary=ordinary_dribble?u32(0x006F3305):u32(0x006F2CD7)}
+  if ordinary_dribble||read_u32(a,0xFF324)<133{return {ok=true,subject=p,boundary=ordinary_dribble?u32(0x006F3305):u32(0x006F2CD7)}}
+  //006F2CD7: compare the source95 FTOL draw with a separate rng30.
+  field,known:=n.sb_f32(read_u32(a,p+0x95));if !known{return {subject=p}}
+  first,valid:=r.bounded(&s.model.random,table,n.sb_ftol(field),pc);if !valid{return {subject=p}}
+  second,valid_second:=r.bounded(&s.model.random,table,30,pc);if !valid_second{return {subject=p}}
+  if first<second{code=0x2173}
  }
  side:=a[p+0x27]
- s.loop_action_message={0x1F4A,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),u32(a[q+0x2E]),u32(a[q+0x27]),0,0}
+ s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),u32(a[q+0x2E]),u32(a[q+0x27]),0,0}
  message:=loop_commentary_apply(s,table,p,s.loop_action_message)
  if !message.ok||message.boundary!=0{return message}
  y:=i8(a[p+0x103]);x:=i8(a[p+0x102])

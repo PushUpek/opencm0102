@@ -58,7 +58,32 @@ loop_receive_second_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ba
  }
  side:=u8(a[p+0x27]==0)
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=side;put_u32(a,0xF582,0)
- if secondary!=0xFFFFFFFF{return {ok=true,subject=p,boundary=0x006F87BE}}
+ if secondary!=0xFFFFFFFF{
+  if read_u32(a,0xFF324)<128{return {ok=true,subject=p,boundary=0x006F87BE}}
+  //006F87BE..006F89AF: optional country notice, then the actual
+  //disciplinary message. Removal is a separate native continuation.
+  draw,draw_ok:=r.bounded(&s.model.random,table,4,s.model.precision);if !draw_ok{return {subject=p}}
+  if draw==0{
+   first,good:=r.bounded(&s.model.random,table,i32(i8(values[1])),s.model.precision);if !good{return {subject=p}}
+   second,known:=r.bounded(&s.model.random,table,20,s.model.precision);if !known{return {subject=p}}
+   if first>second{
+    fixture,valid:=loop_record(a,read_u32(a,0x4792),0x24);if !valid{return {subject=p}}
+    club,valid_club:=loop_record(a,read_u32(fixture,a[p+0x27]==0?0x20:0x1C),0x57);if !valid_club{return {subject=p}}
+    if token:=read_u32(club,0x53);token!=0{
+     country,valid_country:=loop_record(a,token,0x78);if !valid_country{return {ok=true,subject=p,boundary=0x006F8900}}
+     if country[0x77]==8{
+      announced=loop_commentary_apply(s,table,p,{0x20F5,FIXTURE_BASE,0,0,255,255,0,1})
+      if !announced.ok||announced.boundary!=0{return announced}
+     }
+    }
+   }
+   announced=loop_commentary_apply(s,table,p,{0x2109,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+   if !announced.ok||announced.boundary!=0{return announced}
+  }
+  announced=loop_commentary_apply(s,table,p,{secondary,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+  if !announced.ok||announced.boundary!=0{return announced}
+  if applied.flag>=3&&applied.flag<=6{return {ok=true,subject=p,boundary=0x006F89A1}}
+ }
  best,boundary,found:=loop_kind7_select_taker(s,side);if !found{return {subject=p}};if boundary!=0{return {ok=true,subject=p,boundary=boundary}}
  actor:=u32(255);code=0x1F79
  if best!=0&&applied.flag==7{actor=u32(a[best+0x2E]);code=0x21E2}

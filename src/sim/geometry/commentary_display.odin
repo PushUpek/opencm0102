@@ -127,6 +127,11 @@ commentary_display_names :: proc(text, entry: []u8, glyphs: map[u16]Commentary_G
 	random: ^r.State, table: []i32, precision: r.Precision) -> (width_calls: int, ok: bool) {
 	for at := 0; at < len(text); at += 1 {
 		if text[at] != '<' {continue}
+		//006D822B: <N> reads entry+9 and joins the same decimal formatter.
+		if at+2 < len(text) && text[at+1] == 'N' && text[at+2] == '>' {
+			at += 2
+			continue
+		}
 		//006D81E9: <d> formats entry+9 (the <d1> form adds one).
 		// This numeric expansion consumes no name-mode draw or width call.
 		if at+2 < len(text) && text[at+1] == 'd' && text[at+2] == '>' {

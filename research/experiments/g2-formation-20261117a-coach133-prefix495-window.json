@@ -1,0 +1,30 @@
+{
+  "source_label": "g2-formation-20261117a",
+  "roots": 495,
+  "ordered_rng": 381001,
+  "clock": [
+    0,
+    628
+  ],
+  "source_sha256": {
+    "build/g2-formation-20261117a.jsonl": "5d65fbe65e9f053841bc01b753b1cfe8a1bf6febbee94d6ef835bdc3aaa6be03",
+    "build/g2-formation-20261117a.corpus.bin": "476e4923b2289b0c72184570f936b2e2b614d72ee049578508290e3c86348734",
+    "build/g2-formation-20261117a.rng.bin": "c2912d113db34795b485b9126f559018871b3d48093f300ee4e466587bddd04e",
+    "build/g2-formation-20261117a.series.bin": "b4de927201ed8c55c122e17e3c91451d6f3bf1af0e5e5811bdf0400de229d10f",
+    "research/experiments/g2-formation-20261117a-scenario.json": "cbe7d91317b3b45d6e8d32e1d74e94ef03debf02b483238ac0b54669ae1c8446",
+    "research/experiments/g2-formation-20261117a-coach133-context.json": "33e34a24c88e4381ad35e657e043796e19063b3a9d7d96fcc4e1b0b93f83dda1",
+    "build/g2-formation-20261117a.coach133.corpus.bin": "585c4ff7fee341b1edbe732e27275e9924e43cc58c785dff1855535bf188d7ae"
+  },
+  "output_sha256": {
+    "build/g2-formation-20261117a-coach133-prefix495.corpus.bin": "85b4c47ff0f029f0df3814bb6675a3e5e1dce66a07a8b3d15e41fe3f2632b9a5",
+    "build/g2-formation-20261117a-coach133-prefix495.series.bin": "904538145f0c10c523dcb0784ff9960e30decea96d8f4ce8ca3f852dd327d94f",
+    "build/g2-formation-20261117a-coach133-prefix495.rng.bin": "6f033527666f709370799cb9b32c791e66b1311814d0a2630f4f4028801343fd"
+  },
+  "scope": "Derived replay window of actual recorded returns, preserving the original held entry. No terminal arena or exit registry exists for this shorter window; it is not G2 acceptance. Includes one recorded half-time return and checks its clock/period transition; the replay must independently reproduce AL4.",
+  "half_time": {
+    "root": 380,
+    "clock": 495,
+    "period": 990,
+    "value": 4
+  }
+}

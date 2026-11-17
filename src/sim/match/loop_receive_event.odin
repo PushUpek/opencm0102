@@ -76,7 +76,24 @@ loop_receive_single_foul :: proc(s:^Match_State,table:[]i32,p:int,values:[2]u8)-
    if !message.ok||message.boundary!=0{return message}
   }
  }
- if !g.action_post_special(i8(s.loop_arrival_values[6])){return {ok=true,subject=p,boundary=0x006F788D}}
+ if !g.action_post_special(i8(s.loop_arrival_values[6])){
+  if read_u32(a,0xFF324)<127{return {ok=true,subject=p,boundary=0x006F788D}}
+  //006F788D..006F794C. The supported006E9630 path leaves flag1
+  // and its initialized binary32 factor1.5 unchanged. Thus the later
+  // flag3..6/penalty20D9 branch is not taken for this caller.
+  draw,draw_ok:=r.bounded(&s.model.random,table,9,pc);if !draw_ok{return {subject=p}}
+  if draw==0{
+   message=loop_commentary_apply(s,table,p,{0x20DF,FIXTURE_BASE,255,u32(side),255,255,0,1})
+   if !message.ok||message.boundary!=0{return message}
+   follow,known:=r.bounded(&s.model.random,table,3,pc);if !known{return {subject=p}}
+   if follow==0{
+    message=loop_commentary_apply(s,table,p,{0x20E0,FIXTURE_BASE,255,u32(side),255,255,0,1})
+    if !message.ok||message.boundary!=0{return message}
+   }
+  }
+  scaled:=loop_foul_scale_team(s,table,p,p,0x3FC00000)
+  if !scaled.ok||scaled.boundary!=0{return scaled}
+ }
  put_u16(a,p+0x35,read_u16(a,p+0x35)-25)
  return {ok=true,subject=p}
 }

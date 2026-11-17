@@ -12,6 +12,7 @@ def main():
     parser.add_argument('label')
     parser.add_argument('roots',type=int)
     parser.add_argument('--derived-context',type=Path,help='Verified opt-in context manifest')
+    parser.add_argument('--through-half-time',action='store_true',help='Require exactly one recorded AL4 transition and retain later ordinary returns')
     args = parser.parse_args()
     assert args.label.replace('-','').isalnum() and 1 <= args.roots <= 1200
     stem = ROOT/'build'/args.label
@@ -37,7 +38,19 @@ def main():
     selected = events[:stop+1]
     samples = [e for e in selected if e['event'] in ('root_entry','root_return')]
     assert [(r['event'],r['root']) for r in samples] == [(kind,root) for root in range(args.roots) for kind in ('root_entry','root_return')]
-    assert all(e['value']==1 for e in samples[1::2]), 'ordinary windows only'
+    statuses=[e for e in samples[1::2] if e['value']!=1]
+    if args.through_half_time:
+        assert len(statuses)==1 and statuses[0]['value']==4, 'exactly one half-time return required'
+        half=statuses[0]
+        assert (half['clock'],half['period'])==(495,990)
+        before=samples[2*half['root']]
+        assert before['period']==495
+        if half['root']+1<args.roots:
+            after=samples[2*(half['root']+1)]
+            assert (after['clock'],after['period'])==(495,990)
+        assert all(e['value'] in (1,4) for e in samples[1::2])
+    else:
+        assert not statuses, 'ordinary windows only; use --through-half-time for a verified AL4 transition'
     draws = sum(e['event']=='rng' for e in selected)
     corpus = replay_corpus.read_bytes()
     magic,count,size = struct.unpack_from('<3I',corpus)
@@ -65,6 +78,9 @@ def main():
                   source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},
                   output_sha256={str(out.with_suffix('.'+s).relative_to(ROOT)):digest(out.with_suffix('.'+s)) for s in ['corpus.bin','series.bin','rng.bin']},
                   scope='Derived replay window of actual recorded returns, preserving the original held entry. No terminal arena or exit registry exists for this shorter window; it is not G2 acceptance.')
+    if args.through_half_time:
+        report['half_time']={k:half[k] for k in ('root','clock','period','value')}
+        report['scope']+=' Includes one recorded half-time return and checks its clock/period transition; the replay must independently reproduce AL4.'
     (ROOT/'research/experiments'/(out.name+'-window.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(out.name,'roots='+str(args.roots),'ordered_rng='+str(draws))
 

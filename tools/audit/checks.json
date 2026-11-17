@@ -9989,6 +9989,100 @@
       "expect": "live-partial-boundary 006FFE37 complete_roots=83.*ordered_rng=64602 mismatches=0.*live_root_returns_matched=83.*live-queue samples 167 167.*live-physical samples 167.*advanced=84 completed_ticks=83 full_arena=false",
       "report": "research/experiments/g2-formation-20261117a-coach124-partial64602-window.json",
       "validation": "Same83 complete roots plus16 further RNG in partial83 through deferred211F goal-line notice; stops006FFE37 before0070A910 keeper body.167 samples end at entry83 before the new continuation. No whole return83, own HT/FT or terminal arena claim."
+    },
+    {
+      "id": "goal_line_keeper",
+      "checker": "tools/check_goal_line_keeper",
+      "corpus": "build/goal-line-keeper-original.bin",
+      "args": [],
+      "expect": "cases=393216 goal_line_keeper=true mismatches=0",
+      "report": "research/experiments/goal-line-keeper-2026-11-17.json",
+      "profile": "core",
+      "validation": "Original0070A910..A98C threshold with real FTOL and signed16 classifierAA7E..AAFE. Controlled external RNG values, exact call bounds/count, all65536 signed16 classifier inputs, both styles, PC24/53/64, repeat/CW/TOP/three mutations. Does not supply a native keeper rating or prove complete keeper body."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_keeper129_partial262428",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach129-partial262428.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach129-partial262428.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach129-partial262428.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v129.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach129-partial262428.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach129-partial262428.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v129.json"
+      ],
+      "expect": "live-partial-boundary 0070C040 complete_roots=340.*ordered_rng=262428 mismatches=0.*live_root_returns_matched=340.*live-queue samples 681 681.*live-physical samples 681.*advanced=341 completed_ticks=340 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach129-partial262428-window.json",
+      "validation": "Independent17a prefix:340 complete roots,262428 ordered RNG and681 root/player/queue samples. Keeper miss, displaced defender, foul scaling, disciplinary notices, unlinked source and raw staff ID in role refresh. Stops before own-end keeper0070C040; own HT/FT and terminal arena remain open."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_keeper132_ht_prefix408",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach132-prefix408.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach132-prefix408.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach132-prefix408.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v132.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach132-prefix408.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach132-prefix408.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v132.json"
+      ],
+      "expect": "live-root-status 380 4.*ordered_rng=313415 mismatches=0.*live_root_returns_matched=408.*live-queue samples 816 816.*live-physical samples 816.*completed_ticks=408 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach132-prefix408-window.json",
+      "validation": "Own kickoff through HT380/AL4 and27 complete second-half roots:408 complete roots,313415 ordered inside RNG,816 queue/physical samples. Full native17a inputs only. Separate full-player comparison required; no own FT or terminal arena claim."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_keeper133_ht_prefix495",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach133-prefix495.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach133-prefix495.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach133-prefix495.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v133.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach133-prefix495.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach133-prefix495.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v133.json"
+      ],
+      "expect": "live-root-status 380 4.*ordered_rng=381001 mismatches=0.*live_root_returns_matched=495.*live-queue samples 990 990.*live-physical samples 990.*completed_ticks=495 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach133-prefix495-window.json",
+      "validation": "Own kickoff through HT380/AL4 and114 complete second-half roots:495 complete roots,381001 ordered inside RNG,990 queue/physical samples. Actual carrier2173 notice and deflected-shot follow. Stops before first substitution root495 in the uncropped gate; no FT or terminal arena claim."
     }
   ]
 }

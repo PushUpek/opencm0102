@@ -65,7 +65,8 @@ main :: proc() {
 	put_u32_at(0x91E2+0x187F, 0x1111)
 	answer = 7
 	src := (7+20)*0x1BE+0x47FF
-	put_u32_at(src, 0xABCDEF01)
+	put_u32_at(src, m.FIXTURE_BASE+0x24000)
+	put_u32_at(0x24000, 0xABCDEF01)
 	out := m.refresh_role_slots(arena, 0, find)
 	expect(out.ok && out.updated == 1, "case1 updated")
 	expect(get_u32_at(0x91E2+5*4+0x5BF) == 0xABCDEF01, "case1 value")
@@ -77,7 +78,8 @@ main :: proc() {
 	arena[0x47AF+20*0x1BE] = 1
 	arena[0x91E2+0x18E3+1+0x5B4] = 0x14
 	answer = 3
-	put_u32_at(3*0x1BE+0x47FF, 0x01020304)
+	put_u32_at(3*0x1BE+0x47FF, m.FIXTURE_BASE+0x24000)
+	put_u32_at(0x24000, 0x01020304)
 	out = m.refresh_role_slots(arena, 0, find)
 	expect(out.ok && get_u32_at(0x91E2+0x18E3+4+0x5BF) == 0x01020304, "case2 side1")
 	cases += 1
@@ -111,7 +113,8 @@ main :: proc() {
 	arena[0x6A6E+0x1BE+0x19] = 1
 	arena[0x6A6E+0x1BE+0x27] = 1
 	put_u16_at(0x23000+2, 0xF80)
-	put_u32_at((1+20)*0x1BE+0x47FF, 0x55AA55AA)
+	put_u32_at((1+20)*0x1BE+0x47FF, m.FIXTURE_BASE+0x24000)
+	put_u32_at(0x24000, 0x55AA55AA)
 	out2 := m.refresh_role_slots_auto(arena, 0, distance_table)
 	expect(out2.ok && out2.updated == 1, "case5 auto updated")
 	expect(get_u32_at(0x91E2+5*4+0x5BF) == 0x55AA55AA, "case5 auto value")

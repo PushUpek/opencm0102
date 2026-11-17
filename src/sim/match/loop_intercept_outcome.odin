@@ -87,7 +87,13 @@ loop_intercept_deflect :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball 
  input:=Action_Result_Input{x=a[p+0x102],y=a[p+0x103],spread=i8(spread+1),target=i8(a[p+0x27]),flag5=0,flag6=1,keeper=p}
  placed,valid_place:=action_result(a,input,s.model.angles[:],nil,&source,203)
  if !valid_place{return {subject=p}}
- if placed.keeper_branch!=0{return {ok=true,subject=p,boundary=placed.keeper_branch==1?0x0070A910:0x0070C040}}
+ if placed.keeper_branch!=0{
+  if placed.keeper_branch!=2||read_u32(a,0xFF324)<130{return {ok=true,subject=p,boundary=placed.keeper_branch==1?0x0070A910:0x0070C040}}
+  //006CD9EB passes literal1.0 and the actual placement actor.
+  keeper:=loop_goal_line_keeper(s,table,input.keeper,true,0x3F800000)
+  if !keeper.ok||keeper.boundary!=0{return keeper}
+  if a[0x8EB2]!=0{return {ok=true,subject=p,accepted=true}}
+ }
  if s.loop_checkpoint==0x006CDA13{return {ok=true,subject=p,boundary=0x006CDA13}}
  follow:=loop_follow_ball(s,table,p,input.target)
  if !follow.ok||follow.boundary!=0{return follow}

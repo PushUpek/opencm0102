@@ -1,5 +1,21 @@
 # STATUS — 2026-11-07
 
+## G2: własne HT i495 pełnych obiegów (2026-11-17)
+
+**G2 otwarta.** Nowy zapis17a:495 pełnych obiegów i381042 zgodnych RNG
+z częścią495,clock0→628;991 pełnych próbek zawodników/kolejki bez różnic
+kończy się na wejściu495. Własne HT:root380,status4,clock495,period990.
+Osobne okno408 ma313415 RNG i816 pełnych próbek; test kończy się poprawnie.
+Naprawiono identyfikator krycia (dereferencja staff), signed16 granicy
+konkursu bramkarza i brak follow po wybiciu; dodano obronę/odbicie,
+komunikaty faulu i doliczonego czasu oraz znacznik<N> renderera.
+Oracle progu/klasyfikatora bramkarza:393216 przypadków/0 różnic,
+3 precyzje,powtórka,CW/TOP i3 mutacje PASS. Stary16a nadal210/421.
+Nowa granica006E1AA0 poprzedza wybór formacji po pierwszej zmianie.
+Surowy bank45 szablonów jest dostępny dla tego samego17a.
+Własne FT i końcowa arena pozostają niepotwierdzone.
+[Dowody i dalsza praca](LOOP-G2-KEEPER-2026-11-17.md).
+
 ## G2: bank i ocena formacji (2026-11-17)
 
 **G2 otwarta.** Oceny8C1/8800:49152 przypadki oryginału/0 różnic;

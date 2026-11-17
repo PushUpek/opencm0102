@@ -227,37 +227,9 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
 // 007008AB..00700B88, reached first-response branch.
 loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,shot:^Loop_Shot_Contest,action:u8) -> Loop_Off_Ball {
 
- a:=s.fixture.arena[:];pc:=s.model.precision
- variance:=i32(i16(read_u16(a,keeper+0x168+int(style)*2)))
- ability:=i32(i16(variance+220))
- reflex:=i32(i16(read_u16(a,keeper+0x3B)))
- reflex_draw,ok:=r.bounded(&s.model.random,table,reflex,pc);if !ok{return {subject=p}}
- baseline,known_baseline:=r.bounded(&s.model.random,table,285,pc);if !known_baseline{return {subject=p}}
- rating:i32
- if reflex_draw>baseline {
-  bound:=n.sb_ftol(n.sb_mul(n.sb_int(ability),n.sb_f64(0x3FE6666666666666),pc))
-  roll,valid:=r.bounded(&s.model.random,table,bound,pc);if !valid{return {subject=p}}
-  // The RNG argument occupies the stack slot: 007008EF overwrites the
-  // local at +28, while +2C retains the original variance attribute.
-  rating,_=n.shot_keeper_rating_boost(i16(ability),roll,pc)
- }else{
-  roll,valid:=r.bounded(&s.model.random,table,ability,pc);if !valid{return {subject=p}}
-  rating=roll
- }
- distance,known:=g.pitch_distance(i8(a[keeper+0x102]),i8(a[keeper+0x103]),i8(a[0x8EA7]),i8(a[0x8EA8]))
- if !known{return {subject=p}}
- if f64(distance)>2.1 {
-  rating+=10-n.sb_ftol(n.sb_mul(n.sb_int(reflex),n.sb_f64(0xBFD6666666666666),pc))
- }
- trait,known_trait:=n.sb_f32(read_u32(a,keeper+0xD1));if !known_trait{return {subject=p}}
- bound:=n.sb_ftol(n.sb_add(n.sb_add(n.sb_add(trait,trait,pc),n.sb_int(i32(a[keeper+0xF])),pc),n.sb_int(10),pc))
- first,known_first:=r.bounded(&s.model.random,table,bound,pc);if !known_first{return {subject=p}}
- distance_value,valid_distance:=n.sb_f32(transmute(u32)distance);if !valid_distance{return {subject=p}}
- intensity:=n.sb_int(i32(i8(a[0x8EAA])))
- bound=n.sb_ftol(n.sb_mul(n.sb_mul(n.sb_sub(n.sb_int(2),distance_value,pc),intensity,pc),n.sb_int(10),pc))
- second,known_second:=r.bounded(&s.model.random,table,bound,pc);if !known_second{return {subject=p}}
- if first<=second{return {ok=true,subject=p,boundary=0x00700ADF}}
- result:=n.shot_keeper_rating_finish(i16(rating),i16(variance),pc)
+ a:=s.fixture.arena[:]
+ result,step:=loop_keeper_response_rating(s,table,p,keeper,style)
+ if !step.ok||step.boundary!=0{return step}
  // 0070242D/0070243A only derive the two keeper flags from this rating.
  // Keep the rating for the later keeper suffix and honor an explicit stop.
  if result>375&&s.loop_checkpoint==0x0070242D{return {ok=true,subject=p,boundary=0x0070242D}}
@@ -273,6 +245,47 @@ loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,styl
   return loop_shot_without_defender(s,table,p,shot^)
  }
  return loop_receive_selector(s,table,p,shot)
+}
+
+// Shared normal00700420 response. The failure/retry output flag remains
+// an explicit boundary; no native rating is supplied to either caller.
+loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool)->(i16,Loop_Off_Ball){
+ a:=s.fixture.arena[:];pc:=s.model.precision
+ variance:=i32(i16(read_u16(a,keeper+0x168+int(style)*2)))
+ ability:=i32(i16(variance+220))
+ reflex:=i32(i16(read_u16(a,keeper+0x3B)))
+ reflex_draw,ok:=r.bounded(&s.model.random,table,reflex,pc);if !ok{return 0,{subject=p}}
+ baseline,known_baseline:=r.bounded(&s.model.random,table,285,pc);if !known_baseline{return 0,{subject=p}}
+ rating:i32
+ if reflex_draw>baseline {
+  bound:=n.sb_ftol(n.sb_mul(n.sb_int(ability),n.sb_f64(0x3FE6666666666666),pc))
+  roll,valid:=r.bounded(&s.model.random,table,bound,pc);if !valid{return 0,{subject=p}}
+  // The RNG argument occupies the stack slot: 007008EF overwrites the
+  // local at +28, while +2C retains the original variance attribute.
+  rating,_=n.shot_keeper_rating_boost(i16(ability),roll,pc)
+ }else{
+  roll,valid:=r.bounded(&s.model.random,table,ability,pc);if !valid{return 0,{subject=p}}
+  rating=roll
+ }
+ //00700460 indexes the table by absolute deltas. A ball just beyond the
+ //goal line is a valid input; the general on-pitch coordinate gate is stricter.
+ dx:=abs(int(i8(a[keeper+0x102]))-int(i8(a[0x8EA7])))
+ dy:=abs(int(i8(a[keeper+0x103]))-int(i8(a[0x8EA8])))
+ if dx>8||dy>11{return 0,{subject=p}}
+ distances:=g.DISTANCE_BITS;distance:=transmute(f32)distances[dy*9+dx]
+ if f64(distance)>2.1 {
+  rating+=10-n.sb_ftol(n.sb_mul(n.sb_int(reflex),n.sb_f64(0xBFD6666666666666),pc))
+ }
+ trait,known_trait:=n.sb_f32(read_u32(a,keeper+0xD1));if !known_trait{return 0,{subject=p}}
+ bound:=n.sb_ftol(n.sb_add(n.sb_add(n.sb_add(trait,trait,pc),n.sb_int(i32(a[keeper+0xF])),pc),n.sb_int(10),pc))
+ first,known_first:=r.bounded(&s.model.random,table,bound,pc);if !known_first{return 0,{subject=p}}
+ distance_value,valid_distance:=n.sb_f32(transmute(u32)distance);if !valid_distance{return 0,{subject=p}}
+ intensity:=n.sb_int(i32(i8(a[0x8EAA])))
+ bound=n.sb_ftol(n.sb_mul(n.sb_mul(n.sb_sub(n.sb_int(2),distance_value,pc),intensity,pc),n.sb_int(10),pc))
+ second,known_second:=r.bounded(&s.model.random,table,bound,pc);if !known_second{return 0,{subject=p}}
+ if first<=second{return 0,{ok=true,subject=p,boundary=0x00700ADF}}
+ result:=n.shot_keeper_rating_finish(i16(rating),i16(variance),pc)
+ return result,{ok=true,subject=p}
 }
 
 // 0071396F..00713A8E, including the zero-109 choice of dribble/selection.

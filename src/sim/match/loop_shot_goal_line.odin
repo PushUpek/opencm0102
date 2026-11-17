@@ -232,7 +232,15 @@ loop_shot_intercept_result :: proc(s:^Match_State,table:[]i32,p:int,command,marg
  source:=Match_Random_Source{state=&s.model.random,table=table,precision=pc}
  input:=Action_Result_Input{x=a[p+0x102],y=a[p+0x103],spread=i8(spread),target=i8(a[p+0x27]),flag5=0,flag6=1,keeper=p}
  placed,good:=action_result(a,input,s.model.angles[:],nil,&source,203);if !good{return {subject=p}}
- if placed.keeper_branch!=0{return {ok=true,subject=p,boundary=placed.keeper_branch==1?u32(0x0070A910):u32(0x0070C040)}}
+ if placed.keeper_branch!=0{
+  if placed.keeper_branch!=2||read_u32(a,0xFF324)<130{return {ok=true,subject=p,boundary=placed.keeper_branch==1?u32(0x0070A910):u32(0x0070C040)}}
+  keeper:=loop_goal_line_keeper(s,table,input.keeper,true,0x3F800000)
+  if !keeper.ok||keeper.boundary!=0{return keeper}
+ }
+ //006CDA02/13 also follows placements which did not enter a keeper body.
+ if placed.boundary==ACTION_RESULT_FOLLOW&&a[0x8EB2]==0{
+  follow:=loop_follow_ball(s,table,p,input.target);if !follow.ok||follow.boundary!=0{return follow}
+ }
  a[p+0x12]+=1;put_u16(a,p+0x35,read_u16(a,p+0x35)+20)
  busy,known:=r.bounded(&s.model.random,table,2,pc);if !known{return {subject=p}}
  a[p+0x2B]+=u8(busy)+1;put_u16(a,p+0x198,u16(command))
@@ -243,7 +251,11 @@ loop_shot_intercept_result :: proc(s:^Match_State,table:[]i32,p:int,command,marg
 loop_shot_blocked :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest)->Loop_Off_Ball {
  a:=s.fixture.arena[:]
  if s.loop_checkpoint==0x00703A83{return {ok=true,subject=p,boundary=0x00703A83}}
- if a[0x8EB2]!=0{return {ok=true,subject=p,boundary=0x00704B02}}
+ if a[0x8EB2]!=0{
+  if read_u32(a,0xFF324)<131||s.loop_checkpoint==0x00704B02{return {ok=true,subject=p,boundary=0x00704B02}}
+  //00704B02 is the immediate shot epilogue; resume its dispatcher caller.
+  return loop_dispatch_finish(s,p)
+ }
  if read_u32(a,0xF582)==FIXTURE_BASE+u32(p){put_u32(a,0xF582,0)}
  action:=s.loop_dispatch_frame[0x88]
  if action==0x33||shot.score<=240&&read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x00703B25}}

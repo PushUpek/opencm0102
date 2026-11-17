@@ -77,7 +77,9 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_C
    if needs_contest {
     attr,attr_ok:=n.sb_f32(read_u32(a,q+0xAD));if !attr_ok{return {subject=p}}
     second,second_ok:=r.bounded(&s.model.random,table,n.sb_ftol(n.sb_add(attr,attr,pc)),pc);if !second_ok{return {subject=p}}
-    third,third_ok:=r.bounded(&s.model.random,table,bound,pc);if !third_ok{return {subject=p}}
+    //006C8C8E sign-extends DI before the contest draw. Crowded keeper
+    //bounds can exceed signed16 even though the fifth-power FTOL is i32.
+    third,third_ok:=r.bounded(&s.model.random,table,i32(i16(bound)),pc);if !third_ok{return {subject=p}}
     admission_value=second+i32(i8(a[q+0x10A]))
     if admission_value<=third{continue}
    }

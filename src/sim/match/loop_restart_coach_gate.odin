@@ -61,8 +61,17 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
   }
   if which==0{
    period:=read_u16(a,0x8ED4);minute:=s.loop_restart_minute
-   if period==495&&minute>39&&minute<46&&a[0x8D48]==0{return {ok=true,boundary=0x006D6F70}}
-   if period==990&&minute>84&&minute<91&&a[0x8D49]==0{return {ok=true,boundary=0x006D6F70}}
+   mark:=0
+   if period==495&&minute>39&&minute<46&&a[0x8D48]==0{mark=0x8D48}
+   if period==990&&minute>84&&minute<91&&a[0x8D49]==0{mark=0x8D49}
+   if mark!=0{
+    if read_u32(a,0xFF324)<132||s.loop_checkpoint==0x006D6F70{return {ok=true,boundary=0x006D6F70}}
+    //006C58B6/5913: signed added ticks divided by11, minimum2.
+    extra:=max(i32(2),i32(i8(a[0x8EB7]))/11)
+    notice:=loop_commentary_apply(s,table,0,{0x21C1,FIXTURE_BASE,u32(a[0x8EAE]),0,0,0,u32(i32(i8(extra))),1})
+    if !notice.ok||notice.boundary!=0{return notice}
+    a[mark]=1
+   }
   }
  }
  // Reached strategy loop: no changed AI side, no extra policy for the human side.

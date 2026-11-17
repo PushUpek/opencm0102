@@ -33,11 +33,21 @@ loop_team_link :: proc(s:^Match_State,player:int)->(link:[]u8,club:[]u8,index:i3
 
 //006EBD70 from raw current staff/info/club/link/date records.
 loop_team_source :: proc(s:^Match_State,player:int,link,club:[]u8)->(i8,bool){
- a:=s.fixture.arena[:];c:=s.loop_refresh_context;if c==nil||!c.ready||len(club)!=581{return 0,false}
+ a:=s.fixture.arena[:];c:=s.loop_refresh_context;if c==nil||!c.ready{return 0,false}
+ current_club:=club
+ if len(current_club)!=581&&read_u32(a,0xFF324)>=129{
+  //006EBD70 still reads the player's fixture club when004CF5F0 has
+  //no link. A missing link must not turn that independent club into NULL.
+  side:=int(a[player+0x27]);if side>1{return 0,false}
+  fixture,known:=loop_record(a,read_u32(a,0x4792),0x24);if !known{return 0,false}
+  club_ok:bool;current_club,club_ok=loop_record(a,read_u32(fixture,0x1C+side*4),581)
+  if !club_ok{return 0,false}
+ }
+ if len(current_club)!=581{return 0,false}
  staff,good:=loop_record(a,read_u32(a,player+0x69),110);info,valid:=loop_record(a,read_u32(a,player+0x6D),70)
  today,date_ok:=loop_record(a,read_u32(a,0xFF01C),8);if !good||!valid||!date_ok{return 0,false}
- x:=p.Refresh_Source_Input{player_0d=i16(read_u16(info,0xD)),player_2f=i8(info[0x2F]),club_80=i16(read_u16(club,0x80)),staff_22=staff[0x22],
-  modern_club=read_i32(club,0)>=c.bundle.limits.clubs-2*c.bundle.limits.extra_clubs,
+ x:=p.Refresh_Source_Input{player_0d=i16(read_u16(info,0xD)),player_2f=i8(info[0x2F]),club_80=i16(read_u16(current_club,0x80)),staff_22=staff[0x22],
+  modern_club=read_i32(current_club,0)>=c.bundle.limits.clubs-2*c.bundle.limits.extra_clubs,
   date_difference=d.difference({i16(read_u16(today,0)),read_u16(today,2)},{i16(read_u16(staff,0x3E)),read_u16(staff,0x40)}),has_link=len(link)==80}
  if x.has_link{x.link_44=i8(link[0x44]);x.packed_4f=link[0x4F];if !x.modern_club&&read_i32(staff,0)<c.bundle.limits.staff{x.link_adjustment=i8(link[0x4F]&15)-10}}
  return p.refresh_source(x,p.Precision(s.model.precision))

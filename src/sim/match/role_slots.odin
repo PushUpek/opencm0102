@@ -6,7 +6,8 @@ package match
 // linearly from match+0x47AF (so side 1 starts at 0x6A87). When the 005B57C0
 // byte has bits 0x10 and 0x04, 006D4330(match, side, index) returns a roster
 // index; the u32 at match + (index + (side==0 ? 20 : 0))*0x1BE + 0x47FF is
-// copied into this + slot*4 + 0x5BF and this + 0x187F is cleared.
+// passed to005B5910, which dereferences the staff pointer and stores its ID
+// into this + slot*4 + 0x5BF; this + 0x187F is cleared.
 //
 // 006D4330 is injected as a callback (it is a separate 1 006 B function).
 
@@ -35,8 +36,7 @@ refresh_role_slots :: proc(
 			if found < 0 {continue}
 			source_at := match_at+int(i32(found)+i32(side == 0 ? 20 : 0))*0x1BE+0x47FF
 			if source_at+4 > len(arena) {return {}}
-			put_u32(arena, this_at+int(slot)*4+0x5BF, read_u32(arena, source_at))
-			put_u32(arena, this_at+0x187F, 0)
+			if !copy_role_slot(arena,match_at,i8(side),slot,found){return {}}
 			out.updated += 1
 		}
 	}
@@ -51,7 +51,14 @@ copy_role_slot :: proc(arena: []u8, match_at: int, side: i8, slot: i8, found: i8
 	this_at := match_at+int(side)*0x18E3+0x91E2
 	dest := this_at+int(slot)*4+0x5BF
 	if dest+4 > len(arena) {return false}
-	put_u32(arena, dest, read_u32(arena, source_at))
+	//006BBFE1 loads player+69;005B591A then loads [staff], not the pointer.
+	pointer:=read_u32(arena,source_at)
+	id:=u32(0xFFFFFFFF)
+	if pointer!=0{
+		if pointer<FIXTURE_BASE||u64(pointer-FIXTURE_BASE)+4>u64(len(arena)){return false}
+		id=read_u32(arena,int(pointer-FIXTURE_BASE))
+	}
+	put_u32(arena, dest, id)
 	put_u32(arena, this_at+0x187F, 0)
 	return true
 }

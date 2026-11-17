@@ -323,7 +323,15 @@ loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];args:=s.loop_action_args
  if args[2]==52&&read_u32(a,0xFF324)>=110 {
   s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
-  s.loop_action_message={0x1F80,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  code:=u32(0x1F80)
+  if read_u32(a,0xFF324)>=129 {
+   //006FDED8: the actual stored path distance selects2130 below3.
+   //Otherwise006CB960 classifies the target before the2131/1F80 split.
+   distance,valid:=n.sb_f32(s.loop_accept_values[1]);if !valid{return {subject=p}}
+   if n.sb_compare(distance,n.sb_int(3))<0{code=0x2130
+   }else if !g.position_box_target(u8(a[p+0x27]==0),i8(args[5]),i8(args[6])){code=0x2131}
+  }
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
   return loop_commentary(s,table,p)
  }
  if args[2]==90 {

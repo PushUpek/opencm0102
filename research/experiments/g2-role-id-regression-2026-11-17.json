@@ -1,0 +1,60 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-17T12:31:52.028494+00:00",
+  "profile": "core",
+  "only": [
+    "match_role_slots"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "cf99444b30042e4d150b370fc985db036c7670cfa8d879bf861bd93733fca8d4",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "match_role_slots",
+      "checker": "tools/check_role_slots",
+      "corpus": null,
+      "args": [],
+      "expect": "cases=5\\b[^\\n]*mismatches=0\\b",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_role_slots",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_role_slots",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.961
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=5 mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.169,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/match_role_slots"
+      ],
+      "matched": true
+    }
+  ]
+}
