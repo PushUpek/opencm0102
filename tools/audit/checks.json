@@ -10182,6 +10182,35 @@
       "report": "research/experiments/late-team-publication-2026-11-18.json",
       "profile": "core",
       "validation": "Actual006D3610 and006D3DE0; PC24/53/64, CW/TOP, unchanged RNG, identical repeat, five mutations and four unsupported guards. Three manager slots and both club slots. Ordinary non-national stage only. Component proof; no additional completed match roots or FT."
+    },
+    {
+      "id": "loop_g2_publication_20261118a_injury136_prefix152",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-publication-20261118a-coach136-prefix152.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a-coach136-prefix152.rng.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a-coach136-prefix152.series.bin",
+        "build/g2-publication-20261118a.registry-input.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v136.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a.registry-input.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v136.json",
+        "build/g2-publication-20261118a-coach136-prefix152.rng.bin",
+        "build/g2-publication-20261118a-coach136-prefix152.series.bin"
+      ],
+      "expect": "ordered_rng=120034 mismatches=0.*live_root_returns_matched=152.*live-queue samples 304 304.*live-physical samples 304.*completed_ticks=152 full_arena=false",
+      "report": "research/experiments/g2-publication-20261118a-coach136-prefix152-window.json",
+      "profile": "core",
+      "validation": "New same-held complete native match739 roots with raw publication packets. This check accepts152 ordinary roots clock0..187,120034 ordered RNG and304 queues/physical samples only. Separate full40x446B check matches304 samples. Includes forced shot route and severe injury/AI substitution using captured raw graph. No own HT/FT or final arena acceptance; whole follow diverges later in root152."
     }
   ]
 }

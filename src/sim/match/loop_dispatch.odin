@@ -172,6 +172,8 @@ loop_dispatch_choice :: proc(s:^Match_State,table:[]i32,p:int,mode:u8)->Loop_Off
  if s.loop_checkpoint==0x0071345C{return {ok=true,subject=p,boundary=0x0071345C}}
  route:=loop_dispatch_action_route(s,table,p)
  if route.terminal{return route}
+ //00713741 forces shot choice3 after action3B, before the case switch.
+ if route.boundary==0x00713769&&read_u32(a,0xFF324)>=136&&s.loop_checkpoint!=0x00713769&&u8(s.loop_dispatch_rank)==3{return loop_dispatch_route(s,table,p,3)}
  if route.boundary==0x0071353C&&s.loop_checkpoint!=0x0071353C{return loop_dispatch_direct(s,table,p)}
  if !route.ok||route.boundary!=0{return route}
  if s.loop_checkpoint==0x007137B1{return {ok=true,subject=p,boundary=0x007137B1}}

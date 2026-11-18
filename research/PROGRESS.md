@@ -1,5 +1,20 @@
 # Postęp analizy CM 01/02
 
+## G2: nowe pełne nagranie i kontuzja AI (2026-11-18)
+
+**G2 pozostaje otwarta.** Starszy17a nadal ma787 zaakceptowanych kroków.
+Nowy pomiar1.FC Köln–Manchester United0:3:739 natywnych powrotów,
+1478 pełnych próbek,575609 RNG i80 losowań wywołującego. Ma surową
+publikację na wejściu/wyjściu; brak luk RNG,6 przywróconych breakpointów,
+EXE i zapisy bez zmian. Nie jest to własny FT portu.
+Capability136 przechodzi152 kroki nowego meczu,clock0→187,120034 RNG
+oraz304 pełne próbki40×446B i kolejki bez różnic. Dodano wymuszony strzał
+po akcji3B oraz poważną kontuzję z własną przebudową składu AI.
+Pierwsza późniejsza różnica dotyczy komunikatu w kroku152; publikacja
+końcowa nadal wymaga integracji. Nowych danych nie przenosimy do17a.
+Regresja:558 PASS /7 KNOWN-RED /0 FAIL;9 pakietów PASS.
+[Dowody i granice wyniku](LOOP-G2-PUBLICATION-MATCH-2026-11-18.md).
+
 ## G2: oceny menedżera i drużyny — komponent (2026-11-18)
 
 **G2 pozostaje otwarta; zatwierdzona pętla17a nadal ma787 pełnych kroków.**

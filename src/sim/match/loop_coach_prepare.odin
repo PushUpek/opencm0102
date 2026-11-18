@@ -38,10 +38,11 @@ loop_coach_prepare :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball {
  positions:=min(count,int(i8(a[team+0x17])));if positions<0||positions>20{return {}}
  c:=&s.loop_coach;c.positions=positions
  for j in 0..<positions {
-  p:=PLAYERS+(side*20+list[j])*STRIDE;slot:=i8(a[p+0x19]);if slot<0||slot>10{return {ok=true,boundary=0x006E114A}}
+  p:=PLAYERS+(side*20+list[j])*STRIDE;slot:=i8(a[p+0x19]);injured:=slot== -2&&read_u32(a,0xFF324)>=136;if injured{slot=i8(a[p+0x1A])};if slot<0||slot>10{return {ok=true,boundary=0x006E114A}}
   c.roles[j]=role_query(a,0,p);c.slots[j]=u8(slot)
+  if injured{roles,roles_ok:=loop_record(a,read_u32(a,0x8EBC+side*4),22);if !roles_ok{return {}};c.roles[j]=read_u16(roles,int(slot)*2)}
   other_table,valid:=loop_record(a,read_u32(a,0x8EC4+side*4),22);if !valid{return {}}
-  c.other_roles[j]=read_u16(other_table,int(slot)*2)
+  c.other_roles[j]=injured?u16(0):read_u16(other_table,int(slot)*2)
   base:=int(tactics-FIXTURE_BASE)
   c.options[j]=u64(read_u32(a,base+0x188B+int(slot)*8))|u64(read_u32(a,base+0x188F+int(slot)*8))<<32
   c.slot_options[j]=a[base+0x5B4+int(slot)]

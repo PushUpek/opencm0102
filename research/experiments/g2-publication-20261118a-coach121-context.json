@@ -1,0 +1,37 @@
+{
+  "label": "g2-publication-20261118a",
+  "capability": 121,
+  "metadata": "Same-entry raw reserve templates, no native slot assignment or helper result",
+  "added_indices": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "previous_cases": 22,
+  "cases": 31,
+  "deferred_fields": [
+    "x.current.first_mask",
+    "penalty.tactical_flag",
+    "working.player.slot and alternate_slot"
+  ],
+  "deferred_binding": "loop_refresh_player rejects inactive callers and replaces these fields from actual active slot/tactics before invoking refresh",
+  "inputs_sha256": {
+    "research/experiments/g2-publication-20261118a-coach120-context.json": "d1ddc603273a29a33aa214e59414a3e3b96ce4fc542c06ad6c68826e26bbd299",
+    "build/g2-publication-20261118a.input.json": "3a65dfa7128e21e9c7f8af35069889af99288fb61d755d8f9ce7331f12a63841",
+    "build/g2-publication-20261118a.refresh-input.json": "88c9501191d5345ef92122092db662c1af50a832debbd7ea34f75e75e973c4e2",
+    "build/g2-publication-20261118a.coach120.corpus.bin": "15bd5a0034ab6a577e2484914e9855549baa0d5c587d71a07df1710aa49a433e",
+    "build/g2-publication-20261118a.loop-refresh-v120.json": "02cbe9a198b8d732a793e345af89cdbd9ece972d9ff46a5b6e8711c29284a46d"
+  },
+  "outputs_sha256": {
+    "build/g2-publication-20261118a.coach121.corpus.bin": "ac4f00b0d6179a54505160f4dcf370df63e5befe614f7fb8edf629b31adb56aa",
+    "build/g2-publication-20261118a.loop-refresh-v121.json": "03934daeeb4912b86d66e3648134d0d9dac9796dcf218114eea06c51348a30e8"
+  },
+  "script_sha256": "c0398698d7b8958a4cac4822548194bc976b56977fb64a106c1728f600d01f96",
+  "adapter_sha256": "fa544979e47c1fbe0680a66f56112de798a40f46041fe2fe9ac67662925fcc27"
+}
