@@ -1,5 +1,17 @@
 # STATUS — 2026-11-07
 
+## G2: oceny menedżera i drużyny — komponent (2026-11-18)
+
+**G2 pozostaje otwarta; zatwierdzona pętla17a nadal ma787 pełnych kroków.**
+Model006D3610/006D3DE0:196608 par wywołań oryginału, zero różnic,
+PC24/53/64, identyczna powtórka,CW/TOP i5 wykrytych mutacji. Sprawdza
+trzy pola menedżera i oba pola klubu; RNG pozostaje niezmienione.
+Model zawodników jawnie odrzuca subnormalną historię: nowy raport przy
+niezmienionym starym raporcie136,196608 przypadków/0 różnic,9 mutacji.
+Komponenty wymagają adaptera i podłączenia do ostatniego kroku meczu.
+Regresja:557 PASS /7 KNOWN-RED /0 FAIL;9 pakietów PASS.
+[Zakres i pozostała praca](LOOP-G2-TEAM-PUBLICATION-2026-11-18.md).
+
 ## G2: własna publikacja ocen zawodników — komponent (2026-11-18)
 
 **G2 pozostaje otwarta:787 pełnych kroków17a, bez końcowego powrotu.**

@@ -44,6 +44,7 @@ late_player_publication :: proc(input:Late_Player_Publication_Input,table:[]i32)
   if index>=0&&!(index==0&&input.quality_head==0){return {},false}
  }
  if input.history_count&0x7FFFFFFFFFFFFFFF!=0&&input.history_sum&0x7FFFFFFFFFFFFFFF==0{return {},false}
+ for bits in ([2]u64{input.history_sum,input.history_count}){if bits&0x7FFFFFFFFFFFFFFF!=0&&bits>>52&2047==0{return {},false}}
  state:=r.State{input.random.crt,int(input.random.index),input.random.bias}
 
  mean:=n.sb_f64(0x401B333333333333);count:=n.sb_f64(input.history_count)

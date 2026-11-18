@@ -21,11 +21,13 @@ main :: proc(){
   pcs:=[3]n.Precision{.Bits_24,.Bits_53,.Bits_64}
   input:=rec.Late_Player_Publication_Input{precision=pcs[row[0]],random={row[24],int(row[25]),row[26]},score_bits=row[1],fixture_id=transmute(i32)row[5],fixture40=u8(row[4]),stage=u8(row[6]),force_floor=u8(row[23]),competition_strength=i16(row[3]),opposition_strength=i16(row[7]),staff_country=row[8],club_country=row[9],competition_country=row[10],relation9=i16(row[11]),relation11=i16(row[12]),relation13=i16(row[13]),potential=i16(row[14]),temperament=i8(row[15]),attribute17=i8(row[16]),activity=i16(row[17]),history_sum=u64(row[18])|u64(row[19])<<32,history_count=u64(row[20])|u64(row[21])<<32,man_of_match=row[27],club_id=0,club_limit_235c=10000,partition_2350=1,staff_id=0,staff_limit=1,database_row_present=true}
   if j==0{
-   unsupported:=[4]rec.Late_Player_Publication_Input{input,input,input,input}
+   unsupported:=[6]rec.Late_Player_Publication_Input{input,input,input,input,input,input}
    unsupported[0].stage=8
    unsupported[1].club_id=9998
    unsupported[2].fixture_id=72;unsupported[2].fixture40=0;unsupported[2].world_pointer=1
    unsupported[3].fixture_id=72;unsupported[3].fixture40=0;unsupported[3].competition_strength=20;unsupported[3].database_row[0]=1;unsupported[3].quality_head=1
+   unsupported[4].history_sum=7;unsupported[4].history_count=1
+   unsupported[5].history_sum=0x401C000000000000;unsupported[5].history_count=1
    before:=trace_count
    for trial in unsupported{_,accepted:=rec.late_player_publication(trial,table[:]);assert(!accepted&&trace_count==before)}
   }

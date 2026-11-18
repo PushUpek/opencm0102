@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check ordinary final-player publication against original x87 code."""
+import argparse
 import json
 import struct
 import subprocess
@@ -9,6 +10,9 @@ from run import ROOT, TARGET, CC, WINE, run, digest
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", default="research/experiments/late-player-publication-2026-11-18.json")
+    args = parser.parse_args()
     assert digest(ROOT/'game/cm0102.exe') == TARGET
     native = ROOT/'build/late_player_publication_original.exe'
     checker = ROOT/'build/check-late-player-publication'
@@ -43,7 +47,7 @@ def main():
     sources += [str(p.relative_to(ROOT)) for folder in ['records', 'numeric', 'random']
                 for p in sorted((ROOT/'src/sim'/folder).glob('*.odin'))]
     report = dict(date=datetime.now(timezone.utc).isoformat(), target_sha256=TARGET,
-                  cases=196608, precisions=[24, 53, 64], mismatches=0, repeat_identical=True,
+                  cases=196608, unsupported_guards=6, precisions=[24, 53, 64], mismatches=0, repeat_identical=True,
                   control_word_and_top_preserved=True, ordered_rng_bounds_compared=True,
                   compared_outputs=['three final ratings', 'player17', 'CRT', 'table index', 'bias',
                                     'RNG entry count including zero bounds', 'ordered bound FNV32'],
@@ -52,7 +56,7 @@ def main():
                   oracle_sha256=digest(native), checker_sha256=digest(checker),
                   sources_sha256={name:digest(ROOT/name) for name in sources},
                   scope='Actual006D26B0 plus007172D0; raw non-NULL player records, ordinary stages0..3, non-national classification. Varied fixture40/competition/opposition strength, -2 fixture, countries/relation/potential/ratings/mean/temperament/player17/activity/MOM and RNG states. Raw DB index0 and NULL quality-list head prove NULL lookup; world global NULL. Other stages, national clubs, nontrivial quality links and NULL player flags remain unsupported. Independent component only: no native rating or branch input to replay, no additional full-match root or FT proof.')
-    (ROOT/'research/experiments/late-player-publication-2026-11-18.json').write_text(json.dumps(report, indent=2)+'\n')
+    (ROOT/args.report).write_text(json.dumps(report, indent=2)+'\n')
     print(output+'; ordered RNG/repeat/CW/TOP/9 mutations PASS', flush=True)
 
 

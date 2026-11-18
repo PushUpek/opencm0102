@@ -10161,9 +10161,9 @@
         "build/random-table.bin"
       ],
       "expect": "cases=196608 late_player_publication=true mismatches=0",
-      "report": "research/experiments/late-player-publication-2026-11-18.json",
+      "report": "research/experiments/late-player-publication-normal-history-2026-11-18.json",
       "profile": "core",
-      "validation": "Actual006D26B0 and007172D0; PC24/53/64,CW/TOP,repeat,nine mutations. Three ratings,player17,full RNG state and ordered bound hash/count including zero calls. Ordinary non-national stages and raw early NULL quality lookup. Independent component; no extra completed match roots/FT implied."
+      "validation": "Actual006D26B0 and007172D0; PC24/53/64,CW/TOP,repeat,nine mutations. Three ratings,player17,full RNG state and ordered bound hash/count including zero calls. Ordinary non-national stages and raw early NULL quality lookup. Independent component; no extra completed match roots/FT implied. Rejects subnormal history aggregates explicitly; six unsupported guards."
     },
     {
       "id": "publication_capture_graph",
@@ -10173,6 +10173,15 @@
       "expect": "publication capture checks=7 mismatches=0",
       "profile": "core",
       "validation": "Bounded held publication list acquisition:empty/two nodes plus cycle,back link,aliased payload,size and reread drift rejection. Controlled reader only; no live-capture or FT claim."
+    },
+    {
+      "id": "late_team_publication",
+      "checker": "tools/check_late_team_publication",
+      "corpus": "build/late-team-publication-original.bin",
+      "expect": "cases=196608 late_team_publication=true mismatches=0",
+      "report": "research/experiments/late-team-publication-2026-11-18.json",
+      "profile": "core",
+      "validation": "Actual006D3610 and006D3DE0; PC24/53/64, CW/TOP, unchanged RNG, identical repeat, five mutations and four unsupported guards. Three manager slots and both club slots. Ordinary non-national stage only. Component proof; no additional completed match roots or FT."
     }
   ]
 }
