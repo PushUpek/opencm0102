@@ -60,7 +60,8 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   a[p+0x2B]+=u8(v[4]);s.loop_arrival_args[0]=0;s.loop_arrival_values[4]=0
   if i8(s.loop_arrival_values[5])==4{
    put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
-   return {ok=true,subject=p,boundary=0x006F962D}
+   if read_u32(a,0xFF324)<135||loop_receive_checkpoint(s,0x006F962D){return {ok=true,subject=p,boundary=0x006F962D}}
+   return loop_receive_phase_four_reward(s,table,p,q,false)
   }
   return loop_receive_contest_reward(s,table,p,q,200)
  }

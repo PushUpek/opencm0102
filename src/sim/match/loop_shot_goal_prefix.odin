@@ -59,9 +59,16 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   }
  }
  action:=s.loop_dispatch_frame[0x88]
- if action!=0x3A{
+ if action!=0x3A&&!shot.keeper_retry{
   notice,good:=r.bounded(&s.model.random,table,50,pc);if !good{return {subject=p}}
-  if notice==0{return {ok=true,subject=p,boundary=0x007071A1}}
+  if notice==0{
+   if read_u32(a,0xFF324)<135||s.loop_checkpoint==0x007071A1{return {ok=true,subject=p,boundary=0x007071A1}}
+   //First keeper output is zero on the supported response paths.
+   if read_u32(a,q+0x19E)!=0&&role_query(a,0,q)==1{
+    blamed:=loop_commentary_apply(s,table,p,{action==0x1A?u32(0x21D2):u32(0x20D6),FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1})
+    if !blamed.ok||blamed.boundary!=0{return blamed}
+   }
+  }
  }
  message:=loop_commentary_apply(s,table,p,{0x1FFF,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
  if !message.ok||message.boundary!=0{return message}
@@ -103,5 +110,6 @@ loop_shot_goal_notice :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   }
  }
  if boundary==0x00707582&&s.loop_checkpoint!=boundary{return loop_shot_goal_marking(s,table,p,shot,value)}
+ if boundary==0x00707CC7&&read_u32(a,0xFF324)>=135&&s.loop_checkpoint!=boundary{return loop_shot_goal_after_marking(s,table,p,shot,value)}
  return {ok=true,subject=p,boundary=boundary}
 }

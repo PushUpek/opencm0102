@@ -13,12 +13,17 @@ loop_restart7_taker :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  full_kind7:=kind==7&&mode>=110
  // 006CEC77 admits the keeper for both kind 6 and 7 on the central
  // own goal line; both use the ordinary 006CF556 distance score below.
+ wide_free:=kind==6&&mode>=135&&wide&&!own_goal_line
  defensive_free:=kind==6&&mode>=113&&own_goal_line&&!wide
- if side>1||x<0||x>8||((wide||own_goal_line)&&!full_kind7&&!defensive_free)||(kind!=7&&(kind!=6||mode<93)){return {ok=true,boundary=0x006CEB90}}
+ if side>1||x<0||x>8||((wide||own_goal_line)&&!full_kind7&&!defensive_free&&!wide_free)||(kind!=7&&(kind!=6||mode<93)){return {ok=true,boundary=0x006CEB90}}
  goal_distance,ok:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !ok{return {}}
  d,valid:=n.sb_f32(transmute(u32)goal_distance);if !valid{return {}}
  best:=-1
- if n.sb_compare(d,n.sb_f64(0x4010666666666666))<0 {
+ if wide_free{
+  taker,boundary,valid:=loop_kind7_select_taker(s,side)
+  if !valid||boundary!=0{return {ok=valid,boundary=boundary}}
+  if taker!=0{best=taker}
+ }else if n.sb_compare(d,n.sb_f64(0x4010666666666666))<0 {
   if (!full_kind7&&!(kind==6&&mode>=110))||s.loop_checkpoint==0x006CF277{return {ok=true,boundary=0x006CF277}}
   taker,boundary,valid:=loop_kind7_select_taker(s,side)
   if !valid||boundary!=0{return {ok=valid,boundary=boundary}}

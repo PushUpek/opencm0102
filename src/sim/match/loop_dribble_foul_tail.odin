@@ -68,7 +68,7 @@ loop_foul_scale_team :: proc(s:^Match_State,table:[]i32,p,q:int,factor_bits:u32)
 }
 
 // 006BB8D0 only: no offender trials from00716E10. Shared by goals and fouls.
-loop_team_scale_reserve :: proc(s:^Match_State,p:int,factor_bits:u32)->bool {
+loop_team_scale_reserve :: proc(s:^Match_State,p:int,factor_bits:u32,uniform:bool=false)->bool {
  a:=s.fixture.arena[:];pc:=s.model.precision;side:=a[p+0x27]
  if side>1{return false}
  factor, factor_ok := n.sb_f32(factor_bits)
@@ -89,7 +89,7 @@ loop_team_scale_reserve :: proc(s:^Match_State,p:int,factor_bits:u32)->bool {
   staff, staff_ok := loop_record(a,staff_token,0x5E)
   energy, energy_ok := n.sb_f32(read_u32(a,at+0x1A2))
   if !staff_ok || !energy_ok {return false}
-  scale := at==p?factor:i8(a[at+0x19])<0?inactive:active
+  scale := uniform||at==p?factor:i8(a[at+0x19])<0?inactive:active
   adjusted := n.sb_mul(energy,scale,pc)
   minimum := n.sb_int(2*(25-i32(i8(staff[0x5D]))))
   if n.sb_compare(adjusted,minimum)<=0 {adjusted=minimum}

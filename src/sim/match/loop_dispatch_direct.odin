@@ -36,6 +36,14 @@ loop_dispatch_direct :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball 
      if f[0x2BC]!=4&&a[0x1A7]==0{return loop_dispatch_shot_score(s,table,p,end)}
      return {ok=true,subject=p,boundary=0x0071373A}
     }
+    if read_u32(a,0xFF324)>=135&&s.loop_checkpoint!=0x00713690{
+     choice2,terminal,selection:=loop_dispatch_choice_7135db(s,table,p,winger_rejected=true)
+     if terminal{
+      if selection{return loop_selection_target(s,table,p,a[0x8EA9],0,0x00713722)}
+      return {ok=true,subject=p,boundary=0x0071370E}
+     }
+     return loop_dispatch_route(s,table,p,choice2)
+    }
     return {ok=true,subject=p,boundary=0x00713690}
    }
    if read_u32(a,0xFF324)>=110&&side==0&&a[0x8EA9]==1&&y>=6&&(x<2||x>6)&&f[0x2BC]!=4&&read_u32(f,0x58)==0 {
@@ -127,6 +135,7 @@ Loop_Shot_Contest :: struct {
  direction: u8,
  keeper: int,
  keeper_rating: i16,
+ keeper_retry: bool,
  caller_flag: u8,
  pending_event: u8,
  distance_class: i8,
@@ -205,6 +214,10 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
  x,y:=i8(a[p+0x102]),i8(a[p+0x103])
  kx,ky:=i8(a[keeper+0x102]),i8(a[keeper+0x103])
  keeper_side:=a[keeper+0x27]
+ //007004AF..007004C7 returns AX0 with both output flags clear.
+ if read_u32(a,0xFF324)>=135&&(i8(a[keeper+0x2B])>1||read_u32(a,keeper+0x19E)==0||role_query(a,0,keeper)!=1){
+  return loop_dispatch_keeper_after_rating(s,table,p,keeper,shot,action,0)
+ }
  if i8(a[keeper+0x2B])>1||role_query(a,0,keeper)!=1||action==0x33||action==0x1A||action==0x1B||
     (ky!=0&&ky!=11)||!g.position_box_target(keeper_side,kx,ky)||
     (keeper_side==0&&ky>y)||(keeper_side==1&&ky<y){return {ok=true,subject=p,boundary=0x00700420}}
@@ -227,12 +240,16 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
 // 007008AB..00700B88, reached first-response branch.
 loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,shot:^Loop_Shot_Contest,action:u8) -> Loop_Off_Ball {
 
- a:=s.fixture.arena[:]
- result,step:=loop_keeper_response_rating(s,table,p,keeper,style)
+ result,step:=loop_keeper_response_rating(s,table,p,keeper,style,&shot.keeper_retry)
  if !step.ok||step.boundary!=0{return step}
+ return loop_dispatch_keeper_after_rating(s,table,p,keeper,shot,action,result)
+}
+
+loop_dispatch_keeper_after_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,shot:^Loop_Shot_Contest,action:u8,result:i16)->Loop_Off_Ball{
+ a:=s.fixture.arena[:]
  // 0070242D/0070243A only derive the two keeper flags from this rating.
  // Keep the rating for the later keeper suffix and honor an explicit stop.
- if result>375&&s.loop_checkpoint==0x0070242D{return {ok=true,subject=p,boundary=0x0070242D}}
+ if result>375&&!shot.keeper_retry&&s.loop_checkpoint==0x0070242D{return {ok=true,subject=p,boundary=0x0070242D}}
  if action==0x33||action==0x35&&read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x00702498}}
  shot.keeper=keeper
  shot.keeper_rating=result
@@ -247,9 +264,9 @@ loop_dispatch_keeper_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,styl
  return loop_receive_selector(s,table,p,shot)
 }
 
-// Shared normal00700420 response. The failure/retry output flag remains
-// an explicit boundary; no native rating is supplied to either caller.
-loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool)->(i16,Loop_Off_Ball){
+// Shared00700420 response. Capability135 owns the retry and output flag;
+// callers without that flag retain the explicit boundary. No native rating input.
+loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,retry:^bool=nil)->(i16,Loop_Off_Ball){
  a:=s.fixture.arena[:];pc:=s.model.precision
  variance:=i32(i16(read_u16(a,keeper+0x168+int(style)*2)))
  ability:=i32(i16(variance+220))
@@ -283,7 +300,19 @@ loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,styl
  intensity:=n.sb_int(i32(i8(a[0x8EAA])))
  bound=n.sb_ftol(n.sb_mul(n.sb_mul(n.sb_sub(n.sb_int(2),distance_value,pc),intensity,pc),n.sb_int(10),pc))
  second,known_second:=r.bounded(&s.model.random,table,bound,pc);if !known_second{return 0,{subject=p}}
- if first<=second{return 0,{ok=true,subject=p,boundary=0x00700ADF}}
+ if first<=second{
+  if read_u32(a,0xFF324)<135||retry==nil||s.loop_checkpoint==0x00700ADF{return 0,{ok=true,subject=p,boundary=0x00700ADF}}
+  retry^=true
+  again,again_ok:=r.bounded(&s.model.random,table,reflex,pc);if !again_ok{return 0,{subject=p}}
+  baseline,base_ok:=r.bounded(&s.model.random,table,285,pc);if !base_ok{return 0,{subject=p}}
+  if again>baseline{
+   bound:=n.sb_ftol(n.sb_mul(n.sb_int(i32(i16(rating))),n.sb_f64(0x3FE6666666666666),pc))
+   roll,valid:=r.bounded(&s.model.random,table,bound,pc);if !valid{return 0,{subject=p}}
+   rating,_=n.shot_keeper_rating_boost(i16(rating),roll,pc)
+  }else{
+   roll,valid:=r.bounded(&s.model.random,table,i32(i16(rating)),pc);if !valid{return 0,{subject=p}};rating=roll
+  }
+ }
  result:=n.shot_keeper_rating_finish(i16(rating),i16(variance),pc)
  return result,{ok=true,subject=p}
 }
@@ -395,7 +424,7 @@ loop_dispatch_route :: proc(s:^Match_State,table:[]i32,p:int,choice:u8) -> Loop_
 // 007135DB/00713640: the choice (bl) before the 0071373A switch. The
 // terminal case is the unported 0071370E call into 006FA490.
 @(private)
-loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice:u8,terminal:bool,selection:bool) {
+loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int,winger_rejected:bool=false) -> (choice:u8,terminal:bool,selection:bool) {
  a:=s.fixture.arena[:];f:=s.loop_dispatch_frame[:];pc:=s.model.precision
  side:=a[p+0x27];x:=i8(a[p+0x102]);y:=i8(a[p+0x103])
  choice=3
@@ -411,7 +440,7 @@ loop_dispatch_choice_7135db :: proc(s:^Match_State,table:[]i32,p:int) -> (choice
   if own_half {keep=false} else if x>=2&&x<=6 {keep=true}
   //0071364E/0071365B jump directly to the fallback in the own half;
   // they do not enter the winger's RNG120 trial at0071367B.
-  if !keep&&!(own_half&&read_u32(a,0xFF324)>=117) {
+  if !keep&&!winger_rejected&&!(own_half&&read_u32(a,0xFF324)>=117) {
    bob:=i32(i8(a[p+0x109]))
    draw,ok:=r.bounded(&s.model.random,table,120,pc);if !ok{return 0,true,false}
    if bob>=draw{keep=true}

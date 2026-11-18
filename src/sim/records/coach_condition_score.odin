@@ -22,7 +22,7 @@ coach_condition_score :: proc(i:Coach_Condition_Score_Input)->(out:Coach_Conditi
  condition:=i32(i.initial_condition)
  if i.live_present{
   if i.slot== -2{return {score=i.score,value= -1000000,terminal=true},true}
-  energy,valid:=n.sb_f32(i.energy_bits);reserve,good:=n.sb_f32(i.reserve_bits);if !valid||!good{return {},false}
+  energy,valid:=n.sb_f32(i.energy_bits);reserve,good:=coach_condition_reserve(i.reserve_bits);if !valid||!good{return {},false}
   condition=i32(i16(n.sb_ftol(n.sb_add(n.sb_add(reserve,reserve,pc),energy,pc))))
   if i.period==495{condition=min(10000,condition+1500)}
  }
@@ -40,4 +40,18 @@ coach_condition_score :: proc(i:Coach_Condition_Score_Input)->(out:Coach_Conditi
  out.condition=condition
  if condition<9000{out.score+= -280+condition*3/100}else{out.score+=(condition-10000)/100}
  return out,true
+}
+
+// 006E50DC loads the actual binary32 reserve, including values which have
+// decayed below the generic shot-arithmetic decoder's bounded domain.
+// Keep the existing upper bound; non-finite and oversized inputs stay unknown.
+@(private)
+coach_condition_reserve :: proc(bits:u32)->(n.Shot_Binary,bool) {
+ magnitude:=bits&0x7FFFFFFF
+ if magnitude==0{return {},true}
+ if magnitude>0x47000000{return {},false}
+ exponent:=int(magnitude>>23)
+ mantissa:=u64(magnitude&0x7FFFFF)
+ if exponent==0{return {mantissa,-149,bits>>31!=0},true}
+ return {mantissa|0x800000,exponent-150,bits>>31!=0},true
 }

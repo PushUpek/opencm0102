@@ -1,5 +1,6 @@
 package match
 import r "../random"
+import n "../numeric"
 
 // Literal 006C54A0..006C56C1. No tactical helper result is supplied as input.
 // The optional late-match commentary and tactical work remain explicit boundaries.
@@ -27,7 +28,18 @@ loop_restart_prefix :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
  if s.loop_restart_minute>60{
   if read_u32(a,0xFF324)<111||s.loop_checkpoint==0x006C55DB{return {ok=true,boundary=0x006C55DB}}
   draw,ok:=r.bounded(&s.model.random,table,6,s.model.precision);if !ok{return {}}
-  if draw==0{return {ok=true,boundary=0x006C55ED}}
+  if draw==0{
+   if read_u32(a,0xFF324)<135||s.loop_checkpoint==0x006C55ED{return {ok=true,boundary=0x006C55ED}}
+   for j in 0..<40{
+    p:=PLAYERS+j*STRIDE;if i8(a[p+0x19])<0||a[p+0x10D]!=0{continue}
+    energy,known:=n.sb_f32(read_u32(a,p+0x4D));if !known{return {subject=p}}
+    if n.sb_compare(energy,n.sb_int(6750))<0{
+     notice:=loop_commentary_apply(s,table,p,{0x21CF,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+     if !notice.ok||notice.boundary!=0{return notice}
+     break
+    }
+   }
+  }
  }
  if a[0x8EB2]==5{return {ok=true,boundary=0x006C56F1}}
  s.loop_restart_team=FIXTURE_BASE+0x9032

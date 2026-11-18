@@ -117,7 +117,21 @@ loop_receive_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
    code=0x1F61
   case:
    if read_u32(a,0xFF324)<113{return {ok=true,subject=p,boundary=0x006F8DD1}}
-   if v[2]==1{return {ok=true,subject=p,boundary=0x006F8DEF}}
+   if v[2]==1{
+    if read_u32(a,0xFF324)<135||loop_receive_checkpoint(s,0x006F8DEF){return {ok=true,subject=p,boundary=0x006F8DEF}}
+    //0070D430: successful catch. The failure/placement arm remains explicit.
+    gap:=i16(u16(v[1]-s.loop_arrival_values[0]))
+    if gap<=1000{
+     info,known:=loop_record(a,read_u32(a,q+0x6D),0x22);if !known{return {subject=p}}
+     attribute,valid:=n.sb_f32(read_u32(a,q+0xA5));if !valid{return {subject=p}}
+     bound:=n.sb_ftol(n.sb_add(n.sb_int(i32(i8(info[0x21]))),attribute,pc))
+     first,ok:=r.bounded(&s.model.random,table,bound,pc);if !ok{return {subject=p}}
+     second,good:=r.bounded(&s.model.random,table,20,pc);if !good{return {subject=p}}
+     if first<second{return {ok=true,subject=p,boundary=0x0070D476}}
+    }
+    message:=loop_commentary_apply(s,table,p,{0x1FE2,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1});if !message.ok||message.boundary!=0{return message}
+    return loop_receive_finish(s,table,p)
+   }
    // The remaining entries of 006F9ED0, including out-of-range signed
    // commands, jump directly to the common suffix without a message.
    return loop_receive_finish(s,table,p)

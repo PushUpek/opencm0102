@@ -58,7 +58,7 @@ loop_shot_goal_line :: proc(s: ^Match_State, table: []i32, shooter: int, shot: L
 // The ordinary on-target shot with an intermediate keeper rating and a clear trajectory.
 loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_Shot_Contest, previous_control: i16, y, end: int) -> Loop_Off_Ball {
 	a := s.fixture.arena[:]
-	if s.loop_checkpoint == 0x00703A83 || s.loop_dispatch_frame[0x88] != 0x17 || shot.keeper == 0 || shot.keeper_rating <= 260 || (read_u32(a,0xFF324)>=111&&shot.keeper_rating>375) || shot.score <= 120 {
+	if s.loop_checkpoint == 0x00703A83 || s.loop_dispatch_frame[0x88] != 0x17 || shot.keeper == 0 || (shot.keeper_rating <= 260 || shot.keeper_retry) || (read_u32(a,0xFF324)>=111&&(shot.keeper_rating>375&&!shot.keeper_retry)) || shot.score <= 120 {
 		if read_u32(a,0xFF324)>=110&&s.loop_checkpoint!=0x00703A83{return loop_shot_outcome_prefix(s,table,shooter,shot,y,end,previous_control)}
 		return {ok=true, subject=shooter, boundary=0x00703A83}
 	}
@@ -117,6 +117,17 @@ loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_
 // 00717470 after a save. The actor port reports when it needs the story registry.
 loop_shot_save_actor :: proc(s: ^Match_State, table: []i32, shooter: int) -> Loop_Off_Ball {
 	a := s.fixture.arena[:]
+ if read_u32(a,0xFF324)>=135{
+  player:[446]u8;copy(player[:],a[shooter:shooter+STRIDE])
+  for code in ([2]i16{0x21A1,0x21A2}){
+   present,step:=loop_shot_actor_value(s,table,shooter,player,code);if !step.ok||step.boundary!=0{return step}
+   if present{
+    notice:=loop_commentary_apply(s,table,shooter,{u32(code),FIXTURE_BASE,u32(a[shooter+0x2E]),u32(a[shooter+0x27]),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}
+   }
+  }
+  return {ok=true,subject=shooter}
+ }
+
 	input := g.Commentary_Actor_Input{
 		clock=i16(read_u16(a, 0x8ED0)),
 		assist_self=read_u32(a, 0xF5AA)==FIXTURE_BASE+u32(shooter),

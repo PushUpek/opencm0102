@@ -94,7 +94,7 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
 loop_kind7_select_taker :: proc(s:^Match_State,side:u8)->(best:int,boundary:u32,ok:bool) {
  a:=s.fixture.arena[:];x,y:=i8(a[0x8EA7]),i8(a[0x8EA8]);kind:=a[0x8EB2]
  if side>1||x<0||x>8||(kind!=7&&kind!=6)||((side==0&&y<=1)||(side==1&&y>=10)){return 0,0,true}
- if x<2||x>6{return 0,0x006CF4D7,true}
+ if (x<2||x>6)&&read_u32(a,0xFF324)<135{return 0,0x006CF4D7,true}
  distance,valid:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !valid{return 0,0,false}
  d,ok2:=n.sb_f32(transmute(u32)distance);if !ok2{return 0,0,false}
  close:=n.sb_compare(d,n.sb_f64(0x4010666666666666))<0
@@ -132,6 +132,11 @@ loop_kind7_select_taker :: proc(s:^Match_State,side:u8)->(best:int,boundary:u32,
      value=i16(n.sb_ftol(n.sb_mul(factor,n.sb_int(i32(value)),pc)))
     }
    }
+  }else if (x<2||x>6)&&n.sb_compare(d,n.sb_f64(0x4018666666666666))<0{
+   //006CF53E: wide free kick within6.1 cells uses twice crossing,
+   //less half the marking/distance attribute, before signed16 selection.
+   crossing,known:=n.sb_f32(read_u32(a,z+0xA1));marking,valid:=n.sb_f32(read_u32(a,z+0xAD));if !known||!valid{return 0,0,false}
+   value=i16(n.sb_ftol(n.sb_sub(n.sb_add(crossing,crossing,pc),n.sb_mul(marking,n.sb_f64(0x3FE0000000000000),pc),pc)))
   }else{
    distance2,valid2:=g.pitch_distance(i8(a[z+0x102]),i8(a[z+0x103]),x,y);if !valid2{return 0,0,false}
    raw,raw_ok:=n.sb_f32(transmute(u32)distance2);ability,ability_ok:=n.sb_f32(read_u32(a,z+0xA1));if !raw_ok||!ability_ok{return 0,0,false}

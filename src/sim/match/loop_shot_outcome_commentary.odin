@@ -50,7 +50,7 @@ loop_shot_outcome_commentary :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_
 // 00704B27..00704C5D, clear trajectory with no keeper-error notice.
 loop_shot_miss_scatter :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest)->Loop_Off_Ball {
  a:=s.fixture.arena[:];side:=a[p+0x27];end:=side==0?i8(11):i8(0)
- if shot.keeper_rating>375{return {ok=true,subject=p,boundary=0x00704B27}}
+ if (shot.keeper_rating>375&&!shot.keeper_retry){return {ok=true,subject=p,boundary=0x00704B27}}
  distance,valid:=g.pitch_distance(i8(a[p+0x102]),i8(a[p+0x103]),4,end);if !valid{return {subject=p}}
  raw,known:=n.sb_f32(transmute(u32)distance);if !known{return {subject=p}}
  class:=i32(i8(n.sb_ftol(n.sb_add(n.sb_mul(raw,n.sb_int(9),s.model.precision),n.sb_f64(0x4004000000000000),s.model.precision))))/5*5

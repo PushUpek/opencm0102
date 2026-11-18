@@ -46,7 +46,13 @@ loop_unclaimed_single :: proc(s:^Match_State,table:[]i32,p:int,command,score:i16
  a:=s.fixture.arena[:]
  risk:=loop_pair_risk(s,table,p,{},command);if !risk.ok||risk.boundary!=0{return risk}
  event:=loop_event(s,table,p,command);if !event.ok{return {subject=p}}
- if event.event{return {ok=true,subject=p,boundary=0x006CA7A0}}
+ if event.event{
+  if read_u32(a,0xFF324)<135||s.loop_checkpoint==0x006CA7A0{return {ok=true,subject=p,boundary=0x006CA7A0}}
+  draw,ok:=r.bounded(&s.model.random,table,10,s.model.precision);if !ok{return {subject=p}}
+  if draw==0{
+   if read_u32(a,0x4761)==0{_=commentary_slot_write(a,u16(command),FIXTURE_BASE+u32(p),0,0,1,u8(x),u8(y),event.values[0],event.values[1])}
+  }else{return loop_unclaimed_single_foul(s,table,p,event.values,command,x,y)}
+ }
  return loop_unclaimed_collect(s,table,p,command,score,x,y)
 }
 
@@ -69,4 +75,25 @@ loop_unclaimed_collect :: proc(s:^Match_State,table:[]i32,p:int,command,score:i1
  put_u16(a,p+0x19C,u16(clamp(i32(score)-225,-200,200)))
  if opponent!=0{a[opponent+0x2B]+=busy}
  return loop_off_ball(s,table,p)
+}
+
+//006CAD5D..006CB169: supported flag1 / low-severity single event.
+loop_unclaimed_single_foul :: proc(s:^Match_State,table:[]i32,p:int,values:[2]u8,command:i16,x,y:i8)->Loop_Off_Ball{
+ a:=s.fixture.arena[:];side:=a[p+0x27];pc:=s.model.precision
+ applied:=loop_single_foul_low(s,table,p,i8(values[1]));if !applied.ok||applied.boundary!=0{return applied}
+ notice:=loop_commentary_apply(s,table,p,{0x1FE8,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}
+ //Flag1 has no disciplinary secondary code; severity<=2 cannot beat rng7+2.
+ _,ok:=r.bounded(&s.model.random,table,7,pc);if !ok{return {subject=p}}
+ if g.position_box_target(side,i8(a[p+0x102]),i8(a[p+0x103])){return {ok=true,subject=p,boundary=0x006CAE3F}}
+ a[0x8EB2]=6;a[0x8EA7],a[0x8EA8]=u8(x),u8(y);a[0x8EAE]=u8(side==0);put_u32(a,0xF582,0)
+ notice=loop_commentary_apply(s,table,p,{0x1F79,FIXTURE_BASE,255,u32(side==0),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}
+ //006CB037 selects the immediate NULL epilogue006CB452 for these commands.
+ if g.action_post_special(i8(command)){return {ok=true,subject=p}}
+ roll,valid:=r.bounded(&s.model.random,table,9,pc);if !valid{return {subject=p}}
+ if roll==0{
+  notice=loop_commentary_apply(s,table,p,{0x20DF,FIXTURE_BASE,255,u32(side),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}
+  more,known:=r.bounded(&s.model.random,table,3,pc);if !known{return {subject=p}}
+  if more==0{notice=loop_commentary_apply(s,table,p,{0x20E0,FIXTURE_BASE,255,u32(side),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}}
+ }
+ return loop_foul_scale_team(s,table,p,p,0x3FC00000)
 }

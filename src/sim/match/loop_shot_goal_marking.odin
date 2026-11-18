@@ -16,7 +16,10 @@ loop_shot_goal_marking :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_C
   marked,found,ok:=find_role_player(a,q,0,identities);if !ok{return {subject=p}}
   if found&&marked==p{count+=1;if first==0{first=q}}
  }
- if s.loop_dispatch_frame[0x88]==53||count==0{return {ok=true,subject=p,boundary=0x00707840}}
+ if s.loop_dispatch_frame[0x88]==53||count==0{
+  if read_u32(a,0xFF324)<135||s.loop_checkpoint==0x00707840{return {ok=true,subject=p,boundary=0x00707840}}
+  return loop_shot_goal_unmarked(s,table,p,shot,value)
+ }
  // Local78 is the defender selected at00702478. Argument5 is the
  // caller's old frame+78 low byte, not a sixth boolean argument.
  defender:=s.loop_receive_selected[0]
@@ -35,6 +38,12 @@ loop_shot_goal_marking :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_C
   message:=loop_commentary_apply(s,table,p,{0x21C2,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),u32(a[first+0x2E]),u32(a[first+0x27]),0,1})
   if !message.ok||message.boundary!=0{return message}
  }
+ return loop_shot_goal_after_marking(s,table,p,shot,value)
+}
+
+//00707CC7: shared value/queued-source suffix after the goal notice arms.
+loop_shot_goal_after_marking :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,value:u8)->Loop_Off_Ball {
+ a:=s.fixture.arena[:]
  // 0070765A really compares the signed byte+1B with7250, hence cannot
  // emit21C3. The reached keeper-error local is zero.
  if value==14||value==15 {

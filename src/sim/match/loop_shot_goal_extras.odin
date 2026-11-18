@@ -53,7 +53,24 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  score:=g.score_context({side=a[p+0x27],mode=1,home=a[0xF5BD],away=a[0xF5F3],previous_home=meta[0x4B],previous_away=meta[0x4C],fixture_type=i16(read_u16(meta,0x30)),flags=read_u16(meta,0x38),period=i16(read_u16(a,0x8ED4))})
  // Before minute60, ordinary non-aggregate scores cannot reach the
  // late winning/equalising goal notices at007084C0..00708770.
- if i16(read_u16(a,0x8ED0))/11>=60||a[0x1A8]!=0||score.values[2]!=0{return {ok=true,subject=p,boundary=0x007084B4}}
+ minute:=i16(read_u16(a,0x8ED0))/11
+ if a[0x1A8]!=0||score.values[2]!=0{return {ok=true,subject=p,boundary=0x007084B4}}
+ if minute>=60{
+  if read_u32(a,0xFF324)<135{return {ok=true,subject=p,boundary=0x007084B4}}
+  //0070847E increments the local scorer score before the late notices.
+  own,other:=i32(i8(score.values[0]+1)),i32(i8(score.values[1]))
+  difference:=own-other;code,factor:=u32(0),u32(0)
+  if difference==2&&((minute>=70&&read_u16(a,0x8ED4)==990)||minute>=106){code=0x1FD0;factor=0x3FC66666
+  }else if difference==1&&((minute>=80&&read_u16(a,0x8ED4)==990)||minute>=110){code=0x1FD1;factor=0x3FB9999A
+  }else if difference<=0{return {ok=true,subject=p,boundary=0x00708569}}
+  if code!=0{
+   notice:=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,255,u32(a[p+0x27]),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}
+   //006BB950 applies one binary32 factor to every recorded player of
+   //the opposing side, with the same00716450 floor/cap as006BB8D0.
+   opposite:=int(a[p+0x27]==0)
+   if !loop_team_scale_reserve(s,PLAYERS+opposite*20*STRIDE,factor,uniform=true){return {subject=p}}
+  }
+ }
  if a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00708844}}
  if s.loop_checkpoint==0x007089D3{return {ok=true,subject=p,boundary=0x007089D3}}
  // 006BB8D0 scales only the scorer's side;006CF710 adds signed16

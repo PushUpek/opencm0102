@@ -11,7 +11,7 @@ loop_restart_tactical_domestic :: proc(s:^Match_State,team:int)->Loop_Off_Ball {
  if c[2]!=0||c[3]!=0||c[4]!=0{return {ok=true,boundary=0x006DF7E4}}
  count_delta:=s.loop_restart_count_delta
  minute:=i32(i16(read_u16(a,0x8ED0)))/11
- if minute<0||minute>60{return {ok=true,boundary=0x006DF7E4}}
+ if minute<0||minute>(read_u32(a,0xFF324)>=135?95:60){return {ok=true,boundary=0x006DF7E4}}
  
  // Carry the stored local_10 reloaded after both 006CBBB0 calls.
  value:=n.sb_f64(s.loop_restart_factor);one:=n.sb_int(1)

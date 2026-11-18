@@ -9,7 +9,7 @@ loop_shot_keeper_outcome :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot
  if !valid{return {subject=p}}
  ratio,known:=n.action_direction_load(raw);if !known{return {subject=p}}
  if n.sb_compare(ratio,n.sb_int(71))>0{return loop_shot_goal_prefix(s,table,p,shot,value)}
- flags:=n.shot_keeper_flags(shot.keeper_rating,false)
+ flags:=n.shot_keeper_flags(shot.keeper_rating,shot.keeper_retry)
  if (flags[0]||flags[1])&&q!=0&&read_u32(a,q+0x19E)!=0&&role_query(a,0,q)==1 {
   bonus,bound:=u16(350),50+20*i32(i8(a[q+0x17]))
   if flags[1]{bonus=600;bound=20*(i32(i8(a[q+0x17]))+1)}

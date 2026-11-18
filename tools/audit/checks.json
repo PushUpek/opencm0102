@@ -10111,6 +10111,44 @@
       "expect": "live-root-status 380 4.*ordered_rng=402004 mismatches=0.*live_root_returns_matched=521.*live-queue samples 1042 1042.*live-physical samples 1042.*completed_ticks=521 full_arena=false",
       "report": "research/experiments/g2-formation-20261117a-coach134-prefix521-window.json",
       "validation": "Own HT and521 complete roots through first full-team formation change. Raw same-entry45 templates/statistics/source rows; own choice, assignment and interleaved refresh.402004 inside RNG and1042 complete queue/physical samples; separate full-player proof. No FT or terminal arena claim."
+    },
+    {
+      "id": "coach_condition_tiny_reserve",
+      "checker": "tools/check_coach_condition_score",
+      "corpus": "build/coach-condition-tiny-original.bin",
+      "args": [],
+      "expect": "cases=196608 coach_condition_score=true mismatches=0",
+      "report": "research/experiments/coach-condition-tiny-2026-11-18.json",
+      "profile": "core",
+      "validation": "Actual006E50AD..006E5232 plus0062C3D0, signed normal/subnormal/zero binary32 reserve including live2BA00000. PC24/53/64, repeat, CW/TOP and four output mutations. Scoped decoder; no native score supplied to replay."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_late135_ht_prefix787",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach135-prefix787.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach135-prefix787.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach135-prefix787.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v135.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach135-prefix787.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach135-prefix787.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v135.json"
+      ],
+      "expect": "live-root-status 380 4.*ordered_rng=610760 mismatches=0.*live_root_returns_matched=787.*live-queue samples 1574 1574.*live-physical samples 1574.*completed_ticks=787 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach135-prefix787-window.json",
+      "validation": "Own kickoff through HT and787 complete roots, clock0..1013, both goals and all four substitutions;610760 ordered RNG and1574 complete queue/physical samples. Full40x446B comparison separately. Stops before final root787; no own FT return, publication or terminal arena claim."
     }
   ]
 }

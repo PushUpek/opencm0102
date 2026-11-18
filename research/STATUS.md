@@ -1,5 +1,20 @@
 # STATUS — 2026-11-07
 
+## G2: 787 pełnych kroków, obie bramki i cztery zmiany (2026-11-18)
+
+**G2 pozostaje otwarta.** Zapis17a przechodzi787 pełnych kroków, clock0→1013,
+610760 losowań wewnątrz pętli i68 losowań wyświetlania komentarza.
+1575 pełnych próbek40×446B i kolejki bez różnic kończy się na wejściu787.
+Kompletne okno787:1574 próbki, exit0. Port sam odtwarza HT380/status4,
+obie bramki (0:2) oraz zmiany495/540/601/751.
+Wersja135 używa wyłącznie wejścia134 z tego samego zatrzymanego meczu.
+Dodano ponowną reakcję bramkarza, późne oceny trenera, kolejne warianty
+odbioru, faulu, wznowienia i komentarzy po bramce. Osobny oracle ma196608
+przypadków małych rezerw binary32, trzy precyzje i zero różnic.
+Pozostaje ostatni krok787: publikacja po FT i zgodność końcowej areny.
+Jawna granica zatwierdzonego portu:006BD930; nie zaliczamy natywnego FT
+jako własnego wyniku. [Dowody i następny krok](LOOP-G2-LATE-MATCH-2026-11-18.md).
+
 ## G2: zmiana formacji i521 pełnych obiegów (2026-11-18)
 
 **G2 otwarta.** Ten sam zapis17a ma teraz521 pełnych obiegów,clock0→664.

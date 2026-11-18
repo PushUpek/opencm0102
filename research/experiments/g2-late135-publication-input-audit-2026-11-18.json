@@ -1,0 +1,82 @@
+{
+  "source": "build/g2-formation-20261117a.input.json",
+  "source_sha256": "6188ac069dd9d6d424eae5ae2523efde9e669bce39149d9d7deafbc893ac223d",
+  "input_audit": [
+    {
+      "address": "00B74350",
+      "hits": [
+        {
+          "label": "coach-history-manager-root",
+          "record_address": 12010320,
+          "bytes": "28f0ea01",
+          "value": 32174120
+        }
+      ]
+    },
+    {
+      "address": "00B67DC8",
+      "hits": []
+    },
+    {
+      "address": "00AE2364",
+      "hits": [
+        {
+          "label": "recovery-count",
+          "record_address": 11412324,
+          "bytes": "153e0000",
+          "value": 15893
+        },
+        {
+          "label": "restart-staff-limit",
+          "record_address": 11412324,
+          "bytes": "153e0000",
+          "value": 15893
+        },
+        {
+          "label": "restart-name-staff-count",
+          "record_address": 11412324,
+          "bytes": "153e0000",
+          "value": 15893
+        },
+        {
+          "label": "choice-limits-0",
+          "record_address": 11412304,
+          "bytes": "153e0000",
+          "value": 15893
+        }
+      ]
+    }
+  ],
+  "history_manager": {
+    "address": 32174120,
+    "size": 52,
+    "hex": "50c6ee0218401103100e00000d0e00000000000000b1d1400000000000dea4400000000080f8da4000000000001aaf4020008d03",
+    "totals": [
+      {
+        "offset": "0x10",
+        "bits": "40D1B10000000000"
+      },
+      {
+        "offset": "0x18",
+        "bits": "40A4DE0000000000"
+      },
+      {
+        "offset": "0x20",
+        "bits": "40DAF88000000000"
+      },
+      {
+        "offset": "0x28",
+        "bits": "40AF1A0000000000"
+      }
+    ]
+  },
+  "functions": [
+    "00896290",
+    "006D1CC0",
+    "006D26B0",
+    "007172D0",
+    "006D3610",
+    "006D3DE0"
+  ],
+  "scope": "Read-only same-held-entry presence audit, not native helper answers. B74350 and its52-byte manager are already captured/normalized by CCR1. AE2364 captured. B67DC8 is not captured; any port must prove its branches irrelevant or acquire a new complete entry, never silently assume zero or backfill this session. 006D1CC0 also publishes team/manager outputs via006D3610 and006D3DE0 after player publication. FT remains unverified."
+}
