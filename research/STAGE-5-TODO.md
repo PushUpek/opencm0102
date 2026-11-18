@@ -1,5 +1,20 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
+## G2: zmiana formacji i521 pełnych obiegów (2026-11-18)
+
+**G2 otwarta.** Ten sam zapis17a ma teraz521 pełnych obiegów,clock0→664.
+402565 zgodnych RNG z częścią521;1043 pełne próbki wszystkich40 zawodników
+i kolejki bez różnic kończą się na wejściu521. Osobne kompletne okno521:
+402004 RNG,1042 próbki, własne HT380/status4/clock495/period990.
+Port sam wybiera spośród45 surowych formacji tego samego wejścia,
+przydziela zawodników i odświeża ich w kolejności oryginału. Poprawiono
+NULL live-player dla macierzy8C1, komunikat zmiany stylu2138/213A oraz
+podłączenie istniejącego komentarza po odbiorze głową.
+Nowa granica00700ADF: ponowna reakcja bramkarza w kroku521.
+Własne FT i zgodność końcowej areny pozostają niepotwierdzone.
+[Dowody i zakres](LOOP-G2-FORMATION-CHOICE-2026-11-18.md).
+
+
 ## G2: własne HT i495 pełnych obiegów (2026-11-17)
 
 **G2 otwarta.** Nowy zapis17a:495 pełnych obiegów i381042 zgodnych RNG

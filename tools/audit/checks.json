@@ -10083,6 +10083,34 @@
       "expect": "live-root-status 380 4.*ordered_rng=381001 mismatches=0.*live_root_returns_matched=495.*live-queue samples 990 990.*live-physical samples 990.*completed_ticks=495 full_arena=false",
       "report": "research/experiments/g2-formation-20261117a-coach133-prefix495-window.json",
       "validation": "Own kickoff through HT380/AL4 and114 complete second-half roots:495 complete roots,381001 ordered inside RNG,990 queue/physical samples. Actual carrier2173 notice and deflected-shot follow. Stops before first substitution root495 in the uncropped gate; no FT or terminal arena claim."
+    },
+    {
+      "id": "loop_g2_formation_20261117a_bank134_ht_prefix521",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-formation-20261117a-coach134-prefix521.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach134-prefix521.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach134-prefix521.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v134.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-formation-20261117a-coach134-prefix521.rng.bin",
+        "build/g2-formation-20261117a.dispatch.bin",
+        "build/g2-formation-20261117a.series-choice.json",
+        "build/g2-formation-20261117a-coach134-prefix521.series.bin",
+        "build/g2-formation-20261117a.registry-input.bin",
+        "build/g2-formation-20261117a.display-input.bin",
+        "build/g2-formation-20261117a.loop-refresh-v134.json"
+      ],
+      "expect": "live-root-status 380 4.*ordered_rng=402004 mismatches=0.*live_root_returns_matched=521.*live-queue samples 1042 1042.*live-physical samples 1042.*completed_ticks=521 full_arena=false",
+      "report": "research/experiments/g2-formation-20261117a-coach134-prefix521-window.json",
+      "validation": "Own HT and521 complete roots through first full-team formation change. Raw same-entry45 templates/statistics/source rows; own choice, assignment and interleaved refresh.402004 inside RNG and1042 complete queue/physical samples; separate full-player proof. No FT or terminal arena claim."
     }
   ]
 }

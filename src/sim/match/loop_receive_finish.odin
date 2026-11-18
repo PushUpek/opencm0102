@@ -68,7 +68,10 @@ loop_receive_finish :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if a[q+7]!=0 {ratio,ok:=n.sb_div(n.sb_int(i32(a[q+8])),n.sb_int(i32(a[q+7])),pc);if !ok{return {subject=p}};stored,valid:=n.action_risk_store(ratio);if !valid{return {subject=p}};ratio_bits=stored}
  s.loop_arrival_args[1]=ratio_bits&255
  draw,draw_ok:=r.bounded(&s.model.random,table,20,pc);if !draw_ok{return {subject=p}}
- if i8(minute)>i8(u8(draw)+55){return {ok=true,subject=p,boundary=0x006F936B}}
+ if i8(minute)>i8(u8(draw)+55){
+  if read_u32(a,0xFF324)<134||loop_receive_checkpoint(s,0x006F936B){return {ok=true,subject=p,boundary=0x006F936B}}
+  notice:=loop_receive_clean_sheet(s,table,p,q,ratio_bits,true);if !notice.ok||notice.boundary!=0{return notice}
+ }
  a[p+0x2B]+=u8(v[4]);s.loop_arrival_args[0]=0;s.loop_arrival_values[4]=0
  put_u16(a,q+0x35,read_u16(a,q+0x35)+200)
  if i8(s.loop_arrival_values[5])!=4{return {ok=true,subject=p,boundary=0x006F94E6}}

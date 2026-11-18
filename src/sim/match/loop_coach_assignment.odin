@@ -26,7 +26,7 @@ loop_coach_rating_observer :: proc(ctx:rawptr,candidate,column:int)->bool{
 // 006E2000 on actually computed006E2F20 scores. The current warm-record
 // closure guarantees rating values are stable; the observer repeats effects
 // in the original call order instead of copying an original score matrix.
-loop_coach_assignment :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
+loop_coach_compute_assignment :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
  c:=&s.loop_coach
  plan:=g.Coach_Assignment_Input{count=c.count,positions=c.positions}
  for candidate in 0..<c.count{for column in 0..<c.positions{
@@ -39,6 +39,11 @@ loop_coach_assignment :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
  ctx:=Coach_Assignment_Context{state=s};plan.rating_context=&ctx;plan.rating_observer=loop_coach_rating_observer
  selected,ok:=g.coach_assignment(plan);if !ok||selected.returned!=1{return {}}
  for column in 0..<c.positions{index:=selected.selected[column];if index<0||index>=c.count{return {}};c.selected[column]=c.candidates[index]}
+ return {ok=true}
+}
+
+loop_coach_assignment :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball{
+ step:=loop_coach_compute_assignment(s,table);if !step.ok||step.boundary!=0{return step}
  if s.loop_checkpoint==0x006E141A{return {ok=true,boundary=0x006E141A}}
  return loop_coach_apply_selected(s,table)
 }

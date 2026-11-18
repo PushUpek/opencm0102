@@ -110,8 +110,8 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
     if !attacking.ok||attacking.boundary!=0{return attacking}
     continue
    }
-   // 006C5D28: an AI side with no manager record takes the neutral option
-   // group without consulting the previous style.
+   // 006C5D28: without a manager, use neutral option groups.
+   // 006C5D71 still announces a transition from the previous style.
    neutral := a[0x1AB+which]==2 && read_u32(a,0x9051+which*0xD0)==0 &&
               read_u32(a,0xFF324)>=110 && s.loop_checkpoint==0
    if !neutral && (read_u32(a,0xFF324)<110 || s.loop_checkpoint!=0 || a[0x1AB+which]!=2 ||
@@ -120,6 +120,16 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
     return {ok=true,boundary=0x006C5ABF}
    }
    loop_restart_neutral_flags(a,which)
+   if read_u32(a,0xFF324)>=134&&read_u16(a,0x8ED0)>1{
+    previous:=s.loop_restart_previous[which];code:=u32(0)
+    if previous==3||previous==4||previous==5{code=0x2138
+    }else if previous==1&&s.loop_restart_flags[which]{code=0x213A}
+    if code!=0{
+     notice:=loop_commentary_apply(s,table,0,{code,FIXTURE_BASE,255,u32(which),255,255,0,1})
+     if !notice.ok||notice.boundary!=0{return notice}
+     if code==0x213A{put_u16(a,0x1D2+which*2,read_u16(a,0x8ED0))}
+    }
+   }
   }
  }
  if s.loop_checkpoint==0x006C626A{return {ok=true,boundary=0x006C626A}}

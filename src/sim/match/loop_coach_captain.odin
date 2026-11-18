@@ -37,5 +37,6 @@ loop_coach_captain :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball{
   if !captured||row<0||int(row)>=len(ctx.rows){return {ok=true,boundary=0x00897760}}
   _,ok:=l.set_source_slot(ctx.bundle.clubs[side],a[team+0x19]!=0,selected,ctx.bundle.limits,ctx.rows);if !ok{return {ok=true,boundary=0x00897760}}
  }
+ if read_u32(a,0xFF324)>=134{return loop_coach_choose_formation(s,table,side)}
  return {ok=true,boundary=0x006E1AA0}
 }

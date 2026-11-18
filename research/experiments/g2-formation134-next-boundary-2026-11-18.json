@@ -1,0 +1,16 @@
+{
+  "boundary": "00700ADF",
+  "root": 521,
+  "ordered_rng_matched": 402565,
+  "original_only": true,
+  "findings": [
+    "00700ADF sets the second output flag before new reflex/285/ability draws.",
+    "0070241B..0070243A tests that flag and skips both rating-derived keeper flags when set.",
+    "The current port intentionally stops before these effects. Numeric output alone is insufficient to implement the continuation."
+  ],
+  "artifacts_sha256": {
+    "build/g2-formation134-next-keeper-retry-20261118.asm": "a51d9680a897ac49e622b3724c085e57f1926392f5a5a2de965ea2e98b72b30d",
+    "build/g2-formation134-next-keeper-caller-20261118.asm": "b0cebd916211b7948f38eea28a5f311630e63c71da290677203f0e5a5c2f6e97"
+  },
+  "scope": "Static original assembly for the next implementation. No new accepted replay coverage or G2 closure."
+}

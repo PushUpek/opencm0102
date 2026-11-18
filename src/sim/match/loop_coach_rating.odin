@@ -34,6 +34,8 @@ loop_coach_rating_input :: proc(s:^Match_State,candidate,column:int)->(i:g.Coach
  player:=-1
  for j in 0..<40{p:=PLAYERS+j*STRIDE;if read_u32(a,p+0x69)==staff_token{if player>=0{return i,false};player=j;i.live_present=true;copy(i.live[:],a[p:p+STRIDE])}}
  if player<0{return i,false}
+ //006E0230 passes NULL for the live-player argument of its rating matrix.
+ if c.policy==0x8C1{i.live_present=false}
  current,date_ok:=loop_record(a,read_u32(a,0xFF01C),8);scratch,scratch_ok:=loop_record(a,read_u32(a,0xFF020),8)
  if !date_ok||!scratch_ok{return i,false}
  //0062C590/0062ED70 return before touching a row for generated staff.
