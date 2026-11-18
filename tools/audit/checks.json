@@ -10149,6 +10149,30 @@
       "expect": "live-root-status 380 4.*ordered_rng=610760 mismatches=0.*live_root_returns_matched=787.*live-queue samples 1574 1574.*live-physical samples 1574.*completed_ticks=787 full_arena=false",
       "report": "research/experiments/g2-formation-20261117a-coach135-prefix787-window.json",
       "validation": "Own kickoff through HT and787 complete roots, clock0..1013, both goals and all four substitutions;610760 ordered RNG and1574 complete queue/physical samples. Full40x446B comparison separately. Stops before final root787; no own FT return, publication or terminal arena claim."
+    },
+    {
+      "id": "late_player_publication",
+      "checker": "tools/check_late_player_publication",
+      "corpus": "build/late-player-publication-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=196608 late_player_publication=true mismatches=0",
+      "report": "research/experiments/late-player-publication-2026-11-18.json",
+      "profile": "core",
+      "validation": "Actual006D26B0 and007172D0; PC24/53/64,CW/TOP,repeat,nine mutations. Three ratings,player17,full RNG state and ordered bound hash/count including zero calls. Ordinary non-national stages and raw early NULL quality lookup. Independent component; no extra completed match roots/FT implied."
+    },
+    {
+      "id": "publication_capture_graph",
+      "checker": "tools/runtime_probe/check_publication_capture.py",
+      "binary": true,
+      "args": [],
+      "expect": "publication capture checks=7 mismatches=0",
+      "profile": "core",
+      "validation": "Bounded held publication list acquisition:empty/two nodes plus cycle,back link,aliased payload,size and reread drift rejection. Controlled reader only; no live-capture or FT claim."
     }
   ]
 }

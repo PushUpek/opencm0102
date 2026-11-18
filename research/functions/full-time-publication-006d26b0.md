@@ -1,5 +1,10 @@
 # Publikacja ocen 006D26B0 (T16 / M8)
 
+Aktualizacja2026-11-18: [zweryfikowany model komponentu i zakres](../LOOP-G2-PLAYER-PUBLICATION-2026-11-18.md).
+Poniżej zachowano historyczne notatki robocze. Przycięcie[-20,20] dotyczy
+granicy RNG zmiany zawodnika; publikowane oceny47/49/4B mają zakres1..10000.
+Stary model full_time_rating i WIP oracle nie były zatwierdzonym portem.
+
 Data: 2026-11-08. Źródło: dekompilacja Ghidry (`build/g4-decomp/g4-006d26b0.c`,
 253 linie) i disassembly `objdump` (1 125 linii, `0x6D26B0..0x6D35F2`).
 

@@ -1,5 +1,19 @@
 # TODO zamknięcia etapu 5 — pojedynczy mecz
 
+## G2: własna publikacja ocen zawodników — komponent (2026-11-18)
+
+**G2 pozostaje otwarta:787 pełnych kroków17a, bez końcowego powrotu.**
+Nowy model006D26B0 i007172D0:196608 przypadków oryginału/0 różnic,
+PC24/53/64, powtórka,CW/TOP i9 wykrytych mutacji. Sprawdzane są trzy
+oceny,player17,pełny stan RNG oraz liczba i uporządkowany hash granic
+losowań, włącznie z zerowymi. Jest to osobny komponent, jeszcze bez
+podłączenia do pętli meczu; nie dodaje zakończonego kroku G2.
+Zapis17a nie zawiera B67DC8 i listy z match+478E. Nowe pełne nagrania
+przechwytują oba surowe wejścia i listę na zatrzymanym wejściu/wyjściu,
+z ponownym odczytem. Nie uzupełniamy17a późniejszą sesją.
+Regresja:556 PASS /7 KNOWN-RED /0 FAIL;9 pakietów PASS.
+[Zakres i dalsza praca](LOOP-G2-PLAYER-PUBLICATION-2026-11-18.md).
+
 ## G2: 787 pełnych kroków, obie bramki i cztery zmiany (2026-11-18)
 
 **G2 pozostaje otwarta.** Zapis17a przechodzi787 pełnych kroków, clock0→1013,

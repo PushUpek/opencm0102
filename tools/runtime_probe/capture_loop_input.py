@@ -188,4 +188,7 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
     if getattr(args, 'formation_context', False):
         from capture_coach_formation_context import write_coach_formation_context
         result['formation_context']=write_coach_formation_context(reader,entry,prefix,'input')
+    if getattr(args, 'publication_context', False):
+        from capture_publication_context import write_publication_context
+        result['publication_context']=write_publication_context(reader,entry,prefix,'input',raw)
     return result

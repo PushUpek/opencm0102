@@ -34,6 +34,7 @@ def main():
     parser.add_argument('--coach-history',action='store_true',help='Capture raw coach history count, manager, player indices and six history kinds at the held root')
     parser.add_argument('--story-registry',action='store_true',help='Capture the complete raw23-byte story registry at held roots in a separate packet')
     parser.add_argument('--formation-context',action='store_true',help='Capture raw formation template banks and mutable statistics at both held roots')
+    parser.add_argument('--publication-context',action='store_true',help='Capture raw final-publication switch and list at both held roots; included by --full-match')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
     parser.add_argument('--late-calendar',action='store_true',help='Also read the held competition calendar blocks for eligibility')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
@@ -51,6 +52,7 @@ def main():
     if args.refresh_context:
         assert args.until == "offball", "--refresh-context requires --until offball"
     if args.full_match:
+        args.publication_context = True
         if args.series_units is not None or args.series_start_clock is not None or args.through_half_time or args.half_time_entry:
             parser.error('--full-match supplies its own root limit, clock and half-time behavior')
         args.series_units = 1200
@@ -96,6 +98,8 @@ def main():
         sources += ['tools/runtime_probe/capture_story_registry_context.py']
     if args.formation_context:
         sources += ['tools/runtime_probe/capture_coach_formation_context.py']
+    if args.publication_context:
+        sources += ['tools/runtime_probe/capture_publication_context.py']
     if args.late_calendar:
         sources += ['tools/runtime_probe/capture_decision_full_input.py']
     if args.refresh_context:
@@ -142,6 +146,7 @@ def main():
     if args.coach_history:identity['coach_history']=True
     if args.story_registry:identity['story_registry']=True
     if args.formation_context:identity['formation_context']=True
+    if args.publication_context:identity['publication_context']=True
     if args.coach_league:identity['coach_league']=True
     if args.shot_names:identity['shot_names']=True
     prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
@@ -207,6 +212,10 @@ def main():
     if args.formation_context:
         from capture_coach_formation_context import write_coach_formation_context
         output['formation_context']=write_coach_formation_context(reader,exit_row,prefix,'output')
+    if args.publication_context:
+        from capture_publication_context import write_publication_context
+        raw_after=b''.join(bytes.fromhex(r['hex']) for r in after if r['label'].startswith('match-'))
+        output['publication_context']=write_publication_context(reader,exit_row,prefix,'output',raw_after)
     prefix.with_suffix('.output.json').write_text(json.dumps(output,separators=(',',':'))+'\n')
     Path(str(trace)+'.exit.ack').touch()
     assert process.wait(timeout=30) == 0
