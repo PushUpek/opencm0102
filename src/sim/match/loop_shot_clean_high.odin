@@ -61,10 +61,12 @@ loop_explanation_reject :: proc(s:^Match_State,table:[]i32,p:int,code:i32) -> (r
  return false,false
 }
 
-loop_shot_clean_high :: proc(s:^Match_State,table:[]i32,p,keeper:int)->Loop_Off_Ball {
+loop_shot_clean_high :: proc(s:^Match_State,table:[]i32,p,keeper:int,low_flag:bool=true)->Loop_Off_Ball {
  a:=s.fixture.arena[:]
  // 007094BC: the 00210F notice carries the keeper's slot and side (ebx).
- message:=loop_commentary_apply(s,table,p,{0x210F,FIXTURE_BASE,u32(a[keeper+0x2E]),u32(a[keeper+0x27]),255,255,0,1})
+ code:=u32(0x210F)
+ if read_u32(a,0xFF324)>=137&&!low_flag{code=0x1FE4}
+ message:=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,u32(a[keeper+0x2E]),u32(a[keeper+0x27]),255,255,0,1})
  if !message.ok||message.boundary!=0 {return message}
  // 0070950F: 0021A1 then 0021A2; both reject for this state.
  for code in ([2]i32{0x21A1,0x21A2}) {
@@ -74,7 +76,10 @@ loop_shot_clean_high :: proc(s:^Match_State,table:[]i32,p,keeper:int)->Loop_Off_
   if !reject {return {ok=true,subject=p,boundary=0x0070950F}}
  }
  // 0070971A: the first actor's stat grows by 200 for this action.
- put_u16(a,p+0x35,read_u16(a,p+0x35)+200)
+ if read_u32(a,0xFF324)>=137{
+  //007095D0..5EA: non-penalty keeper reward =1000-880=120.
+  put_u16(a,keeper+0x35,read_u16(a,keeper+0x35)+120)
+ }else{put_u16(a,p+0x35,read_u16(a,p+0x35)+200)}
  // 00709617..0070963E: the save is recorded and the 001F75 notice emitted.
  side:=a[p+0x27]
  if side>1 {return {subject=p}}

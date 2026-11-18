@@ -10211,6 +10211,64 @@
       "report": "research/experiments/g2-publication-20261118a-coach136-prefix152-window.json",
       "profile": "core",
       "validation": "New same-held complete native match739 roots with raw publication packets. This check accepts152 ordinary roots clock0..187,120034 ordered RNG and304 queues/physical samples only. Separate full40x446B check matches304 samples. Includes forced shot route and severe injury/AI substitution using captured raw graph. No own HT/FT or final arena acceptance; whole follow diverges later in root152."
+    },
+    {
+      "id": "loop_g2_publication_20261118a_follow137_ht_prefix570",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-publication-20261118a-coach137-prefix570.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a-coach137-prefix570.rng.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a-coach137-prefix570.series.bin",
+        "build/g2-publication-20261118a.registry-input.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v137.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a.registry-input.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v137.json",
+        "build/g2-publication-20261118a-coach137-prefix570.rng.bin",
+        "build/g2-publication-20261118a-coach137-prefix570.series.bin"
+      ],
+      "expect": "ordered_rng=446585 mismatches=0.*live_root_returns_matched=570.*live-queue samples 1140 1140.*live-physical samples 1140.*completed_ticks=570 full_arena=false",
+      "report": "research/experiments/g2-publication-20261118a-coach137-prefix570-window.json",
+      "profile": "core",
+      "validation": "Same136 held graph with only137 opt-in. 570 roots clock0..783 including independently reproduced HT root366/status4/clock495/period990,446585 ordered RNG,1140 queues/physical samples. Separate full40x446B comparison required. Commentary coordinates and actor context, wide free-kick ranking, style4 restart, keeper save/catch, end-line clearance and pending-actor state. No own FT or final arena; next root570 has two energy differences despite matching RNG."
+    },
+    {
+      "id": "loop_g2_publication_20261118a_publication138_full_match",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g2-publication-20261118a.coach138.full.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a.rng.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a.series.bin",
+        "build/g2-publication-20261118a.registry-full.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v138.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g2-publication-20261118a.rng.bin",
+        "build/g2-publication-20261118a.dispatch.bin",
+        "build/g2-publication-20261118a.series-choice.json",
+        "build/g2-publication-20261118a.series.bin",
+        "build/g2-publication-20261118a.registry-full.bin",
+        "build/g2-publication-20261118a.display-input.bin",
+        "build/g2-publication-20261118a.loop-refresh-v138.json"
+      ],
+      "expect": "ordered_rng=575609 mismatches=0.*live_root_returns_matched=739.*live-queue samples 1478 1478.*live-physical samples 1478.*completed_ticks=739 full_arena=true.*mismatches=0",
+      "report": "research/experiments/g2-publication140-full-match-result-2026-11-18.json",
+      "profile": "core",
+      "validation": "G2 scoped to captured K\u00f6ln-Manchester United Friendly0:3. Same held initial graph with opt-in138:739 complete roots, own HT366/status4 and FT738/status2, clock0..1027/period0,575609 ordered RNG,1478 queues/physics. All1MiB terminal arena bytes and complete native event registry compared, no masked offsets; separate40x446B comparison1478 samples. PUB2 captured empty publication list/nonzero switch, raw human session and classification fields; notification trait gates false for captured31 staff. Component ratings use validated196608-case models. New replay input contains no native helper answers; final bytes consumed only by checker. Archive32 preserves prior137/570 before this extension."
     }
   ]
 }

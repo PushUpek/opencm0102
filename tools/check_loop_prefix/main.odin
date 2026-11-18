@@ -475,6 +475,7 @@ main :: proc() {
             expected_conditions=0
             if got.energy_calls!=0||got.unit_advanced{fail(k,"pre-clock boundary advanced the unit")}
         }
+        if series_full&&got.return_code==2&&got.boundary==0{expected_conditions=0;if got.energy_calls!=0||got.condition_calls!=0{fail(k,"FT entered ordinary condition pass")}}
 		if got.condition_calls != expected_conditions {fail(k, "condition count")}
 	}
 	if len(os.args) >= 4 {

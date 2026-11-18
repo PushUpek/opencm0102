@@ -97,7 +97,8 @@ loop_kind7_select_taker :: proc(s:^Match_State,side:u8)->(best:int,boundary:u32,
  if (x<2||x>6)&&read_u32(a,0xFF324)<135{return 0,0x006CF4D7,true}
  distance,valid:=g.pitch_distance(x,y,4,side==0?i8(11):i8(0));if !valid{return 0,0,false}
  d,ok2:=n.sb_f32(transmute(u32)distance);if !ok2{return 0,0,false}
- close:=n.sb_compare(d,n.sb_f64(0x4010666666666666))<0
+ //006CF1FA..006CF20C: wide positions bypass the close central ranking.
+ close:=(read_u32(a,0xFF324)<137||(x>=2&&x<=6))&&n.sb_compare(d,n.sb_f64(0x4010666666666666))<0
  taker:[2]i32={-1,-1}
  if close {
   meta,meta_ok:=loop_record(a,read_u32(a,0x4792),0x42);if !meta_ok{return 0,0,false}

@@ -1,5 +1,31 @@
 # STATUS — 2026-11-07
 
+## G2 domknięta dla pełnego zapisanego meczu (2026-11-18)
+
+**Capability138:739/739 kroków własnego Köln–Manchester United0:3**, od
+Kick Off przez HT366/status4 do FT738/status2,clock0→1027/period0.
+575609 uporządkowanych RNG pętli i80 wywołującego,1478 pełnych próbek
+40×446B i kolejki,końcowa arena1MiB oraz rejestr zdarzeń —0 różnic.
+Powtórka identyczna,4 mutacje wykryte;560 PASS/7 KNOWN-RED/0 FAIL,
+9 pakietów PASS. G2 odebrana dla tego zwykłego meczu z przechwyconym
+kontekstem; G4/cały etap5 i inne warianty pozostają osobnym zakresem.
+Starszych17a/787,136/152 i137/570 nie przepisujemy ani nie łączymy.
+[Dowody, kryteria i granice odbioru](LOOP-G2-FULL-MATCH-2026-11-18.md).
+
+## G2: nowy mecz —570 kroków z własną przerwą (2026-11-18)
+
+**G2 pozostaje otwarta.** Capability137 przechodzi570 pełnych kroków
+nowego Köln–Manchester United, clock0→783:446585 zgodnych losowań,
+1140 zgodnych próbek kolejki i pełnych40×446B zawodników. Własny HT
+w kroku366:status4/clock495/period990. Graf wejściowy identyczny z136;
+nie podajemy decyzji ani wyników natywu. Stare136/152 i17a/787 zachowane.
+Dalej, na RETURN570, pierwsza różnica dotyczy energii zawodnika18;
+roboczo także27. Nie zaliczamy tego kroku ani własnego FT/publikacji.
+Regresja:559 PASS/7 KNOWN-RED/0 FAIL;9 pakietów PASS. Osobny roboczy
+prototyp ma739 kroków i zgodny końcowy mecz64KiB, lecz wciąż7 różniących
+się bajtów syntetycznej diagnostyki; nie zaliczamy go do G2.
+[Kontynuacje, dowody i następny krok](LOOP-G2-MATCH-FOLLOW-2026-11-18.md).
+
 ## G2: nowe pełne nagranie i kontuzja AI (2026-11-18)
 
 **G2 pozostaje otwarta.** Starszy17a nadal ma787 zaakceptowanych kroków.

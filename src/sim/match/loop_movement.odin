@@ -90,6 +90,8 @@ loop_movement_complete :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
    valid:bool;factor,valid=loop_stored(n.sb_mul(factor,multiplier,pc));if !valid{return {subject=p}}
   }
   distance_index:=abs(int(y)-int(old_y))*9+abs(int(x)-int(old_x))
+  //006F3D14..3D43 reads the position after nested reactions.
+  if read_u32(a,0xFF324)>=138{distance_index=abs(int(i8(a[p+0x103]))-int(old_y))*9+abs(int(i8(a[p+0x102]))-int(old_x))}
   if distance_index>=len(g.DISTANCE_BITS){return {subject=p}}
   distances:=g.DISTANCE_BITS
   distance,valid:=n.sb_f32(distances[distance_index]);if !valid{return {subject=p}}

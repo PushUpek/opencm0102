@@ -86,6 +86,11 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
    }
   }
   if s.loop_restart_changed[which] {
+   if read_u32(a,0xFF324)>=137&&s.loop_checkpoint==0&&a[0x1AB+which]==4 {
+    contained:=loop_restart_contain_style(s,table,which)
+    if !contained.ok||contained.boundary!=0{return contained}
+    continue
+   }
    if read_u32(a,0xFF324)>=116&&s.loop_checkpoint==0&&a[0x1AB+which]==3 {
     defensive:=loop_restart_defensive_style(s,table,which)
     if !defensive.ok||defensive.boundary!=0{return defensive}

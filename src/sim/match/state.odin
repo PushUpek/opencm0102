@@ -57,6 +57,8 @@ Match_State :: struct {
 	fixture_sha256: [64]u8,
 
 	// The real 006B98C0 prefix is independent of the legacy decision-case slice.
+	// Diagnostic direct-link lookup trace; no corresponding native memory.
+	loop_link_trace: [3]u32,
 	loop_started: bool,
 	loop_failed: bool,
 	loop_boundary: u32,

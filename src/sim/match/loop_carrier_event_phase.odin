@@ -42,8 +42,17 @@ loop_carrier_event_phase :: proc(s:^Match_State,table:[]i32,p,q:int)->Loop_Off_B
    if !message.ok||message.boundary!=0{return message}
   }
  }else{
-  if s.loop_carrier_direction_values[2]!=0||x<2||x>6{return {ok=true,subject=p,boundary=0x006F1B4E}}
-  if side==1&&py<4||side==0&&py>7{return {ok=true,subject=p,boundary=0x006F1C3D}}
+  if read_u32(a,0xFF324)<137{
+   if s.loop_carrier_direction_values[2]!=0||x<2||x>6{return {ok=true,subject=p,boundary=0x006F1B4E}}
+   if side==1&&py<4||side==0&&py>7{return {ok=true,subject=p,boundary=0x006F1C3D}}
+  }else{
+   if s.loop_carrier_direction_values[2]!=0{return {ok=true,subject=p,boundary=0x006F1B4E}}
+   if best>=0&&(side==1&&py<4||side==0&&py>7){
+    follow:=x<2||x>6?u32(0x21DF):u32(0x21E0)
+    message=loop_commentary_apply(s,table,p,{follow,FIXTURE_BASE,u32(a[best+0x2E]),u32(side),255,255,0,1})
+    if !message.ok||message.boundary!=0{return message}
+   }
+  }
  }
  if !g.action_post_special(i8(s.loop_carrier_selected[2])){
   if read_u32(a,0xFF324)<111||s.loop_checkpoint==0x006F1C77{return {ok=true,subject=p,boundary=0x006F1C77}}

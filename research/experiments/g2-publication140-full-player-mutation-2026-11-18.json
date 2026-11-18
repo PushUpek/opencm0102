@@ -1,0 +1,14 @@
+{
+  "exit": 3,
+  "expected_exit": 3,
+  "sample": 1,
+  "player": 0,
+  "field": "035",
+  "baseline_samples": 1478,
+  "baseline_packet_restored": true,
+  "packet_sha256": "2a523faee0e2d2234c672b8f72569255e47571a4f33153a4c1d3df3e42158646",
+  "stdout": "live_event_registry_loaded=222\nlive-queue samples 1 1\nlive-physical samples 1\n",
+  "stderr": "full-player difference sample=1 player=0 field=035 port=214 native=215\nRNG shared prefix 854 port count 854 original count 575609\nlive_root_returns_matched=0\nloop-prefix case=0 live root return\n",
+  "source_sha256": "6b47c1025129f2018cd2890e2f7321bd7b5a8bc99cc564eee6cba91421a5fc95",
+  "scope": "Only derived comparison packet temporarily changed at return0/player0/35. Raw native trace and replay inputs untouched; comparison packet restored in finally. New full-player checker detects exact changed byte before later roots."
+}

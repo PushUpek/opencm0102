@@ -170,7 +170,7 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 				return out
 			}
 			if pr.kind == .FullTime && p.period == 990 && pr.effects.marker == 0 &&
-				read_u32(a, 0xFF350) == 0x31524550 && checkpoint != 0x006BD930 {
+				(read_u32(a, 0xFF350) == 0x31524550 || read_u32(a,0xFF324)>=138&&loop_full_time_non_league(s,period_meta_ptr(a))) && checkpoint != 0x006BD930 {
 				out.return_code = 2
 				full := loop_full_time(s, table, pr)
 				return loop_stop(s, out, full.boundary, "full-time continuation", full.ok)
@@ -333,6 +333,8 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
                 moved:=Loop_Off_Ball{ok=true,subject=actor,boundary=position.boundary}
                 if moved.boundary==0x006F09F0 && checkpoint!=0x006F09F0{moved=loop_run_direction(s,table,actor,position.x,position.y,position.direction_action)}
                 if !moved.ok||moved.boundary!=0{return loop_stop(s,out,moved.boundary,"pending actor positioning continuation is not integrated",moved.ok)}
+                //007140EB writes state100 after the pending actor direction call.
+                if read_u32(a,0xFF324)>=137&&position.direction_action==0x100{put_u16(a,actor+0x198,0x100)}
                 a[0x1C5]=0
                 if read_u32(a,0x477E)==FIXTURE_BASE+u32(actor)&&a[actor+0x102]==a[0x8EA7]&&a[actor+0x103]==a[0x8EA8]{
                     s.loop_return_source=FIXTURE_BASE+u32(actor)

@@ -358,9 +358,17 @@ loop_action_message :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball{
   return loop_commentary(s,table,p)
  }
  if args[2]==91{
-  ty:=i8(args[6]);if ty<0||ty>=12{return {ok=true,subject=p,boundary=0x006FD7AF}}
+  ty:=i8(args[6]);code:=u32(0x1F6F)
+  if ty<0||ty>=12{
+   if read_u32(a,0xFF324)<137||loop_action_checkpoint(s,0x006FD7AF){return {ok=true,subject=p,boundary=0x006FD7AF}}
+   code=0x2119
+   if i8(args[5])!=4{
+    draw,ok:=r.bounded(&s.model.random,table,4,s.model.precision);if !ok{return {subject=p}}
+    if draw!=0{code=0x210D}
+   }
+  }
   s.loop_selector_values[0]=args[2]-6;s.loop_accept_values[6]=args[2]
-  s.loop_action_message={0x1F6F,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
+  s.loop_action_message={code,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,transmute(u32)i32(i8(s.loop_accept_values[4])),1}
   return loop_commentary(s,table,p)
  }
  if args[2]==92{

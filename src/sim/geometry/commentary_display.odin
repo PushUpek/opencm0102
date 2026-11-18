@@ -159,7 +159,7 @@ commentary_display_names :: proc(text, entry: []u8, glyphs: map[u16]Commentary_G
 			at += 2
 			continue
 		}
-		if at+3 < len(text) && text[at+1] == 'R' && text[at+2] == 'f' && text[at+3] == '>' {
+		if at+3 < len(text) && (text[at+1] == 'R' || text[at+1] == 'r') && text[at+2] == 'f' && text[at+3] == '>' {
 			at += 3
 			continue
 		}

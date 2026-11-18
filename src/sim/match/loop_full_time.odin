@@ -10,13 +10,7 @@ loop_full_time :: proc(s: ^Match_State, table: []i32, period: Period_Result) -> 
 	meta := period_meta_ptr(a)
 	if meta < 0 || meta + 0x4D >= len(a) {return {}}
 	// 006BE120: only the captured non-league route for an ordinary fixture.
-	if read_u32(a, 0xFF350) != 0x31524550 || read_u32(a, 0xFF354) != read_u32(a, meta) ||
-		read_u32(a, 0xFF364) != 0 || read_u16(a, meta + 0x30) != 0 {
-		return {ok = true, boundary = 0x006BE120}
-	}
-	for at := 0xFF358; at < 0xFF364; at += 4 {
-		if read_u32(a, at) == read_u32(a, meta) {return {ok = true, boundary = 0x006BE120}}
-	}
+ if !loop_full_time_non_league(s,meta){return {ok=true,boundary=0x006BE120}}
 	reserve: [40]u32
 	for player in 0..<40 {
 		p := PLAYERS + player * STRIDE
@@ -37,16 +31,17 @@ loop_full_time :: proc(s: ^Match_State, table: []i32, period: Period_Result) -> 
 	if !period_reset(a, period.effects.period_reset, nil, &source) {return {}}
 	put_u16(a, 0x8ED4, u16(period.period))
 	if !loop_full_time_best_player(s, meta) {return {ok = true, boundary = 0x006D0F80}}
-	return loop_full_time_publication(s, meta)
+	return loop_full_time_publication(s, table, meta)
 }
 
 // 00896290 returns without updating club history when a participant is
 // human-controlled. The reached 006D1CC0 record is empty.
 @(private)
-loop_full_time_publication :: proc(s: ^Match_State, meta: int) -> Loop_Off_Ball {
+loop_full_time_publication :: proc(s: ^Match_State, table: []i32, meta: int) -> Loop_Off_Ball {
 	a := s.fixture.arena[:]
 	boundary := Loop_Off_Ball{ok = true, boundary = 0x00896290}
-	if read_u32(a, 0xFF368) != 0x31425550 || a[meta + 0x4B] != 255 {return boundary}
+	pub2:=read_u32(a,0xFF324)>=138&&read_u32(a,0xFF368)==0x32425550
+	if (read_u32(a,0xFF368)!=0x31425550&&!pub2)||a[meta+0x4B]!=255{return boundary}
 	limits := legacy.Source_Limits{
 		staff = read_i32(a, 0xFF36C), clubs = read_i32(a, 0xFF370), extra_clubs = read_i32(a, 0xFF374),
 	}
@@ -69,9 +64,10 @@ loop_full_time_publication :: proc(s: ^Match_State, meta: int) -> Loop_Off_Ball 
 		controlled, known := legacy.refresh_human_control(input, limits, states[:count])
 		if !known {return boundary}
 		if controlled {
-			if read_u32(a, 0x478E) != read_u32(a, 0xFF394) || read_u32(a, 0xFF398) != 1 || a[meta + 0x40] == 0 {
+			if read_u32(a, 0x478E) != read_u32(a, 0xFF394) || (!pub2&&read_u32(a, 0xFF398) != 1) || a[meta + 0x40] == 0 {
 				return {ok = true, boundary = 0x006D1CC0}
 			}
+			if pub2{return loop_late_publication(s,table,meta)}
 			// 006D1CC0 copies equal fields in the empty record, then visits the roster.
 			return {ok = true, boundary = 0x006D26B0}
 		}
@@ -157,4 +153,21 @@ loop_full_time_commentary :: proc(s: ^Match_State, table: []i32, meta, side: int
 		return loop_commentary_apply(s, table, 0, {0x2001, FIXTURE_BASE, 255, 0, 255, 255, 0, 1})
 	}
 	return {ok = true}
+}
+
+//004B0700 is false independently of the uncaptured AE23D0 row when the
+//three special IDs do not match and the held ADADFC league is not kind2.
+//This is a computation from raw116 inputs, not a stored eligibility answer.
+loop_full_time_non_league :: proc(s:^Match_State,meta:int)->bool{
+ a:=s.fixture.arena[:]
+ if meta<0||meta+0x4D>=len(a)||read_u16(a,meta+0x30)!=0{return false}
+ if read_u32(a,0xFF350)==0x31524550{
+  if read_u32(a,0xFF354)!=read_u32(a,meta)||read_u32(a,0xFF364)!=0{return false}
+  for at:=0xFF358;at<0xFF364;at+=4{if read_u32(a,at)==read_u32(a,meta){return false}}
+  return true
+ }
+ if read_u32(a,0xFF324)<138||read_u32(a,0xFF828)!=0x3145474C||read_u32(a,0xFF83C)!=read_u32(a,meta){return false}
+ for at:=0xFF850;at<0xFF85C;at+=4{if read_u32(a,at)==read_u32(a,meta){return false}}
+ league,known:=loop_record(a,read_u32(a,0xFF85C),181);if !known{return false}
+ return league[0x43]!=2||read_u16(league,0x3E)==0||read_u32(league,0xB1)==0
 }

@@ -16,7 +16,7 @@ loop_shot_keeper_clean :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_C
  ratio,known:=n.action_direction_load(raw);if !known{return {subject=p}}
  if n.sb_compare(ratio,n.sb_int(51))>0{
   if shot.keeper_rating>375&&!shot.keeper_retry{return {ok=true,subject=p,boundary=0x0070939F}}
-  return loop_shot_clean_high(s,table,p,q)
+  return loop_shot_clean_high(s,table,p,q,n.shot_keeper_flags(shot.keeper_rating,shot.keeper_retry)[0])
  }
  busy,ok:=r.bounded(&s.model.random,table,3,s.model.precision);if !ok{return {subject=p}}
  a[q+0x2B]+=u8(busy)

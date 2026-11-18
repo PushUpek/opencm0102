@@ -289,7 +289,12 @@ loop_selection_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x006FAB93{return {ok=true,subject=p,boundary=0x006FAB93}}
   q:=int(result.player)
   draw,draw_ok:=loop_boundary_state7_draw(s,table,q);if !draw_ok{return {subject=p}}
-  if draw==0{return {ok=true,subject=p,boundary=0x006FAC41}}
+  if draw==0{
+   if read_u32(a,0xFF324)<137||loop_action_checkpoint(s,0x006FAC41){return {ok=true,subject=p,boundary=0x006FAC41}}
+   _=commentary_slot_write(a,0xFFFF,FIXTURE_BASE+u32(q),0,0,8,a[q+0x102],a[q+0x103],255,255)
+   if a[0x8EB2]==0&&(i8(a[0x8EA7])<0||i8(a[0x8EA7])>=9||i8(a[0x8EA8])<0||i8(a[0x8EA8])>=12){return {ok=true,subject=p,boundary=0x006FAC77}}
+   return loop_dispatch_finish(s,p)
+  }
   side:=a[p+0x27]
   s.loop_action_message={0x1F78,FIXTURE_BASE,u32(a[q+0x2E]),u32(side),255,255,0,1}
   message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}

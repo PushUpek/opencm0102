@@ -67,9 +67,9 @@ loop_team_refresh :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball{
   role:=role_query(a,0,player);bit:=t.formation_bit(role)
   if mask&bit!=0{put_u16(a,0x1CE+side*2,read_u16(a,0x1CE+side*2)-500)};mask+=bit
   link,club,index,link_ok:=loop_team_link(s,player);if !link_ok{return {ok=true,boundary=0x004CF5F0,subject=player}}
-  //004CF5A0 writes its cache even when it returns NULL.
+  //Retain the adapter lookup diagnostic, including a NULL result.
   token:=u32(0);if index>=0{count:=int(read_u32(a,0xFF810));rows,_:=loop_record(a,read_u32(a,0xFF80C),count*36);staff,_:=loop_record(a,read_u32(a,player+0x69),110);for k in 0..<count{if read_u32(rows,k*36)==read_u32(staff,0){token=read_u32(rows,k*36+12);break}}}
-  put_u32(a,0xFF818,1);put_u32(a,0xFF81C,token);put_u32(a,0xFF820,transmute(u32)index)
+  loop_link_diagnostic(s,token,index)
   staff,staff_ok:=loop_record(a,read_u32(a,player+0x69),110);info,info_ok:=loop_record(a,read_u32(a,player+0x6D),70);if !staff_ok||!info_ok{return {}}
   eligible:=len(link)==80&&len(club)==581
   if eligible{draw,ok:=r.bounded(&s.model.random,table,20,s.model.precision);if !ok{return {}};eligible=i32(i8(info[0x2F]))>draw}
@@ -88,4 +88,12 @@ loop_team_refresh :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball{
  distances:[108]f32;for bits,j in g.DISTANCE_BITS{distances[j]=transmute(f32)bits}
  slots:=refresh_role_slots_auto(a,0,distances[:]);if !slots.ok{return {ok=true,boundary=0x006BBF60}}
  return {ok=true}
+}
+
+// Direct004CF5A0 is read-only. These values are adapter diagnostics, not
+// simulated native bytes; older replay capabilities retain their old layout.
+loop_link_diagnostic :: proc(s:^Match_State,token:u32,index:i32){
+ a:=s.fixture.arena[:]
+ if read_u32(a,0xFF324)>=138{s.loop_link_trace={1,token,transmute(u32)index};return}
+ put_u32(a,0xFF818,1);put_u32(a,0xFF81C,token);put_u32(a,0xFF820,transmute(u32)index)
 }

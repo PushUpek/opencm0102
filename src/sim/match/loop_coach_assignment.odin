@@ -17,7 +17,7 @@ loop_coach_rating_observer :: proc(ctx:rawptr,candidate,column:int)->bool{
   table_count:=int(read_u32(a,0xFF810));rows,table_ok:=loop_record(a,read_u32(a,0xFF80C),table_count*36);if !table_ok{return false}
   token:=u32(0);found:=false
   for j in 0..<table_count{if read_u32(rows,j*36)==read_u32(input.staff[:],0){found=true;if result.link_cache_index>=0{if read_i32(rows,j*36+8)!=result.link_cache_index{return false};token=read_u32(rows,j*36+12)};break}}
-  if !found{return false};put_u32(a,0xFF818,1);put_u32(a,0xFF81C,token);put_u32(a,0xFF820,transmute(u32)result.link_cache_index)
+  if !found{return false};loop_link_diagnostic(s,token,result.link_cache_index)
  }
  c.rating_calls+=1
  return true

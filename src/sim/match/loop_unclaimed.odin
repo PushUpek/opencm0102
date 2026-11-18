@@ -53,6 +53,9 @@ loop_unclaimed_single :: proc(s:^Match_State,table:[]i32,p:int,command,score:i16
    if read_u32(a,0x4761)==0{_=commentary_slot_write(a,u16(command),FIXTURE_BASE+u32(p),0,0,1,u8(x),u8(y),event.values[0],event.values[1])}
   }else{return loop_unclaimed_single_foul(s,table,p,event.values,command,x,y)}
  }
+ if command==1&&read_u32(a,0xFF324)>=137{
+  caught:=loop_keeper_catch(s,table,p,i16(u16(score)+17));if !caught.ok||caught.boundary!=0||!caught.accepted{return caught}
+ }
  return loop_unclaimed_collect(s,table,p,command,score,x,y)
 }
 
