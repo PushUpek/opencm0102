@@ -1,5 +1,28 @@
 # STATUS — 2026-11-24
 
+## G5 / M10 domknięta — zamknięcie Etapu 5 (2026-11-24)
+
+**Etap 5 (G0–G5 / M1–M10) zamknięty w zdefiniowanym zakresie.**
+Skrypt weryfikacyjny `tools/runtime_probe/audit_stage5_m10.py` potwierdził oba
+niezależne pełne mecze w jednym uruchomieniu z identycznym powtórzeniem i bez
+zależności od GUI/raylib (`src/sim/` czyste, 9/9 pakietów Odin PASS):
+
+- **Mecz A (towarzyski, G2, capability 138):** 1. FC Köln – Man Utd **0:3**,
+  **739/739** kroków, **575 609 + 80** RNG, **1 478** pełnych próbek `40×446B`,
+  końcowa arena **1 MiB** i rejestr zdarzeń — **0 różnic** (4 rożne, 22 auty,
+  11 wolnych, 5 wykopów, 170 podań `11`, 1 żółta kartka, 1 kontuzja, 6 zmian).
+- **Mecz B (Premier Division, G4, capability 157):** Leeds – Man Utd **1:0**,
+  **783/783** kroków, **612 113 + 110** RNG, **1 566** pełnych próbek `40×446B`,
+  końcowa arena **1 MiB** i rejestr zdarzeń — **0 różnic** (7 rożnych, 13 autów,
+  24 wolne, 13 wykopów, 143 podania `11`, 3 żółte kartki, samobój, rozliczenie
+  ligowe + epilog `006D4A20`).
+- **Łącznie:** **1 522/1 522** kroków, **1 187 722 + 190** uporządkowanych RNG,
+  **3 044** pełnych próbek `40×446B`, **2 × 1 MiB** końcowej areny — **0 różnic**;
+  pełny audyt **577 PASS / 7 KNOWN-RED / 0 FAIL**; **8/8** mutacji negatywnych
+  wykrytych. Jawna lista niepokrytych warunków opublikowana.
+[Raport M10](experiments/stage5-m10-result.json),
+[przegląd zamknięcia G5](G5-STAGE5-M10-2026-11-24.md).
+
 ## G4 domknięta dla pełnego meczu ligowego (2026-11-24)
 
 **Capability 157: 783/783 kroki własnego Leeds United – Manchester United 1:0**

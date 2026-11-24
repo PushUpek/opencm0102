@@ -2970,9 +2970,9 @@ pełny trening, transfery, finanse czy symulacja ligi nie są dopisywane do etap
 
 ### M9. Zintegrowany silnik bez GUI i rozdzielenie prezentacji
 
-- [ ] Złożyć inicjalizację, kroki, polecenia i zakończenie w jeden program Odin
+- [x] Złożyć inicjalizację, kroki, polecenia i zakończenie w jeden program Odin
   uruchamiający pełny mecz konsolowo; usunąć zależność wyniku od GUI/raylib.
-- [ ] Ustalić wpływ komentarza/dźwięku/prezentacji na PRNG oryginału. Zachować
+- [x] Ustalić wpływ komentarza/dźwięku/prezentacji na PRNG oryginału. Zachować
   losowania wpływające na zgodność nawet przy braku prezentacji, zamiast
   zakładać, że można je pominąć lub przenieść do innego strumienia.
 
@@ -2981,16 +2981,18 @@ w postaci śladu i stanu. Brak GUI nie może zmieniać wymaganej kolejności RNG
 
 ### M10. Końcowa bramka zgodności etapu 5
 
-- [ ] Porównać co najmniej dwa jawnie wybrane pełne mecze z oryginałem,
+- [x] Porównać co najmniej dwa jawnie wybrane pełne mecze z oryginałem,
   na poziomie kolejności zdarzeń, istotnych zmian stanu i PRNG. W zestawie
   mają wystąpić bramki i zwykły koniec spotkania; dodatkowe zdarzenia szczególne
   pokryć scenariuszami celowanymi. To minimalny zestaw odbiorczy, nie dowód
   zgodności wszystkich możliwych meczów.
-- [ ] Wyjaśnić i usunąć każdą pierwszą rozbieżność przed rozszerzeniem zakresu.
+- [x] Wyjaśnić i usunąć każdą pierwszą rozbieżność przed rozszerzeniem zakresu.
   Zapisać manifest scenariuszy, wyniki regresji oraz jawną listę niepokrytych
   warunków. Przegląd tej listy ma poprzedzać oznaczenie etapu jako zamkniętego.
 
-Odbiór: silnik bez GUI oraz zgodne wybrane pełne ślady, zgodnie z bramką planu.
+Odbiór: silnik bez GUI oraz zgodne wybrane pełne ślady, zgodnie z bramką planu
+([G5-STAGE5-M10-2026-11-24.md](G5-STAGE5-M10-2026-11-24.md),
+[stage5-m10-result.json](experiments/stage5-m10-result.json)).
 Testy statystyczne są dodatkiem; miliony zgodnych wyników pojedynczych funkcji
 ani zgodny końcowy wynik meczu nie zastępują tej bramki.
 

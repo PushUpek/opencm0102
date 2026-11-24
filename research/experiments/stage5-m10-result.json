@@ -1,0 +1,217 @@
+{
+  "status": "accepted_stage5_g5_m10",
+  "gate": "G5",
+  "milestone": "M10",
+  "date": "2026-11-24T19:30:30.321537+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "headless_sim_no_gui_verified": true,
+  "odin_packages_checked": 9,
+  "regression_report": "research/experiments/regression-20261124-190913.json",
+  "regression_report_sha256": "49eb466d44634e0b50d4ee24ab7510a1348cbbe54dd563b9f6e81b93cdbe0e1c",
+  "regression_summary": {
+    "pass": 577,
+    "known_red": 7,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "scenarios": [
+    {
+      "scenario": "A",
+      "kind": "friendly",
+      "gate": "G2",
+      "label": "g2-publication-20261118a",
+      "capability": 138,
+      "match": "1. FC Koln 0-3 Manchester United (Friendly, 11 Aug 2001)",
+      "check_id": "loop_g2_publication_20261118a_publication138_full_match",
+      "roots": 739,
+      "ordered_engine_rng": 575609,
+      "caller_display_rng": 80,
+      "full_player_samples": 1478,
+      "terminal_arena_bytes": 1048576,
+      "terminal_arena_mismatches": 0,
+      "terminal_event_registry_equal": true,
+      "repeat_identical": true,
+      "negative_controls_detected": 4,
+      "checker_summary_line": "cases=1 guards=4 energy_calls=16214 advanced=739 completed_ticks=739 full_arena=true boundary_latch=true mismatches=0",
+      "events": {
+        "score_start": [
+          0,
+          0
+        ],
+        "score_end": [
+          0,
+          3
+        ],
+        "weather_byte": 0,
+        "pitch_byte": 255,
+        "corners_action52": 4,
+        "throwins_action54": 22,
+        "free_kicks_action55": 11,
+        "goal_kicks_action90": 5,
+        "passes_action11": 170,
+        "total_action_entries": 643,
+        "yellow_cards": [
+          {
+            "player": 30,
+            "before": 0,
+            "after": 1,
+            "reason": 7
+          }
+        ],
+        "injuries": [
+          {
+            "player": 9,
+            "before": 255,
+            "after": 12
+          }
+        ],
+        "substitutions_entered": [
+          {
+            "player": 13,
+            "minute_byte": 54
+          },
+          {
+            "player": 15,
+            "minute_byte": 54
+          },
+          {
+            "player": 16,
+            "minute_byte": 29
+          },
+          {
+            "player": 17,
+            "minute_byte": 87
+          },
+          {
+            "player": 18,
+            "minute_byte": 60
+          },
+          {
+            "player": 19,
+            "minute_byte": 12
+          }
+        ]
+      },
+      "result_report_sha256": "c8ed621b4d6746b13da9e74f661b1bb70171a36b38131827048cbcbe8a7f2a82",
+      "corpus_sha256": "8560f710d119320b1db54485675ad065bc4ed7ec4b11d16c3d42d44c4def247b"
+    },
+    {
+      "scenario": "B",
+      "kind": "league_premier_division",
+      "gate": "G4",
+      "label": "g4-league-20261124b",
+      "capability": 157,
+      "match": "Leeds United 1-0 Manchester United (Premier Division, 26 Aug 2001)",
+      "check_id": "loop_g4_league_20261124b_coach157_full_match",
+      "roots": 783,
+      "ordered_engine_rng": 612113,
+      "caller_display_rng": 110,
+      "full_player_samples": 1566,
+      "terminal_arena_bytes": 1048576,
+      "terminal_arena_mismatches": 0,
+      "terminal_event_registry_equal": true,
+      "repeat_identical": true,
+      "negative_controls_detected": 4,
+      "checker_summary_line": "cases=1 guards=4 energy_calls=17182 advanced=783 completed_ticks=783 full_arena=true boundary_latch=true mismatches=0",
+      "events": {
+        "score_start": [
+          0,
+          0
+        ],
+        "score_end": [
+          1,
+          0
+        ],
+        "weather_byte": 0,
+        "pitch_byte": 255,
+        "corners_action52": 7,
+        "throwins_action54": 13,
+        "free_kicks_action55": 24,
+        "goal_kicks_action90": 13,
+        "passes_action11": 143,
+        "total_action_entries": 685,
+        "yellow_cards": [
+          {
+            "player": 7,
+            "before": 0,
+            "after": 1,
+            "reason": 4
+          },
+          {
+            "player": 25,
+            "before": 0,
+            "after": 1,
+            "reason": 4
+          },
+          {
+            "player": 27,
+            "before": 0,
+            "after": 1,
+            "reason": 7
+          }
+        ],
+        "injuries": [],
+        "substitutions_entered": []
+      },
+      "result_report_sha256": "f8889dcb1045597dcb6832d6fdccf8415b11700f1816d86fc63e322f85ca885c",
+      "corpus_sha256": "7e16e6db12f1306753b705aa1693faa71c679e05e9288a6887ef46117c3ed247"
+    }
+  ],
+  "known_red_preserved": [
+    {
+      "id": "decision_follow_case63",
+      "profile": "known-red",
+      "reason": ""
+    },
+    {
+      "id": "loop_g4_live_20261111b_prefix20",
+      "profile": "core",
+      "reason": "19 roots to 007092D0 are replaced by a full root 19 return; the only remaining mismatch is the caller RNG between root 19 and root 20."
+    },
+    {
+      "id": "loop_g4_live_20261115e_prefix10",
+      "profile": "core",
+      "reason": "Second-half window with the display input: ten roots, 8143 ordered RNG, 21 ring/physical samples; the remaining stop needs the restart tactical preparation."
+    },
+    {
+      "id": "loop_g4_live_20261116a_prefix3",
+      "profile": "core",
+      "reason": "First live window with the event registry and the RST1/RTA1 restart tables: three complete roots, 1897 ordered RNG and 7 ring/physical samples."
+    },
+    {
+      "id": "loop_g4_live_20261116f_secondhalf",
+      "profile": "core",
+      "reason": "60 roots of the second half (period 990) captured after the half-time restart; one root matches before the divergence."
+    },
+    {
+      "id": "loop_g4_live_20261117a_prefix56",
+      "profile": "core",
+      "reason": "Kickoff window with the display input: 43872 ordered RNG draws, 111 ring and 111 physical samples all match; the caller-draw blocker is gone."
+    },
+    {
+      "id": "loop_g4_live_20261117c_domestic",
+      "profile": "core",
+      "reason": "Bolton - Man Utd Premier Division window (clock 352..441): the domestic restart path is reached for the first time."
+    },
+    {
+      "id": "loop_g4_live_20261117e_fullmatch",
+      "profile": "core",
+      "reason": "831 native roots (last index830); own league kickoff122 complete/94578 RNG,95413 with partial goal. G2 remains open."
+    }
+  ],
+  "uncovered_conditions": [
+    "Red card / dismissal during a full-match loop replay (foul discipline 006EAB60 is oracle-verified at 100,800 cases / 0 mismatches, and yellow cards occurred in both full matches, but a full-match sending-off + 10-man tactical continuation is not yet covered).",
+    "Penalty kick awarded and executed inside a full-match loop replay (penalty-area foul handler 006F7EA1 is integrated, and standalone penalty oracle covers 1,310,720 cases / 0 mismatches, but no full-match capture with an executed in-match penalty kick has been replayed end-to-end).",
+    "Extra time (periods 1155 / 1320) and penalty shootouts in knockout / cup fixtures.",
+    "Positive coach seasonal preference flag (bit 0x20 in 008C7260) inside full-match replay (zero-flag path is oracle-verified at 49,152 cases / 0 mismatches; positive flag awaits nationality byte +0x7F capture).",
+    "Late-season league matches where title / promotion / relegation qualification (006854A0) can evaluate to true (early-round mathematical non-qualification is proven and integrated; late-season standings sorting remains outside Stage 5).",
+    "Non-empty manager/staff alias tables in 0084B8B0 and rare 0079CE10 global writes outside the 1 MiB match arena.",
+    "Weather / pitch conditions other than dry/default (m[1]=0, m[2]=255) in full-match captures (weather modifiers are unit/oracle-verified in component checks).",
+    "7 historical known-red partial/legacy captures preserved in checks.json (decision_follow_case63 and 6 superseded pre-formatter/pre-domestic g4-live windows from 2026-11-11..17)."
+  ],
+  "script_sha256": "2b98e44555bc181ecdc4a1ec31bebb177bb578dd817539c5693fdf56f047403c",
+  "scope": "Stage 5 / G5 (M10) closure: two independent complete 90-minute matches (Friendly 1. FC Koln 0-3 Man Utd and Premier Division Leeds 1-0 Man Utd) replayed end-to-end by the headless Odin engine with 0 differences across ordered engine RNG (575,609 + 612,113 = 1,187,722 draws), caller display RNG (80 + 110 = 190 draws), full player records (1,478 + 1,566 = 3,044 samples of 40x446B), event registries, and full 1 MiB terminal arenas. Uncovered conditions are explicitly documented above; no claim of universal coverage of all CM 01/02 match modes is made."
+}

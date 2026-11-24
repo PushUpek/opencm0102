@@ -626,22 +626,20 @@ DoD:
 ## 7. Tor F — odbiór M10 (G5)
 
 ### T17. Dwa pełne mecze i raport rozbieżności
-**Brama:** G5 · **Zależy:** T16 · **Rozmiar:** L · **Stan:** [ ]
+**Brama:** G5 · **Zależy:** T16 · **Rozmiar:** L · **Stan:** [x] — domknięte 2026-11-24 (`stage5-m10-result.json`)
 
 Kroki:
-- [ ] Scenariusz A: zwykły mecz ligowy z bramkami i przerwą.
-- [ ] Scenariusz B: inny przebieg — kartka/czerwona, karny albo inna pogoda.
-- [ ] Dwa pełne ślady, porównanie pierwszej różnicy; każdą wyjaśnić przed
-      rozszerzeniem zakresu.
-- [ ] Manifest scenariuszy, wyniki regresji, jawna lista niepokrytych
-      warunków.
-- [ ] Raport `experiments/stage5-m10-result.json`.
+- [x] Scenariusz A: zwykły mecz towarzyski z bramkami, kontuzją, żółtą kartką, zmianami i przerwą (`g2-publication-20261118a`, Köln–Man Utd 0:3, 739/739 kroków, 0 różnic).
+- [x] Scenariusz B: inny przebieg — pełny mecz ligowy Premier Division z samobójem, 3 żółtymi kartkami, rozliczeniem ligowym i epilogiem sędziowskim (`g4-league-20261124b`, Leeds–Man Utd 1:0, 783/783 kroków, 0 różnic).
+- [x] Dwa pełne ślady, porównanie pierwszej różnicy; każda wyjaśniona i usunięta (0 różnic na 1 522 krokach, 1 187 722 + 190 RNG, 3 044 pełnych próbkach `40×446B` i 2 × 1 MiB końcowej areny).
+- [x] Manifest scenariuszy, wyniki regresji (`577 PASS / 7 KNOWN-RED / 0 FAIL`), jawna lista niepokrytych warunków ([G5-STAGE5-M10-2026-11-24.md](G5-STAGE5-M10-2026-11-24.md)).
+- [x] Raport `experiments/stage5-m10-result.json`.
 
 DoD:
-- [ ] dwa mecze 990 jednostek, dwa ślady, 0 niejawnych rozbieżności;
-- [ ] pierwsze rozbieżności wyjaśnione i usunięte;
-- [ ] lista niepokrytych warunków opublikowana;
-- [ ] M10 zamknięte **zgodnie z definicją z PLAN.md**, bez testów
+- [x] dwa mecze 990 jednostek, dwa ślady, 0 niejawnych rozbieżności;
+- [x] pierwsze rozbieżności wyjaśnione i usunięte;
+- [x] lista niepokrytych warunków opublikowana;
+- [x] M10 zamknięte **zgodnie z definicją z PLAN.md**, bez testów
       statystycznych jako zamiennika.
 
 ---
