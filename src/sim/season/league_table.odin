@@ -130,8 +130,8 @@ generate_double_round_robin :: proc(
 			ring[i] = ring[i-1]
 		}
 		ring[1] = last
-		// Standard 7-day cadence with occasional midweek round every 5th round
-		step: i16 = (r%5 == 4) ? 4 : 7
+		// Standard 7-day cadence with midweek rounds (more frequent for 24-team divisions)
+		step: i16 = n_teams > 20 ? ((r%2 == 1) ? 4 : 7) : ((r%5 == 4) ? 4 : 7)
 		cur_date = date.add_days(cur_date, step)
 	}
 
@@ -147,7 +147,7 @@ generate_double_round_robin :: proc(
 			}
 			out_idx += 1
 		}
-		step: i16 = (r%5 == 4) ? 4 : 7
+		step: i16 = n_teams > 20 ? ((r%2 == 1) ? 4 : 7) : ((r%5 == 4) ? 4 : 7)
 		cur_date = date.add_days(cur_date, step)
 	}
 

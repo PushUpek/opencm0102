@@ -19,6 +19,7 @@ View_Mode :: enum {
 	Tactics,
 	Transfers,
 	Cup,
+	Europe,
 	Fixtures,
 	Match_Day,
 }
@@ -26,15 +27,17 @@ View_Mode :: enum {
 App_State :: struct {
 	database:          db.Database,
 	random_table:      []i32,
-	world:             season.Season_World,
-	world_loaded:      bool,
+	mw:                season.Multi_League_World,
+	div_loaded:        [2]bool,
 	view:              View_Mode,
-	managed_team:      int,
+	view_div:          int, // 0=Premier Division, 1=First Division
+	selected_div:      int,
 	selected_team:     int,
 	user_tactic:       season.Team_Tactic,
 	transfer_pos_filt: int, // 0=ALL, 1=GK, 2=DEF, 3=MID, 4=FWD
 	// Live match UI state
 	has_live_match:    bool,
+	live_match_div:    int,
 	live_match:        season.Live_Match_State,
 	match_playing:     bool,
 	match_speed_idx:   int, // 0=Slow (0.35s/min), 1=Normal (0.14s/min), 2=Fast (0.04s/min)
@@ -42,8 +45,11 @@ App_State :: struct {
 	sub_out_slot:      int, // -1 if none selected
 	status_msg:        string,
 	save_path:         string,
-	season_num:        int,
 	name_map:          map[i32]string,
+}
+
+managed_world :: proc(app: ^App_State) -> ^season.Season_World {
+	return &app.mw.divisions[app.mw.managed_div]
 }
 
 load_random_table :: proc(path: string) -> ([]i32, bool) {
@@ -58,10 +64,13 @@ load_random_table :: proc(path: string) -> ([]i32, bool) {
 	return table, true
 }
 
-build_name_map :: proc(database: ^db.Database, w: ^season.Season_World) -> map[i32]string {
-	m := make(map[i32]string, len(w.profiles))
-	needed := make(map[i32]bool, len(w.profiles), context.temp_allocator)
-	for pr in w.profiles {needed[pr.staff_id] = true}
+build_name_map :: proc(database: ^db.Database, mw: ^season.Multi_League_World) -> map[i32]string {
+	total := len(mw.divisions[0].profiles) + len(mw.divisions[1].profiles)
+	m := make(map[i32]string, total)
+	needed := make(map[i32]bool, total, context.temp_allocator)
+	for d in 0..<2 {
+		for pr in mw.divisions[d].profiles {needed[pr.staff_id] = true}
+	}
 	for i in 0..<db.staff_count(database) {
 		st, ok := db.staff_at(database, i)
 		if !ok || !needed[st.id] {continue}
@@ -102,7 +111,7 @@ draw_button :: proc(rect: rl.Rectangle, label: string, active := false, accent :
 	}
 	rl.DrawRectangleRec(rect, bg)
 	rl.DrawRectangleLinesEx(rect, 1, rl.Color{110, 130, 155, 255})
-	rl.DrawText(cstr(label), i32(rect.x)+10, i32(rect.y)+8, 16, rl.RAYWHITE)
+	rl.DrawText(cstr(label), i32(rect.x)+8, i32(rect.y)+8, 15, rl.RAYWHITE)
 	return hover && rl.IsMouseButtonPressed(.LEFT)
 }
 
@@ -111,28 +120,31 @@ enter_live_match_if_today :: proc(app: ^App_State) -> bool {
 		app.view = .Match_Day
 		return true
 	}
-	f_idx, found := season.find_team_fixture_today(&app.world, app.managed_team)
+	w := managed_world(app)
+	f_idx, found := season.find_team_fixture_today(w, app.mw.managed_team)
 	if !found {return false}
-	f := app.world.fixtures[f_idx]
+	f := w.fixtures[f_idx]
 	ai_tac := season.Team_Tactic{formation = .F_442, mentality = .Normal, tackling = .Normal}
-	h_tac := f.home_idx == app.managed_team ? app.user_tactic : ai_tac
-	a_tac := f.away_idx == app.managed_team ? app.user_tactic : ai_tac
-	lm, ok := season.start_live_match(&app.world, f_idx, h_tac, a_tac)
+	h_tac := f.home_idx == app.mw.managed_team ? app.user_tactic : ai_tac
+	a_tac := f.away_idx == app.mw.managed_team ? app.user_tactic : ai_tac
+	lm, ok := season.start_live_match(w, f_idx, h_tac, a_tac)
 	if !ok {return false}
 	app.live_match = lm
+	app.live_match_div = app.mw.managed_div
 	app.has_live_match = true
 	app.match_playing = false
 	app.match_accum = 0
 	app.sub_out_slot = -1
 	app.view = .Match_Day
 	app.status_msg = fmt.tprintf("Match Day: %s vs %s — Press SPACE or Kick Off!",
-		app.world.teams[lm.home_idx].name, app.world.teams[lm.away_idx].name)
+		w.teams[lm.home_idx].name, w.teams[lm.away_idx].name)
 	return true
 }
 
 format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: string, col: rl.Color) {
 	col = rl.Color{210, 222, 235, 255}
-	club := ev.side == 0 ? app.world.teams[app.live_match.home_idx].name : (ev.side == 1 ? app.world.teams[app.live_match.away_idx].name : "")
+	w := &app.mw.divisions[app.live_match_div]
+	club := ev.side == 0 ? w.teams[app.live_match.home_idx].name : (ev.side == 1 ? w.teams[app.live_match.away_idx].name : "")
 	p1 := player_name(app, ev.player_staff_id)
 	p2 := player_name(app, ev.other_staff_id)
 	switch ev.kind {
@@ -169,8 +181,7 @@ main :: proc() {
 	app := App_State{
 		view            = .Table,
 		save_path       = "build/opencm0102-save.cmsv",
-		status_msg      = "Ready — Press SPACE (Continue), M (Next Matchday), S (Save), L (Load)",
-		season_num      = 1,
+		status_msg      = "Ready — SPACE (Continue), M (Next Matchday), F (Sim Season), S (Save), L (Load)",
 		match_speed_idx = 1,
 		sub_out_slot    = -1,
 		user_tactic     = season.Team_Tactic{formation = .F_442, mentality = .Normal, tackling = .Normal},
@@ -192,38 +203,37 @@ main :: proc() {
 	defer delete(app.random_table)
 
 	start, _ := date.from_ymd(2001, 8, 18)
-	app.world, ok = season.init_league_world(&app.database, 7, start, 20010818)
+	app.mw, ok = season.init_multi_league_world(&app.database, start, 20010818, 7023)
 	if !ok {
-		fmt.eprintfln("failed to initialize Premier Division world")
+		fmt.eprintfln("failed to initialize Multi-League world")
 		os.exit(1)
 	}
 	defer {
 		if app.has_live_match {season.destroy_live_match(&app.live_match)}
-		if app.world_loaded {
-			save.destroy_loaded_world(&app.world)
-		} else {
-			season.destroy_world(&app.world)
+		for d in 0..<2 {
+			if app.div_loaded[d] {
+				save.destroy_loaded_world(&app.mw.divisions[d])
+			} else {
+				season.destroy_world(&app.mw.divisions[d])
+			}
 		}
+		delete(app.mw.foreign_pool)
+		season.destroy_euro_cup(&app.mw.euro_cup)
+		delete(app.mw.history)
 	}
 
-	// Default managed club: Manchester United (id 7023)
-	for t, i in app.world.teams {
-		if t.club_id == 7023 {
-			app.managed_team = i
-			app.selected_team = i
-			break
-		}
-	}
-	_ = season.enable_career_systems(&app.world, app.managed_team)
+	app.view_div = app.mw.managed_div
+	app.selected_div = app.mw.managed_div
+	app.selected_team = app.mw.managed_team
 
-	app.name_map = build_name_map(&app.database, &app.world)
+	app.name_map = build_name_map(&app.database, &app.mw)
 	defer {
 		for _, v in app.name_map {delete(v)}
 		delete(app.name_map)
 	}
 
 	rl.SetConfigFlags({.WINDOW_RESIZABLE})
-	rl.InitWindow(1220, 780, "OpenCM 01/02 — Stage 7 (Live Match & Season)")
+	rl.InitWindow(1260, 820, "OpenCM 01/02 — Multi-League & European Champions Cup")
 	defer rl.CloseWindow()
 	rl.SetTargetFPS(60)
 
@@ -237,9 +247,10 @@ main :: proc() {
 			speeds := [3]f32{0.35, 0.14, 0.04}
 			app.match_accum += dt
 			step_dt := speeds[app.match_speed_idx]
+			lw := &app.mw.divisions[app.live_match_div]
 			for app.match_accum >= step_dt {
 				app.match_accum -= step_dt
-				if !season.step_live_match_minute(&app.world, &app.live_match, app.random_table) {
+				if !season.step_live_match_minute(lw, &app.live_match, app.random_table) {
 					app.match_playing = false
 					break
 				}
@@ -250,7 +261,7 @@ main :: proc() {
 			}
 		}
 
-		// Keyboard shortcuts (disabled during live match except SPACE for play/pause)
+		// Keyboard shortcuts
 		advance_one := !app.has_live_match && rl.IsKeyPressed(.SPACE)
 		advance_matchday := !app.has_live_match && rl.IsKeyPressed(.M)
 		sim_season := !app.has_live_match && rl.IsKeyPressed(.F)
@@ -262,67 +273,74 @@ main :: proc() {
 
 		// Top bar
 		rl.DrawRectangle(0, 0, rl.GetScreenWidth(), 56, rl.Color{26, 35, 49, 255})
-		y, m, dom, _ := date.to_ymd(app.world.today)
-		mt := app.world.teams[app.managed_team]
-		header := fmt.tprintf("OpenCM 01/02 | %s (Bal %s, Bud %s) | S%d | %04d-%02d-%02d | %d/380",
-			mt.name, fmt_money(mt.balance), fmt_money(mt.transfer_budget), app.season_num, y, m, dom, app.world.matches_played)
-		rl.DrawText(cstr(header), 16, 18, 18, rl.Color{220, 232, 245, 255})
+		mw_div := managed_world(&app)
+		y, m, dom, _ := date.to_ymd(mw_div.today)
+		mt := mw_div.teams[app.mw.managed_team]
+		tier_tag := app.mw.managed_div == 0 ? "PREM" : "DIV1"
+		header := fmt.tprintf("OpenCM 01/02 | %s [%s] (Bal %s, Bud %s) | S%d | %04d-%02d-%02d | Prem %d/380 | Div1 %d/552",
+			mt.name, tier_tag, fmt_money(mt.balance), fmt_money(mt.transfer_budget),
+			app.mw.season_num, y, m, dom,
+			app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
+		rl.DrawText(cstr(header), 16, 18, 17, rl.Color{220, 232, 245, 255})
 
 		// Navigation bar
-		if draw_button({16, 66, 76, 32}, "Table", app.view == .Table) {app.view = .Table}
-		if draw_button({98, 66, 78, 32}, "Squad", app.view == .Squad) {app.view = .Squad}
-		if draw_button({182, 66, 86, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
-		if draw_button({274, 66, 100, 32}, "Transfers", app.view == .Transfers) {app.view = .Transfers}
-		if draw_button({380, 66, 82, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
-		if draw_button({468, 66, 92, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
+		if draw_button({16, 66, 66, 32}, "Table", app.view == .Table) {app.view = .Table}
+		if draw_button({88, 66, 68, 32}, "Squad", app.view == .Squad) {app.view = .Squad}
+		if draw_button({162, 66, 76, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
+		if draw_button({244, 66, 90, 32}, "Transfers", app.view == .Transfers) {app.view = .Transfers}
+		if draw_button({340, 66, 74, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
+		if draw_button({420, 66, 76, 32}, "Europe", app.view == .Europe) {app.view = .Europe}
+		if draw_button({502, 66, 82, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
 		if app.has_live_match {
-			if draw_button({568, 66, 115, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
+			if draw_button({592, 66, 108, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
 		}
 
 		if !app.has_live_match {
-			if draw_button({576, 66, 128, 32}, "Continue (+1d)", false, true) || advance_one {
-				if app.world.matches_played < 380 {
+			if draw_button({596, 66, 120, 32}, "Continue (+1d)", false, true) || advance_one {
+				if !season.is_multi_league_season_complete(&app.mw) {
 					if !enter_live_match_if_today(&app) {
-						sum, s_ok := season.step_day(&app.world, app.random_table)
-						if s_ok {
-							app.status_msg = fmt.tprintf("Day advanced: %d matches, %d goals, %d expired injuries",
-								sum.matches_played, sum.goals_scored, sum.injuries_expired)
+						if season.step_multi_league_day(&app.mw, app.random_table) {
+							app.status_msg = fmt.tprintf("Day advanced — Prem %d/380, Div1 %d/552",
+								app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
 						}
 					}
 				} else {
-					next_start, _ := date.from_ymd(u16(2001 + app.season_num), 8, 17)
-					if season.start_next_season(&app.world, next_start, app.random_table) {
-						app.season_num += 1
-						app.status_msg = fmt.tprintf("Started Season %d (off-season development & youth intake complete)", app.season_num)
+					next_start, _ := date.from_ymd(u16(2001 + app.mw.season_num), 8, 17)
+					if season.advance_multi_league_season(&app.mw, next_start, app.random_table) {
+						app.view_div = app.mw.managed_div
+						app.selected_div = app.mw.managed_div
+						app.selected_team = app.mw.managed_team
+						app.status_msg = fmt.tprintf("Season %d started! Promo/Releg (3 up / 3 down) & new Champions Cup drawn.", app.mw.season_num)
 					}
 				}
 			}
-			if draw_button({710, 66, 138, 32}, "Next Matchday") || advance_matchday {
+			if draw_button({722, 66, 128, 32}, "Next Matchday") || advance_matchday {
 				for _ in 0..<30 {
-					if app.world.matches_played >= 380 {break}
+					if season.is_multi_league_season_complete(&app.mw) {break}
 					if enter_live_match_if_today(&app) {break}
-					if _, s_ok := season.step_day(&app.world, app.random_table); !s_ok {break}
+					if !season.step_multi_league_day(&app.mw, app.random_table) {break}
 				}
 			}
-			if draw_button({854, 66, 114, 32}, "Sim Season") || sim_season {
+			if draw_button({856, 66, 108, 32}, "Sim Season") || sim_season {
 				for _ in 0..<365 {
-					if app.world.matches_played >= 380 {break}
-					if _, s_ok := season.step_day(&app.world, app.random_table); !s_ok {break}
+					if season.is_multi_league_season_complete(&app.mw) {break}
+					if !season.step_multi_league_day(&app.mw, app.random_table) {break}
 				}
-				app.status_msg = fmt.tprintf("Season %d complete: %d goals (%.2f/match)",
-					app.season_num, app.world.total_goals, f64(app.world.total_goals)/f64(max(1, app.world.matches_played)))
+				app.status_msg = fmt.tprintf("Season %d complete! Euro Cup: %s — Press SPACE to apply Promo/Releg & start S%d",
+					app.mw.season_num, app.mw.euro_cup.winner_name, app.mw.season_num + 1)
 			}
-			if draw_button({976, 66, 98, 32}, "Save (S)") || do_save {
-				err := save.save_to_file(app.save_path, &app.world)
+			if draw_button({970, 66, 92, 32}, "Save (S)") || do_save {
+				err := save.save_to_file(app.save_path, managed_world(&app))
 				app.status_msg = err == .None ? fmt.tprintf("Saved %s (CMSV v2)", app.save_path) : fmt.tprintf("Save error: %v", err)
 			}
-			if draw_button({1080, 66, 98, 32}, "Load (L)") || do_load {
+			if draw_button({1068, 66, 92, 32}, "Load (L)") || do_load {
 				loaded, err := save.load_from_file(app.save_path)
 				if err == .None {
-					if app.world_loaded {save.destroy_loaded_world(&app.world)} else {season.destroy_world(&app.world)}
-					app.world = loaded
-					app.world_loaded = true
-					app.status_msg = fmt.tprintf("Loaded %s (%d/380 matches)", app.save_path, app.world.matches_played)
+					d := app.mw.managed_div
+					if app.div_loaded[d] {save.destroy_loaded_world(&app.mw.divisions[d])} else {season.destroy_world(&app.mw.divisions[d])}
+					app.mw.divisions[d] = loaded
+					app.div_loaded[d] = true
+					app.status_msg = fmt.tprintf("Loaded %s (%d matches)", app.save_path, loaded.matches_played)
 				} else {
 					app.status_msg = fmt.tprintf("Load error: %v", err)
 				}
@@ -332,53 +350,67 @@ main :: proc() {
 		// Main view
 		switch app.view {
 		case .Table:
-			rows := season.standings(&app.world, context.temp_allocator)
-			rl.DrawText("Pos  Club                        P    W    D    L   GF   GA   GD   Pts", 24, 116, 18, rl.Color{160, 185, 210, 255})
-			rl.DrawLine(20, 140, 1180, 140, rl.Color{70, 90, 115, 255})
+			// Division switcher
+			if draw_button({20, 108, 195, 28}, "Premier Division (20)", app.view_div == 0) {app.view_div = 0}
+			if draw_button({222, 108, 185, 28}, "First Division (24)", app.view_div == 1) {app.view_div = 1}
+			legend := app.view_div == 0 ? "Green: Champions Cup (Top 4)   |   Red: Relegation (18-20)" : "Green: Automatic Promotion to Premier Division (Top 3)"
+			rl.DrawText(cstr(legend), 430, 114, 15, rl.Color{160, 185, 210, 255})
+
+			dw := &app.mw.divisions[app.view_div]
+			rows := season.standings(dw, context.temp_allocator)
+			rl.DrawText("Pos  Club                        P    W    D    L   GF   GA   GD   Pts", 24, 146, 17, rl.Color{160, 185, 210, 255})
+			rl.DrawLine(20, 168, 1220, 168, rl.Color{70, 90, 115, 255})
+			row_h := app.view_div == 0 ? 28 : 24
+			font_sz := app.view_div == 0 ? 17 : 15
 			for row, i in rows {
-				ry := i32(148 + i*27)
-				row_rect := rl.Rectangle{20, f32(ry - 2), 1160, 25}
-				if row.team_idx == app.managed_team {
+				ry := i32(174 + i*row_h)
+				row_rect := rl.Rectangle{20, f32(ry - 2), 1200, f32(row_h - 2)}
+				is_managed := app.view_div == app.mw.managed_div && row.team_idx == app.mw.managed_team
+				if is_managed {
 					rl.DrawRectangleRec(row_rect, rl.Color{40, 82, 128, 220})
-				} else if i < 4 {
+				} else if app.view_div == 0 && i < 4 {
 					rl.DrawRectangleRec(row_rect, rl.Color{28, 60, 44, 180})
-				} else if i >= 17 {
+				} else if app.view_div == 0 && i >= 17 {
 					rl.DrawRectangleRec(row_rect, rl.Color{72, 30, 34, 180})
+				} else if app.view_div == 1 && i < 3 {
+					rl.DrawRectangleRec(row_rect, rl.Color{28, 68, 46, 190})
 				} else if i%2 == 1 {
 					rl.DrawRectangleRec(row_rect, rl.Color{24, 32, 44, 180})
 				}
 				if rl.CheckCollisionPointRec(rl.GetMousePosition(), row_rect) && rl.IsMouseButtonPressed(.LEFT) {
+					app.selected_div = app.view_div
 					app.selected_team = row.team_idx
 					app.view = .Squad
 				}
 				line := fmt.tprintf("%2d.  %-25s  %2d   %2d   %2d   %2d   %2d   %2d  %+3d   %3d",
 					row.position, row.name, row.played, row.won, row.drawn, row.lost,
 					row.goals_for, row.goals_against, season.goal_difference(row), row.points)
-				rl.DrawText(cstr(line), 24, ry, 17, rl.RAYWHITE)
+				rl.DrawText(cstr(line), 24, ry, i32(font_sz), rl.RAYWHITE)
 			}
 
 		case .Squad:
-			t := app.world.teams[app.selected_team]
-			title := fmt.tprintf("Squad: %s (%d players | Bal: %s | Wage/wk: %s)",
-				t.name, season.count_active_squad(&app.world, app.selected_team), fmt_money(t.balance), fmt_money(t.weekly_wage_bill))
-			rl.DrawText(cstr(title), 24, 118, 19, rl.Color{140, 210, 165, 255})
-			if !app.has_live_match && app.selected_team != app.managed_team {
-				if draw_button({820, 112, 180, 30}, "Manage This Club", false, true) {
-					app.managed_team = app.selected_team
-					app.world.protected_team_idx = app.managed_team
+			sw := &app.mw.divisions[app.selected_div]
+			t := sw.teams[app.selected_team]
+			title := fmt.tprintf("Squad: %s (%s | %d players | Bal: %s | Wage/wk: %s)",
+				t.name, sw.competition_name, season.count_active_squad(sw, app.selected_team), fmt_money(t.balance), fmt_money(t.weekly_wage_bill))
+			rl.DrawText(cstr(title), 24, 118, 18, rl.Color{140, 210, 165, 255})
+			if !app.has_live_match && (app.selected_div != app.mw.managed_div || app.selected_team != app.mw.managed_team) {
+				if draw_button({960, 112, 180, 30}, "Manage This Club", false, true) {
+					app.mw.managed_club_id = t.club_id
+					season.locate_managed_club(&app.mw)
 					app.status_msg = fmt.tprintf("Now managing %s!", t.name)
 				}
 			}
 			rl.DrawText("Player                     Pos Age  CA  Cond  Apps  Gls   Value     Wage   Status", 24, 152, 16, rl.Color{160, 185, 210, 255})
-			rl.DrawLine(20, 174, 1180, 174, rl.Color{70, 90, 115, 255})
+			rl.DrawLine(20, 174, 1220, 174, rl.Color{70, 90, 115, 255})
 			shown := 0
-			for pr, g in app.world.profiles {
+			for pr, g in sw.profiles {
 				if pr.retired || pr.team_idx != app.selected_team {continue}
-				if shown >= 21 {break}
-				ps := app.world.players[g]
+				if shown >= 22 {break}
+				ps := sw.players[g]
 				pos := pr.gk >= 15 ? "GK" : (pr.defender >= 15 ? "DEF" : (pr.midfielder >= 15 ? "MID" : "FWD"))
-				age := season.player_age(pr, app.world.today)
-				val := season.estimate_player_value(pr, app.world.today)
+				age := season.player_age(pr, sw.today)
+				val := season.estimate_player_value(pr, sw.today)
 				stat := ps.injury_idx >= 0 ? "INJ" : "Fit"
 				line := fmt.tprintf("%-25s  %-3s  %2d %3d  %3d%%   %3d  %3d  %-8s  %-6s  %s",
 					player_name(&app, pr.staff_id), pos, age, pr.current_ability, int(ps.condition)/100,
@@ -389,9 +421,10 @@ main :: proc() {
 			}
 
 		case .Transfers:
-			mt_info := app.world.teams[app.managed_team]
-			rl.DrawText(cstr(fmt.tprintf("Transfer Market — %s | Transfer Budget: %s | Balance: %s",
-				mt_info.name, fmt_money(mt_info.transfer_budget), fmt_money(mt_info.balance))), 24, 116, 19, rl.Color{140, 210, 165, 255})
+			tw := managed_world(&app)
+			mt_info := tw.teams[app.mw.managed_team]
+			rl.DrawText(cstr(fmt.tprintf("Transfer Market (%s) — %s | Budget: %s | Balance: %s",
+				tw.competition_name, mt_info.name, fmt_money(mt_info.transfer_budget), fmt_money(mt_info.balance))), 24, 116, 18, rl.Color{140, 210, 165, 255})
 			for fl, fidx in ([5]string{"ALL", "GK", "DEF", "MID", "FWD"}) {
 				if draw_button({f32(24 + fidx*76), 148, 68, 28}, fl, app.transfer_pos_filt == fidx) {
 					app.transfer_pos_filt = fidx
@@ -399,22 +432,23 @@ main :: proc() {
 			}
 			rl.DrawText("Player                     Club                  Pos Age  CA   Value", 24, 186, 16, rl.Color{160, 185, 210, 255})
 			rl.DrawLine(20, 206, 780, 206, rl.Color{70, 90, 115, 255})
+			min_ca := app.mw.managed_div == 0 ? i16(135) : i16(105)
 			shown_t := 0
-			for pr, g in app.world.profiles {
-				if pr.retired || pr.team_idx == app.managed_team || pr.current_ability < 135 {continue}
+			for pr, g in tw.profiles {
+				if pr.retired || pr.team_idx == app.mw.managed_team || pr.current_ability < min_ca {continue}
 				pos_id := pr.gk >= 15 ? 1 : (pr.defender >= 15 ? 2 : (pr.midfielder >= 15 ? 3 : 4))
 				if app.transfer_pos_filt != 0 && app.transfer_pos_filt != pos_id {continue}
-				if shown_t >= 18 {break}
+				if shown_t >= 19 {break}
 				pos := pos_id == 1 ? "GK" : (pos_id == 2 ? "DEF" : (pos_id == 3 ? "MID" : "FWD"))
-				age := season.player_age(pr, app.world.today)
-				val := season.estimate_player_value(pr, app.world.today)
+				age := season.player_age(pr, tw.today)
+				val := season.estimate_player_value(pr, tw.today)
 				ry := i32(214 + shown_t*28)
 				line := fmt.tprintf("%-25s  %-20s  %-3s  %2d %3d  %s",
-					player_name(&app, pr.staff_id), app.world.teams[pr.team_idx].name, pos, age, pr.current_ability, fmt_money(val))
+					player_name(&app, pr.staff_id), tw.teams[pr.team_idx].name, pos, age, pr.current_ability, fmt_money(val))
 				rl.DrawText(cstr(line), 24, ry+4, 15, rl.RAYWHITE)
 				can_afford := val <= mt_info.transfer_budget && !app.has_live_match
 				if draw_button({690, f32(ry), 82, 24}, "Buy", false, can_afford) {
-					res := season.attempt_transfer(&app.world, app.managed_team, g, val)
+					res := season.attempt_transfer(tw, app.mw.managed_team, g, val)
 					if res == .Accepted {
 						app.status_msg = fmt.tprintf("Signed %s for %s!", player_name(&app, pr.staff_id), fmt_money(val))
 					} else {
@@ -423,28 +457,28 @@ main :: proc() {
 				}
 				shown_t += 1
 			}
-			// Right panel: recent transfers log
-			rl.DrawText("Recent League Transfers", 810, 186, 17, rl.Color{160, 185, 210, 255})
-			rl.DrawLine(806, 206, 1190, 206, rl.Color{70, 90, 115, 255})
-			tr_start := max(0, len(app.world.transfers) - 16)
-			for i in tr_start..<len(app.world.transfers) {
-				tr := app.world.transfers[i]
+			rl.DrawText("Recent Division Transfers", 810, 186, 17, rl.Color{160, 185, 210, 255})
+			rl.DrawLine(806, 206, 1220, 206, rl.Color{70, 90, 115, 255})
+			tr_start := max(0, len(tw.transfers) - 18)
+			for i in tr_start..<len(tw.transfers) {
+				tr := tw.transfers[i]
 				tline := fmt.tprintf("%s -> %s (%s)",
-					player_name(&app, tr.staff_id), app.world.teams[tr.to_team_idx].name, fmt_money(tr.fee))
+					player_name(&app, tr.staff_id), tw.teams[tr.to_team_idx].name, fmt_money(tr.fee))
 				rl.DrawText(cstr(tline), 810, i32(216 + (i - tr_start)*28), 14, rl.Color{195, 215, 235, 255})
 			}
 
 		case .Cup:
-			cup := &app.world.cup
-			win_txt := cup.winner_team_idx >= 0 ? app.world.teams[cup.winner_team_idx].name : "In Progress"
+			prem := &app.mw.divisions[0]
+			cup := &prem.cup
+			win_txt := cup.winner_team_idx >= 0 ? prem.teams[cup.winner_team_idx].name : "In Progress"
 			rl.DrawText(cstr(fmt.tprintf("FA Cup — Round %d/5 | Holder/Winner: %s", min(5, cup.current_round), win_txt)),
 				24, 116, 20, rl.Color{255, 220, 100, 255})
-			rl.DrawLine(20, 144, 1180, 144, rl.Color{70, 90, 115, 255})
+			rl.DrawLine(20, 144, 1220, 144, rl.Color{70, 90, 115, 255})
 			for tie, i in cup.ties {
-				if i >= 22 {break}
+				if i >= 23 {break}
 				ty, tm, td, _ := date.to_ymd(tie.match_date)
-				hn := app.world.teams[tie.home_idx].name
-				an := app.world.teams[tie.away_idx].name
+				hn := prem.teams[tie.home_idx].name
+				an := prem.teams[tie.away_idx].name
 				res_str := "  vs "
 				if tie.played {
 					if tie.penalties {
@@ -461,8 +495,57 @@ main :: proc() {
 				rl.DrawText(cstr(line), 24, i32(154 + i*26), 16, col)
 			}
 
+		case .Europe:
+			ec := &app.mw.euro_cup
+			ewin := len(ec.winner_name) > 0 ? ec.winner_name : "In Progress"
+			rl.DrawText(cstr(fmt.tprintf("European Champions Cup (S%d) — Round %d/4 | Winner: %s",
+				app.mw.season_num, min(4, ec.current_round), ewin)), 24, 116, 20, rl.Color{120, 205, 255, 255})
+			rl.DrawLine(20, 144, 1220, 144, rl.Color{70, 90, 115, 255})
+			for tie, i in ec.ties {
+				if i >= 16 {break}
+				ty, tm, td, _ := date.to_ymd(tie.match_date)
+				hc := ec.clubs[tie.home_idx]
+				ac := ec.clubs[tie.away_idx]
+				res_str := "  vs "
+				if tie.played {
+					if tie.penalties {
+						res_str = fmt.tprintf("%d-%d (p %d-%d)", tie.home_goals, tie.away_goals, tie.home_pen, tie.away_pen)
+					} else if tie.extra_time {
+						res_str = fmt.tprintf("%d-%d (aet)", tie.home_goals, tie.away_goals)
+					} else {
+						res_str = fmt.tprintf("%d - %d", tie.home_goals, tie.away_goals)
+					}
+				}
+				line := fmt.tprintf("%-15s %04d-%02d-%02d  %-24s %-14s %s",
+					season.euro_round_name(tie.round), ty, tm, td, hc.name, res_str, ac.name)
+				col := tie.round == 4 ? rl.Color{255, 215, 70, 255} :
+					((hc.is_english || ac.is_english) ? rl.Color{150, 235, 185, 255} : rl.RAYWHITE)
+				rl.DrawText(cstr(line), 24, i32(154 + i*26), 16, col)
+			}
+
+			// Past seasons honours & promotion/relegation log
+			rl.DrawText("Past Seasons: Honours & Promotion / Relegation", 24, 578, 18, rl.Color{255, 220, 100, 255})
+			rl.DrawLine(20, 602, 1220, 602, rl.Color{70, 90, 115, 255})
+			if len(app.mw.history) == 0 {
+				rl.DrawText("Complete Season 1 to record champions, European winners, and promotion/relegation swaps.", 24, 612, 15, rl.Color{160, 175, 195, 255})
+			} else {
+				h_start := max(0, len(app.mw.history) - 4)
+				for i in h_start..<len(app.mw.history) {
+					hon := app.mw.history[i]
+					ry := i32(612 + (i - h_start)*42)
+					l1 := fmt.tprintf("S%d  Premier: %-20s  Div1: %-20s  FA: %-18s  Euro: %s",
+						hon.season_num, hon.premier_champion, hon.first_div_champion, hon.fa_cup_winner, hon.euro_cup_winner)
+					l2 := fmt.tprintf("    Up: %s, %s, %s   |   Down: %s, %s, %s",
+						hon.promoted_names[0], hon.promoted_names[1], hon.promoted_names[2],
+						hon.relegated_names[0], hon.relegated_names[1], hon.relegated_names[2])
+					rl.DrawText(cstr(l1), 24, ry, 14, rl.RAYWHITE)
+					rl.DrawText(cstr(l2), 24, ry+18, 13, rl.Color{170, 195, 220, 255})
+				}
+			}
+
 		case .Tactics:
-			t := app.world.teams[app.managed_team]
+			tw := managed_world(&app)
+			t := tw.teams[app.mw.managed_team]
 			rl.DrawText(cstr(fmt.tprintf("Tactics & Starting XI — %s", t.name)), 24, 116, 20, rl.Color{140, 210, 165, 255})
 			rl.DrawText("Formation:", 24, 154, 17, rl.Color{170, 195, 220, 255})
 			for f, idx in ([5]season.Formation_Kind{.F_442, .F_433, .F_352, .F_451, .F_532}) {
@@ -480,14 +563,13 @@ main :: proc() {
 			if draw_button({610, 188, 95, 30}, "Normal", app.user_tactic.tackling == .Normal) {app.user_tactic.tackling = .Normal}
 			if draw_button({712, 188, 95, 30}, "Hard", app.user_tactic.tackling == .Hard) {app.user_tactic.tackling = .Hard}
 
-			// Preview selected XI and bench
-			sq := season.select_matchday_squad(&app.world, app.managed_team, app.user_tactic)
+			sq := season.select_matchday_squad(tw, app.mw.managed_team, app.user_tactic)
 			rl.DrawText("Projected Starting XI", 24, 240, 18, rl.Color{160, 185, 210, 255})
 			rl.DrawLine(20, 264, 560, 264, rl.Color{70, 90, 115, 255})
 			for s in 0..<sq.starter_n {
 				g := sq.starters[s]
-				ps := app.world.players[g]
-				pr := app.world.profiles[g]
+				ps := tw.players[g]
+				pr := tw.profiles[g]
 				line := fmt.tprintf("%2d. %-26s  CA:%3d  Cond:%3d%%", s+1, player_name(&app, pr.staff_id), pr.current_ability, int(ps.condition)/100)
 				rl.DrawText(cstr(line), 24, i32(274 + s*28), 16, rl.RAYWHITE)
 			}
@@ -495,24 +577,26 @@ main :: proc() {
 			rl.DrawLine(606, 264, 1150, 264, rl.Color{70, 90, 115, 255})
 			for s in 0..<sq.bench_n {
 				g := sq.bench[s]
-				ps := app.world.players[g]
-				pr := app.world.profiles[g]
+				ps := tw.players[g]
+				pr := tw.profiles[g]
 				line := fmt.tprintf("S%d. %-26s  CA:%3d  Cond:%3d%%", s+1, player_name(&app, pr.staff_id), pr.current_ability, int(ps.condition)/100)
 				rl.DrawText(cstr(line), 610, i32(274 + s*28), 16, rl.Color{185, 200, 220, 255})
 			}
 
 		case .Fixtures:
-			rl.DrawText("Recent / Upcoming Premier Division Fixtures", 24, 116, 20, rl.Color{160, 185, 210, 255})
-			start_idx := max(0, app.world.matches_played - 10)
-			shown := min(20, len(app.world.fixtures) - start_idx)
+			fw := &app.mw.divisions[app.view_div]
+			rl.DrawText(cstr(fmt.tprintf("Recent / Upcoming %s Fixtures", fw.competition_name)), 24, 116, 20, rl.Color{160, 185, 210, 255})
+			start_idx := max(0, fw.matches_played - 10)
+			shown := min(22, len(fw.fixtures) - start_idx)
 			for i in 0..<shown {
-				f := app.world.fixtures[start_idx + i]
+				f := fw.fixtures[start_idx + i]
 				fy, fm, fd, _ := date.to_ymd(f.match_date)
-				hn := app.world.teams[f.home_idx].name
-				an := app.world.teams[f.away_idx].name
+				hn := fw.teams[f.home_idx].name
+				an := fw.teams[f.away_idx].name
 				score := f.played ? fmt.tprintf("%d - %d", f.home_goals, f.away_goals) : "  vs "
 				line := fmt.tprintf("R%02d %04d-%02d-%02d  %-24s %s  %s", f.round, fy, fm, fd, hn, score, an)
-				col := (f.home_idx == app.managed_team || f.away_idx == app.managed_team) ? rl.Color{255, 220, 100, 255} : (f.played ? rl.RAYWHITE : rl.Color{160, 175, 195, 255})
+				is_user := app.view_div == app.mw.managed_div && (f.home_idx == app.mw.managed_team || f.away_idx == app.mw.managed_team)
+				col := is_user ? rl.Color{255, 220, 100, 255} : (f.played ? rl.RAYWHITE : rl.Color{160, 175, 195, 255})
 				rl.DrawText(cstr(line), 24, i32(148 + i*26), 17, col)
 			}
 
@@ -521,14 +605,14 @@ main :: proc() {
 				app.view = .Table
 				break
 			}
+			lw := &app.mw.divisions[app.live_match_div]
 			lm := &app.live_match
-			user_side := lm.home_idx == app.managed_team ? 0 : 1
-			hn := app.world.teams[lm.home_idx].name
-			an := app.world.teams[lm.away_idx].name
+			user_side := lm.home_idx == app.mw.managed_team ? 0 : 1
+			hn := lw.teams[lm.home_idx].name
+			an := lw.teams[lm.away_idx].name
 
-			// Scoreboard banner
-			rl.DrawRectangle(20, 110, 1180, 74, rl.Color{26, 38, 54, 255})
-			rl.DrawRectangleLinesEx({20, 110, 1180, 74}, 1, rl.Color{90, 120, 155, 255})
+			rl.DrawRectangle(20, 110, 1220, 74, rl.Color{26, 38, 54, 255})
+			rl.DrawRectangleLinesEx({20, 110, 1220, 74}, 1, rl.Color{90, 120, 155, 255})
 			phase_txt := "PRE-MATCH"
 			switch lm.phase {
 			case .Pre_Match:   phase_txt = "PRE-MATCH"
@@ -539,9 +623,8 @@ main :: proc() {
 			}
 			score_txt := fmt.tprintf("%s  %d - %d  %s", hn, lm.goals[0], lm.goals[1], an)
 			rl.DrawText(cstr(score_txt), 40, 122, 28, rl.Color{255, 230, 120, 255})
-			rl.DrawText(cstr(fmt.tprintf("%d'  [%s]", lm.minute, phase_txt)), 940, 128, 22, rl.Color{150, 230, 175, 255})
+			rl.DrawText(cstr(fmt.tprintf("%d'  [%s]", lm.minute, phase_txt)), 960, 128, 22, rl.Color{150, 230, 175, 255})
 
-			// Live stats strip
 			tot_poss := max(1, lm.possession_ticks[0] + lm.possession_ticks[1])
 			h_poss := lm.possession_ticks[0] * 100 / tot_poss
 			stats := fmt.tprintf("Shots: %d-%d   On Target: %d-%d   Possession: %d%%-%d%%   Corners: %d-%d   Yellows: %d-%d",
@@ -549,27 +632,27 @@ main :: proc() {
 				h_poss, 100 - h_poss, lm.corners[0], lm.corners[1], lm.yellows[0], lm.yellows[1])
 			rl.DrawText(cstr(stats), 40, 158, 16, rl.Color{175, 200, 225, 255})
 
-			// Match controls
 			space_pressed := rl.IsKeyPressed(.SPACE)
 			if lm.phase == .Pre_Match {
 				if draw_button({20, 194, 150, 32}, "Kick Off (SPACE)", false, true) || space_pressed {
-					_ = season.step_live_match_minute(&app.world, lm, app.random_table)
+					_ = season.step_live_match_minute(lw, lm, app.random_table)
 					app.match_playing = true
 				}
 			} else if lm.phase == .Half_Time {
 				if draw_button({20, 194, 175, 32}, "Start 2nd Half (SPACE)", false, true) || space_pressed {
-					_ = season.step_live_match_minute(&app.world, lm, app.random_table)
+					_ = season.step_live_match_minute(lw, lm, app.random_table)
 					app.match_playing = true
 				}
 			} else if lm.phase == .Full_Time {
 				if draw_button({20, 194, 210, 32}, "Finish & Continue (SPACE)", false, true) || space_pressed {
-					_ = season.commit_live_match(&app.world, lm)
+					_ = season.commit_live_match(lw, lm)
 					season.destroy_live_match(lm)
 					app.has_live_match = false
-					// Finish remaining 9 fixtures of the day + daily recovery
-					_, _ = season.step_day(&app.world, app.random_table)
+					// Finish remaining fixtures across both divisions & Europe + daily recovery
+					_ = season.step_multi_league_day(&app.mw, app.random_table)
 					app.view = .Table
-					app.status_msg = fmt.tprintf("Matchday complete (%d/380 matches played)", app.world.matches_played)
+					app.status_msg = fmt.tprintf("Matchday complete — Prem %d/380, Div1 %d/552",
+						app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
 					break
 				}
 			} else {
@@ -579,7 +662,6 @@ main :: proc() {
 				}
 			}
 
-			// Speed buttons & Instant FT
 			for sp_lbl, sidx in ([3]string{"Slow", "Normal", "Fast"}) {
 				if draw_button({f32(240 + sidx*82), 194, 76, 32}, sp_lbl, app.match_speed_idx == sidx) {
 					app.match_speed_idx = sidx
@@ -588,13 +670,12 @@ main :: proc() {
 			if lm.phase != .Full_Time {
 				if draw_button({494, 194, 110, 32}, "Instant FT") {
 					for lm.phase != .Full_Time {
-						if !season.step_live_match_minute(&app.world, lm, app.random_table) {break}
+						if !season.step_live_match_minute(lw, lm, app.random_table) {break}
 					}
 					app.match_playing = false
 				}
 			}
 
-			// Live mentality tweak for user's side
 			rl.DrawText("Mentality:", 630, 202, 16, rl.Color{170, 195, 220, 255})
 			for mn, midx in ([3]season.Mentality_Kind{.Defensive, .Normal, .Attacking}) {
 				if draw_button({f32(718 + midx*108), 194, 100, 32}, season.mentality_name(mn), lm.squads[user_side].tactic.mentality == mn) {
@@ -602,25 +683,23 @@ main :: proc() {
 				}
 			}
 
-			// Left panel: Live Commentary feed
 			rl.DrawText("Live Commentary", 24, 240, 18, rl.Color{160, 185, 210, 255})
-			rl.DrawRectangle(20, 264, 650, 470, rl.Color{22, 30, 42, 255})
-			rl.DrawRectangleLinesEx({20, 264, 650, 470}, 1, rl.Color{65, 85, 110, 255})
-			max_lines := 17
+			rl.DrawRectangle(20, 264, 650, 490, rl.Color{22, 30, 42, 255})
+			rl.DrawRectangleLinesEx({20, 264, 650, 490}, 1, rl.Color{65, 85, 110, 255})
+			max_lines := 18
 			ev_start := max(0, len(lm.events) - max_lines)
 			for i in ev_start..<len(lm.events) {
 				line, col := format_event_line(&app, lm.events[i])
 				rl.DrawText(cstr(line), 32, i32(274 + (i - ev_start)*26), 16, col)
 			}
 
-			// Right panel: User XI + Bench (click starter then bench to substitute)
 			sq := &lm.squads[user_side]
 			rl.DrawText(cstr(fmt.tprintf("Your XI (Subs %d/3 — click player then sub)", sq.subs_made)), 690, 240, 17, rl.Color{140, 210, 165, 255})
 			for s in 0..<sq.starter_n {
 				g := sq.starters[s]
-				ps := app.world.players[g]
-				pr := app.world.profiles[g]
-				r_rect := rl.Rectangle{690, f32(266 + s*25), 500, 23}
+				ps := lw.players[g]
+				pr := lw.profiles[g]
+				r_rect := rl.Rectangle{690, f32(266 + s*25), 520, 23}
 				if app.sub_out_slot == s {
 					rl.DrawRectangleRec(r_rect, rl.Color{52, 96, 142, 220})
 				} else if s%2 == 1 {
@@ -638,14 +717,14 @@ main :: proc() {
 			rl.DrawText("Bench:", 690, 554, 17, rl.Color{160, 185, 210, 255})
 			for b in 0..<sq.bench_n {
 				g := sq.bench[b]
-				ps := app.world.players[g]
-				pr := app.world.profiles[g]
-				b_rect := rl.Rectangle{690, f32(578 + b*28), 500, 25}
+				ps := lw.players[g]
+				pr := lw.profiles[g]
+				b_rect := rl.Rectangle{690, f32(578 + b*28), 520, 25}
 				can_sub := !sq.bench_used[b] && sq.subs_made < 3 && app.sub_out_slot >= 0 && lm.phase != .Full_Time
 				bg := sq.bench_used[b] ? rl.Color{32, 34, 38, 180} : (can_sub ? rl.Color{34, 72, 54, 220} : rl.Color{28, 38, 52, 180})
 				rl.DrawRectangleRec(b_rect, bg)
 				if can_sub && rl.CheckCollisionPointRec(rl.GetMousePosition(), b_rect) && rl.IsMouseButtonPressed(.LEFT) {
-					if season.make_substitution(&app.world, lm, user_side, app.sub_out_slot, b) {
+					if season.make_substitution(lw, lm, user_side, app.sub_out_slot, b) {
 						app.sub_out_slot = -1
 					}
 				}

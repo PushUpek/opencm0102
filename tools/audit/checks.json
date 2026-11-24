@@ -10592,6 +10592,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ career systems: club finances, weekly wages & gate receipts, transfer market with negative controls + AI deals, 3-season player development/aging/retirements/regens, 3 full FA Cup knockouts with extra time & penalties, CMSV v2 save/load roundtrip, and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_multi_league",
+      "checker": "tools/check_multi_league",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "multi_league=true seasons=3 matches=2796 swaps=2 euro_cups=3 repeat_identical=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ multi-league world (English Premier Division 20 clubs + English First Division 24 clubs) across 3 full seasons (2,796 league matches) with 3-down/3-up promotion & relegation roster swaps, European Champions Cup (top 4 Premier + 12 top European clubs from Spain/Italy/Germany/France), bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }
