@@ -1,0 +1,38 @@
+{
+  "label": "g4-league-20261119e",
+  "capability": 121,
+  "metadata": "Same-entry raw reserve templates, no native slot assignment or helper result",
+  "added_indices": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "previous_cases": 22,
+  "cases": 32,
+  "deferred_fields": [
+    "x.current.first_mask",
+    "penalty.tactical_flag",
+    "working.player.slot and alternate_slot"
+  ],
+  "deferred_binding": "loop_refresh_player rejects inactive callers and replaces these fields from actual active slot/tactics before invoking refresh",
+  "inputs_sha256": {
+    "research/experiments/g4-league-20261119e-coach120-context.json": "2160f074a8ea4efea1dc323bacdcb3ad3f176b414a29cd5c471cc474c8019c62",
+    "build/g4-league-20261119e.input.json": "dcbfffef9891198ca1e8595dcfa97b5e55b5b54c0e97f5ace144522518486cb5",
+    "build/g4-league-20261119e.refresh-input.json": "10644fbe4b277342a0c194ea002e2ed9a42072f53de6b242a41c60634f22c582",
+    "build/g4-league-20261119e.coach120.corpus.bin": "b30642f3bb83d4812aab8ba78a86f4229cc5e8d8e119a5e2e58d5fd5ff2f8b84",
+    "build/g4-league-20261119e.loop-refresh-v120.json": "ee75f225290f2b95213e26f90122ea2157efb2afe2282390d3a26b458c0ab8db"
+  },
+  "outputs_sha256": {
+    "build/g4-league-20261119e.coach121.corpus.bin": "709b597d32792f981bf9de3c6a66740b16a3d81f677e71b09bb88d4affb188e8",
+    "build/g4-league-20261119e.loop-refresh-v121.json": "470fbd87e7c7c8e6669421d6e52f576abe67ae36463ee19aa304f016c0ce91a7"
+  },
+  "script_sha256": "c0398698d7b8958a4cac4822548194bc976b56977fb64a106c1728f600d01f96",
+  "adapter_sha256": "fa544979e47c1fbe0680a66f56112de798a40f46041fe2fe9ac67662925fcc27"
+}

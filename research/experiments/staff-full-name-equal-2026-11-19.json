@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-19T08:39:02.372925+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 8192,
+  "mismatches": 0,
+  "positive_results": 727,
+  "repeat_identical": true,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "control_word_and_top_preserved": true,
+  "mutation_controls": [
+    "compare",
+    "length",
+    "text"
+  ],
+  "populated_alias_table_unknown": true,
+  "checker_stdout": "cases=8192 staff_full_name_equal=true mismatches=0 positives=727 alias_guard=true",
+  "corpus_sha256": "c61bd6348195313a2c2721220d52796a66356501755a7a6357b993f90c89ac56",
+  "oracle_sha256": "ad806ddd98dd9d31b1936dc5e5ceb66c9e0a9c71e2b098ff9c4aa2061260c147",
+  "checker_sha256": "0852f06ed1daa7906f3a4c2c03738f64f7cf95bf55356c4cc6d4bf2c436de3dd",
+  "sources_sha256": {
+    "src/sim/records/staff_full_name_equal.odin": "ead1ba3bde4d2fa0ee622a0231a12c1009e9e0c8a042adbf91cf601bc69df333",
+    "tools/check_staff_name_equal/main.odin": "46645dcc89e5b4d1fc94d9f28673a3623d64e04f483e21861bd5cd8cede26191",
+    "tools/penalty_oracle/staff_name_equal.c": "79d0a52bdbc9aa396dea802ddae0fb67283b408cedbb1cba6e154c5059280ecb",
+    "tools/penalty_oracle/late_player_publication.c": "da979be53f836652b7db8a9cc40b37d5ff240034e46182420a97f5a4064864c5",
+    "tools/penalty_oracle/prepare_staff_name_equal.py": "85b23438c684da00c2601c0569362dc8e05a74da4ab94dd29477873fe63eb182",
+    "tools/penalty_oracle/run_staff_name_equal.py": "c211bfe18b84c56ea66af84ec1156322a1f17bb1cb8072b1ce7b89db3e2a2ac1",
+    "build/staff-name-equal-relocations.inc": "dc275bab910a97f33649d66d15e02d5c501c0947dc603f1510f1dc6a23b1d57f",
+    "build/staff-name-equal-hooks.inc": "576430a7f3cd5529dc92d6272339a5715db54b244461ff26475e6fb379b2d7c0"
+  },
+  "scope": "Actual0084B8B0 calling actual0053DBA0 mode1 and00600740 with raw NULL/empty names,first/last/common override,case-sensitive bytes,initialized session/current-human roots and empty alias table. Only sprintf CRT primitive supplied by harness; no name helper answer substituted.500-byte output/length/equality,repeat,CW/TOP,three mutations; populated aliases remain unknown. No full-match acceptance."
+}

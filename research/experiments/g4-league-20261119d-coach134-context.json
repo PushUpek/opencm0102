@@ -1,0 +1,59 @@
+{
+  "label": "g4-league-20261119d",
+  "capability": 134,
+  "counts": {
+    "default": 17,
+    "custom": 28
+  },
+  "template_bytes": 6371,
+  "statistics_bytes": 40,
+  "allocated": [
+    327680,
+    616656
+  ],
+  "metadata": "FF900 FMB1: default/custom counts and normalized bank/statistics/raw145-byte source-row locations",
+  "source_rows": [
+    {
+      "side": 0,
+      "alternate": false,
+      "source_row": 905,
+      "address": 55836857,
+      "initial_formation": 17
+    },
+    {
+      "side": 0,
+      "alternate": true,
+      "source_row": 905,
+      "address": 55836857,
+      "initial_formation": 17
+    },
+    {
+      "side": 1,
+      "alternate": false,
+      "source_row": 2491,
+      "address": 56066827,
+      "initial_formation": 0
+    },
+    {
+      "side": 1,
+      "alternate": true,
+      "source_row": 4278,
+      "address": 56325942,
+      "initial_formation": 0
+    }
+  ],
+  "inputs_sha256": {
+    "research/experiments/g4-league-20261119d-coach133-context.json": "f6a4020c11e10d85c64060faaad15935b35b3d46a2258c2d078bec42f382f154",
+    "build/g4-league-20261119d.input.json": "9b80e5620de36303b397f84893caa46d1d91375eb16195978ee6f036f2c577a8",
+    "build/g4-league-20261119d.formation-input.json": "dc57ac263de4d0943b0be947f6280209ecfc06c11319c8e978413b90928445ff",
+    "build/g4-league-20261119d.refresh-input.json": "ade7b6f3cc7d4a78577e26a4969daf35ccbb9127462be2273dd645ae82ca78ad",
+    "build/g4-league-20261119d.coach133.corpus.bin": "a7a61d4132b9428301e84ecf01da3e7c99d6478b6b12167379fd42a1d737a53d",
+    "build/g4-league-20261119d.loop-refresh-v133.json": "7d65969a99bc112f4daafeb3a6be7ffbf6bde6b551f7cc16564b582709b9d335"
+  },
+  "outputs_sha256": {
+    "build/g4-league-20261119d.coach134.corpus.bin": "af4d35dbec42cadd6114a7ed96536cb2a37fff83bdd0d97d8b780a962b338e9d",
+    "build/g4-league-20261119d.loop-refresh-v134.json": "29b2e211b9957f0aaa37bf773a0b556d650440b3f88a056f963cc9839aa1f0dc"
+  },
+  "script_sha256": "83551fe3af86d5abf831254a41431cee90d25d74c9da96fa692253c6b906d3da",
+  "scope": "Only raw banks/statistics and source rows from this exact held entry; no template score, selected formation, RNG result or later match state supplied. No other session is backfilled."
+}

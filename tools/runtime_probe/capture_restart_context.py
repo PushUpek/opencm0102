@@ -48,7 +48,7 @@ def capture_restart_context(reader, raw):
         raise AssertionError('Restart graph depth exceeds capture budget')
     info = {u32(data, 0x61) for data in captured_staff.values()} - {0}
     rows += reader.read([('restart-info-' + hex(address), address, 64) for address in sorted(info)] +
-                        [('restart-manager-' + hex(address), address, 34) for address in sorted(details - {0})] +
+                        [('restart-manager-' + hex(address), address, 70) for address in sorted(details - {0})] +
                         [('restart-nation-' + hex(address), address, 4) for address in sorted(nations - {0})])
     assert reader.read([(r['label'], r['address'], r['size']) for r in rows]) == rows, \
         'Restart dependencies changed during traversal'

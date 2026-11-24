@@ -4,7 +4,8 @@ import r "../random"
 
 // Raw parameters for the non-national, ordinary-stage006D26B0 path.
 // Output flag pointer is non-NULL; its007172D0 attribute effect is included.
-// Link lookup is supported only when raw inputs prove its early NULL return.
+// Link lookup accepts early NULL or raw first/second links matching the club.
+// Alias fallback remains unsupported; no selected helper answer is accepted.
 Late_Player_Publication_Input :: struct {
  precision:n.Precision,
  random:r.State,
@@ -24,6 +25,13 @@ Late_Player_Publication_Input :: struct {
  database_row_present:bool,
  database_row:[79]u8,
  quality_head:u32,
+ league_inputs_present:bool,
+ competition_id:i32,
+ classification_ids:[9]i32,
+ quality_records_present:[2]bool,
+ quality_records:[2][80]u8,
+ staff_age:i8,
+ club_strength:i16,
 }
 Late_Player_Publication_Result :: struct {ratings:[3]i16,attribute17:i8,random:r.State}
 
@@ -32,16 +40,32 @@ late_player_publication :: proc(input:Late_Player_Publication_Input,table:[]i32)
  if !r.valid(input.random,table,pc)||input.stage>=8||input.competition_strength<0||input.competition_strength>20||input.opposition_strength<0||input.opposition_strength>10000{return {},false}
  if input.relation9<0||input.relation9>10000||input.relation11<0||input.relation11>10000||input.relation13<0||input.relation13>10000||input.potential<0||input.potential>200||input.activity<0||input.activity>10000||input.temperament<0||input.temperament>20||input.attribute17<0||input.attribute17>20{return {},false}
  if input.club_limit_235c<0||input.club_limit_235c>1000000||input.partition_2350<0||input.partition_2350>1000000||i64(input.club_id)>=i64(input.club_limit_235c)-2*i64(input.partition_2350){return {},false}
- if input.fixture_id!= -2&&input.fixture40==0&&input.world_pointer!=0{return {},false}
+ if input.fixture_id!= -2&&input.fixture40==0&&input.world_pointer!=0&&!input.league_inputs_present{return {},false}
  if input.history_sum>>63!=0||input.history_count>>63!=0||input.history_sum>>52&2047==2047||input.history_count>>52&2047==2047{return {},false}
  score,valid:=n.sb_f32(input.score_bits);if !valid||n.sb_compare(score,n.sb_int(0))<0||n.sb_compare(score,n.sb_int(10))>0{return {},false}
- base:=i32(input.competition_strength);if input.fixture_id== -2{base=5}else if input.fixture40!=0{base=(i32(input.opposition_strength)/500+i32(input.competition_strength))/2};base=min(base,20)
+ base:=i32(input.competition_strength);if input.fixture_id== -2{base=5}else if input.fixture40!=0{base=(i32(input.opposition_strength)/500+i32(input.competition_strength))/2}else if input.world_pointer!=0{
+  for id in input.classification_ids{if id==input.competition_id{base=max(base,15);break}}
+ };base=min(base,20)
  //004CF5F0: out-of-range staff, a negative DB index, or index0 with a
  //NULL raw list head return before consulting a link. Other cases stay open.
+ quality_kind: i32 = -1
  if base>10&&input.staff_id<input.staff_limit{
   if !input.database_row_present{return {},false}
   index:=transmute(i32)(u32(input.database_row[0])|u32(input.database_row[1])<<8|u32(input.database_row[2])<<16|u32(input.database_row[3])<<24)
-  if index>=0&&!(index==0&&input.quality_head==0){return {},false}
+  if index>=0&&input.quality_head+u32(index)*80!=0{
+   if !input.quality_records_present[0]{return {},false}
+   link:=input.quality_records[0]
+   club:=transmute(i32)(u32(link[4])|u32(link[5])<<8|u32(link[6])<<16|u32(link[7])<<24)
+   if club!=input.club_id{
+    second:=transmute(i32)(u32(input.database_row[4])|u32(input.database_row[5])<<8|u32(input.database_row[6])<<16|u32(input.database_row[7])<<24)
+    if second<0||input.quality_head+u32(second)*80==0||!input.quality_records_present[1]{return {},false}
+    link=input.quality_records[1]
+    club=transmute(i32)(u32(link[4])|u32(link[5])<<8|u32(link[6])<<16|u32(link[7])<<24)
+    if club!=input.club_id{return {},false}
+   }
+   if input.staff_age<0||input.club_strength<0||input.club_strength>10000{return {},false}
+   quality_kind=i32(link[0x4F]>>4)
+  }
  }
  if input.history_count&0x7FFFFFFFFFFFFFFF!=0&&input.history_sum&0x7FFFFFFFFFFFFFFF==0{return {},false}
  for bits in ([2]u64{input.history_sum,input.history_count}){if bits&0x7FFFFFFFFFFFFFFF!=0&&bits>>52&2047==0{return {},false}}
@@ -96,8 +120,25 @@ late_player_publication :: proc(input:Late_Player_Publication_Input,table:[]i32)
   low:=late_pub_sub(n.sb_int(old[j]),late_pub_mul(factor,n.sb_int(j==2?500:250),pc),pc)
   high:=late_pub_add(n.sb_int(old[j]),late_pub_mul(factor,n.sb_int(j==0?375:j==1?300:base*100),pc),pc)
   result:=late_pub_maxb(low,late_pub_minb(n.sb_int(value),high,pc),pc)
-  provisional[j]=clamp(i32(i16(n.sb_ftol(result))),1,10000)
+  provisional[j]=i32(i16(n.sb_ftol(result)))
  }
+ if quality_kind>=0{
+  // Original00945FF0 receives (min(age,19)/19)^3 through a double
+  // spill and restores caller precision before multiplication by0.5.
+  x:=late_pub_store64(late_pub_mul(n.sb_int(min(i32(input.staff_age),19)),n.sb_f64(0x3FAAF286BCA1AF28),pc),pc)
+  cube:=late_pub_mul(late_pub_mul(x,x,.Bits_53),x,.Bits_53)
+  factor:=late_pub_store32(late_pub_mul(cube,n.sb_f64(0x3FE0000000000000),pc),pc)
+  floor:i32
+  if quality_kind>=1&&quality_kind<=5{
+   value:=late_pub_mul(n.sb_int(i32(input.club_strength)),factor,pc)
+   if quality_kind==1{value=late_pub_mul(value,n.sb_f64(0x3FF3333333333333),pc)}
+   if quality_kind==2{value=late_pub_mul(value,n.sb_f64(0x3FF199999999999A),pc)}
+   if quality_kind==4{value=late_pub_mul(value,n.sb_f64(0x3FE999999999999A),pc)}
+   floor=i32(i16(n.sb_ftol(value)))
+  }
+  if provisional[1]<floor{provisional[1]=i32(i16(n.sb_ftol(late_pub_add(late_pub_mul(n.sb_int(provisional[1]),n.sb_f64(0x3FECCCCCCCCCCCCD),pc),late_pub_mul(n.sb_int(floor),n.sb_f64(0x3FB999999999999A),pc),pc))))}
+ }
+ for j in 0..<3{provisional[j]=clamp(provisional[j],1,10000)}
  return {{i16(provisional[1]),i16(provisional[0]),i16(provisional[2])},i8(attr),state},true
 }
 

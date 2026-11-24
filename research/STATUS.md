@@ -1,4 +1,44 @@
-# STATUS — 2026-11-07
+# STATUS — 2026-11-24
+
+## G4 domknięta dla pełnego meczu ligowego (2026-11-24)
+
+**Capability 157: 783/783 kroki własnego Leeds United – Manchester United 1:0**
+(Premier Division, 26 sierpnia 2001, Elland Road, `Ferdinand og 7'`), od Kick Off
+(`root 0`, `clock 0`) przez własne HT (`root 387`, `status 4`, `clock 495`,
+`period 990`) do własnego FT (`root 782`, `status 2`, `clock 1011`, `period 0`).
+**612 113** uporządkowanych losowań RNG silnika i **110** losowań wywołującego,
+**828** zdarzeń akcji (`143/143` `command 11`), **1 566** pełnych próbek
+zawodników `40×446B` i kolejki/fizyki, kompletny rejestr zdarzeń (`15 → 23`)
+oraz końcowa arena **1 MiB** — **0 różnic**.
+Powtórka identyczna, **4/4 mutacje negatywne** wykryte (arena 1 MiB, rejestr
+zdarzeń, RNG, pełny rekord zawodnika); pełny audyt: **577 PASS / 7 KNOWN-RED /
+0 FAIL** (`research/experiments/regression-20261124-190913.json`), 9/9 pakietów
+Odin PASS. Nowy check regresyjny: `loop_g4_league_20261124b_coach157_full_match`.
+G4 odebrana dla pełnego meczu ligowego z przechwyconym kontekstem wejściowym;
+dogrywka, seria rzutów karnych, czerwone kartki i inne rozgrywki pozostają
+osobnym zakresem. Starsze checki zachowane bez zmian.
+[Dowody, kryteria i granice odbioru](G4-LEAGUE-2026-11-18.md).
+
+## G4: pełny mecz ligowy —2026-11-19
+
+**G4 otwarta; G2 odebrana w dotychczasowym zakresie.** Najnowszy
+pełny pomiar E:Bolton–Manchester United1:3,715 natywnych kroków,
+HT357/FT714,534263 RNG silnika i131 wywołującego,1430 próbek40×446B.
+Brak luk RNG i zmian zawodników między krokami;6 instrukcji przywróconych.
+28 dokładnych źródeł pozyskiwania przypiętych;nowy kolektor danych
+sezonowych wykonał osobne odczyty na zatrzymanym wejściu i wyjściu.
+
+Własny replay155 E:123 pełne kroki,clock0→184,94144 zgodne RNG,
+246 próbek kolejki/fizyki;niezależnie247 zgodnych pełnych próbek
+zawodników wraz z następnym wejściem.Mutacja wykryta,plik przywrócony.
+Następna granica006E2F20 w kroku123;nie zaliczamy własnego HT/FT.
+Port D151 poprawiono z8 do104 pełnych kroków/80797 RNG i209 pełnych
+próbek;następna granica006F7EA1 to faul w polu karnym. C159 zachowane.
+Nowa gałąź preferencji sezonowej trenera:49152 porównania całego
+oryginalnego006E2F20 dla9A0CB/9A1CB,0 różnic,powtórka i3 mutacje.
+Dowód obejmuje zerową flagę sezonową;dodatnia pozostaje unknown.
+Pełny własny mecz ligi,końcowa publikacja i arena1MiB nadal do odbioru.
+[Dowody i pozostałe warunki](G4-LEAGUE-2026-11-18.md).
 
 ## G2 domknięta dla pełnego zapisanego meczu (2026-11-18)
 

@@ -17,6 +17,19 @@ loop_coach_league :: proc(s:^Match_State,club:u32)->(bool,bool){
   members,valid:=loop_coach_league_members(a,row);if !valid{return false,false};children[j].members=members
  }
  i.children=children[:count];i.members,ok=loop_coach_league_members(a,league);if !ok{return false,false}
+ standings_rows:[128*0x76]u8
+ if read_u32(a,0xFF324)>=140&&read_u32(league,8)!=0{
+  if read_u32(a,0xFF700)!=0x314D4F44||read_u32(league,8)!=read_u32(a,0xFF70C){return false,false}
+  stats,found:=loop_record(a,read_u32(league,8),0x56A);if !found{return false,false}
+  n:=int(read_u32(stats,0x14));if n>128||n!=int(read_u32(a,0xFF710)){return false,false}
+  copy(i.standings[:],stats);i.standings_present=true
+  for j in 0..<n{
+   row,valid:=loop_record(a,read_u32(a,0xFF718+j*4),0x76);if !valid{return false,false}
+   copy(standings_rows[j*0x76:][:0x76],row)
+  }
+  i.standings_rows=standings_rows[:n*0x76]
+  own,valid:=loop_record(a,club,4);if !valid{return false,false};i.club_id=read_i32(own,0)
+ }
  return rec.coach_league_eligibility(i)
 }
 @(private)

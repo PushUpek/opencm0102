@@ -99,9 +99,22 @@ loop_receive_selector :: proc(s:^Match_State,table:[]i32,p:int,shot:^Loop_Shot_C
    first_command=50;fallback_command=12;bonus_command=50
    // Context59 skips the cover calculation at006C8CE7.
   }else if after_shot {
-   if role!=1||g.position_box_target(initial.side,i8(record[0x102]),i8(record[0x103])) {
-    base:=i32(4);if read_u16(record,0x198)&0x100!=0{base=2}
-    if role==1{base=a[0x8EB3]!=0?i32(5):i32(30)}
+   keeper_out:=read_u32(a,0xFF324)>=157&&shot.keeper_out!=0
+   skip_gate:=false
+   if role==1 {
+    if !g.position_box_target(initial.side,i8(record[0x102]),i8(record[0x103])){skip_gate=true}
+   } else if keeper_out&&record[0x105]!=0 {
+    skip_gate=true
+   }
+   if !skip_gate {
+    base:=i32(4)
+    if role==1 {
+     if a[0x8EB3]!=0{base=5}else if keeper_out{base=6}else{base=30}
+    } else if keeper_out {
+     base=2
+    } else if read_u16(record,0x198)&0x100!=0 {
+     base=2
+    }
     raw_factor,valid_factor:=n.sb_f32(factor.factor);if !valid_factor{return {subject=p}}
     quotient,valid_quotient:=n.sb_div(n.sb_int(base),raw_factor,pc);if !valid_quotient{return {subject=p}}
     admission_value,ok=r.bounded(&s.model.random,table,n.sb_ftol(quotient),pc);if !ok{return {subject=p}}

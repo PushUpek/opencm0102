@@ -11,11 +11,24 @@ loop_shot_after_contest :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_
  special:=g.action_post_special(i8(selected[2]))
  direction_flags:=s.loop_receive_direction_values
  if !skip_direction&&a[0x8EBB]!=0&&g.position_box_target(u8(side==0),i8(defender[0x102]),i8(defender[0x103])) {
-  if special||direction_flags[2]!=0{return {ok=true,subject=p,boundary=0x00702608}}
-  draw,valid:=r.bounded(&s.model.random,table,i32(i16(read_u16(defender,0x31))),s.model.precision);if !valid{return {subject=p}}
-  if draw< -10{return {ok=true,subject=p,boundary=0x00702608}}
+  announce:=special||direction_flags[2]!=0
+  if !announce{draw,valid:=r.bounded(&s.model.random,table,i32(i16(read_u16(defender,0x31))),s.model.precision);if !valid{return {subject=p}};announce=draw< -10}
+  if announce{
+   if read_u32(a,0xFF324)<153||s.loop_checkpoint==0x00702608{return {ok=true,subject=p,boundary=0x00702608}}
+   draw,valid:=r.bounded(&s.model.random,table,3,s.model.precision);if !valid{return {subject=p}}
+   if draw!=0{message:=loop_commentary_apply(s,table,p,{0x2168,FIXTURE_BASE,u32(defender[0x2E]),u32(defender[0x27]),255,255,0,1});if !message.ok||message.boundary!=0{return message}}
+  }
  }
- if !skip_direction&&s.loop_receive_direction_result!=0{return {ok=true,subject=p,boundary=0x00702544}}
+ if !skip_direction&&s.loop_receive_direction_result!=0{
+  if read_u32(a,0xFF324)<155||s.loop_checkpoint==0x00702544{return {ok=true,subject=p,boundary=0x00702544}}
+  draw,valid:=r.bounded(&s.model.random,table,50,s.model.precision);if !valid{return {subject=p}}
+  if draw!=0||shot.pending_event==4||selected[3]!=0{return loop_shot_direction_apply(s,table,p)}
+  //00702573 stores the pending direction slot, then continues argument4=2.
+  values:=s.loop_receive_direction_values
+  _=commentary_slot_write(a,u16(selected[2]),selected[0],FIXTURE_BASE+u32(p),0,u8(s.loop_receive_direction_result),a[p+0x102],a[p+0x103],values[0],values[1])
+  changed:=shot;changed.pending_event=2
+  return loop_shot_after_contest(s,table,p,changed,true)
+ }
  if !skip_direction&&direction_flags[2]!=0{return {ok=true,subject=p,boundary=0x00702651}}
  put_u16(defender,0x198,u16(i16(i8(selected[2]))))
  defender[4]+=1

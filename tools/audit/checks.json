@@ -10269,6 +10269,231 @@
       "report": "research/experiments/g2-publication140-full-match-result-2026-11-18.json",
       "profile": "core",
       "validation": "G2 scoped to captured K\u00f6ln-Manchester United Friendly0:3. Same held initial graph with opt-in138:739 complete roots, own HT366/status4 and FT738/status2, clock0..1027/period0,575609 ordered RNG,1478 queues/physics. All1MiB terminal arena bytes and complete native event registry compared, no masked offsets; separate40x446B comparison1478 samples. PUB2 captured empty publication list/nonzero switch, raw human session and classification fields; notification trait gates false for captured31 staff. Component ratings use validated196608-case models. New replay input contains no native helper answers; final bytes consumed only by checker. Archive32 preserves prior137/570 before this extension."
+    },
+    {
+      "id": "late_player_league_publication",
+      "checker": "tools/check_late_player_league_publication",
+      "corpus": "build/late-player-league-publication-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=196608 late_player_league_publication=true mismatches=0",
+      "report": "research/experiments/late-player-league-publication-2026-11-18.json",
+      "profile": "core",
+      "validation": "Actual006D26B0/007172D0, raw first/second club-matching quality records and nine classification IDs; PC24/53/64, repeat,CW/TOP,ordered RNG and nine output mutations. Alias fallback remains unsupported. Independent component, no G4 full-match acceptance."
+    },
+    {
+      "id": "league_publication_capture_graph",
+      "checker": "tools/runtime_probe/check_league_publication_capture.py",
+      "binary": true,
+      "args": [],
+      "expect": "league publication capture checks=14 mismatches=0",
+      "profile": "core",
+      "validation": "Controlled reader verifies ten raw league globals and rejects drift of every address; preserves v1 default and adds v2 only on opt-in. No live capture/equality claim."
+    },
+    {
+      "id": "full_time_league_gate",
+      "checker": "tools/check_full_time_league_gate",
+      "corpus": "build/full-time-league-gate-original.bin",
+      "args": [],
+      "expect": "cases=196608 full_time_league_gate=true mismatches=0 unknown=76998 classified=148608",
+      "report": "research/experiments/full-time-league-gate-2026-11-18.json",
+      "profile": "core",
+      "validation": "Actual004B0700 classifications;71610 actual006854A0 early calls, explicit unknown for later or missing raw graph. Repeat,PC24/53/64,CW/TOP,three output mutations; no full-match acceptance."
+    },
+    {
+      "id": "league_terminal_capture_graph",
+      "checker": "tools/runtime_probe/check_league_terminal_capture.py",
+      "binary": true,
+      "args": [],
+      "expect": "league terminal capture checks=19 mismatches=0",
+      "profile": "core",
+      "validation": "Controlled reader checks raw competition,league,first-club and membership graph, drift and limits. Acquisition only."
+    },
+    {
+      "id": "coach_league_standings",
+      "checker": "tools/check_coach_league_standings",
+      "corpus": "build/g4-coach-league-standings-original.bin",
+      "args": [],
+      "expect": "cases=32768 coach_league_standings=true mismatches=0",
+      "report": "research/experiments/coach-league-standings-2026-11-19.json",
+      "profile": "core",
+      "validation": "Actual0048F150 with actual004A4850 on sorted signed-ID,cache-NULL tables;first,last,missing IDs,raw74/75. Repeat and output mutation; no helper return substitution."
+    },
+    {
+      "id": "goal_team_late",
+      "checker": "tools/check_goal_team_late",
+      "corpus": "build/goal-team-late-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=19968 goal_team_late=true RNG=15584 qualification_calls=1824 mismatches=0",
+      "report": "research/experiments/goal-team-late-2026-11-19.json",
+      "profile": "core",
+      "validation": "Actual006D4B70,three x87 precisions,clock0..1100,up to three ordered RNG; original raw league gates exclude qualification,raw standings totals/streaks. Repeat,three mutations,ABI/SEH/CW/TOP and match footprint. Component evidence; positive caller message path remains a boundary."
+    },
+    {
+      "id": "goal_team_story",
+      "checker": "tools/check_goal_team_story",
+      "corpus": "build/goal-team-story-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "inputs": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=19968 goal_team_story=true RNG=15584 qualification_calls=1824 mismatches=0",
+      "report": "research/experiments/goal-team-story-2026-11-19.json",
+      "profile": "core",
+      "validation": "Actual006D4B70,three x87 precisions,clock0..1100,up to three ordered RNG; original raw league gates allow qualification; actual00757DA0 with nine raw story kinds,date10/30,0..20 signed active players/ratings. Repeat,three mutations,ABI/SEH/CW/TOP and match footprint. Component evidence; positive caller message path remains a boundary."
+    },
+    {
+      "id": "league_first_round",
+      "checker": "tools/check_league_first_round",
+      "corpus": "build/league-first-round-original.bin",
+      "args": [],
+      "expect": "cases=8192 league_first_round=true mismatches=0 guards=7",
+      "report": "research/experiments/league-first-round-2026-11-19.json",
+      "profile": "core",
+      "validation": "Actual league FT helper chain incl fixture update/sort/points; allocation/free/qsort runtime primitives explicit. First unplayed round,3..20 clubs,2..61 remaining rounds,PC24/53/64,repeat/mutation/CW/TOP. Seven unknown guards, no later-season claim."
+    },
+    {
+      "id": "restart_name_capture_word_stride",
+      "checker": "tools/runtime_probe/check_restart_name_capture.py",
+      "binary": true,
+      "args": [],
+      "expect": "restart name capture checks=15 mismatches=0",
+      "profile": "core",
+      "validation": "Controlled reader proves signed2-byte current-human index and0x300 slot stride,valid0/1/2/16/31,rejects-1/32/256 and drift of every captured address. Acquisition only."
+    },
+    {
+      "id": "staff_full_name_equal",
+      "checker": "tools/check_staff_name_equal",
+      "corpus": "build/staff-name-equal-original.bin",
+      "args": [],
+      "expect": "cases=8192 staff_full_name_equal=true mismatches=0 positives=727 alias_guard=true",
+      "profile": "core",
+      "report": "research/experiments/staff-full-name-equal-2026-11-19.json",
+      "validation": "Actual0084B8B0/0053DBA0/00600740;mode1,raw first/last/common,NULL/empty roots and names,empty alias table. Only CRT sprintf primitive supplied by harness;500 bytes/length/equality,CW/TOP/repeat/three mutations,nonempty alias unknown."
+    },
+    {
+      "id": "coach_manager_score",
+      "checker": "tools/check_coach_manager_score",
+      "corpus": "build/g4-coach-manager-score-original.bin",
+      "expect": "cases=49152 coach_manager_score=true mismatches=0",
+      "report": "research/experiments/coach-manager-score-2026-11-19.json",
+      "profile": "core",
+      "validation": "Whole original006E2F20 with raw explicit AI coach and optional manager attributes; real005407E0/006E86D0/00544410, same-club candidates,policies8A0CB/8A1CB,PC24/53/64,repeat,CW/TOP,3 mutations. Return,recovery31B,date scratch8B. Human and9A0CB database-preference paths remain unsupported."
+    },
+    {
+      "id": "loop_g4_league_20261119c_coach146_prefix159",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-league-20261119c-coach146-prefix159.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-league-20261119c-coach146-prefix159.rng.bin",
+        "build/g4-league-20261119c.dispatch.bin",
+        "build/g4-league-20261119c.series-choice.json",
+        "build/g4-league-20261119c-coach146-prefix159.series.bin",
+        "build/g4-league-20261119c.registry.bin",
+        "build/g4-league-20261119c.display-input.bin",
+        "build/g4-league-20261119c.loop-refresh-v146.json"
+      ],
+      "expect": "ordered_rng=126847 mismatches=0.*live_root_returns_matched=159.*live-queue samples 318 318.*live-physical samples 318.*completed_ticks=159 full_arena=false.*mismatches=0",
+      "report": "research/experiments/g4-league-20261119c-coach146-prefix159-window.json",
+      "profile": "core",
+      "validation": "Actual397-root first-half recording, timeout atHT. This bounded own prefix accepts159 roots clock0..205 and126847 RNG,318 queues/physical samples. Same held entry; fullWORD manager index. Fix caller-local selector output1 busy increment; continue NULL-winner211D,distant-shot1F9E with distance class,and zero-draw receiver slot write. No own HT/FT or terminal arena; not fullG4 acceptance."
+    },
+    {
+      "id": "coach_season_capture",
+      "checker": "tools/runtime_probe/check_coach_season_capture.py",
+      "binary": true,
+      "args": [],
+      "expect": "coach season capture checks=24 mismatches=0",
+      "profile": "core",
+      "validation": "Same-held season manager/per-player8B flags/conditional14B table and,for positive flags,raw primary/secondary nationality pointers,ID/class+7F and special nationality ID.24 controlled checks include drift of every dependency,generated skip,NULL primary,dedup,extent,SHA,no overwrite. E used earlier16-check collector; added nationality fields require a fresh capture. No native helper answer supplied."
+    },
+    {
+      "id": "coach_season_score",
+      "checker": "tools/check_coach_season_score",
+      "corpus": "build/g4-coach-season-score-original.bin",
+      "expect": "cases=49152 coach_season_score=true mismatches=0",
+      "report": "research/experiments/coach-season-score-2026-11-19.json",
+      "profile": "core",
+      "validation": "Whole original006E2F20,real008C7260 early-NULL branch,raw80B links across16 state nibbles/wage flags,9A0CB/9A1CB,PC24/53/64,repeat,CW/TOP,three mutations. Positive season flags remain unknown."
+    },
+    {
+      "id": "loop_g4_league_20261119d_coach151_prefix104",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-league-20261119d-coach151-prefix104.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-league-20261119d-coach151-prefix104.rng.bin",
+        "build/g4-league-20261119d.dispatch.bin",
+        "build/g4-league-20261119d.series-choice.json",
+        "build/g4-league-20261119d-coach151-prefix104.series.bin",
+        "build/g4-league-20261119d.registry-input.bin",
+        "build/g4-league-20261119d.display-input.bin",
+        "build/g4-league-20261119d.loop-refresh-v151.json"
+      ],
+      "expect": "ordered_rng=80797 mismatches=0.*live_root_returns_matched=104.*live-queue samples 208 208.*live-physical samples 208.*completed_ticks=104 full_arena=false.*mismatches=0",
+      "report": "research/experiments/g4-league-20261119d-coach151-prefix104-window.json",
+      "profile": "core",
+      "validation": "799-root native match; own104 complete roots,clock0..137,80797 RNG,208 queue/physics samples. Variant2 pending offside cancellation and receiver2168 notice. Independent209 full-player samples and mutation; penalty-area foul remains an explicit boundary. No own FT claim."
+    },
+    {
+      "id": "loop_g4_league_20261119e_coach155_prefix123",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-league-20261119e-coach155-prefix123.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-league-20261119e-coach155-prefix123.rng.bin",
+        "build/g4-league-20261119e.dispatch.bin",
+        "build/g4-league-20261119e.series-choice.json",
+        "build/g4-league-20261119e-coach155-prefix123.series.bin",
+        "build/g4-league-20261119e.registry-input.bin",
+        "build/g4-league-20261119e.display-input.bin",
+        "build/g4-league-20261119e.loop-refresh-v155.json"
+      ],
+      "expect": "ordered_rng=94144 mismatches=0.*live_root_returns_matched=123.*live-queue samples 246 246.*live-physical samples 246.*completed_ticks=123 full_arena=false.*mismatches=0",
+      "report": "research/experiments/g4-league-20261119e-coach155-prefix123-window.json",
+      "profile": "core",
+      "validation": "715 native roots,score1:3; own123 complete roots clock0..184,94144RNG/246queues and physical samples. Entry-only raw season flags,shot2168 notice,legacy keeper ratio and shot direction. Independent247 full-player samples; coach season preference remains blocked. No own HT/FT or terminal acceptance."
+    },
+    {
+      "id": "loop_g4_league_20261124b_coach157_full_match",
+      "checker": "tools/check_loop_prefix",
+      "corpus": "build/g4-league-20261124b.coach157.full.corpus.bin",
+      "args": [
+        "build/random-table.bin",
+        "build/g4-league-20261124b.rng.bin",
+        "build/g4-league-20261124b.dispatch.bin",
+        "build/g4-league-20261124b.series-choice.json",
+        "build/g4-league-20261124b.series.bin",
+        "build/g4-league-20261124b.registry-full.bin",
+        "build/g4-league-20261124b.display-input.bin",
+        "build/g4-league-20261124b.loop-refresh-v157.json"
+      ],
+      "inputs": [
+        "build/random-table.bin",
+        "build/g4-league-20261124b.rng.bin",
+        "build/g4-league-20261124b.dispatch.bin",
+        "build/g4-league-20261124b.series-choice.json",
+        "build/g4-league-20261124b.series.bin",
+        "build/g4-league-20261124b.registry-full.bin",
+        "build/g4-league-20261124b.display-input.bin",
+        "build/g4-league-20261124b.loop-refresh-v157.json"
+      ],
+      "expect": "ordered_rng=612113 mismatches=0.*live_root_returns_matched=783.*live-queue samples 1566 1566.*live-physical samples 1566.*completed_ticks=783 full_arena=true.*mismatches=0",
+      "report": "research/experiments/g4-league-20261124b-coach157-full-match-result.json",
+      "profile": "core",
+      "validation": "G4 full Premier Division league match (Leeds United 1-0 Manchester United, 26 Aug 2001, Elland Road), capability 157: 783/783 roots from Kick Off through HT root 387 (status 4, clock 495, period 990) to FT root 782 (status 2, clock 1011, period 0); 612,113 ordered engine RNG, 110 caller display RNG, 828 action events (143 command 11s), 1,566 full player records (40x446B), 1,566 queue/physical samples, complete event registry, and full 1 MiB terminal arena with 0 differences. Identical repeat and 4 detected mutations."
     }
   ]
 }

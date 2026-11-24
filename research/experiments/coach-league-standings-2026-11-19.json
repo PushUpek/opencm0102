@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-19T07:44:48.126509+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 32768,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutation_detected": true,
+  "checker_stdout": "cases=32768 coach_league_standings=true mismatches=0",
+  "corpus_sha256": "f3cf31dbac677fb6b3bece8b9e99821481b61a5e50b5fad9deb498233983e694",
+  "oracle_sha256": "aa62014a55a1e69a0ca8679eea6bf9d777c5f4fd074e0eebf9409e17a606d3e7",
+  "checker_sha256": "68d87b420ff06c806df94c71e6d87c1c0bf16cde15e6363c4e09eacfb377f38c",
+  "sources_sha256": {
+    "tools/penalty_oracle/coach_league_standings.c": "2e291f9eaf36a06e05f6472f42f3ad0bf722a6fa382db39dce92c47ad491dfba",
+    "tools/penalty_oracle/coach_league_relocations.inc": "6e6aa7aa3cd10e266130a050f29ab9150ae0dbd7460240f4d22322bc4133f23e",
+    "tools/penalty_oracle/run_coach_league_standings.py": "9605fda68b4a80ddb00468c00e4de9f2320d4ecc7332ef6f86bf060922cd6944",
+    "tools/penalty_oracle/main.c": "ddf88b57c9e163df6c49035a68582df09999366259c5403a87327d167fc16814",
+    "tools/check_coach_league_standings/main.odin": "97a8ba7065c4a9e8261658a99cbc9a044fa460f694b801585c5e77b9002208f9",
+    "src/sim/records/coach_league_eligibility.odin": "d031647cd678836320a974e32d726d106f4dec2f9aa20c85512eec484247bfc3",
+    "src/sim/records/domestic_standings_lookup.odin": "a7d9fda7e84524ddcc3bc7337009ae80cd0d1ae88d5f16de5ca672b85e0fd3d8",
+    "tools/penalty_oracle/coach_league_eligibility.c": "c6d95934c52be5d910d272f1595cd031ec86ad1858fc370e20116164bd778f9a",
+    "tools/penalty_oracle/domestic_lookup_relocations.inc": "f58acfd75480d4ad9bcdacd1c0c314e9a4a036cb77e49a7ae0b9610a1726a9a3"
+  },
+  "scope": "Actual0048F150 invoking actual007E6F20/005C6710; exact absolute operand relocations, no substituted helper return. Raw null/non-null roots, six special IDs, secondary competition pointer/count, signed child slots, member types1/2, flags and draws. Reached statistics object uses signed-ID sorted rows and NULL cache; sorting/cache paths unsupported. Component validation only, not live integration or G2 closure."
+}

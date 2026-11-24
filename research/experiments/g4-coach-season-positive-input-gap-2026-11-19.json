@@ -1,0 +1,31 @@
+{
+  "label": "g4-league-20261119e",
+  "complete_own_roots": 123,
+  "clock": 184,
+  "complete_root_rng": 94144,
+  "matched_rng_to_boundary": 94151,
+  "own_diagnostic": {
+    "policy": "0009A0CB",
+    "staff_id": 986,
+    "flags_known": true,
+    "raw_flags": "200000ff1f000000",
+    "link_state": 2
+  },
+  "captured_table_records": 111,
+  "raw_matching_rows": [
+    "da03000000000000d0073d000000"
+  ],
+  "missing_raw_nationality_byte": {
+    "address": 70534357,
+    "hex_address": "0x43444d5",
+    "covered_by_entry_records": []
+  },
+  "inputs_sha256": {
+    "build/g4-league-20261119e.coach-season-input.json": "80e30e4fd1b4f84f23db3642d85106c103433a876107be29d91f59dbc2ece67e",
+    "build/g4-league-20261119e.input.json": "dcbfffef9891198ca1e8595dcfa97b5e55b5b54c0e97f5ace144522518486cb5",
+    "research/experiments/g4-league-20261119e-coach155-gate-check.json": "207345fac0daafc2763cf25d3b216255fde466bbfbfb91f5f0116b5d129c99dc",
+    "build/g4-league-20261119e-season-boundary.log": "0b530b820e88fa31c3450c03c4b19b7288d98ebd8094bf6f3cc969890d15c18e",
+    "build/g4-league-20261119e-season-boundary-diagnostic/src/sim/geometry/coach_domestic_score.odin": "768b0f50027539aba90c53693a181bc429466f02fa4434731829b48a19501bea"
+  },
+  "scope": "Failure-only diagnostic adds a print in an isolated unchanged port copy, never a replacement result. It confirms a positive season flag at the actual coach-rating boundary. Raw14B table contains the player. Native positive branch reaches004CF5A0/008C7560 and may require0053D740 nationality+7F; that raw byte was not captured at entry. Do not treat padded adapter bytes as native zero or backfill from FT. Next capture must acquire those raw dependencies; positive lookup and penalty-area foul remain open."
+}

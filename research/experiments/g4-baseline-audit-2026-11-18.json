@@ -1,0 +1,107 @@
+{
+  "status": "baseline_inventory_not_g4_acceptance",
+  "gate": "G4",
+  "label": "g2-publication-20261118a",
+  "accepted_g2_roots": 739,
+  "full_player_samples": 1478,
+  "restart_routes": {
+    "52": [
+      104,
+      487,
+      488,
+      533
+    ],
+    "54": [
+      59,
+      75,
+      81,
+      129,
+      199,
+      211,
+      223,
+      260,
+      273,
+      297,
+      305,
+      423,
+      430,
+      437,
+      490,
+      500,
+      665,
+      710,
+      718,
+      724,
+      725,
+      735
+    ],
+    "55": [
+      154,
+      185,
+      201,
+      209,
+      212,
+      347,
+      511,
+      559,
+      575,
+      605,
+      672
+    ],
+    "90": [
+      77,
+      270,
+      340,
+      397,
+      456
+    ]
+  },
+  "route_names": {
+    "52": "corner",
+    "54": "throw_in",
+    "55": "free_kick",
+    "90": "goal_kick"
+  },
+  "route_evidence": "Port action entries from the accepted replay, corroborated by native full-state comparison. Native action trace captures selector11 only; no direct native trace of these selectors is claimed.",
+  "native_player_changes": [
+    {
+      "root": 103,
+      "clock": 139,
+      "player": 9,
+      "field": "22",
+      "name": "injury",
+      "before": 255,
+      "after": 12
+    },
+    {
+      "root": 671,
+      "clock": 906,
+      "player": 30,
+      "field": "24",
+      "name": "yellow_counter",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "root": 671,
+      "clock": 906,
+      "player": 30,
+      "field": "25",
+      "name": "card_type",
+      "before": 0,
+      "after": 7
+    }
+  ],
+  "evidence_sha256": {
+    "research/experiments/g2-publication140-full-match-result-2026-11-18.json": "c8ed621b4d6746b13da9e74f661b1bb70171a36b38131827048cbcbe8a7f2a82",
+    "build/g2-publication-20261118a.jsonl": "38ac4385dfb837b54bfc0327158d776d644376f66990b1a464c14646c3b1c630",
+    "build/g2-publication140-full-match.log": "53f5671026b983220bf3b1d6d83cd771fd9622aabe25dd477f52d153a952fa4e"
+  },
+  "source_sha256": "f8806b35955f150c53a72c8bb919de3272b4ee847c9b791a2e38144e729535c0",
+  "remaining": [
+    "New complete league capture with all raw contexts.",
+    "Own complete league replay including publication and terminal arena.",
+    "Explicit supported/unsupported rule matrix and repeated acceptance checks."
+  ],
+  "scope": "Reuses accepted G2 Friendly evidence only. Does not close G4, cover league FT, penalties, extra time, red cards or unobserved restart variants."
+}

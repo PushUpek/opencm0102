@@ -10,13 +10,20 @@ loop_coach_rating_input :: proc(s:^Match_State,candidate,column:int)->(i:g.Coach
  info,good:=loop_record(a,read_u32(staff,0x61),70);if !good{return i,false}
  team,team_ok:=loop_record(a,c.team,208);if !team_ok{return i,false}
  club_token:=read_u32(team,0x2F);club,club_ok:=loop_record(a,club_token,581);if !club_ok{return i,false}
- if read_u32(team,0x1B)!=0||read_u32(team,0x1F)!=0{return i,false}
+ if read_u32(team,0x1B)!=0||read_u32(team,0x1F)!=0 {
+  if read_u32(a,0xFF324)<148{return i,false}
+  coach,found:=loop_record(a,read_u32(team,0x1B),110);if !found{return i,false}
+  i.coach_present=true;i.coach_token=read_u32(team,0x1B);copy(i.coach[:],coach)
+  if token:=read_u32(team,0x1F);token!=0{manager,found:=loop_record(a,token,34);if !found{return i,false};i.manager_present=true;copy(i.manager[:],manager)}
+ }
+ raw_coach,raw_manager,coach_token,coach_present,manager_present:=i.coach,i.manager,i.coach_token,i.coach_present,i.manager_present
  i=g.Coach_Domestic_Score_Input{staff_present=true,info_present=true,club_present=true,team_present=true,staff_token=staff_token,club_token=club_token,
   seed=read_u32(a,0xFF134),staff_limit=read_i32(a,0xFF174),policy=c.policy,role=c.roles[column],other_role=c.other_roles[column],options=c.options[column],slot_options=c.slot_options[column],team_options=c.team_options,
   clock=i16(read_u16(a,0x8ED0)),period=i16(read_u16(a,0x8ED4)),history_count=read_i32(a,0xFF804),database_present=read_u32(a,0xFF814)!=0,precision=s.model.precision}
+ i.coach=raw_coach;i.manager=raw_manager;i.coach_token=coach_token;i.coach_present=coach_present;i.manager_present=manager_present
  copy(i.staff[:],staff);copy(i.attributes[:],info);copy(i.club[:],club);copy(i.team[:],team)
  if token:=read_u32(staff,0x39);token!=0{record,found:=loop_record(a,token,0x57);if !found{return i,false};copy(i.player_club[:],record);i.player_club_present=true}
- if token:=read_u32(club,0x53);token!=0{record,found:=loop_record(a,token,0x11D);if !found{return i,false};i.nation_present=true;i.nation11c=record[0x11C]}
+ if token:=read_u32(club,0x53);token!=0{record,found:=loop_record(a,token,0x11D);if !found{return i,false};i.nation_present=true;i.nation11c=record[0x11C];if read_u32(a,0xFF324)>=156{i.nation76_known=true;i.nation76=record[0x76]}}
  manager,found:=loop_record(a,read_u32(a,0xFF808),52);if !found{return i,false};copy(i.history_manager[:],manager)
  table_count:=int(read_u32(a,0xFF810));if table_count<0||table_count>40{return i,false}
  rows,table_ok:=loop_record(a,read_u32(a,0xFF80C),table_count*36);if !table_ok{return i,false}
@@ -24,6 +31,18 @@ loop_coach_rating_input :: proc(s:^Match_State,candidate,column:int)->(i:g.Coach
  if selected<0{return i,false};row:=rows[selected*36:][:36]
  if token:=read_u32(row,4);token!=0{data,found:=loop_record(a,token,79);if !found{return i,false};copy(i.database_row[:],data)
  }else if read_i32(staff,0)<i.staff_limit&&i.database_present{return i,false}
+ if read_u32(a,0xFF324)>=152&&read_u32(a,0xFF8F4)==0x31534553{
+  count:=int(read_u32(a,0xFF8FC));if count>40{return i,false}
+  flags,known:=loop_record(a,read_u32(a,0xFF8F8),count*12);if !known{return i,false}
+  for k in 0..<count{if read_u32(flags,k*12)==read_u32(staff,0){if i.season_flags_known{return i,false};i.season_flags_known=true;copy(i.season_flags[:],flags[k*12+4:][:8])}}
+ }
+ if read_u32(a,0xFF324)>=156&&read_u32(a,0xFF920)==0x32534553{
+  count:=int(read_u32(a,0xFF928));if count>200000{return i,false}
+  raw,known:=loop_record(a,read_u32(a,0xFF924),count*14);if !known{return i,false};i.season_table_known=true;i.season_table=raw
+  nations:=int(read_u32(a,0xFF930));if nations>40{return i,false}
+  rows,nations_known:=loop_record(a,read_u32(a,0xFF92C),nations*20);if !nations_known{return i,false}
+  for j in 0..<nations{if read_u32(rows,j*20)==read_u32(staff,0){if i.nationality_primary_known{return i,false};i.nationality_primary_known=rows[j*20+18]&1!=0;i.nationality_primary7f=rows[j*20+16];i.nationality_secondary_present=rows[j*20+18]&2!=0;i.nationality_secondary7f=rows[j*20+17];i.nationality_primary_id=read_u32(rows,j*20+12);i.special_nationality_id=read_u32(a,0xFF934);i.nationality_ids_known=true}}
+ }
  i.link_index=read_i32(row,8)
  if i.link_index>=0{data,found:=loop_record(a,read_u32(row,12),80);if !found{return i,false};copy(i.link[:],data)}
  if read_i32(info,0)<i.history_count{

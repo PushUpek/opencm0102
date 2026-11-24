@@ -67,7 +67,7 @@ loop_carrier_skip_direction :: proc(s:^Match_State,table:[]i32,p,q:int) -> Loop_
  put_u16(a,q+0x35,read_u16(a,q+0x35)-penalty)
  if a[p+0x1D]!=0{return {ok=true,subject=p,boundary=0x006F39AF}}
  score:=i16(s.loop_carrier_values[1])
- if score<1{return {ok=true,subject=p,boundary=0x006F1EB1}}
+ if score<1&&!(read_u32(a,0xFF324)>=156&&s.loop_carrier_args[5]==4){return {ok=true,subject=p,boundary=0x006F1EB1}}
  return loop_carrier_outscore(s,table,p,q,score)
 }
 

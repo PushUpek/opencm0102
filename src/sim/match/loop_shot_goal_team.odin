@@ -40,11 +40,13 @@ loop_goal_team_early :: proc(s:^Match_State,table:[]i32,p:int,side:u8,code:u32)-
  league_matches:=read_u32(club,0x1DB)==read_u32(meta,0)
  if code==0x21A4||code==0x21A8{if !league_matches{return {ok=true,subject=p}}
  }else if !competition_matches{return {ok=true,subject=p}}
- if clock/11>30{return {ok=true,subject=p,boundary=0x006D4B70}}
- value,valid:=g.goal_team_early({code=code,marked=marked,competition_present=true,
+ if read_u32(a,0xFF324)<140&&clock/11>30{return {ok=true,subject=p,boundary=0x006D4B70}}
+ input:=g.Goal_Team_Early_Input{code=code,marked=marked,competition_present=true,
   club_competition_matches=read_u32(club,0x57)==competition,club_league_matches=read_u32(club,0x1DB)==read_u32(meta,0),
   scores={side=side,mode=0,home=a[0xF5BD],away=a[0xF5F3],previous_home=meta[0x4B],previous_away=meta[0x4C],fixture_type=i16(read_u16(meta,0x30)),flags=read_u16(meta,0x38),period=i16(read_u16(a,0x8ED4))},
-  clock=clock,random=s.model.random,precision=s.model.precision},table)
+  clock=clock,random=s.model.random,precision=s.model.precision}
+ if read_u32(a,0xFF324)>=140{return loop_goal_team_late(s,table,p,side,club_token,club,input)}
+ value,valid:=g.goal_team_early(input,table)
  if !valid{return {subject=p}}
  s.model.random=value.random
  if value.qualification{

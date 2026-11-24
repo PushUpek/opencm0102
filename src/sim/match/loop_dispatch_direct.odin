@@ -142,6 +142,7 @@ Loop_Shot_Contest :: struct {
  assist_awarded: bool,
  high_pressure: bool,
  style: bool,
+ keeper_out: u8,
 }
 
 // 00702050 through the directional penalty and the opposing keeper lookup.
@@ -218,8 +219,9 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
  if read_u32(a,0xFF324)>=135&&(i8(a[keeper+0x2B])>1||read_u32(a,keeper+0x19E)==0||role_query(a,0,keeper)!=1){
   return loop_dispatch_keeper_after_rating(s,table,p,keeper,shot,action,0)
  }
+ off_line:=ky!=0&&ky!=11
  if i8(a[keeper+0x2B])>1||role_query(a,0,keeper)!=1||action==0x33||action==0x1A||action==0x1B||
-    (ky!=0&&ky!=11)||!g.position_box_target(keeper_side,kx,ky)||
+    (off_line&&(read_u32(a,0xFF324)<157||action!=3))||!g.position_box_target(keeper_side,kx,ky)||
     (keeper_side==0&&ky>y)||(keeper_side==1&&ky<y){return {ok=true,subject=p,boundary=0x00700420}}
  if x!=kx||y!=ky {
   end:=keeper_side==0?i8(0):i8(11)
@@ -231,8 +233,17 @@ loop_dispatch_keeper_response :: proc(s:^Match_State,table:[]i32,p,keeper:int,ac
   if !known_goal||!known_reference{return {subject=p}}
   if !pass_validity({choice_angle=i32(s.model.angles[goal_index]),player_angle=i32(s.model.angles[keeper_index]),
      field_10c=i8(a[keeper+0x10C]),path_distance=goal,table_distance=reference}){
-   return {ok=true,subject=p,boundary=0x00700583}
+   if read_u32(a,0xFF324)<157||s.loop_checkpoint==0x00700583 {return {ok=true,subject=p,boundary=0x00700583}}
+   shot.keeper_out=2
+   result,step:=loop_keeper_response_rating(s,table,p,keeper,style,&shot.keeper_retry,false)
+   if !step.ok||step.boundary!=0{return step}
+   return loop_dispatch_keeper_after_rating(s,table,p,keeper,shot,action,result)
   }
+ }
+ if off_line {
+  result,step:=loop_keeper_response_rating(s,table,p,keeper,style,&shot.keeper_retry,true,-150,false)
+  if !step.ok||step.boundary!=0{return step}
+  return loop_dispatch_keeper_after_rating(s,table,p,keeper,shot,action,result)
  }
  return loop_dispatch_keeper_rating(s,table,p,keeper,style,shot,action)
 }
@@ -266,10 +277,10 @@ loop_dispatch_keeper_after_rating :: proc(s:^Match_State,table:[]i32,p,keeper:in
 
 // Shared00700420 response. Capability135 owns the retry and output flag;
 // callers without that flag retain the explicit boundary. No native rating input.
-loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,retry:^bool=nil)->(i16,Loop_Off_Ball){
+loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,style:bool,retry:^bool=nil,covers:bool=true,ability_delta:i32=0,apply_dist_bonus:bool=true)->(i16,Loop_Off_Ball){
  a:=s.fixture.arena[:];pc:=s.model.precision
  variance:=i32(i16(read_u16(a,keeper+0x168+int(style)*2)))
- ability:=i32(i16(variance+220))
+ ability:=i32(i16(variance+220+ability_delta))
  reflex:=i32(i16(read_u16(a,keeper+0x3B)))
  reflex_draw,ok:=r.bounded(&s.model.random,table,reflex,pc);if !ok{return 0,{subject=p}}
  baseline,known_baseline:=r.bounded(&s.model.random,table,285,pc);if !known_baseline{return 0,{subject=p}}
@@ -284,13 +295,14 @@ loop_keeper_response_rating :: proc(s:^Match_State,table:[]i32,p,keeper:int,styl
   roll,valid:=r.bounded(&s.model.random,table,ability,pc);if !valid{return 0,{subject=p}}
   rating=roll
  }
+ if !covers {rating-=200}
  //00700460 indexes the table by absolute deltas. A ball just beyond the
  //goal line is a valid input; the general on-pitch coordinate gate is stricter.
  dx:=abs(int(i8(a[keeper+0x102]))-int(i8(a[0x8EA7])))
  dy:=abs(int(i8(a[keeper+0x103]))-int(i8(a[0x8EA8])))
  if dx>8||dy>11{return 0,{subject=p}}
  distances:=g.DISTANCE_BITS;distance:=transmute(f32)distances[dy*9+dx]
- if f64(distance)>2.1 {
+ if covers&&apply_dist_bonus&&f64(distance)>2.1 {
   rating+=10-n.sb_ftol(n.sb_mul(n.sb_int(reflex),n.sb_f64(0xBFD6666666666666),pc))
  }
  trait,known_trait:=n.sb_f32(read_u32(a,keeper+0xD1));if !known_trait{return 0,{subject=p}}
@@ -351,8 +363,18 @@ loop_dispatch_direct_target :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Of
  notice:=a[0x1A7]!=0&&read_u32(a,0xFF324)>=70
  s.loop_carrier_args={FIXTURE_BASE+u32(p),u32(u8(tx)),u32(u8(ty)),u32(u16(action)),u32(f[0x68]),u32(f[0x2BC])}
  if notice&&read_u32(a,0xFF324)<71{return {ok=true,subject=p,boundary=action==17?u32(0x00713B82):u32(0x00713BB0)}}
- if f[0x68]!=0||f[0x2BC]!=0{return {ok=true,subject=p,boundary=action==17?u32(0x00713B82):u32(0x00713BB0)}}
- s.loop_carrier_args={FIXTURE_BASE+u32(p),u32(u8(tx)),u32(u8(ty)),u32(u16(action)),0,0}
+ if (f[0x68]!=0||f[0x2BC]!=0)&&read_u32(a,0xFF324)<156{return {ok=true,subject=p,boundary=action==17?u32(0x00713B82):u32(0x00713BB0)}}
+ if action==17&&f[0x68]!=0&&read_u32(a,0xF5AA)==FIXTURE_BASE+u32(p)&&read_u32(a,0xF5A6)!=0&&i16(read_u16(a,p+0x29))>-100 {
+  if helper,h_ok:=loop_record(a,read_u32(a,0xF5A6),STRIDE);h_ok {
+   h_act:=read_u16(helper,0x198)
+   if h_act!=0x34&&h_act!=0x37 {
+    helper[3]+=1
+    put_u16(helper,0x35,read_u16(helper,0x35)+u16(i16(read_u16(a,p+0x29))/3+275))
+    put_u32(a,0x4782,read_u32(a,0x4782)+275)
+   }
+  }
+ }
+ clear_args:=read_u32(a,0xFF324)>=156;defer if clear_args {s.loop_carrier_args={}}
  scoped:=s.loop_carrier_scoped;s.loop_carrier_scoped=true;defer {s.loop_carrier_scoped=scoped}
  saved_notice:=s.loop_notice_carrier_active;s.loop_notice_carrier_active=notice;defer {s.loop_notice_carrier_active=saved_notice}
  result:=loop_run_direction(s,table,p,tx,ty,action);if !result.ok||result.boundary!=0{return result}

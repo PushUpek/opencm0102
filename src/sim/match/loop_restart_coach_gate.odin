@@ -158,7 +158,14 @@ loop_restart_coach_gate :: proc(s:^Match_State,table:[]i32)->Loop_Off_Ball {
   if home<away||(home==away&&!special){
    draw,ok:=r.bounded(&s.model.random,table,10,pc);if !ok{return {}}
    // 0084B8B0 returns false before formatting when there is no home coach.
-   if draw==0&&(s.loop_checkpoint==0x0084B8B0||read_u32(a,0x904D)!=0){return {ok=true,boundary=0x0084B8B0}}
+   if draw==0{
+    if s.loop_checkpoint==0x0084B8B0{return {ok=true,boundary=0x0084B8B0}}
+    equal,known:=loop_restart_home_coach_name(s);if !known{return {ok=true,boundary=0x0084B8B0}}
+    if equal{
+     message:=loop_commentary_apply(s,table,0,{0x212A,FIXTURE_BASE,255,1,255,255,0,1});if !message.ok||message.boundary!=0{return message}
+     return loop_restart_dispatch(s,table)
+    }
+   }
   }
   first,first_ok:=r.bounded(&s.model.random,table,away-home+1,pc);if !first_ok{return {}}
   if first==0||(away<=home&&(home!=away||special)){

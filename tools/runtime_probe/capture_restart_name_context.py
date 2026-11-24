@@ -5,7 +5,7 @@ import struct
 def capture_restart_name_context(reader, raw):
     u32=lambda b,at=0:struct.unpack_from('<I',b,at)[0]
     rows=reader.read([('restart-name-session-root',0xb63c98,4),
-                      ('restart-name-current-human',0xb77c7a,1),
+                      ('restart-name-current-human',0xb77c7a,2),
                       ('restart-name-staff-count',0xae2364,4)])
     module_labels={r['label'] for r in rows}
     coaches=[u32(raw,0x904d+side*0xd0) for side in range(2)]
@@ -28,10 +28,11 @@ def capture_restart_name_context(reader, raw):
         header=reader.read([('restart-name-session-header',root,8)])[0];rows.append(header)
         states,count=struct.unpack('<II',bytes.fromhex(header['hex']))
         assert states and 1<=count<=32
-        index=bytes.fromhex(rows[1]['hex'])[0]
-        assert index<32
+        #00600761/60076B: signed WORD, then index*0x300.
+        index=struct.unpack('<h',bytes.fromhex(rows[1]['hex']))[0]
+        assert 0<=index<32
         label='restart-name-human-slot'
-        slot=reader.read([(label,0xb74c26+index*0xc0,4)])[0];rows.append(slot);module_labels.add(label)
+        slot=reader.read([(label,0xb74c26+index*0x300,4)])[0];rows.append(slot);module_labels.add(label)
         human=u32(bytes.fromhex(slot['hex']))
         if human:
             human_row=reader.read([('restart-name-human-id',human,4)])[0];rows.append(human_row)

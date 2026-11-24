@@ -19,7 +19,10 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   if !message.ok||message.boundary!=0{return message}
  }
  draw,valid=r.bounded(&s.model.random,table,3,s.model.precision);if !valid{return {subject=p}}
- if draw!=0&&a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00707FE7}}
+ if draw!=0&&a[0x475A]!=0&&read_u32(a,0x4761)!=0{
+  if read_u32(a,0xFF324)>=150{return loop_shot_pending_offside(s,table,p)}
+  return {ok=true,subject=p,boundary=0x00707FE7}
+ }
  player:[446]u8;copy(player[:],a[p:p+STRIDE])
  if a[p+0x30]!=0&&a[p+0x0C]==1 {
   present,step:=loop_shot_actor_value(s,table,p,player,0x21B6)
@@ -73,6 +76,12 @@ loop_shot_goal_extras :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  }
  if a[0x475A]!=0&&read_u32(a,0x4761)!=0{return {ok=true,subject=p,boundary=0x00708844}}
  if s.loop_checkpoint==0x007089D3{return {ok=true,subject=p,boundary=0x007089D3}}
+ if read_u32(a,0xFF324)>=149&&shot.pending_event==2 {
+  // 007089C5 ->00708E39: variant2 leaves the score and team ratings intact.
+  side:=a[p+0x27];a[0x8EAE]=u8(side==0);put_u32(a,0xF582,0)
+  a[0x8EB2]=8;a[0x1CA]=0
+  return loop_dispatch_finish(s,p)
+ }
  // 006BB8D0 scales only the scorer's side;006CF710 adds signed16
  // rating deltas to active players, before publishing the score byte.
  if !loop_team_scale_reserve(s,p,0x3CA3D70A){return {subject=p}}

@@ -68,12 +68,23 @@ loop_shot_clean_high :: proc(s:^Match_State,table:[]i32,p,keeper:int,low_flag:bo
  if read_u32(a,0xFF324)>=137&&!low_flag{code=0x1FE4}
  message:=loop_commentary_apply(s,table,p,{code,FIXTURE_BASE,u32(a[keeper+0x2E]),u32(a[keeper+0x27]),255,255,0,1})
  if !message.ok||message.boundary!=0 {return message}
- // 0070950F: 0021A1 then 0021A2; both reject for this state.
- for code in ([2]i32{0x21A1,0x21A2}) {
-  available,known:=loop_commentary_gate(s,p,code);if !known {return {subject=p}}
-  if !available {continue}
-  reject,rejected:=loop_explanation_reject(s,table,p,code);if !rejected {return {subject=p}}
-  if !reject {return {ok=true,subject=p,boundary=0x0070950F}}
+ // 0070950F: 0021A1 then 0021A2.
+ if read_u32(a,0xFF324)>=157 {
+  actor:=loop_shot_save_actor(s,table,p);if !actor.ok||actor.boundary!=0{return actor}
+ } else {
+  for code in ([2]i32{0x21A1,0x21A2}) {
+   available,known:=loop_commentary_gate(s,p,code);if !known {return {subject=p}}
+   if !available {continue}
+   reject,rejected:=loop_explanation_reject(s,table,p,code);if !rejected {return {subject=p}}
+   if !reject {return {ok=true,subject=p,boundary=0x0070950F}}
+  }
+ }
+ //00709579..95B8: non-penalty pressure above1680 emits2020 before
+ //the keeper reward and corner notice. Lower-pressure stack-flag gates
+ //remain outside this extension.
+ if read_u32(a,0xFF324)>=142&&read_i32(a,0x4782)>1680{
+  notice:=loop_commentary_apply(s,table,p,{0x2020,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+  if !notice.ok||notice.boundary!=0{return notice}
  }
  // 0070971A: the first actor's stat grows by 200 for this action.
  if read_u32(a,0xFF324)>=137{

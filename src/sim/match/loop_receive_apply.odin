@@ -46,22 +46,29 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  case 5:secondary=0x1FF6
  case:
   draw,ok:=r.bounded(&s.model.random,table,7,s.model.precision);if !ok{return {subject=p}}
-  if i32(i8(v[5]))>draw+2{secondary=0x210A}
+  score_byte:=read_u32(a,0xFF324)>=157?i32(i8(values[1])):i32(i8(v[5]))
+  if score_byte>draw+2{secondary=0x210A}
  }
+ penalty:=false
  if result.flag==7 {a[0x8EB2]=7
  }else{
   if read_u32(a,0xFF324)<110{return {ok=true,subject=p,boundary=0x006F7B20}}
-  if g.position_box_target(u8(a[p+0x27]==0),i8(a[p+0x102]),i8(a[p+0x103])){return {ok=true,subject=p,boundary=0x006F7EA1}}
-  a[0x8EB2]=6
+  if g.position_box_target(u8(a[p+0x27]==0),i8(a[p+0x102]),i8(a[p+0x103])){
+   if read_u32(a,0xFF324)<157||s.loop_checkpoint==0x006F7EA1{return {ok=true,subject=p,boundary=0x006F7EA1}}
+   penalty=true;step:=loop_penalty_area(s,table,p,q,secondary);if !step.ok||step.boundary!=0{return step}
+  }else{a[0x8EB2]=6}
  }
  a[0x8EA7]=a[p+0x102];a[0x8EA8]=a[p+0x103];a[0x8EAE]=a[p+0x27];put_u32(a,0xF582,0)
+ if penalty{notice:=loop_commentary_apply(s,table,p,{0x1F7A,FIXTURE_BASE,255,u32(a[p+0x27]),255,255,0,1});if !notice.ok||notice.boundary!=0{return notice}}
  if secondary!=0xFFFFFFFF{
   // 006F7E2A: the notice block is fully modelled; the capture-capability
   // clause was conservative and blocked support-111 windows.
-  if result.flag!=2||s.loop_checkpoint==0x006F7E2A{return {ok=true,subject=p,boundary=0x006F7E2A}}
+  if (result.flag!=2&&(read_u32(a,0xFF324)<157||secondary!=0x210A))||s.loop_checkpoint==0x006F7E2A{return {ok=true,subject=p,boundary=0x006F7E2A}}
+  if penalty&&(v[2]==44||v[2]==47)&&values[2]!=0{a[q+0x16]=1}
   notice:=loop_receive_secondary_notice(s,table,p,q,secondary)
   if !notice.ok||notice.boundary!=0{return notice}
  }
+ if !penalty{
  best,boundary,ok:=loop_kind7_select_taker(s,a[p+0x27]);if !ok{return {subject=p}}
  if boundary!=0{return {ok=true,subject=p,boundary=boundary}}
  code2:=u32(0x1F79);actor,side2:=u32(255),u32(a[p+0x27])
@@ -78,11 +85,12 @@ loop_receive_apply :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   s.loop_action_message={follow_code,FIXTURE_BASE,u32(a[best+0x2E]),side2,255,255,0,1}
   follow:=loop_commentary_apply(s,table,p,s.loop_action_message);if !follow.ok||follow.boundary!=0{return follow}
  }
+ }
  // 006F8229 classifies the defender's command before the energy write.
  if !g.action_post_special(i8(v[2])){
   if s.loop_checkpoint==0x006F8236{return {ok=true,subject=p,boundary=0x006F8236}}
   // 006F809F overwrites local54 with the restart kind before the tail.
-  tail:=loop_dribble_foul_tail(s,table,p,q,values[2],a[0x8EB2],result.float_bits)
+  tail:=loop_dribble_foul_tail(s,table,p,q,values[2],penalty?result.flag:a[0x8EB2],result.float_bits,penalty)
   if !tail.ok||tail.boundary!=0{return tail}
  }
  put_u16(a,q+0x35,read_u16(a,q+0x35)-25)

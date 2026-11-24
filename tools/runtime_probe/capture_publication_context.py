@@ -4,7 +4,14 @@ import json
 import struct
 
 
-def capture_publication_context(reader, entry, raw_match):
+# 0076D940 compares competition[0] with these nine raw IDs. 006D26B0
+# only tests B74318 for zero; it does not dereference that pointer.
+LEAGUE_PUBLICATION_GLOBALS = (0xB74318, 0x9CF79C, 0x9CF7A0, 0x9CF7A4,
+                              0x9CF7A8, 0x9CF7AC, 0x9CF790, 0x9CF8A0,
+                              0x9CF78C, 0x9CF964)
+
+
+def capture_publication_context(reader, entry, raw_match, league=False):
     assert len(raw_match) == 65536
     record, meta = struct.unpack_from('<2I', raw_match, 0x478E)
     plan = [('publication-switch', 0xB67DC8, 4),
@@ -13,6 +20,9 @@ def capture_publication_context(reader, entry, raw_match):
         plan.append(('publication-list', record, 14))
     if meta:
         plan.append(('publication-meta', meta, 80))
+    if league:
+        plan += [(f'publication-league-global-{address:08x}', address, 4)
+                 for address in LEAGUE_PUBLICATION_GLOBALS]
     rows = reader.read(plan)
     assert bytes.fromhex(rows[1]['hex']) == raw_match[0x478E:0x4796]
     if record:
@@ -44,12 +54,14 @@ def capture_publication_context(reader, entry, raw_match):
     return rows
 
 
-def write_publication_context(reader, entry, prefix, stage, raw_match):
+def write_publication_context(reader, entry, prefix, stage, raw_match, league=False):
     assert stage in ('input', 'output')
-    rows = capture_publication_context(reader, entry, raw_match)
+    rows = capture_publication_context(reader, entry, raw_match, league=league)
     path = prefix.with_suffix('.publication-'+stage+'.json')
-    packet = dict(kind='raw-final-publication-context-v1', entry=entry, records=rows,
+    packet = dict(kind='raw-final-publication-context-v2' if league else 'raw-final-publication-context-v1', entry=entry, records=rows,
                   reread_equal=True, scope='Raw same-held-root switch and complete bounded publication list; no helper answers or later-session backfill.')
+    if league:
+        packet['league_globals'] = 'Raw B74318 and nine 0076D940 classification IDs; no classification result. This does not claim the complete league FT graph.'
     encoded = (json.dumps(packet,separators=(',',':'))+'\n').encode()
     assert not path.exists(), 'Preserve the existing held publication packet'
     path.write_bytes(encoded)

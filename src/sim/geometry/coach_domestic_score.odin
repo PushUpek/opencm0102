@@ -13,6 +13,15 @@ Coach_Domestic_Score_Input :: struct {
  staff_token,club_token:u32,
  club,player_club:[581]u8,
  team:[208]u8,
+ coach:[110]u8,manager:[34]u8,
+ coach_token:u32,
+ coach_present,manager_present:bool,
+ season_flags_known:bool,season_flags:[8]u8,
+ season_table_known:bool,season_table:[]u8,
+ nationality_primary_known:bool,nationality_primary7f:u8,
+ nationality_ids_known:bool,nationality_primary_id,special_nationality_id:u32,
+ nationality_secondary_present:bool,nationality_secondary7f:u8,
+ nation76_known:bool,nation76:u8,
  team_present,club_present,player_club_present:bool,
  nation_present:bool,nation11c:u8,
  seed:u32,staff_limit:i32,
@@ -36,8 +45,13 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
  i:=input
  o.recovery.row=i.recovery.row;o.recovery.date_scratch=i.recovery.date_scratch
  if !i.staff_present||!i.info_present{o.value= -10000;return o,true}
- if i.policy!=0x8A0CB&&i.policy!=0x8A1CB&&i.policy!=0xA0CB&&i.policy!=0xA1CB&&i.policy!=0x8C1&&i.policy!=0x8800{return o,false}
- if !i.club_present||choice_u32_from_slice(i.club[:],0xCF)!=0{return o,false}
+ if i.policy&0x10000!=0&&i.policy!=0x9A0CB&&i.policy!=0x9A1CB{return o,false}
+ base_policy:=i.policy&~u32(0x10000)
+ if base_policy!=0x8A0CB&&base_policy!=0x8A1CB&&base_policy!=0xA0CB&&base_policy!=0xA1CB&&base_policy!=0x8C1&&base_policy!=0x8800{return o,false}
+ if !i.club_present{return o,false}
+ if i.coach_present {
+  if !i.team_present||choice_u32_from_slice(i.team[:],0x1B)!=i.coach_token||choice_u32_from_slice(i.club[:],0xCF)!=i.coach_token||choice_u32_from_slice(i.coach[:],0x39)!=i.club_token||choice_u32_from_slice(i.staff[:],0x39)!=i.club_token||transmute(i32)choice_u32_from_slice(i.coach[:],0)>=i.staff_limit-16{return o,false}
+ }else if choice_u32_from_slice(i.club[:],0xCF)!=0{return o,false}
  pc:=i.precision
  id:=transmute(i32)choice_u32_from_slice(i.staff[:],0)
  recovery:=i.recovery;recovery.record_present=true;recovery.id=id;recovery.record_count=i.staff_limit
@@ -63,6 +77,11 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
   current=i16(coach_raw16(i.attributes[:],5)),potential=i16(coach_raw16(i.attributes[:],7)),
   relation9=i16(coach_raw16(i.attributes[:],9)),relation11=i16(coach_raw16(i.attributes[:],11)),relation13=i16(coach_raw16(i.attributes[:],13)),
   age=i8(i.staff[0x18]),role=i.attributes[0xF],precision=pc}
+ if i.coach_present {
+  rating.coach_present=true;rating.coach_id=choice_u32_from_slice(i.coach[:],0)
+  rating.player_club=choice_u32_from_slice(i.staff[:],0x39);rating.coach_club=choice_u32_from_slice(i.coach[:],0x39)
+  rating.manager_present=i.manager_present;rating.manager04=i16(coach_raw16(i.manager[:],4));rating.manager17=i8(i.manager[0x17]);rating.manager18=i8(i.manager[0x18])
+ }
  ability,valid:=rec.coach_ability_score({attributes=i.attributes,rating=rating,policy=i.policy,
   live_present=i.live_present,ordinal=i8(i.live[0]),slot=i8(i.live[0x19]),entered_minute=i8(i.live[0x1F]),performance=i16(coach_raw16(i.live[:],0x35)),
   clock=i.clock,period=i.period,link_present=link_present,linked_club_id=choice_u32_from_slice(i.link[:],4),target_club_id=choice_u32_from_slice(i.club[:],0)})
@@ -95,6 +114,10 @@ coach_domestic_score :: proc(input:Coach_Domestic_Score_Input)->(o:Coach_Domesti
   if i.policy&0x2000!=0&&choice_u32_from_slice(i.team[:],0x3B)==i.staff_token{o.score+=100}
   offsets:=[3]int{6,10,14}
   if i.policy&0x80000!=0{for offset,j in offsets{if choice_u32_from_slice(i.team[:],offset)==i.staff_token{o.score+=30-i32(j)*10;break}}}
+ }
+ if i.policy&0x10000!=0&&link_present {
+  bonus,known,cache:=coach_season_link_bonus(i,initial);if !known{return o,false};o.score+=bonus
+  if cache{o.link_cache_written=true;o.link_cache_index=i.link_index}
  }
  final,final_ok:=rec.coach_final_score({score=o.score,position=o.position,policy=i.policy,staff_id=id,staff_limit=i.staff_limit,
   club_present=true,nation_present=i.nation_present,nation11c=i.nation11c,same_club=same_club,precision=pc})

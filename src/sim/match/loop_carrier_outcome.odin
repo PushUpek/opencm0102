@@ -17,7 +17,7 @@ loop_carrier_outcome :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Ball 
  }
  if a[p+0x1D]!=0{return {ok=true,subject=p,boundary=0x006F39AF}}
  score:=i16(s.loop_carrier_values[1])
- if score<1 {
+ if score<1&&!(read_u32(a,0xFF324)>=156&&s.loop_carrier_args[5]==4) {
   field,valid:=n.sb_f32(read_u32(a,p+0xE5));if !valid{return {subject=p}}
   bound:=n.sb_ftol(n.sb_add(n.sb_mul(field,n.sb_int(5),pc),n.sb_int(75),pc))
   draw,ok:=r.bounded(&s.model.random,table,bound,pc);if !ok{return {subject=p}}
@@ -91,12 +91,32 @@ loop_carrier17_message :: proc(s:^Match_State,table:[]i32,p:int) -> Loop_Off_Bal
  a:=s.fixture.arena[:];side:=a[p+0x27];x,y:=i8(a[p+0x102]),i8(a[p+0x103]);tx,ty:=s.loop_move[0],s.loop_move[1]
  command18:=s.loop_carrier_values[2]==18
  live:=read_u32(a,0xFF324)>=110
- if s.loop_carrier_selected[0]!=0||s.loop_carrier_args[4]!=0||s.loop_carrier_args[5]!=0{return {ok=true,subject=p,boundary=command18?u32(0x006F2EAC):u32(0x006F320E)}}
- code,caller:=u32(0),u32(0)
- other_player,other_side:=u32(255),u32(255)
+ if s.loop_carrier_selected[0]!=0||((command18||read_u32(a,0xFF324)<156)&&(s.loop_carrier_args[4]!=0||s.loop_carrier_args[5]!=0)){return {ok=true,subject=p,boundary=command18?u32(0x006F2EAC):u32(0x006F320E)}}
  outside:=tx<2||tx>6
  target_box:=g.position_box_target(u8(side==0),tx,ty)
  source_box:=g.position_box_target(u8(side==0),x,y)
+ if !command18&&read_u32(a,0xFF324)>=156 {
+  arg4:=s.loop_carrier_args[4]!=0
+  if source_box||g.position_half(side,y){arg4=false}
+  if s.loop_carrier_args[5]==4 {
+   early_code:=read_u16(a,p+0x198)==15?u32(0x20D2):u32(0x2009)
+   s.loop_action_message={early_code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
+   message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+   return {ok=true,subject=p,boundary=0x006F3A67}
+  }
+  if arg4 {
+   dist,dist_ok:=loop_selected_minimum(a,int(side==0),x,y);if !dist_ok{return {subject=p}}
+   val,val_ok:=n.sb_f32(transmute(u32)dist);if !val_ok{return {subject=p}}
+   if n.sb_compare(val,n.sb_f64(0x3FF8000000000000))>0 {
+    early_code:=read_u32(a,0x9766+int(side==0)*0x18E3)&0x400!=0?u32(0x20DE):u32(0x1F45)
+    s.loop_action_message={early_code,FIXTURE_BASE,u32(a[p+0x2E]),u32(side),255,255,0,1}
+    message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+    return {ok=true,subject=p,boundary=0x006F3A67}
+   }
+  }
+ }
+ code,caller:=u32(0),u32(0)
+ other_player,other_side:=u32(255),u32(255)
  if target_box&&!source_box {code=0x1F50;caller=0x006F35B6
  }else if outside&&((side==0&&ty==11&&y<ty)||(side==1&&ty==0&&y>0)){code=0x2156;caller=0x006F361C
  }else if (side==0&&ty==6&&y<ty)||(side==1&&ty==5&&y>ty){code=0x1F51;caller=0x006F3668

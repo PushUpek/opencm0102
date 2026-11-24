@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-19T07:52:41.238976+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 19968,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations": [
+    {
+      "kind": "return",
+      "offset": 108,
+      "exit": 3
+    },
+    {
+      "kind": "qualification",
+      "offset": 11772,
+      "exit": 3
+    },
+    {
+      "kind": "rng-bound",
+      "offset": 1632,
+      "exit": 3
+    }
+  ],
+  "stdout": "cases=19968 goal_team_late=true RNG=15584 qualification_calls=1824 mismatches=0\n",
+  "corpus_sha256": "98a752b31d3a269cea67cb8f777d29b71745d6ebca6a72ca3c71ae4d8bf9d1c6",
+  "native_exe_sha256": "2678e9f7134ba5db988fc5abbdc3d580b55b0c3b8f56af3fe574461b5b439d52",
+  "checker_sha256": "a3cd3b6f67d55d32cb7afc7ee915014a6936a017cd7504cda9a942e0ebbef92f",
+  "sources_sha256": {
+    "src/sim/geometry/goal_team_late.odin": "0bbe8a865b0276556dc80a326e77f7a5f4a088d64c4fb8052c883bd5748c4314",
+    "src/sim/geometry/goal_team_early.odin": "45f21ee78f645b1a229a1c323ae73e874d7ff1eb13a48ece14116249d30e38b6",
+    "tools/check_goal_team_late/main.odin": "17e443e4a5663f17c20c5f64d13374027fb9d46dcf91a7d3dbf549c18829ed01",
+    "tools/penalty_oracle/goal_team_late.c": "f78d2f83ebb1ed6a57676bf6cf1ba1e148262a706af91c789deee837e2aca05e",
+    "tools/penalty_oracle/prepare_goal_team_early.py": "dc770019be112a25163bed84b3f688215d65211f6b051f67ca9b73ecb7a20cee",
+    "tools/penalty_oracle/domestic_lookup_relocations.inc": "f58acfd75480d4ad9bcdacd1c0c314e9a4a036cb77e49a7ae0b9610a1726a9a3",
+    "build/goal_team_early_relocations.inc": "ddace1037a337a467e48e6a27171ab717d12b9ad8826df5a879c9b045819366d",
+    "tools/penalty_oracle/run_goal_team_late.py": "2ad224ada8800033ca6d5b9d9cdcbb1e854e85006584298c74241b2f48fbea7d"
+  },
+  "scope": "Full original006D4B70 in a private relocated PE. Clock0..1100, all13 goal-team codes, three x87 precisions, marked/competition guards, raw manager/secondary inputs excluding qualification. Exact outer RNG and actual0048F150 call counts. Original and observed passes agree; ABI/SEH/CW/TOP and match footprint checked. No live-game helper answer or substituted helper implementation. Raw standings win/loss totals and streaks; native result, all up to three ordered RNG calls compared. Qualification/story processing remains a separate dependency."
+}

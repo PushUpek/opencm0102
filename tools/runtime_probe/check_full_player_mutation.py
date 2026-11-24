@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import struct
+from pathlib import Path
 from run import ROOT, digest
 
 
@@ -11,6 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('label')
     parser.add_argument('--revision',default='')
+    parser.add_argument('--derived-context',type=Path)
     args=parser.parse_args()
     assert args.label.replace('-','').isalnum()
     assert not args.revision or args.revision.replace('-','').isalnum()
@@ -24,8 +26,16 @@ def main():
     changed=bytearray(raw)
     offset=40*446+0x35
     changed[offset]^=1
-    command=[str(ROOT/'build'/(artifact+'-full-player-checker')),str(stem.with_suffix('.corpus.bin')),str(ROOT/'build/random-table.bin')]
-    support=struct.unpack_from('<I',stem.with_suffix('.corpus.bin').read_bytes(),48+0xFF324)[0]
+    corpus=stem.with_suffix('.corpus.bin')
+    if args.derived_context:
+        manifest=args.derived_context.resolve();derived=json.loads(manifest.read_text())
+        assert derived['label']==args.label and baseline['inputs_sha256'][str(manifest.relative_to(ROOT))]==digest(manifest)
+        for group in ['inputs_sha256','outputs_sha256']:
+            for name,expected in derived[group].items():assert digest(ROOT/name)==expected
+        corpus=stem.with_suffix('.coach'+str(derived['capability'])+'.corpus.bin')
+        assert baseline['inputs_sha256'][str(corpus.relative_to(ROOT))]==digest(corpus)
+    command=[str(ROOT/'build'/(artifact+'-full-player-checker')),str(corpus),str(ROOT/'build/random-table.bin')]
+    support=struct.unpack_from('<I',corpus.read_bytes(),48+0xFF324)[0]
     refresh=f'loop-refresh-v{support}.json' if support>=111 else 'loop-refresh.json'
     command += [str(stem.with_suffix('.'+s)) for s in ['rng.bin','dispatch.bin','series-choice.json','series.bin','registry.bin','display-input.bin',refresh]]
     if not stem.with_suffix('.display-input.bin').exists():command[8]=''

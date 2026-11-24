@@ -97,7 +97,11 @@ loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_
 	draw, ok = r.bounded(&s.model.random, table, 50+20*i32(i8(a[keeper+0x17])), pc)
 	if !ok {return {subject=shooter}}
 	if draw == 0 {return {ok=true, subject=shooter, boundary=0x00706D6B}}
-	if ratio > 51 {return {ok=true, subject=shooter, boundary=0x00708E84}}
+	if ratio > 51 {
+  if read_u32(a,0xFF324)<154||s.loop_checkpoint==0x00708E84{return {ok=true,subject=shooter,boundary=0x00708E84}}
+  //00708E84 compares61; keeper reward and its draw already executed above.
+  return loop_shot_keeper_outcome(s,table,shooter,shot,previous_control,1,true)
+ }
 
 	draw, ok = r.bounded(&s.model.random, table, 3, pc)
 	if !ok {return {subject=shooter}}
@@ -107,7 +111,14 @@ loop_shot_saved :: proc(s: ^Match_State, table: []i32, shooter: int, shot: Loop_
 	if !message.ok || message.boundary != 0 {return message}
 	actor := loop_shot_save_actor(s, table, shooter)
 	if !actor.ok || actor.boundary != 0 {return actor}
-	if read_i32(a, 0x4782) > 1680 {return {ok=true, subject=shooter, boundary=0x0070A54B}}
+	if read_i32(a, 0x4782) > 1680 {
+		if read_u32(a, 0xFF324) < 157 || s.loop_checkpoint == 0x0070A54B {return {ok=true, subject=shooter, boundary=0x0070A54B}}
+		notice := loop_commentary_apply(s, table, shooter, {0x2020, FIXTURE_BASE, u32(a[shooter+0x2E]), u32(a[shooter+0x27]), 255, 255, 0, 1})
+		if !notice.ok || notice.boundary != 0 {return notice}
+		if shot.caller_flag == 5 || shot.caller_flag == 6 {return {ok=true, subject=shooter, boundary=0x00704A57}}
+		if !set_carrier(a, keeper) {return {subject=shooter}}
+		return loop_dispatch_finish(s, shooter)
+	}
 	if i16(read_u16(a, shooter+0x39)) > 500 {return {ok=true, subject=shooter, boundary=0x0070A042}}
 	if previous_control < -135 {return {ok=true, subject=shooter, boundary=0x00709BE3}}
 	if !set_carrier(a, keeper) {return {subject=shooter}}
@@ -181,7 +192,25 @@ loop_shot_intercept :: proc(s: ^Match_State, table: []i32, player: int, score: i
 	if side == a[0x8EAB] {
 		if read_u32(a,0xFF324)<110||s.loop_checkpoint==0x0070E0B8{return {ok=true, subject=player, boundary=0x0070E0B8}}
 		roll,valid_draw:=r.bounded(&s.model.random,table,i32(i16(scaled))+100,s.model.precision);if !valid_draw{return {subject=player}}
-		if roll==0{return {ok=true,subject=player,boundary=0x0070E0CF}}
+		if roll==0{
+			if read_u32(a,0xFF324)<157||s.loop_checkpoint==0x0070E0CF{return {ok=true,subject=player,boundary=0x0070E0CF}}
+			message:=loop_commentary_apply(s,table,player,{0x1F5E,FIXTURE_BASE,u32(a[player+0x2E]),u32(side),255,255,0,0})
+			if !message.ok||message.boundary!=0{return message}
+			put_u32(a,0x4782,read_u32(a,0x4782)-300)
+			spread,valid:=r.bounded(&s.model.random,table,i32(i8(a[0x8EAA])),s.model.precision);if !valid{return {subject=player}}
+			source:=Match_Random_Source{state=&s.model.random,table=table,precision=s.model.precision}
+			input:=Action_Result_Input{x=a[player+0x102],y=a[player+0x103],spread=i8(u8(spread)+1),target=i8(side),flag5=0,flag6=1,keeper=player}
+			placed,good:=action_result(a,input,s.model.angles[:],nil,&source,203);if !good{return {subject=player}}
+			if placed.keeper_branch!=0{
+				if placed.keeper_branch!=2{return {ok=true,subject=player,boundary=0x0070A910}}
+				keeper_res:=loop_goal_line_keeper(s,table,input.keeper,true,0x3F800000)
+				if !keeper_res.ok||keeper_res.boundary!=0{return keeper_res}
+			}
+			if placed.boundary==ACTION_RESULT_FOLLOW&&a[0x8EB2]==0{
+				follow:=loop_follow_ball(s,table,player,input.target);if !follow.ok||follow.boundary!=0{return follow}
+			}
+			return {ok=true,subject=player,accepted=true}
+		}
 		return {ok=true,subject=player}
 	}
 

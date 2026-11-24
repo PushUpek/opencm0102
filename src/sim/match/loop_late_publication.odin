@@ -7,7 +7,9 @@ import r "../random"
 // Explicit stops retain unsupported list/callback/manager paths for diagnosis.
 loop_late_publication :: proc(s:^Match_State,table:[]i32,meta:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];stop:=Loop_Off_Ball{ok=true,boundary=0x006D1CC0}
- if read_u32(a,0xFF324)!=138||read_u32(a,0xFF368)!=0x32425550||a[meta+0x40]!=1{return stop}
+ capability:=read_u32(a,0xFF324)
+ league_pub:=capability>=139&&read_u32(a,0xFF884)==0x33425550&&a[meta+0x40]<=1
+ if (capability!=138&&!league_pub)||read_u32(a,0xFF368)!=0x32425550||(!league_pub&&a[meta+0x40]!=1){return stop}
  list,known:=loop_record(a,read_u32(a,0xFF394),14);if !known||read_u16(list,0)!=0{return stop}
  // Empty initial list still receives the native cursor=head assignment.
  copy(list[10:14],list[2:6])
@@ -40,6 +42,24 @@ loop_late_publication :: proc(s:^Match_State,table:[]i32,meta:int)->Loop_Off_Bal
       history_count=u64(read_u32(history,history_at+8))|u64(read_u32(history,history_at+12))<<32,
       man_of_match=read_u32(a,0x477A),club_id=read_i32(own,0),club_limit_235c=read_i32(a,0xFF370),partition_2350=read_i32(a,0xFF374),
       world_pointer=0xFFFFFFFF /*unread sentinel: captured fixture40=1*/,staff_id=read_i32(staff,0),staff_limit=read_i32(a,0xFF36C),
+     }
+     if league_pub{
+      input.world_pointer=read_u32(a,0xFF888);input.league_inputs_present=true;input.competition_id=read_i32(a,0xFF88C)
+      for j in 0..<9{input.classification_ids[j]=read_i32(a,0xFF890+4*j)}
+      input.staff_age=i8(staff[0x18]);input.club_strength=i16(read_u16(own,0x80));input.quality_head=read_u32(a,0xFF8BC)
+      count:=int(read_u32(a,0xFF8B8));if count>40{return {ok=true,boundary=0x004CF5F0}}
+      rows,rows_ok:=loop_record(a,read_u32(a,0xFF8B4),count*16);if !rows_ok{return {ok=true,boundary=0x004CF5F0}}
+      for j in 0..<count{
+       row:=rows[j*16:][:16];if read_i32(row,0)!=input.staff_id{continue}
+       db,db_ok:=loop_record(a,read_u32(row,4),79);if !db_ok{return {ok=true,boundary=0x004CF5F0}}
+       copy(input.database_row[:],db);input.database_row_present=true
+       for k in 0..<2{
+        token:=read_u32(row,8+4*k);if token==0{continue}
+        link,link_ok:=loop_record(a,token,80);if !link_ok{return {ok=true,boundary=0x004CF5F0}}
+        copy(input.quality_records[k][:],link);input.quality_records_present[k]=true
+       }
+       break
+      }
      }
      result,valid:=rec.late_player_publication(input,table);if !valid{return {ok=true,boundary=0x006D26B0}}
      s.model.random=result.random;a[p+0x17]=u8(result.attribute17)
@@ -95,6 +115,37 @@ loop_late_publication :: proc(s:^Match_State,table:[]i32,meta:int)->Loop_Off_Bal
   result,accepted:=rec.late_team_publication(input);if !accepted{return {ok=true,boundary=0x006D3610}}
   for value,j in result.manager{put_u16(team,2*j,u16(value))}
   for value,j in result.clubs{put_u16(a,0x1D6+2*j,u16(value))}
+ }
+ if capability>=157{
+  if diff:=loop_full_time_difficulty(s,table,meta);!diff.ok||diff.boundary!=0{return diff}
+ }
+ return {ok=true}
+}
+
+// 006D4A20 called at 006BAAE0 after 006D1CC0 before Full Time return (status 2).
+@(private)
+loop_full_time_difficulty :: proc(s:^Match_State,table:[]i32,meta:int)->Loop_Off_Ball{
+ a:=s.fixture.arena[:]
+ other_ptr:=read_u32(a,0xF5B6)
+ if other_ptr==0{return {ok=true}}
+ official,ok:=loop_record(a,other_ptr,4);if !ok{return {ok=true,boundary=0x006D4A20}}
+ if read_i32(official,0)==-1{return {ok=true}}
+ comp_ptr:=read_u32(a,meta+0x14);if comp_ptr==0{return {ok=true}}
+ if read_u32(a,0xFF100)!=0x31524944{return {ok=true,boundary=0x006D4A58}}
+ if ctx_ptr:=read_u32(a,0xFF104);ctx_ptr!=0{
+  ctx,valid:=loop_record(a,ctx_ptr,8);if !valid{return {ok=true,boundary=0x006D4A58}}
+  comp,good:=loop_record(a,comp_ptr,4);if !good{return {ok=true,boundary=0x006D4A58}}
+  if comp_ptr==read_u32(ctx,4)||read_i32(comp,0)>=read_i32(a,0xFF108)-127{return {ok=true}}
+ }
+ l4:=i8(u8(i32(i8(a[0xF601]))+i32(i8(a[0xF5CB]))))
+ l3:=i8(u8(i32(i8(a[0xF602]))+i32(i8(a[0xF5CC]))))
+ level:=i8(i32(i16(read_u16(a,0xF5BA)))/1000)
+ if l4>2{level=i8(i32(level)-2)}else if l4>1{level=i8(i32(level)-1)}else if l4==0{level=i8(i32(level)+1)}
+ if l3>5{level=i8(i32(level)-1)}else if l3<3{level=i8(i32(level)+1)}
+ if level<4{
+  _,drawn:=r.bounded(&s.model.random,table,500,s.model.precision);if !drawn{return {}}
+ }else if level>8{
+  _,drawn:=r.bounded(&s.model.random,table,25,s.model.precision);if !drawn{return {}}
  }
  return {ok=true}
 }

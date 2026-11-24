@@ -9,6 +9,7 @@ static void wr(void*p,uint32_t v){memcpy(p,&v,4);}
 #pragma pack(push,1)
 typedef struct{uint32_t v[8];unsigned char league[181],children[2][181],members[2][118];uint32_t result;} Row;
 #pragma pack(pop)
+#ifndef COACH_LEAGUE_NO_MAIN
 int main(int argc,char**argv){
  if(argc!=3||sizeof(Row)!=815)die("league usage/layout");image=map_image(argv[1]);
  const uint32_t relocs[][2]={
@@ -36,3 +37,4 @@ int main(int argc,char**argv){
  }
  if(fclose(f))die("league close");return 0;
 }
+#endif

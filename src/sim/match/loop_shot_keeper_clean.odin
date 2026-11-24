@@ -46,7 +46,14 @@ loop_shot_keeper_clean :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_C
  }
  }
  actor:=loop_shot_save_actor(s,table,p);if !actor.ok||actor.boundary!=0{return actor}
- if read_i32(a,0x4782)>1680{return {ok=true,subject=p,boundary=0x0070A54B}}
+ if read_i32(a,0x4782)>1680{
+  if read_u32(a,0xFF324)<157||s.loop_checkpoint==0x0070A54B{return {ok=true,subject=p,boundary=0x0070A54B}}
+  notice:=loop_commentary_apply(s,table,p,{0x2020,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+  if !notice.ok||notice.boundary!=0{return notice}
+  if shot.caller_flag==5||shot.caller_flag==6{return {ok=true,subject=p,boundary=0x00704A57}}
+  if !set_carrier(a,q){return {subject=p}}
+  return loop_dispatch_finish(s,p)
+ }
  if int(i16(read_u16(a,p+0x39)))>(300+int(flags[0])*200+int(flags[1])*400)||action==0x3A{return {ok=true,subject=p,boundary=0x0070A042}}
  if previous_control< -135{return {ok=true,subject=p,boundary=0x00709BE3}}
  if !set_carrier(a,q){return {subject=p}}

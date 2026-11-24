@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-19T07:57:57.745338+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 19968,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutations": [
+    {
+      "kind": "return",
+      "offset": 108,
+      "exit": 3
+    },
+    {
+      "kind": "qualification",
+      "offset": 24697,
+      "exit": 3
+    },
+    {
+      "kind": "rng-bound",
+      "offset": 3282,
+      "exit": 3
+    }
+  ],
+  "stdout": "cases=19968 goal_team_story=true RNG=15584 qualification_calls=1824 mismatches=0\n",
+  "corpus_sha256": "a5402a88b0c1124247e8dda22dbc5f6c7d3a8af879a0b27de7b5e50b528e1755",
+  "native_exe_sha256": "cb25dea201fe3d504d103928da4d3e71d8b72c9e5d019a05da6848c48e0c1f99",
+  "checker_sha256": "adde0f34105a0ca737c23e0dac7ff5a8a21bca7a7b538516ba2d38960d6f4372",
+  "sources_sha256": {
+    "src/sim/geometry/goal_team_story.odin": "b10bdc14fdc2251c276ff037bba6e1fd0962a49102ababe02d9e2935884bb9db",
+    "src/sim/geometry/goal_team_late.odin": "0bbe8a865b0276556dc80a326e77f7a5f4a088d64c4fb8052c883bd5748c4314",
+    "src/sim/geometry/commentary_actor.odin": "bfe787ddf1c790d0862886011a466ec67776710e883f30b2a272b6473177c305",
+    "src/sim/geometry/goal_team_early.odin": "45f21ee78f645b1a229a1c323ae73e874d7ff1eb13a48ece14116249d30e38b6",
+    "tools/check_goal_team_story/main.odin": "84620058f2ccf90610b1a3b8d635faebe6f480a6d06914a637676f0e1f34760a",
+    "tools/penalty_oracle/goal_team_story.c": "ceb607bbe5711b0c16e7a7a687f229274f252ef2d4f98772602e5e763f30b1e0",
+    "tools/penalty_oracle/prepare_goal_team_early.py": "dc770019be112a25163bed84b3f688215d65211f6b051f67ca9b73ecb7a20cee",
+    "tools/penalty_oracle/domestic_lookup_relocations.inc": "f58acfd75480d4ad9bcdacd1c0c314e9a4a036cb77e49a7ae0b9610a1726a9a3",
+    "build/goal_team_early_relocations.inc": "ddace1037a337a467e48e6a27171ab717d12b9ad8826df5a879c9b045819366d",
+    "tools/penalty_oracle/run_goal_team_story.py": "6574792973f42576925ebfa965d186c950240a13d65f52cc7d7f258f993f28c0"
+  },
+  "scope": "Full original006D4B70 in a private relocated PE. Clock0..1100, all13 goal-team codes, three x87 precisions, marked/competition guards, raw manager/secondary inputs allowing qualification. Exact outer RNG and actual0048F150 call counts. Original and observed passes agree; ABI/SEH/CW/TOP and match footprint checked. No live-game helper answer or substituted helper implementation. Raw standings win/loss totals and streaks; native result, all up to three ordered RNG calls compared. Reached original00757DA0 on nine sorted raw kinds, signed active player flags/ratings,0..20 active players and date10/30 boundaries; positive and negative results. Qualification is true from raw original league gates; no substituted answer."
+}

@@ -83,6 +83,19 @@ loop_dribble_post :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  route,route_ok:=g.action_post_route({players=players,tokens=tokens,winner_score=i16(selected[1]),command=i8(selected[2]),bp=s.loop_dribble_values[3],flag1c=u8(selected[3]),flag2c=0,argument=0,counters={a[0x8D46],a[0x8D47]},match_side=a[0x8EAB],phase=i8(a[0x8EA9]),commentary_context=read_u32(a,0x8F7A),staff5d=i8(staff[0x5D]),random=s.model.random,precision=s.model.precision},table);if !route_ok{return {subject=p}}
  copy(a[p:p+STRIDE],route.players[0][:]);s.model.random=route.random;a[0x8D46]=route.counters[0];a[0x8D47]=route.counters[1];a[0x8EAB]=route.match_side
  if route.returned{put_u16(a,p+0x198,16);return loop_dispatch_finish(s,p)}
+ if route.boundary==0x007100CE&&read_u32(a,0xFF324)>=144 {
+  // 007100CE notice211D, then007100D3..00710179. The NULL-winner
+  // branch has no target busy-byte write at0071014A.
+  s.loop_action_message={route.args[0],FIXTURE_BASE,route.args[2],route.args[3],route.args[4],route.args[5],route.args[6],1}
+  message:=loop_commentary_apply(s,table,p,s.loop_action_message);if !message.ok||message.boundary!=0{return message}
+  side:=int(a[p+0x27]);if side>1{return {subject=p}}
+  a[0x8EAB]=u8(side);a[0x8D46+side]+=1
+  if i8(a[0x8D46+1-side])>0 {a[0x8D46+1-side]-=10}
+  next:=i16(read_u16(a,p+0x19C)+u16(route.bp)-u16(selected[1]))
+  put_u16(a,p+0x19C,u16(clamp(next,i16(-200),i16(200))))
+  if a[0x8EA9]==255||read_u16(a,p+0x198)==16 {put_u16(a,p+0x198,16);return loop_dispatch_finish(s,p)}
+  route.boundary=0x0071019A
+ }
  if route.boundary!=0x0071019A{return {ok=true,subject=p,boundary=route.boundary}}
  side,y:=a[p+0x27],i8(a[p+0x103]);code:=u32(0x1F40)
  if role_query(a,0,p)&1==0&&!((side==1&&y<3)||(side==0&&y>8)) {

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-19",
+  "boundary": "006E2F20",
+  "policy": "9A0CB",
+  "missing_root": "00DE1F54",
+  "required_raw_fields": [
+    "manager+86E pointer",
+    "per-player8-byte flags",
+    "manager+93A pointer",
+    "manager+93E count",
+    "conditional ordered14-byte season entries"
+  ],
+  "captures": [
+    {
+      "label": "g4-league-20261119c",
+      "input_sha256": "2ea52419908fed67ffcc0c346c466c7b6155b587561840a9f4bace5ac061d8ba",
+      "records": 3996,
+      "season_manager_root_covered": false
+    },
+    {
+      "label": "g4-league-20261119d",
+      "input_sha256": "9b80e5620de36303b397f84893caa46d1d91375eb16195978ee6f036f2c577a8",
+      "records": 3996,
+      "season_manager_root_covered": false
+    }
+  ],
+  "scope": "No later mutable-state read can repair these held inputs. Need same-held acquisition and an original-function oracle for the policy; no inference that conditional season helper returns NULL."
+}

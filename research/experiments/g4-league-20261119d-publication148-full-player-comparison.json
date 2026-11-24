@@ -1,0 +1,24 @@
+{
+  "label": "g4-league-20261119d",
+  "samples": 1598,
+  "bytes_per_sample": 17840,
+  "first_difference": null,
+  "matched_samples": 17,
+  "exit": 3,
+  "stdout": "live_event_registry_loaded=261\nlive-action entry 3 536892360 536892360 11 536891914 4 4 4 6\nlive-action return 3 536892360 0 1 4 6\nlive-action entry 4 536891914 536891914 11 536889684 4 6 4 8\nlive-action return 4 536891914 0 1 4 8\nlive-action entry 5 536889684 536889684 11 536890130 4 8 4 7\nlive-action return 5 536889684 0 1 4 7\nlive-action entry 6 536890130 536890130 60 536893252 4 7 4 11\nlive-action entry 7 536898604 536898604 55 536902172 1 11 2 5\nlive-action entry 7 536902172 536902172 92 0 2 5 4 2\nlive-action entry 8 536890576 536890576 55 536893252 5 4 5 11\nlive-queue samples 17 17\nlive-physical samples 17\n",
+  "stderr": "series sample 0 port 16 live 19\nfirst ordered RNG divergence 6922 port Observed{state = State{crt = 3762634399, index = 40285, bias = 24645}, bound = 260, precision = \"Bits_53\"} original State{crt = 3762634399, index = 40285, bias = 24645} bound 50\nlive_root_returns_matched=8\nloop-prefix case=8 live root return\n",
+  "checker_sha256": "f0be38de3b707b06d8e4c2369a3dac539ffda5907e057adfd12206db66ead392",
+  "diagnostic_source_sha256": "3dd3b97f2f552a2a1ac2ef767f2bc7cd3362382e4c82c302a2fd0dad106ad082",
+  "inputs_sha256": {
+    "build/g4-league-20261119d.jsonl": "a0d31a2c7d777aea2a07157c7e638932308be58e7bd77183614aacc0ca3eaf8e",
+    "build/g4-league-20261119d.input.json": "9b80e5620de36303b397f84893caa46d1d91375eb16195978ee6f036f2c577a8",
+    "build/g4-league-20261119d.corpus.bin": "ce174212c8ed6c508b85b7119f5fa791218bce645fe7fa6a22e49e15ea953497",
+    "research/experiments/g4-league-20261119d-scenario.json": "de7c926944e96aade086c488e449d29c33eb10c2ea8fb1928c7bce9e2aa08417",
+    "build/g4-league-20261119d-publication148-normalized-players.bin": "28e73737203affe119651d6f5116a9ee95866647eb5e6012e4cae4158338402c",
+    "research/experiments/g4-league-20261119d-coach148-context.json": "dd68bd02a991a932abeb4cbf8558f70603c02c81212b6ca3a995a63d3065d0e5",
+    "build/g4-league-20261119d.coach148.corpus.bin": "949614674f02f2f15d95de17698eee415a9eb70610c9ae5a33d1c3895103252c",
+    "build/g4-league-20261119d.loop-refresh-v148.json": "e580788996e157d00559cef2890ec89abed5e307dcdb14104dd3e7257d345bbb"
+  },
+  "source_sha256": "88e63a60ea928acf0137a85ef63558e74282a37c0dee469aee095e1f71444eda",
+  "scope": "Unchanged simulator source copied into an isolated diagnostic build. Additional complete player checks use only the preparation manifest typed pointer normalization. No pointer guessing, state correction, native branch input or G2 closure."
+}

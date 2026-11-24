@@ -170,7 +170,7 @@ match_loop_step :: proc(s: ^Match_State, table: []i32, checkpoint: u32 = 0) -> M
 				return out
 			}
 			if pr.kind == .FullTime && p.period == 990 && pr.effects.marker == 0 &&
-				(read_u32(a, 0xFF350) == 0x31524550 || read_u32(a,0xFF324)>=138&&loop_full_time_non_league(s,period_meta_ptr(a))) && checkpoint != 0x006BD930 {
+				(read_u32(a, 0xFF350) == 0x31524550 || read_u32(a,0xFF324)>=138&&loop_full_time_route_supported(s,period_meta_ptr(a))) && checkpoint != 0x006BD930 {
 				out.return_code = 2
 				full := loop_full_time(s, table, pr)
 				return loop_stop(s, out, full.boundary, "full-time continuation", full.ok)

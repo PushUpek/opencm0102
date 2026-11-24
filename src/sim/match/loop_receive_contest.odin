@@ -49,7 +49,11 @@ loop_receive_owner :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   if !possible{draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,q+0x31))),s.model.precision);if !ok{return {subject=p}};possible=draw< -10}
   if possible{
    draw,ok:=r.bounded(&s.model.random,table,3,s.model.precision);if !ok{return {subject=p}}
-   if draw!=0{s.loop_action_message={0x2168,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1};return {ok=true,subject=p,boundary=0x006F7A25}}
+   if draw!=0{
+    s.loop_action_message={0x2168,FIXTURE_BASE,u32(a[q+0x2E]),u32(a[q+0x27]),255,255,0,1}
+    if read_u32(a,0xFF324)<151||s.loop_checkpoint==0x006F7A25{return {ok=true,subject=p,boundary=0x006F7A25}}
+    notice:=loop_commentary_apply(s,table,p,s.loop_action_message);if !notice.ok||notice.boundary!=0{return notice}
+   }
   }
  }
  if s.loop_receive_direction_result!=0{
@@ -58,6 +62,15 @@ loop_receive_owner :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
   // draw still needs the local-10 flag and the slot write.
   draw30,ok:=r.bounded(&s.model.random,table,0x1e,s.model.precision);if !ok{return {subject=p}}
   if draw30!=0{return loop_receive_apply(s,table,p)}
+  if read_u32(a,0xFF324)>=146&&s.loop_checkpoint!=0x006F7A32 {
+   // 006F7A48 tests selector local3C, not the direction output flag.
+   if v[3]!=0{return loop_receive_apply(s,table,p)}
+   values:=s.loop_receive_direction_values
+   _=commentary_slot_write(a,u16(v[2]),FIXTURE_BASE+u32(q),FIXTURE_BASE+u32(p),0,u8(s.loop_receive_direction_result),a[p+0x102],a[p+0x103],values[0],values[1])
+   // 006F7A89 ->006F8458 clears AL before the common receiver tail.
+   s.loop_receive_direction_result=0;s.loop_arrival_args[1]=0
+   return loop_receive_after_direction(s,table,p)
+  }
   return {ok=true,subject=p,boundary=0x006F7A32}
  }
  if i16(s.loop_arrival_values[0])<=i16(v[1]) {

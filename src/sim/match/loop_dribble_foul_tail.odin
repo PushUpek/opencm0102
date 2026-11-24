@@ -4,13 +4,13 @@ import n "../numeric"
 import r "../random"
 
 // 0070F61C: foul commentary, team energy and the offender's discipline rolls.
-loop_dribble_foul_tail :: proc(s:^Match_State, table:[]i32, p,q:int, extra,flag:u8, factor_bits:u32) -> Loop_Off_Ball {
+loop_dribble_foul_tail :: proc(s:^Match_State, table:[]i32, p,q:int, extra,flag:u8, factor_bits:u32,penalty:bool=false) -> Loop_Off_Ball {
  a := s.fixture.arena[:]
  pc := s.model.precision
  defending_side := a[q+0x27]
  attacking_side := a[p+0x27]
  if defending_side>1 || attacking_side>1 {return {subject=p}}
- followup := flag>=3 && flag<=6
+ followup := (flag>=3 && flag<=6)||penalty
  if extra!=0 {
   result := loop_commentary_apply(s,table,p,{0x20DD,FIXTURE_BASE,u32(a[p+0x2E]),u32(attacking_side),255,255,0,1})
   if !result.ok || result.boundary!=0 {return result}

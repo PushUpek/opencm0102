@@ -18,7 +18,7 @@ Coach_Ability_Score_Result :: struct {total,relation:i32,contributors:i8,current
 
 coach_ability_score :: proc(i:Coach_Ability_Score_Input)->(out:Coach_Ability_Score_Result,ok:bool) {
  out.current= -1
- if i.policy&0x14!=0||i.joining_decay||i.rating.coach_present||i.rating.owner_present{return {},false}
+ if i.policy&0x14!=0||i.joining_decay||i.rating.owner_present{return {},false}
  relation,good:=player_rating_relation(i.rating);if !good{return {},false}
  out.relation=i32(relation)
  if i.policy&0x40!=0{out.total=i32(i.rating.relation11)/50;out.contributors=1}

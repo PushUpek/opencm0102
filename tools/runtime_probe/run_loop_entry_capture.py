@@ -32,9 +32,12 @@ def main():
     parser.add_argument('--restart-world',action='store_true',help='Capture club/world/story dependencies without requiring a half-time series')
     parser.add_argument('--coach-league',action='store_true',help='Capture full raw league policy graph at held roots')
     parser.add_argument('--coach-history',action='store_true',help='Capture raw coach history count, manager, player indices and six history kinds at the held root')
+    parser.add_argument('--coach-season-context',action='store_true',help='Capture raw coach league-policy season flags and conditional fourteen-byte table')
     parser.add_argument('--story-registry',action='store_true',help='Capture the complete raw23-byte story registry at held roots in a separate packet')
     parser.add_argument('--formation-context',action='store_true',help='Capture raw formation template banks and mutable statistics at both held roots')
     parser.add_argument('--publication-context',action='store_true',help='Capture raw final-publication switch and list at both held roots; included by --full-match')
+    parser.add_argument('--league-publication-context',action='store_true',help='Also capture raw B74318 and nine competition classification IDs; included by --full-match')
+    parser.add_argument('--league-terminal-context',action='store_true',help='Capture raw004B0700/006854A0 competition, league and first-club inputs at both held roots; included by --full-match')
     parser.add_argument('--event-registry',action='store_true',help='Capture the mutable event list at both held roots')
     parser.add_argument('--late-calendar',action='store_true',help='Also read the held competition calendar blocks for eligibility')
     parser.add_argument('--series-units', type=int, choices=range(1,166), metavar='1..165')
@@ -52,7 +55,10 @@ def main():
     if args.refresh_context:
         assert args.until == "offball", "--refresh-context requires --until offball"
     if args.full_match:
+        args.coach_season_context = True
         args.publication_context = True
+        args.league_publication_context = True
+        args.league_terminal_context = True
         if args.series_units is not None or args.series_start_clock is not None or args.through_half_time or args.half_time_entry:
             parser.error('--full-match supplies its own root limit, clock and half-time behavior')
         args.series_units = 1200
@@ -62,6 +68,8 @@ def main():
         args.direction_context = args.restart_calendar = True
         args.formation_context = True
         args.entry_timeout = max(args.entry_timeout, 7200)
+    if args.league_publication_context:
+        args.publication_context = True
     assert args.series_units is None or args.until=='offball'
     assert args.series_start_clock is None or args.series_units
     assert not args.event_registry or args.series_units
@@ -94,12 +102,16 @@ def main():
         sources += ['tools/runtime_probe/capture_coach_league_context.py']
     if args.coach_history:
         sources += ['tools/runtime_probe/capture_coach_history_context.py']
+    if args.coach_season_context:
+        sources += ['tools/runtime_probe/capture_coach_season_context.py']
     if args.story_registry:
         sources += ['tools/runtime_probe/capture_story_registry_context.py']
     if args.formation_context:
         sources += ['tools/runtime_probe/capture_coach_formation_context.py']
     if args.publication_context:
         sources += ['tools/runtime_probe/capture_publication_context.py']
+    if args.league_terminal_context:
+        sources += ['tools/runtime_probe/capture_league_terminal_context.py']
     if args.late_calendar:
         sources += ['tools/runtime_probe/capture_decision_full_input.py']
     if args.refresh_context:
@@ -144,9 +156,12 @@ def main():
     if args.full_match:identity['full_match']=True
     if args.refresh_context:identity['refresh_context']=True
     if args.coach_history:identity['coach_history']=True
+    if args.coach_season_context:identity['coach_season_context']=True
     if args.story_registry:identity['story_registry']=True
     if args.formation_context:identity['formation_context']=True
     if args.publication_context:identity['publication_context']=True
+    if args.league_publication_context:identity['league_publication_context']=True
+    if args.league_terminal_context:identity['league_terminal_context']=True
     if args.coach_league:identity['coach_league']=True
     if args.shot_names:identity['shot_names']=True
     prefix.with_suffix('.identity.json').write_text(json.dumps(identity,indent=2)+'\n')
@@ -201,6 +216,10 @@ def main():
     if not args.series_units:
         assert not changes, 'read-only choice input changed during root prefix'
     output = dict(entry=exit_row,records=after)
+    if args.coach_season_context:
+        from capture_coach_season_context import write_coach_season_context
+        raw_after=b''.join(bytes.fromhex(r['hex'])for r in after if r['label'].startswith('match-'))
+        output['coach_season_context']=write_coach_season_context(reader,exit_row,prefix,'output',raw_after)
     if changes:
         output['readonly_changes'] = changes
         print(f'{len(changes)} presumed read-only records changed; raw exit data retained', flush=True)
@@ -215,7 +234,7 @@ def main():
     if args.publication_context:
         from capture_publication_context import write_publication_context
         raw_after=b''.join(bytes.fromhex(r['hex']) for r in after if r['label'].startswith('match-'))
-        output['publication_context']=write_publication_context(reader,exit_row,prefix,'output',raw_after)
+        output['publication_context']=write_publication_context(reader,exit_row,prefix,'output',raw_after,league=args.league_publication_context)
     prefix.with_suffix('.output.json').write_text(json.dumps(output,separators=(',',':'))+'\n')
     Path(str(trace)+'.exit.ack').touch()
     assert process.wait(timeout=30) == 0

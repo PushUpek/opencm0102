@@ -1,0 +1,76 @@
+{
+  "status": "acquisition_checks_only",
+  "gate": "G4",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tools/runtime_probe/check_publication_capture.py"
+      ],
+      "checks": 7,
+      "exit_code": 0,
+      "stdout": "publication capture checks=7 mismatches=0"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/runtime_probe/check_league_publication_capture.py"
+      ],
+      "checks": 14,
+      "exit_code": 0,
+      "stdout": "league publication capture checks=14 mismatches=0 (synthetic acquisition only)"
+    }
+  ],
+  "engine_self_test": {
+    "engine_fixture_hits": 16,
+    "child_exit": 0,
+    "sources_sha256": {
+      "tools/runtime_probe/trace_loop_entry.c": "57fa1b5253f7d0647bdf4d671e0064d01a6616b95f6a3f631e081146540d0f2a",
+      "tools/runtime_probe/trace_match.c": "11b6760a38dae2fe1b7f05feba849ca13b8b97fd3a55c0ef92fbb6ae55076e70",
+      "tools/runtime_probe/main.c": "b9c45b5405c7dc5b29d8907229228c9a105541d3acd2f801806106bb4f8004fd",
+      "tools/runtime_probe/run_loop_entry_capture.py": "ed156ad435350edd2f4467d911f032c57de4379035476c6d272a6cbe3c4c65d4",
+      "tools/runtime_probe/capture_choice_input.py": "69278102a84368658cb6d1a2a7fecf76fcdafdbdc60bd3a8956fc1be6c8dcc1b",
+      "tools/runtime_probe/capture_commentary_input.py": "3c46c8af5300e3d148cc1fe20fcb43e3c41959dc7cd13f0f172d1839b3f08fae",
+      "tools/runtime_probe/capture_loop_input.py": "d9b58990a983a87118f639e5b220186f4cd4fea29718d04843478fbbf14957ca",
+      "tools/runtime_probe/capture_direction_context.py": "649b6eaa6097fb04f8d8b063b400ac7d139fb7c44dee9f9ea98f34ad482f7790",
+      "tools/runtime_probe/capture_restart_context.py": "25e685ba3e1806a0bfd40a46b9c5811d4a865c72fc0238c16e722a84461ba50a",
+      "tools/runtime_probe/capture_restart_club_context.py": "fa42b88a2aab404621d95fe8e576969d5de3775e72e8fa33fbec2eda6efd7801",
+      "tools/runtime_probe/capture_restart_story_context.py": "8d64c4a218a085d4708baaf2becb80bdeb5d92137e5093ff6b3b116f43ecb6fb",
+      "research/structures/club-alias-table.json": "5c177198af55da0ebc1c26053008ed464edf3bb74d0176c1f524d970d26d63ab",
+      "tools/runtime_probe/capture_restart_name_context.py": "c6a2b0f90946c2fd2cc29efe7d623d9b7a466902626a82132e2c3ffbb6de0937",
+      "tools/runtime_probe/capture_shot_name_context.py": "402372c1d4ef90c4c64c05e0cfb509b232af4c238de9f20d46f2ddc73e2ba04a",
+      "tools/runtime_probe/capture_restart_domestic_context.py": "c3fd76a48f84c6ecf1337ecd6333267bc0fafcd214745cb7990ffb5e4454ee68",
+      "tools/runtime_probe/capture_coach_league_context.py": "4db9f52e31e699561455d8199fe5c25bd8dc3702faaa70cdd3542cd7007a373f",
+      "tools/runtime_probe/capture_coach_history_context.py": "301a2e552770e1b88428f29eaaaf1e0d8aec6ec135221207e163d8484bdda519",
+      "tools/runtime_probe/capture_story_registry_context.py": "25f0ad7e82dc11b1341d962015232ecc8d769f36d74cea9aa073ca22fd1279f9",
+      "tools/runtime_probe/capture_coach_formation_context.py": "ae99ca31314a07e75a9e96ee35b922ffd23d4b4991de2dee67425c48fffc5c7d",
+      "tools/runtime_probe/capture_publication_context.py": "cca92846512af237bdc6b55194ebaaaf4a4f642078e899b0752daedaaebc24af",
+      "tools/runtime_probe/capture_decision_full_input.py": "ad1c0d36ca22513d2eb04efe353960a166dd40f4510b868c27e1b497ba51ca0c",
+      "tools/runtime_probe/capture_loop_refresh_context.py": "071c1d98a9a77f73c5670124158a0c7f13a115e9795561b310a95a4ae225e4d9",
+      "tools/runtime_probe/build_refresh_input.py": "fa544979e47c1fbe0680a66f56112de798a40f46041fe2fe9ac67662925fcc27",
+      "tools/runtime_probe/capture_session.py": "7ca32a69e5e59f5f005f172fd77cacfd7d472865a10f18f27251c4e60fd7d760",
+      "tools/runtime_probe/capture_links.py": "a8c18f2e39c507e379f0a71461e63f492290efc4db044f1815d33078ed294ef7",
+      "tools/runtime_probe/capture_context.py": "2f6366b65674e751c9986e0e52b492ececb99fd1906682cd74c30bcbfc975d2d"
+    },
+    "exe_sha256": "6e324667be7f3c80e18b54285652a791daebb476aa537ba72814a5bb025c13cf",
+    "limitation": "Tests inherited breakpoint engine; does not test live entry/exit graph or game equality."
+  },
+  "save_sha256": {
+    "build/runtime-game/test-loop-temp27-g2league.sav": "07b3ea71ac42cff87b6c51d84a7511118a3efaa28bf5a06e942dee497fbcf99f",
+    "build/runtime-game/test-loop-temp27.sav": "0588adaef05cc1156c009ef7e032e9aed02ea74dbe28cbfa202713dcaf1f7632",
+    "build/runtime-game/test.sav": "62b71330aa842e88f63d0eb3b704ddf19eee20deaa24dbd055537f40698b5b29"
+  },
+  "saves_unchanged": true,
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "sources_sha256": {
+    "tools/runtime_probe/capture_publication_context.py": "cca92846512af237bdc6b55194ebaaaf4a4f642078e899b0752daedaaebc24af",
+    "tools/runtime_probe/capture_loop_input.py": "d9b58990a983a87118f639e5b220186f4cd4fea29718d04843478fbbf14957ca",
+    "tools/runtime_probe/run_loop_entry_capture.py": "ed156ad435350edd2f4467d911f032c57de4379035476c6d272a6cbe3c4c65d4",
+    "tools/runtime_probe/check_publication_capture.py": "eaeffde13f04ed440f341c41ecb6729913c5cbd22e648b0a30c83959e4012079",
+    "tools/runtime_probe/check_league_publication_capture.py": "2c4f33dfeebe7a8ff9c83471ec93ff354b15ebf7e797f02031c5e225dfffe3cb"
+  },
+  "limitations": [
+    "Synthetic acquisition and tracer engine checks only; no new native league capture or replay acceptance.",
+    "B74318 and nine classification IDs are additional raw inputs, not proof of a complete league FT graph."
+  ]
+}

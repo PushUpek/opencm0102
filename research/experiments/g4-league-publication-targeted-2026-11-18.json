@@ -1,0 +1,137 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-18T18:09:30.867366+00:00",
+  "profile": "core",
+  "only": [
+    "late_player_league_publication",
+    "league_publication_capture_graph",
+    "late_player_publication"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "b4197e1b0c3facc1fda38b5620553bf1da10cbe027da5eec00903ec3f10f77f9",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "hostname": "Mac.lan",
+  "summary": {
+    "pass": 3,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "late_player_publication",
+      "checker": "tools/check_late_player_publication",
+      "corpus": "build/late-player-publication-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=196608 late_player_publication=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/late-player-publication-normal-history-2026-11-18.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_late_player_publication",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/late_player_publication",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.055
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 late_player_publication=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.646,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/late_player_publication",
+        "/Users/pushupek/Side Projects/cm-01-02/build/late-player-publication-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "ec0d6269189752eb3c45fd8903c4a636cc28b7d3bf22c723b8d27a138f43c793",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+      },
+      "sources_sha256": {
+        "tools/check_late_player_publication/main.odin": "708850e4fbc34d9541912cec940ff2db6feaf00fdaa64e4bea0b7aceef80a400"
+      }
+    },
+    {
+      "id": "late_player_league_publication",
+      "checker": "tools/check_late_player_league_publication",
+      "corpus": "build/late-player-league-publication-original.bin",
+      "args": [
+        "build/random-table.bin"
+      ],
+      "expect": "cases=196608 late_player_league_publication=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/late-player-league-publication-2026-11-18.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_late_player_league_publication",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/late_player_league_publication",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.832
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=196608 late_player_league_publication=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.421,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/late_player_league_publication",
+        "/Users/pushupek/Side Projects/cm-01-02/build/late-player-league-publication-original.bin",
+        "build/random-table.bin"
+      ],
+      "matched": true,
+      "corpus_sha256": "0639f117cdebec28105908896de2a515758a14b3da4cfe78526e56af04073a8f",
+      "inputs_sha256": {
+        "build/random-table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0"
+      },
+      "sources_sha256": {
+        "tools/check_late_player_league_publication/main.odin": "bfa181392a66b2f64abca9433ec04cfbff6ff649d5ddd8e5ff026fdad3089358"
+      }
+    },
+    {
+      "id": "league_publication_capture_graph",
+      "checker": "tools/runtime_probe/check_league_publication_capture.py",
+      "corpus": null,
+      "args": [],
+      "expect": "league publication capture checks=14 mismatches=0",
+      "known_red": false,
+      "report": null,
+      "reason": null,
+      "status": "pass",
+      "exit": 0,
+      "stdout": "league publication capture checks=14 mismatches=0 (synthetic acquisition only)\n",
+      "stderr": "",
+      "seconds": 0.248,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/tools/runtime_probe/check_league_publication_capture.py"
+      ],
+      "matched": true,
+      "inputs_sha256": {}
+    }
+  ]
+}

@@ -143,6 +143,9 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
     if getattr(args,'coach_history',False):
         from capture_coach_history_context import capture_coach_history_context
         rows += capture_coach_history_context(reader,rows)
+    if getattr(args,'league_terminal_context',False):
+        from capture_league_terminal_context import capture_league_terminal_context
+        rows += capture_league_terminal_context(reader,entry,raw)
     registry_base = struct.unpack('<I',bytes.fromhex(next(r['hex'] for r in rows if r['label']=='registry-base')))[0]
     for row in rows:
         if row['label'].startswith('staff-'):
@@ -172,6 +175,9 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         if commentary is not None:choice_context.update(commentary=commentary,commentary_present=True)
         prefix.with_suffix('.choice.json').write_text(json.dumps(choice_context,separators=(',',':'))+'\n')
     result = dict(entry=entry,records=rows,readonly_records=readonly)
+    if getattr(args,'coach_season_context',False):
+        from capture_coach_season_context import write_coach_season_context
+        result['coach_season_context']=write_coach_season_context(reader,entry,prefix,'input',raw)
     if getattr(args, 'story_registry', False):
         from capture_story_registry_context import write_story_registry_context
         # Keep a separate raw packet: the complete story table can exceed the
@@ -190,5 +196,5 @@ def collect_loop_input(reader,entry,args,wine,probe,prefix):
         result['formation_context']=write_coach_formation_context(reader,entry,prefix,'input')
     if getattr(args, 'publication_context', False):
         from capture_publication_context import write_publication_context
-        result['publication_context']=write_publication_context(reader,entry,prefix,'input',raw)
+        result['publication_context']=write_publication_context(reader,entry,prefix,'input',raw,league=getattr(args,'league_publication_context',False))
     return result

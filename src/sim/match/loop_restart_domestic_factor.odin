@@ -33,13 +33,26 @@ loop_restart_domestic_factor :: proc(s:^Match_State,team:int,input:n.Shot_Binary
   form_integer:i32
   losses:=i32(read_u32(row,0x55));wins:=i32(read_u32(row,0x41))
   loss_recent:=false
-  if losses>1{loss_recent=date.difference({i16(read_u16(row,0x61)),read_u16(row,0x63)},{i16(read_u16(row,0x65)),read_u16(row,0x67)})<30}
-  if loss_recent{
-   form_integer= -losses;alternative:=i32(read_u32(row,0x2D))* -2
-   if alternative<=form_integer{form_integer=alternative}
-  }else if wins>1&&date.difference({i16(read_u16(row,0x4D)),read_u16(row,0x4F)},{i16(read_u16(row,0x51)),read_u16(row,0x53)})<10{
-   form_integer=wins;alternative:=i32(read_u32(row,0x19))*2
-   if alternative>=form_integer{form_integer=alternative}
+  if read_u32(a,0xFF324)>=157 {
+   today_bytes,today_ok:=loop_record(a,read_u32(a,0xFF01C),8);if !today_ok{return {},0,false}
+   today:=date.Raw_Date{i16(read_u16(today_bytes,0)),read_u16(today_bytes,2)}
+   if losses>1{loss_recent=date.difference(today,{i16(read_u16(row,0x61)),read_u16(row,0x63)})<30}
+   if loss_recent{
+    form_integer= -losses;alternative:=i32(read_u32(row,0x2D))* -2
+    if alternative<=form_integer{form_integer=alternative}
+   }else if wins>1&&date.difference(today,{i16(read_u16(row,0x4D)),read_u16(row,0x4F)})<10{
+    form_integer=wins;alternative:=i32(read_u32(row,0x19))*2
+    if alternative>=form_integer{form_integer=alternative}
+   }
+  } else {
+   if losses>1{loss_recent=date.difference({i16(read_u16(row,0x61)),read_u16(row,0x63)},{i16(read_u16(row,0x65)),read_u16(row,0x67)})<30}
+   if loss_recent{
+    form_integer= -losses;alternative:=i32(read_u32(row,0x2D))* -2
+    if alternative<=form_integer{form_integer=alternative}
+   }else if wins>1&&date.difference({i16(read_u16(row,0x4D)),read_u16(row,0x4F)},{i16(read_u16(row,0x51)),read_u16(row,0x53)})<10{
+    form_integer=wins;alternative:=i32(read_u32(row,0x19))*2
+    if alternative>=form_integer{form_integer=alternative}
+   }
   }
   bits,fit:=n.action_risk_store(n.sb_int(form_integer));if !fit{return {},0,false}
   form,fit=n.action_direction_load(bits);if !fit{return {},0,false};magnitude:=form;magnitude.negative=false

@@ -1,0 +1,102 @@
+{
+  "label": "g4-league-20261124b",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "counts": {
+    "started": 1,
+    "armed": 1,
+    "root_entry": 783,
+    "scope_armed": 1,
+    "rng": 612113,
+    "action_entry": 685,
+    "action_return": 143,
+    "root_return": 783,
+    "formatter_width": 416,
+    "outside_rng": 110,
+    "finished": 1
+  },
+  "terminal_statuses": [
+    {
+      "root": 387,
+      "clock": 495,
+      "period": 990,
+      "value": 4
+    },
+    {
+      "root": 782,
+      "clock": 1011,
+      "period": 0,
+      "value": 2
+    }
+  ],
+  "trace_rng_continuity": {
+    "gaps": 0,
+    "first_gap": null
+  },
+  "complete_player_samples": 1566,
+  "restored": [
+    {
+      "address": 7051456,
+      "size": 1,
+      "hex": "81",
+      "label": "root"
+    },
+    {
+      "address": 7034683,
+      "size": 1,
+      "hex": "3c",
+      "label": "return"
+    },
+    {
+      "address": 9490368,
+      "size": 1,
+      "hex": "51",
+      "label": "rng"
+    },
+    {
+      "address": 7318848,
+      "size": 1,
+      "hex": "81",
+      "label": "action"
+    },
+    {
+      "address": 7175569,
+      "size": 1,
+      "hex": "83",
+      "label": "formatter-width-p1"
+    },
+    {
+      "address": 7175948,
+      "size": 1,
+      "hex": "83",
+      "label": "formatter-width-p2"
+    }
+  ],
+  "acquisition_source_count": 28,
+  "raw_scores": {
+    "input": [
+      0,
+      0
+    ],
+    "output": [
+      1,
+      0
+    ]
+  },
+  "raw_sha256": {
+    "build/g4-league-20261124b.input.json": "ceeddae614ab6733d3913c54302ea9b2619f25aadffa7942b86a581070d49a20",
+    "build/g4-league-20261124b.output.json": "c0a395fd4de4837884c28e64d2006db5617dfdf15ea80763b26a402f2f515cef",
+    "build/g4-league-20261124b.jsonl": "ae2370fbb117c92b91db2a9cfbd171500bc9b6b7b003de8b972ed31442fdb937",
+    "build/g4-league-20261124b.identity.json": "4b6f37c1ee06ba4c663aa0183166b593db77648cf20882a2d5dd7a10c4f8f9b6",
+    "build/g4-league-20261124b.cleanup.json": "a838e6a853a62db979dd9bbbd40daddc0f7db332591b714647d9ac14e5c39cd1",
+    "build/g4-league-20261124b.series.json": "611567212e132e97b5b3e63435482dac43fb3591e8d041fb3988d84cefcc5324",
+    "build/g4-league-20261124b.choice.json": "ea405ef695747b77ef0e3308622fab58500a0014cba3731174babb1d838f43bf",
+    "build/g4-league-20261124b.refresh-input.json": "059a958aa531197d99a962756e820845aad9f8d1cd600390b454d1e316ab35a0",
+    "build/g4-league-20261124b.table.bin": "e5e9bb21dfc27395f936a62d5dc2f3977b83f764a4d399fd8bbe0c8547a9e7c0",
+    "build/g4-league-20261124b.story-input.json": "60f3040d680598203b2081c97e7e896a06d9a64ec25a498da597ab030350a8b3",
+    "build/g4-league-20261124b.story-output.json": "60f3040d680598203b2081c97e7e896a06d9a64ec25a498da597ab030350a8b3",
+    "build/g4-league-20261124b.formation-input.json": "9420a84ddc92c9d8864f74f0945de0900a12fbd3769c23001fb3f4e6370df4f0",
+    "build/g4-league-20261124b.formation-output.json": "dc578db8d7b7df149715b05b92f5271c628f45523ef1cf7e4472de78cbd5deca"
+  },
+  "script_sha256": "c4182e262e935b977be92bd998646e84134551f5bfe4e729f9c734b0f29cef9a",
+  "scope": "Native full-match integrity only: recorded kickoff, HT and FT, complete raw players, source snapshot hashes, no RNG timeline gaps, six restored instructions. This does not establish own-port HT/FT or terminal arena equivalence."
+}

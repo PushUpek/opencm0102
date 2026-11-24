@@ -9,6 +9,11 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  // This prefix reads the held match/meta/player graph, without the116
  // league-eligibility context. Domestic113 captures carry those same records.
  if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00706DFD||s.loop_dispatch_frame[0x88]==0x33{return {ok=true,subject=p,boundary=0x00706DFD}}
+ delivered:=read_u32(a,0xFF324)<149||shot.pending_event==1
+ if !delivered&&shot.pending_event!=2{return {ok=true,subject=p,boundary=0x00706DFD}}
+ // 00706DFD distinguishes the actual fourth argument. Variant2 skips
+ // the fixture counters and the rating/assist block, while retaining notices.
+ if delivered {
  meta,valid:=loop_record(a,read_u32(a,0x4792),0x39);if !valid{return {subject=p}}
  if a[0x475A]!=0&&read_u32(a,0x4761)!=0{
   _,known:=loop_record(a,read_u32(a,0x4761),STRIDE);if !known{return {subject=p}}
@@ -19,9 +24,11 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  if counter!=0{a[counter+int(i8(a[p+0x27]))*54]+=1}
  period:=read_u16(a,0x8ED4)
  if period!=495&&period!=990&&meta[0x38]&0x80!=0{a[0x1A8]=1}
+ }
  offsets:=[5]int{0x3D,0x3F,0x41,0x43,0x45}
  for offset in offsets{put_u16(a,p+offset,read_u16(a,p+offset)+1)}
  a[p+0x0C]+=1
+ if delivered {
  put_u16(a,p+0x35,read_u16(a,p+0x35)+650)
  draw,ok:=r.bounded(&s.model.random,table,20*(i32(i8(a[p+0x17]))+1),pc);if !ok{return {subject=p}}
  if draw==0{
@@ -58,6 +65,7 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
    put_u32(a,0x4782,read_u32(a,0x4782)+275)
   }
  }
+ }
  action:=s.loop_dispatch_frame[0x88]
  if action!=0x3A&&!shot.keeper_retry{
   notice,good:=r.bounded(&s.model.random,table,50,pc);if !good{return {subject=p}}
@@ -73,6 +81,13 @@ loop_shot_goal_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
  message:=loop_commentary_apply(s,table,p,{0x1FFF,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
  if !message.ok||message.boundary!=0{return message}
  put_u32(a,0x4782,read_u32(a,0x4782)-read_u32(a,0x4786))
+ if read_u32(a,0xFF324)>=150&&a[0x475A]!=0&&read_u32(a,0x4761)!=0 {
+  // 0070726D ->00707C86: the pending slot takes precedence over
+  // intensity-based goal commentary, even for variant2.
+  pending:=loop_commentary_apply(s,table,p,{0x20F9,FIXTURE_BASE,u32(a[p+0x2E]),u32(a[p+0x27]),255,255,0,1})
+  if !pending.ok||pending.boundary!=0{return pending}
+  return loop_shot_goal_after_marking(s,table,p,shot,value)
+ }
  if s.loop_checkpoint==0x00707291{return {ok=true,subject=p,boundary=0x00707291}}
  return loop_shot_goal_notice(s,table,p,shot,value)
 }

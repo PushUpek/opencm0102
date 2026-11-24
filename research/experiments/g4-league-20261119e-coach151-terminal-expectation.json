@@ -1,0 +1,97 @@
+{
+  "label": "g4-league-20261119e",
+  "capability": 151,
+  "roots": 715,
+  "half_time": {
+    "root": 357,
+    "clock": 495,
+    "period": 990,
+    "value": 4,
+    "state": [
+      4256663066,
+      11281636,
+      32183
+    ]
+  },
+  "full_time": {
+    "root": 714,
+    "clock": 1028,
+    "period": 0,
+    "value": 2,
+    "state": [
+      3127773641,
+      11317264,
+      14958
+    ]
+  },
+  "arena_bytes": 1048576,
+  "native_match_bytes": 65536,
+  "mutable_external_records": 661,
+  "readonly_records_reread_unchanged": 3319,
+  "changed_external_records": [
+    {
+      "label": "meta",
+      "address": 49368958,
+      "offset": 81920,
+      "changed_bytes": 4
+    },
+    {
+      "label": "commentary-queue-0",
+      "address": 49335776,
+      "offset": 241600,
+      "changed_bytes": 1944
+    },
+    {
+      "label": "commentary-queue-4096",
+      "address": 49339872,
+      "offset": 245696,
+      "changed_bytes": 1090
+    },
+    {
+      "label": "commentary-queue-8192",
+      "address": 49343968,
+      "offset": 249792,
+      "changed_bytes": 4
+    },
+    {
+      "label": "restart-domestic-fixture",
+      "address": 49368958,
+      "offset": 81920,
+      "changed_bytes": 4
+    },
+    {
+      "label": "coach-league-fixture",
+      "address": 49368958,
+      "offset": 81920,
+      "changed_bytes": 4
+    },
+    {
+      "label": "league-terminal-fixture",
+      "address": 49368958,
+      "offset": 81920,
+      "changed_bytes": 4
+    }
+  ],
+  "typed_queue_tail_fields": [
+    36894
+  ],
+  "initial_match_normalization_verified": true,
+  "source_sha256": "b5a888389b8caf379ae47b46aa3c5973e07ffd591993cd6c88a221ae5dd96ce8",
+  "inputs_sha256": {
+    "build/g4-league-20261119e.coach151.corpus.bin": "6ae35f602416d2171588a5d3e9962ed84c57fe722219123cad918b987e39da72",
+    "research/experiments/g4-league-20261119e-coach151-context.json": "ce84106a8cd431c70a0a8a1db0b0c9874457f54a2930fa4eaaa4f5167b877b46",
+    "research/experiments/g4-league-20261119e-coach139-context.json": "9905acb3461e9bc2aa9fb1b0cbf7b978fcff4d645f671c8983eba67f2aeb1f24",
+    "research/experiments/g4-league-20261119e-coach115-context.json": "b75ae46f2986a0fb3a0cd11ebe848d9fd149015728617bde506b31285e7035b2",
+    "research/experiments/g4-league-20261119e-scenario.json": "d3d529517b90dc878b9f0b7a0f84e24dd8b96d235d888176d72aea94510cf32c",
+    "build/g4-league-20261119e.input.json": "dcbfffef9891198ca1e8595dcfa97b5e55b5b54c0e97f5ace144522518486cb5",
+    "build/g4-league-20261119e.output.json": "5496c5f938a9a45590a2df53d6029b5cf2bddc1ce2f98dc99cfbdb7caa52e46b",
+    "build/g4-league-20261119e.publication-output.json": "09611901ae206b6071e9b823537e7f035365a173d4f2819809a416c85c903dc0",
+    "build/g4-league-20261119e.jsonl": "d805388044514e782eee638f7927e6fc52bd0aa3b75f4061a016792e8eac512e"
+  },
+  "outputs_sha256": {
+    "build/g4-league-20261119e.coach151.terminal-arena.bin": "cd52dedc36ef6ca386a09c82426919c93c2649848c2648b7c0a3600c01b37d58",
+    "build/g4-league-20261119e.coach151.full.corpus.bin": "5ec179ed8a05d1a759ab5c768e77e0b1004c25661df2b26c661272c6c73d629d",
+    "build/g4-league-20261119e.registry-full.bin": "94e705d9d8129e7c218e0d0be054413567501afed05db700c9d2ab76acf5a800"
+  },
+  "scope": "Terminal comparison expectation only. Full1MiB adapter arena consists of entire native64KiB match, all mapped mutable record changes, reread-unchanged readonly inputs and immutable adapter context. Changed external rows are only explicitly scalar fixture43..46 and raw queue bytes. All other bytes retain the same held initial normalized value. Lookup diagnostics138 live outside the arena; no offsets are masked during comparison. Native final arena and registry are consumed only by checker after replay, never as simulation inputs."
+}

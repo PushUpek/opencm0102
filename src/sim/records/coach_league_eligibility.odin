@@ -1,7 +1,7 @@
 package records
 
 //0048F150,007E6F20,005C6710. Raw value inputs; the standings lookup/sort
-// remains unsupported when the reached league actually has a statistics object.
+// supports a captured signed-ID sorted table with a NULL lookup cache.
 Coach_League_Members :: struct {record:[181]u8,members:[]u8}
 Coach_League_Eligibility_Input :: struct {
  special_manager,secondary_manager,competition_present:bool,
@@ -11,6 +11,10 @@ Coach_League_Eligibility_Input :: struct {
  league:[181]u8,
  children:[]Coach_League_Members,
  members:[]u8,
+ standings_present:bool,
+ standings:[0x56A]u8,
+ standings_rows:[]u8,
+ club_id:i32,
 }
 coach_league_eligibility :: proc(input:Coach_League_Eligibility_Input)->(eligible,ok:bool){
  i:=input
@@ -20,7 +24,16 @@ coach_league_eligibility :: proc(input:Coach_League_Eligibility_Input)->(eligibl
  if !i.competition_present{return false,false}
  if i.competition==i.secondary_competition||i.competition_id>=i.competition_count-127{return false,true}
  if i8(i.league[0x44])!= -1{return true,true}
- if coach_league_u32(i.league[:],8)!=0{return false,false}
+ if coach_league_u32(i.league[:],8)!=0{
+  if !i.standings_present{return false,false}
+  count:=int(coach_league_u32(i.standings[:],0x14))
+  if count>128||i.standings[0x18]!=255||coach_league_u32(i.standings[:],0x566)!=0||count>len(i.standings_rows)/0x76{return false,false}
+  ids:[128]i32
+  for j in 0..<count{ids[j]=i32(coach_league_u32(i.standings_rows,j*0x76))}
+  index,ordered:=domestic_standings_lookup(ids[:count],i.club_id)
+  if !ordered{return false,false}
+  if index>=0{row:=i.standings_rows[index*0x76:][:0x76];if row[0x74]!=0&&row[0x74]==row[0x75]{return false,true}}
+ }
  last:=int(i8(i.league[0x30]))
  if last< -1{return true,true}
  if last>=len(i.children)&&last>=0{return false,false}

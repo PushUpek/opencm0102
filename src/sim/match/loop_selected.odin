@@ -184,7 +184,8 @@ loop_selected_body :: proc(s:^Match_State,table:[]i32,p:int,role:u16,bit4:bool,b
  if match_side!= -1 && g.position_box_target(u8(side),own_x,own_y) && g.commentary_gate_006cb960(i8(side),ball_x,ball_y){
   keeper,keeper_ok:=loop_keeper(a,side);if !keeper_ok{return {subject=p}}
   if keeper<0{return {subject=p}}
-  if i8(a[keeper+0x2B])>1{return loop_selected_direction(s,table,p,4,side==0 ? 11 : 0,-1,0x78)}
+  //007159A9..59BE: NEG/SBB/AND yields0 for side0 and11 for side1.
+  if i8(a[keeper+0x2B])>1{return loop_selected_direction(s,table,p,4,side==0 ? 0 : 11,-1,0x78)}
  }
  offset,offset_ok:=goal_side_offset(a,p);if !offset_ok{return {subject=p}}
  if offset>=0&&a[p+0x107]!=0{

@@ -21,7 +21,10 @@ loop_unclaimed_pair :: proc(s:^Match_State,table:[]i32,home,away:[6]u32,x,y:i8)-
  direction,step:=loop_unclaimed_direction(s,table,p,q,i16(i8(first[2])),{})
  if !step.ok||step.boundary!=0{return step}
  if a[0x8EBB]!=0&&g.position_box_target(a[p+0x27],i8(a[p+0x102]),i8(a[p+0x103])) {
-  possible:=g.action_post_special(i8(first[2]))||direction.outputs[2]!=0
+  // 006C9EEA: 006C9CD0 never initializes [esp+0x16] (outputs[2]), and 006E9820
+  // only writes *arg7 when it reaches 006E99CC (suffix_called). On early return,
+  // native reads the nonzero stack byte left at [esp+0x16].
+  possible:=g.action_post_special(i8(first[2]))||direction.outputs[2]!=0||(read_u32(a,0xFF324)>=157&&!direction.suffix_called)
   if !possible {
    draw,ok:=r.bounded(&s.model.random,table,i32(i16(read_u16(a,p+0x31))),s.model.precision);if !ok{return {subject=p}}
    possible=draw< -10

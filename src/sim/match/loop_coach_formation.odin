@@ -9,7 +9,18 @@ import l "../../legacy/match"
 loop_coach_choose_formation :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball{
  a:=s.fixture.arena[:];team_at:=0x9032+side*0xD0
  if read_u32(a,0xFF900)!=0x31424D46{return {ok=true,boundary=0x006E0230}}
- if read_u32(a,team_at+0x1B)!=0||read_u32(a,team_at+0x1F)!=0{return {ok=true,boundary=0x006E0230}}
+ has_manager:=read_u32(a,team_at+0x1B)!=0||read_u32(a,team_at+0x1F)!=0
+ if has_manager&&(read_u32(a,0xFF324)<157||read_u32(a,0xFF938)!=0x32424D46){return {ok=true,boundary=0x006E0230}}
+ manager_bytes:[70]u8
+ preferred_ids:[10]u32
+ manager_present:=false
+ if has_manager {
+  if token:=read_u32(a,team_at+0x1F);token!=0 {
+   mgr,mgr_ok:=loop_record(a,token,70);if !mgr_ok{return {ok=true,boundary=0x006E0230}}
+   copy(manager_bytes[:],mgr);manager_present=true
+   for k in 0..<10{preferred_ids[k]=read_u32(a,0xFF93C+k*4)}
+  }
+ }
  tactic_at:=0x91E2+side*0x18E3
  if read_u32(a,team_at+0x2B)!=FIXTURE_BASE+u32(tactic_at)||read_u32(a,team_at+0x12)!=FIXTURE_BASE{return {}}
  saved:=s.loop_coach;defer{s.loop_coach=saved}
@@ -53,8 +64,13 @@ loop_coach_choose_formation :: proc(s:^Match_State,table:[]i32,side:int)->Loop_O
  chosen:=-1;best_bits:=u64(0)
  for index in 0..<total{
   template,valid:=loop_coach_formation_template(s,index);if !valid{return {ok=true,boundary=0x00896570}}
-  input:=g.Coach_Formation_Template_Input{ratings=ratings,denominator=denominator,style=style,precision=s.model.precision}
-  for j in 0..<11{input.primary[j]=read_u16(template,0x12D+j*2);input.secondary[j]=read_u16(template,0x14E+j*2)}
+  input:=g.Coach_Formation_Template_Input{ratings=ratings,denominator=denominator,style=style,precision=s.model.precision,
+   manager_present=manager_present,manager=manager_bytes,tactic_flags=read_u32(template,0x584),formation_id=read_u32(template,0x187B),preferred_ids=preferred_ids,player_count=i8(c.count)}
+  for j in 0..<11{
+   input.primary[j]=read_u16(template,0x12D+j*2);input.secondary[j]=read_u16(template,0x14E+j*2)
+   input.slot_flags[j]=u64(read_u32(template,0x188B+j*8))|u64(read_u32(template,0x188F+j*8))<<32
+   input.slot_options[j]=template[0x5B4+j]
+  }
   copy(input.statistics[:],stats[index*40:(index+1)*40])
   score,known:=g.coach_formation_template(input);if !known{return {ok=true,boundary=0x006E0A9A}}
   if chosen<0||n.sb_compare(n.sb_f64(score),n.sb_f64(best_bits))>0{chosen=index;best_bits=score}
@@ -70,19 +86,9 @@ loop_coach_choose_formation :: proc(s:^Match_State,table:[]i32,side:int)->Loop_O
  put_u16(rows,source_row,u16(i16(chosen)))
  selected,valid:=loop_coach_formation_template(s,int(i16(read_u16(rows,source_row))));if !valid{return {}}
  copy(a[tactic_at:tactic_at+6371],selected)
- //006DDAB0: the captured coach has no explicit manager. The fixture-type
- //prelude still consumes the actual two draws before that NULL return.
- set_option:=a[team_at+0x19]!=0
- if !set_option{
-  fixture,known:=loop_record(a,read_u32(a,team_at+0x37),0x3B);if !known{return {}}
-  if fixture[0x3A]==1||fixture[0x3A]==9{
-   first,ok:=r.bounded(&s.model.random,table,2000,s.model.precision);if !ok{return {}}
-   second,good:=r.bounded(&s.model.random,table,-4000,s.model.precision);if !good{return {}}
-   other,known:=loop_record(a,read_u32(a,team_at+0x33),0x82);if !known{return {}}
-   set_option=first+second<i32(i16(read_u16(club,0x80)))-i32(i16(read_u16(other,0x80)))
-  }
- }
- if set_option{put_u32(a,tactic_at+0x584,(read_u32(a,tactic_at+0x584)&~u32(0x70))|0x20);put_u32(a,tactic_at+0x187F,0)}
+ //006DDAB0: team and per-player tactical instructions (handles both managerless and explicit manager).
+ tactics_step:=loop_coach_build_tactics(s,table,side,club,rows,source_row,manager_bytes[:],manager_present)
+ if !tactics_step.ok||tactics_step.boundary!=0{return tactics_step}
  return loop_coach_formation_assign(s,table,side)
 }
 

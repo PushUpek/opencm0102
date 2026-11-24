@@ -34,7 +34,7 @@ loop_carrier_return :: proc(s:^Match_State,table:[]i32,p:int)->Loop_Off_Ball {
  if read_u32(a,0xFF324)<77{return {ok=true,subject=p,boundary=0x006F1EA6}}
  if a[p+0x1D]!=0{return {ok=true,subject=p,boundary=0x006F39AF}}
  score:=i16(s.loop_carrier_values[1])
- if score<1{
+ if score<1&&!(read_u32(a,0xFF324)>=156&&s.loop_carrier_args[5]==4){
   field,valid:=n.sb_f32(read_u32(a,p+0xE5));if !valid{return {subject=p}}
   bound:=n.sb_ftol(n.sb_add(n.sb_mul(field,n.sb_int(5),s.model.precision),n.sb_int(75),s.model.precision))
   draw,ok:=r.bounded(&s.model.random,table,bound,s.model.precision);if !ok{return {subject=p}}

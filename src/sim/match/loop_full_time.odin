@@ -2,6 +2,7 @@ package match
 
 import n "../numeric"
 import legacy "../../legacy/match"
+import rec "../records"
 
 // Regulation end at 006BDA80..006BDB98. Final match publication follows
 // the period helper and remains a separate boundary.
@@ -10,7 +11,7 @@ loop_full_time :: proc(s: ^Match_State, table: []i32, period: Period_Result) -> 
 	meta := period_meta_ptr(a)
 	if meta < 0 || meta + 0x4D >= len(a) {return {}}
 	// 006BE120: only the captured non-league route for an ordinary fixture.
- if !loop_full_time_non_league(s,meta){return {ok=true,boundary=0x006BE120}}
+ if !loop_full_time_route_supported(s,meta){return {ok=true,boundary=0x006BE120}}
 	reserve: [40]u32
 	for player in 0..<40 {
 		p := PLAYERS + player * STRIDE
@@ -58,13 +59,16 @@ loop_full_time_publication :: proc(s: ^Match_State, table: []i32, meta: int) -> 
 			if !known || read_i32(record, 0) != read_i32(a, at) {return boundary}
 			input.has_human, input.human_staff_id = true, read_i32(record, 0)
 			index := input.human_staff_id - limits.staff + 16
-			if index < 0 || index >= i32(count) {return boundary}
-			states[index] = {read_i32(a, at+4), read_i32(a, at+8)}
+			if index >= 0 {
+				if index >= i32(count) {return boundary}
+				states[index] = {read_i32(a, at+4), read_i32(a, at+8)}
+			}
 		}
 		controlled, known := legacy.refresh_human_control(input, limits, states[:count])
 		if !known {return boundary}
 		if controlled {
-			if read_u32(a, 0x478E) != read_u32(a, 0xFF394) || (!pub2&&read_u32(a, 0xFF398) != 1) || a[meta + 0x40] == 0 {
+			league_pub:=read_u32(a,0xFF324)>=139&&read_u32(a,0xFF884)==0x33425550
+			if read_u32(a, 0x478E) != read_u32(a, 0xFF394) || (!pub2&&read_u32(a, 0xFF398) != 1) || (a[meta + 0x40] == 0&&!league_pub) {
 				return {ok = true, boundary = 0x006D1CC0}
 			}
 			if pub2{return loop_late_publication(s,table,meta)}
@@ -153,6 +157,40 @@ loop_full_time_commentary :: proc(s: ^Match_State, table: []i32, meta, side: int
 		return loop_commentary_apply(s, table, 0, {0x2001, FIXTURE_BASE, 255, 0, 255, 255, 0, 1})
 	}
 	return {ok = true}
+}
+
+// League routes require the complete same-held-entry terminal graph.
+loop_full_time_route_supported :: proc(s:^Match_State,meta:int)->bool{
+ a:=s.fixture.arena[:]
+ if read_u32(a,0xFF324)<139||read_u32(a,0xFF8C0)!=0x31454C54{return loop_full_time_non_league(s,meta)}
+ if meta<0||meta+80>len(a)||read_u16(a,meta+0x30)!=0||read_i32(a,meta)!=read_i32(a,0xFF8D8){return false}
+ comp,comp_ok:=loop_record(a,read_u32(a,0xFF8C4),107);if !comp_ok{return false}
+ input:=rec.Full_Time_League_Gate_Input{fixture_id=read_i32(a,meta),fixture42=a[meta+0x42]}
+ copy(input.competition[:],comp)
+ for j in 0..<3{input.special_ids[j]=read_i32(a,0xFF850+4*j)}
+ if token:=read_u32(a,0xFF8C8);token!=0{
+  league,known:=loop_record(a,token,218);if !known{return false}
+  input.league_present=true;copy(input.league[:],league)
+ }
+ if token:=read_u32(a,0xFF8CC);token!=0{
+  club,known:=loop_record(a,token,107);if !known{return false}
+  input.first_club_present=true;copy(input.first_club[:],club)
+ }
+ count:=int(read_u32(a,0xFF8D4));if count>512{return false}
+ if token:=read_u32(a,0xFF8D0);token!=0{
+  members,known:=loop_record(a,token,count*59);if !known{return false};input.members=members
+ }
+ for side in 0..<2{
+  input.club=read_u32(a,meta+0x1C+4*side)
+  result:=rec.full_time_league_gate(input)
+  if !result.known{
+   if read_u32(a,0xFF324)<141{return false}
+   fixture:[80]u8;copy(fixture[:],a[meta:meta+80])
+   if !rec.league_first_round_nonqualifying(input.league,input.members,fixture)&&
+      !(read_u32(a,0xFF324)>=157&&rec.league_early_round_nonqualifying(input.league,input.members,fixture)){return false}
+  }else if result.qualifies{return false}
+ }
+ return true
 }
 
 //004B0700 is false independently of the uncaptured AE23D0 row when the

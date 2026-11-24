@@ -3,7 +3,7 @@ import r "../random"
 
 // Results 5/6/7, clear trajectory, after 00705D52. The pending keeper
 // response is absent on these result branches at 0070658A..007065A0.
-loop_shot_miss_medium :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,previous_control:i16,high_pressure:bool)->Loop_Off_Ball {
+loop_shot_miss_medium :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Contest,previous_control:i16,high_pressure:bool,value:u8=5)->Loop_Off_Ball {
  a:=s.fixture.arena[:];action:=s.loop_dispatch_frame[0x88]
  if action==51{return {ok=true,subject=p,boundary=0x00706C5D}}
  if high_pressure {
@@ -21,6 +21,14 @@ loop_shot_miss_medium :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot_Co
   }else{
   field:=i16(read_u16(a,p+0x39))
   if field>250||action==58{return {ok=true,subject=p,boundary=0x00706499}}
+  if read_u32(a,0xFF324)>=157&&shot.keeper_retry&&shot.keeper_out==0&&shot.keeper!=0&&role_query(a,0,shot.keeper)==1&&value!=5&&value!=6&&value!=7 {
+   notice:=loop_commentary_apply(s,table,p,{0x20D5,FIXTURE_BASE,u32(a[shot.keeper+0x2E]),u32(a[shot.keeper+0x27]),255,255,0,1})
+   if !notice.ok||notice.boundary!=0{return notice}
+   if previous_control< -135&&action!=58{return {ok=true,subject=p,boundary=0x007065E2}}
+   a[0x8EA8]=a[p+0x27]==0?u8(12):u8(255)
+   follow:=loop_follow_ball(s,table,p,i8(a[p+0x27]));if !follow.ok||follow.boundary!=0{return follow}
+   return loop_dispatch_finish(s,p)
+  }
   if previous_control< -135{
    if read_u32(a,0xFF324)<113||s.loop_checkpoint==0x00706750{return {ok=true,subject=p,boundary=0x00706750}}
    // 00706750: the caller pressure count controls the optional notice.

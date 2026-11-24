@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-19T08:10:37.332980+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "cases": 8192,
+  "mismatches": 0,
+  "repeat_identical": true,
+  "mutation_detected": true,
+  "unknown_guards": 7,
+  "precisions": [
+    24,
+    53,
+    64
+  ],
+  "control_word_and_top_preserved": true,
+  "members_unmodified": true,
+  "checker_stdout": "cases=8192 league_first_round=true mismatches=0 guards=7",
+  "corpus_sha256": "23ee3e2fc2f5c28ee6a2baa674648d1fecf87eb84ef5e2f1dfb3de90d759d0f3",
+  "oracle_sha256": "c5b39f2e3524824aeadb65958afa425156ef0f0cfef1fcc29adb8bae9906ec20",
+  "checker_sha256": "b71dfbf0762ac4df848d79ac0c27d7913c002db8bdcdd76c89f84f7e29253946",
+  "sources_sha256": {
+    "tools/penalty_oracle/league_first_round.c": "d47705907a313281f660f1a616fae84a671598cd4bfd274368b5c1ae0f692d10",
+    "tools/penalty_oracle/late_player_publication.c": "da979be53f836652b7db8a9cc40b37d5ff240034e46182420a97f5a4064864c5",
+    "tools/penalty_oracle/prepare_league_first_round.py": "94b37e6ba77d2f7ea48e0ae59bad762babe1ccbcd7826126b9e56843bfd1a32e",
+    "tools/penalty_oracle/run_league_first_round.py": "e693b2a688bebfe520cb9d496b7956bb4edc44460c9c4d0c06923a2f0c5176e6",
+    "tools/check_league_first_round/main.odin": "af21e326a0e89d389f30ea402f5c10f6d141cb3208eb11d52ec65e4cff2de010",
+    "src/sim/records/league_first_round.odin": "3b32fb50c6dd38d905d8081821b48b8fd1e405434cc266f03882306a287f038d",
+    "src/sim/records/full_time_league_gate.odin": "83b7c56f84f10718c24a48f1a37ed4e9b85c2cbac8f86ec38026d5cd235f82dd",
+    "build/league-first-round-relocations.inc": "46bd1a803d84488c9a61175f1b62e08b9b5fe19828dbf69360f71f796b1cf208",
+    "build/league-first-round-hooks.inc": "d558bd1b796b836c7cb89b29c89f11bbeb0540c2de17f40d85bb31e412f2189f"
+  },
+  "scope": "Actual004B0700/006854A0 with actual00687710 clone,00685F60 fixture update,006827D0 table ordering,00683210 comparator,0068AAD0 points rule and00687970 release. Only allocation/free/qsort CRT primitives supplied by harness; comparator and all football helpers original.3..20 clubs,2..61 rounds,raw zero season stats,non-NULL/NULL independent rank-history buffers,home/away/third club. Own port proves non-qualification without reproducing unused scratch allocations or sort tie order. Populated season,head-to-head,unknown virtual rule,point scheme,insufficient rounds,duplicate clubs/missing participant remain unknown. No native helper answer fed to port; no full-match acceptance."
+}

@@ -124,7 +124,10 @@ loop_action_correction :: proc(s:^Match_State,table:[]i32,p:int,defender_score:i
  stored:=n.action_target_reload(raw)
  bound:=n.sb_ftol(n.sb_mul(n.sb_mul(stored,stored,pc),n.sb_int(10),pc))
  draw,valid:=r.bounded(&s.model.random,table,bound,pc);if !valid{return {subject=p}}
- s.loop_accept_values[0]=transmute(u32)score;s.loop_accept_values[3]=raw;s.loop_accept_values[6]=u32(i32(i8(a[0x8EA9])))
+ // 006FCC0C stores ebx (the pre-defender score, loop_accept_values[7]) into [esp+0x1c]
+ // before subtracting defender_score at 006FCC20 for the scatter comparison.
+ stored_quality:=read_u32(a,0xFF324)>=157?i32(i16(s.loop_accept_values[7])):score
+ s.loop_accept_values[0]=transmute(u32)stored_quality;s.loop_accept_values[3]=raw;s.loop_accept_values[6]=u32(i32(i8(a[0x8EA9])))
  s.loop_action_comparison=score-draw
  if loop_action_checkpoint(s,0x006FCC27){return {ok=true,subject=p,boundary=0x006FCC27}}
  return loop_action_cost(s,table,p)

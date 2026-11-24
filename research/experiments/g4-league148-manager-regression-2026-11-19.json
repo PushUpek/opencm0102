@@ -1,0 +1,61 @@
+{
+  "format": "cm-regression-v1",
+  "date": "2026-11-19T13:16:01.212658+00:00",
+  "profile": "core",
+  "only": [
+    "coach_manager_score"
+  ],
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "exe_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "manifest": "tools/audit/checks.json",
+  "manifest_sha256": "c1aa97d4ee4ba6336cd06a35e6dd815c0f8573f72ded36b5b90e1f2792c0bbe0",
+  "odin": "/opt/homebrew/bin/odin version dev-2026-11:9a6991685",
+  "python": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "hostname": "piwko.local",
+  "summary": {
+    "pass": 1,
+    "known_red": 0,
+    "fail": 0,
+    "missing_checker": 0,
+    "missing_corpus": 0,
+    "build_failed": 0,
+    "skipped_known_red_artifact": 0
+  },
+  "results": [
+    {
+      "id": "coach_manager_score",
+      "checker": "tools/check_coach_manager_score",
+      "corpus": "build/g4-coach-manager-score-original.bin",
+      "args": [],
+      "expect": "cases=49152 coach_manager_score=true mismatches=0",
+      "known_red": false,
+      "report": "research/experiments/coach-manager-score-2026-11-19.json",
+      "reason": null,
+      "build": {
+        "command": [
+          "/opt/homebrew/bin/odin",
+          "build",
+          "/Users/pushupek/Side Projects/cm-01-02/tools/check_coach_manager_score",
+          "-o:speed",
+          "-out:/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_manager_score",
+          "-extra-linker-flags:-Wl,-stack_size,0x4000000"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 2.852
+      },
+      "status": "pass",
+      "exit": 0,
+      "stdout": "cases=49152 coach_manager_score=true mismatches=0\n",
+      "stderr": "",
+      "seconds": 0.211,
+      "command": [
+        "/Users/pushupek/Side Projects/cm-01-02/build/audit-bin/coach_manager_score",
+        "/Users/pushupek/Side Projects/cm-01-02/build/g4-coach-manager-score-original.bin"
+      ],
+      "matched": true
+    }
+  ]
+}

@@ -263,7 +263,7 @@ def main():
                 arena[at:at+row['size']] = bytes.fromhex(row['hex'])
                 if row['label'] == 'angles':
                     struct.pack_into('<II',arena,0xFF000,0x314B4E4C,0x20000000+at)
-                elif row['label'] in ('meta','restart-domestic-fixture','coach-league-fixture'):
+                elif row['label'] in ('meta','restart-domestic-fixture','coach-league-fixture','league-terminal-fixture'):
                     if row['label']!='meta':
                         original=next(r for r in bundle['records'] if r['label']=='meta')
                         assert (row['address'],row['size'],row['hex'])==(original['address'],original['size'],original['hex']), 'Domestic fixture alias must match captured meta exactly'

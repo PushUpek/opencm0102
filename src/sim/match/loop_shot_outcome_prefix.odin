@@ -17,6 +17,8 @@ loop_shot_outcome_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot
   value,_,_=n.shot_result_choice(shot.score,240,shot.style,draw)
  }
  // The original adds -150 for a non-penalty shot, then the on-target bonus.
+ // 00703C02 ->00703D82 skips this statistics block for argument4=2.
+ if read_u32(a,0xFF324)<149||shot.pending_event==1 {
  a[p+0xA]+=1;put_u16(a,p+0x35,read_u16(a,p+0x35)-150)
  if value==1||value==14||value==15 {
   a[p+0xB]+=1
@@ -34,6 +36,7 @@ loop_shot_outcome_prefix :: proc(s:^Match_State,table:[]i32,p:int,shot:Loop_Shot
    changed,known_change:=loop_attribute17(s,table,p,i8(-penalty/50));if !known_change{return {subject=p}}
    if changed&&!loop_refresh_player(s,table,p,false){return {subject=p}}
   }
+ }
  }
  a[0x8EA7],a[0x8EA8]=4,u8(end)
  distance,known:=g.pitch_distance(i8(a[p+0x102]),i8(y),4,i8(end));if !known{return {subject=p}}

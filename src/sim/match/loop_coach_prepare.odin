@@ -1,6 +1,7 @@
 package match
 import g "../geometry"
 import r "../random"
+import rec "../records"
 
 Loop_Coach_Selection :: struct {
  team:u32,
@@ -79,7 +80,19 @@ loop_coach_prepare :: proc(s:^Match_State,table:[]i32,side:int)->Loop_Off_Ball {
  if a[team+0x16]!=0{c.policy|=0x800000}
  // With club+CF null the pure00600A50 result is dead at006E1377..1390.
  // Human ownership and player-preference options need the full closure.
- if read_u32(own,0xCF)!=0{return {ok=true,boundary=0x006E1372}}
+ if manager:=read_u32(own,0xCF);manager!=0 {
+  if read_u32(a,0xFF324)<147{return {ok=true,boundary=0x006E1372}}
+  record,found:=loop_record(a,manager,4);if !found{return {ok=true,boundary=0x006E1372}}
+  id:=read_u32(record,0);limit:=read_u32(a,0xFF174)
+  // Existing direct-root model has the same (club,1,1,NULL,0) tuple.
+  // Parent traversal and a nonzero options row remain outside this closure.
+  admitted,known:=rec.notify_gate_direct(true,{club_id=transmute(i32)read_u32(own,0),manager_present=true,manager_id=transmute(i32)id,global_count=limit,global_2350=generated,global_235c=total})
+  if !known{return {ok=true,boundary=0x006E1372}}
+  if admitted&&a[team+0x19]==0 {
+   flag,known:=loop_restart_notify_flag(s,id);if !known{return {ok=true,boundary=0x005FD210}}
+   if flag!=0{return {ok=true,boundary=0x005FEA50}}
+  }
+ }
  c.team_options=read_u32(a,int(tactics-FIXTURE_BASE)+0x584)
  if read_u32(a,0xFF324)>=115&&s.loop_checkpoint!=0x006E1415{return loop_coach_assignment(s,table)}
  return {ok=true,boundary=0x006E1415}
