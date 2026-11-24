@@ -114,6 +114,9 @@ init_league_world :: proc(
 
 	// 2. Collect real player rosters from staff.dat + 70-byte player records
 	per_team_staff := make([][dynamic]int, len(w.teams), context.temp_allocator)
+	for t in 0..<len(w.teams) {
+		per_team_staff[t] = make([dynamic]int, 0, 32, context.temp_allocator)
+	}
 	for i in 0..<db.staff_count(database) {
 		st, st_ok := db.staff_at(database, i)
 		if !st_ok || st.player_data_id < 0 {continue}
@@ -431,4 +434,53 @@ top_scorers :: proc(w: ^Season_World, limit: int, allocator := context.allocator
 	out := make([]Player_Profile, n, allocator)
 	copy(out, all[:n])
 	return out
+}
+
+// Transition cleanly to the next league season while preserving RNG continuity,
+// rosters, and clean memory ownership.
+start_next_season :: proc(w: ^Season_World, next_start: date.CM_Date) -> bool {
+	next_fixtures, ok := generate_double_round_robin(len(w.teams), next_start)
+	if !ok {return false}
+	delete(w.fixtures)
+	w.fixtures = next_fixtures
+
+	w.season_start = next_start
+	w.today = next_start
+	w.matches_played = 0
+	w.total_goals = 0
+	w.home_wins = 0
+	w.draws = 0
+	w.away_wins = 0
+	w.match_injuries = 0
+	w.training_injuries = 0
+	w.yellow_cards = 0
+
+	for &row, i in w.table {
+		row.played = 0
+		row.won = 0
+		row.drawn = 0
+		row.lost = 0
+		row.goals_for = 0
+		row.goals_against = 0
+		row.points = 0
+		row.home_won = 0
+		row.away_won = 0
+		row.position = i16(i + 1)
+	}
+
+	// Off-season rest: clear expired injuries, restore fitness & reset per-season stats
+	clear(&w.injuries)
+	for &p in w.players {
+		p.condition = 9600
+		p.jadedness = 0
+		p.morale = 14
+		p.injury_idx = -1
+		p.last_update = next_start
+	}
+	for &pr in w.profiles {
+		pr.appearances = 0
+		pr.goals = 0
+		pr.yellow_cards = 0
+	}
+	return true
 }

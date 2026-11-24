@@ -1,5 +1,27 @@
 # STATUS — 2026-11-24
 
+## Etap 7 domknięty: zapis CMSV v1, 5 sezonów (0 wycieków), aplikacja `raylib` (2026-11-24)
+
+**Wszystkie etapy projektu wg [PLAN.md](PLAN.md) (Etapy 0–7) zamknięte w
+zdefiniowanym zakresie.** Weryfikacja `tools/runtime_probe/audit_stage7.py`:
+
+- **Własny wersjonowany zapis (`src/sim/save/save.odin`, `CMSV v1` + FNV-1a):**
+  `stage7_save_roundtrip` — zapis w połowie sezonu (`190/380` meczów, `54 229 B`)
+  → odczyt → dogranie do `380` meczów zgodne bit-do-bitu; **3/3 kontrole
+  negatywne** wykryte, **0 wycieków pamięci**.
+- **Wielosezonowe testy integralności, pamięci i wydajności (`stage7_multi_season`):**
+  **5 sezonów Premier Division** z rzędu (**1 900 meczów**, **1 210 dni**,
+  **4 662 goli** = `2.45`/mecz) w **~10.7 ms**, powtórka bitowo identyczna,
+  **0 wycieków pamięci i 0 bad frees** (`mem.Tracking_Allocator`).
+- **Aplikacja okienkowa `raylib` (`src/app/main.odin`, `make app` → `build/opencm0102`):**
+  widoki Table / Squad / Fixtures, sterowanie `+1d` / Next Matchday / Sim Season
+  oraz Save/Load `CMSV v1`; **0 importów `raylib` w `src/sim/` i `src/legacy/`**.
+- **Pokrycie i regresja:** **664 pliki Odin** (**14/14 pakietów PASS**), **1 395**
+  unikalnych adresów VA z `cm0102.exe`, pełny audyt **584 PASS / 7 KNOWN-RED /
+  0 FAIL**. Jawna lista nieodtworzonych systemów opublikowana.
+[Raport Etapu 7](experiments/stage7-integration-result.json),
+[raport pokrycia](STAGE-7-COVERAGE-2026-11-24.md).
+
 ## Etap 6 domknięty: aktualizacja dnia i pełny sezon Premier Division (2026-11-24)
 
 **Etap 6 (kompletna doba + pełny sezon jednej ligi, bez GUI) zamknięty w

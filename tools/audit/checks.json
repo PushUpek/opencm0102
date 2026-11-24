@@ -10544,6 +10544,30 @@
       "report": "research/experiments/stage6-day-season-result.json",
       "profile": "core",
       "validation": "Stage 6 headless full 380-match English Premier Division (2001/02) season simulation on real game/Data rosters with bit-exact repeat determinism. Multi-match season outcomes are explicitly marked as statistical validation per PLAN.md §6."
+    },
+    {
+      "id": "stage7_save_roundtrip",
+      "checker": "tools/check_save_roundtrip",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "save_roundtrip=true format=CMSV_v1.*negative_controls=3 leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7 versioned save/load (CMSV v1, FNV-1a 64-bit checksum): mid-season save -> load -> finish 380 matches matches uninterrupted run bit-for-bit; 3 negative controls (bad magic, unsupported version, checksum corruption) and 0 memory leaks verified via Tracking_Allocator."
+    },
+    {
+      "id": "stage7_multi_season",
+      "checker": "tools/check_multi_season",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "multi_season=true seasons=5 matches=1900.*repeat_identical=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7 5-season continuous Premier Division integrity, performance, and memory test (1,900 matches, 1,210 days, bit-exact repeat, 0 memory leaks / 0 bad frees under Tracking_Allocator)."
     }
   ]
 }

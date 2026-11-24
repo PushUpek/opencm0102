@@ -1,0 +1,42 @@
+{
+  "status": "accepted_stage7_integration",
+  "stage": "Stage 7",
+  "date": "2026-11-24T20:40:48.973108+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "architecture_boundary_verified": true,
+  "raylib_app_built": true,
+  "raylib_app_binary_bytes": 1146920,
+  "raylib_app_sha256": "c08a7d2bff236a92c040b2758b30f1fb33a40b8efbf995282cb468154ba2a962",
+  "coverage": {
+    "odin_sim_files": 591,
+    "odin_legacy_files": 72,
+    "odin_app_files": 1,
+    "total_odin_source_files": 664,
+    "distinct_cm0102_va_references_in_src": 1395,
+    "manifest_total_checks": 593,
+    "manifest_core_checks": 563,
+    "manifest_known_red_checks": 8
+  },
+  "checks": [
+    {
+      "id": "stage7_save_roundtrip",
+      "tool": "tools/check_save_roundtrip",
+      "summary_line": "save_roundtrip=true format=CMSV_v1 bytes=54229 mid_matches=190 final_matches=380 negative_controls=3 leaks=0 mismatches=0",
+      "zero_leaks_verified": true
+    },
+    {
+      "id": "stage7_multi_season",
+      "tool": "tools/check_multi_season",
+      "summary_line": "multi_season=true seasons=5 matches=1900 days=1210 goals=4662 avg_goals=2.45 elapsed_ms=10.7 repeat_identical=true leaks=0 mismatches=0",
+      "zero_leaks_verified": true
+    }
+  ],
+  "known_unported_systems": [
+    "Import/export of original CM 01/02 .sav files (PLAN.md \u00a77 marks this as a separate optional track; Stage 7 provides our own versioned CMSV v1 save format with FNV-1a checksum).",
+    "Full economy/transfers/contracts/negotiations, training attribute progression, aging/retirements/newgens, and cup/European competitions (Stage 6B expansion track).",
+    "In-match red-card 10-man continuation, executed in-match penalty kick, extra time, and penalty shootouts in full-match tick-by-tick captures (standalone component/oracle verified; full-match captures remain open).",
+    "Live 2D/commentary match screen inside raylib app wired directly to the tick-by-tick Stage 5 loop (current raylib app drives the Stage 6 daily/season loop with Table, Squad, Fixtures, and CMSV v1 Save/Load).",
+    "7 historical known-red legacy/partial captures preserved in checks.json."
+  ],
+  "script_sha256": "ee3beef7905f951e49c4aa87e24e58753fe3e68cab2ef1d9b2b027120dff2826"
+}
