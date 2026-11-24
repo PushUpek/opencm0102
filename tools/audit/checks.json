@@ -10568,6 +10568,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7 5-season continuous Premier Division integrity, performance, and memory test (1,900 matches, 1,210 days, bit-exact repeat, 0 memory leaks / 0 bad frees under Tracking_Allocator)."
+    },
+    {
+      "id": "stage7_live_match",
+      "checker": "tools/check_live_match",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "live_match=true.*subs_tested=2 repeat_identical=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7 interactive minute-by-minute live match model (Pre-Match -> 1H -> HT -> tactical switch + 2 substitutions -> 2H -> FT -> commit into Season_World + remaining 9 fixtures of the day) with bit-exact repeat and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }
