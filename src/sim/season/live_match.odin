@@ -126,16 +126,20 @@ formation_roles :: proc "contextless" (f: Formation_Kind) -> [11]int {
 
 select_matchday_squad :: proc(w: ^Season_World, team_idx: int, tactic: Team_Tactic) -> (sq: Live_Squad) {
 	sq.tactic = tactic
-	t := w.teams[team_idx]
-	if t.player_count <= 0 {return sq}
+	roster := make([dynamic]int, 0, 48, context.temp_allocator)
+	for pr, g in w.profiles {
+		if !pr.retired && pr.team_idx == team_idx {
+			append(&roster, g)
+		}
+	}
+	if len(roster) == 0 {return sq}
 
-	used := make([]bool, t.player_count, context.temp_allocator)
-	pick_role :: proc(w: ^Season_World, start, count: int, used: []bool, role: int) -> int {
+	used := make([]bool, len(roster), context.temp_allocator)
+	pick_role :: proc(w: ^Season_World, roster: []int, used: []bool, role: int) -> int {
 		best := -1
 		best_score := i32(-1_000_000)
-		for local in 0..<count {
+		for g, local in roster {
 			if used[local] {continue}
-			g := start + local
 			ps := w.players[g]
 			if ps.injury_idx >= 0 {continue}
 			pr := w.profiles[g]
@@ -159,20 +163,20 @@ select_matchday_squad :: proc(w: ^Season_World, team_idx: int, tactic: Team_Tact
 
 	roles := formation_roles(tactic.formation)
 	for slot in 0..<11 {
-		local := pick_role(w, t.player_start, t.player_count, used, roles[slot])
-		if local < 0 {local = pick_role(w, t.player_start, t.player_count, used, 4)}
+		local := pick_role(w, roster[:], used, roles[slot])
+		if local < 0 {local = pick_role(w, roster[:], used, 4)}
 		if local < 0 {break}
-		sq.starters[sq.starter_n] = t.player_start + local
+		sq.starters[sq.starter_n] = roster[local]
 		sq.starter_n += 1
 	}
 
 	// Pick 5 substitutes: 1 GK + 1 DEF + 1 MID + 1 FWD + 1 best available
 	bench_roles := [5]int{0, 1, 2, 3, 4}
 	for slot in 0..<5 {
-		local := pick_role(w, t.player_start, t.player_count, used, bench_roles[slot])
-		if local < 0 {local = pick_role(w, t.player_start, t.player_count, used, 4)}
+		local := pick_role(w, roster[:], used, bench_roles[slot])
+		if local < 0 {local = pick_role(w, roster[:], used, 4)}
 		if local < 0 {break}
-		sq.bench[sq.bench_n] = t.player_start + local
+		sq.bench[sq.bench_n] = roster[local]
 		sq.bench_n += 1
 	}
 	return sq

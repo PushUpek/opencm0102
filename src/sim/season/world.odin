@@ -15,17 +15,21 @@ import r "../random"
 //   4. Calendar date advance (0054C5B0 add_days)
 
 Team_Info :: struct {
-	team_idx:      int,
-	club_id:       i32,
-	name:          string,
-	reputation:    i16,
-	player_start:  int, // slice [player_start : player_start + player_count] in world.players
-	player_count:  int,
+	team_idx:         int,
+	club_id:          i32,
+	name:             string,
+	reputation:       i16,
+	player_start:     int, // initial slice start in world.players
+	player_count:     int, // active player count
+	balance:          i64,
+	transfer_budget:  i64,
+	weekly_wage_bill: i64,
 }
 
 Player_Profile :: struct {
 	staff_id:        i32,
 	team_idx:        int,
+	dob:             date.Raw_Date,
 	current_ability: i16,
 	potential:       i16,
 	gk:              u8,
@@ -35,30 +39,40 @@ Player_Profile :: struct {
 	appearances:     i16,
 	goals:           i16,
 	yellow_cards:    i16,
+	weekly_wage:     i64,
+	retired:         bool,
+	is_regen:        bool,
 }
 
 Season_World :: struct {
-	competition_id:   i32,
-	competition_name: string,
-	season_start:     date.CM_Date,
-	today:            date.CM_Date,
-	rng:              r.State,
-	precision:        n.Precision,
-	teams:            [dynamic]Team_Info,
-	table:            [dynamic]Table_Row,
-	fixtures:         []Fixture,
-	players:          [dynamic]day.Player_Daily_State,
-	profiles:         [dynamic]Player_Profile,
-	injuries:         [dynamic]day.Injury_Entry,
-	days_simulated:   int,
-	matches_played:   int,
-	total_goals:      int,
-	home_wins:        int,
-	draws:            int,
-	away_wins:        int,
-	match_injuries:   int,
-	training_injuries: int,
-	yellow_cards:     int,
+	competition_id:     i32,
+	competition_name:   string,
+	season_start:       date.CM_Date,
+	today:              date.CM_Date,
+	rng:                r.State,
+	precision:          n.Precision,
+	teams:              [dynamic]Team_Info,
+	table:              [dynamic]Table_Row,
+	fixtures:           []Fixture,
+	players:            [dynamic]day.Player_Daily_State,
+	profiles:           [dynamic]Player_Profile,
+	injuries:           [dynamic]day.Injury_Entry,
+	days_simulated:     int,
+	matches_played:     int,
+	total_goals:        int,
+	home_wins:          int,
+	draws:              int,
+	away_wins:          int,
+	match_injuries:     int,
+	training_injuries:  int,
+	yellow_cards:       int,
+	// Career systems (enabled via enable_career_systems)
+	career_enabled:     bool,
+	protected_team_idx: int,
+	next_regen_staff_id: i32,
+	transfers:          [dynamic]Transfer_Record,
+	cup:                Cup_State,
+	cup_winners:        [dynamic]int,
 }
 
 Day_Summary :: struct {
@@ -145,19 +159,25 @@ init_league_world :: proc(
 				injury_idx       = -1,
 				last_update      = season_start,
 			})
-			append(&w.profiles, Player_Profile{
+			pr := Player_Profile{
 				staff_id        = st.id,
 				team_idx        = t_idx,
+				dob             = st.dob,
 				current_ability = ca,
 				potential       = pl.potential_ability,
 				gk              = pl.gk,
 				defender        = pl.defender,
 				midfielder      = pl.midfielder,
 				attacker        = pl.attacker,
-			})
+			}
+			pr.weekly_wage = estimate_player_wage(pr)
+			append(&w.profiles, pr)
 		}
 		w.teams[t_idx].player_count = len(w.players) - w.teams[t_idx].player_start
 	}
+
+	w.protected_team_idx = -1
+	w.next_regen_staff_id = 900_000
 
 	// 3. Generate full double round-robin schedule
 	fixtures, gen_ok := generate_double_round_robin(len(w.teams), season_start)
@@ -170,6 +190,14 @@ init_league_world :: proc(
 	return w, true
 }
 
+// Opt-in activation of Stage 7+ career systems (finances, transfers, development/regens, FA Cup).
+enable_career_systems :: proc(w: ^Season_World, protected_team_idx: int = -1) -> bool {
+	w.career_enabled = true
+	w.protected_team_idx = protected_team_idx
+	init_club_finances(w)
+	return init_fa_cup(w, w.season_start)
+}
+
 destroy_world :: proc(w: ^Season_World) {
 	delete(w.teams)
 	delete(w.table)
@@ -177,6 +205,9 @@ destroy_world :: proc(w: ^Season_World) {
 	delete(w.players)
 	delete(w.profiles)
 	delete(w.injuries)
+	delete(w.transfers)
+	destroy_cup(&w.cup)
+	delete(w.cup_winners)
 	w^ = {}
 }
 
@@ -191,22 +222,26 @@ Team_Lineup :: struct {
 
 // AI Starting XI selector: picks best available (healthy + high condition + position fit) 1 GK + 4 DEF + 4 MID + 2 FWD.
 select_starting_xi :: proc(w: ^Season_World, team_idx: int) -> (xi: Team_Lineup) {
-	t := w.teams[team_idx]
-	if t.player_count <= 0 {return xi}
+	roster := make([dynamic]int, 0, 48, context.temp_allocator)
+	for pr, g in w.profiles {
+		if !pr.retired && pr.team_idx == team_idx {
+			append(&roster, g)
+		}
+	}
+	if len(roster) == 0 {return xi}
 
-	used := make([]bool, t.player_count, context.temp_allocator)
+	used := make([]bool, len(roster), context.temp_allocator)
 
 	pick_best :: proc(
 		w: ^Season_World,
-		start, count: int,
+		roster: []int,
 		used: []bool,
 		role: int, // 0=GK, 1=DEF, 2=MID, 3=FWD, 4=ANY
 	) -> int {
 		best_local := -1
 		best_score := i32(-1_000_000)
-		for local in 0..<count {
+		for g_idx, local in roster {
 			if used[local] {continue}
-			g_idx := start + local
 			ps := w.players[g_idx]
 			if ps.injury_idx >= 0 {continue}
 			pr := w.profiles[g_idx]
@@ -218,7 +253,6 @@ select_starting_xi :: proc(w: ^Season_World, team_idx: int) -> (xi: Team_Lineup)
 			case 3: pos_w = i32(pr.attacker) * 6
 			case 4: pos_w = 60
 			}
-			// Scale current ability by current match fitness (condition / 10000) and morale
 			eff_ca := i32(pr.current_ability) * i32(ps.condition) / 10000
 			score := pos_w + eff_ca*3 + i32(ps.morale)*2
 			if score > best_score {
@@ -232,12 +266,12 @@ select_starting_xi :: proc(w: ^Season_World, team_idx: int) -> (xi: Team_Lineup)
 
 	roles := [11]int{0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3}
 	for slot in 0..<11 {
-		local := pick_best(w, t.player_start, t.player_count, used, roles[slot])
+		local := pick_best(w, roster[:], used, roles[slot])
 		if local < 0 {
-			local = pick_best(w, t.player_start, t.player_count, used, 4)
+			local = pick_best(w, roster[:], used, 4)
 		}
 		if local < 0 {break}
-		g_idx := t.player_start + local
+		g_idx := roster[local]
 		xi.indices[xi.count] = g_idx
 		xi.count += 1
 
@@ -383,6 +417,7 @@ step_day :: proc(w: ^Season_World, table: []i32) -> (sum: Day_Summary, ok: bool)
 		hg, ag, m_ok := simulate_fixture(w, &f, table)
 		if !m_ok {return sum, false}
 		if !record_result(w.table[:], &f, hg, ag) {return sum, false}
+		if w.career_enabled {credit_home_gate_receipts(w, f.home_idx)}
 		sum.matches_played += 1
 		sum.goals_scored += int(hg) + int(ag)
 		w.matches_played += 1
@@ -397,6 +432,11 @@ step_day :: proc(w: ^Season_World, table: []i32) -> (sum: Day_Summary, ok: bool)
 	}
 	sum.match_injuries = w.match_injuries - before_match_inj
 
+	// Phase 2b: Domestic FA Cup rounds (when career systems enabled)
+	if w.career_enabled {
+		if _, cup_ok := step_fa_cup_day(w, table); !cup_ok {return sum, false}
+	}
+
 	// Phase 3: Verify league table invariants
 	if !verify_table_invariants(w.table[:], w.matches_played) {return sum, false}
 
@@ -406,6 +446,12 @@ step_day :: proc(w: ^Season_World, table: []i32) -> (sum: Day_Summary, ok: bool)
 	sum.training_injuries = rec_sum.training_injuries
 	sum.injuries_expired = rec_sum.injuries_expired
 	w.training_injuries += rec_sum.training_injuries
+
+	// Phase 4b: Weekly club finances & AI transfers (when career systems enabled)
+	if w.career_enabled {
+		step_weekly_finances(w)
+		if !step_ai_transfers(w, table, w.protected_team_idx) {return sum, false}
+	}
 
 	// Phase 5: Advance calendar date by 1 day (0054C5B0)
 	w.today = date.add_days(w.today, 1)
@@ -438,7 +484,11 @@ top_scorers :: proc(w: ^Season_World, limit: int, allocator := context.allocator
 
 // Transition cleanly to the next league season while preserving RNG continuity,
 // rosters, and clean memory ownership.
-start_next_season :: proc(w: ^Season_World, next_start: date.CM_Date) -> bool {
+start_next_season :: proc(w: ^Season_World, next_start: date.CM_Date, table: []i32 = nil) -> bool {
+	if w.career_enabled && len(table) > 0 {
+		if _, dev_ok := apply_offseason_development(w, next_start, table); !dev_ok {return false}
+	}
+
 	next_fixtures, ok := generate_double_round_robin(len(w.teams), next_start)
 	if !ok {return false}
 	delete(w.fixtures)
@@ -481,6 +531,14 @@ start_next_season :: proc(w: ^Season_World, next_start: date.CM_Date) -> bool {
 		pr.appearances = 0
 		pr.goals = 0
 		pr.yellow_cards = 0
+	}
+	if w.career_enabled {
+		// Season-end TV prize money + fresh FA Cup draw
+		for &t in w.teams {
+			t.balance += 3_000_000
+			t.transfer_budget = max(t.transfer_budget, t.balance/2)
+		}
+		if !init_fa_cup(w, next_start) {return false}
 	}
 	return true
 }

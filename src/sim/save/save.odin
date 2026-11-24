@@ -19,7 +19,7 @@ import season "../season"
 //     teams, table rows, fixtures, players, profiles, injuries.
 
 SAVE_MAGIC   :: [4]u8{'C', 'M', 'S', 'V'}
-SAVE_VERSION :: u32(1)
+SAVE_VERSION :: u32(2)
 HEADER_SIZE  :: 24
 
 Save_Error :: enum {
@@ -184,6 +184,9 @@ serialize :: proc(w: ^season.Season_World, allocator := context.allocator) -> []
 		w_i16(&body, t.reputation)
 		w_i32(&body, i32(t.player_start))
 		w_i32(&body, i32(t.player_count))
+		w_u64(&body, u64(t.balance))
+		w_u64(&body, u64(t.transfer_budget))
+		w_u64(&body, u64(t.weekly_wage_bill))
 	}
 
 	// Table rows
@@ -236,6 +239,8 @@ serialize :: proc(w: ^season.Season_World, allocator := context.allocator) -> []
 	for pr in w.profiles {
 		w_i32(&body, pr.staff_id)
 		w_i32(&body, i32(pr.team_idx))
+		w_i16(&body, pr.dob.day)
+		w_u16(&body, pr.dob.year)
 		w_i16(&body, pr.current_ability)
 		w_i16(&body, pr.potential)
 		w_u8(&body, pr.gk)
@@ -245,6 +250,9 @@ serialize :: proc(w: ^season.Season_World, allocator := context.allocator) -> []
 		w_i16(&body, pr.appearances)
 		w_i16(&body, pr.goals)
 		w_i16(&body, pr.yellow_cards)
+		w_u64(&body, u64(pr.weekly_wage))
+		w_bool(&body, pr.retired)
+		w_bool(&body, pr.is_regen)
 	}
 
 	// Injuries
@@ -258,6 +266,45 @@ serialize :: proc(w: ^season.Season_World, allocator := context.allocator) -> []
 		w_i16(&body, inj.remaining_upper)
 		w_bool(&body, inj.active)
 	}
+
+	// Career state (v2): flags, transfers, FA Cup, cup winners
+	w_bool(&body, w.career_enabled)
+	w_i32(&body, i32(w.protected_team_idx))
+	w_i32(&body, w.next_regen_staff_id)
+
+	w_u32(&body, u32(len(w.transfers)))
+	for tr in w.transfers {
+		w_date(&body, tr.transfer_date)
+		w_i32(&body, tr.staff_id)
+		w_i32(&body, i32(tr.from_team_idx))
+		w_i32(&body, i32(tr.to_team_idx))
+		w_u64(&body, u64(tr.fee))
+	}
+
+	w_str(&body, w.cup.name)
+	w_i32(&body, i32(w.cup.current_round))
+	for d in w.cup.round_dates {w_date(&body, d)}
+	w_u32(&body, u32(len(w.cup.byes_for_r2)))
+	for b in w.cup.byes_for_r2 {w_i32(&body, i32(b))}
+	w_u32(&body, u32(len(w.cup.ties)))
+	for tie in w.cup.ties {
+		w_i32(&body, i32(tie.round))
+		w_date(&body, tie.match_date)
+		w_i32(&body, i32(tie.home_idx))
+		w_i32(&body, i32(tie.away_idx))
+		w_i16(&body, tie.home_goals)
+		w_i16(&body, tie.away_goals)
+		w_bool(&body, tie.extra_time)
+		w_bool(&body, tie.penalties)
+		w_i16(&body, tie.home_pen)
+		w_i16(&body, tie.away_pen)
+		w_i32(&body, i32(tie.winner_idx))
+		w_bool(&body, tie.played)
+	}
+	w_i32(&body, i32(w.cup.winner_team_idx))
+
+	w_u32(&body, u32(len(w.cup_winners)))
+	for cw in w.cup_winners {w_i32(&body, i32(cw))}
 
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
@@ -329,6 +376,13 @@ deserialize :: proc(
 		if t.reputation, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if t.player_start, ok = read_int(&rd); !ok {return {}, .Truncated}
 		if t.player_count, ok = read_int(&rd); !ok {return {}, .Truncated}
+		b_u64, tb_u64, wb_u64: u64
+		if b_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
+		if tb_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
+		if wb_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
+		t.balance = i64(b_u64)
+		t.transfer_budget = i64(tb_u64)
+		t.weekly_wage_bill = i64(wb_u64)
 		append(&w.teams, t)
 	}
 
@@ -397,6 +451,8 @@ deserialize :: proc(
 		pr: season.Player_Profile
 		if pr.staff_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
 		if pr.team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if pr.dob.day, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		if pr.dob.year, ok = r_u16(&rd); !ok {return {}, .Truncated}
 		if pr.current_ability, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if pr.potential, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if pr.gk, ok = r_u8(&rd); !ok {return {}, .Truncated}
@@ -406,6 +462,11 @@ deserialize :: proc(
 		if pr.appearances, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if pr.goals, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if pr.yellow_cards, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		wg_u64: u64
+		if wg_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
+		pr.weekly_wage = i64(wg_u64)
+		if pr.retired, ok = r_bool(&rd); !ok {return {}, .Truncated}
+		if pr.is_regen, ok = r_bool(&rd); !ok {return {}, .Truncated}
 		append(&w.profiles, pr)
 	}
 
@@ -425,6 +486,69 @@ deserialize :: proc(
 		append(&w.injuries, inj)
 	}
 
+	// Career state (v2)
+	if w.career_enabled, ok = r_bool(&rd); !ok {return {}, .Truncated}
+	if w.protected_team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+	if w.next_regen_staff_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
+
+	n_tr: u32
+	if n_tr, ok = r_u32(&rd); !ok {return {}, .Truncated}
+	w.transfers = make([dynamic]season.Transfer_Record, 0, int(n_tr), allocator)
+	for _ in 0..<int(n_tr) {
+		tr: season.Transfer_Record
+		if tr.transfer_date, ok = r_date(&rd); !ok {return {}, .Truncated}
+		if tr.staff_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
+		if tr.from_team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if tr.to_team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		fee_u64: u64
+		if fee_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
+		tr.fee = i64(fee_u64)
+		append(&w.transfers, tr)
+	}
+
+	if w.cup.name, ok = r_str(&rd, allocator); !ok {return {}, .Truncated}
+	if w.cup.current_round, ok = read_int(&rd); !ok {return {}, .Truncated}
+	for i in 0..<5 {
+		if w.cup.round_dates[i], ok = r_date(&rd); !ok {return {}, .Truncated}
+	}
+	n_byes: u32
+	if n_byes, ok = r_u32(&rd); !ok {return {}, .Truncated}
+	w.cup.byes_for_r2 = make([dynamic]int, 0, int(n_byes), allocator)
+	for _ in 0..<int(n_byes) {
+		v: int
+		if v, ok = read_int(&rd); !ok {return {}, .Truncated}
+		append(&w.cup.byes_for_r2, v)
+	}
+	n_ties: u32
+	if n_ties, ok = r_u32(&rd); !ok {return {}, .Truncated}
+	w.cup.ties = make([dynamic]season.Cup_Tie, 0, int(n_ties), allocator)
+	for _ in 0..<int(n_ties) {
+		tie: season.Cup_Tie
+		if tie.round, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if tie.match_date, ok = r_date(&rd); !ok {return {}, .Truncated}
+		if tie.home_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if tie.away_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if tie.home_goals, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		if tie.away_goals, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		if tie.extra_time, ok = r_bool(&rd); !ok {return {}, .Truncated}
+		if tie.penalties, ok = r_bool(&rd); !ok {return {}, .Truncated}
+		if tie.home_pen, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		if tie.away_pen, ok = r_i16(&rd); !ok {return {}, .Truncated}
+		if tie.winner_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+		if tie.played, ok = r_bool(&rd); !ok {return {}, .Truncated}
+		append(&w.cup.ties, tie)
+	}
+	if w.cup.winner_team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
+
+	n_cw: u32
+	if n_cw, ok = r_u32(&rd); !ok {return {}, .Truncated}
+	w.cup_winners = make([dynamic]int, 0, int(n_cw), allocator)
+	for _ in 0..<int(n_cw) {
+		v: int
+		if v, ok = read_int(&rd); !ok {return {}, .Truncated}
+		append(&w.cup_winners, v)
+	}
+
 	if rd.pos != len(rd.data) {return {}, .Truncated}
 	return w, .None
 }
@@ -432,6 +556,7 @@ deserialize :: proc(
 // Free strings owned by a deserialized Season_World plus the world arrays.
 destroy_loaded_world :: proc(w: ^season.Season_World, allocator := context.allocator) {
 	delete(w.competition_name, allocator)
+	delete(w.cup.name, allocator)
 	for t in w.teams {delete(t.name, allocator)}
 	for row in w.table {delete(row.name, allocator)}
 	season.destroy_world(w)

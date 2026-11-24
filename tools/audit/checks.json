@@ -10580,6 +10580,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7 interactive minute-by-minute live match model (Pre-Match -> 1H -> HT -> tactical switch + 2 substitutions -> 2H -> FT -> commit into Season_World + remaining 9 fixtures of the day) with bit-exact repeat and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_career_systems",
+      "checker": "tools/check_career_systems",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "career_systems=true seasons=3 league_matches=1140 cup_ties=57 cup_winners=3.*cmsv_v2=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ career systems: club finances, weekly wages & gate receipts, transfer market with negative controls + AI deals, 3-season player development/aging/retirements/regens, 3 full FA Cup knockouts with extra time & penalties, CMSV v2 save/load roundtrip, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }

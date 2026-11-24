@@ -1,33 +1,33 @@
 {
   "status": "accepted_stage7_integration",
   "stage": "Stage 7",
-  "date": "2026-11-24T20:40:48.973108+00:00",
+  "date": "2026-11-24T21:39:06.222768+00:00",
   "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
   "architecture_boundary_verified": true,
   "raylib_app_built": true,
-  "raylib_app_binary_bytes": 1146920,
-  "raylib_app_sha256": "c08a7d2bff236a92c040b2758b30f1fb33a40b8efbf995282cb468154ba2a962",
+  "raylib_app_binary_bytes": 1198824,
+  "raylib_app_sha256": "2f3223b557f604f34c89ccaf7b7e054f73aca9977adfb0a356759291c3f33926",
   "coverage": {
-    "odin_sim_files": 591,
+    "odin_sim_files": 595,
     "odin_legacy_files": 72,
     "odin_app_files": 1,
-    "total_odin_source_files": 664,
+    "total_odin_source_files": 668,
     "distinct_cm0102_va_references_in_src": 1395,
-    "manifest_total_checks": 593,
-    "manifest_core_checks": 563,
+    "manifest_total_checks": 595,
+    "manifest_core_checks": 565,
     "manifest_known_red_checks": 8
   },
   "checks": [
     {
       "id": "stage7_save_roundtrip",
       "tool": "tools/check_save_roundtrip",
-      "summary_line": "save_roundtrip=true format=CMSV_v1 bytes=54229 mid_matches=190 final_matches=380 negative_controls=3 leaks=0 mismatches=0",
+      "summary_line": "save_roundtrip=true format=CMSV_v1 bytes=66588 mid_matches=190 final_matches=380 negative_controls=3 leaks=0 mismatches=0",
       "zero_leaks_verified": true
     },
     {
       "id": "stage7_multi_season",
       "tool": "tools/check_multi_season",
-      "summary_line": "multi_season=true seasons=5 matches=1900 days=1210 goals=4662 avg_goals=2.45 elapsed_ms=10.7 repeat_identical=true leaks=0 mismatches=0",
+      "summary_line": "multi_season=true seasons=5 matches=1900 days=1210 goals=4662 avg_goals=2.45 elapsed_ms=13.8 repeat_identical=true leaks=0 mismatches=0",
       "zero_leaks_verified": true
     }
   ],

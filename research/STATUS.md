@@ -1,5 +1,30 @@
 # STATUS — 2026-11-24
 
+## Systemy świata i kariery: finanse, transfery, rozwój/regeny, FA Cup, CMSV v2 (2026-11-24)
+
+Rozszerzenie bez-GUI silnika sezonu (`src/sim/season/`) i aplikacji `raylib`
+(`src/app/main.odin`) o pełną pętlę kariery:
+
+- **Finanse i rynek transferowy** (`src/sim/season/economy.odin`): budżety
+  transferowe, salda klubów, wyceny i tygodniówki piłkarzy, poniedziałkowe
+  rozliczenie płac i wpływy z biletów za mecze domowe, negocjacje transferowe
+  (`attempt_transfer` z walidacją budżetu, minimalnej kadry ≥16 i ceny) oraz
+  okresowe transfery AI.
+- **Rozwój, starzenie się, emerytury i regeny** (`src/sim/season/development.odin`):
+  realny wiek z `dob` (`staff.dat`), wzrost CA u młodych (≤24) w stronę potencjału,
+  spadek u weteranów (≥32), emerytury (≥35) i generowanie 16–18-letnich regenów.
+- **FA Cup** (`src/sim/season/cup.odin`): 5-rundowy puchar dla 20 drużyn Premier
+  Division (19 meczów/sezon) z dogrywką i serią rzutów karnych na PRNG CM 01/02.
+- **Zapis `CMSV v2`** (`src/sim/save/save.odin`): pełna serializacja stanu
+  kariery (finanse, transfery, FA Cup, wiek/emerytury/regeny) z sumą FNV-1a.
+- **UI `raylib`** (`src/app/main.odin`, `make app` → `build/opencm0102`): nowe
+  zakładki **Transfers** (filtr pozycji, przycisk `Buy`, log transferów) i
+  **FA Cup** (drabinka i wyniki po dogrywce/karnych), plus Age/Value/Wage w `Squad`.
+- **Weryfikacja (`stage7_career_systems`):** 3 pełne sezony (`1 140` meczów
+  ligowych, `57` meczów FA Cup, `3` zdobywców pucharu, `20` transferów, `93`
+  emerytury i `93` regeny, `CMSV v2` roundtrip, **0 wycieków pamięci**),
+  pełny audyt **586 PASS / 7 KNOWN-RED / 0 FAIL**, **14/14** pakietów Odin PASS.
+
 ## Etap 7 domknięty: zapis CMSV v1, 5 sezonów (0 wycieków), aplikacja `raylib` (2026-11-24)
 
 **Wszystkie etapy projektu wg [PLAN.md](PLAN.md) (Etapy 0–7) zamknięte w
