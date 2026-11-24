@@ -226,6 +226,9 @@ make_substitution :: proc(w: ^Season_World, lm: ^Live_Match_State, side, starter
 	sq.bench_used[bench_slot] = true
 	sq.subs_made += 1
 	w.profiles[in_g].appearances += 1
+	if lm.full_engine != nil {
+		apply_sub_to_arena(lm.full_engine, side, starter_slot, w.players[in_g].condition)
+	}
 
 	append(&lm.events, Match_Event{
 		minute          = lm.minute,

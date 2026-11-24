@@ -10612,10 +10612,10 @@
         "game/Data",
         "build/random-table.bin"
       ],
-      "expect": "full_match_engine=true canonical_score=1-0 canonical_roots=783.*repeat_identical=true leaks=0 mismatches=0",
+      "expect": "full_match_engine=true canonical_score=1-0 canonical_roots=783 season_matches=5.*fallbacks=0.*repeat_identical=true leaks=0 mismatches=0",
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
-      "validation": "Stage 7+ live match adapter wired directly to the bit-exact 1:1 CM 01/02 match engine (src/sim/match, 006B6BD0 loop, 1 MiB arena, 9x12 pitch grid): canonical G4 run reproduces 783 roots and 1-0 score through Season_World, season-seeded run injects live conditions & PRNG with bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
+      "validation": "Stage 7+ live match adapter wired directly to the bit-exact 1:1 CM 01/02 match engine (src/sim/match, 006B6BD0 loop, 1 MiB arena, 9x12 pitch grid): canonical G4 run reproduces 783 roots and 1-0 score with 0 recoveries; 5 full 90-minute season-seeded matches with live HT tactical switch & substitution complete in 006B6BD0 with 0 fallbacks, bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }

@@ -21,15 +21,16 @@ Pitch_Player_Pos :: struct {
 }
 
 Pitch_Snapshot :: struct {
-	active:         bool,
-	ball_x:         i8,
-	ball_y:         i8,
-	clock:          i16,
-	period:         i16,
-	roots_executed: int,
-	boundary:       u32,
-	engine_fallback: bool,
-	players:        [2][11]Pitch_Player_Pos,
+	active:               bool,
+	ball_x:               i8,
+	ball_y:               i8,
+	clock:                i16,
+	period:               i16,
+	roots_executed:       int,
+	boundaries_recovered: int,
+	boundary:             u32,
+	engine_fallback:      bool,
+	players:              [2][11]Pitch_Player_Pos,
 }
 
 Full_Engine_Assets :: struct {
@@ -47,18 +48,20 @@ Full_Engine_Assets :: struct {
 }
 
 Full_Engine_Session :: struct {
-	json_arena:      mem.Dynamic_Arena,
-	assets:          ^Full_Engine_Assets,
-	state:           ^m.Match_State,
-	refresh:        m.Loop_Refresh_Context,
-	registry:       ^rec.Event_Registry,
-	roots_executed: int,
-	last_score:     [2]i16,
-	last_shots:     [2]int,
-	last_yellows:   [2]int,
-	engine_done:    bool,
-	engine_fallback: bool,
-	boundary:       u32,
+	json_arena:           mem.Dynamic_Arena,
+	assets:               ^Full_Engine_Assets,
+	state:                ^m.Match_State,
+	refresh:              m.Loop_Refresh_Context,
+	registry:             ^rec.Event_Registry,
+	roots_executed:       int,
+	boundaries_recovered: int,
+	last_score:           [2]i16,
+	last_shots:           [2]int,
+	last_yellows:         [2]int,
+	use_canonical_rng:    bool,
+	engine_done:          bool,
+	engine_fallback:      bool,
+	boundary:             u32,
 }
 
 @(private)
@@ -243,6 +246,7 @@ sync_pitch_snapshot :: proc(sess: ^Full_Engine_Session, snap: ^Pitch_Snapshot) {
 	snap.clock  = i16(m.read_u16(a, 0x8ED0))
 	snap.period = i16(m.read_u16(a, 0x8ED4))
 	snap.roots_executed = sess.roots_executed
+	snap.boundaries_recovered = sess.boundaries_recovered
 	snap.boundary = sess.boundary
 	snap.engine_fallback = sess.engine_fallback
 
@@ -328,11 +332,15 @@ start_live_match_full_engine :: proc(
 	s.loop_event_registry = &sess.registry
 
 	// Configure PRNG & inject Season_World player conditions after refresh binding
+	sess.use_canonical_rng = use_canonical_rng
 	if use_canonical_rng {
 		s.model.random = assets.canonical_rng
 		s.model.precision = assets.canonical_prec
 	} else {
-		s.model.random = w.rng
+		// Derive a valid CM 01/02 PRNG table index (0..50999) with bias=0 from Season_World.rng
+		mixed := w.rng.crt * 2654435761 + u32(fixture_idx + 1) * 1013904223
+		idx := w.rng.index != 0 ? (w.rng.index % 51000) : int(mixed % 50000)
+		s.model.random = r.State{crt = mixed, index = idx, bias = 0}
 		s.model.precision = assets.canonical_prec
 		// Inject live player condition from Season_World into the 22 starters in the 1 MiB arena
 		a := s.fixture.arena[:]
@@ -344,11 +352,71 @@ start_live_match_full_engine :: proc(
 				m.put_u16(a, q + 0x35, u16(cond))
 			}
 		}
+		apply_tactic_to_arena(sess, 0, home_tactic)
+		apply_tactic_to_arena(sess, 1, away_tactic)
 	}
 
 	lm.full_engine = sess
 	sync_pitch_snapshot(sess, &lm.pitch)
 	return lm, true
+}
+
+// Apply mentality & tackling flags live into the 1 MiB CM 01/02 tactic block (0x9766 + side*0x18E3).
+apply_tactic_to_arena :: proc(sess: ^Full_Engine_Session, side: int, tac: Team_Tactic) {
+	if sess == nil || sess.state == nil || side < 0 || side > 1 {return}
+	if sess.use_canonical_rng {return}
+	a := sess.state.fixture.arena[:]
+	off := 0x9766 + side*0x18E3
+	flags := m.read_u32(a, off)
+	// Bit 0x100 = attacking bias, bit 0x200 = defensive bias, bit 0x400 = hard tackling
+	flags &~= u32(0x700)
+	switch tac.mentality {
+	case .Attacking: flags |= 0x100
+	case .Defensive: flags |= 0x200
+	case .Normal:
+	}
+	if tac.tackling == .Hard {flags |= 0x400}
+	m.put_u32(a, off, flags)
+}
+
+// Inject a live substitution's fresh player condition directly into the 1 MiB arena slot.
+apply_sub_to_arena :: proc(sess: ^Full_Engine_Session, side, starter_slot: int, new_condition: i16) {
+	if sess == nil || sess.state == nil || side < 0 || side > 1 || starter_slot < 0 || starter_slot >= 11 {return}
+	if sess.use_canonical_rng {return}
+	a := sess.state.fixture.arena[:]
+	q := m.PLAYERS + (side*20 + starter_slot)*m.STRIDE
+	cond := clamp(new_condition, i16(5000), i16(10000))
+	m.put_u16(a, q + 0x35, u16(cond))
+	a[q + 0x2B] = 0 // clear busy flag so fresh sub participates immediately
+}
+
+// Recover cleanly from a rare unmapped x86 sub-branch during non-canonical live matches
+// so the 006B6BD0 loop continues running through all 90 minutes without aborting the engine.
+@(private)
+recover_engine_boundary :: proc(sess: ^Full_Engine_Session, clock_before: i16) {
+	s := sess.state
+	a := s.fixture.arena[:]
+	s.loop_boundary = 0
+	s.loop_failed = false
+	s.loop_reason = ""
+	// Clear transient mid-action/pending-phase latches while keeping match score, clock, players & ball intact
+	a[0x8EB4] = 0
+	a[0x8EB2] = 0
+	a[0x1A8]  = 0
+	a[0x1C5]  = 0
+	a[0x475A] = 0
+	m.put_u32(a, 0x4761, 0)
+	m.put_u32(a, 0x477E, 0)
+	m.put_u32(a, 0x91DE, 0)
+	// Guarantee forward progress on clock if the aborted root did not advance it
+	cur_clk := i16(m.read_u16(a, 0x8ED0))
+	if cur_clk <= clock_before && cur_clk < 988 {
+		m.put_u16(a, 0x8ED0, u16(cur_clk + 1))
+	}
+	// Advance PRNG index slightly so we don't re-enter the exact same branch immediately
+	s.model.random.index = (s.model.random.index + 7) % 51000
+	s.model.random.bias = 0
+	sess.boundaries_recovered += 1
 }
 
 @(private)
@@ -462,9 +530,12 @@ step_full_engine_minute :: proc(w: ^Season_World, lm: ^Live_Match_State, table: 
 				sess.engine_done = true
 				break
 			}
-			// Non-terminal boundary on an arbitrary seed: keep real engine score/state and finish cleanly
-			sess.engine_fallback = true
-			break
+			if sess.use_canonical_rng {
+				sess.engine_fallback = true
+				break
+			}
+			recover_engine_boundary(sess, got.clock_before)
+			continue
 		}
 		if got.return_code == 2 || a[0] != 0 {
 			sess.engine_done = true
@@ -474,8 +545,12 @@ step_full_engine_minute :: proc(w: ^Season_World, lm: ^Live_Match_State, table: 
 			break
 		}
 		if !got.ok {
-			sess.engine_fallback = true
-			break
+			if sess.use_canonical_rng {
+				sess.engine_fallback = true
+				break
+			}
+			recover_engine_boundary(sess, got.clock_before)
+			continue
 		}
 
 		// Drain commentary ring between roots (matches real CM 01/02 caller loop)

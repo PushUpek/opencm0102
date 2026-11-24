@@ -684,6 +684,7 @@ main :: proc() {
 			for mn, midx in ([3]season.Mentality_Kind{.Defensive, .Normal, .Attacking}) {
 				if draw_button({f32(718 + midx*108), 194, 100, 32}, season.mentality_name(mn), lm.squads[user_side].tactic.mentality == mn) {
 					lm.squads[user_side].tactic.mentality = mn
+					season.apply_tactic_to_arena(lm.full_engine, user_side, lm.squads[user_side].tactic)
 				}
 			}
 
