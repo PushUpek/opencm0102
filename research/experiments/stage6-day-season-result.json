@@ -1,0 +1,74 @@
+{
+  "status": "accepted_stage6_day_and_single_league_season",
+  "stage": "Stage 6",
+  "date": "2026-11-24T20:02:03.271635+00:00",
+  "target_sha256": "0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86",
+  "headless_sim_no_gui_verified": true,
+  "odin_packages_checked": 12,
+  "daily_update_entry_va": "0x005CCCD0",
+  "daily_recovery_entry_va": "0x0062B7B0",
+  "checks": [
+    {
+      "id": "stage6_date_calendar",
+      "tool": "tools/check_date_calendar",
+      "repeat_identical": true,
+      "summary_line": "cases=2557 date_calendar=true mismatches=0",
+      "tool_sha256": "a2d548ad9aecf2f623b153c675dee7d6ed73277e22eb3d9970fe0099e74a09a1"
+    },
+    {
+      "id": "stage6_db_load",
+      "tool": "tools/check_db_load",
+      "repeat_identical": true,
+      "summary_line": "db_load=true tables=22 clubs=13214 staff=169342 epl_clubs=20 mu_players=48 mu_non_players=21 mismatches=0",
+      "tool_sha256": "0ee1ea006e245ae32561fc740c237e9db19a5e07bc537564b03f760ee2033c84"
+    },
+    {
+      "id": "stage6_day_recovery",
+      "tool": "tools/check_day_recovery",
+      "repeat_identical": true,
+      "summary_line": "day_recovery=true days=14 players=40 weekend_skips=4 weekday_trials=100 expired_day=5 mismatches=0",
+      "tool_sha256": "5b92615e3d168af9a673688d40a232ab3f9c74da9429890c34af123d67e98550"
+    },
+    {
+      "id": "stage6_league_table",
+      "tool": "tools/check_league_table",
+      "repeat_identical": true,
+      "summary_line": "league_table=true teams=20 rounds=38 fixtures=380 invariants=true mismatches=0",
+      "tool_sha256": "8be9964d6d8e333635e77179cd18f70228a4ee4b463f0704793a52551296629b"
+    },
+    {
+      "id": "stage6_premier_division_season",
+      "tool": "tools/run_season_sim",
+      "repeat_identical": true,
+      "summary_line": "stage6_season=true teams=20 days=242 matches=380 goals=919 avg_goals=2.42 home_wins=178 draws=111 away_wins=91 match_injuries=63 training_injuries=1 yellows=966 repeat_identical=true mismatches=0",
+      "tool_sha256": "5fc059e9c476450cc9a1acb8a6238b77d4ac3423522a0da1bd462f6dae41849c"
+    }
+  ],
+  "validation_classification": {
+    "exact_and_oracle_verified": [
+      "CM 01/02 calendar arithmetic (0054A3F0 day_of_week, 0054C5B0 add_days, 0054C8E0 sub_days, 0054CDB0 difference) across 2,557 continuous days + real match dates.",
+      "Binary database loader (00528540 index.dat): all 22 tables, 13,214 clubs, 169,342 staff, 139,769 players, 20 English Premier Division clubs verified against game/Data.",
+      "Daily injury countdown and recovery partition (0062B7B0 -> 0062C83A..0062C8B5 recovery_active_partition, weekday-only training trial gate, condition bounds [100, 10000]).",
+      "Double round-robin Berger schedule (38 rounds, 380 unique home/away fixtures), Premier Division table tie-breaking, and full table invariants.",
+      "Bit-exact repeatability across repeated runs with identical CM 01/02 PRNG seed."
+    ],
+    "statistical_validation": [
+      "Full 380-match English Premier Division (2001/02) season simulation using real game/Data rosters and AI Starting XI selection (242 days, 919 goals = 2.42 goals/match, 178 home wins / 111 draws / 91 away wins, 63 match injuries, 1 training injury, 966 yellow cards). Per PLAN.md \u00a76, multi-match season outcomes without full live 005CCCD0 memory capture are explicitly classified as statistical validation."
+    ]
+  },
+  "uncovered_stage6_subsystems": [
+    "Full live 1-day memory/PRNG capture of 0x005CCCD0 in CrossOver (finances, transfers, contracts, news generation, AI club bids).",
+    "Player attribute development/training progression, aging, retirements, and newgen/regen creation across multiple seasons.",
+    "Cup competitions, European qualification/fixtures, and multi-league promotion/relegation.",
+    "Bridging every league fixture in a 380-match season through the full tick-by-tick Stage 5 match arena initializer (current season runner uses a fast PRNG match resolver while the Stage 5 tick-by-tick engine remains independently verified on full captures)."
+  ],
+  "source_sha256": {
+    "src/legacy/date/calendar.odin": "73aeda976d300fa84a3163b27a556fae4f584c9d089630ac8985ae15e3728bb2",
+    "src/legacy/date/difference.odin": "2e787709bbe8599f3b4063586f61de426795ec8006e6c65d4d323c178d695b87",
+    "src/legacy/db/loader.odin": "6ca5578c6153d6aa6dc4a72a342fd2b83cd6508dd677a52633640c6093f4545a",
+    "src/sim/day/recovery.odin": "ff768d9e123b3bc1bce7d2204538192139bb50a7160ff7182ec8c1dd502d2c22",
+    "src/sim/season/league_table.odin": "44a5dbbd79b546bc3b4a6952c853ef5ce04ece4d417d477d298c1532a485ad98",
+    "src/sim/season/world.odin": "67017072a10914b577227c2dba81c9a7f092e0bf4c7084367e47a45a8971696a"
+  },
+  "script_sha256": "232e77dd6429dfbed64322cf5ac6c424d51b700630b18a3875c41cfef8dce7d8"
+}

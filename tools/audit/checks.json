@@ -10494,6 +10494,56 @@
       "report": "research/experiments/g4-league-20261124b-coach157-full-match-result.json",
       "profile": "core",
       "validation": "G4 full Premier Division league match (Leeds United 1-0 Manchester United, 26 Aug 2001, Elland Road), capability 157: 783/783 roots from Kick Off through HT root 387 (status 4, clock 495, period 990) to FT root 782 (status 2, clock 1011, period 0); 612,113 ordered engine RNG, 110 caller display RNG, 828 action events (143 command 11s), 1,566 full player records (40x446B), 1,566 queue/physical samples, complete event registry, and full 1 MiB terminal arena with 0 differences. Identical repeat and 4 detected mutations."
+    },
+    {
+      "id": "stage6_date_calendar",
+      "checker": "tools/check_date_calendar",
+      "args": [],
+      "expect": "cases=2557 date_calendar=true mismatches=0",
+      "report": "research/experiments/stage6-day-season-result.json",
+      "profile": "core",
+      "validation": "Stage 6 calendar arithmetic (0054A3F0 day_of_week, 0054C5B0 add_days, 0054C8E0 sub_days, 0054CDB0 difference) verified across 2,557 continuous days (1999-2005) and real CM 01/02 match dates."
+    },
+    {
+      "id": "stage6_db_load",
+      "checker": "tools/check_db_load",
+      "args": [
+        "game/Data"
+      ],
+      "expect": "db_load=true tables=22 clubs=13214 staff=169342 epl_clubs=20.*mismatches=0",
+      "report": "research/experiments/stage6-day-season-result.json",
+      "profile": "core",
+      "validation": "Stage 6 binary database loader (00528540 index.dat) verified on real game/Data: 22 tables, 13,214 clubs, 169,342 staff, 20 English Premier Division clubs, Manchester United & Leeds United rosters."
+    },
+    {
+      "id": "stage6_day_recovery",
+      "checker": "tools/check_day_recovery",
+      "args": [],
+      "expect": "day_recovery=true days=14 players=40 weekend_skips=4 weekday_trials=100 expired_day=5 mismatches=0",
+      "report": "research/experiments/stage6-day-season-result.json",
+      "profile": "core",
+      "validation": "Stage 6 daily injury & condition recovery loop (0062B7B0 -> recovery_active_partition) verified across 14 days with weekend training skip, injury expiry, and [100, 10000] condition bounds."
+    },
+    {
+      "id": "stage6_league_table",
+      "checker": "tools/check_league_table",
+      "args": [],
+      "expect": "league_table=true teams=20 rounds=38 fixtures=380 invariants=true mismatches=0",
+      "report": "research/experiments/stage6-day-season-result.json",
+      "profile": "core",
+      "validation": "Stage 6 double round-robin Berger schedule (38 rounds, 380 fixtures), Premier Division tie-breaking sort, and full league table invariants."
+    },
+    {
+      "id": "stage6_premier_division_season",
+      "checker": "tools/run_season_sim",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "stage6_season=true teams=20 days=242 matches=380.*repeat_identical=true mismatches=0",
+      "report": "research/experiments/stage6-day-season-result.json",
+      "profile": "core",
+      "validation": "Stage 6 headless full 380-match English Premier Division (2001/02) season simulation on real game/Data rosters with bit-exact repeat determinism. Multi-match season outcomes are explicitly marked as statistical validation per PLAN.md §6."
     }
   ]
 }

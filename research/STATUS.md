@@ -1,5 +1,28 @@
 # STATUS — 2026-11-24
 
+## Etap 6 domknięty: aktualizacja dnia i pełny sezon Premier Division (2026-11-24)
+
+**Etap 6 (kompletna doba + pełny sezon jednej ligi, bez GUI) zamknięty w
+zdefiniowanym zakresie wg [PLAN.md](PLAN.md) §6.**
+Zmapowano główną pętlę dnia `0x005CCCD0` i dzienną regenerację `0x0062B7B0`,
+dodano 3 nowe pakiety Odin (`src/legacy/db`, `src/sim/day`, `src/sim/season`,
+łącznie **12/12 pakietów Odin PASS**, `0` zależności GUI/raylib) oraz 5 nowych
+checkerów w profilu `core`:
+
+- `stage6_date_calendar`: `0054A3F0`/`0054C5B0`/`0054C8E0`/`0054CDB0` (`2 557` dni, `0` różnic),
+- `stage6_db_load`: pełny loader `index.dat` (`22` tabele, `13 214` klubów, `169 342` staff, `20` klubów Premier Division z `game/Data/`),
+- `stage6_day_recovery`: dzienna pętla `0062B7B0` → `recovery_active_partition` (`14` dni, pomijanie weekendów, wygasanie kontuzji, `0` różnic),
+- `stage6_league_table`: terminarz Bergera (`38` kolejek / `380` meczów), sortowanie i niezmienniki tabeli,
+- `stage6_premier_division_season`: pełny 380-meczowy sezon English Premier
+  Division 2001/02 na realnych kadrach `game/Data/` i PRNG CM 01/02 (`242` dni,
+  `919` goli = `2.42`/mecz, `178`H/`111`D/`91`A, `63` kontuzje meczowe, `1`
+  treningowa, `966` żółtych kartek, `repeat_identical=true`, `0` błędów;
+  rozkład sezonu jawnie oznaczony jako walidacja statystyczna wg `PLAN.md` §6).
+
+[Raport Etapu 6](experiments/stage6-day-season-result.json),
+[przegląd i granice zakresu](G6-STAGE6-DAY-SEASON-2026-11-24.md),
+[mapa 005CCCD0](STAGE-6-PLAN.md).
+
 ## G5 / M10 domknięta — zamknięcie Etapu 5 (2026-11-24)
 
 **Etap 5 (G0–G5 / M1–M10) zamknięty w zdefiniowanym zakresie.**
