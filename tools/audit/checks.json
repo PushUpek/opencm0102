@@ -10604,6 +10604,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ multi-league world (English Premier Division 20 clubs + English First Division 24 clubs) across 3 full seasons (2,796 league matches) with 3-down/3-up promotion & relegation roster swaps, European Champions Cup (top 4 Premier + 12 top European clubs from Spain/Italy/Germany/France), bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_full_match_engine",
+      "checker": "tools/check_full_match_engine",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "full_match_engine=true canonical_score=1-0 canonical_roots=783.*repeat_identical=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ live match adapter wired directly to the bit-exact 1:1 CM 01/02 match engine (src/sim/match, 006B6BD0 loop, 1 MiB arena, 9x12 pitch grid): canonical G4 run reproduces 783 roots and 1-0 score through Season_World, season-seeded run injects live conditions & PRNG with bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }

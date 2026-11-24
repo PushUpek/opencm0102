@@ -89,6 +89,8 @@ Live_Match_State :: struct {
 	match_injuries:   int,
 	committed:        bool,
 	events:           [dynamic]Match_Event,
+	full_engine:      ^Full_Engine_Session,
+	pitch:            Pitch_Snapshot,
 }
 
 formation_name :: proc "contextless" (f: Formation_Kind) -> string {
@@ -203,6 +205,7 @@ start_live_match :: proc(
 }
 
 destroy_live_match :: proc(lm: ^Live_Match_State) {
+	destroy_full_engine_session(lm.full_engine)
 	delete(lm.events)
 	lm^ = {}
 }
@@ -280,6 +283,9 @@ compute_side_ratings :: proc(w: ^Season_World, sq: ^Live_Squad, is_home: bool) -
 
 // Advance live match by 1 minute (or start kickoff / resume second half).
 step_live_match_minute :: proc(w: ^Season_World, lm: ^Live_Match_State, table: []i32) -> bool {
+	if lm.full_engine != nil {
+		return step_full_engine_minute(w, lm, table)
+	}
 	if lm.phase == .Full_Time {return true}
 
 	if lm.phase == .Pre_Match {
@@ -484,6 +490,10 @@ commit_live_match :: proc(w: ^Season_World, lm: ^Live_Match_State) -> bool {
 				p.morale = max(i8(1), p.morale - 1)
 			}
 		}
+	}
+	// Commit PRNG continuity when backed by the 1:1 full match engine
+	if lm.full_engine != nil && lm.full_engine.state != nil {
+		w.rng = lm.full_engine.state.model.random
 	}
 	return verify_table_invariants(w.table[:], w.matches_played)
 }

@@ -27,6 +27,7 @@ View_Mode :: enum {
 App_State :: struct {
 	database:          db.Database,
 	random_table:      []i32,
+	engine_assets:     season.Full_Engine_Assets,
 	mw:                season.Multi_League_World,
 	div_loaded:        [2]bool,
 	view:              View_Mode,
@@ -127,7 +128,7 @@ enter_live_match_if_today :: proc(app: ^App_State) -> bool {
 	ai_tac := season.Team_Tactic{formation = .F_442, mentality = .Normal, tackling = .Normal}
 	h_tac := f.home_idx == app.mw.managed_team ? app.user_tactic : ai_tac
 	a_tac := f.away_idx == app.mw.managed_team ? app.user_tactic : ai_tac
-	lm, ok := season.start_live_match(w, f_idx, h_tac, a_tac)
+	lm, ok := season.start_live_match_full_engine(w, &app.engine_assets, f_idx, h_tac, a_tac)
 	if !ok {return false}
 	app.live_match = lm
 	app.live_match_div = app.mw.managed_div
@@ -201,6 +202,9 @@ main :: proc() {
 		os.exit(1)
 	}
 	defer delete(app.random_table)
+
+	app.engine_assets, _ = season.load_full_engine_assets()
+	defer season.destroy_full_engine_assets(&app.engine_assets)
 
 	start, _ := date.from_ymd(2001, 8, 18)
 	app.mw, ok = season.init_multi_league_world(&app.database, start, 20010818, 7023)
@@ -683,14 +687,61 @@ main :: proc() {
 				}
 			}
 
-			rl.DrawText("Live Commentary", 24, 240, 18, rl.Color{160, 185, 210, 255})
-			rl.DrawRectangle(20, 264, 650, 490, rl.Color{22, 30, 42, 255})
-			rl.DrawRectangleLinesEx({20, 264, 650, 490}, 1, rl.Color{65, 85, 110, 255})
-			max_lines := 18
-			ev_start := max(0, len(lm.events) - max_lines)
-			for i in ev_start..<len(lm.events) {
-				line, col := format_event_line(&app, lm.events[i])
-				rl.DrawText(cstr(line), 32, i32(274 + (i - ev_start)*26), 16, col)
+			// Left panel: Live 2D Pitch (driven by 1:1 CM 01/02 1 MiB arena) + Commentary feed
+			if lm.pitch.active {
+				eng_tag := lm.pitch.engine_fallback ? "CM 01/02 1:1 Engine (hybrid finish)" : "CM 01/02 1:1 Engine (006B6BD0)"
+				rl.DrawText(cstr(fmt.tprintf("%s | Roots: %d | Ball: (%d,%d)",
+					eng_tag, lm.pitch.roots_executed, lm.pitch.ball_x, lm.pitch.ball_y)),
+					24, 236, 16, rl.Color{140, 225, 175, 255})
+				px, py, pw, ph := i32(20), i32(258), i32(650), i32(226)
+				rl.DrawRectangle(px, py, pw, ph, rl.Color{28, 92, 46, 255})
+				rl.DrawRectangleLinesEx({f32(px), f32(py), f32(pw), f32(ph)}, 2, rl.Color{210, 235, 215, 255})
+				// Halfway line & center circle
+				rl.DrawLine(px + pw/2, py, px + pw/2, py + ph, rl.Color{180, 220, 190, 200})
+				rl.DrawCircleLines(px + pw/2, py + ph/2, 28, rl.Color{180, 220, 190, 200})
+				// Penalty boxes
+				rl.DrawRectangleLinesEx({f32(px), f32(py + 52), 78, f32(ph - 104)}, 1, rl.Color{180, 220, 190, 200})
+				rl.DrawRectangleLinesEx({f32(px + pw - 78), f32(py + 52), 78, f32(ph - 104)}, 1, rl.Color{180, 220, 190, 200})
+				// 22 players from real 9x12 arena coordinates (y: 0..11 left->right, x: 0..8 top->bottom)
+				for side in 0..<2 {
+					pcol := side == 0 ? rl.Color{65, 160, 255, 255} : rl.Color{235, 75, 75, 255}
+					for slot in 0..<11 {
+						pp := lm.pitch.players[side][slot]
+						if !pp.active {continue}
+						sx := px + 26 + i32(clamp(int(pp.y), 0, 11)) * (pw - 52) / 11
+						sy := py + 18 + i32(clamp(int(pp.x), 0, 8)) * (ph - 36) / 8
+						if pp.has_ball {
+							rl.DrawCircle(sx, sy, 10, rl.Color{255, 225, 70, 255})
+						}
+						rl.DrawCircle(sx, sy, 7, pcol)
+						rl.DrawCircleLines(sx, sy, 7, rl.RAYWHITE)
+					}
+				}
+				// Ball position from arena[0x8EA7/0x8EA8]
+				bx := px + 26 + i32(clamp(int(lm.pitch.ball_y), 0, 11)) * (pw - 52) / 11
+				by := py + 18 + i32(clamp(int(lm.pitch.ball_x), 0, 8)) * (ph - 36) / 8
+				rl.DrawCircle(bx, by, 5, rl.RAYWHITE)
+				rl.DrawCircleLines(bx, by, 5, rl.BLACK)
+
+				rl.DrawText("Live Commentary", 24, 492, 17, rl.Color{160, 185, 210, 255})
+				rl.DrawRectangle(20, 514, 650, 240, rl.Color{22, 30, 42, 255})
+				rl.DrawRectangleLinesEx({20, 514, 650, 240}, 1, rl.Color{65, 85, 110, 255})
+				max_lines := 9
+				ev_start := max(0, len(lm.events) - max_lines)
+				for i in ev_start..<len(lm.events) {
+					line, col := format_event_line(&app, lm.events[i])
+					rl.DrawText(cstr(line), 32, i32(522 + (i - ev_start)*25), 15, col)
+				}
+			} else {
+				rl.DrawText("Live Commentary", 24, 240, 18, rl.Color{160, 185, 210, 255})
+				rl.DrawRectangle(20, 264, 650, 490, rl.Color{22, 30, 42, 255})
+				rl.DrawRectangleLinesEx({20, 264, 650, 490}, 1, rl.Color{65, 85, 110, 255})
+				max_lines := 18
+				ev_start := max(0, len(lm.events) - max_lines)
+				for i in ev_start..<len(lm.events) {
+					line, col := format_event_line(&app, lm.events[i])
+					rl.DrawText(cstr(line), 32, i32(274 + (i - ev_start)*26), 16, col)
+				}
 			}
 
 			sq := &lm.squads[user_side]
