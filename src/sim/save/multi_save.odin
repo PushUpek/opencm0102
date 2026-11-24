@@ -1,0 +1,286 @@
+package sim_save
+
+import "core:os"
+import date "../../legacy/date"
+import season "../season"
+
+// CMSV v3: Full Multi_League_World binary save format (both divisions,
+// European Champions Cup, foreign club pool, multi-season honours & promo/releg
+// history, and managed club tracking) protected by FNV-1a 64-bit checksum.
+
+MULTI_SAVE_VERSION :: u32(3)
+
+@(private)
+w_euro_club :: proc(w: ^Writer, c: season.Euro_Club) {
+	w_i32(w, c.club_id)
+	w_str(w, c.name)
+	w_i16(w, c.reputation)
+	w_i32(w, c.attack)
+	w_i32(w, c.midfield)
+	w_i32(w, c.defense)
+	w_i32(w, c.keeper)
+	w_bool(w, c.is_english)
+	w_i32(w, i32(c.eng_team_idx))
+}
+
+@(private)
+r_str_owned :: proc(rd: ^Reader, owned: ^[dynamic]string, allocator := context.allocator) -> (string, bool) {
+	s, ok := r_str(rd, allocator)
+	if !ok {return "", false}
+	append(owned, s)
+	return s, true
+}
+
+@(private)
+r_euro_club :: proc(rd: ^Reader, owned: ^[dynamic]string, allocator := context.allocator) -> (c: season.Euro_Club, ok: bool) {
+	if c.club_id, ok = r_i32(rd); !ok {return {}, false}
+	if c.name, ok = r_str_owned(rd, owned, allocator); !ok {return {}, false}
+	if c.reputation, ok = r_i16(rd); !ok {return {}, false}
+	if c.attack, ok = r_i32(rd); !ok {return {}, false}
+	if c.midfield, ok = r_i32(rd); !ok {return {}, false}
+	if c.defense, ok = r_i32(rd); !ok {return {}, false}
+	if c.keeper, ok = r_i32(rd); !ok {return {}, false}
+	if c.is_english, ok = r_bool(rd); !ok {return {}, false}
+	idx: i32
+	if idx, ok = r_i32(rd); !ok {return {}, false}
+	c.eng_team_idx = int(idx)
+	return c, true
+}
+
+serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := context.allocator) -> []u8 {
+	body := Writer{buf = make([dynamic]u8, 0, 160_000, context.temp_allocator)}
+
+	w_i32(&body, i32(mw.season_num))
+	w_i32(&body, mw.managed_club_id)
+	w_i32(&body, i32(mw.managed_div))
+	w_i32(&body, i32(mw.managed_team))
+
+	// Embed both divisions using CMSV v2 serializer
+	for d in 0..<2 {
+		div_bytes := serialize(&mw.divisions[d], context.temp_allocator)
+		w_u32(&body, u32(len(div_bytes)))
+		append(&body.buf, ..div_bytes)
+	}
+
+	// European RNG
+	w_u32(&body, mw.euro_rng.crt)
+	w_i32(&body, i32(mw.euro_rng.index))
+	w_u32(&body, mw.euro_rng.bias)
+
+	// Foreign European club pool
+	w_u32(&body, u32(len(mw.foreign_pool)))
+	for fc in mw.foreign_pool {w_euro_club(&body, fc)}
+
+	// European Champions Cup state
+	ec := &mw.euro_cup
+	w_str(&body, ec.name)
+	w_i32(&body, i32(ec.current_round))
+	for d in ec.round_dates {w_date(&body, d)}
+	w_u32(&body, u32(len(ec.clubs)))
+	for c in ec.clubs {w_euro_club(&body, c)}
+	w_u32(&body, u32(len(ec.ties)))
+	for t in ec.ties {
+		w_i32(&body, i32(t.round))
+		w_date(&body, t.match_date)
+		w_i32(&body, i32(t.home_idx))
+		w_i32(&body, i32(t.away_idx))
+		w_i16(&body, t.home_goals)
+		w_i16(&body, t.away_goals)
+		w_bool(&body, t.extra_time)
+		w_bool(&body, t.penalties)
+		w_i16(&body, t.home_pen)
+		w_i16(&body, t.away_pen)
+		w_i32(&body, i32(t.winner_idx))
+		w_bool(&body, t.played)
+	}
+	w_i32(&body, ec.winner_club_id)
+	w_str(&body, ec.winner_name)
+
+	// Multi-season honours & promotion/relegation history
+	w_u32(&body, u32(len(mw.history)))
+	for h in mw.history {
+		w_i32(&body, i32(h.season_num))
+		w_i32(&body, h.premier_champion_id)
+		w_str(&body, h.premier_champion)
+		w_i32(&body, h.first_div_champion_id)
+		w_str(&body, h.first_div_champion)
+		w_str(&body, h.fa_cup_winner)
+		w_i32(&body, h.euro_cup_winner_id)
+		w_str(&body, h.euro_cup_winner)
+		for k in 0..<season.PROMO_RELEG_COUNT {
+			w_i32(&body, h.relegated_ids[k])
+			w_str(&body, h.relegated_names[k])
+		}
+		for k in 0..<season.PROMO_RELEG_COUNT {
+			w_i32(&body, h.promoted_ids[k])
+			w_str(&body, h.promoted_names[k])
+		}
+	}
+
+	checksum := fnv1a64(body.buf[:])
+	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
+	for b in SAVE_MAGIC {w_u8(&out, b)}
+	w_u32(&out, MULTI_SAVE_VERSION)
+	w_u32(&out, 0)
+	w_u32(&out, u32(len(body.buf)))
+	w_u64(&out, checksum)
+	append(&out.buf, ..body.buf[:])
+	return out.buf[:]
+}
+
+deserialize_multi_league :: proc(
+	data: []u8,
+	allocator := context.allocator,
+) -> (mw: season.Multi_League_World, err: Save_Error) {
+	if len(data) < HEADER_SIZE {return {}, .Invalid_Header}
+	if data[0] != SAVE_MAGIC[0] || data[1] != SAVE_MAGIC[1] || data[2] != SAVE_MAGIC[2] || data[3] != SAVE_MAGIC[3] {
+		return {}, .Invalid_Header
+	}
+	hdr := Reader{data = data[:HEADER_SIZE], pos = 4}
+	ver, _ := r_u32(&hdr)
+	if ver != MULTI_SAVE_VERSION {return {}, .Unsupported_Version}
+	_, _ = r_u32(&hdr) // flags
+	body_len, _ := r_u32(&hdr)
+	expected_sum, _ := r_u64(&hdr)
+	if HEADER_SIZE+int(body_len) != len(data) {return {}, .Truncated}
+	body := data[HEADER_SIZE:]
+	if fnv1a64(body) != expected_sum {return {}, .Checksum_Mismatch}
+
+	rd := Reader{data = body, pos = 0}
+	read_int := proc(rd: ^Reader) -> (int, bool) {
+		v, ok := r_i32(rd)
+		return int(v), ok
+	}
+
+	mw.owned_save_strings = make([dynamic]string, 0, 64, allocator)
+	ok: bool
+	if mw.season_num, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.managed_club_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.managed_div, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.managed_team, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+
+	for d in 0..<2 {
+		blob_len: u32
+		if blob_len, ok = r_u32(&rd); !ok || rd.pos+int(blob_len) > len(rd.data) {
+			destroy_loaded_multi_league_world(&mw, allocator)
+			return {}, .Truncated
+		}
+		div_w, div_err := deserialize(rd.data[rd.pos : rd.pos+int(blob_len)], allocator)
+		if div_err != .None {
+			destroy_loaded_multi_league_world(&mw, allocator)
+			return {}, div_err
+		}
+		mw.divisions[d] = div_w
+		rd.pos += int(blob_len)
+	}
+
+	if mw.euro_rng.crt, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.euro_rng.index, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.euro_rng.bias, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+
+	n_fp: u32
+	if n_fp, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	mw.foreign_pool = make([dynamic]season.Euro_Club, 0, int(n_fp), allocator)
+	for _ in 0..<int(n_fp) {
+		fc: season.Euro_Club
+		if fc, ok = r_euro_club(&rd, &mw.owned_save_strings, allocator); !ok {
+			destroy_loaded_multi_league_world(&mw, allocator)
+			return {}, .Truncated
+		}
+		append(&mw.foreign_pool, fc)
+	}
+
+	ec := &mw.euro_cup
+	if ec.name, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if ec.current_round, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	for i in 0..<4 {
+		if ec.round_dates[i], ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	}
+	n_ec: u32
+	if n_ec, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	ec.clubs = make([dynamic]season.Euro_Club, 0, int(n_ec), allocator)
+	for _ in 0..<int(n_ec) {
+		c: season.Euro_Club
+		if c, ok = r_euro_club(&rd, &mw.owned_save_strings, allocator); !ok {
+			destroy_loaded_multi_league_world(&mw, allocator)
+			return {}, .Truncated
+		}
+		append(&ec.clubs, c)
+	}
+	n_et: u32
+	if n_et, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	ec.ties = make([dynamic]season.Euro_Tie, 0, int(n_et), allocator)
+	for _ in 0..<int(n_et) {
+		t: season.Euro_Tie
+		if t.round, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.match_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.home_idx, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.away_idx, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.home_goals, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.away_goals, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.extra_time, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.penalties, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.home_pen, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.away_pen, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.winner_idx, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if t.played, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		append(&ec.ties, t)
+	}
+	if ec.winner_club_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if ec.winner_name, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+
+	n_hist: u32
+	if n_hist, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	mw.history = make([dynamic]season.Season_Honours, 0, int(n_hist), allocator)
+	for _ in 0..<int(n_hist) {
+		h: season.Season_Honours
+		if h.season_num, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.premier_champion_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.premier_champion, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.first_div_champion_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.first_div_champion, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.fa_cup_winner, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.euro_cup_winner_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if h.euro_cup_winner, ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		for k in 0..<season.PROMO_RELEG_COUNT {
+			if h.relegated_ids[k], ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if h.relegated_names[k], ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		}
+		for k in 0..<season.PROMO_RELEG_COUNT {
+			if h.promoted_ids[k], ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if h.promoted_names[k], ok = r_str_owned(&rd, &mw.owned_save_strings, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		}
+		append(&mw.history, h)
+	}
+
+	if rd.pos != len(rd.data) {
+		destroy_loaded_multi_league_world(&mw, allocator)
+		return {}, .Truncated
+	}
+	return mw, .None
+}
+
+// Safely free all strings and dynamic buffers owned by a CMSV v3 loaded Multi_League_World.
+destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, allocator := context.allocator) {
+	for s in mw.owned_save_strings {delete(s, allocator)}
+	delete(mw.owned_save_strings)
+	destroy_loaded_world(&mw.divisions[0], allocator)
+	destroy_loaded_world(&mw.divisions[1], allocator)
+	delete(mw.foreign_pool)
+	season.destroy_euro_cup(&mw.euro_cup)
+	delete(mw.history)
+	mw^ = {}
+}
+
+save_multi_league_to_file :: proc(path: string, mw: ^season.Multi_League_World) -> Save_Error {
+	bytes := serialize_multi_league(mw)
+	defer delete(bytes)
+	if os.write_entire_file(path, bytes) != nil {return .IO_Error}
+	return .None
+}
+
+load_multi_league_from_file :: proc(path: string, allocator := context.allocator) -> (season.Multi_League_World, Save_Error) {
+	data, err := os.read_entire_file(path, context.temp_allocator)
+	if err != nil {return {}, .IO_Error}
+	return deserialize_multi_league(data, allocator)
+}

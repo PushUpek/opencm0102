@@ -10616,6 +10616,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ live match adapter wired directly to the bit-exact 1:1 CM 01/02 match engine (src/sim/match, 006B6BD0 loop, 1 MiB arena, 9x12 pitch grid): canonical G4 run reproduces 783 roots and 1-0 score with 0 recoveries; 5 full 90-minute season-seeded matches with live HT tactical switch & substitution complete in 006B6BD0 with 0 fallbacks, bit-exact repeat determinism, and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_multi_save_v3",
+      "checker": "tools/check_multi_save",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "multi_save_v3=true format=CMSV_v3.*seasons=3 negative_controls=3 repeat_identical=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ CMSV v3 full Multi_League_World binary save/load (Premier Division + First Division + European Champions Cup + foreign pool + multi-season honours & promo/releg history + FNV-1a 64-bit checksum): mid-Season-2 save -> load -> finish S2 + promo/releg + S3 matches uninterrupted 3-season run bit-for-bit, 3 negative controls pass, and 0 memory leaks / 0 bad frees under Tracking_Allocator."
     }
   ]
 }

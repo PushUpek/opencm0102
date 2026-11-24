@@ -80,9 +80,10 @@ Multi_League_World :: struct {
 	euro_rng:        r.State,
 	history:         [dynamic]Season_Honours,
 	season_num:      int,
-	managed_club_id: i32,
-	managed_div:     int, // 0 or 1
-	managed_team:    int, // index within divisions[managed_div]
+	managed_club_id:    i32,
+	managed_div:        int, // 0 or 1
+	managed_team:       int, // index within divisions[managed_div]
+	owned_save_strings: [dynamic]string, // populated only by CMSV v3 loader for safe zero-leak free
 }
 
 euro_round_name :: proc "contextless" (round: int) -> string {

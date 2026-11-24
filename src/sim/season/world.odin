@@ -73,6 +73,7 @@ Season_World :: struct {
 	transfers:          [dynamic]Transfer_Record,
 	cup:                Cup_State,
 	cup_winners:        [dynamic]int,
+	owned_save_strings: [dynamic]string, // populated only by CMSV loader for safe zero-leak free
 }
 
 Day_Summary :: struct {

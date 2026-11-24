@@ -336,9 +336,10 @@ deserialize :: proc(
 	if fnv1a64(body) != expected_sum {return {}, .Checksum_Mismatch}
 
 	rd := Reader{data = body, pos = 0}
+	w.owned_save_strings = make([dynamic]string, 0, 48, allocator)
 	ok: bool
-	if w.competition_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
-	if w.competition_name, ok = r_str(&rd, allocator); !ok {return {}, .Truncated}
+	if w.competition_id, ok = r_i32(&rd); !ok {destroy_loaded_world(&w, allocator); return {}, .Truncated}
+	if w.competition_name, ok = r_str_owned(&rd, &w.owned_save_strings, allocator); !ok {destroy_loaded_world(&w, allocator); return {}, .Truncated}
 	if w.season_start, ok = r_date(&rd); !ok {return {}, .Truncated}
 	if w.today, ok = r_date(&rd); !ok {return {}, .Truncated}
 	if w.rng.crt, ok = r_u32(&rd); !ok {return {}, .Truncated}
@@ -372,7 +373,7 @@ deserialize :: proc(
 		t: season.Team_Info
 		if t.team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
 		if t.club_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
-		if t.name, ok = r_str(&rd, allocator); !ok {return {}, .Truncated}
+		if t.name, ok = r_str_owned(&rd, &w.owned_save_strings, allocator); !ok {return {}, .Truncated}
 		if t.reputation, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if t.player_start, ok = read_int(&rd); !ok {return {}, .Truncated}
 		if t.player_count, ok = read_int(&rd); !ok {return {}, .Truncated}
@@ -394,7 +395,7 @@ deserialize :: proc(
 		row: season.Table_Row
 		if row.team_idx, ok = read_int(&rd); !ok {return {}, .Truncated}
 		if row.club_id, ok = r_i32(&rd); !ok {return {}, .Truncated}
-		if row.name, ok = r_str(&rd, allocator); !ok {return {}, .Truncated}
+		if row.name, ok = r_str_owned(&rd, &w.owned_save_strings, allocator); !ok {return {}, .Truncated}
 		if row.played, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if row.won, ok = r_i16(&rd); !ok {return {}, .Truncated}
 		if row.drawn, ok = r_i16(&rd); !ok {return {}, .Truncated}
@@ -506,7 +507,7 @@ deserialize :: proc(
 		append(&w.transfers, tr)
 	}
 
-	if w.cup.name, ok = r_str(&rd, allocator); !ok {return {}, .Truncated}
+	if w.cup.name, ok = r_str_owned(&rd, &w.owned_save_strings, allocator); !ok {return {}, .Truncated}
 	if w.cup.current_round, ok = read_int(&rd); !ok {return {}, .Truncated}
 	for i in 0..<5 {
 		if w.cup.round_dates[i], ok = r_date(&rd); !ok {return {}, .Truncated}
@@ -555,10 +556,8 @@ deserialize :: proc(
 
 // Free strings owned by a deserialized Season_World plus the world arrays.
 destroy_loaded_world :: proc(w: ^season.Season_World, allocator := context.allocator) {
-	delete(w.competition_name, allocator)
-	delete(w.cup.name, allocator)
-	for t in w.teams {delete(t.name, allocator)}
-	for row in w.table {delete(row.name, allocator)}
+	for s in w.owned_save_strings {delete(s, allocator)}
+	delete(w.owned_save_strings)
 	season.destroy_world(w)
 }
 

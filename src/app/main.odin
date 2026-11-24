@@ -29,7 +29,7 @@ App_State :: struct {
 	random_table:      []i32,
 	engine_assets:     season.Full_Engine_Assets,
 	mw:                season.Multi_League_World,
-	div_loaded:        [2]bool,
+	mw_loaded:         bool,
 	view:              View_Mode,
 	view_div:          int, // 0=Premier Division, 1=First Division
 	selected_div:      int,
@@ -214,16 +214,11 @@ main :: proc() {
 	}
 	defer {
 		if app.has_live_match {season.destroy_live_match(&app.live_match)}
-		for d in 0..<2 {
-			if app.div_loaded[d] {
-				save.destroy_loaded_world(&app.mw.divisions[d])
-			} else {
-				season.destroy_world(&app.mw.divisions[d])
-			}
+		if app.mw_loaded {
+			save.destroy_loaded_multi_league_world(&app.mw)
+		} else {
+			season.destroy_multi_league_world(&app.mw)
 		}
-		delete(app.mw.foreign_pool)
-		season.destroy_euro_cup(&app.mw.euro_cup)
-		delete(app.mw.history)
 	}
 
 	app.view_div = app.mw.managed_div
@@ -334,17 +329,24 @@ main :: proc() {
 					app.mw.season_num, app.mw.euro_cup.winner_name, app.mw.season_num + 1)
 			}
 			if draw_button({970, 66, 92, 32}, "Save (S)") || do_save {
-				err := save.save_to_file(app.save_path, managed_world(&app))
-				app.status_msg = err == .None ? fmt.tprintf("Saved %s (CMSV v2)", app.save_path) : fmt.tprintf("Save error: %v", err)
+				err := save.save_multi_league_to_file(app.save_path, &app.mw)
+				app.status_msg = err == .None ? fmt.tprintf("Saved %s (CMSV v3 — Full World)", app.save_path) : fmt.tprintf("Save error: %v", err)
 			}
 			if draw_button({1068, 66, 92, 32}, "Load (L)") || do_load {
-				loaded, err := save.load_from_file(app.save_path)
+				loaded, err := save.load_multi_league_from_file(app.save_path)
 				if err == .None {
-					d := app.mw.managed_div
-					if app.div_loaded[d] {save.destroy_loaded_world(&app.mw.divisions[d])} else {season.destroy_world(&app.mw.divisions[d])}
-					app.mw.divisions[d] = loaded
-					app.div_loaded[d] = true
-					app.status_msg = fmt.tprintf("Loaded %s (%d matches)", app.save_path, loaded.matches_played)
+					if app.mw_loaded {
+						save.destroy_loaded_multi_league_world(&app.mw)
+					} else {
+						season.destroy_multi_league_world(&app.mw)
+					}
+					app.mw = loaded
+					app.mw_loaded = true
+					app.view_div = app.mw.managed_div
+					app.selected_div = app.mw.managed_div
+					app.selected_team = app.mw.managed_team
+					app.status_msg = fmt.tprintf("Loaded %s (CMSV v3 S%d: Prem %d/380, Div1 %d/552)",
+						app.save_path, app.mw.season_num, app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
 				} else {
 					app.status_msg = fmt.tprintf("Load error: %v", err)
 				}
