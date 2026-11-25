@@ -24,6 +24,45 @@ PROMO_RELEG_COUNT     :: 3
 // 16 = German First Division,  11 = French First Division
 EURO_FOREIGN_LEAGUES :: [4]i32{52, 24, 16, 11}
 
+Playable_League_Entry :: struct {
+	comp_id:    i32,
+	name:       string,
+	club_count: int,
+	reputation: i16,
+}
+
+// Discover all playable leagues in game/Data/ (even club count >= 8), sorted by reputation DESC.
+list_playable_leagues :: proc(database: ^db.Database, allocator := context.allocator) -> []Playable_League_Entry {
+	counts := make(map[i32]int, 512, context.temp_allocator)
+	for i in 0..<db.club_count(database) {
+		c, ok := db.club_at(database, i)
+		if !ok || c.division_id < 0 {continue}
+		counts[c.division_id] += 1
+	}
+	out := make([dynamic]Playable_League_Entry, 0, 200, context.temp_allocator)
+	for i in 0..<db.club_comp_count(database) {
+		cc, ok := db.club_comp_at(database, i)
+		if !ok {continue}
+		n := counts[cc.id]
+		if n >= 8 && n%2 == 0 {
+			append(&out, Playable_League_Entry{
+				comp_id    = cc.id,
+				name       = cc.name,
+				club_count = n,
+				reputation = cc.reputation,
+			})
+		}
+	}
+	slice.sort_by(out[:], proc(a, b: Playable_League_Entry) -> bool {
+		if a.reputation != b.reputation {return a.reputation > b.reputation}
+		if a.club_count != b.club_count {return a.club_count > b.club_count}
+		return a.comp_id < b.comp_id
+	})
+	res := make([]Playable_League_Entry, len(out), allocator)
+	copy(res, out[:])
+	return res
+}
+
 Euro_Club :: struct {
 	club_id:      i32,
 	name:         string,
@@ -199,9 +238,11 @@ init_euro_cup :: proc(
 	}
 
 	prem := &mw.divisions[0]
+	used_ids := make(map[i32]bool, 20, context.temp_allocator)
 	for tidx in english_team_indices {
 		if tidx < 0 || tidx >= len(prem.teams) {return false}
 		t := prem.teams[tidx]
+		used_ids[t.club_id] = true
 		append(&mw.euro_cup.clubs, Euro_Club{
 			club_id      = t.club_id,
 			name         = t.name,
@@ -211,7 +252,23 @@ init_euro_cup :: proc(
 		})
 	}
 	for fc in mw.foreign_pool {
+		if used_ids[fc.club_id] {continue}
+		if len(mw.euro_cup.clubs) >= 16 {break}
+		used_ids[fc.club_id] = true
 		append(&mw.euro_cup.clubs, fc)
+	}
+	// If managing in Spain/Italy/Germany/France overlapped with foreign_pool, top up with remaining domestic teams
+	for t, tidx in prem.teams {
+		if len(mw.euro_cup.clubs) >= 16 {break}
+		if used_ids[t.club_id] {continue}
+		used_ids[t.club_id] = true
+		append(&mw.euro_cup.clubs, Euro_Club{
+			club_id      = t.club_id,
+			name         = t.name,
+			reputation   = t.reputation,
+			is_english   = true,
+			eng_team_idx = tidx,
+		})
 	}
 	n := len(mw.euro_cup.clubs)
 	if n != 16 {return false}
@@ -440,6 +497,60 @@ init_multi_league_world :: proc(
 	return init_multi_league_world_tiers(database, season_start, seed, managed_club_id, 2)
 }
 
+// Initialize any 1..4 playable leagues from game/Data/ (e.g. Serie A+B, La Liga+Segunda,
+// Polish First Division, Scottish Premier, or any of the 176 playable CM 01/02 leagues).
+init_custom_leagues_world :: proc(
+	database: ^db.Database,
+	comp_ids: []i32,
+	season_start: date.CM_Date,
+	seed: u32,
+	managed_club_id: i32 = -1,
+) -> (mw: Multi_League_World, ok: bool) {
+	if len(comp_ids) < 1 || len(comp_ids) > MAX_DIVISIONS {return {}, false}
+	n_div := len(comp_ids)
+	mw.active_divisions = n_div
+
+	for d in 0..<n_div {
+		w, ok_d := init_league_world(database, comp_ids[d], season_start, seed + u32(d)*10007)
+		if !ok_d {
+			for k in 0..<d {destroy_world(&mw.divisions[k])}
+			return {}, false
+		}
+		mw.divisions[d] = w
+	}
+
+	mw.euro_rng = r.State{crt = seed + 20011, index = 0, bias = 0}
+	mw.season_num = 1
+	mw.managed_club_id = managed_club_id >= 0 ? managed_club_id : mw.divisions[0].teams[0].club_id
+
+	for d in 0..<n_div {
+		_ = enable_career_systems(&mw.divisions[d], -1)
+	}
+	locate_managed_club(&mw)
+	load_foreign_euro_clubs(database, &mw.foreign_pool)
+
+	prem_order := make([]int, len(mw.divisions[0].teams), context.temp_allocator)
+	for i in 0..<len(prem_order) {prem_order[i] = i}
+	for i in 0..<len(prem_order) {
+		best := i
+		for j := i + 1; j < len(prem_order); j += 1 {
+			ta := mw.divisions[0].teams[prem_order[j]]
+			tb := mw.divisions[0].teams[prem_order[best]]
+			if ta.reputation > tb.reputation || (ta.reputation == tb.reputation && ta.club_id < tb.club_id) {
+				best = j
+			}
+		}
+		prem_order[i], prem_order[best] = prem_order[best], prem_order[i]
+	}
+	qual := [4]int{prem_order[0], prem_order[1], prem_order[2], prem_order[3]}
+	if !init_euro_cup(&mw, season_start, qual) {
+		destroy_multi_league_world(&mw)
+		return {}, false
+	}
+	init_career_depth(&mw)
+	return mw, true
+}
+
 // Initialize the complete 92-club 4-tier English Football League pyramid
 // (Premier Division + First Division + Second Division + Third Division) + Champions Cup.
 init_english_pyramid_world :: proc(
@@ -582,20 +693,19 @@ advance_multi_league_season :: proc(
 	all_rows: [MAX_DIVISIONS][]Table_Row
 	for d in 0..<n_div {
 		all_rows[d] = standings(&mw.divisions[d], context.temp_allocator)
-		if len(all_rows[d]) < 16 {return false}
+		if len(all_rows[d]) < 8 {return false}
 	}
 
 	prem := &mw.divisions[0]
-	prem_rows  := all_rows[0]
-	first_rows := all_rows[1]
+	prem_rows := all_rows[0]
 
 	// 1. Record season honours
 	hon := Season_Honours{
 		season_num            = mw.season_num,
 		premier_champion_id   = prem_rows[0].club_id,
 		premier_champion      = prem_rows[0].name,
-		first_div_champion_id = first_rows[0].club_id,
-		first_div_champion    = first_rows[0].name,
+		first_div_champion_id = n_div > 1 ? all_rows[1][0].club_id : prem_rows[0].club_id,
+		first_div_champion    = n_div > 1 ? all_rows[1][0].name : "-",
 		fa_cup_winner         = prem.cup.winner_team_idx >= 0 ? prem.teams[prem.cup.winner_team_idx].name : "TBD",
 		euro_cup_winner_id    = mw.euro_cup.winner_club_id,
 		euro_cup_winner       = len(mw.euro_cup.winner_name) > 0 ? mw.euro_cup.winner_name : "TBD",

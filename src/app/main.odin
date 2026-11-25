@@ -28,24 +28,28 @@ View_Mode :: enum {
 }
 
 App_State :: struct {
-	database:          db.Database,
-	random_table:      []i32,
-	engine_assets:     season.Full_Engine_Assets,
-	mw:                season.Multi_League_World,
-	mw_loaded:         bool,
-	view:              View_Mode,
-	view_div:          int, // 0=Premier Division, 1=First Division
-	selected_div:      int,
-	selected_team:     int,
-	user_tactic:       season.Team_Tactic,
-	transfer_pos_filt: int, // 0=ALL, 1=GK, 2=DEF, 3=MID, 4=FWD
-	scout_wonderkids:  bool,
-	scout_bosman:      bool,
-	list_scroll:       int,
+	database:           db.Database,
+	random_table:       []i32,
+	engine_assets:      season.Full_Engine_Assets,
+	media:              Media_State,
+	playable_leagues:   []season.Playable_League_Entry,
+	new_game_world_tab: bool,
+	mw:                 season.Multi_League_World,
+	mw_loaded:          bool,
+	view:               View_Mode,
+	view_div:           int, // 0=Premier Division, 1=First Division
+	selected_div:       int,
+	selected_team:      int,
+	user_tactic:        season.Team_Tactic,
+	transfer_pos_filt:  int, // 0=ALL, 1=GK, 2=DEF, 3=MID, 4=FWD
+	scout_wonderkids:   bool,
+	scout_bosman:       bool,
+	list_scroll:        int,
 	// Live match UI state
-	has_live_match:    bool,
-	live_match_div:    int,
-	live_match:        season.Live_Match_State,
+	has_live_match:     bool,
+	live_match_div:     int,
+	live_match:         season.Live_Match_State,
+	last_sfx_ev_count:  int,
 	match_playing:     bool,
 	match_speed_idx:   int, // 0=Slow (0.35s/min), 1=Normal (0.14s/min), 2=Fast (0.04s/min)
 	match_accum:       f32,
@@ -129,6 +133,7 @@ enter_live_match_if_today :: proc(app: ^App_State) -> bool {
 	app.live_match = lm
 	app.live_match_div = app.mw.managed_div
 	app.has_live_match = true
+	app.last_sfx_ev_count = 0
 	app.match_playing = false
 	app.match_accum = 0
 	app.sub_out_slot = -1
@@ -202,6 +207,9 @@ main :: proc() {
 	app.engine_assets, _ = season.load_standalone_engine_assets()
 	defer season.destroy_full_engine_assets(&app.engine_assets)
 
+	app.playable_leagues = season.list_playable_leagues(&app.database)
+	defer delete(app.playable_leagues)
+
 	start, _ := date.from_ymd(2001, 8, 18)
 	app.mw, ok = season.init_english_pyramid_world(&app.database, start, 20010818, 7023)
 	if !ok {
@@ -228,9 +236,12 @@ main :: proc() {
 	}
 
 	rl.SetConfigFlags({.WINDOW_RESIZABLE})
-	rl.InitWindow(1260, 820, "OpenCM 01/02 — Multi-League & European Champions Cup")
+	rl.InitWindow(1260, 820, "OpenCM 01/02 — All 176 Leagues, 1:1 Engine, Sounds & Skins")
 	defer rl.CloseWindow()
 	rl.SetTargetFPS(60)
+
+	app.media = init_media()
+	defer destroy_media(&app.media)
 
 	for !rl.WindowShouldClose() {
 		free_all(context.temp_allocator)
@@ -256,6 +267,14 @@ main :: proc() {
 			}
 		}
 
+		// Trigger original CM 01/02 .wav sound effects when new live match events arrive
+		if app.has_live_match && len(app.live_match.events) > app.last_sfx_ev_count {
+			for ei in app.last_sfx_ev_count..<len(app.live_match.events) {
+				play_match_event_sfx(&app.media, app.live_match.events[ei].kind)
+			}
+			app.last_sfx_ev_count = len(app.live_match.events)
+		}
+
 		// Keyboard shortcuts
 		in_career := app.view != .New_Game && !app.has_live_match
 		advance_one := in_career && rl.IsKeyPressed(.SPACE)
@@ -263,22 +282,28 @@ main :: proc() {
 		sim_season := in_career && rl.IsKeyPressed(.F)
 		do_save := in_career && rl.IsKeyPressed(.S)
 		do_load := !app.has_live_match && rl.IsKeyPressed(.L)
+		if rl.IsKeyPressed(.K) {cycle_skin(&app.media)}
+		if rl.IsKeyPressed(.V) {app.media.sfx_enabled = !app.media.sfx_enabled}
 
 		rl.BeginDrawing()
-		rl.ClearBackground(rl.Color{18, 24, 34, 255})
+		draw_skin_background(&app.media)
 
 		// Top bar
-		rl.DrawRectangle(0, 0, rl.GetScreenWidth(), 56, rl.Color{26, 35, 49, 255})
+		th := current_theme(&app.media)
+		rl.DrawRectangle(0, 0, rl.GetScreenWidth(), 56, th.bar)
 		mw_div := managed_world(&app)
 		y, m, dom, _ := date.to_ymd(mw_div.today)
 		mt := mw_div.teams[app.mw.managed_team]
-		tier_tags := [4]string{"PREM", "DIV1", "DIV2", "DIV3"}
-		tier_tag := tier_tags[clamp(app.mw.managed_div, 0, 3)]
-		header := fmt.tprintf("OpenCM 01/02 | %s [%s] (Bal %s, Bud %s) | S%d | %04d-%02d-%02d | %d/%d",
-			mt.name, tier_tag, fmt_money(mt.balance), fmt_money(mt.transfer_budget),
+		header := fmt.tprintf("OpenCM 01/02 | %s (%s | Bal %s, Bud %s) | S%d | %04d-%02d-%02d | %d/%d",
+			mt.name, mw_div.competition_name, fmt_money(mt.balance), fmt_money(mt.transfer_budget),
 			app.mw.season_num, y, m, dom,
 			mw_div.matches_played, len(mw_div.fixtures))
-		rl.DrawText(cstr(header), 16, 18, 17, rl.Color{220, 232, 245, 255})
+		rl.DrawText(cstr(header), 16, 18, 16, rl.Color{220, 232, 245, 255})
+		if draw_button({f32(rl.GetScreenWidth()-196), 12, 92, 30}, "Skin (K)") {cycle_skin(&app.media)}
+		sfx_lbl := app.media.sfx_enabled ? "SFX: ON" : "SFX: OFF"
+		if draw_button({f32(rl.GetScreenWidth()-98), 12, 84, 30}, sfx_lbl, app.media.sfx_enabled) {
+			app.media.sfx_enabled = !app.media.sfx_enabled
+		}
 
 		// Mouse wheel scroll for long lists (Inbox, Squad, Transfers)
 		wheel := rl.GetMouseWheelMove()
@@ -365,17 +390,16 @@ main :: proc() {
 		// Main view
 		switch app.view {
 		case .New_Game:
-			rl.DrawText("OpenCM 01/02 — New Career (92 English Clubs | 4 Divisions | 1:1 Match Engine)", 24, 78, 22, rl.Color{140, 225, 175, 255})
-			rl.DrawText("Choose your starting division and club, or load an existing CMSV v3 save:", 24, 110, 16, rl.Color{175, 198, 220, 255})
-			div_labels := [4]string{"Premier Division (20)", "First Division (24)", "Second Division (24)", "Third Division (24)"}
-			for d in 0..<app.mw.active_divisions {
-				if draw_button({f32(24 + d*206), 140, 196, 32}, div_labels[d], app.view_div == d) {
-					app.view_div = d
-					app.selected_div = d
-					app.selected_team = 0
-				}
+			rl.DrawText("OpenCM 01/02 — New Career (All 176 CM 01/02 Leagues | 3,564 Clubs | 1:1 Match Engine)", 24, 72, 21, rl.Color{140, 225, 175, 255})
+			if draw_button({24, 104, 230, 30}, "Active Pyramid / Clubs", !app.new_game_world_tab) {
+				app.new_game_world_tab = false
+				app.list_scroll = 0
 			}
-			if draw_button({940, 140, 280, 32}, "Load Saved Career (L)") || do_load {
+			if draw_button({262, 104, 245, 30}, fmt.tprintf("All World Leagues (%d)", len(app.playable_leagues)), app.new_game_world_tab) {
+				app.new_game_world_tab = true
+				app.list_scroll = 0
+			}
+			if draw_button({940, 104, 280, 30}, "Load Saved Career (L)") || do_load {
 				loaded, err := save.load_multi_league_from_file(app.save_path)
 				if err == .None {
 					if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
@@ -392,28 +416,73 @@ main :: proc() {
 				}
 			}
 
-			dw := &app.mw.divisions[app.view_div]
-			for t, i in dw.teams {
-				col_idx := i / 12
-				row_idx := i % 12
-				bx := f32(24 + col_idx*600)
-				by := f32(188 + row_idx*42)
-				sel := app.selected_div == app.view_div && app.selected_team == i
-				lbl := fmt.tprintf("%-26s  Rep:%4d  Budget:%-7s  Squad:%2d", t.name, t.reputation, fmt_money(t.transfer_budget), t.player_count)
-				if draw_button({bx, by, 580, 36}, lbl, sel) {
-					app.selected_div = app.view_div
-					app.selected_team = i
+			if app.new_game_world_tab {
+				rl.DrawText("Click any of the 176 original CM 01/02 leagues below (scroll wheel to browse):", 24, 144, 16, rl.Color{175, 198, 220, 255})
+				max_l := max(0, len(app.playable_leagues) - 24)
+				l_off := clamp(app.list_scroll, 0, max_l)
+				for idx in 0..<min(24, len(app.playable_leagues) - l_off) {
+					lg := app.playable_leagues[l_off + idx]
+					col_i := idx / 12
+					row_i := idx % 12
+					bx := f32(24 + col_i*600)
+					by := f32(174 + row_i*44)
+					lbl := fmt.tprintf("%-38s (%2d clubs | Rep %2d)", lg.name, lg.club_count, lg.reputation)
+					if draw_button({bx, by, 580, 38}, lbl) {
+						cids := []i32{lg.comp_id}
+						if lg.comp_id == 7 {cids = []i32{7, 8, 9, 10}}
+						else if lg.comp_id == 24 {cids = []i32{24, 25}}
+						else if lg.comp_id == 52 {cids = []i32{52, 53}}
+						else if lg.comp_id == 16 {cids = []i32{16, 17}}
+						else if lg.comp_id == 11 {cids = []i32{11, 12}}
+						new_mw, ok_new := season.init_custom_leagues_world(&app.database, cids, start, 20010818)
+						if ok_new {
+							if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
+							app.mw = new_mw
+							app.mw_loaded = false
+							for _, v in app.name_map {delete(v)}
+							delete(app.name_map)
+							app.name_map = build_name_map(&app.database, &app.mw)
+							app.view_div = 0
+							app.selected_div = 0
+							app.selected_team = 0
+							app.new_game_world_tab = false
+							app.status_msg = fmt.tprintf("Loaded %s! Pick your club and click Start Career.", lg.name)
+						}
+					}
 				}
-			}
-			chosen := app.mw.divisions[app.selected_div].teams[app.selected_team]
-			if draw_button({24, 710, 420, 44}, fmt.tprintf("Start Career as %s", chosen.name), false, true) {
-				app.mw.managed_club_id = chosen.club_id
-				season.locate_managed_club(&app.mw)
-				season.destroy_career_depth(&app.mw)
-				season.init_career_depth(&app.mw)
-				app.view_div = app.mw.managed_div
-				app.view = .Table
-				app.status_msg = fmt.tprintf("Career started with %s! SPACE (Continue), M (Next Matchday), F (Sim Season)", chosen.name)
+			} else {
+				for d in 0..<app.mw.active_divisions {
+					lbl := fmt.tprintf("%s (%d)", app.mw.divisions[d].competition_name, len(app.mw.divisions[d].teams))
+					if draw_button({f32(24 + d*295), 144, 286, 30}, lbl, app.view_div == d) {
+						app.view_div = d
+						app.selected_div = d
+						app.selected_team = 0
+					}
+				}
+				dw := &app.mw.divisions[app.view_div]
+				for t, i in dw.teams {
+					if i >= 24 {break}
+					col_idx := i / 12
+					row_idx := i % 12
+					bx := f32(24 + col_idx*600)
+					by := f32(186 + row_idx*42)
+					sel := app.selected_div == app.view_div && app.selected_team == i
+					lbl := fmt.tprintf("%-26s  Rep:%4d  Budget:%-7s  Squad:%2d", t.name, t.reputation, fmt_money(t.transfer_budget), t.player_count)
+					if draw_button({bx, by, 580, 36}, lbl, sel) {
+						app.selected_div = app.view_div
+						app.selected_team = i
+					}
+				}
+				chosen := app.mw.divisions[app.selected_div].teams[app.selected_team]
+				if draw_button({24, 710, 440, 44}, fmt.tprintf("Start Career as %s", chosen.name), false, true) {
+					app.mw.managed_club_id = chosen.club_id
+					season.locate_managed_club(&app.mw)
+					season.destroy_career_depth(&app.mw)
+					season.init_career_depth(&app.mw)
+					app.view_div = app.mw.managed_div
+					app.view = .Table
+					app.status_msg = fmt.tprintf("Career started with %s! SPACE (Continue), K (Skin), V (SFX)", chosen.name)
+				}
 			}
 
 		case .Table:

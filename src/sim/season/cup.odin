@@ -58,7 +58,7 @@ init_fa_cup :: proc(w: ^Season_World, season_start: date.CM_Date) -> bool {
 	}
 
 	n := len(w.teams)
-	if n < 16 {return false}
+	if n < 8 {return false}
 	order := make([]int, n, context.temp_allocator)
 	for i in 0..<n {order[i] = i}
 
@@ -69,8 +69,23 @@ init_fa_cup :: proc(w: ^Season_World, season_start: date.CM_Date) -> bool {
 		order[i], order[j] = order[j], order[i]
 	}
 
+	if n < 16 {
+		// 8..15 teams: start directly at Quarter-Finals (round 3) with 8 teams
+		w.cup.current_round = 3
+		for i in 0..<4 {
+			append(&w.cup.ties, Cup_Tie{
+				round      = 3,
+				match_date = w.cup.round_dates[2],
+				home_idx   = order[i*2],
+				away_idx   = order[i*2+1],
+				winner_idx = -1,
+			})
+		}
+		return true
+	}
+
 	// Preliminary round: (n - 16) * 2 teams play -> (n - 16) winners + (32 - n) byes = 16 teams
-	prelim_ties := n - 16
+	prelim_ties := min(n - 16, n / 2)
 	prelim_teams := prelim_ties * 2
 	for i in 0..<prelim_ties {
 		append(&w.cup.ties, Cup_Tie{

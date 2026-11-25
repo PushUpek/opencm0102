@@ -9,10 +9,13 @@ Native, standalone **Championship Manager 01/02** reimplementation in **Odin** w
 - **1:1 Bit-Exact Match Engine (`src/sim/match`, `006B6BD0` loop)**:
   - Verified against two independent full live matches (1,522/1,522 roots, 1,187,722 + 190 ordered PRNG draws, 3,044 full `40×446 B` player samples, 2 × 1 MiB terminal arenas, **0 differences**).
   - Live **Match Day** with real-time **2D pitch view** (9×12 grid, 22 players, ball carrier, live commentary), in-match mentality & tackling switches, and up to 3 live substitutions injected directly into the 1 MiB arena.
-- **Full 92-Club 4-Tier English Football League Pyramid + European Champions Cup (`src/sim/season`)**:
-  - **English Premier Division** (20 clubs), **First Division** (24), **Second Division** (24), **Third Division** (24) loaded directly from real `game/Data/` (`index.dat`, `club.dat`, `staff.dat`, `club_comp.dat`).
-  - Automatic end-of-season **promotion & relegation (3 down / 3 up)** across all 3 tier boundaries with full squad movement.
-  - **FA Cup** (5 rounds, extra time & penalty shootouts) and **European Champions Cup** (top 4 English clubs + 12 top European clubs from Spain, Italy, Germany & France).
+- **All 176 Playable CM 01/02 Leagues (3,564 Clubs) + European Champions Cup (`src/sim/season`)**:
+  - Default **92-Club 4-Tier English Football League Pyramid** (Premier 20, First 24, Second 24, Third 24) plus one-click access in **New Game** to **all 176 playable leagues** from `game/Data/` (Italy Serie A+B, Spain 1st+2nd, Germany 1st+2nd, France 1st+2nd, Poland, Scotland, Netherlands, Portugal, Brazil, Argentina, MLS, J-League, etc.).
+  - Automatic end-of-season **promotion & relegation (3 down / 3 up)** across active tier boundaries with full squad movement.
+  - **Domestic Cup** (auto-scaled for 8–24+ club leagues, extra time & penalty shootouts) and **European Champions Cup** (top 4 domestic clubs + top European clubs).
+- **Original CM 01/02 Audio & Skins (`src/app/media.odin`)**:
+  - Native `.RGN` decoder (`800×600` RGB565 backgrounds from `game/Pictures/*.RGN`) with live skin switcher (`K` key) and 3 UI color themes.
+  - Native `.wav` match sound effects from `game/Sounds/` (Kickoff, Goal, Whistle, Card, Foul, Crowd chants) with live toggle (`V` key).
 - **Career Depth (`src/sim/season/career_depth.odin`, `economy.odin`, `development.odin`)**:
   - **New Game** club selector across all 92 English clubs.
   - **Manager Inbox & Board Confidence** (monthly reviews, expectations, trophies, job offers from rival clubs).

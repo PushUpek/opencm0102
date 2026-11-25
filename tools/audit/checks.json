@@ -10664,6 +10664,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ complete 92-club 4-tier English Football League pyramid (Premier Division 20 + First/Second/Third Division 24 each) across 2 full seasons (4,072 league matches, 3 promotion/relegation boundaries), CMSV v3 4-tier save/load roundtrip, and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_all_leagues",
+      "checker": "tools/check_all_leagues",
+      "args": [
+        "game/Data",
+        "game/cm0102.exe"
+      ],
+      "expect": "all_leagues=true playable_leagues=176 playable_clubs=3564 tested_nations=4.*leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ universal CM 01/02 league loader: discovers all 176 playable leagues (3,564 clubs) from game/Data/ and simulates full seasons across Italy (Serie A+B), Spain (1st+2nd), Poland (1st Div 16 clubs), and Scotland (Premier 12 clubs) with Champions Cup, table invariants, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }
