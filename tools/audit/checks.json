@@ -10640,6 +10640,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ career depth systems: manager Inbox/News, Board Confidence & expectations, contract renewals, cross-division scouting (Wonderkids <=21 & Bosman <=1y), £0 Bosman free transfers, cross-division transfers, CMSV v3 roundtrip preservation, and 0 memory leaks / 0 bad frees under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_standalone_engine",
+      "checker": "tools/check_standalone_engine",
+      "args": [
+        "game/Data",
+        "game/cm0102.exe"
+      ],
+      "expect": "standalone_engine=true build_deps=0 table_source=game/cm0102.exe canonical_score=1-0 canonical_roots=783 season_matches=3.*fallbacks=0 leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ zero-artifact standalone execution: loads the official 51,000-entry PRNG table directly from game/cm0102.exe (0x6A2454) and the 1:1 CM 01/02 match engine from the embedded compressed seed (engine_seed.cmes) with zero build/ artifact dependencies; verifies 783/783 canonical roots (1-0), 3 full 90-minute season matches with 0 fallbacks, builtin-lcg fallback, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }

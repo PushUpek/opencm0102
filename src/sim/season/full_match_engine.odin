@@ -1,5 +1,6 @@
 package sim_season
 
+import "core:compress/deflate"
 import "core:encoding/json"
 import "core:mem"
 import "core:os"
@@ -7,6 +8,11 @@ import g "../geometry"
 import m "../match"
 import r "../random"
 import rec "../records"
+
+// Embedded standalone CM 01/02 match engine seed (zlib-compressed 1 MiB base arena,
+// commentary dictionary, refresh context, event registry, and display templates).
+// Eliminates all runtime dependencies on build/ artifacts.
+EMBEDDED_ENGINE_SEED :: #load("engine_seed.cmes")
 
 // Bridge between Season_World (Stage 6/7+) and the bit-exact 1:1 CM 01/02 match
 // engine (src/sim/match, 006B6BD0 loop, 1 MiB arena, 40x446B player records,
@@ -96,23 +102,130 @@ fe_restore_registry :: proc(data: []u8, owner: ^^rec.Event_Registry) -> bool {
 	return true
 }
 
-// Load the 1 MiB CM 01/02 match engine template assets (G4 capability 157).
-load_full_engine_assets :: proc(
-	corpus_path:   string = "build/g4-league-20261124b.coach157.full.corpus.bin",
-	choice_path:   string = "build/g4-league-20261124b.series-choice.json",
-	refresh_path:  string = "build/g4-league-20261124b.loop-refresh-v157.json",
-	registry_path: string = "build/g4-league-20261124b.registry-full.bin",
-	display_path:  string = "build/g4-league-20261124b.display-input.bin",
-) -> (assets: Full_Engine_Assets, ok: bool) {
+@(private)
+parse_display_bytes :: proc(assets: ^Full_Engine_Assets, disp_data: []u8) -> bool {
+	if len(disp_data) < 8 {return false}
+	assets.display_data = make([]u8, len(disp_data))
+	copy(assets.display_data, disp_data)
+	d := assets.display_data
+	n_tmpl, n_glyph := int(fe_u32le(d)), int(fe_u32le(d[4:]))
+	pos := 8
+	if n_tmpl < 1 || n_tmpl > 4096 || n_glyph < 0 || n_glyph > (len(d)-pos)/16 {return false}
+	assets.display_glyphs = make(map[u16]g.Commentary_Glyph_Metrics, n_glyph)
+	for _ in 0..<n_glyph {
+		code := fe_u32le(d[pos:])
+		if code > 0xFFFF {return false}
+		assets.display_glyphs[u16(code)] = {
+			i32(fe_u32le(d[pos+4:])),
+			i32(fe_u32le(d[pos+8:])),
+			i32(fe_u32le(d[pos+12:])),
+		}
+		pos += 16
+	}
+	assets.display_templates = make([]g.Commentary_Display_Template, n_tmpl)
+	for &row_t in assets.display_templates {
+		if len(d)-pos < 8 {return false}
+		key, sz := fe_u32le(d[pos:]), int(fe_u32le(d[pos+4:]))
+		pos += 8
+		if sz > len(d)-pos {return false}
+		row_t = {u16(key), i16(key >> 16), d[pos : pos+sz]}
+		pos += sz
+	}
+	return true
+}
+
+// Load the 1:1 CM 01/02 match engine assets directly from the embedded compressed seed.
+// Requires ZERO files from build/ — works completely standalone.
+load_standalone_engine_assets :: proc() -> (assets: Full_Engine_Assets, ok: bool) {
+	seed := EMBEDDED_ENGINE_SEED
+	if len(seed) < 16 || seed[0] != 'C' || seed[1] != 'M' || seed[2] != 'E' || seed[3] != 'S' {
+		return {}, false
+	}
+	ver := fe_u32le(seed[4:])
+	raw_len := int(fe_u32le(seed[8:]))
+	z_len := int(fe_u32le(seed[12:]))
+	if ver != 1 || 16 + z_len != len(seed) || raw_len < 36 + 20 {return {}, false}
+
+	buf := make([dynamic]u8, 0, raw_len)
+	defer delete(buf)
+	if deflate.inflate_zlib(&buf, seed[16:], raw_len) != nil {
+		return {}, false
+	}
+	payload := buf[:]
+	if len(payload) != raw_len {return {}, false}
+
 	mem.dynamic_arena_init(&assets.arena_mem, context.allocator, context.allocator)
 	arena_alloc := mem.dynamic_arena_allocator(&assets.arena_mem)
 
-	// 1. Base 1 MiB arena from G4 corpus
-	corpus, err1 := os.read_entire_file(corpus_path, context.allocator)
-	if err1 != nil {
+	row := payload[:36]
+	assets.canonical_rng = r.State{
+		crt   = fe_u32le(row[8:]),
+		index = int(fe_u32le(row[12:])),
+		bias  = fe_u32le(row[16:]),
+	}
+	switch (fe_u32le(row[4:]) >> 8) & 3 {
+	case 0: assets.canonical_prec = .Bits_24
+	case 2: assets.canonical_prec = .Bits_53
+	case 3: assets.canonical_prec = .Bits_64
+	case: assets.canonical_prec = .Bits_53
+	}
+
+	pos := 36
+	read_blob :: proc(data: []u8, pos: ^int) -> ([]u8, bool) {
+		if pos^ + 4 > len(data) {return nil, false}
+		n := int(fe_u32le(data[pos^:]))
+		pos^ += 4
+		if n < 0 || pos^ + n > len(data) {return nil, false}
+		out := data[pos^ : pos^ + n]
+		pos^ += n
+		return out, true
+	}
+
+	arena_b, ok1 := read_blob(payload, &pos)
+	choice_b, ok2 := read_blob(payload, &pos)
+	refresh_b, ok3 := read_blob(payload, &pos)
+	reg_b, ok4 := read_blob(payload, &pos)
+	disp_b, ok5 := read_blob(payload, &pos)
+	if !ok1 || !ok2 || !ok3 || !ok4 || !ok5 || len(arena_b) != m.ARENA_LEN {
 		destroy_full_engine_assets(&assets)
 		return {}, false
 	}
+
+	assets.base_arena = make([]u8, m.ARENA_LEN)
+	copy(assets.base_arena, arena_b)
+	if json.unmarshal(choice_b, &assets.choice_ctx, allocator = arena_alloc) != nil {
+		destroy_full_engine_assets(&assets)
+		return {}, false
+	}
+	assets.refresh_json = make([]u8, len(refresh_b))
+	copy(assets.refresh_json, refresh_b)
+	assets.registry_start = make([]u8, len(reg_b))
+	copy(assets.registry_start, reg_b)
+	if !parse_display_bytes(&assets, disp_b) {
+		destroy_full_engine_assets(&assets)
+		return {}, false
+	}
+
+	assets.loaded = true
+	return assets, true
+}
+
+// Backwards-compatible loader: uses embedded standalone assets by default (zero build/ dependencies).
+load_full_engine_assets :: proc(
+	corpus_path:   string = "",
+	choice_path:   string = "",
+	refresh_path:  string = "",
+	registry_path: string = "",
+	display_path:  string = "",
+) -> (assets: Full_Engine_Assets, ok: bool) {
+	if len(corpus_path) == 0 {
+		return load_standalone_engine_assets()
+	}
+	mem.dynamic_arena_init(&assets.arena_mem, context.allocator, context.allocator)
+	arena_alloc := mem.dynamic_arena_allocator(&assets.arena_mem)
+
+	corpus, err1 := os.read_entire_file(corpus_path, context.allocator)
+	if err1 != nil {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(corpus)
 	if len(corpus) < 12 + 36 + m.ARENA_LEN || fe_u32le(corpus[8:]) != m.ARENA_LEN {
 		destroy_full_engine_assets(&assets)
@@ -133,78 +246,33 @@ load_full_engine_assets :: proc(
 	assets.base_arena = make([]u8, m.ARENA_LEN)
 	copy(assets.base_arena, corpus[12+36 : 12+36+m.ARENA_LEN])
 
-	// 2. Choice context JSON (allocated in assets.arena_mem for zero-leak cleanup)
 	choice_raw, err2 := os.read_entire_file(choice_path, context.allocator)
-	if err2 != nil {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
+	if err2 != nil {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(choice_raw)
 	if json.unmarshal(choice_raw, &assets.choice_ctx, allocator = arena_alloc) != nil {
 		destroy_full_engine_assets(&assets)
 		return {}, false
 	}
 
-	// 3. Refresh context JSON bytes (parsed per-match into session arena)
 	refresh_raw, err3 := os.read_entire_file(refresh_path, context.allocator)
-	if err3 != nil {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
+	if err3 != nil {destroy_full_engine_assets(&assets); return {}, false}
 	assets.refresh_json = refresh_raw
 
-	// 4. Event registry initial state
 	reg_raw, err4 := os.read_entire_file(registry_path, context.allocator)
-	if err4 != nil {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
+	if err4 != nil {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(reg_raw)
-	if len(reg_raw) < 8 || fe_u32le(reg_raw) != 0x31474552 {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
+	if len(reg_raw) < 8 || fe_u32le(reg_raw) != 0x31474552 {destroy_full_engine_assets(&assets); return {}, false}
 	split := 8 + int(fe_u32le(reg_raw[4:]))
-	if split > len(reg_raw) {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
+	if split > len(reg_raw) {destroy_full_engine_assets(&assets); return {}, false}
 	assets.registry_start = make([]u8, split - 8)
 	copy(assets.registry_start, reg_raw[8:split])
 
-	// 5. Commentary display templates & glyph metrics (drains commentary ring between roots)
 	disp_data, err5 := os.read_entire_file(display_path, context.allocator)
-	if err5 != nil || len(disp_data) < 8 {
-		delete(disp_data)
+	if err5 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	defer delete(disp_data)
+	if !parse_display_bytes(&assets, disp_data) {
 		destroy_full_engine_assets(&assets)
 		return {}, false
-	}
-	assets.display_data = disp_data
-	n_tmpl, n_glyph := int(fe_u32le(disp_data)), int(fe_u32le(disp_data[4:]))
-	pos := 8
-	if n_tmpl < 1 || n_tmpl > 4096 || n_glyph < 0 || n_glyph > (len(disp_data)-pos)/16 {
-		destroy_full_engine_assets(&assets)
-		return {}, false
-	}
-	assets.display_glyphs = make(map[u16]g.Commentary_Glyph_Metrics, n_glyph)
-	for _ in 0..<n_glyph {
-		code := fe_u32le(disp_data[pos:])
-		if code > 0xFFFF {destroy_full_engine_assets(&assets); return {}, false}
-		assets.display_glyphs[u16(code)] = {
-			i32(fe_u32le(disp_data[pos+4:])),
-			i32(fe_u32le(disp_data[pos+8:])),
-			i32(fe_u32le(disp_data[pos+12:])),
-		}
-		pos += 16
-	}
-	assets.display_templates = make([]g.Commentary_Display_Template, n_tmpl)
-	for &row_t in assets.display_templates {
-		if len(disp_data)-pos < 8 {destroy_full_engine_assets(&assets); return {}, false}
-		key, sz := fe_u32le(disp_data[pos:]), int(fe_u32le(disp_data[pos+4:]))
-		pos += 8
-		if sz > len(disp_data)-pos {destroy_full_engine_assets(&assets); return {}, false}
-		row_t = {u16(key), i16(key >> 16), disp_data[pos : pos+sz]}
-		pos += sz
 	}
 
 	assets.loaded = true

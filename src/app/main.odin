@@ -6,6 +6,7 @@ import "core:strings"
 import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
+import r "../sim/random"
 import save "../sim/save"
 import season "../sim/season"
 
@@ -55,18 +56,6 @@ App_State :: struct {
 
 managed_world :: proc(app: ^App_State) -> ^season.Season_World {
 	return &app.mw.divisions[app.mw.managed_div]
-}
-
-load_random_table :: proc(path: string) -> ([]i32, bool) {
-	bytes, err := os.read_entire_file(path, context.allocator)
-	if err != nil || len(bytes) < 4 {return nil, false}
-	defer delete(bytes)
-	table := make([]i32, len(bytes)/4)
-	for i in 0..<len(table) {
-		b := bytes[i*4 : i*4+4]
-		table[i] = i32(u32(b[0]) | u32(b[1])<<8 | u32(b[2])<<16 | u32(b[3])<<24)
-	}
-	return table, true
 }
 
 build_name_map :: proc(database: ^db.Database, mw: ^season.Multi_League_World) -> map[i32]string {
@@ -181,11 +170,11 @@ format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: str
 
 main :: proc() {
 	data_dir := len(os.args) >= 2 ? os.args[1] : "game/Data"
-	table_path := len(os.args) >= 3 ? os.args[2] : "build/random-table.bin"
+	exe_or_tbl := len(os.args) >= 3 ? os.args[2] : "game/cm0102.exe"
 
 	app := App_State{
 		view            = .Table,
-		save_path       = "build/opencm0102-save.cmsv",
+		save_path       = "opencm0102-save.cmsv",
 		status_msg      = "Ready — SPACE (Continue), M (Next Matchday), F (Sim Season), S (Save), L (Load)",
 		match_speed_idx = 1,
 		sub_out_slot    = -1,
@@ -200,14 +189,14 @@ main :: proc() {
 	}
 	defer db.destroy(&app.database)
 
-	app.random_table, ok = load_random_table(table_path)
+	app.random_table, _, ok = r.load_cm0102_table(exe_or_tbl, exe_or_tbl)
 	if !ok {
-		fmt.eprintfln("failed to load random table from %s", table_path)
+		fmt.eprintfln("failed to initialize CM 01/02 random table")
 		os.exit(1)
 	}
 	defer delete(app.random_table)
 
-	app.engine_assets, _ = season.load_full_engine_assets()
+	app.engine_assets, _ = season.load_standalone_engine_assets()
 	defer season.destroy_full_engine_assets(&app.engine_assets)
 
 	start, _ := date.from_ymd(2001, 8, 18)
