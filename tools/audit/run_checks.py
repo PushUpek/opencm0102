@@ -7,6 +7,7 @@ stdout/stderr, corpus hash and command, so a red run leaves an artefact too.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -24,6 +25,7 @@ MANIFEST = ROOT / "tools/audit/checks.json"
 ODIN = "/opt/homebrew/bin/odin"
 BIN_DIR = ROOT / "build/audit-bin"
 STACK_FLAGS = ["-extra-linker-flags:-Wl,-stack_size,0x4000000"]
+LOAD_RE = re.compile(rb'#load\s*\(\s*"([^"]+)"')
 
 
 def sha256(path: Path) -> str:
@@ -34,16 +36,42 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_fingerprint(checker: Path, optimization: str) -> str | None:
-    """Reuse identical builds within this run; never reuse embedded-file builds."""
-    sources = sorted(set((ROOT / 'src').rglob('*.odin')) | set(checker.rglob('*.odin')))
-    h = hashlib.sha256((str(checker) + optimization + repr(STACK_FLAGS)).encode())
-    for path in sources:
-        data = path.read_bytes()
-        if b'#load' in data:
+def hash_odin_file(h: hashlib._Hash, path: Path) -> bool:
+    data = path.read_bytes()
+    h.update(str(path.relative_to(ROOT)).encode() + b"\0")
+    h.update(hashlib.sha256(data).digest())
+    if b"#load" in data:
+        matches = LOAD_RE.findall(data)
+        if not matches:
+            return False
+        for raw_rel in matches:
+            rel = raw_rel.decode("utf-8", errors="strict")
+            embedded = (path.parent / rel).resolve()
+            if not embedded.is_file():
+                return False
+            h.update(b"#load:" + rel.encode() + b"\0")
+            h.update(bytes.fromhex(sha256(embedded)))
+    return True
+
+
+def compute_src_digest() -> bytes | None:
+    """Hash all src/**/*.odin files and their #load(...) assets once per run."""
+    h = hashlib.sha256()
+    for path in sorted((ROOT / "src").rglob("*.odin")):
+        if not hash_odin_file(h, path):
             return None
-        h.update(str(path.relative_to(ROOT)).encode() + b'\0')
-        h.update(hashlib.sha256(data).digest())
+    return h.digest()
+
+
+def build_fingerprint(checker: Path, optimization: str, src_digest: bytes | None) -> str | None:
+    """Reuse identical builds within this run, including verified #load(...) assets."""
+    if src_digest is None:
+        return None
+    h = hashlib.sha256((str(checker) + optimization + repr(STACK_FLAGS)).encode())
+    h.update(src_digest)
+    for path in sorted(checker.rglob("*.odin")):
+        if not hash_odin_file(h, path):
+            return None
     return h.hexdigest()
 
 
@@ -76,9 +104,11 @@ def main() -> int:
     ap.add_argument("--only", action="append", default=[], metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("--rebuild", action="store_true", help="ignore content-addressed binary cache")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--hash", action="store_true", help="hash each corpus (slower, fuller report)")
+    ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 4), help="parallel build & test workers")
     args = ap.parse_args()
 
     manifest = json.loads(MANIFEST.read_text())
@@ -99,70 +129,101 @@ def main() -> int:
         return 2
 
     BIN_DIR.mkdir(parents=True, exist_ok=True)
-    results: list[dict] = []
-    compiled: dict[str, tuple[Path, str]] = {}
-    for c in checks:
+    workers = max(1, args.jobs)
+    src_digest = compute_src_digest()
+
+    # Phase 1: Validate inputs & collect unique checker builds
+    prepared: list[tuple[int, dict, dict, Path, Path | None, str | None]] = []
+    results: list[dict | None] = [None] * len(checks)
+    unique_builds: dict[str, tuple[Path, str, Path]] = {}  # key -> (checker, opt, target_bin)
+
+    for idx, c in enumerate(checks):
         cid = c["id"]
         checker = ROOT / c["checker"]
         corpus = ROOT / c["corpus"] if c.get("corpus") else None
-        expected = c["expect"]
-        known_red = bool(c.get("known_red"))
         row: dict = {
             "id": cid,
             "checker": c["checker"],
             "corpus": c.get("corpus"),
             "args": c.get("args", []),
-            "expect": expected,
-            "known_red": known_red,
+            "expect": c["expect"],
+            "known_red": bool(c.get("known_red")),
             "report": c.get("report"),
             "reason": c.get("reason"),
         }
+        known_red = row["known_red"]
         if not checker.exists():
             row.update(status="skipped_known_red_artifact" if known_red else "missing_checker", exit=None, stdout="", stderr="")
-            results.append(row)
+            results[idx] = row
             print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing checker {checker}')
             continue
         if corpus is not None and not corpus.exists():
             row.update(status="skipped_known_red_artifact" if known_red else "missing_corpus", exit=None, stdout="", stderr="")
-            results.append(row)
+            results[idx] = row
             print(f'{"SKIP" if known_red else "FAIL":10s} {cid:40s} missing corpus {corpus}')
             continue
-
         missing_inputs = [p for p in c.get("inputs", []) if not (ROOT / p).is_file()]
         if missing_inputs:
             row.update(status="missing_corpus", exit=None, stdout="", stderr="Missing inputs: " + ", ".join(missing_inputs))
-            results.append(row)
+            results[idx] = row
             print(f'FAIL {cid:40s} {row["stderr"]}')
             continue
 
-        bin_path = BIN_DIR / cid
-        build_error = None
+        fp: str | None = None
         if not c.get("binary"):
-            if not (args.no_build and bin_path.exists()):
-                cmd = [ODIN, "build", str(checker), "-o:" + c.get("optimization", "speed"), "-out:" + str(bin_path), *STACK_FLAGS]
-                fingerprint = build_fingerprint(checker, c.get("optimization", "speed"))
-                cached = compiled.get(fingerprint)
-                if cached and cached[0].is_file() and sha256(cached[0]) == cached[1]:
-                    shutil.copy2(cached[0], bin_path)
-                    code, out, err = 0, "", ""
-                    row["build"] = {"reused_from": str(cached[0].relative_to(ROOT)),
-                                    "source_fingerprint": fingerprint, "binary_sha256": cached[1]}
-                else:
-                    code, out, err, secs = run(cmd, args.timeout)
-                    row["build"] = {"command": cmd, "exit": code, "stdout": out, "stderr": err, "seconds": round(secs, 3)}
-                    if code == 0 and bin_path.is_file() and fingerprint is not None:
-                        compiled[fingerprint] = (bin_path, sha256(bin_path))
-                if code != 0:
-                    build_error = err or out or f"Build exited {code} without diagnostics"
-            if build_error is None and not bin_path.exists():
-                build_error = f"no binary at {bin_path}"
-        if build_error:
-            row.update(status="build_failed", exit=None, stdout="", stderr=build_error)
-            results.append(row)
-            print(f'FAIL {cid:40s} build failed')
-            continue
+            opt = c.get("optimization", "speed")
+            fp = build_fingerprint(checker, opt, src_digest)
+            key = fp if fp is not None else f"uncached:{idx}"
+            if key not in unique_builds:
+                out_bin = BIN_DIR / (f"fp-{fp[:16]}" if fp is not None else cid)
+                unique_builds[key] = (checker, opt, out_bin)
+        prepared.append((idx, c, row, checker, corpus, fp))
 
-        run_bin = str(checker) if c.get("binary") else str(bin_path)
+    # Build all unique checkers in parallel (reusing identical builds within this run)
+    build_results: dict[str, tuple[int, str, str, float, Path, list[str], str]] = {}
+
+    def do_build(key: str, checker: Path, opt: str, out_bin: Path) -> tuple[str, int, str, str, float, Path, list[str], str]:
+        cmd = [ODIN, "build", str(checker), "-o:" + opt, "-out:" + str(out_bin), *STACK_FLAGS]
+        is_fp_cached = not key.startswith("uncached:") and not args.rebuild and out_bin.is_file()
+        if (args.no_build or is_fp_cached) and out_bin.is_file():
+            return key, 0, "", "", 0.0, out_bin, cmd, sha256(out_bin)
+        code, out, err, secs = run(cmd, args.timeout)
+        bsha = sha256(out_bin) if code == 0 and out_bin.is_file() else ""
+        return key, code, out, err, secs, out_bin, cmd, bsha
+
+    if unique_builds:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = [pool.submit(do_build, k, ch, opt, ob) for k, (ch, opt, ob) in unique_builds.items()]
+            for fut in as_completed(futs):
+                key, code, out, err, secs, out_bin, cmd, bsha = fut.result()
+                build_results[key] = (code, out, err, secs, out_bin, cmd, bsha)
+
+    # Phase 2: Execute all checks in parallel while preserving manifest order in report
+    def do_check(item: tuple[int, dict, dict, Path, Path | None, str | None]) -> tuple[int, dict, str]:
+        idx, c, row, checker, corpus, fp = item
+        cid = c["id"]
+        expected = c["expect"]
+        known_red = row["known_red"]
+
+        if c.get("binary"):
+            run_bin = str(checker)
+        else:
+            key = fp if fp is not None else f"uncached:{idx}"
+            code, out, err, secs, out_bin, bcmd, bsha = build_results[key]
+            if code != 0 or not out_bin.is_file():
+                build_error = err or out or f"Build exited {code} without diagnostics"
+                row["build"] = {"command": bcmd, "exit": code, "stdout": out, "stderr": err, "seconds": round(secs, 3)}
+                row.update(status="build_failed", exit=None, stdout="", stderr=build_error)
+                return idx, row, f'FAIL {cid:40s} build failed'
+            row["build"] = {
+                "command": bcmd,
+                "exit": 0,
+                "seconds": round(secs, 3),
+                "source_fingerprint": fp,
+                "binary_sha256": bsha,
+            }
+            run_bin = str(out_bin)
+
         cmd = [run_bin, *([str(corpus)] if corpus is not None else []), *[str(a) for a in c.get("args", [])]]
         code, out, err, secs = run(cmd, args.timeout)
         matched = code == 0 and re.search(expected, out, re.MULTILINE | re.DOTALL) is not None
@@ -191,14 +252,21 @@ def main() -> int:
                     str(p.relative_to(ROOT)): sha256(p)
                     for p in sorted(checker.glob("*.odin"))
                 }
-        results.append(row)
         mark = {"pass": "PASS", "known_red": "KNOWN-RED", "fail": "FAIL"}[status]
         first = (out.strip().splitlines() or [""])[0][:120]
-        print(f'{mark:10s} {cid:40s} {secs:7.2f}s  {first}')
+        return idx, row, f'{mark:10s} {cid:40s} {secs:7.2f}s  {first}'
 
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(do_check, item) for item in prepared]
+        for fut in as_completed(futs):
+            idx, row, line = fut.result()
+            results[idx] = row
+            print(line, flush=True)
+
+    final_results = [r for r in results if r is not None]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out_path = args.out or ROOT / f"research/experiments/regression-{stamp}.json"
-    summary = {s: sum(1 for r in results if r["status"] == s) for s in ("pass", "known_red", "fail", "missing_checker", "missing_corpus", "build_failed", "skipped_known_red_artifact")}
+    summary = {s: sum(1 for r in final_results if r["status"] == s) for s in ("pass", "known_red", "fail", "missing_checker", "missing_corpus", "build_failed", "skipped_known_red_artifact")}
     report = {
         "format": "cm-regression-v1",
         "date": datetime.now(timezone.utc).isoformat(),
@@ -213,7 +281,7 @@ def main() -> int:
         "platform": platform.platform(),
         "hostname": platform.node(),
         "summary": summary,
-        "results": results,
+        "results": final_results,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2) + "\n")
