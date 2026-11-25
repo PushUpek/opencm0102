@@ -354,10 +354,11 @@ estimate_asking_fee :: proc "contextless" (pr: Player_Profile, today: date.CM_Da
 	return val
 }
 
-// Search players across both Premier Division and First Division.
+// Search players across all active divisions (Premier..Third Division).
 search_players :: proc(mw: ^Multi_League_World, q: Scout_Query, allocator := context.allocator) -> []Scout_Hit {
 	hits := make([dynamic]Scout_Hit, 0, 64, context.temp_allocator)
-	for d in 0..<2 {
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {
 		div := &mw.divisions[d]
 		for pr, g in div.profiles {
 			if pr.retired {continue}
@@ -401,7 +402,8 @@ attempt_multi_league_transfer :: proc(
 	seller_div, player_g: int,
 	offer: i64,
 ) -> Transfer_Result {
-	if buyer_div < 0 || buyer_div > 1 || seller_div < 0 || seller_div > 1 {return .Invalid_Player}
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	if buyer_div < 0 || buyer_div >= n_div || seller_div < 0 || seller_div >= n_div {return .Invalid_Player}
 	bdiv := &mw.divisions[buyer_div]
 	sdiv := &mw.divisions[seller_div]
 	if buyer_team < 0 || buyer_team >= len(bdiv.teams) {return .Invalid_Player}

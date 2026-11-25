@@ -10652,6 +10652,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ zero-artifact standalone execution: loads the official 51,000-entry PRNG table directly from game/cm0102.exe (0x6A2454) and the 1:1 CM 01/02 match engine from the embedded compressed seed (engine_seed.cmes) with zero build/ artifact dependencies; verifies 783/783 canonical roots (1-0), 3 full 90-minute season matches with 0 fallbacks, builtin-lcg fallback, and 0 memory leaks under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_english_pyramid",
+      "checker": "tools/check_english_pyramid",
+      "args": [
+        "game/Data",
+        "game/cm0102.exe"
+      ],
+      "expect": "english_pyramid=true divisions=4 clubs=92 seasons=2 matches=4072.*leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ complete 92-club 4-tier English Football League pyramid (Premier Division 20 + First/Second/Third Division 24 each) across 2 full seasons (4,072 league matches, 3 promotion/relegation boundaries), CMSV v3 4-tier save/load roundtrip, and 0 memory leaks under Tracking_Allocator."
     }
   ]
 }

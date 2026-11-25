@@ -55,8 +55,10 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 	w_i32(&body, i32(mw.managed_div))
 	w_i32(&body, i32(mw.managed_team))
 
-	// Embed both divisions using CMSV v2 serializer
-	for d in 0..<2 {
+	// Embed all active divisions using CMSV v2 serializer
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	w_i32(&body, i32(n_div))
+	for d in 0..<n_div {
 		div_bytes := serialize(&mw.divisions[d], context.temp_allocator)
 		w_u32(&body, u32(len(div_bytes)))
 		append(&body.buf, ..div_bytes)
@@ -179,7 +181,11 @@ deserialize_multi_league :: proc(
 	if mw.managed_div, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
 	if mw.managed_team, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
 
-	for d in 0..<2 {
+	if mw.active_divisions, ok = read_int(&rd); !ok || mw.active_divisions < 1 || mw.active_divisions > season.MAX_DIVISIONS {
+		destroy_loaded_multi_league_world(&mw, allocator)
+		return {}, .Truncated
+	}
+	for d in 0..<mw.active_divisions {
 		blob_len: u32
 		if blob_len, ok = r_u32(&rd); !ok || rd.pos+int(blob_len) > len(rd.data) {
 			destroy_loaded_multi_league_world(&mw, allocator)
@@ -313,8 +319,10 @@ destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, alloca
 	season.destroy_career_depth(mw)
 	for s in mw.owned_save_strings {delete(s, allocator)}
 	delete(mw.owned_save_strings)
-	destroy_loaded_world(&mw.divisions[0], allocator)
-	destroy_loaded_world(&mw.divisions[1], allocator)
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {
+		destroy_loaded_world(&mw.divisions[d], allocator)
+	}
 	delete(mw.foreign_pool)
 	season.destroy_euro_cup(&mw.euro_cup)
 	delete(mw.history)

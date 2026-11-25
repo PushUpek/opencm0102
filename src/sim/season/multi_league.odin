@@ -14,6 +14,9 @@ import r "../random"
 
 COMP_PREMIER_DIVISION :: i32(7)
 COMP_FIRST_DIVISION   :: i32(8)
+COMP_SECOND_DIVISION  :: i32(9)
+COMP_THIRD_DIVISION   :: i32(10)
+MAX_DIVISIONS         :: 4
 PROMO_RELEG_COUNT     :: 3
 
 // Top foreign European leagues in game/Data/club_comp.dat:
@@ -74,8 +77,9 @@ Season_Honours :: struct {
 }
 
 Multi_League_World :: struct {
-	divisions:       [2]Season_World, // [0]=Premier Division (20), [1]=First Division (24)
-	foreign_pool:    [dynamic]Euro_Club,
+	divisions:          [MAX_DIVISIONS]Season_World, // [0]=Premier(20), [1]=Div1(24), [2]=Div2(24), [3]=Div3(24)
+	active_divisions:   int, // 2 (Prem+Div1) or 4 (full 92-club English pyramid)
+	foreign_pool:       [dynamic]Euro_Club,
 	euro_cup:        Euro_Cup_State,
 	euro_rng:        r.State,
 	history:         [dynamic]Season_Honours,
@@ -349,9 +353,9 @@ step_euro_cup_day :: proc(mw: ^Multi_League_World, today: date.CM_Date, table: [
 }
 
 locate_managed_club :: proc(mw: ^Multi_League_World) {
-	mw.divisions[0].protected_team_idx = -1
-	mw.divisions[1].protected_team_idx = -1
-	for d in 0..<2 {
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {mw.divisions[d].protected_team_idx = -1}
+	for d in 0..<n_div {
 		for t, i in mw.divisions[d].teams {
 			if t.club_id == mw.managed_club_id {
 				mw.managed_div = d
@@ -366,29 +370,38 @@ locate_managed_club :: proc(mw: ^Multi_League_World) {
 	mw.divisions[0].protected_team_idx = 0
 }
 
-init_multi_league_world :: proc(
+init_multi_league_world_tiers :: proc(
 	database: ^db.Database,
 	season_start: date.CM_Date,
 	seed: u32,
-	managed_club_id: i32 = 7023,
+	managed_club_id: i32,
+	num_divisions: int,
 ) -> (mw: Multi_League_World, ok: bool) {
-	prem, ok0 := init_league_world(database, COMP_PREMIER_DIVISION, season_start, seed)
-	if !ok0 {return {}, false}
-	first, ok1 := init_league_world(database, COMP_FIRST_DIVISION, season_start, seed + 10007)
-	if !ok1 {
-		destroy_world(&prem)
-		return {}, false
+	comp_ids := [MAX_DIVISIONS]i32{
+		COMP_PREMIER_DIVISION,
+		COMP_FIRST_DIVISION,
+		COMP_SECOND_DIVISION,
+		COMP_THIRD_DIVISION,
+	}
+	n_div := clamp(num_divisions, 2, MAX_DIVISIONS)
+	mw.active_divisions = n_div
+
+	for d in 0..<n_div {
+		w, ok_d := init_league_world(database, comp_ids[d], season_start, seed + u32(d)*10007)
+		if !ok_d {
+			for k in 0..<d {destroy_world(&mw.divisions[k])}
+			return {}, false
+		}
+		mw.divisions[d] = w
 	}
 
-	mw.divisions[0] = prem
-	mw.divisions[1] = first
 	mw.euro_rng = r.State{crt = seed + 20011, index = 0, bias = 0}
 	mw.season_num = 1
 	mw.managed_club_id = managed_club_id
 
-	// Enable career systems in both tiers
-	_ = enable_career_systems(&mw.divisions[0], -1)
-	_ = enable_career_systems(&mw.divisions[1], -1)
+	for d in 0..<n_div {
+		_ = enable_career_systems(&mw.divisions[d], -1)
+	}
 	locate_managed_club(&mw)
 
 	// Load 12 top European clubs from Spain/Italy/Germany/France
@@ -397,7 +410,6 @@ init_multi_league_world :: proc(
 	// Initial Champions Cup English qualifiers: top 4 Premier Division clubs by reputation
 	prem_order := make([]int, len(mw.divisions[0].teams), context.temp_allocator)
 	for i in 0..<len(prem_order) {prem_order[i] = i}
-	// Simple deterministic selection sort by reputation DESC, club_id ASC
 	for i in 0..<len(prem_order) {
 		best := i
 		for j := i + 1; j < len(prem_order); j += 1 {
@@ -419,10 +431,32 @@ init_multi_league_world :: proc(
 	return mw, true
 }
 
+init_multi_league_world :: proc(
+	database: ^db.Database,
+	season_start: date.CM_Date,
+	seed: u32,
+	managed_club_id: i32 = 7023,
+) -> (mw: Multi_League_World, ok: bool) {
+	return init_multi_league_world_tiers(database, season_start, seed, managed_club_id, 2)
+}
+
+// Initialize the complete 92-club 4-tier English Football League pyramid
+// (Premier Division + First Division + Second Division + Third Division) + Champions Cup.
+init_english_pyramid_world :: proc(
+	database: ^db.Database,
+	season_start: date.CM_Date,
+	seed: u32,
+	managed_club_id: i32 = 7023,
+) -> (mw: Multi_League_World, ok: bool) {
+	return init_multi_league_world_tiers(database, season_start, seed, managed_club_id, 4)
+}
+
 destroy_multi_league_world :: proc(mw: ^Multi_League_World) {
 	destroy_career_depth(mw)
-	destroy_world(&mw.divisions[0])
-	destroy_world(&mw.divisions[1])
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {
+		destroy_world(&mw.divisions[d])
+	}
 	delete(mw.foreign_pool)
 	destroy_euro_cup(&mw.euro_cup)
 	delete(mw.history)
@@ -432,17 +466,21 @@ destroy_multi_league_world :: proc(mw: ^Multi_League_World) {
 // Step all active divisions and European Champions Cup forward by 1 calendar day.
 step_multi_league_day :: proc(mw: ^Multi_League_World, table: []i32) -> bool {
 	today := mw.divisions[0].today
-	if _, ok := step_day(&mw.divisions[0], table); !ok {return false}
-	if _, ok := step_day(&mw.divisions[1], table); !ok {return false}
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {
+		if _, ok := step_day(&mw.divisions[d], table); !ok {return false}
+	}
 	if _, ok := step_euro_cup_day(mw, today, table); !ok {return false}
 	step_career_depth_day(mw, today)
 	return true
 }
 
 is_multi_league_season_complete :: proc(mw: ^Multi_League_World) -> bool {
-	return mw.divisions[0].matches_played >= len(mw.divisions[0].fixtures) &&
-	       mw.divisions[1].matches_played >= len(mw.divisions[1].fixtures) &&
-	       mw.euro_cup.current_round > 4
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	for d in 0..<n_div {
+		if mw.divisions[d].matches_played < len(mw.divisions[d].fixtures) {return false}
+	}
+	return mw.euro_cup.current_round > 4
 }
 
 // Swap bottom 3 of Premier Division with top 3 of First Division, moving full club rosters cleanly.
@@ -533,19 +571,23 @@ swap_relegated_and_promoted :: proc(
 	clear(&first.transfers)
 }
 
-// End-of-season transition: record honours, apply 3-down/3-up promotion & relegation,
-// run off-season development & regens in both tiers, and draw next season's Champions Cup.
+// End-of-season transition: record honours, apply 3-down/3-up promotion & relegation
+// across all active tier boundaries, run off-season development & regens, and draw Champions Cup.
 advance_multi_league_season :: proc(
 	mw: ^Multi_League_World,
 	next_start: date.CM_Date,
 	table: []i32,
 ) -> bool {
-	prem  := &mw.divisions[0]
-	first := &mw.divisions[1]
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	all_rows: [MAX_DIVISIONS][]Table_Row
+	for d in 0..<n_div {
+		all_rows[d] = standings(&mw.divisions[d], context.temp_allocator)
+		if len(all_rows[d]) < 16 {return false}
+	}
 
-	prem_rows  := standings(prem, context.temp_allocator)
-	first_rows := standings(first, context.temp_allocator)
-	if len(prem_rows) < 20 || len(first_rows) < 24 {return false}
+	prem := &mw.divisions[0]
+	prem_rows  := all_rows[0]
+	first_rows := all_rows[1]
 
 	// 1. Record season honours
 	hon := Season_Honours{
@@ -559,22 +601,26 @@ advance_multi_league_season :: proc(
 		euro_cup_winner       = len(mw.euro_cup.winner_name) > 0 ? mw.euro_cup.winner_name : "TBD",
 	}
 
-	releg_idx: [PROMO_RELEG_COUNT]int
-	promo_idx: [PROMO_RELEG_COUNT]int
-	for k in 0..<PROMO_RELEG_COUNT {
-		r_row := prem_rows[len(prem_rows)-PROMO_RELEG_COUNT+k]
-		p_row := first_rows[k]
-		releg_idx[k] = r_row.team_idx
-		promo_idx[k] = p_row.team_idx
-		hon.relegated_ids[k]   = r_row.club_id
-		hon.relegated_names[k] = r_row.name
-		hon.promoted_ids[k]    = p_row.club_id
-		hon.promoted_names[k]  = p_row.name
+	releg_idx: [MAX_DIVISIONS-1][PROMO_RELEG_COUNT]int
+	promo_idx: [MAX_DIVISIONS-1][PROMO_RELEG_COUNT]int
+	for d in 0..<n_div-1 {
+		upper := all_rows[d]
+		lower := all_rows[d+1]
+		for k in 0..<PROMO_RELEG_COUNT {
+			r_row := upper[len(upper)-PROMO_RELEG_COUNT+k]
+			p_row := lower[k]
+			releg_idx[d][k] = r_row.team_idx
+			promo_idx[d][k] = p_row.team_idx
+			if d == 0 {
+				hon.relegated_ids[k]   = r_row.club_id
+				hon.relegated_names[k] = r_row.name
+				hon.promoted_ids[k]    = p_row.club_id
+				hon.promoted_names[k]  = p_row.name
+			}
+		}
 	}
 	append(&mw.history, hon)
 
-	// Top 4 Premier Division teams qualify for next season's Champions Cup
-	// (their team_idx in prem stays unchanged because only positions 18..20 are swapped)
 	qual := [4]int{
 		prem_rows[0].team_idx,
 		prem_rows[1].team_idx,
@@ -582,15 +628,18 @@ advance_multi_league_season :: proc(
 		prem_rows[3].team_idx,
 	}
 
-	// 2. Apply Promotion & Relegation (3 down / 3 up)
-	swap_relegated_and_promoted(prem, first, releg_idx, promo_idx)
+	// 2. Apply Promotion & Relegation (3 down / 3 up) across every adjacent tier boundary
+	for d in 0..<n_div-1 {
+		swap_relegated_and_promoted(&mw.divisions[d], &mw.divisions[d+1], releg_idx[d], promo_idx[d])
+	}
 
 	// 3. Follow managed club across divisions
 	locate_managed_club(mw)
 
-	// 4. Advance both divisions (off-season development, retirements, regens, new fixtures, FA Cup)
-	if !start_next_season(prem, next_start, table) {return false}
-	if !start_next_season(first, next_start, table) {return false}
+	// 4. Advance all active divisions (off-season development, retirements, regens, new fixtures, FA Cup)
+	for d in 0..<n_div {
+		if !start_next_season(&mw.divisions[d], next_start, table) {return false}
+	}
 
 	// 5. Draw next season's European Champions Cup
 	if !init_euro_cup(mw, next_start, qual) {return false}

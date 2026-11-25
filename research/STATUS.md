@@ -1,4 +1,20 @@
-# STATUS — 2026-11-24
+# STATUS — 2026-11-25
+
+## Pełna piramida angielska (92 kluby / 4 ligi), silnik 1:1 w Match Day, CMSV v3, głębia kariery i standalone app (2026-11-25)
+
+Domknięcie pełnego, niezależnego od `build/` wydania desktopowego **OpenCM 01/02** z pełnym pokryciem testami bez wycieków pamięci (`mem.Tracking_Allocator`):
+
+- **4-szczeblowa piramida angielska + Liga Mistrzów (`src/sim/season/multi_league.odin`):**
+  **English Premier Division** (20 klubów), **First Division** (24), **Second Division** (24) i **Third Division** (24) — łącznie **92 realne kluby z `game/Data/`** z automatycznymi awansami i spadkami (3 w dół / 3 w górę na wszystkich 3 granicach dywizji) oraz **European Champions Cup** (top 4 z Premier + 12 topowych klubów z Hiszpanii, Włoch, Niemiec i Francji). Checki: `stage7_multi_league`, `stage7_english_pyramid` (2 sezony, `4 072` mecze ligowe, `0` wycieków).
+- **Przepięcie pełnego silnika meczowego 1:1 (`src/sim/season/full_match_engine.odin`):**
+  `Match Day` napędzany bezpośrednio przez pętlę `006B6BD0` (`src/sim/match`), z **boiskiem 2D na żywo (siatka 9×12, 22 zawodników, ruch piłki)**, wstrzykiwaniem taktyki i zmian w locie do 1 MiB areny oraz pełnym przebiegiem 90 minut na dowolnych seedach sezonowych (`fallbacks = 0`). Check: `stage7_full_match_engine` (`783/783` rootów kanonicznych `1-0` + 5 pełnych meczów sezonowych, `3 805` rootów, `0` fallbacków).
+- **Pełna niezależność od artefaktów `build/` (`src/sim/random/table_loader.odin`, `src/sim/season/engine_seed.cmes`):**
+  Tablica PRNG (51 000 wpisów) czytana bezpośrednio z `game/cm0102.exe` (`0x6A2454`, z deterministycznym fallbackiem `builtin-lcg`), a skompresowany szablon silnika wbudowany w binarkę (`#load("engine_seed.cmes")`, `deflate.inflate_zlib`). Check: `stage7_standalone_engine` (`build_deps=0`, `0` wycieków).
+- **Głębia kariery + `CMSV v3` (`src/sim/season/career_depth.odin`, `src/sim/save/multi_save.odin`):**
+  Manager **Inbox / News**, **Board Confidence** (oczekiwania zarządu, trofea, oferty pracy), **przedłużanie kontraktów**, darmowe transfery **Bosman (£0)**, skauting po wszystkich 4 dywizjach (**Wonderkids ≤21**), oraz kompletny zapis `CMSV v3` z sumą FNV-1a. Checki: `stage7_multi_save_v3`, `stage7_career_depth`.
+- **UI, `New Game`, `OpenCM0102.app` i równoległy audyt (`src/app/main.odin`, `Makefile`, `tools/audit/run_checks.py`):**
+  Ekran startowy **New Game** (wybór dowolnego z 92 klubów), przewijanie list kółkiem myszy, target `make bundle` → `build/OpenCM0102.app`, zrównoleglony `run_checks.py` z content-addressed cache (`#load`-aware, pełny audyt ~45 s przy ciepłym cache).
+- **Weryfikacja:** **14/14** pakietów Odin PASS (`0` ostrzeżeń, `0` importów `raylib` w `src/sim/` i `src/legacy/`), pełny audyt **592 PASS / 7 KNOWN-RED / 0 FAIL**.
 
 ## Systemy świata i kariery: finanse, transfery, rozwój/regeny, FA Cup, CMSV v2 (2026-11-24)
 

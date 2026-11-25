@@ -15,6 +15,7 @@ import season "../sim/season"
 // commands; frame rate / rendering never drives simulation RNG or outcomes.
 
 View_Mode :: enum {
+	New_Game,
 	Table,
 	Inbox,
 	Squad,
@@ -59,10 +60,12 @@ managed_world :: proc(app: ^App_State) -> ^season.Season_World {
 }
 
 build_name_map :: proc(database: ^db.Database, mw: ^season.Multi_League_World) -> map[i32]string {
-	total := len(mw.divisions[0].profiles) + len(mw.divisions[1].profiles)
+	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
+	total := 0
+	for d in 0..<n_div {total += len(mw.divisions[d].profiles)}
 	m := make(map[i32]string, total)
 	needed := make(map[i32]bool, total, context.temp_allocator)
-	for d in 0..<2 {
+	for d in 0..<n_div {
 		for pr in mw.divisions[d].profiles {needed[pr.staff_id] = true}
 	}
 	for i in 0..<db.staff_count(database) {
@@ -173,9 +176,9 @@ main :: proc() {
 	exe_or_tbl := len(os.args) >= 3 ? os.args[2] : "game/cm0102.exe"
 
 	app := App_State{
-		view            = .Table,
+		view            = .New_Game,
 		save_path       = "opencm0102-save.cmsv",
-		status_msg      = "Ready — SPACE (Continue), M (Next Matchday), F (Sim Season), S (Save), L (Load)",
+		status_msg      = "Select a club from any of the 4 English divisions (92 clubs) or Load Saved Career",
 		match_speed_idx = 1,
 		sub_out_slot    = -1,
 		user_tactic     = season.Team_Tactic{formation = .F_442, mentality = .Normal, tackling = .Normal},
@@ -200,9 +203,9 @@ main :: proc() {
 	defer season.destroy_full_engine_assets(&app.engine_assets)
 
 	start, _ := date.from_ymd(2001, 8, 18)
-	app.mw, ok = season.init_multi_league_world(&app.database, start, 20010818, 7023)
+	app.mw, ok = season.init_english_pyramid_world(&app.database, start, 20010818, 7023)
 	if !ok {
-		fmt.eprintfln("failed to initialize Multi-League world")
+		fmt.eprintfln("failed to initialize 4-tier English Pyramid world")
 		os.exit(1)
 	}
 	defer {
@@ -254,10 +257,11 @@ main :: proc() {
 		}
 
 		// Keyboard shortcuts
-		advance_one := !app.has_live_match && rl.IsKeyPressed(.SPACE)
-		advance_matchday := !app.has_live_match && rl.IsKeyPressed(.M)
-		sim_season := !app.has_live_match && rl.IsKeyPressed(.F)
-		do_save := !app.has_live_match && rl.IsKeyPressed(.S)
+		in_career := app.view != .New_Game && !app.has_live_match
+		advance_one := in_career && rl.IsKeyPressed(.SPACE)
+		advance_matchday := in_career && rl.IsKeyPressed(.M)
+		sim_season := in_career && rl.IsKeyPressed(.F)
+		do_save := in_career && rl.IsKeyPressed(.S)
 		do_load := !app.has_live_match && rl.IsKeyPressed(.L)
 
 		rl.BeginDrawing()
@@ -268,11 +272,12 @@ main :: proc() {
 		mw_div := managed_world(&app)
 		y, m, dom, _ := date.to_ymd(mw_div.today)
 		mt := mw_div.teams[app.mw.managed_team]
-		tier_tag := app.mw.managed_div == 0 ? "PREM" : "DIV1"
-		header := fmt.tprintf("OpenCM 01/02 | %s [%s] (Bal %s, Bud %s) | S%d | %04d-%02d-%02d | Prem %d/380 | Div1 %d/552",
+		tier_tags := [4]string{"PREM", "DIV1", "DIV2", "DIV3"}
+		tier_tag := tier_tags[clamp(app.mw.managed_div, 0, 3)]
+		header := fmt.tprintf("OpenCM 01/02 | %s [%s] (Bal %s, Bud %s) | S%d | %04d-%02d-%02d | %d/%d",
 			mt.name, tier_tag, fmt_money(mt.balance), fmt_money(mt.transfer_budget),
 			app.mw.season_num, y, m, dom,
-			app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
+			mw_div.matches_played, len(mw_div.fixtures))
 		rl.DrawText(cstr(header), 16, 18, 17, rl.Color{220, 232, 245, 255})
 
 		// Mouse wheel scroll for long lists (Inbox, Squad, Transfers)
@@ -281,22 +286,24 @@ main :: proc() {
 			app.list_scroll = max(0, app.list_scroll - int(wheel * 2))
 		}
 
-		// Navigation bar
-		unread := season.unread_news_count(&app.mw)
-		inbox_lbl := unread > 0 ? fmt.tprintf("Inbox (%d)", unread) : "Inbox"
-		if draw_button({16, 66, 58, 32}, "Table", app.view == .Table) {app.view = .Table; app.list_scroll = 0}
-		if draw_button({78, 66, 86, 32}, inbox_lbl, app.view == .Inbox, unread > 0 && app.view != .Inbox) {app.view = .Inbox; app.list_scroll = 0}
-		if draw_button({168, 66, 60, 32}, "Squad", app.view == .Squad) {app.view = .Squad; app.list_scroll = 0}
-		if draw_button({232, 66, 68, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
-		if draw_button({304, 66, 76, 32}, "Scout", app.view == .Transfers) {app.view = .Transfers; app.list_scroll = 0}
-		if draw_button({384, 66, 68, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
-		if draw_button({456, 66, 68, 32}, "Europe", app.view == .Europe) {app.view = .Europe}
-		if draw_button({528, 66, 74, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
-		if app.has_live_match {
-			if draw_button({608, 66, 108, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
+		// Navigation bar (hidden on New Game splash)
+		if app.view != .New_Game {
+			unread := season.unread_news_count(&app.mw)
+			inbox_lbl := unread > 0 ? fmt.tprintf("Inbox (%d)", unread) : "Inbox"
+			if draw_button({16, 66, 58, 32}, "Table", app.view == .Table) {app.view = .Table; app.list_scroll = 0}
+			if draw_button({78, 66, 86, 32}, inbox_lbl, app.view == .Inbox, unread > 0 && app.view != .Inbox) {app.view = .Inbox; app.list_scroll = 0}
+			if draw_button({168, 66, 60, 32}, "Squad", app.view == .Squad) {app.view = .Squad; app.list_scroll = 0}
+			if draw_button({232, 66, 68, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
+			if draw_button({304, 66, 76, 32}, "Scout", app.view == .Transfers) {app.view = .Transfers; app.list_scroll = 0}
+			if draw_button({384, 66, 68, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
+			if draw_button({456, 66, 68, 32}, "Europe", app.view == .Europe) {app.view = .Europe}
+			if draw_button({528, 66, 74, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
+			if app.has_live_match {
+				if draw_button({608, 66, 108, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
+			}
 		}
 
-		if !app.has_live_match {
+		if app.view != .New_Game && !app.has_live_match {
 			if draw_button({608, 66, 114, 32}, "Continue (+1)", false, true) || advance_one {
 				if !season.is_multi_league_season_complete(&app.mw) {
 					if !enter_live_match_if_today(&app) {
@@ -357,12 +364,67 @@ main :: proc() {
 
 		// Main view
 		switch app.view {
+		case .New_Game:
+			rl.DrawText("OpenCM 01/02 — New Career (92 English Clubs | 4 Divisions | 1:1 Match Engine)", 24, 78, 22, rl.Color{140, 225, 175, 255})
+			rl.DrawText("Choose your starting division and club, or load an existing CMSV v3 save:", 24, 110, 16, rl.Color{175, 198, 220, 255})
+			div_labels := [4]string{"Premier Division (20)", "First Division (24)", "Second Division (24)", "Third Division (24)"}
+			for d in 0..<app.mw.active_divisions {
+				if draw_button({f32(24 + d*206), 140, 196, 32}, div_labels[d], app.view_div == d) {
+					app.view_div = d
+					app.selected_div = d
+					app.selected_team = 0
+				}
+			}
+			if draw_button({940, 140, 280, 32}, "Load Saved Career (L)") || do_load {
+				loaded, err := save.load_multi_league_from_file(app.save_path)
+				if err == .None {
+					if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
+					app.mw = loaded
+					app.mw_loaded = true
+					app.view_div = app.mw.managed_div
+					app.selected_div = app.mw.managed_div
+					app.selected_team = app.mw.managed_team
+					app.view = .Table
+					app.status_msg = fmt.tprintf("Loaded %s (Season %d)", app.save_path, app.mw.season_num)
+					break
+				} else {
+					app.status_msg = fmt.tprintf("No save at %s (%v)", app.save_path, err)
+				}
+			}
+
+			dw := &app.mw.divisions[app.view_div]
+			for t, i in dw.teams {
+				col_idx := i / 12
+				row_idx := i % 12
+				bx := f32(24 + col_idx*600)
+				by := f32(188 + row_idx*42)
+				sel := app.selected_div == app.view_div && app.selected_team == i
+				lbl := fmt.tprintf("%-26s  Rep:%4d  Budget:%-7s  Squad:%2d", t.name, t.reputation, fmt_money(t.transfer_budget), t.player_count)
+				if draw_button({bx, by, 580, 36}, lbl, sel) {
+					app.selected_div = app.view_div
+					app.selected_team = i
+				}
+			}
+			chosen := app.mw.divisions[app.selected_div].teams[app.selected_team]
+			if draw_button({24, 710, 420, 44}, fmt.tprintf("Start Career as %s", chosen.name), false, true) {
+				app.mw.managed_club_id = chosen.club_id
+				season.locate_managed_club(&app.mw)
+				season.destroy_career_depth(&app.mw)
+				season.init_career_depth(&app.mw)
+				app.view_div = app.mw.managed_div
+				app.view = .Table
+				app.status_msg = fmt.tprintf("Career started with %s! SPACE (Continue), M (Next Matchday), F (Sim Season)", chosen.name)
+			}
+
 		case .Table:
-			// Division switcher
-			if draw_button({20, 108, 195, 28}, "Premier Division (20)", app.view_div == 0) {app.view_div = 0}
-			if draw_button({222, 108, 185, 28}, "First Division (24)", app.view_div == 1) {app.view_div = 1}
-			legend := app.view_div == 0 ? "Green: Champions Cup (Top 4)   |   Red: Relegation (18-20)" : "Green: Automatic Promotion to Premier Division (Top 3)"
-			rl.DrawText(cstr(legend), 430, 114, 15, rl.Color{160, 185, 210, 255})
+			// Division switcher (all active divisions: Premier, Div 1, Div 2, Div 3)
+			div_short := [4]string{"Premier (20)", "Div 1 (24)", "Div 2 (24)", "Div 3 (24)"}
+			for d in 0..<app.mw.active_divisions {
+				if draw_button({f32(20 + d*132), 108, 124, 28}, div_short[d], app.view_div == d) {app.view_div = d}
+			}
+			legend := app.view_div == 0 ? "Green: Champions Cup (Top 4) | Red: Relegation (18-20)" :
+				(app.view_div == app.mw.active_divisions-1 ? "Green: Promotion (Top 3)" : "Green: Promotion (Top 3) | Red: Relegation (22-24)")
+			rl.DrawText(cstr(legend), 560, 114, 15, rl.Color{160, 185, 210, 255})
 
 			dw := &app.mw.divisions[app.view_div]
 			rows := season.standings(dw, context.temp_allocator)
@@ -378,10 +440,10 @@ main :: proc() {
 					rl.DrawRectangleRec(row_rect, rl.Color{40, 82, 128, 220})
 				} else if app.view_div == 0 && i < 4 {
 					rl.DrawRectangleRec(row_rect, rl.Color{28, 60, 44, 180})
-				} else if app.view_div == 0 && i >= 17 {
-					rl.DrawRectangleRec(row_rect, rl.Color{72, 30, 34, 180})
-				} else if app.view_div == 1 && i < 3 {
+				} else if app.view_div > 0 && i < 3 {
 					rl.DrawRectangleRec(row_rect, rl.Color{28, 68, 46, 190})
+				} else if app.view_div < app.mw.active_divisions-1 && i >= len(rows)-3 {
+					rl.DrawRectangleRec(row_rect, rl.Color{72, 30, 34, 180})
 				} else if i%2 == 1 {
 					rl.DrawRectangleRec(row_rect, rl.Color{24, 32, 44, 180})
 				}
