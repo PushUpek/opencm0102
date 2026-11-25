@@ -10628,6 +10628,18 @@
       "report": "research/experiments/stage7-integration-result.json",
       "profile": "core",
       "validation": "Stage 7+ CMSV v3 full Multi_League_World binary save/load (Premier Division + First Division + European Champions Cup + foreign pool + multi-season honours & promo/releg history + FNV-1a 64-bit checksum): mid-Season-2 save -> load -> finish S2 + promo/releg + S3 matches uninterrupted 3-season run bit-for-bit, 3 negative controls pass, and 0 memory leaks / 0 bad frees under Tracking_Allocator."
+    },
+    {
+      "id": "stage7_career_depth",
+      "checker": "tools/check_career_depth",
+      "args": [
+        "game/Data",
+        "build/random-table.bin"
+      ],
+      "expect": "career_depth=true inbox=[0-9]+ board_conf=[0-9]+ wonderkids=[0-9]+ cross_div_transfer=true bosman_free=true cmsv_v3_depth=true leaks=0 mismatches=0",
+      "report": "research/experiments/stage7-integration-result.json",
+      "profile": "core",
+      "validation": "Stage 7+ career depth systems: manager Inbox/News, Board Confidence & expectations, contract renewals, cross-division scouting (Wonderkids <=21 & Bosman <=1y), £0 Bosman free transfers, cross-division transfers, CMSV v3 roundtrip preservation, and 0 memory leaks / 0 bad frees under Tracking_Allocator."
     }
   ]
 }

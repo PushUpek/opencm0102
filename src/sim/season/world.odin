@@ -38,10 +38,11 @@ Player_Profile :: struct {
 	attacker:        u8,
 	appearances:     i16,
 	goals:           i16,
-	yellow_cards:    i16,
-	weekly_wage:     i64,
-	retired:         bool,
-	is_regen:        bool,
+	yellow_cards:        i16,
+	weekly_wage:         i64,
+	contract_years_left: i8,
+	retired:             bool,
+	is_regen:            bool,
 }
 
 Season_World :: struct {
@@ -168,8 +169,9 @@ init_league_world :: proc(
 				potential       = pl.potential_ability,
 				gk              = pl.gk,
 				defender        = pl.defender,
-				midfielder      = pl.midfielder,
-				attacker        = pl.attacker,
+				midfielder          = pl.midfielder,
+				attacker            = pl.attacker,
+				contract_years_left = i8(1 + (abs(st.id) % 4)),
 			}
 			pr.weekly_wage = estimate_player_wage(pr)
 			append(&w.profiles, pr)

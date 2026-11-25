@@ -83,6 +83,8 @@ Multi_League_World :: struct {
 	managed_club_id:    i32,
 	managed_div:        int, // 0 or 1
 	managed_team:       int, // index within divisions[managed_div]
+	board:              Board_State,
+	inbox:              [dynamic]News_Item,
 	owned_save_strings: [dynamic]string, // populated only by CMSV v3 loader for safe zero-leak free
 }
 
@@ -412,11 +414,13 @@ init_multi_league_world :: proc(
 		destroy_multi_league_world(&mw)
 		return {}, false
 	}
+	init_career_depth(&mw)
 
 	return mw, true
 }
 
 destroy_multi_league_world :: proc(mw: ^Multi_League_World) {
+	destroy_career_depth(mw)
 	destroy_world(&mw.divisions[0])
 	destroy_world(&mw.divisions[1])
 	delete(mw.foreign_pool)
@@ -431,6 +435,7 @@ step_multi_league_day :: proc(mw: ^Multi_League_World, table: []i32) -> bool {
 	if _, ok := step_day(&mw.divisions[0], table); !ok {return false}
 	if _, ok := step_day(&mw.divisions[1], table); !ok {return false}
 	if _, ok := step_euro_cup_day(mw, today, table); !ok {return false}
+	step_career_depth_day(mw, today)
 	return true
 }
 
@@ -589,6 +594,9 @@ advance_multi_league_season :: proc(
 
 	// 5. Draw next season's European Champions Cup
 	if !init_euro_cup(mw, next_start, qual) {return false}
+
+	// 6. Update board confidence, trophies & season summary in manager inbox
+	step_career_depth_end_of_season(mw, &mw.history[len(mw.history)-1], next_start)
 
 	mw.season_num += 1
 	return true

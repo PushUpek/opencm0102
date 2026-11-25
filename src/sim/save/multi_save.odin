@@ -117,6 +117,26 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 		}
 	}
 
+	// Board state & manager inbox
+	w_i32(&body, mw.board.confidence)
+	w_u8(&body, u8(mw.board.expectation))
+	w_i32(&body, i32(mw.board.warnings))
+	w_i32(&body, i32(mw.board.seasons_managed))
+	w_i32(&body, i32(mw.board.trophies_won))
+	w_i32(&body, mw.board.job_offer_club_id)
+	w_i32(&body, i32(mw.board.job_offer_div))
+	w_i32(&body, i32(mw.board.job_offer_team))
+	w_str(&body, mw.board.job_offer_club_name)
+
+	w_u32(&body, u32(len(mw.inbox)))
+	for item in mw.inbox {
+		w_date(&body, item.item_date)
+		w_u8(&body, u8(item.kind))
+		w_bool(&body, item.read)
+		w_str(&body, item.title)
+		w_str(&body, item.body)
+	}
+
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
 	for b in SAVE_MAGIC {w_u8(&out, b)}
@@ -253,6 +273,34 @@ deserialize_multi_league :: proc(
 		append(&mw.history, h)
 	}
 
+	// Board state & manager inbox (strings owned directly by destroy_career_depth)
+	if mw.board.confidence, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	exp_u8: u8
+	if exp_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	mw.board.expectation = season.Board_Expectation(exp_u8)
+	if mw.board.warnings, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.seasons_managed, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.trophies_won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.job_offer_club_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.job_offer_div, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.job_offer_team, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	if mw.board.job_offer_club_name, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+
+	n_inbox: u32
+	if n_inbox, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+	mw.inbox = make([dynamic]season.News_Item, 0, int(n_inbox), allocator)
+	for _ in 0..<int(n_inbox) {
+		item: season.News_Item
+		if item.item_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		k_u8: u8
+		if k_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		item.kind = season.News_Kind(k_u8)
+		if item.read, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if item.title, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if item.body, ok = r_str(&rd, allocator); !ok {delete(item.title, allocator); destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		append(&mw.inbox, item)
+	}
+
 	if rd.pos != len(rd.data) {
 		destroy_loaded_multi_league_world(&mw, allocator)
 		return {}, .Truncated
@@ -262,6 +310,7 @@ deserialize_multi_league :: proc(
 
 // Safely free all strings and dynamic buffers owned by a CMSV v3 loaded Multi_League_World.
 destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, allocator := context.allocator) {
+	season.destroy_career_depth(mw)
 	for s in mw.owned_save_strings {delete(s, allocator)}
 	delete(mw.owned_save_strings)
 	destroy_loaded_world(&mw.divisions[0], allocator)

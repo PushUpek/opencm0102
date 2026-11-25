@@ -15,6 +15,7 @@ import season "../sim/season"
 
 View_Mode :: enum {
 	Table,
+	Inbox,
 	Squad,
 	Tactics,
 	Transfers,
@@ -36,6 +37,9 @@ App_State :: struct {
 	selected_team:     int,
 	user_tactic:       season.Team_Tactic,
 	transfer_pos_filt: int, // 0=ALL, 1=GK, 2=DEF, 3=MID, 4=FWD
+	scout_wonderkids:  bool,
+	scout_bosman:      bool,
+	list_scroll:       int,
 	// Live match UI state
 	has_live_match:    bool,
 	live_match_div:    int,
@@ -282,20 +286,29 @@ main :: proc() {
 			app.mw.divisions[0].matches_played, app.mw.divisions[1].matches_played)
 		rl.DrawText(cstr(header), 16, 18, 17, rl.Color{220, 232, 245, 255})
 
+		// Mouse wheel scroll for long lists (Inbox, Squad, Transfers)
+		wheel := rl.GetMouseWheelMove()
+		if wheel != 0 {
+			app.list_scroll = max(0, app.list_scroll - int(wheel * 2))
+		}
+
 		// Navigation bar
-		if draw_button({16, 66, 66, 32}, "Table", app.view == .Table) {app.view = .Table}
-		if draw_button({88, 66, 68, 32}, "Squad", app.view == .Squad) {app.view = .Squad}
-		if draw_button({162, 66, 76, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
-		if draw_button({244, 66, 90, 32}, "Transfers", app.view == .Transfers) {app.view = .Transfers}
-		if draw_button({340, 66, 74, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
-		if draw_button({420, 66, 76, 32}, "Europe", app.view == .Europe) {app.view = .Europe}
-		if draw_button({502, 66, 82, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
+		unread := season.unread_news_count(&app.mw)
+		inbox_lbl := unread > 0 ? fmt.tprintf("Inbox (%d)", unread) : "Inbox"
+		if draw_button({16, 66, 58, 32}, "Table", app.view == .Table) {app.view = .Table; app.list_scroll = 0}
+		if draw_button({78, 66, 86, 32}, inbox_lbl, app.view == .Inbox, unread > 0 && app.view != .Inbox) {app.view = .Inbox; app.list_scroll = 0}
+		if draw_button({168, 66, 60, 32}, "Squad", app.view == .Squad) {app.view = .Squad; app.list_scroll = 0}
+		if draw_button({232, 66, 68, 32}, "Tactics", app.view == .Tactics) {app.view = .Tactics}
+		if draw_button({304, 66, 76, 32}, "Scout", app.view == .Transfers) {app.view = .Transfers; app.list_scroll = 0}
+		if draw_button({384, 66, 68, 32}, "FA Cup", app.view == .Cup) {app.view = .Cup}
+		if draw_button({456, 66, 68, 32}, "Europe", app.view == .Europe) {app.view = .Europe}
+		if draw_button({528, 66, 74, 32}, "Fixtures", app.view == .Fixtures) {app.view = .Fixtures}
 		if app.has_live_match {
-			if draw_button({592, 66, 108, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
+			if draw_button({608, 66, 108, 32}, "Match Day", app.view == .Match_Day, true) {app.view = .Match_Day}
 		}
 
 		if !app.has_live_match {
-			if draw_button({596, 66, 120, 32}, "Continue (+1d)", false, true) || advance_one {
+			if draw_button({608, 66, 114, 32}, "Continue (+1)", false, true) || advance_one {
 				if !season.is_multi_league_season_complete(&app.mw) {
 					if !enter_live_match_if_today(&app) {
 						if season.step_multi_league_day(&app.mw, app.random_table) {
@@ -394,83 +407,165 @@ main :: proc() {
 				rl.DrawText(cstr(line), 24, ry, i32(font_sz), rl.RAYWHITE)
 			}
 
+		case .Inbox:
+			b := &app.mw.board
+			rl.DrawRectangle(20, 108, 1220, 84, rl.Color{24, 34, 48, 255})
+			rl.DrawRectangleLinesEx({20, 108, 1220, 84}, 1, rl.Color{80, 110, 145, 255})
+			conf_col := b.confidence >= 70 ? rl.Color{95, 225, 130, 255} : (b.confidence >= 45 ? rl.Color{245, 215, 90, 255} : rl.Color{240, 95, 95, 255})
+			rl.DrawText(cstr(fmt.tprintf("Board Confidence: %d%%   |   Expectation: %s   |   Seasons: %d   |   Trophies: %d",
+				b.confidence, season.board_expectation_name(b.expectation), b.seasons_managed, b.trophies_won)), 34, 120, 18, conf_col)
+			// Confidence bar
+			rl.DrawRectangle(34, 150, 320, 16, rl.Color{40, 48, 60, 255})
+			rl.DrawRectangle(34, 150, i32(clamp(int(b.confidence), 0, 100) * 320 / 100), 16, conf_col)
+			rl.DrawRectangleLinesEx({34, 150, 320, 16}, 1, rl.Color{110, 130, 155, 255})
+			if draw_button({1070, 116, 150, 30}, "Mark All Read") {
+				season.mark_all_news_read(&app.mw)
+			}
+			if b.job_offer_club_id >= 0 && !app.has_live_match {
+				rl.DrawText(cstr(fmt.tprintf("Active Job Offer: %s", b.job_offer_club_name)), 380, 150, 17, rl.Color{255, 225, 95, 255})
+				if draw_button({720, 144, 170, 30}, "Accept Job Offer", false, true) {
+					if season.accept_job_offer(&app.mw) {
+						app.view_div = app.mw.managed_div
+						app.selected_div = app.mw.managed_div
+						app.selected_team = app.mw.managed_team
+						app.status_msg = fmt.tprintf("Accepted manager role at %s!", managed_world(&app).teams[app.mw.managed_team].name)
+					}
+				}
+			}
+			rl.DrawText(cstr(fmt.tprintf("Manager Inbox (%d messages — scroll wheel)", len(app.mw.inbox))), 24, 206, 18, rl.Color{160, 185, 210, 255})
+			rl.DrawLine(20, 230, 1220, 230, rl.Color{70, 90, 115, 255})
+			total_n := len(app.mw.inbox)
+			max_off := max(0, total_n - 11)
+			off := clamp(app.list_scroll, 0, max_off)
+			shown_n := 0
+			for idx := total_n - 1 - off; idx >= 0 && shown_n < 11; idx -= 1 {
+				item := app.mw.inbox[idx]
+				ny, nm, nd, _ := date.to_ymd(item.item_date)
+				ry := i32(238 + shown_n*48)
+				bg := item.read ? rl.Color{22, 29, 40, 220} : rl.Color{30, 44, 62, 240}
+				rl.DrawRectangle(20, ry, 1200, 44, bg)
+				tcol := rl.RAYWHITE
+				switch item.kind {
+				case .Welcome, .Transfer_News: tcol = rl.Color{135, 230, 170, 255}
+				case .Board_Update, .Contract_Expiring: tcol = rl.Color{250, 220, 100, 255}
+				case .Injury_Report: tcol = rl.Color{245, 110, 110, 255}
+				case .Job_Offer: tcol = rl.Color{255, 210, 60, 255}
+				case .Cup_Update, .Season_Summary: tcol = rl.Color{130, 205, 255, 255}
+				}
+				tag := item.read ? " " : "*"
+				rl.DrawText(cstr(fmt.tprintf("%s [%04d-%02d-%02d] %s", tag, ny, nm, nd, item.title)), 30, ry+4, 16, tcol)
+				rl.DrawText(cstr(item.body), 46, ry+24, 14, rl.Color{185, 205, 225, 255})
+				shown_n += 1
+			}
+
 		case .Squad:
 			sw := &app.mw.divisions[app.selected_div]
 			t := sw.teams[app.selected_team]
+			is_my_club := app.selected_div == app.mw.managed_div && app.selected_team == app.mw.managed_team
 			title := fmt.tprintf("Squad: %s (%s | %d players | Bal: %s | Wage/wk: %s)",
 				t.name, sw.competition_name, season.count_active_squad(sw, app.selected_team), fmt_money(t.balance), fmt_money(t.weekly_wage_bill))
 			rl.DrawText(cstr(title), 24, 118, 18, rl.Color{140, 210, 165, 255})
-			if !app.has_live_match && (app.selected_div != app.mw.managed_div || app.selected_team != app.mw.managed_team) {
+			if !app.has_live_match && !is_my_club {
 				if draw_button({960, 112, 180, 30}, "Manage This Club", false, true) {
 					app.mw.managed_club_id = t.club_id
 					season.locate_managed_club(&app.mw)
 					app.status_msg = fmt.tprintf("Now managing %s!", t.name)
 				}
 			}
-			rl.DrawText("Player                     Pos Age  CA  Cond  Apps  Gls   Value     Wage   Status", 24, 152, 16, rl.Color{160, 185, 210, 255})
+			rl.DrawText("Player                     Pos Age  CA  Cond  Apps  Gls   Value     Wage   Ctr  Status", 24, 152, 16, rl.Color{160, 185, 210, 255})
 			rl.DrawLine(20, 174, 1220, 174, rl.Color{70, 90, 115, 255})
+			skipped := 0
 			shown := 0
 			for pr, g in sw.profiles {
 				if pr.retired || pr.team_idx != app.selected_team {continue}
-				if shown >= 22 {break}
+				if skipped < app.list_scroll {skipped += 1; continue}
+				if shown >= 21 {break}
 				ps := sw.players[g]
 				pos := pr.gk >= 15 ? "GK" : (pr.defender >= 15 ? "DEF" : (pr.midfielder >= 15 ? "MID" : "FWD"))
 				age := season.player_age(pr, sw.today)
 				val := season.estimate_player_value(pr, sw.today)
+				ctr := pr.contract_years_left <= 0 ? "FREE" : fmt.tprintf("%dy", pr.contract_years_left)
 				stat := ps.injury_idx >= 0 ? "INJ" : "Fit"
-				line := fmt.tprintf("%-25s  %-3s  %2d %3d  %3d%%   %3d  %3d  %-8s  %-6s  %s",
+				ry := i32(182 + shown*26)
+				line := fmt.tprintf("%-25s  %-3s  %2d %3d  %3d%%   %3d  %3d  %-8s  %-6s %-4s %s",
 					player_name(&app, pr.staff_id), pos, age, pr.current_ability, int(ps.condition)/100,
-					pr.appearances, pr.goals, fmt_money(val), fmt_money(pr.weekly_wage), stat)
-				col := ps.injury_idx >= 0 ? rl.Color{235, 110, 110, 255} : (pr.is_regen ? rl.Color{145, 230, 185, 255} : rl.RAYWHITE)
-				rl.DrawText(cstr(line), 24, i32(182 + shown*25), 15, col)
+					pr.appearances, pr.goals, fmt_money(val), fmt_money(pr.weekly_wage), ctr, stat)
+				col := ps.injury_idx >= 0 ? rl.Color{235, 110, 110, 255} : (pr.contract_years_left <= 1 ? rl.Color{250, 220, 100, 255} : (pr.is_regen ? rl.Color{145, 230, 185, 255} : rl.RAYWHITE))
+				rl.DrawText(cstr(line), 24, ry+2, 15, col)
+				if is_my_club && !app.has_live_match && pr.contract_years_left <= 2 {
+					if draw_button({1080, f32(ry-2), 96, 22}, "Renew +3y", false, pr.contract_years_left <= 1) {
+						if season.renew_managed_player_contract(&app.mw, g, 3) {
+							app.status_msg = fmt.tprintf("Renewed contract for %s!", player_name(&app, pr.staff_id))
+						}
+					}
+				}
 				shown += 1
 			}
 
 		case .Transfers:
 			tw := managed_world(&app)
 			mt_info := tw.teams[app.mw.managed_team]
-			rl.DrawText(cstr(fmt.tprintf("Transfer Market (%s) — %s | Budget: %s | Balance: %s",
-				tw.competition_name, mt_info.name, fmt_money(mt_info.transfer_budget), fmt_money(mt_info.balance))), 24, 116, 18, rl.Color{140, 210, 165, 255})
+			rl.DrawText(cstr(fmt.tprintf("Scouting & Transfers (Prem + Div1) — %s | Budget: %s | Balance: %s",
+				mt_info.name, fmt_money(mt_info.transfer_budget), fmt_money(mt_info.balance))), 24, 116, 18, rl.Color{140, 210, 165, 255})
 			for fl, fidx in ([5]string{"ALL", "GK", "DEF", "MID", "FWD"}) {
-				if draw_button({f32(24 + fidx*76), 148, 68, 28}, fl, app.transfer_pos_filt == fidx) {
+				if draw_button({f32(24 + fidx*72), 148, 66, 28}, fl, app.transfer_pos_filt == fidx) {
 					app.transfer_pos_filt = fidx
+					app.list_scroll = 0
 				}
 			}
-			rl.DrawText("Player                     Club                  Pos Age  CA   Value", 24, 186, 16, rl.Color{160, 185, 210, 255})
-			rl.DrawLine(20, 206, 780, 206, rl.Color{70, 90, 115, 255})
-			min_ca := app.mw.managed_div == 0 ? i16(135) : i16(105)
+			if draw_button({400, 148, 155, 28}, "Wonderkids (<=21)", app.scout_wonderkids) {
+				app.scout_wonderkids = !app.scout_wonderkids
+				app.list_scroll = 0
+			}
+			if draw_button({564, 148, 145, 28}, "Bosman (<=1y)", app.scout_bosman) {
+				app.scout_bosman = !app.scout_bosman
+				app.list_scroll = 0
+			}
+			rl.DrawText("Player                     Club                  Pos Age CA  Ctr   Fee", 24, 186, 16, rl.Color{160, 185, 210, 255})
+			rl.DrawLine(20, 206, 825, 206, rl.Color{70, 90, 115, 255})
+			hits := season.search_players(&app.mw, season.Scout_Query{
+				pos_filter   = app.transfer_pos_filt,
+				max_age      = app.scout_wonderkids ? 21 : 0,
+				min_ca       = app.scout_bosman ? i16(90) : (app.scout_wonderkids ? i16(100) : i16(125)),
+				bosman_only  = app.scout_bosman,
+				exclude_div  = app.mw.managed_div,
+				exclude_team = app.mw.managed_team,
+				limit        = 120,
+			}, context.temp_allocator)
+			max_sc := max(0, len(hits) - 18)
+			sc_off := clamp(app.list_scroll, 0, max_sc)
 			shown_t := 0
-			for pr, g in tw.profiles {
-				if pr.retired || pr.team_idx == app.mw.managed_team || pr.current_ability < min_ca {continue}
-				pos_id := pr.gk >= 15 ? 1 : (pr.defender >= 15 ? 2 : (pr.midfielder >= 15 ? 3 : 4))
-				if app.transfer_pos_filt != 0 && app.transfer_pos_filt != pos_id {continue}
-				if shown_t >= 19 {break}
-				pos := pos_id == 1 ? "GK" : (pos_id == 2 ? "DEF" : (pos_id == 3 ? "MID" : "FWD"))
-				age := season.player_age(pr, tw.today)
-				val := season.estimate_player_value(pr, tw.today)
+			for i in sc_off..<len(hits) {
+				if shown_t >= 18 {break}
+				h := hits[i]
+				pos := h.pos_id == 1 ? "GK" : (h.pos_id == 2 ? "DEF" : (h.pos_id == 3 ? "MID" : "FWD"))
+				ctr := h.contract_years_left <= 0 ? "FREE" : fmt.tprintf("%dy", h.contract_years_left)
+				fee_s := h.asking_fee == 0 ? "FREE" : fmt_money(h.asking_fee)
 				ry := i32(214 + shown_t*28)
-				line := fmt.tprintf("%-25s  %-20s  %-3s  %2d %3d  %s",
-					player_name(&app, pr.staff_id), tw.teams[pr.team_idx].name, pos, age, pr.current_ability, fmt_money(val))
-				rl.DrawText(cstr(line), 24, ry+4, 15, rl.RAYWHITE)
-				can_afford := val <= mt_info.transfer_budget && !app.has_live_match
-				if draw_button({690, f32(ry), 82, 24}, "Buy", false, can_afford) {
-					res := season.attempt_transfer(tw, app.mw.managed_team, g, val)
+				line := fmt.tprintf("%-25s  %-20s  %-3s  %2d %3d %-4s %s",
+					player_name(&app, h.staff_id), h.club_name, pos, h.age, h.ca, ctr, fee_s)
+				col := h.asking_fee == 0 ? rl.Color{140, 235, 175, 255} : rl.RAYWHITE
+				rl.DrawText(cstr(line), 24, ry+4, 15, col)
+				can_afford := h.asking_fee <= mt_info.transfer_budget && !app.has_live_match
+				btn_lbl := h.asking_fee == 0 ? "Sign Free" : "Buy"
+				if draw_button({725, f32(ry), 92, 24}, btn_lbl, false, can_afford) {
+					res := season.attempt_multi_league_transfer(&app.mw, app.mw.managed_div, app.mw.managed_team, h.div_idx, h.player_g, h.asking_fee)
 					if res == .Accepted {
-						app.status_msg = fmt.tprintf("Signed %s for %s!", player_name(&app, pr.staff_id), fmt_money(val))
+						app.status_msg = fmt.tprintf("Signed %s (%s)!", player_name(&app, h.staff_id), fee_s)
 					} else {
 						app.status_msg = fmt.tprintf("Transfer failed: %v", res)
 					}
 				}
 				shown_t += 1
 			}
-			rl.DrawText("Recent Division Transfers", 810, 186, 17, rl.Color{160, 185, 210, 255})
-			rl.DrawLine(806, 206, 1220, 206, rl.Color{70, 90, 115, 255})
+			rl.DrawText("Recent Division Transfers", 845, 186, 17, rl.Color{160, 185, 210, 255})
+			rl.DrawLine(840, 206, 1220, 206, rl.Color{70, 90, 115, 255})
 			tr_start := max(0, len(tw.transfers) - 18)
 			for i in tr_start..<len(tw.transfers) {
 				tr := tw.transfers[i]
 				tline := fmt.tprintf("%s -> %s (%s)",
 					player_name(&app, tr.staff_id), tw.teams[tr.to_team_idx].name, fmt_money(tr.fee))
-				rl.DrawText(cstr(tline), 810, i32(216 + (i - tr_start)*28), 14, rl.Color{195, 215, 235, 255})
+				rl.DrawText(cstr(tline), 845, i32(216 + (i - tr_start)*28), 14, rl.Color{195, 215, 235, 255})
 			}
 
 		case .Cup:

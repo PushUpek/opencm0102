@@ -251,6 +251,7 @@ serialize :: proc(w: ^season.Season_World, allocator := context.allocator) -> []
 		w_i16(&body, pr.goals)
 		w_i16(&body, pr.yellow_cards)
 		w_u64(&body, u64(pr.weekly_wage))
+		w_i8(&body, pr.contract_years_left)
 		w_bool(&body, pr.retired)
 		w_bool(&body, pr.is_regen)
 	}
@@ -466,6 +467,7 @@ deserialize :: proc(
 		wg_u64: u64
 		if wg_u64, ok = r_u64(&rd); !ok {return {}, .Truncated}
 		pr.weekly_wage = i64(wg_u64)
+		if pr.contract_years_left, ok = r_i8(&rd); !ok {return {}, .Truncated}
 		if pr.retired, ok = r_bool(&rd); !ok {return {}, .Truncated}
 		if pr.is_regen, ok = r_bool(&rd); !ok {return {}, .Truncated}
 		append(&w.profiles, pr)

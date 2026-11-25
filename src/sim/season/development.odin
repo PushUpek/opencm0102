@@ -62,7 +62,10 @@ apply_offseason_development :: proc(
 			sum.declined += 1
 		}
 
-		// Recompute weekly wage after progression
+		// Decrement contract duration and recompute weekly wage after progression
+		if pr.contract_years_left > 0 {
+			pr.contract_years_left -= 1
+		}
 		pr.weekly_wage = estimate_player_wage(pr)
 	}
 
@@ -96,8 +99,9 @@ apply_offseason_development :: proc(
 			gk              = old.gk,
 			defender        = old.defender,
 			midfielder      = old.midfielder,
-			attacker        = old.attacker,
-			is_regen        = true,
+			attacker            = old.attacker,
+			contract_years_left = 4,
+			is_regen            = true,
 		}
 		new_pr.weekly_wage = estimate_player_wage(new_pr)
 
