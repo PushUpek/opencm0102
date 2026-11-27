@@ -765,12 +765,12 @@ play_match_event_sfx :: proc(ms: ^Media_State, kind: season.Match_Event_Kind) {
 		if ms.has_goal {rl.PlaySound(ms.snd_goal)}
 	case .Half_Time, .Full_Time:
 		if ms.has_whistle {rl.PlaySound(ms.snd_whistle)}
-	case .Yellow_Card:
+	case .Yellow_Card, .Red_Card:
 		if ms.has_card {rl.PlaySound(ms.snd_card)}
 	case .Foul:
 		if ms.has_foul {rl.PlaySound(ms.snd_foul)}
 	case .Corner:
 		if ms.has_crowd {rl.PlaySound(ms.snd_crowd)}
-	case .Shot_Saved, .Shot_Wide, .Injury, .Substitution:
+	case .Shot_Saved, .Shot_Wide, .Injury, .Substitution, .Free_Kick, .Throw_In, .Offside, .Commentary:
 	}
 }

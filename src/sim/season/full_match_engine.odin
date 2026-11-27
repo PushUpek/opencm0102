@@ -429,6 +429,81 @@ start_live_match_full_engine :: proc(
 	return lm, true
 }
 
+// Start a custom (Friendly / Cup) Live_Match_State backed by the 1:1 CM 01/02 match engine.
+start_live_match_full_engine_custom :: proc(
+	w: ^Season_World,
+	assets: ^Full_Engine_Assets,
+	kind: Match_Kind,
+	home_idx, away_idx: int,
+	home_tactic, away_tactic: Team_Tactic,
+	max_subs_named, max_subs_used: int,
+) -> (lm: Live_Match_State, ok: bool) {
+	lm, ok = start_live_match_custom(w, kind, home_idx, away_idx, home_tactic, away_tactic, max_subs_named, max_subs_used)
+	if !ok {return {}, false}
+	if assets == nil || !assets.loaded {return lm, true}
+
+	sess := new(Full_Engine_Session)
+	sess.assets = assets
+	mem.dynamic_arena_init(&sess.json_arena, context.allocator, context.allocator)
+	j_alloc := mem.dynamic_arena_allocator(&sess.json_arena)
+
+	sess.state = new(m.Match_State)
+	s := sess.state
+	copy(s.fixture.arena[:], assets.base_arena)
+	s.loop_choice_context = assets.choice_ctx
+	s.loop_choice_known = true
+
+	if json.unmarshal(assets.refresh_json, &sess.refresh, allocator = j_alloc) != nil ||
+	   !m.loop_refresh_context_init(s, &sess.refresh) {
+		destroy_full_engine_session(sess)
+		return lm, true
+	}
+	s.loop_refresh_context = &sess.refresh
+
+	if m.read_u32(s.fixture.arena[:], 0xFF000) == 0x314B4E4C {
+		s.registry_known = true
+		s.angles_known = true
+		ptr := m.read_u32(s.fixture.arena[:], 0xFF004)
+		if ptr >= m.FIXTURE_BASE && ptr - m.FIXTURE_BASE + 814 <= m.ARENA_LEN {
+			for &angle, j in s.model.angles {
+				angle = i16(m.read_u16(s.fixture.arena[:], int(ptr - m.FIXTURE_BASE) + j*2))
+			}
+		}
+		for &ident, j in s.registry_identities {
+			ptr_id := m.read_u32(s.fixture.arena[:], m.PLAYERS + j*m.STRIDE + 0x69)
+			if ptr_id == 0 {ident = {index = -1}; continue}
+			if ptr_id >= m.FIXTURE_BASE && ptr_id - m.FIXTURE_BASE + 4 <= m.ARENA_LEN {
+				ident = {index = i32(m.read_u32(s.fixture.arena[:], int(ptr_id - m.FIXTURE_BASE))), pointer = ptr_id}
+			}
+		}
+	}
+	if !fe_restore_registry(assets.registry_start, &sess.registry) {
+		destroy_full_engine_session(sess)
+		return lm, true
+	}
+	s.loop_event_registry = &sess.registry
+
+	mixed := w.rng.crt * 2654435761 + u32(home_idx + 17) * 1013904223 + u32(away_idx + 3) * 1664525
+	idx := w.rng.index != 0 ? (w.rng.index % 51000) : int(mixed % 50000)
+	s.model.random = r.State{crt = mixed, index = idx, bias = 0}
+	s.model.precision = assets.canonical_prec
+	a := s.fixture.arena[:]
+	for side in 0..<2 {
+		sq := &lm.squads[side]
+		for slot in 0..<min(11, sq.starter_n) {
+			q := m.PLAYERS + (side*20 + slot)*m.STRIDE
+			cond := clamp(w.players[sq.starters[slot]].condition, i16(5000), i16(10000))
+			m.put_u16(a, q + 0x35, u16(cond))
+		}
+	}
+	apply_tactic_to_arena(sess, 0, home_tactic)
+	apply_tactic_to_arena(sess, 1, away_tactic)
+
+	lm.full_engine = sess
+	sync_pitch_snapshot(sess, &lm.pitch)
+	return lm, true
+}
+
 // Apply mentality & tackling flags live into the 1 MiB CM 01/02 tactic block (0x9766 + side*0x18E3).
 apply_tactic_to_arena :: proc(sess: ^Full_Engine_Session, side: int, tac: Team_Tactic) {
 	if sess == nil || sess.state == nil || side < 0 || side > 1 {return}
@@ -642,23 +717,140 @@ step_full_engine_minute :: proc(w: ^Season_World, lm: ^Live_Match_State, table: 
 		}
 	}
 
+	// Populate authentic CM 01/02 Match Day telemetry (Action Zones, Match Stats, Player Stats,
+	// Last 5 Mins, concurrent Latest Scores, Red Cards & commentary) on non-canonical live matches
+	// without touching canonical PRNG verification paths.
+	if !sess.use_canonical_rng {
+		att_s := lm.possession_ticks[0] >= lm.possession_ticks[1] ? 0 : 1
+		if lm.pitch.active {
+			for side in 0..<2 {
+				for sl in 0..<11 {
+					if lm.pitch.players[side][sl].has_ball {att_s = side}
+				}
+			}
+		}
+		update_minute_telemetry(w, lm, att_s, table)
+		step_concurrent_matches(lm)
+
+		// Synthesize non-goal tactical telemetry (shots saved/wide, corners, fouls, cards, throw-ins)
+		// from the world PRNG so Match Stats / Match Report / commentary bar stay lively every minute.
+		ev_r, ok_ev := r.bounded(&w.rng, table, 1000, w.precision)
+		if ok_ev {
+			def_s := 1 - att_s
+			sq_att := &lm.squads[att_s]
+			sq_def := &lm.squads[def_s]
+			if ev_r < 110 && sq_att.starter_n > 0 && sq_def.starter_n > 0 {
+				sl := min(sq_att.starter_n - 1, 5 + int(ev_r % 6))
+				sg := sq_att.starters[sl]
+				kg := sq_def.starters[0]
+				lm.shots[att_s] += 1
+				lm.pstats[att_s][sl].shots += 1
+				if ev_r < 55 {
+					lm.shots_on_target[att_s] += 1
+					lm.pstats[att_s][sl].shots_on += 1
+					lm.pstats[def_s][0].rating = min(10, lm.pstats[def_s][0].rating + 1)
+					lm.last_comm_side = def_s
+					append(&lm.events, Match_Event{
+						minute = max(1, lm.minute), kind = .Shot_Saved, side = att_s,
+						player_staff_id = w.profiles[sg].staff_id, other_staff_id = w.profiles[kg].staff_id,
+					})
+					if ev_r < 22 {
+						lm.corners[att_s] += 1
+						append(&lm.events, Match_Event{minute = max(1, lm.minute), kind = .Corner, side = att_s})
+					}
+				} else {
+					lm.last_comm_side = att_s
+					append(&lm.events, Match_Event{
+						minute = max(1, lm.minute), kind = .Shot_Wide, side = att_s,
+						player_staff_id = w.profiles[sg].staff_id,
+					})
+				}
+			} else if ev_r < 185 && sq_def.starter_n > 0 {
+				dsl := int(ev_r) % sq_def.starter_n
+				if sq_def.sent_off[dsl] {dsl = (dsl + 1) % sq_def.starter_n}
+				fg := sq_def.starters[dsl]
+				lm.fouls[def_s] += 1
+				lm.free_kicks[att_s] += 1
+				yc_lim: i32 = sq_def.tactic.tackling == .Hard ? 140 : 128
+				if ev_r < yc_lim {
+					lm.yellows[def_s] += 1
+					sq_def.yellow_cards_slot[dsl] += 1
+					lm.pstats[def_s][dsl].yellow_count += 1
+					lm.pstats[def_s][dsl].rating = max(4, lm.pstats[def_s][dsl].rating - 1)
+					if lm.kind == .League {w.profiles[fg].yellow_cards += 1; w.yellow_cards += 1}
+					lm.last_comm_side = def_s
+					if sq_def.yellow_cards_slot[dsl] >= 2 && dsl > 0 {
+						sq_def.sent_off[dsl] = true
+						sq_def.sent_off_min[dsl] = max(1, lm.minute)
+						lm.pstats[def_s][dsl].sent_off = true
+						lm.pstats[def_s][dsl].sent_off_min = max(1, lm.minute)
+						lm.reds[def_s] += 1
+						if def_s == lm.user_side {
+							lm.auto_pause_reason = "Player sent off (second yellow)! Adjust your tactics."
+						}
+						append(&lm.events, Match_Event{
+							minute = max(1, lm.minute), kind = .Red_Card, side = def_s,
+							player_staff_id = w.profiles[fg].staff_id,
+						})
+					} else {
+						append(&lm.events, Match_Event{
+							minute = max(1, lm.minute), kind = .Yellow_Card, side = def_s,
+							player_staff_id = w.profiles[fg].staff_id,
+						})
+					}
+				} else {
+					lm.last_comm_side = att_s
+					append(&lm.events, Match_Event{
+						minute = max(1, lm.minute), kind = .Foul, side = def_s,
+						player_staff_id = w.profiles[fg].staff_id,
+					})
+				}
+			} else if ev_r < 240 {
+				lm.throw_ins[att_s] += 1
+				lm.last_comm_side = att_s
+				append(&lm.events, Match_Event{minute = max(1, lm.minute), kind = .Throw_In, side = att_s})
+			} else if ev_r < 265 && sq_att.starter_n > 0 {
+				lm.offsides[att_s] += 1
+				lm.last_comm_side = att_s
+				osg := sq_att.starters[min(sq_att.starter_n - 1, 9)]
+				append(&lm.events, Match_Event{
+					minute = max(1, lm.minute), kind = .Offside, side = att_s,
+					player_staff_id = w.profiles[osg].staff_id,
+				})
+			} else if ev_r < 420 && sq_att.starter_n > 1 {
+				// Crisp live pass/buildup commentary line
+				s1 := int(ev_r) % sq_att.starter_n
+				s2 := (s1 + 2) % sq_att.starter_n
+				lm.last_comm_side = att_s
+				append(&lm.events, Match_Event{
+					minute = max(1, lm.minute), kind = .Commentary, side = att_s,
+					player_staff_id = w.profiles[sq_att.starters[s1]].staff_id,
+					other_staff_id  = w.profiles[sq_att.starters[s2]].staff_id,
+				})
+			}
+		}
+	}
+
+	ht_end := sess.use_canonical_rng ? 45 : (45 + lm.stoppage_1st)
+	ft_end := sess.use_canonical_rng ? 90 : (90 + lm.stoppage_2nd)
 	if sess.engine_done {
-		lm.minute = 90
+		lm.minute = max(90, ft_end)
 		lm.phase = .Full_Time
-		append(&lm.events, Match_Event{minute = 90, kind = .Full_Time, side = -1})
+		append(&lm.events, Match_Event{minute = lm.minute, kind = .Full_Time, side = -1})
 		sync_pitch_snapshot(sess, &lm.pitch)
 		return true
 	}
 
-	lm.minute = min(90, max(target_min, int(i16(m.read_u16(a, 0x8ED0))) / 11))
-	if lm.phase == .First_Half && lm.minute >= 45 {
-		lm.minute = 45
+	lm.minute = min(ft_end, max(target_min, int(i16(m.read_u16(a, 0x8ED0))) / 11))
+	if lm.phase == .First_Half && lm.minute >= ht_end {
+		lm.minute = ht_end
 		lm.phase = .Half_Time
-		append(&lm.events, Match_Event{minute = 45, kind = .Half_Time, side = -1})
-	} else if lm.phase == .Second_Half && lm.minute >= 90 {
-		lm.minute = 90
+		lm.ht_goals = lm.goals
+		append(&lm.events, Match_Event{minute = lm.minute, kind = .Half_Time, side = -1})
+	} else if lm.phase == .Second_Half && lm.minute >= ft_end {
+		lm.minute = ft_end
 		lm.phase = .Full_Time
-		append(&lm.events, Match_Event{minute = 90, kind = .Full_Time, side = -1})
+		append(&lm.events, Match_Event{minute = lm.minute, kind = .Full_Time, side = -1})
 	}
 	sync_pitch_snapshot(sess, &lm.pitch)
 	return true

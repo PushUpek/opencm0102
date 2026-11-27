@@ -530,6 +530,99 @@ draw_league_stats_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y,
 
 draw_match_report_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h: f32) {
 	th := current_theme(&app.media)
+
+	// Prefer the real saved Match_Report_Summary from the user's played match!
+	if app.last_match_report.valid {
+		rep := &app.last_match_report
+		hk := club_kit_colors(&app.media, rep.home_club_id)
+		ak := club_kit_colors(&app.media, rep.away_club_id)
+
+		half_w := (cw - 4) * 0.5
+		score_box: f32 = 46
+		draw_bevel_rect({cx, 10, half_w, 58}, hk.bg, rl.WHITE, rl.BLACK)
+		ui_text(&app.media, rep.home_name, cx + 14, 24, 24, hk.fg, .Bold, true)
+		draw_bevel_rect({cx + half_w - score_box - 5, 15, score_box, 48}, rl.Color{220, 222, 226, 255}, rl.WHITE, rl.Color{64, 64, 64, 255})
+		ui_text_center(&app.media, fmt.tprintf("%d", rep.home_goals), cx + half_w - score_box * 0.5 - 5, 24, 28, rl.BLACK, .Bold)
+
+		rx_sc := cx + half_w + 4
+		draw_bevel_rect({rx_sc, 10, half_w, 58}, ak.bg, rl.WHITE, rl.BLACK)
+		ui_text(&app.media, rep.away_name, rx_sc + 14, 24, 24, ak.fg, .Bold, true)
+		draw_bevel_rect({rx_sc + half_w - score_box - 5, 15, score_box, 48}, rl.Color{220, 222, 226, 255}, rl.WHITE, rl.Color{64, 64, 64, 255})
+		ui_text_center(&app.media, fmt.tprintf("%d", rep.away_goals), rx_sc + half_w - score_box * 0.5 - 5, 24, 28, rl.BLACK, .Bold)
+
+		rl.DrawRectangle(i32(cx), i32(tab_y), i32(cw), 28, rl.Color{24, 28, 36, 200})
+		ui_text_center(&app.media, fmt.tprintf("%s  |  %s (HT %d-%d)  |  %s  |  Att: %d  |  Ref: %s",
+			fmt_cm_date(rep.match_date), rep.competition_name, rep.ht_home_goals, rep.ht_away_goals,
+			rep.venue_name, rep.attendance, rep.referee_name),
+			cx + cw * 0.5, tab_y + 6, 12, th.text_yellow, .Narrow_Bold, true)
+
+		py := tab_y + 34
+		ph := bot_tab_y - py - 8
+		lw := (cw - 10) * 0.5
+		rl.DrawRectangle(i32(cx), i32(py), i32(lw), i32(ph), th.panel_bg)
+		rl.DrawRectangle(i32(cx + lw + 10), i32(py), i32(lw), i32(ph), th.panel_bg)
+
+		// Left: Real Player Ratings (Home & Away side by side)
+		ui_text_center(&app.media, "Player Ratings", cx + lw * 0.5, py + 6, 15, th.text_yellow, .Bold, true)
+		col_r := (lw - 14) * 0.5
+		for s in 0..<min(11, rep.home_lineup_n) {
+			ry := py + 30 + f32(s * 24)
+			ui_text(&app.media, player_name(app, rep.home_staff_ids[s]), cx + 8, ry + 2, 12, rl.WHITE, .Narrow_Bold, true)
+			ui_text_right(&app.media, fmt.tprintf("%d", rep.home_ratings[s]), cx + col_r, ry + 2, 13, th.text_cyan, .Bold)
+		}
+		for s in 0..<min(11, rep.away_lineup_n) {
+			ry := py + 30 + f32(s * 24)
+			ui_text(&app.media, player_name(app, rep.away_staff_ids[s]), cx + col_r + 12, ry + 2, 12, rl.WHITE, .Narrow_Bold, true)
+			ui_text_right(&app.media, fmt.tprintf("%d", rep.away_ratings[s]), cx + lw - 8, ry + 2, 13, th.text_cyan, .Bold)
+		}
+
+		// Right: Real Match Stats + Key Events Log
+		rx := cx + lw + 10
+		ui_text_center(&app.media, "Match Summary & Key Events", rx + lw * 0.5, py + 6, 15, th.text_yellow, .Bold, true)
+		stats_s := fmt.tprintf("Shots: %d-%d (On Target %d-%d)  |  Corners: %d-%d  |  Cards: Y %d-%d R %d-%d",
+			rep.shots[0], rep.shots[1], rep.shots_on[0], rep.shots_on[1],
+			rep.corners[0], rep.corners[1], rep.yellows[0], rep.yellows[1], rep.reds[0], rep.reds[1])
+		ui_text_center(&app.media, stats_s, rx + lw * 0.5, py + 28, 11, th.text_cyan, .Narrow_Bold, true)
+		rl.DrawLine(i32(rx + 6), i32(py + 46), i32(rx + lw - 6), i32(py + 46), th.line_col)
+
+		vis_e := max(8, int((ph - 56) / 21))
+		draw_cm_scrollbar(&app.media, rx + lw - 20, py + 50, ph - 54, &app.list_scroll, len(rep.events), vis_e, app.confirm_quit)
+		off := clamp(app.list_scroll, 0, max(0, len(rep.events) - vis_e))
+		for i in 0..<min(vis_e, len(rep.events) - off) {
+			ev := rep.events[off + i]
+			ry := py + 50 + f32(i * 21)
+			ui_text(&app.media, fmt.tprintf("%2d'", ev.minute), rx + 8, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+			p1 := player_name(app, ev.player_staff_id)
+			txt := fmt.tprintf("%v — %s", ev.kind, p1)
+			switch ev.kind {
+			case .Goal:         txt = fmt.tprintf("GOAL!! %s", p1)
+			case .Red_Card:     txt = fmt.tprintf("SENT OFF: %s", p1)
+			case .Yellow_Card:  txt = fmt.tprintf("Booked: %s", p1)
+			case .Injury:       txt = fmt.tprintf("Injured: %s", p1)
+			case .Substitution: txt = fmt.tprintf("Sub: %s on", p1)
+			case .Shot_Saved:   txt = fmt.tprintf("Shot saved (%s)", p1)
+			case .Shot_Wide:    txt = fmt.tprintf("Shot wide (%s)", p1)
+			case .Corner:       txt = "Corner kick"
+			case .Foul:         txt = fmt.tprintf("Foul by %s", p1)
+			case .Throw_In:     txt = "Throw-in"
+			case .Offside:      txt = fmt.tprintf("Offside (%s)", p1)
+			case .Commentary:   txt = fmt.tprintf("%s passes forward", p1)
+			case .Kick_Off:     txt = "Kick Off"
+			case .Half_Time:    txt = "Half Time"
+			case .Full_Time:    txt = "Full Time"
+			case .Free_Kick:    txt = "Free kick"
+			}
+			ui_text(&app.media, txt, rx + 42, ry + 2, 12, ev.kind == .Goal ? th.text_yellow : (ev.kind == .Red_Card ? rl.Color{255, 64, 64, 255} : rl.WHITE), .Narrow_Bold, true)
+		}
+
+		t4 := (cw - 9) / 4
+		if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t4, bot_tab_h}, "Fixtures") && !app.confirm_quit {switch_view(app, .Fixtures)}
+		if draw_cm_purple_tab(&app.media, {cx + t4 + 3, bot_tab_y, t4, bot_tab_h}, "League Table") && !app.confirm_quit {switch_view(app, .Table)}
+		if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*2, bot_tab_y, t4, bot_tab_h}, "Squad") && !app.confirm_quit {switch_view(app, .Squad)}
+		if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(app, .Inbox)}
+		return
+	}
+
 	dw := &app.mw.divisions[clamp(app.report_div, 0, max(0, app.mw.active_divisions - 1))]
 	if app.report_fixture < 0 || app.report_fixture >= len(dw.fixtures) {
 		switch_view(app, .Fixtures)

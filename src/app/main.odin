@@ -40,6 +40,11 @@ View_Mode :: enum {
 	League_Stats,
 	Match_Report,
 	Pre_Match,
+	Matchday_Fixtures,
+	Next_Match,
+	Pre_Match_Confirm,
+	Matchday_Results,
+	Nations_Clubs,
 	Match_Day,
 }
 
@@ -167,7 +172,19 @@ App_State :: struct {
 	should_quit:        bool,
 	confirm_quit:       bool,
 	match_show_pitch:   bool,
-	// Pre-match team selection state (allows picking XI, saving, or quitting before Kick Off)
+	// Authentic CM 01/02 Pre-Match, Post-Match, Day Phase & Sidebar Popup state
+	day_phase:                 season.Day_Phase,
+	sidebar_popup:             Sidebar_Popup,
+	pending:                   Pending_Match_Info,
+	matchday_rows:             [dynamic]Matchday_Row,
+	post_match_results_active: bool,
+	results_comp_name:         string,
+	results_kind:              season.Match_Kind,
+	last_match_report:         season.Match_Report_Summary,
+	in_match_tactics_side:     int, // -1=none, 0=home, 1=away
+	match_speed_popup:         bool,
+	squad_pick_slot:           int,
+	// Pre-match team selection state (legacy fallback)
 	has_pre_match:      bool,
 	pre_match_fixture:  int,
 	pre_match_squad:    season.Live_Squad,
@@ -492,9 +509,9 @@ fmt_ordinal :: proc(n: int) -> string {
 bg_for_view :: proc(v: View_Mode) -> Bg_Kind {
 	switch v {
 	case .Main_Menu, .Quick_Start, .Game_Settings, .Hall_Of_Fame, .Credits, .Websites, .New_Game: return .Default_Pic
-	case .Table, .Fixtures, .League_Stats:      return .Default2
+	case .Table, .Fixtures, .League_Stats, .Matchday_Fixtures, .Matchday_Results, .Nations_Clubs: return .Default2
 	case .Inbox, .Finances, .Manager_Profile:   return .Board
-	case .Squad, .Player_Profile, .Club_Info, .Pre_Match: return .Team
+	case .Squad, .Player_Profile, .Club_Info, .Pre_Match, .Next_Match, .Pre_Match_Confirm: return .Team
 	case .Tactics, .Training:                   return .Training
 	case .Transfers:                            return .Transfer
 	case .Cup, .Europe:                         return .Trophy
@@ -571,7 +588,12 @@ format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: str
 	case .Injury:       return fmt.tprintf("%2d'  INJURY: %s (%s) has picked up a knock!", ev.minute, p1, club), rl.Color{255, 110, 110, 255}, false
 	case .Substitution: return fmt.tprintf("%2d'  SUB (%s): %s replaces %s.", ev.minute, club, p1, p2), rl.Color{0, 238, 255, 255}, false
 	case .Half_Time:    return "45'  HALF TIME! Make tactical tweaks or substitutions.", rl.Color{135, 242, 165, 255}, false
-	case .Full_Time:    return "90'  FULL TIME! Click Finish Match to update the league.", rl.Color{135, 242, 165, 255}, false
+	case .Full_Time:    return "90'  FULL TIME! Click Continue Game to view results.", rl.Color{135, 242, 165, 255}, false
+	case .Red_Card:     return fmt.tprintf("%2d'  RED CARD!! %s (%s) is sent off!", ev.minute, p1, club), rl.Color{255, 48, 48, 255}, false
+	case .Free_Kick:    return fmt.tprintf("%2d'  Free kick awarded to %s.", ev.minute, club), rl.Color{200, 210, 224, 255}, false
+	case .Throw_In:     return fmt.tprintf("%2d'  The ball's gone out for a throw-in.", ev.minute), rl.Color{210, 215, 224, 255}, false
+	case .Offside:      return fmt.tprintf("%2d'  %s (%s) is caught offside.", ev.minute, p1, club), rl.Color{205, 210, 220, 255}, false
+	case .Commentary:   return fmt.tprintf("%2d'  %s helps the ball on for %s.", ev.minute, p1, p2), rl.Color{236, 240, 248, 255}, false
 	}
 	return "", col, false
 }
@@ -808,8 +830,11 @@ main :: proc() {
 		opt_print_to_idx     = 1, // File (exact CM 01/02 default!)
 		match_speed_idx      = 2, // 0=Very Slow, 1=Slow, 2=Normal, 3=Fast, 4=Very Fast
 		sub_out_slot         = -1,
-		match_show_pitch     = true,
-		captain_slot         = 2,
+		match_show_pitch     = false, // Authentic CM 01/02 commentary bar default (Key P toggles 2D Pitch)
+		in_match_tactics_side = -1,
+		squad_pick_slot      = -1,
+		squad_view_mode      = 2, // Position(s) default
+		captain_slot         = -1, // Triggers authentic Please Confirm captain warning if unset!
 		tactic_swap_slot     = -1,
 		bid_mult_pct         = 100,
 		report_fixture       = -1,
@@ -2187,82 +2212,14 @@ main :: proc() {
 		if is_match_screen {
 			draw_match_day_sidebar(&app, sb_w, H)
 		} else {
-			// Left game.mbr: Authentic 8 beveled royal-blue boxes (exact CM 01/02 order!)
-			bx: f32 = 5
-			bw := sb_w - 11
-			modal_blk := app.confirm_quit || app.save_dialog.mode != .None
-			day_str, date_short := fmt_cm_sidebar_date(mw_div.today)
-			_ = draw_cm_sidebar_box(&app.media, {bx, 10, bw, 46}, day_str, date_short, th.text_yellow)
-
-			// Split <- | -> yellow vector arrows (full Back/Forward history stack!)
-			if draw_cm_arrow_box(&app.media, {bx, 60, bw * 0.5 - 1, 42}, false, can_back) && !modal_blk {
-				if e, ok := nav_go_back(&app.nav); ok {apply_nav_entry(&app, e)}
-			}
-			if draw_cm_arrow_box(&app.media, {bx + bw * 0.5 + 1, 60, bw * 0.5 - 1, 42}, true, nav_can_forward(&app.nav)) && !modal_blk {
-				if e, ok := nav_go_forward(&app.nav); ok {apply_nav_entry(&app, e)}
-			}
-
-			// Box 3: Continue Game (or Submit Team / Match Live!)
-			if app.has_live_match {
-				if draw_cm_sidebar_box(&app.media, {bx, 106, bw, 46}, "Match", "Live!", th.text_yellow, app.view == .Match_Day) && !modal_blk {
-					switch_view(&app, .Match_Day)
-				}
-			} else if app.has_pre_match {
-				if draw_cm_sidebar_box(&app.media, {bx, 106, bw, 46}, "Submit", "Team", th.text_yellow, app.view == .Pre_Match) && !modal_blk {
-					if app.view == .Pre_Match {_ = launch_submitted_match(&app)} else {switch_view(&app, .Pre_Match)}
-				}
-			} else {
-				if (draw_cm_sidebar_box(&app.media, {bx, 106, bw, 46}, "Continue", "Game", th.text_white) && !modal_blk) || advance_one {
-					advance_one_day_or_season(&app)
-				}
-			}
-
-			// Box 4: Managed Club Name in BRIGHT CYAN (opens Squad!)
-			club_short := len(mt.name) > 13 ? mt.name[:13] : mt.name
-			if draw_cm_sidebar_box(&app.media, {bx, 156, bw, 46}, club_short, "Squad", th.text_cyan, app.view == .Squad || app.view == .Finances || app.view == .Club_Info || app.view == .Training) && !modal_blk {
-				app.selected_div = app.mw.managed_div
-				app.selected_team = app.mw.managed_team
-				switch_view(&app, .Squad)
-			}
-			// Box 5: Competitions (Table / Cup / Europe / Stats)
-			if draw_cm_sidebar_box(&app.media, {bx, 206, bw, 46}, "Competitions", "", th.text_white, app.view == .Table || app.view == .Cup || app.view == .Europe || app.view == .League_Stats) && !modal_blk {
-				switch_view(&app, .Table)
-			}
-			// Box 6: Tactics & Team
-			if draw_cm_sidebar_box(&app.media, {bx, 256, bw, 46}, "Tactics", "& Team", th.text_white, app.view == .Tactics) && !modal_blk {
-				switch_view(&app, .Tactics)
-			}
-			// Box 7: Find (Player Search & Shortlist)
-			if draw_cm_sidebar_box(&app.media, {bx, 306, bw, 46}, "Find", "Players", th.text_white, app.view == .Transfers) && !modal_blk {
-				switch_view(&app, .Transfers)
-			}
-			// Box 8: Game Options (YELLOW — toggles classic GREEN flyout menu!)
-			if draw_cm_sidebar_box(&app.media, {bx, 356, bw, 46}, "Game", "Options", th.text_yellow, app.options_popup) && !modal_blk {
-				app.options_popup = !app.options_popup
-			}
-
-			// Iconic CM 01/02 BRIGHT RED "You Have News" indicator at bottom of game.mbr!
-			if unread > 0 {
-				news_r := rl.Rectangle{4, H - 54, sb_w - 9, 44}
-				if rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r) && rl.IsMouseButtonPressed(.LEFT) && !modal_blk {
-					switch_view(&app, .Inbox)
-				}
-				ui_text_center(&app.media, "You Have", sb_w * 0.5, H - 48, 14, rl.Color{255, 32, 32, 255}, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("News (%d)", unread), sb_w * 0.5, H - 30, 14, rl.Color{255, 32, 32, 255}, .Narrow_Bold, true)
-			} else {
-				news_r := rl.Rectangle{4, H - 46, sb_w - 9, 34}
-				if rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r) && rl.IsMouseButtonPressed(.LEFT) && !modal_blk {
-					switch_view(&app, .Inbox)
-				}
-				ui_text_center(&app.media, "News", sb_w * 0.5, H - 34, 13, th.text_muted, .Narrow_Bold, true)
-			}
+			draw_authentic_game_sidebar(&app, sb_w, H, advance_one)
 		}
 
 		// Handle keyboard actions (Matchday / Holiday / Save / Load)
 		if advance_matchday {
 			for _ in 0..<30 {
 				if season.is_multi_league_season_complete(&app.mw) {break}
-				if enter_live_match_if_today(&app) {break}
+				if detect_user_match_today(&app) {break}
 				if !season.step_multi_league_day(&app.mw, app.random_table) {break}
 			}
 		}
@@ -2519,12 +2476,12 @@ main :: proc() {
 
 			t5 := (cw - 12) / 5
 			_ = draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad", true)
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "General Info") && !app.confirm_quit {switch_view(&app, .Club_Info)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Finances") && !app.confirm_quit {switch_view(&app, .Finances)}
+			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "Transfers") && !app.confirm_quit {switch_view(&app, .Transfers)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match") && !app.confirm_quit {switch_view(&app, .Next_Match)}
 			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, is_my_club ? "Training" : "Take Control") && !app.confirm_quit {
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, is_my_club ? "Finances & Info" : "Take Control") && !app.confirm_quit {
 				if is_my_club {
-					switch_view(&app, .Training)
+					switch_view(&app, .Finances)
 				} else if !app.has_live_match {
 					app.mw.managed_club_id = t.club_id
 					season.locate_managed_club(&app.mw)
@@ -2532,22 +2489,30 @@ main :: proc() {
 				}
 			}
 
-			// Authentic CrossOver grey beveled toolbar row with REAL floating dropdowns!
+			// Authentic CrossOver grey beveled toolbar row with Clear Squad + Auto Pick + dropdowns!
 			tb_y := tab_y + tab_h + 4
 			view_names := [4]string{"Selection", "Contract", "Position(s)", "Stats"}
 			sort_names := [4]string{"Position", "Name", "Ability", "Value"}
 			filt_names := [6]string{"All", "GK", "DEF", "MID", "FWD", "Injured"}
-			sv_r := rl.Rectangle{cx, tb_y, 152, 22}
-			ss_r := rl.Rectangle{cx + 156, tb_y, 146, 22}
-			sf_r := rl.Rectangle{cx + cw - 138, tb_y, 138, 22}
+			sv_r := rl.Rectangle{cx, tb_y, 134, 22}
+			ss_r := rl.Rectangle{cx + 138, tb_y, 130, 22}
+			sf_r := rl.Rectangle{cx + cw - 126, tb_y, 126, 22}
 			if draw_cm_dropdown_btn(&app.media, sv_r, fmt.tprintf("View: %s", view_names[app.squad_view_mode % 4])) && !app.confirm_quit {
 				open_dropdown(&app.dropdown, .Squad_View, sv_r, view_names[:])
 			}
 			if draw_cm_dropdown_btn(&app.media, ss_r, fmt.tprintf("Sort: %s", sort_names[app.squad_sort_mode % 4])) && !app.confirm_quit {
 				open_dropdown(&app.dropdown, .Squad_Sort, ss_r, sort_names[:])
 			}
-			if draw_cm_grey_btn(&app.media, {cx + cw - 274, tb_y, 132, 22}, "Auto Pick XI", is_my_club, 12) && !app.confirm_quit && is_my_club {
-				app.custom_xi = season.select_matchday_squad(sw, app.selected_team, app.user_tactic)
+			if draw_cm_grey_btn(&app.media, {cx + cw - 356, tb_y, 108, 22}, "Clear Squad", is_my_club, 12) && !app.confirm_quit && is_my_club {
+				app.custom_xi.starter_n = 0
+				app.custom_xi.bench_n = 0
+				app.custom_xi_ready = true
+				set_status(&app, "Cleared squad selection — click blue slot boxes or Auto Pick XI.")
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw - 244, tb_y, 114, 22}, "Auto Pick XI", is_my_club, 12) && !app.confirm_quit && is_my_club {
+				max_n := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 5
+				max_u := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 3
+				app.custom_xi = season.select_matchday_squad_subs(sw, app.selected_team, app.user_tactic, max_n, max_u)
 				app.custom_xi_ready = true
 				set_status(&app, "Assistant picked strongest XI for current formation.")
 			}
@@ -2555,13 +2520,17 @@ main :: proc() {
 				open_dropdown(&app.dropdown, .Squad_Filter, sf_r, filt_names[:])
 			}
 
-			// Classic green position slot strip (GK, DL, DR, DC, DC, ML, MR, MC, MC, FC, FC, SB1..SB5)
+			// Classic green position slot strip (yellow = filled, white = empty; up to SB9 on Friendlies!)
 			strip_y := tb_y + 26
-			slots := [16]string{"GK", "DL", "DR", "DC", "DC", "ML", "MR", "MC", "MC", "FC", "FC", "SB1", "SB2", "SB3", "SB4", "SB5"}
-			sw_slot := (cw - 15) / 16
-			for sl, sidx in slots {
-				draw_bevel_rect({cx + f32(sidx)*(sw_slot + 1), strip_y, sw_slot, 22}, rl.Color{0, 108, 0, 238}, rl.Color{72, 192, 72, 235}, rl.Color{0, 44, 0, 245})
-				ui_text_center(&app.media, sl, cx + f32(sidx)*(sw_slot + 1) + sw_slot * 0.5, strip_y + 4, 11, rl.WHITE, .Narrow_Bold, true)
+			max_subs_show := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 5
+			total_slots := 11 + max_subs_show
+			slot_lbls := [20]string{"GK", "DL", "DR", "DC", "DC", "ML", "MR", "MC", "MC", "FC", "FC", "SB1", "SB2", "SB3", "SB4", "SB5", "SB6", "SB7", "SB8", "SB9"}
+			sw_slot := (cw - f32(total_slots - 1)) / f32(total_slots)
+			for sidx in 0..<total_slots {
+				filled := is_my_club && app.custom_xi_ready && ((sidx < 11 && sidx < app.custom_xi.starter_n) || (sidx >= 11 && (sidx - 11) < app.custom_xi.bench_n))
+				bg_sl := filled ? rl.Color{0, 108, 0, 238} : rl.Color{0, 68, 0, 225}
+				draw_bevel_rect({cx + f32(sidx)*(sw_slot + 1), strip_y, sw_slot, 22}, bg_sl, rl.Color{72, 192, 72, 235}, rl.Color{0, 44, 0, 245})
+				ui_text_center(&app.media, slot_lbls[sidx], cx + f32(sidx)*(sw_slot + 1) + sw_slot * 0.5, strip_y + 4, 10, filled ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
 			}
 
 			// Squad table panel
@@ -2645,66 +2614,144 @@ main :: proc() {
 				squad_idxs[j + 1] = key
 			}
 
-			pick_badge := make(map[int]string, 16, context.temp_allocator)
+			pick_badge := make(map[int]string, 20, context.temp_allocator)
 			if is_my_club {
-				ref_sq := app.custom_xi_ready ? app.custom_xi : season.select_matchday_squad(sw, app.selected_team, app.user_tactic)
-				for s in 0..<ref_sq.starter_n {pick_badge[ref_sq.starters[s]] = fmt.tprintf("%d", s + 1)}
-				for b in 0..<ref_sq.bench_n   {pick_badge[ref_sq.bench[b]]    = fmt.tprintf("S%d", b + 1)}
+				if !app.custom_xi_ready {
+					app.custom_xi = season.select_matchday_squad(sw, app.selected_team, app.user_tactic)
+					app.custom_xi_ready = true
+				}
+				for s in 0..<app.custom_xi.starter_n {pick_badge[app.custom_xi.starters[s]] = slot_lbls[min(s, 10)]}
+				for b in 0..<app.custom_xi.bench_n   {pick_badge[app.custom_xi.bench[b]]    = fmt.tprintf("SB%d", b + 1)}
 			}
 
-			vis_sq := max(10, int((sp_h - 28) / 23))
-			draw_cm_scrollbar(&app.media, cx + cw - 22, hy + 22, sp_h - 26, &app.list_scroll, len(squad_idxs), vis_sq, app.confirm_quit)
-			max_sq_off := max(0, len(squad_idxs) - vis_sq)
-			sq_off := clamp(app.list_scroll, 0, max_sq_off)
-			for shown in 0..<min(vis_sq, len(squad_idxs) - sq_off) {
-				g := squad_idxs[sq_off + shown]
-				pr := sw.profiles[g]
-				ps := sw.players[g]
-				pos := app.squad_view_mode == 2 ? player_short_pos(pr) : (pr.gk >= 15 ? "GK" : (pr.defender >= 15 ? "DEF" : (pr.midfielder >= 15 ? "MID" : "FWD")))
-				age := season.player_age(pr, sw.today)
-				val := season.estimate_player_value(pr, sw.today)
-				ctr := pr.contract_years_left <= 0 ? "FREE" : fmt.tprintf("%dy", pr.contract_years_left)
-				stat := ps.injury_idx >= 0 ? "Inj" : (app.squad_view_mode == 1 ? fmt.tprintf("%dy", pr.contract_years_left) : "Fit")
-				ry := hy + 22 + f32(shown * 23)
-				row_click_r := rl.Rectangle{cx + 42, ry, cw - 148, 22}
-				row_hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), row_click_r)
-				if row_hov {rl.DrawRectangleRec(row_click_r, th.row_hover)}
-				if row_hov && rl.IsMouseButtonPressed(.LEFT) {
-					app.selected_player_g = g
-					switch_view(&app, .Player_Profile)
+			// Authentic 2-column CM 01/02 Position(s) view with Inj (red) & Tir (orange) badges + clickable selection!
+			if app.squad_view_mode == 2 {
+				col_w2 := (cw - 36) * 0.5
+				vis_rows_col := max(10, int((sp_h - 14) / 26))
+				vis_total := vis_rows_col * 2
+				draw_cm_scrollbar(&app.media, cx + cw - 22, sp_y + 6, sp_h - 12, &app.list_scroll, len(squad_idxs), vis_total, app.confirm_quit)
+				sq_off := clamp(app.list_scroll, 0, max(0, len(squad_idxs) - vis_total))
+				for shown in 0..<min(vis_total, len(squad_idxs) - sq_off) {
+					g := squad_idxs[sq_off + shown]
+					pr := sw.profiles[g]
+					ps := sw.players[g]
+					col_i := shown / vis_rows_col
+					row_i := shown % vis_rows_col
+					rx := cx + 6 + f32(col_i) * (col_w2 + 8)
+					ry := sp_y + 8 + f32(row_i * 26)
+
+					// Clickable blue pick box on left to toggle player in/out of matchday squad!
+					pick_r := rl.Rectangle{rx, ry + 1, 38, 22}
+					p_lbl := pick_badge[g]
+					draw_cm_blue_badge(&app.media, pick_r, p_lbl, len(p_lbl) > 0 ? rl.WHITE : th.text_muted)
+					if is_my_club && !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), pick_r) && rl.IsMouseButtonPressed(.LEFT) {
+						if len(p_lbl) > 0 {
+							// Remove player from starters or bench
+							for s in 0..<app.custom_xi.starter_n {
+								if app.custom_xi.starters[s] == g {
+									for k := s; k + 1 < app.custom_xi.starter_n; k += 1 {app.custom_xi.starters[k] = app.custom_xi.starters[k+1]}
+									app.custom_xi.starter_n -= 1
+									break
+								}
+							}
+							for b in 0..<app.custom_xi.bench_n {
+								if app.custom_xi.bench[b] == g {
+									for k := b; k + 1 < app.custom_xi.bench_n; k += 1 {app.custom_xi.bench[k] = app.custom_xi.bench[k+1]}
+									app.custom_xi.bench_n -= 1
+									break
+								}
+							}
+						} else if ps.injury_idx < 0 {
+							// Add to next open starter slot or bench slot
+							if app.custom_xi.starter_n < 11 {
+								app.custom_xi.starters[app.custom_xi.starter_n] = g
+								app.custom_xi.starter_n += 1
+							} else if app.custom_xi.bench_n < max_subs_show {
+								app.custom_xi.bench[app.custom_xi.bench_n] = g
+								app.custom_xi.bench_n += 1
+							}
+						}
+					}
+
+					// Authentic red "Inj" or orange "Tir" badge right beside blue slot!
+					nm_x := rx + 44
+					if ps.injury_idx >= 0 {
+						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{198, 24, 24, 255}, rl.Color{255, 110, 110, 255}, rl.Color{90, 0, 0, 255})
+						ui_text_center(&app.media, "Inj", rx + 56, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nm_x = rx + 74
+					} else if ps.condition < 8200 {
+						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{196, 86, 0, 255}, rl.Color{255, 170, 64, 255}, rl.Color{96, 40, 0, 255})
+						ui_text_center(&app.media, "Tir", rx + 56, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nm_x = rx + 74
+					}
+
+					row_r := rl.Rectangle{nm_x, ry, col_w2 - (nm_x - rx), 23}
+					hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), row_r)
+					if hov {rl.DrawRectangleRec(row_r, th.row_hover)}
+					if hov && rl.IsMouseButtonPressed(.LEFT) {
+						app.selected_player_g = g
+						switch_view(&app, .Player_Profile)
+					}
+					ui_text(&app.media, player_name(&app, pr.staff_id), nm_x + 2, ry + 3, 15, hov ? th.text_yellow : rl.WHITE, .Bold, true)
+					ui_text_right(&app.media, player_short_pos(pr), rx + col_w2 - 4, ry + 4, 13, th.text_yellow, .Narrow_Bold, true)
 				}
-				// Authentic CM 01/02 blue pick square on far left (1..11 / S1..S5!)
-				p_lbl := pick_badge[g]
-				draw_cm_blue_badge(&app.media, {cx + 6, ry + 1, 30, 19}, p_lbl, len(p_lbl) > 0 && p_lbl[0] != 'S' ? th.text_yellow : th.text_white)
+			} else {
+				vis_sq := max(10, int((sp_h - 28) / 23))
+				draw_cm_scrollbar(&app.media, cx + cw - 22, hy + 22, sp_h - 26, &app.list_scroll, len(squad_idxs), vis_sq, app.confirm_quit)
+				max_sq_off := max(0, len(squad_idxs) - vis_sq)
+				sq_off := clamp(app.list_scroll, 0, max_sq_off)
+				for shown in 0..<min(vis_sq, len(squad_idxs) - sq_off) {
+					g := squad_idxs[sq_off + shown]
+					pr := sw.profiles[g]
+					ps := sw.players[g]
+					pos := pr.gk >= 15 ? "GK" : (pr.defender >= 15 ? "DEF" : (pr.midfielder >= 15 ? "MID" : "FWD"))
+					age := season.player_age(pr, sw.today)
+					val := season.estimate_player_value(pr, sw.today)
+					ctr := pr.contract_years_left <= 0 ? "FREE" : fmt.tprintf("%dy", pr.contract_years_left)
+					stat := ps.injury_idx >= 0 ? "Inj" : (ps.condition < 8200 ? "Tir" : (app.squad_view_mode == 1 ? fmt.tprintf("%dy", pr.contract_years_left) : "Fit"))
+					ry := hy + 22 + f32(shown * 23)
+					row_click_r := rl.Rectangle{cx + 42, ry, cw - 148, 22}
+					row_hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), row_click_r)
+					if row_hov {rl.DrawRectangleRec(row_click_r, th.row_hover)}
+					if row_hov && rl.IsMouseButtonPressed(.LEFT) {
+						app.selected_player_g = g
+						switch_view(&app, .Player_Profile)
+					}
+					p_lbl := pick_badge[g]
+					draw_cm_blue_badge(&app.media, {cx + 6, ry + 1, 30, 19}, p_lbl, len(p_lbl) > 0 && p_lbl[0] != 'S' ? th.text_yellow : th.text_white)
 
-				col := ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : (pr.contract_years_left <= 1 ? th.text_yellow : th.text_white)
-				ui_text(&app.media, player_name(&app, pr.staff_id), c_name, ry + 3, 14, col, .Narrow_Bold, true)
-				ui_text(&app.media, pos, c_pos, ry + 3, 13, th.text_yellow, .Narrow_Bold, true)
-				ui_text_right(&app.media, fmt.tprintf("%d", age), c_age, ry + 3, 13, th.text_white)
-				ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), c_ca, ry + 3, 13, th.text_yellow, .Narrow_Bold)
-				ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), c_cond, ry + 3, 13, th.text_white)
-				ui_text_right(&app.media, fmt.tprintf("%d", pr.appearances), c_apps, ry + 3, 13, th.text_muted)
-				ui_text_right(&app.media, fmt.tprintf("%d", pr.goals), c_gls, ry + 3, 13, th.text_white)
-				ui_text_right(&app.media, fmt_money(val), c_val, ry + 3, 13, rl.Color{136, 240, 168, 255})
-				ui_text_right(&app.media, fmt_wage(pr.weekly_wage), c_wage, ry + 3, 12, th.text_muted)
-				ui_text_right(&app.media, ctr, c_ctr, ry + 3, 12, pr.contract_years_left <= 1 ? th.text_yellow : th.text_white)
-				ui_text(&app.media, stat, c_stat, ry + 3, 12, ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : rl.Color{136, 240, 168, 255})
+					col := ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : (pr.contract_years_left <= 1 ? th.text_yellow : th.text_white)
+					ui_text(&app.media, player_name(&app, pr.staff_id), c_name, ry + 3, 14, col, .Narrow_Bold, true)
+					ui_text(&app.media, pos, c_pos, ry + 3, 13, th.text_yellow, .Narrow_Bold, true)
+					ui_text_right(&app.media, fmt.tprintf("%d", age), c_age, ry + 3, 13, th.text_white)
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), c_ca, ry + 3, 13, th.text_yellow, .Narrow_Bold)
+					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), c_cond, ry + 3, 13, th.text_white)
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.appearances), c_apps, ry + 3, 13, th.text_muted)
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.goals), c_gls, ry + 3, 13, th.text_white)
+					ui_text_right(&app.media, fmt_money(val), c_val, ry + 3, 13, rl.Color{136, 240, 168, 255})
+					ui_text_right(&app.media, fmt_wage(pr.weekly_wage), c_wage, ry + 3, 12, th.text_muted)
+					ui_text_right(&app.media, ctr, c_ctr, ry + 3, 12, pr.contract_years_left <= 1 ? th.text_yellow : th.text_white)
+					st_c := ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : (ps.condition < 8200 ? rl.Color{255, 160, 48, 255} : rl.Color{136, 240, 168, 255})
+					ui_text(&app.media, stat, c_stat, ry + 3, 12, st_c)
 
-				if is_my_club && !app.has_live_match && pr.contract_years_left <= 2 {
-					if draw_cm_small_btn(&app.media, {cx + cw - 98, ry + 1, 68, 20}, "Renew", false, pr.contract_years_left <= 1) && !app.confirm_quit {
-						if season.renew_managed_player_contract(&app.mw, g, 3) {
-							set_status(&app, fmt.tprintf("Renewed contract for %s!", player_name(&app, pr.staff_id)))
+					if is_my_club && !app.has_live_match && pr.contract_years_left <= 2 {
+						if draw_cm_small_btn(&app.media, {cx + cw - 98, ry + 1, 68, 20}, "Renew", false, pr.contract_years_left <= 1) && !app.confirm_quit {
+							if season.renew_managed_player_contract(&app.mw, g, 3) {
+								set_status(&app, fmt.tprintf("Renewed contract for %s!", player_name(&app, pr.staff_id)))
+							}
 						}
 					}
 				}
 			}
 
-			// Bottom purple tabs (like screen_15_squad.png!)
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Tactics") && !app.confirm_quit {switch_view(&app, .Tactics)}
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "League Table") && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, "FA Cup") && !app.confirm_quit {switch_view(&app, .Cup)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "Champions Cup") && !app.confirm_quit {switch_view(&app, .Europe)}
+			// Authentic 5 bottom purple tabs (Tactics > | Training > | Last Match > | <Division> > | History >)
+			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Tactics >") && !app.confirm_quit {switch_view(&app, .Tactics)}
+			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Training >") && !app.confirm_quit {switch_view(&app, .Training)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "Last Match >") && !app.confirm_quit {
+				if app.last_match_report.valid {switch_view(&app, .Match_Report)} else {switch_view(&app, .Fixtures)}
+			}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, sw.competition_name) && !app.confirm_quit {switch_view(&app, .Table)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "History >") && !app.confirm_quit {switch_view(&app, .Club_Info)}
 
 		case .Player_Profile:
 			// Authentic CM 01/02 Player Profile (club-colored banner + blue info badges + 3-col attributes 1..20 + contract/transfer action!)
@@ -2976,12 +3023,20 @@ main :: proc() {
 			}
 			for s in 0..<11 {
 				sx := f32(px + 12) + coords[s][0] * f32(pw - 24)
-				sy := f32(py + 12) + coords[s][1] * f32(ph - 24)
+				sy := f32(py + 12) + coords[s][1] * f32(ph - 34)
 				c_fill := s == 0 ? rl.Color{0, 148, 0, 255} : kit.bg
 				c_ring := s == 0 ? rl.BLACK : kit.fg
-				rl.DrawCircle(i32(sx), i32(sy), 14, c_fill)
-				rl.DrawCircleLines(i32(sx), i32(sy), 14, c_ring)
-				ui_text_center(&app.media, fmt.tprintf("%d", s + 1), sx, sy - 7, 13, c_ring, .Narrow_Bold, false)
+				rl.DrawCircle(i32(sx), i32(sy), 13, c_fill)
+				rl.DrawCircleLines(i32(sx), i32(sy), 13, c_ring)
+				ui_text_center(&app.media, fmt.tprintf("%d", s + 1), sx, sy - 6, 12, c_ring, .Narrow_Bold, false)
+				if s < sq.starter_n {
+					g_pl := sq.starters[s]
+					if g_pl >= 0 && g_pl < len(tw.profiles) {
+						nm := player_name(&app, tw.profiles[g_pl].staff_id)
+						if len(nm) > 12 {nm = nm[:12]}
+						ui_text_center(&app.media, nm, sx, sy + 14, 11, th.text_yellow, .Narrow_Bold, true)
+					}
+				}
 			}
 
 			// Bottom purple tabs
@@ -3203,9 +3258,9 @@ main :: proc() {
 			t5 := (cw - 12) / 5
 			if draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad") && !app.confirm_quit {switch_view(&app, .Squad)}
 			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "Transfers") && !app.confirm_quit {switch_view(&app, .Transfers)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match") && !app.confirm_quit {switch_view(&app, .Table)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match") && !app.confirm_quit {switch_view(&app, .Next_Match)}
 			_ = draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Fixtures", true)
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, "Finances & Info") && !app.confirm_quit {switch_view(&app, .Inbox)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, "Finances & Info") && !app.confirm_quit {switch_view(&app, .Finances)}
 
 			// Grey beveled toolbar matching Screen 3 (<< Season | Season >> | My Club / All | Division ▼)
 			tb_y := tab_y + tab_h + 4
@@ -3451,20 +3506,62 @@ main :: proc() {
 				ui_text_right(&app.media, inj ? "Inj" : fmt.tprintf("%d%%", int(ps.condition)/100), rx_pm + half_w - 18, ry + 3, 12, inj ? rl.Color{255, 100, 100, 255} : th.text_muted)
 			}
 
+		case .Matchday_Fixtures:
+			draw_matchday_fixtures_view(&app, cx, cw, bot_bar_y)
+
+		case .Next_Match:
+			draw_next_match_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
+		case .Pre_Match_Confirm:
+			draw_pre_match_confirm_view(&app, cx, cw, bot_bar_y)
+
+		case .Matchday_Results:
+			draw_matchday_results_view(&app, cx, cw, bot_bar_y)
+
+		case .Nations_Clubs:
+			draw_nations_clubs_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
 		case .Match_Day:
 			draw_match_day_view(&app, cx, cw, tab_y, bot_bar_y)
 		}
 
-		// Authentic CM 01/02 bottom grey beveled Back | Continue bar (on all in-game screens!)
-		if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Back", can_back) && !app.confirm_quit && app.save_dialog.mode == .None {
-			if e, ok := nav_go_back(&app.nav); ok {apply_nav_entry(&app, e)}
-		}
-		next_lbl := app.has_live_match ? "Match Live" : (app.has_pre_match ? "Submit Team" : "Continue")
-		if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, next_lbl, !app.has_live_match) && !app.confirm_quit && app.save_dialog.mode == .None {
-			if app.has_pre_match {
-				if app.view == .Pre_Match {_ = launch_submitted_match(&app)} else {switch_view(&app, .Pre_Match)}
-			} else {
-				advance_one_day_or_season(&app)
+		// Authentic CM 01/02 contextual bottom grey beveled bar:
+		//   - Match Day (main): Stadium / Live Commentary ticker bar (drawn inside draw_match_day_view!)
+		//   - In-Match Tactics: Cancel | Ok (returns to Match Day in Paused state, exact CrossOver!)
+		//   - Please Confirm:   No | Yes (Yes launches Match Day!)
+		//   - All other views:  Back | Next (Next disabled unless contextual, Continue Game is on sidebar!)
+		modal_ok := !app.confirm_quit && app.save_dialog.mode == .None
+		if app.view == .Match_Day && app.in_match_tactics_side >= 0 {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
+				app.in_match_tactics_side = -1
+				app.sub_out_slot = -1
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
+				app.in_match_tactics_side = -1
+				app.sub_out_slot = -1
+				app.live_match.auto_pause_reason = ""
+				// Exact CM 01/02 behavior: match remains PAUSED until user clicks Resume Match!
+				app.match_playing = false
+			}
+		} else if app.view == .Pre_Match_Confirm {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "No", true) && modal_ok {
+				app.pending.stage = .Squad_Selection
+				switch_view(&app, .Squad)
+			}
+			can_yes := app.pending.validation.can_proceed
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Yes", can_yes) && modal_ok && can_yes {
+				if app.captain_slot < 0 {
+					app.captain_slot = app.pending.validation.auto_captain_slot
+				}
+				_ = launch_confirmed_match(&app)
+			}
+		} else if app.view != .Match_Day {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Back", can_back) && modal_ok {
+				if e, ok := nav_go_back(&app.nav); ok {apply_nav_entry(&app, e)}
+			}
+			can_fwd := nav_can_forward(&app.nav)
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Next", can_fwd) && modal_ok && can_fwd {
+				if e, ok := nav_go_forward(&app.nav); ok {apply_nav_entry(&app, e)}
 			}
 		}
 
@@ -3504,47 +3601,9 @@ main :: proc() {
 			}
 		}
 
-		// Authentic CM 01/02 GREEN FLYOUT POPUP MENU when "Game Options" is clicked
-		if app.options_popup && !app.confirm_quit && app.save_dialog.mode == .None {
-			pop_x := sb_w
-			pop_y: f32 = 310
-			pop_w: f32 = 204
-			items := [10]string{
-				"Save Game...", "Load Game...", "Game Settings", "Manager & Holiday",
-				"Next Matchday (M)", "Change Skin (K)",
-				app.media.sfx_enabled ? "Sound: ON (V)" : "Sound: OFF (V)",
-				"Hall Of Fame", "Main Menu", "Exit Game",
-			}
-			pop_h := f32(len(items) * 26 + 8)
-			draw_bevel_rect({pop_x, pop_y, pop_w, pop_h}, th.cm_green, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
-			for it, idx in items {
-				ir := rl.Rectangle{pop_x + 3, pop_y + 4 + f32(idx * 26), pop_w - 6, 24}
-				hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
-				if hov {rl.DrawRectangleRec(ir, rl.Color{0, 168, 0, 255})}
-				ui_text(&app.media, it, ir.x + 10, ir.y + 4, 14, hov ? th.text_yellow : rl.BLACK, .Narrow_Bold)
-				if hov && rl.IsMouseButtonPressed(.LEFT) {
-					app.options_popup = false
-					switch idx {
-					case 0: if !app.has_live_match {open_save_dialog(&app.save_dialog, .Save, app.save_path)}
-					case 1: if !app.has_live_match {open_save_dialog(&app.save_dialog, .Load, app.save_path)}
-					case 2: app.settings_return_view = app.view; switch_view(&app, .Game_Settings)
-					case 3: switch_view(&app, .Manager_Profile)
-					case 4:
-						if !app.has_live_match && !app.has_pre_match {
-							for _ in 0..<30 {
-								if season.is_multi_league_season_complete(&app.mw) {break}
-								if enter_live_match_if_today(&app) {break}
-								if !season.step_multi_league_day(&app.mw, app.random_table) {break}
-							}
-						}
-					case 5: cycle_skin(&app.media)
-					case 6: app.media.sfx_enabled = !app.media.sfx_enabled
-					case 7: switch_view(&app, .Hall_Of_Fame)
-					case 8: if !app.has_live_match {switch_view(&app, .Main_Menu)}
-					case 9: app.confirm_quit = true
-					}
-				}
-			}
+		// Authentic CM 01/02 GREEN FLYOUT POPUP MENUS (Manager / Competitions / Find / Game Options)
+		if !is_match_screen {
+			draw_sidebar_popups(&app, sb_w)
 		}
 
 		draw_save_dialog_modal(&app, W, H)
