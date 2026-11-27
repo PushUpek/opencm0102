@@ -16,7 +16,7 @@ COMP_PREMIER_DIVISION :: i32(7)
 COMP_FIRST_DIVISION   :: i32(8)
 COMP_SECOND_DIVISION  :: i32(9)
 COMP_THIRD_DIVISION   :: i32(10)
-MAX_DIVISIONS         :: 4
+MAX_DIVISIONS         :: 16
 PROMO_RELEG_COUNT     :: 3
 
 // Top foreign European leagues in game/Data/club_comp.dat:
@@ -434,13 +434,13 @@ init_multi_league_world_tiers :: proc(
 	managed_club_id: i32,
 	num_divisions: int,
 ) -> (mw: Multi_League_World, ok: bool) {
-	comp_ids := [MAX_DIVISIONS]i32{
+	comp_ids := [4]i32{
 		COMP_PREMIER_DIVISION,
 		COMP_FIRST_DIVISION,
 		COMP_SECOND_DIVISION,
 		COMP_THIRD_DIVISION,
 	}
-	n_div := clamp(num_divisions, 2, MAX_DIVISIONS)
+	n_div := clamp(num_divisions, 2, 4)
 	mw.active_divisions = n_div
 
 	for d in 0..<n_div {
