@@ -74,6 +74,16 @@ Media_State :: struct {
 	has_font_nb:      bool,
 	has_font_b:       bool,
 
+	// Original CM 01/02 bitmap .fnt fonts (game/Data/*.fnt)
+	cm_fnt_title_28:  CM_Bitmap_Font,
+	cm_fnt_title_24:  CM_Bitmap_Font,
+	cm_fnt_arial_18:  CM_Bitmap_Font,
+	cm_fnt_arial_16:  CM_Bitmap_Font,
+	cm_fnt_arial_14:  CM_Bitmap_Font,
+	cm_fnt_narrow_11: CM_Bitmap_Font,
+	cm_fnt_narrow_10: CM_Bitmap_Font,
+	use_futuristic_fonts: bool,
+
 	tex_game_mbr:     rl.Texture2D,
 	tex_match_mbr:    rl.Texture2D,
 	tex_si_logo:      rl.Texture2D,
@@ -287,6 +297,16 @@ try_load_ttf :: proc(candidates: []string, base_size: i32) -> (font: rl.Font, ok
 init_media :: proc(data_dir: string, database: ^db.Database) -> (ms: Media_State) {
 	ms.sfx_enabled = true
 	ms.bg_override = -1
+	ms.use_futuristic_fonts = true
+
+	// Load original CM 01/02 bitmap .fnt fonts (4-bit antialiased alpha)
+	ms.cm_fnt_title_28,  _ = load_cm_fnt(strings.concatenate({data_dir, "/trade_cond_28_bold.fnt"}, context.temp_allocator))
+	ms.cm_fnt_title_24,  _ = load_cm_fnt(strings.concatenate({data_dir, "/trade_cond_24_bold.fnt"}, context.temp_allocator))
+	ms.cm_fnt_arial_18,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_18.fnt"}, context.temp_allocator))
+	ms.cm_fnt_arial_16,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_16.fnt"}, context.temp_allocator))
+	ms.cm_fnt_arial_14,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_14.fnt"}, context.temp_allocator))
+	ms.cm_fnt_narrow_11, _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_narrow_11.fnt"}, context.temp_allocator))
+	ms.cm_fnt_narrow_10, _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_narrow_10.fnt"}, context.temp_allocator))
 
 	ms.font_narrow, ms.has_font_n = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Arial.ttf",
@@ -321,7 +341,7 @@ init_media :: proc(data_dir: string, database: ^db.Database) -> (ms: Media_State
 	}
 
 	rgn_paths := [Bg_Kind]string{
-		.Setup_Pitch = "game/Pictures/holywell01.RGN",
+		.Setup_Pitch = "game/Pictures/Boro3.RGN",
 		.Default_Pic = strings.concatenate({data_dir, "/default_pic.rgn"}, context.temp_allocator),
 		.Default2    = "game/Pictures/Emp_397043.RGN",
 		.Board       = "game/Pictures/board1.rgn",
@@ -344,6 +364,13 @@ destroy_media :: proc(ms: ^Media_State) {
 	if ms.has_font_n  {rl.UnloadFont(ms.font_narrow)}
 	if ms.has_font_nb {rl.UnloadFont(ms.font_narrow_bold)}
 	if ms.has_font_b  {rl.UnloadFont(ms.font_bold)}
+	unload_cm_fnt(&ms.cm_fnt_title_28)
+	unload_cm_fnt(&ms.cm_fnt_title_24)
+	unload_cm_fnt(&ms.cm_fnt_arial_18)
+	unload_cm_fnt(&ms.cm_fnt_arial_16)
+	unload_cm_fnt(&ms.cm_fnt_arial_14)
+	unload_cm_fnt(&ms.cm_fnt_narrow_11)
+	unload_cm_fnt(&ms.cm_fnt_narrow_10)
 	if ms.has_game_mbr  {rl.UnloadTexture(ms.tex_game_mbr)}
 	if ms.has_match_mbr {rl.UnloadTexture(ms.tex_match_mbr)}
 	if ms.has_si_logo   {rl.UnloadTexture(ms.tex_si_logo)}
@@ -480,8 +507,32 @@ ensure_utf8 :: proc(s: string) -> string {
 	return strings.to_string(b)
 }
 
+@(private)
+pick_cm_fnt :: proc(ms: ^Media_State, size: f32, fs: Font_Style) -> ^CM_Bitmap_Font {
+	if !ms.use_futuristic_fonts {return nil}
+	if fs == .Bold {
+		if size >= 26 && ms.cm_fnt_title_28.loaded {return &ms.cm_fnt_title_28}
+		if size >= 19 && ms.cm_fnt_title_24.loaded {return &ms.cm_fnt_title_24}
+		if ms.cm_fnt_arial_18.loaded {return &ms.cm_fnt_arial_18}
+	} else if fs == .Narrow_Bold {
+		if size >= 18 && ms.cm_fnt_arial_18.loaded {return &ms.cm_fnt_arial_18}
+		if size >= 15 && ms.cm_fnt_arial_16.loaded {return &ms.cm_fnt_arial_16}
+		if ms.cm_fnt_arial_14.loaded {return &ms.cm_fnt_arial_14}
+	} else {
+		if size >= 14 && ms.cm_fnt_arial_14.loaded {return &ms.cm_fnt_arial_14}
+		if size >= 12 && ms.cm_fnt_narrow_11.loaded {return &ms.cm_fnt_narrow_11}
+		if ms.cm_fnt_narrow_10.loaded {return &ms.cm_fnt_narrow_10}
+	}
+	return nil
+}
+
 ui_text :: proc(ms: ^Media_State, text: string, x, y, size: f32, col: rl.Color, fs: Font_Style = .Narrow, shadow := false) {
 	if len(text) == 0 {return}
+	if fnt := pick_cm_fnt(ms, size, fs); fnt != nil {
+		// Original CM 01/02 bitmap font height includes leading; scale slightly so cap-height matches UI boxes
+		cm_fnt_draw(fnt, text, x, y, size * 1.24, col, shadow)
+		return
+	}
 	cs := strings.clone_to_cstring(ensure_utf8(text), context.temp_allocator)
 	f := pick_font(ms, fs)
 	spacing: f32 = 0.4
@@ -493,6 +544,9 @@ ui_text :: proc(ms: ^Media_State, text: string, x, y, size: f32, col: rl.Color, 
 
 ui_measure :: proc(ms: ^Media_State, text: string, size: f32, fs: Font_Style = .Narrow) -> f32 {
 	if len(text) == 0 {return 0}
+	if fnt := pick_cm_fnt(ms, size, fs); fnt != nil {
+		return cm_fnt_measure(fnt, text, size * 1.24)
+	}
 	cs := strings.clone_to_cstring(ensure_utf8(text), context.temp_allocator)
 	return rl.MeasureTextEx(pick_font(ms, fs), cs, size, 0.4).x
 }
@@ -532,7 +586,7 @@ draw_cm_sidebar_box :: proc(ms: ^Media_State, rect: rl.Rectangle, line1: string,
 	if active {
 		rl.DrawRectangleLinesEx(rect, 1, th.text_yellow)
 	}
-	tc := !enabled ? rl.Color{0, 0, 56, 220} : (hover ? th.text_yellow : text_col)
+	tc := !enabled ? rl.Color{8, 12, 72, 235} : (hover ? th.text_yellow : text_col)
 	cx := rect.x + rect.width * 0.5
 	if len(line2) == 0 {
 		ui_text_center(ms, line1, cx, rect.y + (rect.height - 14) * 0.5, 14, tc, .Narrow_Bold, enabled)
