@@ -40,6 +40,7 @@ Skin_Theme :: struct {
 }
 
 Bg_Kind :: enum {
+	Setup_Pitch,
 	Default_Pic,
 	Default2,
 	Board,
@@ -320,6 +321,7 @@ init_media :: proc(data_dir: string, database: ^db.Database) -> (ms: Media_State
 	}
 
 	rgn_paths := [Bg_Kind]string{
+		.Setup_Pitch = "game/Pictures/holywell01.RGN",
 		.Default_Pic = strings.concatenate({data_dir, "/default_pic.rgn"}, context.temp_allocator),
 		.Default2    = "game/Pictures/Emp_397043.RGN",
 		.Board       = "game/Pictures/board1.rgn",
@@ -554,11 +556,11 @@ draw_cm_floating_banner :: proc(ms: ^Media_State, rect: rl.Rectangle, bg, fg: rl
 	}
 }
 
-// 3. Authentic CM 01/02 translucent dark-grey sub-header bar with centered yellow title (e.g. "Setup Game", "League Table")
+// 3. Authentic CM 01/02 translucent dark-grey sub-header bar with centered yellow title (e.g. "Setup Game", "Select League(s)")
 draw_cm_sub_banner :: proc(ms: ^Media_State, rect: rl.Rectangle, title: string) {
 	th := current_theme(ms)
-	rl.DrawRectangleRec(rect, rl.Color{46, 52, 58, 178})
-	ui_text_center(ms, title, rect.x + rect.width * 0.5, rect.y + (rect.height - 22) * 0.5, 22, th.text_yellow, .Bold, true)
+	rl.DrawRectangleRec(rect, rl.Color{46, 52, 58, 138})
+	ui_text_center(ms, title, rect.x + rect.width * 0.5, rect.y + (rect.height - 24) * 0.5, 24, th.text_yellow, .Bold, true)
 }
 
 // 4. Authentic CM 01/02 purple-blue sub-navigation tab button (yellow outline + yellow text when active!)
@@ -597,6 +599,68 @@ draw_cm_grey_btn :: proc(ms: ^Media_State, rect: rl.Rectangle, label: string, en
 	tc := !enabled ? rl.Color{176, 176, 176, 230} : (hover ? th.text_yellow : th.text_white)
 	ui_text_center(ms, label, rect.x + rect.width * 0.5, rect.y + (rect.height - font_sz) * 0.5, font_sz, tc, .Narrow_Bold, true)
 	return hover && rl.IsMouseButtonPressed(.LEFT)
+}
+
+// 1b. Authentic CM 01/02 left game.mbr yellow vector arrow button (replaces ASCII "<-" / "->")
+draw_cm_arrow_box :: proc(ms: ^Media_State, rect: rl.Rectangle, right := false, enabled := true) -> bool {
+	th := current_theme(ms)
+	hover := enabled && rl.CheckCollisionPointRec(rl.GetMousePosition(), rect)
+	bg := hover ? th.cm_blue_hi : th.cm_blue_btn
+	draw_bevel_rect(rect, bg, rl.Color{32, 68, 212, 230}, rl.Color{0, 0, 28, 245})
+	col := !enabled ? rl.Color{96, 96, 32, 180} : th.text_yellow
+	cx := rect.x + rect.width * 0.5
+	cy := rect.y + rect.height * 0.5
+	// Draw classic chunky yellow shaft + arrowhead triangle
+	if right {
+		rl.DrawRectangle(i32(cx - 8), i32(cy - 3), 9, 6, col)
+		rl.DrawTriangle({cx + 1, cy - 7}, {cx + 1, cy + 7}, {cx + 9, cy}, col)
+	} else {
+		rl.DrawRectangle(i32(cx - 1), i32(cy - 3), 9, 6, col)
+		rl.DrawTriangle({cx - 9, cy}, {cx - 1, cy + 7}, {cx - 1, cy - 7}, col)
+	}
+	return hover && rl.IsMouseButtonPressed(.LEFT)
+}
+
+// 6b. Authentic CM 01/02 grey beveled dropdown button with crisp black ▼ triangle (View ▼, Sort By ▼, Filter ▼)
+draw_cm_dropdown_btn :: proc(ms: ^Media_State, rect: rl.Rectangle, label: string) -> bool {
+	th := current_theme(ms)
+	hover := rl.CheckCollisionPointRec(rl.GetMousePosition(), rect)
+	bg := hover ? th.cm_grey_hi : th.cm_grey
+	draw_bevel_rect(rect, bg, rl.Color{232, 232, 232, 250}, rl.Color{32, 32, 32, 250})
+	ui_text_center(ms, label, rect.x + (rect.width - 14) * 0.5, rect.y + (rect.height - 13) * 0.5, 13, hover ? th.text_yellow : th.text_white, .Narrow_Bold, true)
+	// Small black downward triangle on right
+	tx := rect.x + rect.width - 11
+	ty := rect.y + rect.height * 0.5 - 2
+	rl.DrawTriangle({tx - 4, ty}, {tx, ty + 5}, {tx + 4, ty}, rl.BLACK)
+	return hover && rl.IsMouseButtonPressed(.LEFT)
+}
+
+// 6c. Authentic CM 01/02 vertical grey beveled scrollbar with crisp black ▲ / ▼ triangles and proportional thumb
+draw_cm_scrollbar :: proc(ms: ^Media_State, x, y, h: f32, scroll: ^int, total, visible: int, disabled := false) {
+	w: f32 = 20
+	up_r := rl.Rectangle{x, y, w, 20}
+	dn_r := rl.Rectangle{x, y + h - 20, w, 20}
+	track_y := y + 21
+	track_h := max(f32(20), h - 42)
+	// Track background
+	rl.DrawRectangle(i32(x), i32(track_y), i32(w), i32(track_h), rl.Color{16, 20, 26, 215})
+	// Proportional grey beveled thumb
+	max_s := max(1, total - visible)
+	thumb_h := total <= visible ? track_h : max(f32(24), track_h * f32(visible) / f32(max(1, total)))
+	thumb_y := total <= visible ? track_y : track_y + (track_h - thumb_h) * f32(clamp(scroll^, 0, max_s)) / f32(max_s)
+	draw_bevel_rect({x, thumb_y, w, thumb_h}, rl.Color{138, 138, 138, 245}, rl.Color{230, 230, 230, 255}, rl.Color{32, 32, 32, 255})
+
+	// Up button with black ▲
+	up_hov := !disabled && rl.CheckCollisionPointRec(rl.GetMousePosition(), up_r)
+	draw_bevel_rect(up_r, up_hov ? rl.Color{160, 160, 160, 250} : rl.Color{132, 132, 132, 248}, rl.Color{232, 232, 232, 255}, rl.Color{32, 32, 32, 255})
+	rl.DrawTriangle({x + 10, y + 6}, {x + 5, y + 13}, {x + 15, y + 13}, rl.BLACK)
+	if up_hov && rl.IsMouseButtonPressed(.LEFT) {scroll^ = max(0, scroll^ - 4)}
+
+	// Down button with black ▼
+	dn_hov := !disabled && rl.CheckCollisionPointRec(rl.GetMousePosition(), dn_r)
+	draw_bevel_rect(dn_r, dn_hov ? rl.Color{160, 160, 160, 250} : rl.Color{132, 132, 132, 248}, rl.Color{232, 232, 232, 255}, rl.Color{32, 32, 32, 255})
+	rl.DrawTriangle({x + 5, y + h - 13}, {x + 10, y + h - 6}, {x + 15, y + h - 13}, rl.BLACK)
+	if dn_hov && rl.IsMouseButtonPressed(.LEFT) {scroll^ = min(max(0, total - visible), scroll^ + 4)}
 }
 
 // 7. Authentic CM 01/02 grey beveled table header cell (Pld, Won, Drn, Lst, For, Ag, Pts)
