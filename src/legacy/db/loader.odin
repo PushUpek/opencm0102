@@ -80,6 +80,7 @@ Staff_Info :: struct {
 
 Player_Info :: struct {
 	id:                   i32,
+	squad_number:         u8,
 	current_ability:      i16,
 	potential_ability:    i16,
 	home_reputation:      i16,
@@ -294,6 +295,7 @@ player_at :: proc "contextless" (db: ^Database, id: i32) -> (info: Player_Info, 
 	if id < 0 || int(id+1)*PLAYER_RECORD_SIZE > len(db.players_raw) {return {}, false}
 	r := db.players_raw[int(id)*PLAYER_RECORD_SIZE : int(id+1)*PLAYER_RECORD_SIZE]
 	info.id = i32(le32(r[0:]))
+	info.squad_number = r[4]
 	info.current_ability = i16(le16(r[5:]))
 	info.potential_ability = i16(le16(r[7:]))
 	info.home_reputation = i16(le16(r[9:]))
@@ -310,5 +312,50 @@ player_at :: proc "contextless" (db: ^Database, id: i32) -> (info: Player_Info, 
 	info.right_side = r[23]
 	info.left_side = r[24]
 	info.central = r[25]
+	return info, true
+}
+
+Official_Info :: struct {
+	id:             i32,
+	first_name_id:  i32,
+	second_name_id: i32,
+	nation_id:      i32,
+}
+
+official_count :: proc "contextless" (db: ^Database) -> int {
+	return len(db.officials_raw) / OFFICIAL_RECORD_SIZE
+}
+
+official_at :: proc "contextless" (db: ^Database, idx: int) -> (info: Official_Info, ok: bool) {
+	if idx < 0 || (idx+1)*OFFICIAL_RECORD_SIZE > len(db.officials_raw) {return {}, false}
+	r := db.officials_raw[idx*OFFICIAL_RECORD_SIZE : (idx+1)*OFFICIAL_RECORD_SIZE]
+	info.id = i32(le32(r[0:]))
+	info.first_name_id = i32(le32(r[4:]))
+	info.second_name_id = i32(le32(r[8:]))
+	info.nation_id = i32(le32(r[16:]))
+	return info, true
+}
+
+common_name :: proc "contextless" (db: ^Database, id: i32) -> (string, bool) {
+	if id < 0 || int(id+1)*NAME_RECORD_SIZE > len(db.common_names) {return "", false}
+	return cstr_slice(db.common_names[int(id)*NAME_RECORD_SIZE : int(id)*NAME_RECORD_SIZE+51]), true
+}
+
+Nation_Info :: struct {
+	id:           i32,
+	name:         string,
+	continent_id: i32, // 0=Africa, 1=Asia, 2=Europe, 3=North America, 4=Oceania, 5=South America
+}
+
+nation_count :: proc "contextless" (db: ^Database) -> int {
+	return len(db.nations_raw) / NATION_RECORD_SIZE
+}
+
+nation_at :: proc "contextless" (db: ^Database, idx: int) -> (info: Nation_Info, ok: bool) {
+	if idx < 0 || (idx+1)*NATION_RECORD_SIZE > len(db.nations_raw) {return {}, false}
+	r := db.nations_raw[idx*NATION_RECORD_SIZE : (idx+1)*NATION_RECORD_SIZE]
+	info.id = i32(le32(r[0:]))
+	info.name = cstr_slice(r[4:55])
+	info.continent_id = i32(le32(r[0x71:]))
 	return info, true
 }

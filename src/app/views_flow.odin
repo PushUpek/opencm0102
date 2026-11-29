@@ -4,6 +4,7 @@ import "core:fmt"
 import "core:strings"
 import rl "vendor:raylib"
 import date "../legacy/date"
+import db "../legacy/db"
 import save "../sim/save"
 import season "../sim/season"
 
@@ -64,6 +65,28 @@ app_player_name_cb :: proc(user_data: rawptr, staff_id: i32) -> string {
 	return player_name(app, staff_id)
 }
 
+// Pick an authentic CM 01/02 referee from game/Data/officials.dat
+pick_official_referee :: proc(app: ^App_State, match_date: date.CM_Date, home_id, away_id: i32) -> string {
+	n := db.official_count(&app.database)
+	if n <= 0 {return ""}
+	_, month, dom, _ := date.to_ymd(match_date)
+	h := u32(home_id)*2654435761 + u32(away_id)*40503 + u32(month)*31 + u32(dom)*17
+	for tries in 0..<16 {
+		idx := int((h + u32(tries)*97) % u32(n))
+		off, ok := db.official_at(&app.database, idx)
+		if !ok {continue}
+		fn, ok1 := db.first_name(&app.database, off.first_name_id)
+		sn, ok2 := db.second_name(&app.database, off.second_name_id)
+		if ok2 && len(sn) > 0 {
+			if ok1 && len(fn) > 0 {
+				return fmt.tprintf("%c. %s", fn[0], sn)
+			}
+			return sn
+		}
+	}
+	return ""
+}
+
 div_short_tag :: proc(comp_name: string, div_idx: int) -> string {
 	if strings.contains(comp_name, "Premier") {return "PRM"}
 	if strings.contains(comp_name, "First")   {return "D1"}
@@ -95,7 +118,8 @@ find_next_user_match_info :: proc(app: ^App_State) -> (found: bool, mdate: date.
 			a_name := fr.is_home ? fr.opponent : mt.name
 			det := lookup_club_detail(&app.database, mt.club_id)
 			venue := fr.is_home ? det.stadium_name : fmt.tprintf("%s Stadium", fr.opponent)
-			ctx = season.build_match_context(.Friendly, "Friendly", h_name, a_name, mt.club_id, mt.club_id + 17, venue, int(det.capacity), fr.match_date)
+			ref := pick_official_referee(app, fr.match_date, mt.club_id, mt.club_id + 17)
+			ctx = season.build_match_context(.Friendly, "Friendly", h_name, a_name, mt.club_id, mt.club_id + 17, venue, int(det.capacity), fr.match_date, ref)
 		}
 	}
 
@@ -114,7 +138,8 @@ find_next_user_match_info :: proc(app: ^App_State) -> (found: bool, mdate: date.
 				at := mw_div.teams[tie.away_idx]
 				opp_name = is_home ? at.name : ht.name
 				det := lookup_club_detail(&app.database, ht.club_id)
-				ctx = season.build_match_context(.Domestic_Cup, season.cup_round_name(tie.round), ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), tie.match_date)
+				ref := pick_official_referee(app, tie.match_date, ht.club_id, at.club_id)
+				ctx = season.build_match_context(.Domestic_Cup, season.cup_round_name(tie.round), ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), tie.match_date, ref)
 			}
 		}
 	}
@@ -133,7 +158,8 @@ find_next_user_match_info :: proc(app: ^App_State) -> (found: bool, mdate: date.
 			at := mw_div.teams[f.away_idx]
 			opp_name = is_home ? at.name : ht.name
 			det := lookup_club_detail(&app.database, ht.club_id)
-			ctx = season.build_match_context(.League, mw_div.competition_name, ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), f.match_date)
+			ref := pick_official_referee(app, f.match_date, ht.club_id, at.club_id)
+			ctx = season.build_match_context(.League, mw_div.competition_name, ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), f.match_date, ref)
 		}
 	}
 
@@ -158,6 +184,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 			a_name := fr.is_home ? fr.opponent : mt.name
 			det := lookup_club_detail(&app.database, mt.club_id)
 			venue := fr.is_home ? det.stadium_name : fmt.tprintf("%s Stadium", fr.opponent)
+			ref := pick_official_referee(app, today, mt.club_id, mw_div.teams[opp_idx].club_id)
 			app.day_phase = .EVE
 			app.pending = Pending_Match_Info{
 				active       = true,
@@ -170,7 +197,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 				euro_tie_idx = -1,
 				home_idx     = h_idx,
 				away_idx     = a_idx,
-				ctx          = season.build_match_context(.Friendly, "Friendlies", h_name, a_name, mt.club_id, mw_div.teams[opp_idx].club_id, venue, int(det.capacity), today),
+				ctx          = season.build_match_context(.Friendly, "Friendlies", h_name, a_name, mt.club_id, mw_div.teams[opp_idx].club_id, venue, int(det.capacity), today, ref),
 			}
 			populate_matchday_rows(app)
 			ensure_custom_xi_for_match(app, 9, 9)
@@ -189,6 +216,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 				ht := mw_div.teams[tie.home_idx]
 				at := mw_div.teams[tie.away_idx]
 				det := lookup_club_detail(&app.database, ht.club_id)
+				ref := pick_official_referee(app, today, ht.club_id, at.club_id)
 				app.day_phase = .PM
 				app.pending = Pending_Match_Info{
 					active       = true,
@@ -201,7 +229,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 					euro_tie_idx = -1,
 					home_idx     = tie.home_idx,
 					away_idx     = tie.away_idx,
-					ctx          = season.build_match_context(.Domestic_Cup, season.cup_round_name(tie.round), ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), today),
+					ctx          = season.build_match_context(.Domestic_Cup, season.cup_round_name(tie.round), ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), today, ref),
 				}
 				populate_matchday_rows(app)
 				ensure_custom_xi_for_match(app, 5, 3)
@@ -219,6 +247,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 		ht := mw_div.teams[f.home_idx]
 		at := mw_div.teams[f.away_idx]
 		det := lookup_club_detail(&app.database, ht.club_id)
+		ref := pick_official_referee(app, today, ht.club_id, at.club_id)
 		app.day_phase = .PM
 		app.pending = Pending_Match_Info{
 			active       = true,
@@ -231,7 +260,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 			euro_tie_idx = -1,
 			home_idx     = f.home_idx,
 			away_idx     = f.away_idx,
-			ctx          = season.build_match_context(.League, mw_div.competition_name, ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), today),
+			ctx          = season.build_match_context(.League, mw_div.competition_name, ht.name, at.name, ht.club_id, at.club_id, det.stadium_name, int(det.capacity), today, ref),
 		}
 		populate_matchday_rows(app)
 		ensure_custom_xi_for_match(app, 5, 3)
@@ -244,15 +273,11 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 }
 
 ensure_custom_xi_for_match :: proc(app: ^App_State, max_named, max_used: int) {
-	mw_div := managed_world(app)
-	if !app.custom_xi_ready || app.custom_xi.starter_n < 11 {
-		app.custom_xi = season.select_matchday_squad_subs(mw_div, app.mw.managed_team, app.user_tactic, max_named, max_used)
-		app.custom_xi_ready = true
-	} else {
-		app.custom_xi.max_subs_named = max_named
-		app.custom_xi.max_subs_used = max_used
-		if app.custom_xi.bench_n > max_named {app.custom_xi.bench_n = max_named}
-	}
+	// Never auto-pick the user's squad — only sync matchday sub limits and keep manual selection!
+	app.custom_xi_ready = true
+	app.custom_xi.max_subs_named = max_named
+	app.custom_xi.max_subs_used = max_used
+	if app.custom_xi.bench_n > max_named {app.custom_xi.bench_n = max_named}
 }
 
 populate_matchday_rows :: proc(app: ^App_State) {
@@ -266,8 +291,8 @@ populate_matchday_rows :: proc(app: ^App_State) {
 		append(&app.matchday_rows, Matchday_Row{
 			home_tag  = p.home_idx == app.mw.managed_team ? tag : "INT",
 			away_tag  = p.away_idx == app.mw.managed_team ? tag : "INT",
-			home_name = p.ctx.home_name,
-			away_name = p.ctx.away_name,
+			home_name = season.ctx_home(&p.ctx),
+			away_name = season.ctx_away(&p.ctx),
 			is_user   = true,
 			fixture_i = -1,
 		})
@@ -401,7 +426,7 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 	app.in_match_tactics_side = -1
 	app.match_speed_popup = false
 	switch_view(app, .Match_Day)
-	set_status(app, fmt.tprintf("%s v %s — Click Kick Off Match (or SPACE)!", p.ctx.home_name, p.ctx.away_name))
+	set_status(app, fmt.tprintf("%s v %s — Click Kick Off Match (or SPACE)!", season.ctx_home(&p.ctx), season.ctx_away(&p.ctx)))
 	return true
 }
 
@@ -411,19 +436,22 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 	lw := &app.mw.divisions[app.live_match_div]
 	lm := &app.live_match
 
+	// Persist Match_Context inside app.results_ctx so all report strings remain valid across frames!
+	app.results_ctx = lm.ctx
+
 	// Save real Match_Report_Summary for Last Match & clickable Results/Fixtures
 	season.destroy_match_report_summary(&app.last_match_report)
 	rep := season.Match_Report_Summary{
 		valid            = true,
 		match_date       = lw.today,
 		kind             = lm.kind,
-		competition_name = lm.ctx.competition_name,
-		venue_name       = lm.ctx.venue_name,
-		referee_name     = lm.ctx.referee_name,
-		weather_desc     = lm.ctx.weather_desc,
+		competition_name = season.ctx_comp(&app.results_ctx),
+		venue_name       = season.ctx_venue(&app.results_ctx),
+		referee_name     = season.ctx_referee(&app.results_ctx),
+		weather_desc     = season.ctx_weather(&app.results_ctx),
 		attendance       = lm.ctx.attendance,
-		home_name        = lm.ctx.home_name,
-		away_name        = lm.ctx.away_name,
+		home_name        = season.ctx_home(&app.results_ctx),
+		away_name        = season.ctx_away(&app.results_ctx),
 		home_club_id     = lm.ctx.home_club_id,
 		away_club_id     = lm.ctx.away_club_id,
 		home_goals       = lm.goals[0],
@@ -517,10 +545,10 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 		item_date = lw.today,
 		kind      = lm.kind == .League ? .Board_Update : .Cup_Update,
 		read      = false,
-		title     = fmt.aprintf("%s %d - %d %s (%s)", lm.ctx.home_name, lm.goals[0], lm.goals[1], lm.ctx.away_name, lm.ctx.competition_name),
+		title     = fmt.aprintf("%s %d - %d %s (%s)", season.ctx_home(&lm.ctx), lm.goals[0], lm.goals[1], season.ctx_away(&lm.ctx), season.ctx_comp(&lm.ctx)),
 		body      = fmt.aprintf("Full Time at %s (Attendance: %d). %s %d - %d %s (HT %d-%d). Referee: %s. Weather: %s.",
-			lm.ctx.venue_name, lm.ctx.attendance, lm.ctx.home_name, lm.goals[0], lm.goals[1], lm.ctx.away_name,
-			lm.ht_goals[0], lm.ht_goals[1], lm.ctx.referee_name, lm.ctx.weather_desc),
+			season.ctx_venue(&lm.ctx), lm.ctx.attendance, season.ctx_home(&lm.ctx), lm.goals[0], lm.goals[1], season.ctx_away(&lm.ctx),
+			lm.ht_goals[0], lm.ht_goals[1], season.ctx_referee(&lm.ctx), season.ctx_weather(&lm.ctx)),
 	})
 	if lm.user_side >= 0 && lm.reds[lm.user_side] > 0 {
 		append(&app.mw.inbox, season.News_Item{
@@ -529,11 +557,11 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 			read      = false,
 			title     = strings.clone("Disciplinary update: Red card in match"),
 			body      = fmt.aprintf("Your side received %d red card(s) against %s. Review your squad selection before the next match.",
-				lm.reds[lm.user_side], lm.user_side == 0 ? lm.ctx.away_name : lm.ctx.home_name),
+				lm.reds[lm.user_side], lm.user_side == 0 ? season.ctx_away(&lm.ctx) : season.ctx_home(&lm.ctx)),
 		})
 	}
 
-	app.results_comp_name = lm.ctx.competition_name
+	app.results_comp_name = season.ctx_comp(&app.results_ctx)
 	app.results_kind = lm.kind
 
 	season.destroy_live_match(lm)
@@ -549,6 +577,75 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 // Stage 5: Smart Continue Game (AM -> PM -> EVE -> Next Day)
 // =========================================================================
 
+// Remove injured, loaned-out, or international-duty players from a matchday squad.
+prune_unavailable_from_squad :: proc(app: ^App_State, sq: ^season.Live_Squad) {
+	mw_div := managed_world(app)
+	is_unavail :: proc(app: ^App_State, mw_div: ^season.Season_World, g: int) -> bool {
+		if g < 0 || g >= len(mw_div.profiles) {return true}
+		pr := mw_div.profiles[g]
+		if pr.retired || mw_div.players[g].injury_idx >= 0 {return true}
+		if _, on_loan := season.is_player_on_loan_out(&app.player_setup, pr.staff_id); on_loan {return true}
+		if _, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id); on_intl {return true}
+		return false
+	}
+	ns := 0
+	for s in 0..<sq.starter_n {
+		if !is_unavail(app, mw_div, sq.starters[s]) {
+			sq.starters[ns] = sq.starters[s]
+			ns += 1
+		}
+	}
+	sq.starter_n = ns
+	nb := 0
+	for b in 0..<sq.bench_n {
+		if !is_unavail(app, mw_div, sq.bench[b]) {
+			sq.bench[nb] = sq.bench[b]
+			nb += 1
+		}
+	}
+	sq.bench_n = nb
+}
+
+// Prune unavailable players after Auto Pick and backfill any open slots with highest-CA available squad players.
+prune_and_fill_available_xi :: proc(app: ^App_State, sq: ^season.Live_Squad, max_subs: int) {
+	prune_unavailable_from_squad(app, sq)
+	mw_div := managed_world(app)
+	used := make(map[int]bool, 32, context.temp_allocator)
+	for s in 0..<sq.starter_n {used[sq.starters[s]] = true}
+	for b in 0..<sq.bench_n   {used[sq.bench[b]] = true}
+
+	cands := make([dynamic]int, 0, 32, context.temp_allocator)
+	for pr, g in mw_div.profiles {
+		if pr.retired || pr.team_idx != app.mw.managed_team {continue}
+		if used[g] || mw_div.players[g].injury_idx >= 0 {continue}
+		if _, on_loan := season.is_player_on_loan_out(&app.player_setup, pr.staff_id); on_loan {continue}
+		if _, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id); on_intl {continue}
+		append(&cands, g)
+	}
+	// Sort candidates by current_ability descending
+	for i := 1; i < len(cands); i += 1 {
+		key := cands[i]
+		j := i - 1
+		for j >= 0 && mw_div.profiles[cands[j]].current_ability < mw_div.profiles[key].current_ability {
+			cands[j+1] = cands[j]
+			j -= 1
+		}
+		cands[j+1] = key
+	}
+	ci := 0
+	for sq.starter_n < 11 && ci < len(cands) {
+		sq.starters[sq.starter_n] = cands[ci]
+		sq.starter_n += 1
+		ci += 1
+	}
+	sub_cap := min(max_subs, len(sq.bench))
+	for sq.bench_n < sub_cap && ci < len(cands) {
+		sq.bench[sq.bench_n] = cands[ci]
+		sq.bench_n += 1
+		ci += 1
+	}
+}
+
 continue_game_smart :: proc(app: ^App_State) {
 	// 1. If on Evening / Afternoon Fixtures preview -> move to Club Squad for team selection!
 	if app.pending.active && app.pending.stage == .Fixtures_Preview {
@@ -556,8 +653,9 @@ continue_game_smart :: proc(app: ^App_State) {
 		app.selected_div = app.mw.managed_div
 		app.selected_team = app.mw.managed_team
 		app.squad_view_mode = 2 // Position(s) authentic pre-match view!
+		app.squad_reserves_mode = false
 		switch_view(app, .Squad)
-		set_status(app, fmt.tprintf("Select your squad for %s v %s, then click Continue Game.", app.pending.ctx.home_name, app.pending.ctx.away_name))
+		set_status(app, fmt.tprintf("Select your squad for %s v %s, then click Continue Game.", season.ctx_home(&app.pending.ctx), season.ctx_away(&app.pending.ctx)))
 		return
 	}
 
@@ -567,7 +665,7 @@ continue_game_smart :: proc(app: ^App_State) {
 		app.pending.validation = season.validate_matchday_squad(
 			mw_div, app.mw.managed_team, &app.custom_xi,
 			app.captain_slot, app.pending.ctx.max_subs_named,
-			app_player_name_cb, app,
+			app_player_name_cb, app, &app.intl_state,
 		)
 		app.pending.stage = .Confirm_Screen
 		switch_view(app, .Pre_Match_Confirm)
@@ -620,6 +718,11 @@ continue_game_smart :: proc(app: ^App_State) {
 			app.day_phase = .AM
 			if !season.step_multi_league_day(&app.mw, app.random_table) {break}
 			mw_div := managed_world(app)
+			season.step_player_setup_loans(&app.player_setup, mw_div.today)
+			called_intl, _ := season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, mw_div.today, app_player_name_cb, app)
+			if called_intl > 0 {
+				prune_unavailable_from_squad(app, &app.custom_xi)
+			}
 			_, m_now, _, _ := date.to_ymd(mw_div.today)
 			if app.opt_autosave_idx == 1 && int(m_now) != app.last_autosave_month {
 				app.last_autosave_month = int(m_now)
@@ -657,9 +760,9 @@ draw_matchday_fixtures_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32) {
 	if p.kind == .Friendly {
 		draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{0, 146, 0, 255}, rl.WHITE, "Friendlies")
 	} else if p.kind == .Euro_Cup {
-		draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{8, 10, 14, 255}, rl.Color{235, 36, 36, 255}, p.ctx.competition_name)
+		draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{8, 10, 14, 255}, rl.Color{235, 36, 36, 255}, season.ctx_comp(&p.ctx))
 	} else {
-		draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, p.ctx.competition_name)
+		draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, season.ctx_comp(&p.ctx))
 	}
 
 	sub_title := app.day_phase == .EVE ? "Evening Fixtures" : "Afternoon Fixtures"
@@ -758,8 +861,9 @@ draw_next_match_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, b
 
 	if found {
 		// Orange underlined competition link (authentic CM 01/02 Next Match!)
-		ui_text(&app.media, ctx.competition_name, cx + 14, py + 10, 18, rl.Color{255, 148, 32, 255}, .Bold, true)
-		rl.DrawLine(i32(cx + 14), i32(py + 31), i32(cx + 14 + ui_measure(&app.media, ctx.competition_name, 18, .Bold)), i32(py + 31), rl.Color{255, 148, 32, 255})
+		comp_s := season.ctx_comp(&ctx)
+		ui_text(&app.media, comp_s, cx + 14, py + 10, 18, rl.Color{255, 148, 32, 255}, .Bold, true)
+		rl.DrawLine(i32(cx + 14), i32(py + 31), i32(cx + 14 + ui_measure(&app.media, comp_s, 18, .Bold)), i32(py + 31), rl.Color{255, 148, 32, 255})
 
 		is_today := date.compare(mdate, sw.today) == 0
 		date_str := is_today ? fmt.tprintf("%s (today)", fmt_cm_date(mdate)) : fmt_cm_date(mdate)
@@ -767,12 +871,12 @@ draw_next_match_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, b
 		vx := cx + cw * 0.42
 		rows := [7][2]string{
 			{"Date",            date_str},
-			{"Venue",           ctx.venue_name},
-			{"Match Rules",     ctx.rules_line_1},
-			{"",                ctx.rules_line_2},
+			{"Venue",           season.ctx_venue(&ctx)},
+			{"Match Rules",     season.ctx_rules1(&ctx)},
+			{"",                season.ctx_rules2(&ctx)},
 			{"Last Meeting",    "-"},
-			{"Weather",         ctx.weather_desc},
-			{"Pitch Condition", ctx.pitch_condition},
+			{"Weather",         season.ctx_weather(&ctx)},
+			{"Pitch Condition", season.ctx_pitch(&ctx)},
 		}
 		y_cur := py + 52
 		for r in rows {
@@ -783,18 +887,23 @@ draw_next_match_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, b
 			y_cur += 25
 		}
 		ui_text(&app.media, "Referee", lx, y_cur, 17, rl.WHITE, .Bold, true)
-		ui_text(&app.media, ctx.referee_name, vx, y_cur + 2, 14, th.text_yellow, .Narrow_Bold, true)
+		ui_text(&app.media, season.ctx_referee(&ctx), vx, y_cur + 2, 14, th.text_yellow, .Narrow_Bold, true)
 		y_cur += 28
 
-		// Club Injury / Suspension News (exact CM 01/02 "<Club> News" section!)
+		// Club Injury / International Duty News (exact CM 01/02 "<Club> News" section!)
 		ui_text(&app.media, fmt.tprintf("%s News", t.name), lx, y_cur, 17, rl.WHITE, .Bold, true)
 		inj_shown := 0
 		for pr, g in sw.profiles {
 			if pr.retired || pr.team_idx != app.selected_team {continue}
 			if sw.players[g].injury_idx >= 0 {
-				ui_text(&app.media, fmt.tprintf("%s out (injured)", player_name(app, pr.staff_id)), vx, y_cur + 2 + f32(inj_shown * 21), 14, th.text_yellow, .Narrow_Bold, true)
+				inj_lbl := season.player_injury_label(&app.player_setup, pr.staff_id)
+				ui_text(&app.media, fmt.tprintf("%s out (%s)", player_name(app, pr.staff_id), inj_lbl), vx, y_cur + 2 + f32(inj_shown * 21), 14, th.text_yellow, .Narrow_Bold, true)
 				inj_shown += 1
-				if inj_shown >= 4 {break}
+				if inj_shown >= 5 {break}
+			} else if st, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id); on_intl {
+				ui_text(&app.media, fmt.tprintf("%s away on international duty (%s)", player_name(app, pr.staff_id), season.fstr64(&st.nation_name)), vx, y_cur + 2 + f32(inj_shown * 21), 14, rl.Color{130, 195, 255, 255}, .Narrow_Bold, true)
+				inj_shown += 1
+				if inj_shown >= 5 {break}
 			}
 		}
 		if inj_shown == 0 {
@@ -830,17 +939,17 @@ draw_pre_match_confirm_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32) {
 	y_cur := py + 24
 	if v.error_n > 0 {
 		for i in 0..<v.error_n {
-			lines := ui_text_wrapped(&app.media, v.errors[i], cx + 24, y_cur, cw - 48, 24, 18, rl.Color{255, 96, 96, 255}, .Bold, true, 3)
+			lines := ui_text_wrapped(&app.media, season.validation_error(v, i), cx + 24, y_cur, cw - 48, 24, 18, rl.Color{255, 96, 96, 255}, .Bold, true, 3)
 			y_cur += f32(max(1, lines)) * 24 + 14
 		}
 		ui_text(&app.media, "Please return to your Squad screen and resolve the issue(s) above.", cx + 24, y_cur + 8, 16, th.text_yellow, .Bold, true)
 	} else {
 		for i in 0..<v.warning_n {
-			lines := ui_text_wrapped(&app.media, v.warnings[i], cx + 24, y_cur, cw - 48, 24, 18, rl.WHITE, .Bold, true, 3)
+			lines := ui_text_wrapped(&app.media, season.validation_warning(v, i), cx + 24, y_cur, cw - 48, 24, 18, rl.WHITE, .Bold, true, 3)
 			y_cur += f32(max(1, lines)) * 24 + 16
 		}
 		if v.warning_n == 0 {
-			ui_text(&app.media, fmt.tprintf("Your squad is ready for %s v %s (%s).", app.pending.ctx.home_name, app.pending.ctx.away_name, app.pending.ctx.competition_name),
+			ui_text(&app.media, fmt.tprintf("Your squad is ready for %s v %s (%s).", season.ctx_home(&app.pending.ctx), season.ctx_away(&app.pending.ctx), season.ctx_comp(&app.pending.ctx)),
 				cx + 24, y_cur, 18, rl.WHITE, .Bold, true)
 			y_cur += 36
 		}
@@ -915,8 +1024,10 @@ draw_authentic_game_sidebar :: proc(app: ^App_State, sb_w, H: f32, advance_one: 
 	l2 := fmt.tprintf("%s %s", date_short, season.day_phase_name(app.day_phase))
 	if app.pending.active && (app.pending.stage == .Squad_Selection || app.pending.stage == .Confirm_Screen) {
 		if int(rl.GetTime() * 0.5) % 2 == 1 {
-			h_s := len(app.pending.ctx.home_name) > 12 ? app.pending.ctx.home_name[:12] : app.pending.ctx.home_name
-			a_s := len(app.pending.ctx.away_name) > 12 ? app.pending.ctx.away_name[:12] : app.pending.ctx.away_name
+			hn := season.ctx_home(&app.pending.ctx)
+			an := season.ctx_away(&app.pending.ctx)
+			h_s := len(hn) > 12 ? hn[:12] : hn
+			a_s := len(an) > 12 ? an[:12] : an
 			l1 = fmt.tprintf("%s v", h_s)
 			l2 = a_s
 		}
@@ -974,21 +1085,77 @@ draw_authentic_game_sidebar :: proc(app: ^App_State, sb_w, H: f32, advance_one: 
 	}
 
 	// Iconic CM 01/02 BRIGHT RED "You Have News" indicator at bottom of game.mbr!
+	// Clicking it switches to News (if needed) AND advances to the next unread message (marking it read)!
 	if unread > 0 {
 		news_r := rl.Rectangle{4, H - 54, sb_w - 9, 44}
-		if rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r) && rl.IsMouseButtonPressed(.LEFT) && !modal_blk {
-			app.sidebar_popup = .None
-			switch_view(app, .Inbox)
+		hov_n := !modal_blk && rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r)
+		if hov_n {
+			rl.DrawRectangleLinesEx(news_r, 1, rl.Color{255, 80, 80, 210})
 		}
-		ui_text_center(&app.media, "You Have", sb_w * 0.5, H - 48, 14, rl.Color{255, 32, 32, 255}, .Narrow_Bold, true)
-		ui_text_center(&app.media, fmt.tprintf("News (%d)", unread), sb_w * 0.5, H - 30, 14, rl.Color{255, 32, 32, 255}, .Narrow_Bold, true)
+		if hov_n && rl.IsMouseButtonPressed(.LEFT) {
+			open_next_unread_news(app)
+		}
+		col_n := hov_n ? rl.Color{255, 96, 96, 255} : rl.Color{255, 32, 32, 255}
+		ui_text_center(&app.media, "You Have", sb_w * 0.5, H - 48, 14, col_n, .Narrow_Bold, true)
+		ui_text_center(&app.media, fmt.tprintf("News (%d)", unread), sb_w * 0.5, H - 30, 14, col_n, .Narrow_Bold, true)
 	} else {
 		news_r := rl.Rectangle{4, H - 46, sb_w - 9, 34}
-		if rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r) && rl.IsMouseButtonPressed(.LEFT) && !modal_blk {
+		hov_n := !modal_blk && rl.CheckCollisionPointRec(rl.GetMousePosition(), news_r)
+		if hov_n && rl.IsMouseButtonPressed(.LEFT) {
 			app.sidebar_popup = .None
 			switch_view(app, .Inbox)
 		}
-		ui_text_center(&app.media, "News", sb_w * 0.5, H - 34, 13, th.text_muted, .Narrow_Bold, true)
+		ui_text_center(&app.media, "News", sb_w * 0.5, H - 34, 13, hov_n ? th.text_white : th.text_muted, .Narrow_Bold, true)
+	}
+}
+
+// Switch to News and advance to the next unread message, marking it read and scrolling it into view.
+open_next_unread_news :: proc(app: ^App_State) {
+	was_in_inbox := app.view == .Inbox
+	app.sidebar_popup = .None
+	if !was_in_inbox {
+		switch_view(app, .Inbox)
+	}
+	app.inbox_tab = 0 // Ensure "All" tab is active so any unread message is visible
+	total := len(app.mw.inbox)
+	if total == 0 {return}
+
+	// If already viewing an unread message in Inbox, mark it read first so the click immediately advances!
+	if was_in_inbox && app.selected_news_idx >= 0 && app.selected_news_idx < total {
+		app.mw.inbox[app.selected_news_idx].read = true
+	}
+
+	// Scan top-to-bottom (newest -> oldest, matching Inbox display order), starting after current selection.
+	picked := -1
+	start_i := total - 1
+	if was_in_inbox && app.selected_news_idx >= 0 && app.selected_news_idx < total {
+		start_i = app.selected_news_idx - 1
+	}
+	for i := start_i; i >= 0; i -= 1 {
+		if !app.mw.inbox[i].read {
+			picked = i
+			break
+		}
+	}
+	if picked < 0 {
+		// Wrap around from newest down to start_i
+		for i := total - 1; i > start_i; i -= 1 {
+			if !app.mw.inbox[i].read {
+				picked = i
+				break
+			}
+		}
+	}
+	if picked >= 0 {
+		app.selected_news_idx = picked
+		app.mw.inbox[picked].read = true
+		row_pos := (total - 1) - picked
+		vis_n := 6
+		if row_pos < app.list_scroll || row_pos >= app.list_scroll + vis_n {
+			app.list_scroll = clamp(row_pos - 1, 0, max(0, total - vis_n))
+		}
+	} else {
+		season.mark_all_news_read(&app.mw)
 	}
 }
 
@@ -1007,6 +1174,7 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 	case .Manager:
 		pop_y = 156
 		append(&items, fmt.tprintf("%s Squad", mt.name))
+		append(&items, fmt.tprintf("%s Reserves", mt.name))
 		append(&items, fmt.tprintf("%s Tactics", mt.name))
 		append(&items, fmt.tprintf("%s Training", mt.name))
 		append(&items, "Board Confidence")
@@ -1072,15 +1240,16 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 		switch which {
 		case .Manager:
 			switch clicked_item {
-			case 0: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; switch_view(app, .Squad)
-			case 1: switch_view(app, .Tactics)
-			case 2: switch_view(app, .Training)
-			case 3: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; switch_view(app, .Finances)
-			case 4: switch_view(app, .Inbox)
-			case 5: app.search_tab = 0; switch_view(app, .Transfers)
-			case 6, 7, 10, 11: switch_view(app, .Manager_Profile)
-			case 8: switch_view(app, .Transfers)
-			case 9: app.fixtures_my_only = true; switch_view(app, .Fixtures)
+			case 0: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; app.squad_reserves_mode = false; switch_view(app, .Squad)
+			case 1: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; app.squad_reserves_mode = true; switch_view(app, .Squad)
+			case 2: switch_view(app, .Tactics)
+			case 3: switch_view(app, .Training)
+			case 4: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; switch_view(app, .Finances)
+			case 5: switch_view(app, .Inbox)
+			case 6: app.search_tab = 0; switch_view(app, .Transfers)
+			case 7, 8, 11, 12: switch_view(app, .Manager_Profile)
+			case 9: switch_view(app, .Transfers)
+			case 10: app.fixtures_my_only = true; switch_view(app, .Fixtures)
 			}
 		case .Competitions:
 			switch clicked_item {

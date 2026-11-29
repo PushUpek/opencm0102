@@ -251,8 +251,8 @@ draw_club_info_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bo
 			app.selected_player_g = g
 			switch_view(app, .Player_Profile)
 		}
-		draw_cm_blue_badge(&app.media, {rx + 2, ry + 1, 46, 21}, player_short_pos(pr))
-		ui_text(&app.media, player_name(app, pr.staff_id), rx + 56, ry + 4, 14, hov ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
+		draw_cm_blue_badge(&app.media, {rx + 2, ry + 1, 64, 21}, player_pos_str(app, pr))
+		ui_text(&app.media, player_name(app, pr.staff_id), rx + 74, ry + 4, 14, hov ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
 		draw_cm_pts_badge(&app.media, {rx + rw - 48, ry + 1, 44, 21}, fmt.tprintf("%d", pr.current_ability))
 	}
 
@@ -432,7 +432,7 @@ draw_training_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot
 		ps := mw_div.players[g]
 		ry := hy + 26 + f32(i * 24)
 		ui_text(&app.media, player_name(app, pr.staff_id), cx + 16, ry + 3, 14, rl.WHITE, .Narrow_Bold, true)
-		ui_text_center(&app.media, player_short_pos(pr), cx + 269, ry + 3, 13, th.text_yellow, .Narrow_Bold)
+		ui_text_center(&app.media, player_pos_str(app, pr), cx + 269, ry + 3, 13, th.text_yellow, .Narrow_Bold)
 		p_sched := pr.gk >= 15 ? "Goalkeepers" : scheds[app.training_sched % 5]
 		ui_text_center(&app.media, p_sched, cx + 368, ry + 3, 13, th.text_cyan, .Narrow_Bold)
 		cond_pct := int(ps.condition) / 100
@@ -670,7 +670,7 @@ draw_match_report_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y,
 			rating := clamp(6 + won_bonus + ((abs(int(pr.staff_id)) + int(goals_for)*3 + s) % 3), 4, 10)
 			draw_cm_blue_badge(&app.media, {x + 8, ry, 28, 22}, fmt.tprintf("%d", s + 1))
 			ui_text(&app.media, player_name(app, pr.staff_id), x + 44, ry + 4, 14, rl.WHITE, .Narrow_Bold, true)
-			ui_text(&app.media, player_short_pos(pr), x + w - 108, ry + 4, 12, th.text_muted, .Narrow_Bold)
+			ui_text(&app.media, player_pos_str(app, pr), x + w - 122, ry + 4, 12, th.text_muted, .Narrow_Bold)
 			draw_cm_pts_badge(&app.media, {x + w - 52, ry, 42, 22}, fmt.tprintf("%d", rating))
 		}
 	}

@@ -30,24 +30,66 @@ Match_Kind :: enum {
 	Euro_Cup,
 }
 
+Fixed_Str_64 :: struct {
+	buf: [64]u8,
+	len: int,
+}
+
+Fixed_Str_128 :: struct {
+	buf: [128]u8,
+	len: int,
+}
+
+set_fstr64 :: proc(s: string) -> (out: Fixed_Str_64) {
+	n := min(len(s), len(out.buf))
+	copy(out.buf[:n], s[:n])
+	out.len = n
+	return out
+}
+
+set_fstr128 :: proc(s: string) -> (out: Fixed_Str_128) {
+	n := min(len(s), len(out.buf))
+	copy(out.buf[:n], s[:n])
+	out.len = n
+	return out
+}
+
+fstr64 :: proc "contextless" (f: ^Fixed_Str_64) -> string {
+	return string(f.buf[:f.len])
+}
+
+fstr128 :: proc "contextless" (f: ^Fixed_Str_128) -> string {
+	return string(f.buf[:f.len])
+}
+
 Match_Context :: struct {
 	kind:             Match_Kind,
-	competition_name: string,
-	home_name:        string,
-	away_name:        string,
+	comp_buf:         Fixed_Str_64,
+	home_buf:         Fixed_Str_64,
+	away_buf:         Fixed_Str_64,
+	venue_buf:        Fixed_Str_128,
+	weather_buf:      Fixed_Str_64,
+	pitch_buf:        Fixed_Str_64,
+	referee_buf:      Fixed_Str_64,
+	rules1_buf:       Fixed_Str_64,
+	rules2_buf:       Fixed_Str_64,
 	home_club_id:     i32,
 	away_club_id:     i32,
-	venue_name:       string,
-	weather_desc:     string,
-	pitch_condition:  string,
-	referee_name:     string,
 	max_subs_named:   int,
 	max_subs_used:    int,
-	rules_line_1:     string,
-	rules_line_2:     string,
 	attendance:       int,
 	stadium_capacity: int,
 }
+
+ctx_comp    :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.comp_buf)}
+ctx_home    :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.home_buf)}
+ctx_away    :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.away_buf)}
+ctx_venue   :: proc "contextless" (c: ^Match_Context) -> string {return fstr128(&c.venue_buf)}
+ctx_weather :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.weather_buf)}
+ctx_pitch   :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.pitch_buf)}
+ctx_referee :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.referee_buf)}
+ctx_rules1  :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.rules1_buf)}
+ctx_rules2  :: proc "contextless" (c: ^Match_Context) -> string {return fstr64(&c.rules2_buf)}
 
 Player_Match_Stats :: struct {
 	passes_att:     int,
@@ -94,10 +136,20 @@ Concurrent_Match_Live :: struct {
 Squad_Validation :: struct {
 	can_proceed:       bool,
 	auto_captain_slot: int,
-	warnings:          [8]string,
+	warnings:          [8]Fixed_Str_128,
 	warning_n:         int,
-	errors:            [4]string,
+	errors:            [4]Fixed_Str_128,
 	error_n:           int,
+}
+
+validation_warning :: proc "contextless" (v: ^Squad_Validation, idx: int) -> string {
+	if idx < 0 || idx >= v.warning_n {return ""}
+	return fstr128(&v.warnings[idx])
+}
+
+validation_error :: proc "contextless" (v: ^Squad_Validation, idx: int) -> string {
+	if idx < 0 || idx >= v.error_n {return ""}
+	return fstr128(&v.errors[idx])
 }
 
 Match_Report_Summary :: struct {
@@ -156,6 +208,7 @@ build_match_context :: proc(
 	venue_name: string,
 	stadium_capacity: int,
 	match_date: date.CM_Date,
+	referee_override: string = "",
 ) -> Match_Context {
 	referees := [12]string{
 		"D. Orr", "G. Poll", "U. Rennie", "M. Riley",
@@ -169,7 +222,7 @@ build_match_context :: proc(
 
 	_, month, day_num, _ := date.to_ymd(match_date)
 	h := u32(home_club_id)*2654435761 + u32(away_club_id)*40503 + u32(month)*31 + u32(day_num)*17
-	ref := referees[h % u32(len(referees))]
+	ref := len(referee_override) > 0 ? referee_override : referees[h % u32(len(referees))]
 	w_str := weathers_mild[(h >> 4) % 5]
 	if month >= 6 && month <= 8 {
 		w_str = weathers_summer[(h >> 4) % 5]
@@ -193,22 +246,23 @@ build_match_context :: proc(
 	max_named := kind == .Friendly ? 9 : 5
 	max_used  := kind == .Friendly ? 9 : 3
 	rules2 := kind == .Friendly ? "9 subs named, maximum 9 used" : "5 subs named, maximum 3 used"
+	v_str := len(venue_name) > 0 ? venue_name : fmt.tprintf("%s Stadium", home_name)
 
 	return Match_Context{
 		kind             = kind,
-		competition_name = comp_name,
-		home_name        = home_name,
-		away_name        = away_name,
+		comp_buf         = set_fstr64(comp_name),
+		home_buf         = set_fstr64(home_name),
+		away_buf         = set_fstr64(away_name),
+		venue_buf        = set_fstr128(v_str),
+		weather_buf      = set_fstr64(w_str),
+		pitch_buf        = set_fstr64(pitch),
+		referee_buf      = set_fstr64(ref),
+		rules1_buf       = set_fstr64("No player restrictions"),
+		rules2_buf       = set_fstr64(rules2),
 		home_club_id     = home_club_id,
 		away_club_id     = away_club_id,
-		venue_name       = len(venue_name) > 0 ? venue_name : fmt.tprintf("%s Stadium", home_name),
-		weather_desc     = w_str,
-		pitch_condition  = pitch,
-		referee_name     = ref,
 		max_subs_named   = max_named,
 		max_subs_used    = max_used,
-		rules_line_1     = "No player restrictions",
-		rules_line_2     = rules2,
 		attendance       = att,
 		stadium_capacity = cap,
 	}
@@ -223,17 +277,18 @@ validate_matchday_squad :: proc(
 	max_subs_named: int,
 	player_name_fn: proc(user_data: rawptr, staff_id: i32) -> string,
 	user_data: rawptr,
+	intl_state: ^International_State = nil,
 ) -> (v: Squad_Validation) {
 	v.can_proceed = true
 	v.auto_captain_slot = captain_slot
 
 	if sq.starter_n < 11 {
 		v.can_proceed = false
-		v.errors[v.error_n] = fmt.tprintf("You have only selected %d of 11 starting players.", sq.starter_n)
+		v.errors[v.error_n] = set_fstr128(fmt.tprintf("You have only selected %d of 11 starting players.", sq.starter_n))
 		v.error_n += 1
 	}
 
-	// Check for injured players in Starting XI
+	// Check for injured or international-duty players in Starting XI
 	for s in 0..<sq.starter_n {
 		g := sq.starters[s]
 		if g < 0 || g >= len(w.players) {continue}
@@ -241,8 +296,17 @@ validate_matchday_squad :: proc(
 			v.can_proceed = false
 			if v.error_n < len(v.errors) {
 				nm := player_name_fn != nil ? player_name_fn(user_data, w.profiles[g].staff_id) : "A player"
-				v.errors[v.error_n] = fmt.tprintf("%s is injured and cannot start the match.", nm)
+				v.errors[v.error_n] = set_fstr128(fmt.tprintf("%s is injured and cannot start the match.", nm))
 				v.error_n += 1
+			}
+		} else if intl_state != nil {
+			if _, on_int := is_player_on_intl_duty(intl_state, w.profiles[g].staff_id); on_int {
+				v.can_proceed = false
+				if v.error_n < len(v.errors) {
+					nm := player_name_fn != nil ? player_name_fn(user_data, w.profiles[g].staff_id) : "A player"
+					v.errors[v.error_n] = set_fstr128(fmt.tprintf("%s is away on international duty and cannot play.", nm))
+					v.error_n += 1
+				}
 			}
 		}
 	}
@@ -254,7 +318,7 @@ validate_matchday_squad :: proc(
 		if w.players[g].injury_idx >= 0 {
 			if v.warning_n < len(v.warnings) {
 				nm := player_name_fn != nil ? player_name_fn(user_data, w.profiles[g].staff_id) : "A substitute"
-				v.warnings[v.warning_n] = fmt.tprintf("Substitute %s is injured.", nm)
+				v.warnings[v.warning_n] = set_fstr128(fmt.tprintf("Substitute %s is injured.", nm))
 				v.warning_n += 1
 			}
 		}
@@ -274,14 +338,14 @@ validate_matchday_squad :: proc(
 		v.auto_captain_slot = best_slot
 		if sq.starter_n > 0 && v.warning_n < len(v.warnings) {
 			nm := player_name_fn != nil ? player_name_fn(user_data, w.profiles[sq.starters[best_slot]].staff_id) : "Your captain"
-			v.warnings[v.warning_n] = fmt.tprintf("You have not selected a captain. %s will be selected as captain.", nm)
+			v.warnings[v.warning_n] = set_fstr128(fmt.tprintf("You have not selected a captain. %s will be selected as captain.", nm))
 			v.warning_n += 1
 		}
 	}
 
 	// Check if fewer substitutes than allowed
 	if sq.bench_n < max_subs_named && v.warning_n < len(v.warnings) {
-		v.warnings[v.warning_n] = fmt.tprintf("You have only selected %d substitutes from a possible %d.", sq.bench_n, max_subs_named)
+		v.warnings[v.warning_n] = set_fstr128(fmt.tprintf("You have only selected %d substitutes from a possible %d.", sq.bench_n, max_subs_named))
 		v.warning_n += 1
 	}
 
@@ -294,7 +358,7 @@ validate_matchday_squad :: proc(
 		}
 	}
 	if tired_cnt > 0 && v.warning_n < len(v.warnings) {
-		v.warnings[v.warning_n] = fmt.tprintf("%d player(s) in your starting XI are tired (<78%% condition).", tired_cnt)
+		v.warnings[v.warning_n] = set_fstr128(fmt.tprintf("%d player(s) in your starting XI are tired (<78%% condition).", tired_cnt))
 		v.warning_n += 1
 	}
 

@@ -140,7 +140,9 @@ App_State :: struct {
 	squad_view_mode:    int, // 0=Selection, 1=Contract, 2=Position(s), 3=Stats
 	squad_sort_mode:    int, // 0=Pos+CA, 1=Name, 2=CA, 3=Value
 	squad_filter_mode:  int, // 0=All, 1=GK, 2=DEF, 3=MID, 4=FWD, 5=Injured
+	squad_reserves_mode: bool, // false=First Team (default), true=Reserves
 	tactics_tab:        int, // 0=Overview, 1=With Ball, 2=Without Ball
+	tactics_view_mode:  int, // 0=Ratings, 1=Condition, 2=Ability, 3=Position
 	tactic_passing:     int, // 0=Mixed, 1=Short, 2=Direct, 3=Long Ball
 	tactic_pressing:    bool,
 	tactic_offside:     bool,
@@ -180,9 +182,13 @@ App_State :: struct {
 	post_match_results_active: bool,
 	results_comp_name:         string,
 	results_kind:              season.Match_Kind,
+	results_ctx:               season.Match_Context,
 	last_match_report:         season.Match_Report_Summary,
+	player_setup:              season.Player_Setup_State,
+	intl_state:                season.International_State,
 	in_match_tactics_side:     int, // -1=none, 0=home, 1=away
 	match_speed_popup:         bool,
+	match_highlight_pause:     f32,
 	squad_pick_slot:           int,
 	// Pre-match team selection state (legacy fallback)
 	has_pre_match:      bool,
@@ -202,6 +208,9 @@ App_State :: struct {
 	status_len:         int,
 	save_path:          string,
 	name_map:           map[i32]string,
+	surname_map:        map[i32]string,
+	shirt_num_map:      map[i32]u8,
+	pos_map:            map[i32]string,
 	friendlies:         [dynamic]Preseason_Friendly,
 }
 
@@ -426,7 +435,7 @@ fmt_cm_sidebar_date :: proc(d: date.CM_Date) -> (day_name: string, short_date: s
 	yy := int(y) - (m < 3 ? 1 : 0)
 	dow := (yy + yy/4 - yy/100 + yy/400 + t[clamp(int(m)-1, 0, 11)] + int(dom)) % 7
 	days := [7]string{"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"}
-	return days[dow], fmt.tprintf("%d.%d.%02d AM", dom, m, y % 100)
+	return days[dow], fmt.tprintf("%d.%d.%02d", dom, m, y % 100)
 }
 
 fmt_cm_short_date :: proc(d: date.CM_Date) -> string {
@@ -483,6 +492,107 @@ init_preseason_friendlies :: proc(app: ^App_State) {
 			is_home    = false,
 		})
 	}
+}
+
+// Exact 1:1 CM 01/02 multi-position formatter from 70-byte player.dat records (e.g. "SW/D LC", "D/M RL", "AM/F C", "S C").
+format_db_player_pos :: proc(pl: db.Player_Info) -> string {
+	if pl.gk >= 15 {return "GK"}
+	roles: [6]string
+	rn := 0
+	if pl.sweeper >= 15 {roles[rn] = "SW"; rn += 1}
+	if pl.defender >= 15 {roles[rn] = "D"; rn += 1}
+	if pl.defensive_midfielder >= 15 {roles[rn] = "DM"; rn += 1}
+	if pl.midfielder >= 15 && pl.defensive_midfielder < 15 && pl.attacking_midfielder < 15 {
+		roles[rn] = "M"; rn += 1
+	}
+	if pl.attacking_midfielder >= 15 && !(pl.attacker >= 15 && pl.attacking_midfielder < 18) {
+		roles[rn] = "AM"; rn += 1
+	}
+	if pl.attacker >= 15 {
+		if rn == 0 && pl.right_side < 15 && pl.left_side < 15 && pl.central >= 15 {
+			roles[rn] = "S"; rn += 1
+		} else {
+			roles[rn] = "F"; rn += 1
+		}
+	}
+	if rn == 0 {
+		// Fallback to highest role rating
+		best_r := "M"
+		best_v := pl.midfielder
+		if pl.defender > best_v {best_r = "D"; best_v = pl.defender}
+		if pl.attacker > best_v {best_r = "F"; best_v = pl.attacker}
+		if pl.defensive_midfielder > best_v {best_r = "DM"; best_v = pl.defensive_midfielder}
+		if pl.attacking_midfielder > best_v {best_r = "AM"; best_v = pl.attacking_midfielder}
+		if pl.sweeper > best_v {best_r = "SW"}
+		roles[0] = best_r
+		rn = 1
+	}
+
+	b: strings.Builder
+	strings.builder_init(&b, context.temp_allocator)
+	for i in 0..<rn {
+		if i > 0 {strings.write_byte(&b, '/')}
+		strings.write_string(&b, roles[i])
+	}
+	side_buf: [3]u8
+	sn := 0
+	if pl.right_side >= 15 {side_buf[sn] = 'R'; sn += 1}
+	if pl.left_side >= 15  {side_buf[sn] = 'L'; sn += 1}
+	if pl.central >= 15    {side_buf[sn] = 'C'; sn += 1}
+	if sn > 0 {
+		strings.write_byte(&b, ' ')
+		for i in 0..<sn {strings.write_byte(&b, side_buf[i])}
+	}
+	return strings.clone(strings.to_string(b))
+}
+
+build_pos_map :: proc(database: ^db.Database) -> (pm: map[i32]string, sm: map[i32]string, nm_num: map[i32]u8) {
+	pm = make(map[i32]string, 4096)
+	sm = make(map[i32]string, 4096)
+	nm_num = make(map[i32]u8, 4096)
+	for i in 0..<db.staff_count(database) {
+		st, ok := db.staff_at(database, i)
+		if !ok || st.player_data_id < 0 {continue}
+		pl, pok := db.player_at(database, st.player_data_id)
+		if !pok {continue}
+		pm[st.id] = format_db_player_pos(pl)
+		if pl.squad_number > 0 && pl.squad_number <= 99 {
+			nm_num[st.id] = pl.squad_number
+		}
+		if cn, cok := db.common_name(database, st.common_name_id); cok && len(cn) > 0 {
+			sm[st.id] = strings.clone(cn)
+		} else if sn, sok := db.second_name(database, st.second_name_id); sok && len(sn) > 0 {
+			sm[st.id] = strings.clone(sn)
+		}
+	}
+	return pm, sm, nm_num
+}
+
+player_surname :: proc(app: ^App_State, staff_id: i32) -> string {
+	if s, ok := app.surname_map[staff_id]; ok && len(s) > 0 {
+		return len(s) > 14 ? s[:14] : s
+	}
+	full := player_name(app, staff_id)
+	parts := strings.fields(full, context.temp_allocator)
+	if len(parts) > 0 {
+		last := parts[len(parts) - 1]
+		return len(last) > 14 ? last[:14] : last
+	}
+	return full
+}
+
+player_shirt_num :: proc(app: ^App_State, staff_id: i32, fallback: int) -> int {
+	if n, ok := app.shirt_num_map[staff_id]; ok && n > 0 {
+		return int(n)
+	}
+	return fallback
+}
+
+player_pos_str :: proc(app: ^App_State, pr: season.Player_Profile) -> string {
+	if s, ok := app.pos_map[pr.staff_id]; ok && len(s) > 0 {
+		return s
+	}
+	return player_short_pos(pr)
 }
 
 player_short_pos :: proc(pr: season.Player_Profile) -> string {
@@ -730,6 +840,12 @@ start_career_with_selected :: proc(app: ^App_State) {
 	app.view_div = app.mw.managed_div
 	app.inbox_tab = 0
 	app.fixtures_my_only = true
+	app.custom_xi = {}
+	app.custom_xi_ready = true
+	_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup)
+	app.intl_state.active_window_key = -1
+	clear(&app.intl_state.duty)
+	_, _ = season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, today, app_player_name_cb, app)
 	init_preseason_friendlies(app)
 	// Select "Board hope for successful season" (second from top, just like Screen 2!)
 	app.selected_news_idx = max(0, len(app.mw.inbox) - 2)
@@ -777,24 +893,41 @@ draw_quit_confirm_modal :: proc(app: ^App_State, W, H: f32) {
 	}
 }
 
-// Formation coordinates (x: 0..1 left->right, y: 0..1 top->bottom) for vertical CM 01/02 Tactics Pitch!
+// Slot labels 0..10 synchronized 1:1 with formation_coords below!
+formation_slot_labels :: proc(f: season.Formation_Kind) -> [11]string {
+	switch f {
+	case .F_442: return {"GK", "DL", "DR", "DC", "DC", "ML", "MR", "MC", "MC", "FC", "FC"}
+	case .F_433: return {"GK", "DL", "DR", "DC", "DC", "MC", "MC", "MC", "FL", "FC", "FR"}
+	case .F_352: return {"GK", "DC", "DC", "DC", "ML", "MC", "MC", "MC", "MR", "FC", "FC"}
+	case .F_451: return {"GK", "DL", "DR", "DC", "DC", "ML", "MC", "MC", "MC", "MR", "FC"}
+	case .F_532: return {"GK", "DL", "DR", "DC", "DC", "DC", "MC", "MC", "MC", "FC", "FC"}
+	}
+	return {"GK", "DL", "DR", "DC", "DC", "ML", "MR", "MC", "MC", "FC", "FC"}
+}
+
+// Formation coordinates (x: 0..1 left->right, y: 0..1 top->bottom) aligned 1:1 with formation_slot_labels!
 formation_coords :: proc(f: season.Formation_Kind) -> [11][2]f32 {
 	switch f {
 	case .F_442:
-		return {{0.50, 0.92}, {0.82, 0.72}, {0.18, 0.72}, {0.39, 0.72}, {0.61, 0.72},
-		        {0.39, 0.48}, {0.82, 0.48}, {0.61, 0.48}, {0.39, 0.22}, {0.61, 0.22}, {0.18, 0.48}}
+		// 0=GK, 1=DL, 2=DR, 3=DC, 4=DC, 5=ML, 6=MR, 7=MC, 8=MC, 9=FC, 10=FC
+		return {{0.50, 0.90}, {0.16, 0.71}, {0.84, 0.71}, {0.39, 0.71}, {0.61, 0.71},
+		        {0.16, 0.47}, {0.84, 0.47}, {0.39, 0.47}, {0.61, 0.47}, {0.39, 0.21}, {0.61, 0.21}}
 	case .F_433:
-		return {{0.50, 0.92}, {0.82, 0.72}, {0.18, 0.72}, {0.39, 0.72}, {0.61, 0.72},
-		        {0.30, 0.48}, {0.50, 0.48}, {0.70, 0.48}, {0.24, 0.22}, {0.50, 0.18}, {0.76, 0.22}}
+		// 0=GK, 1=DL, 2=DR, 3=DC, 4=DC, 5=MC, 6=MC, 7=MC, 8=FL, 9=FC, 10=FR
+		return {{0.50, 0.90}, {0.16, 0.71}, {0.84, 0.71}, {0.39, 0.71}, {0.61, 0.71},
+		        {0.28, 0.47}, {0.50, 0.47}, {0.72, 0.47}, {0.22, 0.22}, {0.50, 0.18}, {0.78, 0.22}}
 	case .F_352:
-		return {{0.50, 0.92}, {0.26, 0.73}, {0.50, 0.75}, {0.74, 0.73}, {0.16, 0.48},
-		        {0.36, 0.50}, {0.50, 0.46}, {0.64, 0.50}, {0.84, 0.48}, {0.39, 0.22}, {0.61, 0.22}}
+		// 0=GK, 1=DC, 2=DC, 3=DC, 4=ML, 5=MC, 6=MC, 7=MC, 8=MR, 9=FC, 10=FC
+		return {{0.50, 0.90}, {0.26, 0.72}, {0.50, 0.74}, {0.74, 0.72}, {0.15, 0.47},
+		        {0.34, 0.49}, {0.50, 0.45}, {0.66, 0.49}, {0.85, 0.47}, {0.39, 0.21}, {0.61, 0.21}}
 	case .F_451:
-		return {{0.50, 0.92}, {0.82, 0.72}, {0.18, 0.72}, {0.39, 0.72}, {0.61, 0.72},
-		        {0.16, 0.48}, {0.35, 0.50}, {0.50, 0.46}, {0.65, 0.50}, {0.84, 0.48}, {0.50, 0.20}}
+		// 0=GK, 1=DL, 2=DR, 3=DC, 4=DC, 5=ML, 6=MC, 7=MC, 8=MC, 9=MR, 10=FC
+		return {{0.50, 0.90}, {0.16, 0.71}, {0.84, 0.71}, {0.39, 0.71}, {0.61, 0.71},
+		        {0.15, 0.47}, {0.34, 0.49}, {0.50, 0.45}, {0.66, 0.49}, {0.85, 0.47}, {0.50, 0.20}}
 	case .F_532:
-		return {{0.50, 0.92}, {0.84, 0.68}, {0.16, 0.68}, {0.34, 0.74}, {0.50, 0.76},
-		        {0.66, 0.74}, {0.30, 0.48}, {0.50, 0.46}, {0.70, 0.48}, {0.39, 0.22}, {0.61, 0.22}}
+		// 0=GK, 1=DL, 2=DR, 3=DC, 4=DC, 5=DC, 6=MC, 7=MC, 8=MC, 9=FC, 10=FC
+		return {{0.50, 0.90}, {0.15, 0.67}, {0.85, 0.67}, {0.33, 0.73}, {0.50, 0.75},
+		        {0.67, 0.73}, {0.28, 0.47}, {0.50, 0.45}, {0.72, 0.47}, {0.39, 0.21}, {0.61, 0.21}}
 	}
 	return {}
 }
@@ -853,6 +986,17 @@ main :: proc() {
 		os.exit(1)
 	}
 	defer db.destroy(&app.database)
+	app.pos_map, app.surname_map, app.shirt_num_map = build_pos_map(&app.database)
+	season.init_international_state(&app.intl_state, &app.database)
+	defer {
+		for _, v in app.pos_map {delete(v)}
+		delete(app.pos_map)
+		for _, v in app.surname_map {delete(v)}
+		delete(app.surname_map)
+		delete(app.shirt_num_map)
+		season.destroy_player_setup_state(&app.player_setup)
+		season.destroy_international_state(&app.intl_state)
+	}
 
 	app.random_table, _, ok = r.load_cm0102_table(exe_or_tbl, exe_or_tbl)
 	if !ok {
@@ -1006,22 +1150,35 @@ main :: proc() {
 			}
 		}
 
-		// Live match auto-stepping when playing (5 CM 01/02 speed levels)
+		// Live match auto-stepping when playing (5 CM 01/02 speed levels calibrated to CrossOver)
 		if app.has_live_match && app.match_playing &&
 		   (app.live_match.phase == .First_Half || app.live_match.phase == .Second_Half) {
-			speeds := [5]f32{0.55, 0.32, 0.14, 0.06, 0.02}
-			app.match_accum += dt
-			step_dt := speeds[clamp(app.match_speed_idx, 0, 4)]
-			lw := &app.mw.divisions[app.live_match_div]
-			for app.match_accum >= step_dt {
-				app.match_accum -= step_dt
-				if !season.step_live_match_minute(lw, &app.live_match, app.random_table) {
-					app.match_playing = false
-					break
-				}
-				if app.live_match.phase == .Half_Time || app.live_match.phase == .Full_Time {
-					app.match_playing = false
-					break
+			if app.match_highlight_pause > 0 {
+				app.match_highlight_pause = max(0, app.match_highlight_pause - dt)
+			} else {
+				speeds := [5]f32{2.00, 1.45, 1.00, 0.60, 0.35}
+				app.match_accum += dt
+				step_dt := speeds[clamp(app.match_speed_idx, 0, 4)]
+				lw := &app.mw.divisions[app.live_match_div]
+				if app.match_accum >= step_dt {
+					app.match_accum -= step_dt
+					ev_before := len(app.live_match.events)
+					if !season.step_live_match_minute(lw, &app.live_match, app.random_table) {
+						app.match_playing = false
+					} else {
+						// Brief highlight pause on Goals, Red Cards, and Saves so commentary is readable!
+						for ei in ev_before..<len(app.live_match.events) {
+							ek := app.live_match.events[ei].kind
+							if ek == .Goal || ek == .Red_Card {
+								app.match_highlight_pause = 1.25
+							} else if ek == .Shot_Saved || ek == .Yellow_Card || ek == .Injury {
+								app.match_highlight_pause = max(app.match_highlight_pause, 0.65)
+							}
+						}
+						if app.live_match.phase == .Half_Time || app.live_match.phase == .Full_Time {
+							app.match_playing = false
+						}
+					}
 				}
 			}
 		}
@@ -2099,7 +2256,7 @@ main :: proc() {
 					g := sq_list[sq_o + idx]
 					pr := chosen_div.profiles[g]
 					ps := chosen_div.players[g]
-					pos := player_short_pos(pr)
+					pos := player_pos_str(&app, pr)
 					col := idx % 2
 					row := idx / 2
 					rx := cx_ng + 10 + f32(col) * (col_w + 10)
@@ -2200,7 +2357,8 @@ main :: proc() {
 		// =========================================================================
 		// 3. AUTHENTIC CM 01/02 IN-GAME CHROME (game.mbr / match.mbr 1:1!)
 		// =========================================================================
-		draw_cm_background(&app.media, bg_for_view(app.view), sb_w)
+		bg_k := (app.view == .Match_Day && app.in_match_tactics_side >= 0) ? Bg_Kind.Training : bg_for_view(app.view)
+		draw_cm_background(&app.media, bg_k, sb_w)
 		is_match_screen := app.view == .Match_Day && app.has_live_match
 		draw_cm_left_bar(&app.media, sb_w, H, is_match_screen)
 
@@ -2309,16 +2467,7 @@ main :: proc() {
 				open_dropdown(&app.dropdown, .Inbox_Filter, inb_fr, inbox_f_names[:])
 			}
 			if draw_cm_grey_btn(&app.media, {cx + cw - 156, mid_y, 156, 24}, "Next Unread", true, 13) && !app.confirm_quit {
-				found_u := false
-				for i := len(app.mw.inbox) - 1; i >= 0; i -= 1 {
-					if !app.mw.inbox[i].read {
-						app.selected_news_idx = i
-						app.mw.inbox[i].read = true
-						found_u = true
-						break
-					}
-				}
-				if !found_u {season.mark_all_news_read(&app.mw)}
+				open_next_unread_news(&app)
 			}
 
 			// Lower Reading Pane (Big Yellow Headline + Word-Wrapped Crisp White Body + Board Confidence!)
@@ -2494,25 +2643,30 @@ main :: proc() {
 			view_names := [4]string{"Selection", "Contract", "Position(s)", "Stats"}
 			sort_names := [4]string{"Position", "Name", "Ability", "Value"}
 			filt_names := [6]string{"All", "GK", "DEF", "MID", "FWD", "Injured"}
-			sv_r := rl.Rectangle{cx, tb_y, 134, 22}
-			ss_r := rl.Rectangle{cx + 138, tb_y, 130, 22}
-			sf_r := rl.Rectangle{cx + cw - 126, tb_y, 126, 22}
+			sv_r := rl.Rectangle{cx, tb_y, 128, 22}
+			ss_r := rl.Rectangle{cx + 132, tb_y, 120, 22}
+			sf_r := rl.Rectangle{cx + cw - 118, tb_y, 118, 22}
 			if draw_cm_dropdown_btn(&app.media, sv_r, fmt.tprintf("View: %s", view_names[app.squad_view_mode % 4])) && !app.confirm_quit {
 				open_dropdown(&app.dropdown, .Squad_View, sv_r, view_names[:])
 			}
 			if draw_cm_dropdown_btn(&app.media, ss_r, fmt.tprintf("Sort: %s", sort_names[app.squad_sort_mode % 4])) && !app.confirm_quit {
 				open_dropdown(&app.dropdown, .Squad_Sort, ss_r, sort_names[:])
 			}
-			if draw_cm_grey_btn(&app.media, {cx + cw - 356, tb_y, 108, 22}, "Clear Squad", is_my_club, 12) && !app.confirm_quit && is_my_club {
+			if draw_cm_grey_btn(&app.media, {cx + 256, tb_y, 102, 22}, app.squad_reserves_mode ? "Reserves" : "First Team", true, 12) && !app.confirm_quit {
+				app.squad_reserves_mode = !app.squad_reserves_mode
+				app.list_scroll = 0
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw - 332, tb_y, 100, 22}, "Clear Squad", is_my_club, 12) && !app.confirm_quit && is_my_club {
 				app.custom_xi.starter_n = 0
 				app.custom_xi.bench_n = 0
 				app.custom_xi_ready = true
 				set_status(&app, "Cleared squad selection — click blue slot boxes or Auto Pick XI.")
 			}
-			if draw_cm_grey_btn(&app.media, {cx + cw - 244, tb_y, 114, 22}, "Auto Pick XI", is_my_club, 12) && !app.confirm_quit && is_my_club {
+			if draw_cm_grey_btn(&app.media, {cx + cw - 228, tb_y, 106, 22}, "Auto Pick XI", is_my_club, 12) && !app.confirm_quit && is_my_club {
 				max_n := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 5
 				max_u := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 3
 				app.custom_xi = season.select_matchday_squad_subs(sw, app.selected_team, app.user_tactic, max_n, max_u)
+				prune_and_fill_available_xi(&app, &app.custom_xi, max_n)
 				app.custom_xi_ready = true
 				set_status(&app, "Assistant picked strongest XI for current formation.")
 			}
@@ -2520,11 +2674,16 @@ main :: proc() {
 				open_dropdown(&app.dropdown, .Squad_Filter, sf_r, filt_names[:])
 			}
 
-			// Classic green position slot strip (yellow = filled, white = empty; up to SB9 on Friendlies!)
+			// Classic green position slot strip (yellow = filled, white = empty; synced to active formation!)
 			strip_y := tb_y + 26
 			max_subs_show := (app.pending.active && app.pending.kind == .Friendly) ? 9 : 5
 			total_slots := 11 + max_subs_show
-			slot_lbls := [20]string{"GK", "DL", "DR", "DC", "DC", "ML", "MR", "MC", "MC", "FC", "FC", "SB1", "SB2", "SB3", "SB4", "SB5", "SB6", "SB7", "SB8", "SB9"}
+			f_lbls := formation_slot_labels(app.user_tactic.formation)
+			slot_lbls := [20]string{
+				f_lbls[0], f_lbls[1], f_lbls[2], f_lbls[3], f_lbls[4], f_lbls[5],
+				f_lbls[6], f_lbls[7], f_lbls[8], f_lbls[9], f_lbls[10],
+				"SB1", "SB2", "SB3", "SB4", "SB5", "SB6", "SB7", "SB8", "SB9",
+			}
 			sw_slot := (cw - f32(total_slots - 1)) / f32(total_slots)
 			for sidx in 0..<total_slots {
 				filled := is_my_club && app.custom_xi_ready && ((sidx < 11 && sidx < app.custom_xi.starter_n) || (sidx >= 11 && (sidx - 11) < app.custom_xi.bench_n))
@@ -2551,23 +2710,39 @@ main :: proc() {
 			c_ctr  := cx + 726
 			c_stat := cx + 754
 
-			ui_text(&app.media, "Player", c_name, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text(&app.media, "Pos", c_pos, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Age", c_age, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "CA", c_ca, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Cond", c_cond, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Apps", c_apps, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Gls", c_gls, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Value", c_val, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Wage", c_wage, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text_right(&app.media, "Ctr", c_ctr, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			ui_text(&app.media, "Inf", c_stat, hy, 13, th.text_yellow, .Narrow_Bold, true)
-			rl.DrawLine(i32(cx + 4), i32(hy + 18), i32(cx + cw - 4), i32(hy + 18), th.line_col)
+			// Determine First Team set (top 22 senior players: at least 2 GKs + top 20 outfielders by CA, plus anyone currently selected)
+			first_team_set := make(map[int]bool, 32, context.temp_allocator)
+			if is_my_club && app.custom_xi_ready {
+				for s in 0..<app.custom_xi.starter_n {first_team_set[app.custom_xi.starters[s]] = true}
+				for b in 0..<app.custom_xi.bench_n   {first_team_set[app.custom_xi.bench[b]] = true}
+			}
+			all_club_gks := make([dynamic]int, 0, 8, context.temp_allocator)
+			all_club_out := make([dynamic]int, 0, 48, context.temp_allocator)
+			for pr, g in sw.profiles {
+				if pr.retired || pr.team_idx != app.selected_team {continue}
+				if pr.gk >= 15 {append(&all_club_gks, g)} else {append(&all_club_out, g)}
+			}
+			// Sort GKs and outfielders by CA descending
+			for i := 1; i < len(all_club_gks); i += 1 {
+				k := all_club_gks[i]; kca := sw.profiles[k].current_ability; j := i - 1
+				for j >= 0 && sw.profiles[all_club_gks[j]].current_ability < kca {all_club_gks[j+1] = all_club_gks[j]; j -= 1}
+				all_club_gks[j+1] = k
+			}
+			for i := 1; i < len(all_club_out); i += 1 {
+				k := all_club_out[i]; kca := sw.profiles[k].current_ability; j := i - 1
+				for j >= 0 && sw.profiles[all_club_out[j]].current_ability < kca {all_club_out[j+1] = all_club_out[j]; j -= 1}
+				all_club_out[j+1] = k
+			}
+			for i in 0..<min(2, len(all_club_gks)) {first_team_set[all_club_gks[i]] = true}
+			for i in 0..<min(20, len(all_club_out)) {first_team_set[all_club_out[i]] = true}
 
-			// Filter & Sort squad by active toolbar modes (Position / Name / Ability / Value)
+			// Filter & Sort squad by First Team/Reserves + active toolbar modes (Position / Name / Ability / Value)
 			squad_idxs := make([dynamic]int, 0, 48, context.temp_allocator)
 			for pr, g in sw.profiles {
 				if pr.retired || pr.team_idx != app.selected_team {continue}
+				in_first := first_team_set[g]
+				if !app.squad_reserves_mode && !in_first {continue}
+				if app.squad_reserves_mode && in_first {continue}
 				ps := sw.players[g]
 				keep := true
 				switch app.squad_filter_mode {
@@ -2616,10 +2791,7 @@ main :: proc() {
 
 			pick_badge := make(map[int]string, 20, context.temp_allocator)
 			if is_my_club {
-				if !app.custom_xi_ready {
-					app.custom_xi = season.select_matchday_squad(sw, app.selected_team, app.user_tactic)
-					app.custom_xi_ready = true
-				}
+				app.custom_xi_ready = true
 				for s in 0..<app.custom_xi.starter_n {pick_badge[app.custom_xi.starters[s]] = slot_lbls[min(s, 10)]}
 				for b in 0..<app.custom_xi.bench_n   {pick_badge[app.custom_xi.bench[b]]    = fmt.tprintf("SB%d", b + 1)}
 			}
@@ -2627,23 +2799,29 @@ main :: proc() {
 			// Authentic 2-column CM 01/02 Position(s) view with Inj (red) & Tir (orange) badges + clickable selection!
 			if app.squad_view_mode == 2 {
 				col_w2 := (cw - 36) * 0.5
-				vis_rows_col := max(10, int((sp_h - 14) / 26))
-				vis_total := vis_rows_col * 2
+				max_rows_col := max(10, int((sp_h - 14) / 26))
+				vis_total := max_rows_col * 2
 				draw_cm_scrollbar(&app.media, cx + cw - 22, sp_y + 6, sp_h - 12, &app.list_scroll, len(squad_idxs), vis_total, app.confirm_quit)
 				sq_off := clamp(app.list_scroll, 0, max(0, len(squad_idxs) - vis_total))
-				for shown in 0..<min(vis_total, len(squad_idxs) - sq_off) {
+				shown_cnt := min(vis_total, len(squad_idxs) - sq_off)
+				// Balance both columns evenly (e.g. 24 players -> 12 left, 12 right, just like CM 01/02!)
+				rows_per_col := max(1, min(max_rows_col, (shown_cnt + 1) / 2))
+				row_step := min(f32(28), (sp_h - 16) / f32(rows_per_col))
+				for shown in 0..<shown_cnt {
 					g := squad_idxs[sq_off + shown]
 					pr := sw.profiles[g]
 					ps := sw.players[g]
-					col_i := shown / vis_rows_col
-					row_i := shown % vis_rows_col
+					col_i := shown / rows_per_col
+					row_i := shown % rows_per_col
 					rx := cx + 6 + f32(col_i) * (col_w2 + 8)
-					ry := sp_y + 8 + f32(row_i * 26)
+					ry := sp_y + 8 + f32(row_i) * row_step
 
 					// Clickable blue pick box on left to toggle player in/out of matchday squad!
 					pick_r := rl.Rectangle{rx, ry + 1, 38, 22}
 					p_lbl := pick_badge[g]
 					draw_cm_blue_badge(&app.media, pick_r, p_lbl, len(p_lbl) > 0 ? rl.WHITE : th.text_muted)
+					_, on_loan := season.is_player_on_loan_out(&app.player_setup, pr.staff_id)
+					_, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id)
 					if is_my_club && !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), pick_r) && rl.IsMouseButtonPressed(.LEFT) {
 						if len(p_lbl) > 0 {
 							// Remove player from starters or bench
@@ -2661,7 +2839,7 @@ main :: proc() {
 									break
 								}
 							}
-						} else if ps.injury_idx < 0 {
+						} else if ps.injury_idx < 0 && !on_loan && !on_intl {
 							// Add to next open starter slot or bench slot
 							if app.custom_xi.starter_n < 11 {
 								app.custom_xi.starters[app.custom_xi.starter_n] = g
@@ -2673,11 +2851,19 @@ main :: proc() {
 						}
 					}
 
-					// Authentic red "Inj" or orange "Tir" badge right beside blue slot!
+					// Authentic red "Inj", cyan "Loa", royal-blue "Int", or orange "Tir" badge right beside blue slot!
 					nm_x := rx + 44
 					if ps.injury_idx >= 0 {
 						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{198, 24, 24, 255}, rl.Color{255, 110, 110, 255}, rl.Color{90, 0, 0, 255})
 						ui_text_center(&app.media, "Inj", rx + 56, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nm_x = rx + 74
+					} else if on_loan {
+						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{0, 128, 176, 255}, rl.Color{110, 224, 255, 255}, rl.Color{0, 56, 86, 255})
+						ui_text_center(&app.media, "Loa", rx + 56, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nm_x = rx + 74
+					} else if on_intl {
+						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{20, 74, 198, 255}, rl.Color{110, 170, 255, 255}, rl.Color{10, 32, 96, 255})
+						ui_text_center(&app.media, "Int", rx + 56, ry + 5, 11, rl.WHITE, .Narrow_Bold)
 						nm_x = rx + 74
 					} else if ps.condition < 8200 {
 						draw_bevel_rect({rx + 42, ry + 2, 28, 20}, rl.Color{196, 86, 0, 255}, rl.Color{255, 170, 64, 255}, rl.Color{96, 40, 0, 255})
@@ -2693,9 +2879,23 @@ main :: proc() {
 						switch_view(&app, .Player_Profile)
 					}
 					ui_text(&app.media, player_name(&app, pr.staff_id), nm_x + 2, ry + 3, 15, hov ? th.text_yellow : rl.WHITE, .Bold, true)
-					ui_text_right(&app.media, player_short_pos(pr), rx + col_w2 - 4, ry + 4, 13, th.text_yellow, .Narrow_Bold, true)
+					ui_text_right(&app.media, player_pos_str(&app, pr), rx + col_w2 - 4, ry + 4, 13, th.text_yellow, .Narrow_Bold, true)
 				}
 			} else {
+				// Single-column table headers (only drawn in Selection / Contract / Stats views!)
+				ui_text(&app.media, "Player", c_name, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text(&app.media, "Pos", c_pos, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Age", c_age, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "CA", c_ca, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Cond", c_cond, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Apps", c_apps, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Gls", c_gls, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Value", c_val, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Wage", c_wage, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text_right(&app.media, "Ctr", c_ctr, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				ui_text(&app.media, "Inf", c_stat, hy, 13, th.text_yellow, .Narrow_Bold, true)
+				rl.DrawLine(i32(cx + 4), i32(hy + 18), i32(cx + cw - 4), i32(hy + 18), th.line_col)
+
 				vis_sq := max(10, int((sp_h - 28) / 23))
 				draw_cm_scrollbar(&app.media, cx + cw - 22, hy + 22, sp_h - 26, &app.list_scroll, len(squad_idxs), vis_sq, app.confirm_quit)
 				max_sq_off := max(0, len(squad_idxs) - vis_sq)
@@ -2704,11 +2904,13 @@ main :: proc() {
 					g := squad_idxs[sq_off + shown]
 					pr := sw.profiles[g]
 					ps := sw.players[g]
-					pos := pr.gk >= 15 ? "GK" : (pr.defender >= 15 ? "DEF" : (pr.midfielder >= 15 ? "MID" : "FWD"))
+					pos := player_pos_str(&app, pr)
 					age := season.player_age(pr, sw.today)
 					val := season.estimate_player_value(pr, sw.today)
+					_, on_loan := season.is_player_on_loan_out(&app.player_setup, pr.staff_id)
+					_, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id)
 					ctr := pr.contract_years_left <= 0 ? "FREE" : fmt.tprintf("%dy", pr.contract_years_left)
-					stat := ps.injury_idx >= 0 ? "Inj" : (ps.condition < 8200 ? "Tir" : (app.squad_view_mode == 1 ? fmt.tprintf("%dy", pr.contract_years_left) : "Fit"))
+					stat := ps.injury_idx >= 0 ? "Inj" : (on_loan ? "Loa" : (on_intl ? "Int" : (ps.condition < 8200 ? "Tir" : (app.squad_view_mode == 1 ? fmt.tprintf("%dy", pr.contract_years_left) : "Fit"))))
 					ry := hy + 22 + f32(shown * 23)
 					row_click_r := rl.Rectangle{cx + 42, ry, cw - 148, 22}
 					row_hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), row_click_r)
@@ -2731,7 +2933,7 @@ main :: proc() {
 					ui_text_right(&app.media, fmt_money(val), c_val, ry + 3, 13, rl.Color{136, 240, 168, 255})
 					ui_text_right(&app.media, fmt_wage(pr.weekly_wage), c_wage, ry + 3, 12, th.text_muted)
 					ui_text_right(&app.media, ctr, c_ctr, ry + 3, 12, pr.contract_years_left <= 1 ? th.text_yellow : th.text_white)
-					st_c := ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : (ps.condition < 8200 ? rl.Color{255, 160, 48, 255} : rl.Color{136, 240, 168, 255})
+					st_c := ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : (on_loan ? rl.Color{110, 224, 255, 255} : (on_intl ? rl.Color{110, 178, 255, 255} : (ps.condition < 8200 ? rl.Color{255, 160, 48, 255} : rl.Color{136, 240, 168, 255})))
 					ui_text(&app.media, stat, c_stat, ry + 3, 12, st_c)
 
 					if is_my_club && !app.has_live_match && pr.contract_years_left <= 2 {
@@ -2775,7 +2977,7 @@ main :: proc() {
 			pp_y := tab_y + tab_h + 8
 			pp_h := bot_tab_y - pp_y - 6
 			rl.DrawRectangle(i32(cx), i32(pp_y), i32(cw), i32(pp_h), th.panel_bg)
-			pos := player_short_pos(pr)
+			pos := player_pos_str(&app, pr)
 			age := season.player_age(pr, sw.today)
 			val := season.estimate_player_value(pr, sw.today)
 			full_a := lookup_player_full_attrs(&app.database, pr.staff_id, pr.current_ability)
@@ -2877,36 +3079,35 @@ main :: proc() {
 			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(&app, .Inbox)}
 
 		case .Tactics:
-			// CrossOver screen_16_tactics.png: Club-colored banner + grey toolbar + blue numbered shirt list (1..16) with "capt" + Overview/With Ball/Without Ball purple tabs over VERTICAL DARK-GREEN PITCH!
+			// Exact CrossOver CM 01/02 Tactics: Club banner + 4-button grey toolbar (Tactics ▼ | View ▼ | Last Match | Edit ▼)
+			// + aligned grey formation header & Overview/With Ball/Without Ball purple tabs + real shirt numbers & yellow surnames!
 			tw := managed_world(&app)
 			kit := club_kit_colors(&app.media, mt.club_id)
 			draw_cm_floating_banner(&app.media, banner_r, kit.bg, kit.fg, fmt.tprintf("%s Tactics", mt.name))
 
-			// Grey beveled toolbar with REAL 38 original *.pct tactics dropdown + Team Instructions!
 			opt_y := tab_y
-			pct_lbl := (app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics)) ? app.pct_tactics[app.selected_pct_idx].name : season.formation_name(app.user_tactic.formation)
-			tac_r := rl.Rectangle{cx, opt_y, 178, 24}
-			if draw_cm_dropdown_btn(&app.media, tac_r, pct_lbl) && !app.confirm_quit {
+			tac_r := rl.Rectangle{cx, opt_y, 146, 24}
+			view_r := rl.Rectangle{cx + 150, opt_y, 146, 24}
+			lm_r := rl.Rectangle{cx + cw - 296, opt_y, 144, 24}
+			ed_r := rl.Rectangle{cx + cw - 148, opt_y, 148, 24}
+			if draw_cm_dropdown_btn(&app.media, tac_r, "Tactics") && !app.confirm_quit {
 				names_pct := make([]string, min(24, len(app.pct_tactics)), context.temp_allocator)
 				for i in 0..<len(names_pct) {names_pct[i] = app.pct_tactics[i].name}
 				open_dropdown(&app.dropdown, .Tactics_Pct, tac_r, names_pct)
 			}
-			if draw_cm_dropdown_btn(&app.media, {cx + 182, opt_y, 146, 24}, fmt.tprintf("Mentality: %s", season.mentality_name(app.user_tactic.mentality))) && !app.confirm_quit {
-				mns := [3]season.Mentality_Kind{.Defensive, .Normal, .Attacking}
-				next_m := 0
-				for mn, mi in mns {if mn == app.user_tactic.mentality {next_m = (mi + 1) % 3; break}}
-				app.user_tactic.mentality = mns[next_m]
+			tv_names := [4]string{"Ratings", "Condition", "Ability", "Position"}
+			if draw_cm_dropdown_btn(&app.media, view_r, fmt.tprintf("View: %s", tv_names[app.tactics_view_mode % 4])) && !app.confirm_quit {
+				open_dropdown(&app.dropdown, .Tactics_View, view_r, tv_names[:])
 			}
-			if draw_cm_dropdown_btn(&app.media, {cx + 332, opt_y, 132, 24}, app.user_tactic.tackling == .Hard ? "Tackling: Hard" : "Tackling: Normal") && !app.confirm_quit {
-				app.user_tactic.tackling = app.user_tactic.tackling == .Hard ? .Normal : .Hard
+			if draw_cm_grey_btn(&app.media, lm_r, "Last Match", app.last_match_report.valid, 13) && !app.confirm_quit && app.last_match_report.valid {
+				switch_view(&app, .Match_Report)
 			}
-			if draw_cm_grey_btn(&app.media, {cx + cw - 252, opt_y, 122, 24}, "Squad", true, 13) && !app.confirm_quit {switch_view(&app, .Squad)}
-			ed_r := rl.Rectangle{cx + cw - 126, opt_y, 126, 24}
-			if draw_cm_dropdown_btn(&app.media, ed_r, "Instructions") && !app.confirm_quit {
+			if draw_cm_dropdown_btn(&app.media, ed_r, "Edit") && !app.confirm_quit {
 				pass_arr := [4]string{"Mixed", "Short", "Direct", "Long Ball"}
-				pass_s := pass_arr[app.tactic_passing % 4]
-				inst_items := [5]string{
-					fmt.tprintf("Passing: %s", pass_s),
+				inst_items := [7]string{
+					fmt.tprintf("Mentality: %s", season.mentality_name(app.user_tactic.mentality)),
+					app.user_tactic.tackling == .Hard ? "Tackling: Hard" : "Tackling: Normal",
+					fmt.tprintf("Passing: %s", pass_arr[app.tactic_passing % 4]),
 					app.tactic_pressing ? "Pressing: ON" : "Pressing: OFF",
 					app.tactic_offside ? "Offside Trap: ON" : "Offside Trap: OFF",
 					app.tactic_counter ? "Counter Attack: ON" : "Counter Attack: OFF",
@@ -2915,27 +3116,25 @@ main :: proc() {
 				open_dropdown(&app.dropdown, .Tactics_Edit, ed_r, inst_items[:])
 			}
 
-			// Left half: Click-to-swap blue numbered badges 1..11 + 12..16 + selectable Captain!
-			if !app.custom_xi_ready {
-				app.custom_xi = season.select_matchday_squad(tw, app.mw.managed_team, app.user_tactic)
-				app.custom_xi_ready = true
-			}
+			// Left half: aligned grey formation header + click-to-swap list with REAL shirt numbers!
+			app.custom_xi_ready = true
 			sq := &app.custom_xi
 			body_y := opt_y + 30
 			body_h := bot_tab_y - body_y - 6
 			left_w := cw * 0.50 - 6
-			rl.DrawRectangle(i32(cx), i32(body_y), i32(left_w), i32(body_h), th.panel_bg)
-			pass_short_arr := [4]string{"Mixed", "Short", "Direct", "Long"}
-			pass_lbl := pass_short_arr[app.tactic_passing % 4]
-			ui_text_center(&app.media, fmt.tprintf("%s  (%s)", pct_lbl, pass_lbl), cx + left_w * 0.5, body_y + 6, 16, th.text_yellow, .Bold, true)
+			hdr_h: f32 = 30
+			rl.DrawRectangle(i32(cx), i32(body_y), i32(left_w), i32(hdr_h), rl.Color{74, 78, 84, 185})
+			ui_text_center(&app.media, season.formation_name(app.user_tactic.formation), cx + left_w * 0.5, body_y + 5, 18, th.text_yellow, .Bold, true)
+			rl.DrawRectangle(i32(cx), i32(body_y + hdr_h + 2), i32(left_w), i32(body_h - hdr_h - 2), th.panel_bg)
 
-			row_t := min(f32(27), (body_h - 36) / 16)
+			row_t := min(f32(25), (body_h - hdr_h - 10) / 16)
+			list_y0 := body_y + hdr_h + 6
 			for s in 0..<sq.starter_n {
 				g := sq.starters[s]
 				if g < 0 || g >= len(tw.profiles) {continue}
 				pr := tw.profiles[g]
 				ps := tw.players[g]
-				ry := body_y + 32 + f32(s) * row_t
+				ry := list_y0 + f32(s) * row_t
 				rr := rl.Rectangle{cx + 6, ry, left_w - 12, row_t - 1}
 				sel := app.tactic_swap_slot == s
 				hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
@@ -2947,7 +3146,8 @@ main :: proc() {
 					else if app.tactic_swap_slot < 11 {sq.starters[s], sq.starters[app.tactic_swap_slot] = sq.starters[app.tactic_swap_slot], sq.starters[s]; app.tactic_swap_slot = -1}
 					else {bi := app.tactic_swap_slot - 11; sq.starters[s], sq.bench[bi] = sq.bench[bi], sq.starters[s]; app.tactic_swap_slot = -1}
 				}
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", s + 1))
+				sh_num := player_shirt_num(&app, pr.staff_id, s + 1)
+				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", sh_num))
 				ui_text(&app.media, player_name(&app, pr.staff_id), cx + 50, ry + 3, 14, sel ? th.text_yellow : th.text_white, .Narrow_Bold, true)
 				cap_r := rl.Rectangle{cx + left_w - 112, ry + 2, 34, row_t - 4}
 				if s == app.captain_slot {
@@ -2958,15 +3158,20 @@ main :: proc() {
 				if !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), cap_r) && rl.IsMouseButtonPressed(.RIGHT) {
 					app.captain_slot = s
 				}
-				ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 52, ry + 3, 13, th.text_yellow, .Narrow_Bold)
-				ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 3, 13, rl.Color{136, 240, 168, 255})
+				switch app.tactics_view_mode % 4 {
+				case 0, 2:
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 10, ry + 3, 13, th.text_cyan, .Bold)
+				case 1:
+					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 10, ry + 3, 13, rl.Color{136, 240, 168, 255})
+				case 3:
+					ui_text_right(&app.media, player_pos_str(&app, pr), cx + left_w - 10, ry + 3, 12, th.text_yellow, .Narrow_Bold)
+				}
 			}
 			for b in 0..<sq.bench_n {
 				g := sq.bench[b]
 				if g < 0 || g >= len(tw.profiles) {continue}
 				pr := tw.profiles[g]
-				ps := tw.players[g]
-				ry := body_y + 32 + f32(11 + b) * row_t
+				ry := list_y0 + f32(11 + b) * row_t
 				slot_id := 11 + b
 				rr := rl.Rectangle{cx + 6, ry, left_w - 12, row_t - 1}
 				sel := app.tactic_swap_slot == slot_id
@@ -2979,27 +3184,26 @@ main :: proc() {
 					else if app.tactic_swap_slot < 11 {sq.bench[b], sq.starters[app.tactic_swap_slot] = sq.starters[app.tactic_swap_slot], sq.bench[b]; app.tactic_swap_slot = -1}
 					else {bi := app.tactic_swap_slot - 11; sq.bench[b], sq.bench[bi] = sq.bench[bi], sq.bench[b]; app.tactic_swap_slot = -1}
 				}
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", 12 + b), th.text_muted)
+				sh_num := player_shirt_num(&app, pr.staff_id, 12 + b)
+				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", sh_num), th.text_white)
 				ui_text(&app.media, player_name(&app, pr.staff_id), cx + 50, ry + 3, 13, sel ? th.text_yellow : th.text_muted, .Narrow_Bold, true)
-				ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 52, ry + 3, 12, th.text_yellow)
-				ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 3, 12, th.text_muted)
 			}
 
-			// Right half: 3 purple-blue tabs (Overview | With Ball | Without Ball) using REAL *.pct coordinates!
+			// Right half: 3 purple-blue tabs (Overview | With Ball | Without Ball) aligned with left header!
 			rx_p := cx + left_w + 12
 			rw_p := cw - left_w - 12
 			pt3 := (rw_p - 4) / 3
 			t_tab_names := [3]string{"Overview", "With Ball", "Without Ball"}
 			for tn, ti in t_tab_names {
-				if draw_cm_purple_tab(&app.media, {rx_p + f32(ti)*(pt3 + 2), body_y, pt3, 30}, tn, app.tactics_tab == ti) && !app.confirm_quit {
+				if draw_cm_purple_tab(&app.media, {rx_p + f32(ti)*(pt3 + 2), body_y, pt3, hdr_h}, tn, app.tactics_tab == ti) && !app.confirm_quit {
 					app.tactics_tab = ti
 				}
 			}
 
 			px := i32(rx_p)
-			py := i32(body_y + 34)
+			py := i32(body_y + hdr_h + 2)
 			pw := i32(rw_p)
-			ph := i32(body_h - 34)
+			ph := i32(body_h - hdr_h - 2)
 			rl.DrawRectangle(px, py, pw, ph, rl.Color{0, 68, 0, 245})
 			stripe := pw / 6
 			for st in 0..<6 {if st % 2 == 1 {rl.DrawRectangle(px + i32(st)*stripe, py, stripe, ph, rl.Color{0, 82, 0, 245})}}
@@ -3013,28 +3217,27 @@ main :: proc() {
 			rl.DrawRectangleLines(px + pw*3/8, py + ph - 32, pw/4, 24, pitch_ln)
 
 			coords := formation_coords(app.user_tactic.formation)
-			if app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics) {
+			if app.tactics_tab > 0 && app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics) {
 				pt := app.pct_tactics[app.selected_pct_idx]
-				switch app.tactics_tab {
-				case 0: coords = pt.overview
-				case 1: coords = pt.with_ball
-				case 2: coords = pt.without_ball
-				}
+				if app.tactics_tab == 1 {coords = pt.with_ball}
+				else if app.tactics_tab == 2 {coords = pt.without_ball}
 			}
 			for s in 0..<11 {
 				sx := f32(px + 12) + coords[s][0] * f32(pw - 24)
 				sy := f32(py + 12) + coords[s][1] * f32(ph - 34)
 				c_fill := s == 0 ? rl.Color{0, 148, 0, 255} : kit.bg
 				c_ring := s == 0 ? rl.BLACK : kit.fg
+				sh_num := s + 1
+				if s < sq.starter_n && sq.starters[s] >= 0 && sq.starters[s] < len(tw.profiles) {
+					sh_num = player_shirt_num(&app, tw.profiles[sq.starters[s]].staff_id, s + 1)
+				}
 				rl.DrawCircle(i32(sx), i32(sy), 13, c_fill)
 				rl.DrawCircleLines(i32(sx), i32(sy), 13, c_ring)
-				ui_text_center(&app.media, fmt.tprintf("%d", s + 1), sx, sy - 6, 12, c_ring, .Narrow_Bold, false)
+				ui_text_center(&app.media, fmt.tprintf("%d", sh_num), sx, sy - 6, 12, c_ring, .Narrow_Bold, false)
 				if s < sq.starter_n {
 					g_pl := sq.starters[s]
 					if g_pl >= 0 && g_pl < len(tw.profiles) {
-						nm := player_name(&app, tw.profiles[g_pl].staff_id)
-						if len(nm) > 12 {nm = nm[:12]}
-						ui_text_center(&app.media, nm, sx, sy + 14, 11, th.text_yellow, .Narrow_Bold, true)
+						ui_text_center(&app.media, player_surname(&app, tw.profiles[g_pl].staff_id), sx, sy + 14, 11, th.text_yellow, .Narrow_Bold, true)
 					}
 				}
 			}
@@ -3587,14 +3790,24 @@ main :: proc() {
 					else {app.user_tactic.formation = .F_442}
 					set_status(&app, fmt.tprintf("Loaded original CM 01/02 tactic: %s", app.pct_tactics[dd_i].name))
 				}
+			case .Tactics_View:
+				app.tactics_view_mode = dd_i
 			case .Tactics_Edit:
 				switch dd_i {
-				case 0: app.tactic_passing = (app.tactic_passing + 1) % 4
-				case 1: app.tactic_pressing = !app.tactic_pressing
-				case 2: app.tactic_offside = !app.tactic_offside
-				case 3: app.tactic_counter = !app.tactic_counter
-				case 4:
+				case 0:
+					mns := [3]season.Mentality_Kind{.Defensive, .Normal, .Attacking}
+					next_m := 0
+					for mn, mi in mns {if mn == app.user_tactic.mentality {next_m = (mi + 1) % 3; break}}
+					app.user_tactic.mentality = mns[next_m]
+				case 1:
+					app.user_tactic.tackling = app.user_tactic.tackling == .Hard ? .Normal : .Hard
+				case 2: app.tactic_passing = (app.tactic_passing + 1) % 4
+				case 3: app.tactic_pressing = !app.tactic_pressing
+				case 4: app.tactic_offside = !app.tactic_offside
+				case 5: app.tactic_counter = !app.tactic_counter
+				case 6:
 					app.custom_xi = season.select_matchday_squad(managed_world(&app), app.mw.managed_team, app.user_tactic)
+					prune_and_fill_available_xi(&app, &app.custom_xi, 5)
 					app.custom_xi_ready = true
 				}
 			case .Hof_View, .Hof_File, .Fixtures_Div, .None:

@@ -128,6 +128,7 @@ Dropdown_Id :: enum {
 	Squad_Filter,
 	Inbox_Filter,
 	Tactics_Pct,
+	Tactics_View,
 	Tactics_Edit,
 	Fixtures_Div,
 }
