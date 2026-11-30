@@ -131,17 +131,27 @@ Dropdown_Id :: enum {
 	Tactics_View,
 	Tactics_Edit,
 	Fixtures_Div,
+	Mgr_Stats_Nation,
+	Job_Info_View,
+	Transfers_View,
+	History_View,
+	History_Filter,
+	History_Action,
+	Player_Action,
+	Club_Quick_Action,
+	Banner_Print,
 }
 
 Dropdown_State :: struct {
-	open_id: Dropdown_Id,
-	anchor:  rl.Rectangle,
-	items:   [24]string,
-	count:   int,
-	scroll:  int,
+	open_id:     Dropdown_Id,
+	anchor:      rl.Rectangle,
+	items:       [24]string,
+	count:       int,
+	scroll:      int,
+	checked_idx: int,
 }
 
-open_dropdown :: proc(dd: ^Dropdown_State, id: Dropdown_Id, anchor: rl.Rectangle, items: []string) {
+open_dropdown :: proc(dd: ^Dropdown_State, id: Dropdown_Id, anchor: rl.Rectangle, items: []string, checked_idx := -1) {
 	if dd.open_id == id {
 		dd.open_id = .None
 		return
@@ -150,16 +160,16 @@ open_dropdown :: proc(dd: ^Dropdown_State, id: Dropdown_Id, anchor: rl.Rectangle
 	dd.anchor = anchor
 	dd.count = min(len(items), len(dd.items))
 	dd.scroll = 0
+	dd.checked_idx = checked_idx
 	for i in 0..<dd.count {
 		dd.items[i] = items[i]
 	}
 }
 
-// Draw active dropdown on top of all UI; returns (clicked_id, selected_index) or (.None, -1)
+// Draw active dropdown on top of all UI (authentic CM 01/02 green flyout with yellow hover & checkmark)
 draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, screen_h: f32) -> (Dropdown_Id, int) {
 	if dd.open_id == .None || dd.count <= 0 {return .None, -1}
-	th := current_theme(ms)
-	item_h: f32 = 24
+	item_h: f32 = 22
 	vis := min(dd.count, 12)
 	pop_w := max(dd.anchor.width, f32(168))
 	pop_h := f32(vis) * item_h + 6
@@ -170,7 +180,7 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 	}
 
 	pop_r := rl.Rectangle{pop_x, pop_y, pop_w, pop_h}
-	draw_bevel_rect(pop_r, rl.Color{132, 132, 132, 252}, rl.Color{236, 236, 236, 255}, rl.Color{28, 28, 28, 255})
+	draw_bevel_rect(pop_r, rl.Color{0, 140, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
 
 	wheel := rl.GetMouseWheelMove()
 	if wheel != 0 && dd.count > vis && rl.CheckCollisionPointRec(rl.GetMousePosition(), pop_r) {
@@ -181,12 +191,22 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 	chosen_idx := -1
 	for i in 0..<vis {
 		idx := dd.scroll + i
-		ir := rl.Rectangle{pop_x + 3, pop_y + 3 + f32(i) * item_h, pop_w - 6, item_h - 1}
+		ir := rl.Rectangle{pop_x + 2, pop_y + 3 + f32(i) * item_h, pop_w - 4, item_h}
 		hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
 		if hov {
-			rl.DrawRectangleRec(ir, rl.Color{0, 0, 144, 245})
+			rl.DrawRectangleRec(ir, rl.Color{255, 255, 0, 255})
+		} else if idx % 2 == 1 {
+			rl.DrawRectangleRec(ir, rl.Color{0, 126, 0, 255})
 		}
-		ui_text(ms, dd.items[idx], ir.x + 8, ir.y + 4, 13, hov ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
+		if dd.checked_idx == idx {
+			// Crisp CM checkmark
+			cx := ir.x + 6
+			cy := ir.y + 11
+			rl.DrawLineEx({cx, cy}, {cx + 3, cy + 4}, 2.0, rl.BLACK)
+			rl.DrawLineEx({cx + 3, cy + 4}, {cx + 9, cy - 4}, 2.0, rl.BLACK)
+		}
+		txt_x := dd.checked_idx >= 0 ? ir.x + 20 : ir.x + 10
+		ui_text(ms, dd.items[idx], txt_x, ir.y + 3, 13, rl.BLACK, .Narrow_Bold)
 		if hov && rl.IsMouseButtonPressed(.LEFT) {
 			chosen_id = dd.open_id
 			chosen_idx = idx

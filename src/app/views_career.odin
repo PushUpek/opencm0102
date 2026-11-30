@@ -159,8 +159,8 @@ draw_finances_board_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_
 				set_status(app, "Board rejected transfer funds request - improve results or club balance first.")
 			}
 		}
-		if draw_cm_grey_btn(&app.media, {rx + 16, py + ph - 44, half_w - 32, 28}, "Board Ultimatum / Job Status", true, 13) && !app.confirm_quit {
-			switch_view(app, .Manager_Profile)
+		if draw_cm_grey_btn(&app.media, {rx + 16, py + ph - 44, half_w - 32, 28}, "Board Confidence & Requests", true, 13) && !app.confirm_quit {
+			switch_view(app, .Board_Confidence)
 		}
 	} else {
 		_ = ui_text_wrapped(&app.media, fmt.tprintf("You are viewing financial estimates for %s. Detailed board confidence and budget requests are only available for your managed club.", t.name),
@@ -214,13 +214,15 @@ draw_club_info_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bo
 	avg_age := sq_cnt > 0 ? f32(age_sum) / f32(sq_cnt) : 24.0
 	rep_lbl := det.reputation >= 8500 ? "World Class" : (det.reputation >= 7000 ? "Continental" : (det.reputation >= 5500 ? "National" : "Regional"))
 
+	eff_cap := det.capacity + (is_my ? i32(app.mw.board.stadium_capacity_bonus) : 0)
+	eff_seat := det.seating_capacity + (is_my ? i32(app.mw.board.stadium_capacity_bonus) : 0)
 	rows := [8][2]string{
 		{"Full Name",       t.name},
 		{"Nation",          det.nation_name},
 		{"Division",        sw.competition_name},
 		{"Manager",         is_my ? manager_full_name(app) : "AI Manager"},
 		{"Stadium",         det.stadium_name},
-		{"Capacity",        fmt.tprintf("%d (%d seated)", det.capacity, det.seating_capacity)},
+		{"Capacity",        fmt.tprintf("%d (%d seated)", eff_cap, eff_seat)},
 		{"Reputation",      fmt.tprintf("%s (%d)", rep_lbl, det.reputation)},
 		{"Squad Overview",  fmt.tprintf("%d players  |  Avg Age %.1f", sq_cnt, avg_age)},
 	}

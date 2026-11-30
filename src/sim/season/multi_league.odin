@@ -738,6 +738,23 @@ advance_multi_league_season :: proc(
 		prem_rows[3].team_idx,
 	}
 
+	// 1b. Accumulate managed club's completed season record into multi-season Manager Career Stats
+	if !mw.board.unemployed && mw.managed_div >= 0 && mw.managed_div < n_div {
+		mdiv := &mw.divisions[mw.managed_div]
+		if mw.managed_team >= 0 && mw.managed_team < len(mdiv.table) {
+			trow := mdiv.table[mw.managed_team]
+			mw.board.career_stats.games_played   += int(trow.played)
+			mw.board.career_stats.games_won      += int(trow.won)
+			mw.board.career_stats.games_drawn    += int(trow.drawn)
+			mw.board.career_stats.games_lost     += int(trow.lost)
+			mw.board.career_stats.goals_scored   += int(trow.goals_for)
+			mw.board.career_stats.goals_conceded += int(trow.goals_against)
+			mw.board.career_stats.manager_points += int(trow.won) * 3 + int(trow.drawn)
+		}
+	}
+	mw.board.board_requests_this_season = 0
+	mw.board.fa_requests_this_season = 0
+
 	// 2. Apply Promotion & Relegation (3 down / 3 up) across every adjacent tier boundary
 	for d in 0..<n_div-1 {
 		swap_relegated_and_promoted(&mw.divisions[d], &mw.divisions[d+1], releg_idx[d], promo_idx[d])

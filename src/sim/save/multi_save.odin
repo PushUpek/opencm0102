@@ -139,6 +139,49 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 		w_str(&body, item.body)
 	}
 
+	// Extended Manager Career Depth block (backwards-compatible tail in CMSV v3)
+	w_bool(&body, mw.board.control_reserves)
+	w_bool(&body, mw.board.unemployed)
+	w_bool(&body, mw.board.retired)
+	w_i32(&body, i32(mw.board.board_requests_this_season))
+	w_i32(&body, i32(mw.board.fa_requests_this_season))
+	w_str(&body, mw.board.manager_nickname)
+	cs := mw.board.career_stats
+	w_i32(&body, i32(cs.leagues_won))
+	w_i32(&body, i32(cs.cups_won))
+	w_i32(&body, i32(cs.awards_won))
+	w_i32(&body, i32(cs.manager_points))
+	w_i32(&body, i32(cs.games_played))
+	w_i32(&body, i32(cs.games_won))
+	w_i32(&body, i32(cs.games_drawn))
+	w_i32(&body, i32(cs.games_lost))
+	w_i32(&body, i32(cs.goals_scored))
+	w_i32(&body, i32(cs.goals_conceded))
+	w_i32(&body, i32(cs.players_bought))
+	w_i32(&body, i32(cs.players_sold))
+	w_u32(&body, u32(len(mw.board.achievements)))
+	for ach in mw.board.achievements {
+		w_date(&body, ach.ach_date)
+		w_u8(&body, u8(ach.kind))
+		w_str(&body, ach.club_name)
+		w_str(&body, ach.text)
+	}
+	w_u32(&body, u32(len(mw.board.notes)))
+	for nt in mw.board.notes {
+		w_date(&body, nt.note_date)
+		w_str(&body, nt.text)
+	}
+	w_i32(&body, mw.board.intl_nation_id)
+	w_str(&body, mw.board.intl_nation_name)
+	w_i32(&body, i32(mw.board.reserves.played))
+	w_i32(&body, i32(mw.board.reserves.won))
+	w_i32(&body, i32(mw.board.reserves.drawn))
+	w_i32(&body, i32(mw.board.reserves.lost))
+	w_i32(&body, i32(mw.board.reserves.goals_for))
+	w_i32(&body, i32(mw.board.reserves.goals_against))
+	w_i32(&body, i32(mw.board.reserves.points))
+	w_i32(&body, i32(mw.board.stadium_capacity_bonus))
+
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
 	for b in SAVE_MAGIC {w_u8(&out, b)}
@@ -305,6 +348,70 @@ deserialize_multi_league :: proc(
 		if item.title, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
 		if item.body, ok = r_str(&rd, allocator); !ok {delete(item.title, allocator); destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
 		append(&mw.inbox, item)
+	}
+
+	// Optional extended Manager Career Depth block (backwards-compatible with older CMSV v3 saves)
+	if rd.pos < len(rd.data) {
+		if mw.board.control_reserves, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.unemployed, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.retired, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.board_requests_this_season, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.fa_requests_this_season, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.manager_nickname, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.leagues_won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.cups_won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.awards_won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.manager_points, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.games_played, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.games_won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.games_drawn, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.games_lost, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.goals_scored, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.goals_conceded, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.players_bought, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		if mw.board.career_stats.players_sold, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+
+		n_ach: u32
+		if n_ach, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		mw.board.achievements = make([dynamic]season.Manager_Achievement, 0, int(n_ach), allocator)
+		for _ in 0..<int(n_ach) {
+			ach: season.Manager_Achievement
+			if ach.ach_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			ak: u8
+			if ak, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			ach.kind = season.Manager_Achievement_Kind(ak)
+			if ach.club_name, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if ach.text, ok = r_str(&rd, allocator); !ok {delete(ach.club_name, allocator); destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			append(&mw.board.achievements, ach)
+		}
+
+		n_notes: u32
+		if n_notes, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+		mw.board.notes = make([dynamic]season.Manager_Note, 0, int(n_notes), allocator)
+		for _ in 0..<int(n_notes) {
+			nt: season.Manager_Note
+			if nt.note_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if nt.text, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			append(&mw.board.notes, nt)
+		}
+		if rd.pos < len(rd.data) {
+			if mw.board.intl_nation_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.intl_nation_name, ok = r_str(&rd, allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.played, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.won, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.drawn, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.lost, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.goals_for, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.goals_against, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if mw.board.reserves.points, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if rd.pos < len(rd.data) {
+				if mw.board.stadium_capacity_bonus, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			}
+		} else {
+			mw.board.intl_nation_id = -1
+		}
+	} else {
+		mw.board.intl_nation_id = -1
 	}
 
 	if rd.pos != len(rd.data) {

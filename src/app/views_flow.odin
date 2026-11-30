@@ -1052,8 +1052,8 @@ draw_authentic_game_sidebar :: proc(app: ^App_State, sb_w, H: f32, advance_one: 
 		if e, ok := nav_go_forward(&app.nav); ok {apply_nav_entry(app, e)}
 	}
 
-	// Box 3: Continue Game (disabled on Please Confirm screen, just like CrossOver!)
-	can_cont := app.view != .Pre_Match_Confirm
+	// Box 3: Continue Game (disabled on modal/confirm screens, just like CrossOver!)
+	can_cont := app.view != .Pre_Match_Confirm && app.view != .Confirm_Action && app.view != .Board_Request && app.view != .FA_Request && app.view != .Go_On_Holiday
 	if app.has_live_match {
 		if draw_cm_sidebar_box(&app.media, {bx, 106, bw, 46}, "Match", "Live!", th.text_yellow, app.view == .Match_Day) && !modal_blk {
 			switch_view(app, .Match_Day)
@@ -1169,123 +1169,294 @@ open_next_unread_news :: proc(app: ^App_State) {
 	}
 }
 
+Popup_Item :: struct {
+	label:       string,
+	action_id:   int,
+	disabled:    bool,
+	is_divider:  bool,
+	has_submenu: bool,
+}
+
 draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 	if app.sidebar_popup == .None || app.confirm_quit || app.save_dialog.mode != .None {return}
-	th := current_theme(&app.media)
 	mw_div := managed_world(app)
 	mt := mw_div.teams[app.mw.managed_team]
+	det := lookup_club_detail(&app.database, mt.club_id)
+	short_club := len(det.short_name) > 0 ? det.short_name : mt.name
+	unemp := app.mw.board.unemployed
 
 	pop_x := sb_w
 	pop_y: f32 = 156
-	pop_w: f32 = 220
+	pop_w: f32 = 224
 
-	items := make([dynamic]string, 0, 16, context.temp_allocator)
+	items := make([dynamic]Popup_Item, 0, 20, context.temp_allocator)
 	switch app.sidebar_popup {
 	case .Manager:
 		pop_y = 156
-		append(&items, fmt.tprintf("%s Squad", mt.name))
-		append(&items, fmt.tprintf("%s Reserves", mt.name))
-		append(&items, fmt.tprintf("%s Tactics", mt.name))
-		append(&items, fmt.tprintf("%s Training", mt.name))
-		append(&items, "Board Confidence")
-		append(&items, "News")
-		append(&items, "Player & Staff Search")
-		append(&items, "Manager Stats")
-		append(&items, "Job Information")
-		append(&items, "Transfers")
-		append(&items, "Fixtures")
-		append(&items, "Go on Holiday")
-		append(&items, "Resign from Club")
+		// Section 1: Club Management (5 items)
+		append(&items, Popup_Item{label = fmt.tprintf("%s Squad", short_club), action_id = 0, disabled = unemp})
+		append(&items, Popup_Item{label = fmt.tprintf("%s Reserves", short_club), action_id = 1, disabled = unemp})
+		ctrl_lbl := app.mw.board.control_reserves ? "Leave Reserve Team to Asst." : "Control Reserve Team"
+		append(&items, Popup_Item{label = ctrl_lbl, action_id = 2, disabled = unemp || app.has_live_match})
+		append(&items, Popup_Item{label = "Board Confidence", action_id = 3, disabled = unemp})
+		append(&items, Popup_Item{label = "Resign from Club", action_id = 4, disabled = unemp || app.has_live_match})
+		if app.mw.board.intl_nation_id >= 0 && len(app.mw.board.intl_nation_name) > 0 {
+			append(&items, Popup_Item{is_divider = true})
+			append(&items, Popup_Item{label = fmt.tprintf("%s Squad", app.mw.board.intl_nation_name), action_id = 14})
+			append(&items, Popup_Item{label = fmt.tprintf("Resign from %s", app.mw.board.intl_nation_name), action_id = 15, disabled = app.has_live_match})
+		}
+		append(&items, Popup_Item{is_divider = true})
+		// Section 2: Manager & World Tools (8 items)
+		append(&items, Popup_Item{label = "News", action_id = 5})
+		append(&items, Popup_Item{label = "Player & Staff Search", action_id = 6})
+		append(&items, Popup_Item{label = "Compare two chosen players", action_id = 7})
+		append(&items, Popup_Item{label = "Manager Stats", action_id = 8})
+		append(&items, Popup_Item{label = "Job Information", action_id = 9})
+		append(&items, Popup_Item{label = "Transfers", action_id = 10})
+		append(&items, Popup_Item{label = "History", action_id = 11})
+		append(&items, Popup_Item{label = "Go on Holiday", action_id = 12, disabled = app.has_live_match || app.has_pre_match})
+		append(&items, Popup_Item{is_divider = true})
+		// Section 3: Career End (1 item)
+		append(&items, Popup_Item{label = "Retire", action_id = 13, disabled = app.has_live_match || app.mw.board.retired})
 	case .Competitions:
 		pop_y = 206
-		append(&items, "European Champions Cup")
-		append(&items, "Domestic Cup (FA Cup)")
-		append(&items, "League Player Stats")
-		for d in 0..<min(8, app.mw.active_divisions) {
-			append(&items, app.mw.divisions[d].competition_name)
-		}
+		pop_w = 172
+		home_nat := len(det.nation_name) > 0 ? det.nation_name : "England"
+		append(&items, Popup_Item{label = "World Cup",      action_id = 0, has_submenu = true})
+		append(&items, Popup_Item{label = "International",  action_id = 1, has_submenu = true})
+		append(&items, Popup_Item{label = "Worldwide Club", action_id = 2, has_submenu = true})
+		append(&items, Popup_Item{label = "European",       action_id = 3, has_submenu = true})
+		append(&items, Popup_Item{label = home_nat,         action_id = 4, has_submenu = true})
 	case .Find:
 		pop_y = 286
-		append(&items, "Nation")
-		append(&items, "Club")
-		append(&items, "Player")
-		append(&items, "Wonderkids (<=21)")
-		append(&items, "Bosman Free Agents")
-		append(&items, "Shortlist")
+		// Authentic CrossOver Find menu (2 sections, 1 divider)
+		append(&items, Popup_Item{label = "Nation", action_id = 0})
+		append(&items, Popup_Item{label = "Club", action_id = 1})
+		append(&items, Popup_Item{label = "Non-Player", action_id = 2})
+		append(&items, Popup_Item{label = "Player", action_id = 3})
+		append(&items, Popup_Item{is_divider = true})
+		append(&items, Popup_Item{label = "Written History", action_id = 4})
 	case .Options:
-		pop_y = 310
-		append(&items, "Save Game")
-		append(&items, "Load Game")
-		append(&items, "Manager Status")
-		append(&items, "Game Settings")
-		append(&items, "Hall of Fame")
-		append(&items, "Change Skin (K)")
-		append(&items, app.media.sfx_enabled ? "Sound: ON (V)" : "Sound: OFF (V)")
-		append(&items, "Game Credits")
-		append(&items, "Web Sites")
-		append(&items, "Restart Game")
-		append(&items, "Exit Game")
+		pop_y = 290
+		// Authentic CrossOver 10-item Game Options + OpenCM0102 quick utilities
+		append(&items, Popup_Item{label = "Save Game", action_id = 0, disabled = app.has_live_match})
+		append(&items, Popup_Item{label = "Add Manager", action_id = 11, disabled = true})
+		append(&items, Popup_Item{label = "Manager Status", action_id = 2})
+		append(&items, Popup_Item{label = "Game Settings", action_id = 3})
+		append(&items, Popup_Item{label = "Selected Leagues", action_id = 12})
+		append(&items, Popup_Item{label = "Hall of Fame", action_id = 4})
+		append(&items, Popup_Item{label = "Game Credits", action_id = 7})
+		append(&items, Popup_Item{label = "Web Sites", action_id = 8})
+		append(&items, Popup_Item{label = "Restart Game", action_id = 9, disabled = app.has_live_match})
+		append(&items, Popup_Item{label = "Exit Game", action_id = 10})
+		append(&items, Popup_Item{is_divider = true})
+		append(&items, Popup_Item{label = "Load Game", action_id = 1, disabled = app.has_live_match})
+		append(&items, Popup_Item{label = "Change Skin (K)", action_id = 5})
+		append(&items, Popup_Item{label = app.media.sfx_enabled ? "Sound: ON (V)" : "Sound: OFF (V)", action_id = 6})
 	case .None:
 		return
 	}
 
-	pop_h := f32(len(items) * 24 + 8)
+	// Calculate total height accounting for 22px rows and 12px dividers
+	row_h: f32 = 22
+	div_h: f32 = 12
+	pop_h: f32 = 6
+	for it in items {
+		pop_h += it.is_divider ? div_h : row_h
+	}
 	pop_r := rl.Rectangle{pop_x, pop_y, pop_w, pop_h}
-	draw_bevel_rect(pop_r, th.cm_green, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+	draw_bevel_rect(pop_r, rl.Color{0, 146, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
 
-	clicked_item := -1
-	for it, idx in items {
-		ir := rl.Rectangle{pop_x + 3, pop_y + 4 + f32(idx * 24), pop_w - 6, 22}
-		hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
-		if hov {rl.DrawRectangleRec(ir, rl.Color{0, 168, 0, 255})}
-		ui_text(&app.media, it, ir.x + 10, ir.y + 3, 13, hov ? th.text_yellow : rl.BLACK, .Narrow_Bold)
-		if hov && rl.IsMouseButtonPressed(.LEFT) {
-			clicked_item = idx
+	clicked_action := -1
+	cur_y := pop_y + 3
+	row_band := 0
+	for it in items {
+		if it.is_divider {
+			ly := i32(cur_y + div_h * 0.5)
+			rl.DrawLine(i32(pop_x + 4), ly, i32(pop_x + pop_w - 4), ly, rl.Color{0, 82, 0, 255})
+			rl.DrawLine(i32(pop_x + 4), ly + 1, i32(pop_x + pop_w - 4), ly + 1, rl.Color{88, 212, 88, 255})
+			cur_y += div_h
+			continue
+		}
+		ir := rl.Rectangle{pop_x + 2, cur_y, pop_w - 4, row_h}
+		hov := !it.disabled && rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
+		if hov {
+			// Authentic CM 01/02 bright yellow hover with black text!
+			rl.DrawRectangleRec(ir, rl.Color{255, 255, 0, 255})
+		} else if row_band % 2 == 1 {
+			rl.DrawRectangleRec(ir, rl.Color{0, 130, 0, 255})
+		}
+		if it.disabled {
+			// Embossed sunken dark-green disabled text
+			ui_text(&app.media, it.label, ir.x + 13, ir.y + 4, 13, rl.Color{64, 186, 64, 210}, .Narrow_Bold)
+			ui_text(&app.media, it.label, ir.x + 12, ir.y + 3, 13, rl.Color{0, 76, 0, 255}, .Narrow_Bold)
+		} else {
+			ui_text(&app.media, it.label, ir.x + 12, ir.y + 3, 13, rl.BLACK, .Narrow_Bold)
+		}
+		if it.has_submenu {
+			// Right-pointing black submenu arrow ▸ (exact CrossOver menu_competitions.png!)
+			ax := ir.x + ir.width - 12
+			ay := ir.y + 7
+			rl.DrawTriangle({ax, ay}, {ax, ay + 8}, {ax + 5, ay + 4}, rl.BLACK)
+			if hov {app.comp_submenu_idx = it.action_id}
+		}
+		if hov && rl.IsMouseButtonPressed(.LEFT) && !it.has_submenu {
+			clicked_action = it.action_id
+		}
+		cur_y += row_h
+		row_band += 1
+	}
+
+	// Cascading submenu for Competitions (hover opens sub-flyout to the right!)
+	sub_r := rl.Rectangle{}
+	if app.sidebar_popup == .Competitions && app.comp_submenu_idx >= 0 {
+		sub_items := make([dynamic]Popup_Item, 0, 12, context.temp_allocator)
+		switch app.comp_submenu_idx {
+		case 0: // World Cup
+			append(&sub_items, Popup_Item{label = "FIFA World Cup",        action_id = 110})
+			append(&sub_items, Popup_Item{label = "World Cup Qualifiers",  action_id = 110})
+		case 1: // International
+			append(&sub_items, Popup_Item{label = "European Championship", action_id = 111})
+			append(&sub_items, Popup_Item{label = "Copa America",          action_id = 112})
+			append(&sub_items, Popup_Item{label = "International Jobs",    action_id = 101})
+		case 2: // Worldwide Club
+			append(&sub_items, Popup_Item{label = "Intercontinental Cup",  action_id = 114})
+			append(&sub_items, Popup_Item{label = "Club World Cup",        action_id = 114})
+		case 3: // European
+			append(&sub_items, Popup_Item{label = "European Champions Cup",action_id = 102})
+			append(&sub_items, Popup_Item{label = "UEFA Cup",              action_id = 113})
+			append(&sub_items, Popup_Item{label = "European Super Cup",    action_id = 102})
+		case 4: // Home Nation (e.g. England)
+			for d in 0..<min(8, app.mw.active_divisions) {
+				append(&sub_items, Popup_Item{label = app.mw.divisions[d].competition_name, action_id = 200 + d})
+			}
+			append(&sub_items, Popup_Item{is_divider = true})
+			append(&sub_items, Popup_Item{label = "Domestic Cup (FA Cup)", action_id = 103})
+			append(&sub_items, Popup_Item{label = "League Player Stats",   action_id = 104})
+		}
+		sub_h: f32 = 6
+		for si in sub_items {sub_h += si.is_divider ? div_h : row_h}
+		sub_w: f32 = 216
+		sub_x := pop_x + pop_w - 2
+		sub_y := pop_y + f32(app.comp_submenu_idx) * row_h
+		sub_r = rl.Rectangle{sub_x, sub_y, sub_w, sub_h}
+		draw_bevel_rect(sub_r, rl.Color{0, 146, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+		sy := sub_y + 3
+		sb := 0
+		for si in sub_items {
+			if si.is_divider {
+				ly := i32(sy + div_h * 0.5)
+				rl.DrawLine(i32(sub_x + 4), ly, i32(sub_x + sub_w - 4), ly, rl.Color{0, 82, 0, 255})
+				rl.DrawLine(i32(sub_x + 4), ly + 1, i32(sub_x + sub_w - 4), ly + 1, rl.Color{88, 212, 88, 255})
+				sy += div_h
+				continue
+			}
+			sir := rl.Rectangle{sub_x + 2, sy, sub_w - 4, row_h}
+			shov := rl.CheckCollisionPointRec(rl.GetMousePosition(), sir)
+			if shov {rl.DrawRectangleRec(sir, rl.Color{255, 255, 0, 255})}
+			else if sb % 2 == 1 {rl.DrawRectangleRec(sir, rl.Color{0, 130, 0, 255})}
+			ui_text(&app.media, si.label, sir.x + 12, sir.y + 3, 13, rl.BLACK, .Narrow_Bold)
+			if shov && rl.IsMouseButtonPressed(.LEFT) {
+				clicked_action = si.action_id
+			}
+			sy += row_h
+			sb += 1
 		}
 	}
 
-	if clicked_item >= 0 {
+	if clicked_action >= 0 {
 		which := app.sidebar_popup
 		app.sidebar_popup = .None
 		switch which {
 		case .Manager:
-			switch clicked_item {
-			case 0: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; app.squad_reserves_mode = false; switch_view(app, .Squad)
-			case 1: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; app.squad_reserves_mode = true; switch_view(app, .Squad)
-			case 2: switch_view(app, .Tactics)
-			case 3: switch_view(app, .Training)
-			case 4: app.selected_div = app.mw.managed_div; app.selected_team = app.mw.managed_team; switch_view(app, .Finances)
-			case 5: switch_view(app, .Inbox)
-			case 6: app.search_tab = 0; switch_view(app, .Transfers)
-			case 7, 8, 11, 12: switch_view(app, .Manager_Profile)
-			case 9: switch_view(app, .Transfers)
-			case 10: app.fixtures_my_only = true; switch_view(app, .Fixtures)
+			switch clicked_action {
+			case 0: // <ShortClub> Squad
+				app.selected_div = app.mw.managed_div
+				app.selected_team = app.mw.managed_team
+				app.squad_reserves_mode = false
+				switch_view(app, .Squad)
+			case 1: // <ShortClub> Reserves
+				app.selected_div = app.mw.managed_div
+				app.selected_team = app.mw.managed_team
+				app.squad_reserves_mode = true
+				switch_view(app, .Squad)
+			case 2: // Control Reserve Team -> Please Confirm
+				app.confirm_kind = .Control_Reserves
+				app.confirm_return_view = app.view
+				switch_view(app, .Confirm_Action, false)
+			case 3: // Board Confidence (dedicated screen!)
+				app.selected_div = app.mw.managed_div
+				app.selected_team = app.mw.managed_team
+				switch_view(app, .Board_Confidence)
+			case 4: // Resign from Club -> Please Confirm
+				app.confirm_kind = .Resign_Club
+				app.confirm_return_view = app.view
+				switch_view(app, .Confirm_Action, false)
+			case 5: // News
+				switch_view(app, .Inbox)
+			case 6: // Player & Staff Search
+				app.search_tab = 0
+				switch_view(app, .Transfers)
+			case 7: // Compare two chosen players
+				app.confirm_return_view = app.view
+				switch_view(app, .Compare_Players)
+			case 8: // Manager Stats (Reputation Ranking!)
+				app.mgr_stats_page = 0
+				switch_view(app, .Manager_Stats)
+			case 9: // Job Information (dedicated screen!)
+				switch_view(app, .Job_Information)
+			case 10: // Transfers (Monthly Global Transfer Feed!)
+				ty, tm, _, _ := date.to_ymd(mw_div.today)
+				app.transfers_hist_month = tm
+				app.transfers_hist_year = int(ty)
+				app.transfers_hist_page = 0
+				switch_view(app, .Transfers_History)
+			case 11: // History (Manager Career Achievements & 12-stat Manager Stats!)
+				switch_view(app, .Manager_History)
+			case 12: // Go on Holiday (dedicated screen!)
+				app.confirm_return_view = app.view
+				switch_view(app, .Go_On_Holiday)
+			case 13: // Retire -> Please Confirm
+				app.confirm_kind = .Retire_Manager
+				app.confirm_return_view = app.view
+				switch_view(app, .Confirm_Action, false)
+			case 14: // <Nation> Squad
+				switch_view(app, .National_Squad)
+			case 15: // Resign from <Nation> -> Please Confirm
+				app.confirm_kind = .Resign_Nation
+				app.confirm_return_view = app.view
+				switch_view(app, .Confirm_Action, false)
 			}
 		case .Competitions:
-			switch clicked_item {
-			case 0: switch_view(app, .Europe)
-			case 1: switch_view(app, .Cup)
-			case 2: switch_view(app, .League_Stats)
+			app.comp_submenu_idx = -1
+			switch clicked_action {
+			case 100: switch_view(app, .Nations_Clubs)
+			case 101: app.job_info_view_mode = 0; switch_view(app, .Job_Information)
+			case 102: switch_view(app, .Europe)
+			case 103: switch_view(app, .Cup)
+			case 104: switch_view(app, .League_Stats)
+			case 110..=114:
+				app.intl_tourn_kind = clicked_action - 110
+				switch_view(app, .Intl_Tournament)
 			case:
-				d_i := clicked_item - 3
+				d_i := clicked_action - 200
 				if d_i >= 0 && d_i < app.mw.active_divisions {
 					app.view_div = d_i
 					switch_view(app, .Table)
 				}
 			}
 		case .Find:
-			switch clicked_item {
+			switch clicked_action {
 			case 0, 1: switch_view(app, .Nations_Clubs)
-			case 2: app.search_tab = 0; app.scout_wonderkids = false; app.scout_bosman = false; switch_view(app, .Transfers)
-			case 3: app.search_tab = 0; app.scout_wonderkids = true; app.scout_bosman = false; switch_view(app, .Transfers)
-			case 4: app.search_tab = 0; app.scout_wonderkids = false; app.scout_bosman = true; switch_view(app, .Transfers)
-			case 5: app.search_tab = 1; switch_view(app, .Transfers)
+			case 2: app.search_staff_mode = true; app.search_tab = 0; switch_view(app, .Transfers)
+			case 3: app.search_staff_mode = false; app.search_tab = 0; app.scout_wonderkids = false; app.scout_bosman = false; switch_view(app, .Transfers)
+			case 4: switch_view(app, .Manager_History)
 			}
 		case .Options:
-			switch clicked_item {
+			switch clicked_action {
 			case 0: if !app.has_live_match {open_save_dialog(&app.save_dialog, .Save, app.save_path)}
 			case 1: if !app.has_live_match {open_save_dialog(&app.save_dialog, .Load, app.save_path)}
-			case 2: switch_view(app, .Manager_Profile)
+			case 2: switch_view(app, .Manager_History)
 			case 3: app.settings_return_view = app.view; switch_view(app, .Game_Settings)
 			case 4: switch_view(app, .Hall_Of_Fame)
 			case 5: cycle_skin(&app.media)
@@ -1294,16 +1465,20 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 			case 8: switch_view(app, .Websites)
 			case 9: if !app.has_live_match {switch_view(app, .Main_Menu)}
 			case 10: app.confirm_quit = true
+			case 12: switch_view(app, .Selected_Leagues)
 			}
 		case .None:
 		}
 		return
 	}
 
-	// Dismiss popup if clicking outside sidebar & popup
+	// Dismiss popup if clicking outside sidebar, popup, and cascading submenu
+	in_sub := sub_r.width > 0 && rl.CheckCollisionPointRec(rl.GetMousePosition(), sub_r)
 	if rl.IsMouseButtonPressed(.LEFT) &&
 	   !rl.CheckCollisionPointRec(rl.GetMousePosition(), pop_r) &&
+	   !in_sub &&
 	   rl.GetMousePosition().x > sb_w {
 		app.sidebar_popup = .None
+		app.comp_submenu_idx = -1
 	}
 }
