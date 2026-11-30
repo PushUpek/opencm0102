@@ -706,8 +706,12 @@ continue_game_smart :: proc(app: ^App_State) {
 	// First check if today already has a user match
 	if detect_user_match_today(app) {return}
 
+	// Authentic CM 01/02 stop gate (FUN_005cccd0 -> FUN_005cde40 / FUN_0054c770):
+	// Advance AM -> PM -> EVE -> next day until a user matchday, new unread news,
+	// season completion, or the 7-day weekly stop cap is reached.
 	unread_before := season.unread_news_count(&app.mw)
-	for step_i in 0..<7 {
+	days_advanced := 0
+	for days_advanced < 7 {
 		if app.day_phase == .AM {
 			app.day_phase = .PM
 			if detect_user_match_today(app) {return}
@@ -717,6 +721,7 @@ continue_game_smart :: proc(app: ^App_State) {
 		} else {
 			app.day_phase = .AM
 			if !season.step_multi_league_day(&app.mw, app.random_table) {break}
+			days_advanced += 1
 			mw_div := managed_world(app)
 			season.step_player_setup_loans(&app.player_setup, mw_div.today)
 			called_intl, _ := season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, mw_div.today, app_player_name_cb, app)
@@ -729,7 +734,14 @@ continue_game_smart :: proc(app: ^App_State) {
 				_ = save.save_multi_league_to_file("opencm0102-autosave.cmsv", &app.mw)
 			}
 			if detect_user_match_today(app) {return}
-			if season.unread_news_count(&app.mw) > unread_before {
+			has_new_news := season.unread_news_count(&app.mw) > unread_before
+			if !has_new_news && len(app.mw.inbox) > 0 {
+				newest := app.mw.inbox[len(app.mw.inbox) - 1]
+				if !newest.read && date.compare(newest.item_date, mw_div.today) == 0 {
+					has_new_news = true
+				}
+			}
+			if has_new_news {
 				app.selected_news_idx = max(0, len(app.mw.inbox) - 1)
 				switch_view(app, .Inbox)
 				set_status(app, fmt.tprintf("%s AM — You have new messages!", fmt_cm_date(mw_div.today)))
@@ -739,8 +751,6 @@ continue_game_smart :: proc(app: ^App_State) {
 				set_status(app, fmt.tprintf("Season %d complete! Click Continue Game to begin Season %d.", app.mw.season_num, app.mw.season_num + 1))
 				return
 			}
-			// Stop after advancing 1 full day if user is already browsing
-			if step_i >= 2 {break}
 		}
 	}
 

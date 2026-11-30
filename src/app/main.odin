@@ -738,6 +738,7 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 	if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
 	app.mw = loaded
 	app.mw_loaded = true
+	season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
 	app.has_pre_match = false
 	app.pre_match_pick = -1
 	for _, v in app.name_map {delete(v)}
@@ -843,6 +844,7 @@ start_career_with_selected :: proc(app: ^App_State) {
 	app.custom_xi = {}
 	app.custom_xi_ready = true
 	_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup)
+	season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
 	app.intl_state.active_window_key = -1
 	clear(&app.intl_state.duty)
 	_, _ = season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, today, app_player_name_cb, app)
@@ -2710,37 +2712,18 @@ main :: proc() {
 			c_ctr  := cx + 726
 			c_stat := cx + 754
 
-			// Determine First Team set (top 22 senior players: at least 2 GKs + top 20 outfielders by CA, plus anyone currently selected)
-			first_team_set := make(map[int]bool, 32, context.temp_allocator)
+			// Authentic CM 01/02 First Team vs Reserves (populated by FUN_0083CB40 squad assessment, plus any currently selected XI/sub)
+			selected_in_xi := make(map[int]bool, 32, context.temp_allocator)
 			if is_my_club && app.custom_xi_ready {
-				for s in 0..<app.custom_xi.starter_n {first_team_set[app.custom_xi.starters[s]] = true}
-				for b in 0..<app.custom_xi.bench_n   {first_team_set[app.custom_xi.bench[b]] = true}
+				for s in 0..<app.custom_xi.starter_n {selected_in_xi[app.custom_xi.starters[s]] = true}
+				for b in 0..<app.custom_xi.bench_n   {selected_in_xi[app.custom_xi.bench[b]] = true}
 			}
-			all_club_gks := make([dynamic]int, 0, 8, context.temp_allocator)
-			all_club_out := make([dynamic]int, 0, 48, context.temp_allocator)
-			for pr, g in sw.profiles {
-				if pr.retired || pr.team_idx != app.selected_team {continue}
-				if pr.gk >= 15 {append(&all_club_gks, g)} else {append(&all_club_out, g)}
-			}
-			// Sort GKs and outfielders by CA descending
-			for i := 1; i < len(all_club_gks); i += 1 {
-				k := all_club_gks[i]; kca := sw.profiles[k].current_ability; j := i - 1
-				for j >= 0 && sw.profiles[all_club_gks[j]].current_ability < kca {all_club_gks[j+1] = all_club_gks[j]; j -= 1}
-				all_club_gks[j+1] = k
-			}
-			for i := 1; i < len(all_club_out); i += 1 {
-				k := all_club_out[i]; kca := sw.profiles[k].current_ability; j := i - 1
-				for j >= 0 && sw.profiles[all_club_out[j]].current_ability < kca {all_club_out[j+1] = all_club_out[j]; j -= 1}
-				all_club_out[j+1] = k
-			}
-			for i in 0..<min(2, len(all_club_gks)) {first_team_set[all_club_gks[i]] = true}
-			for i in 0..<min(20, len(all_club_out)) {first_team_set[all_club_out[i]] = true}
 
 			// Filter & Sort squad by First Team/Reserves + active toolbar modes (Position / Name / Ability / Value)
 			squad_idxs := make([dynamic]int, 0, 48, context.temp_allocator)
 			for pr, g in sw.profiles {
 				if pr.retired || pr.team_idx != app.selected_team {continue}
-				in_first := first_team_set[g]
+				in_first := !pr.in_reserves || selected_in_xi[g]
 				if !app.squad_reserves_mode && !in_first {continue}
 				if app.squad_reserves_mode && in_first {continue}
 				ps := sw.players[g]
@@ -3051,11 +3034,20 @@ main :: proc() {
 				draw_cm_pts_badge(&app.media, {x3 + cw3 - 34, ry, 34, 21}, fmt_a(phys_col[idx].v, masked))
 			}
 
-			// Action CTA: Renew (own player) OR Interactive Transfer Bid (-/+ fee!)
-			if is_my_p && !app.has_live_match && pr.contract_years_left <= 2 {
-				if draw_cm_small_btn(&app.media, {cx + 12, pp_y + pp_h - 42, 200, 28}, "Offer New Contract (+3y)", false, true) && !app.confirm_quit {
-					if season.renew_managed_player_contract(&app.mw, app.selected_player_g, 3) {
-						set_status(&app, fmt.tprintf("Renewed contract for %s!", player_name(&app, pr.staff_id)))
+			// Action CTA: Move First Team/Reserves + Renew (own player) OR Interactive Transfer Bid (-/+ fee!)
+			if is_my_p && !app.has_live_match {
+				mv_lbl := pr.in_reserves ? "Promote to First Team" : "Move to Reserves"
+				if draw_cm_small_btn(&app.media, {cx + 12, pp_y + pp_h - 42, 180, 28}, mv_lbl, false, true) && !app.confirm_quit {
+					target_res := !pr.in_reserves
+					if season.set_player_reserves(sw, app.selected_player_g, target_res) {
+						set_status(&app, fmt.tprintf("%s moved to %s.", player_name(&app, pr.staff_id), target_res ? "Reserves" : "First Team"))
+					}
+				}
+				if pr.contract_years_left <= 2 {
+					if draw_cm_small_btn(&app.media, {cx + 200, pp_y + pp_h - 42, 200, 28}, "Offer New Contract (+3y)", false, true) && !app.confirm_quit {
+						if season.renew_managed_player_contract(&app.mw, app.selected_player_g, 3) {
+							set_status(&app, fmt.tprintf("Renewed contract for %s!", player_name(&app, pr.staff_id)))
+						}
 					}
 				}
 			} else if !is_my_p && !app.has_live_match {

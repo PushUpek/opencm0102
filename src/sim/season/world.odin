@@ -43,6 +43,7 @@ Player_Profile :: struct {
 	contract_years_left: i8,
 	retired:             bool,
 	is_regen:            bool,
+	in_reserves:         bool,
 }
 
 Season_World :: struct {
@@ -177,6 +178,7 @@ init_league_world :: proc(
 			append(&w.profiles, pr)
 		}
 		w.teams[t_idx].player_count = len(w.players) - w.teams[t_idx].player_start
+		assess_club_squad(&w, t_idx, database)
 	}
 
 	w.protected_team_idx = -1
