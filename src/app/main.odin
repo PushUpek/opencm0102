@@ -246,6 +246,8 @@ App_State :: struct {
 	match_speed_idx:    int,
 	match_accum:        f32,
 	sub_out_slot:       int,
+	tactic_drag_slot:   int, // -1=none, 0..10=starter, 11..=bench
+	tactic_drag_start:  rl.Vector2,
 	status_buf:         [256]u8,
 	status_len:         int,
 	save_path:          string,
@@ -1007,6 +1009,7 @@ main :: proc() {
 		opt_print_to_idx     = 1, // File (exact CM 01/02 default!)
 		match_speed_idx      = 2, // 0=Very Slow, 1=Slow, 2=Normal, 3=Fast, 4=Very Fast
 		sub_out_slot         = -1,
+		tactic_drag_slot     = -1,
 		match_show_pitch     = false, // Authentic CM 01/02 commentary bar default (Key P toggles 2D Pitch)
 		in_match_tactics_side = -1,
 		squad_pick_slot      = -1,
@@ -3269,6 +3272,7 @@ main :: proc() {
 				g := sq.bench[b]
 				if g < 0 || g >= len(tw.profiles) {continue}
 				pr := tw.profiles[g]
+				ps := tw.players[g]
 				ry := list_y0 + f32(11 + b) * row_t
 				slot_id := 11 + b
 				rr := rl.Rectangle{cx + 6, ry, left_w - 12, row_t - 1}
@@ -3285,6 +3289,14 @@ main :: proc() {
 				sh_num := player_shirt_num(&app, pr.staff_id, 12 + b)
 				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", sh_num), th.text_white)
 				ui_text(&app.media, player_name(&app, pr.staff_id), cx + 50, ry + 3, 13, sel ? th.text_yellow : th.text_muted, .Narrow_Bold, true)
+				switch app.tactics_view_mode % 4 {
+				case 0, 2:
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 10, ry + 3, 13, th.text_cyan, .Bold)
+				case 1:
+					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 10, ry + 3, 13, rl.Color{136, 240, 168, 255})
+				case 3:
+					ui_text_right(&app.media, player_pos_str(&app, pr), cx + left_w - 10, ry + 3, 12, th.text_yellow, .Narrow_Bold)
+				}
 			}
 
 			// Right half: 3 purple-blue tabs (Overview | With Ball | Without Ball) aligned with left header!
@@ -3961,10 +3973,12 @@ main :: proc() {
 			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
 				app.in_match_tactics_side = -1
 				app.sub_out_slot = -1
+				app.tactic_drag_slot = -1
 			}
 			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
 				app.in_match_tactics_side = -1
 				app.sub_out_slot = -1
+				app.tactic_drag_slot = -1
 				app.live_match.auto_pause_reason = ""
 				// Exact CM 01/02 behavior: match remains PAUSED until user clicks Resume Match!
 				app.match_playing = false

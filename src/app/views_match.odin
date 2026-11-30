@@ -204,15 +204,78 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	row_h := min(f32(22), (body_h - hdr_h - 10) / f32(max(16, total_slots)))
 	list_y0 := body_y + hdr_h + 6
 
+	mp := rl.GetMousePosition()
+	is_dragging := app.tactic_drag_slot >= 0 && rl.IsMouseButtonDown(.LEFT) &&
+		(abs(mp.x - app.tactic_drag_start.x) > 4 || abs(mp.y - app.tactic_drag_start.y) > 4)
+	drop_target := -1
+	if app.tactic_drag_slot >= 0 && rl.IsMouseButtonReleased(.LEFT) {
+		dragged_dist := abs(mp.x - app.tactic_drag_start.x) > 4 || abs(mp.y - app.tactic_drag_start.y) > 4
+		if dragged_dist {
+			// Find which row (starter 0..10 or bench 11..) the cursor was released over
+			for s in 0..<sq.starter_n {
+				ry := list_y0 + f32(s) * row_h
+				if rl.CheckCollisionPointRec(mp, {cx + 4, ry, left_w - 8, row_h}) {
+					drop_target = s
+					break
+				}
+			}
+			if drop_target < 0 {
+				for b in 0..<sq.bench_n {
+					ry := list_y0 + f32(11 + b) * row_h
+					if rl.CheckCollisionPointRec(mp, {cx + 4, ry, left_w - 8, row_h}) {
+						drop_target = 11 + b
+						break
+					}
+				}
+			}
+			src := app.tactic_drag_slot
+			if drop_target >= 0 && drop_target != src && is_user && lm.phase != .Full_Time && !app.confirm_quit {
+				if src < 11 && drop_target < 11 {
+					// Starter <-> Starter positional swap!
+					if !sq.sent_off[src] && !sq.sent_off[drop_target] {
+						sq.starters[src], sq.starters[drop_target] = sq.starters[drop_target], sq.starters[src]
+					}
+				} else if src < 11 && drop_target >= 11 {
+					// Drag Starter -> Bench (substitution!)
+					bi := drop_target - 11
+					if !sq.sent_off[src] && bi < sq.bench_n && !sq.bench_used[bi] && sq.subs_made < max_u {
+						if season.make_substitution(lw, lm, side, src, bi) {
+							app.sub_out_slot = -1
+							lm.auto_pause_reason = ""
+						}
+					}
+				} else if src >= 11 && drop_target < 11 {
+					// Drag Bench -> Starter (substitution!)
+					bi := src - 11
+					if !sq.sent_off[drop_target] && bi < sq.bench_n && !sq.bench_used[bi] && sq.subs_made < max_u {
+						if season.make_substitution(lw, lm, side, drop_target, bi) {
+							app.sub_out_slot = -1
+							lm.auto_pause_reason = ""
+						}
+					}
+				}
+			}
+		}
+		app.tactic_drag_slot = -1
+		is_dragging = false
+	}
+
 	for s in 0..<sq.starter_n {
 		g := sq.starters[s]
 		pr := lw.profiles[g]
 		ps := lw.players[g]
 		ry := list_y0 + f32(s) * row_h
 		rr := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
-		sel := is_user && app.sub_out_slot == s
+		hov_s := rl.CheckCollisionPointRec(mp, rr)
+		sel := is_user && (app.sub_out_slot == s || (is_dragging && app.tactic_drag_slot == s))
 		if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
-		if is_user && !sq.sent_off[s] && !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr) && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
+		else if is_dragging && hov_s && !sq.sent_off[s] {
+			rl.DrawRectangleRec(rr, rl.Color{0, 128, 48, 200})
+			rl.DrawRectangleLinesEx(rr, 1, th.text_yellow)
+		}
+		if is_user && !sq.sent_off[s] && !app.confirm_quit && hov_s && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
+			app.tactic_drag_slot = s
+			app.tactic_drag_start = mp
 			app.sub_out_slot = app.sub_out_slot == s ? -1 : s
 		}
 		sh_num := player_shirt_num(app, pr.staff_id, s + 1)
@@ -247,13 +310,28 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		if b < sq.bench_n {
 			g := sq.bench[b]
 			pr := lw.profiles[g]
+			ps := lw.players[g]
 			br := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
-			can_sub := is_user && !sq.bench_used[b] && sq.subs_made < max_u && app.sub_out_slot >= 0 && lm.phase != .Full_Time && !app.confirm_quit
-			if can_sub {rl.DrawRectangleRec(br, rl.Color{0, 108, 36, 190})}
-			if can_sub && rl.CheckCollisionPointRec(rl.GetMousePosition(), br) && rl.IsMouseButtonPressed(.LEFT) {
-				if season.make_substitution(lw, lm, side, app.sub_out_slot, b) {
-					app.sub_out_slot = -1
-					lm.auto_pause_reason = ""
+			hov_b := rl.CheckCollisionPointRec(mp, br)
+			can_sub_click := is_user && !sq.bench_used[b] && sq.subs_made < max_u && app.sub_out_slot >= 0 && lm.phase != .Full_Time && !app.confirm_quit
+			can_drag_b := is_user && !sq.bench_used[b] && sq.subs_made < max_u && lm.phase != .Full_Time && !app.confirm_quit
+			if is_dragging && app.tactic_drag_slot == 11 + b {
+				rl.DrawRectangleRec(br, th.cm_crimson)
+			} else if is_dragging && app.tactic_drag_slot < 11 && can_drag_b && hov_b {
+				rl.DrawRectangleRec(br, rl.Color{0, 148, 56, 220})
+				rl.DrawRectangleLinesEx(br, 1, th.text_yellow)
+			} else if can_sub_click {
+				rl.DrawRectangleRec(br, rl.Color{0, 108, 36, 190})
+			}
+			if hov_b && rl.IsMouseButtonPressed(.LEFT) {
+				if can_sub_click {
+					if season.make_substitution(lw, lm, side, app.sub_out_slot, b) {
+						app.sub_out_slot = -1
+						lm.auto_pause_reason = ""
+					}
+				} else if can_drag_b {
+					app.tactic_drag_slot = 11 + b
+					app.tactic_drag_start = mp
 				}
 			}
 			sh_num := player_shirt_num(app, pr.staff_id, 12 + b)
@@ -262,10 +340,34 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 			ui_text(&app.media, player_name(app, pr.staff_id), cx + 56, ry + 2, 13, col, .Narrow_Bold, true)
 			if sq.bench_used[b] {
 				ui_text_right(&app.media, "USED", cx + left_w - 8, ry + 2, 11, col)
+			} else {
+				switch app.tactics_view_mode % 4 {
+				case 0:
+					// Unused substitute has no live match rating yet
+				case 1:
+					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 2, 13, rl.Color{136, 240, 168, 255}, .Narrow_Bold)
+				case 2:
+					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 8, ry + 2, 13, th.text_yellow, .Narrow_Bold)
+				case 3:
+					ui_text_right(&app.media, player_pos_str(app, pr), cx + left_w - 8, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+				}
 			}
 		} else {
 			// Empty dark-blue sub slots (exact CrossOver!)
 			draw_cm_blue_badge(&app.media, {cx + 6, ry, 34, row_h - 2}, "", th.text_muted)
+		}
+	}
+
+	// Floating drag ghost pill under cursor when dragging a player to substitute/swap!
+	if is_dragging {
+		drag_g := app.tactic_drag_slot < 11 ? sq.starters[app.tactic_drag_slot] : sq.bench[app.tactic_drag_slot - 11]
+		if drag_g >= 0 && drag_g < len(lw.profiles) {
+			dp := lw.profiles[drag_g]
+			lbl := fmt.tprintf("%s (%s)", player_name(app, dp.staff_id), player_pos_str(app, dp))
+			gw := max(f32(150), ui_measure(&app.media, lbl, 13, .Narrow_Bold) + 20)
+			gr := rl.Rectangle{mp.x + 12, mp.y - 12, gw, 24}
+			draw_bevel_rect(gr, rl.Color{0, 0, 148, 240}, th.text_yellow, rl.BLACK)
+			ui_text(&app.media, lbl, gr.x + 10, gr.y + 4, 13, th.text_yellow, .Narrow_Bold, true)
 		}
 	}
 
