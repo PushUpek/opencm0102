@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OpenCM0102 — Championship Manager 01/02 (WebAssembly)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080a0e;
+      color: #f4f6fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      outline: none;
+      background: #080a0e;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 12, 22, 0.94);
+      z-index: 100;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    #loading-badge {
+      background: #ec0000;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      padding: 8px 22px;
+      border: 2px solid #ff6b6b;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+    #loading-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff200;
+    }
+    #loading-detail {
+      font-size: 13px;
+      color: #b8c6dc;
+    }
+    #loading-bar {
+      width: min(380px, 80vw);
+      height: 10px;
+      background: #141c2c;
+      border: 1px solid #3c5480;
+      overflow: hidden;
+    }
+    #loading-bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #0044cc, #00eeff);
+      transition: width 0.12s ease-out;
+    }
+    #drop-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 24, 72, 0.82);
+      border: 4px dashed #fff200;
+      z-index: 200;
+      pointer-events: none;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff200;
+      text-shadow: 0 2px 8px #000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+
+  <div id="loading-overlay">
+    <div id="loading-badge">Championship Manager 2001/02</div>
+    <div id="loading-title">Starting OpenCM0102 WebAssembly...</div>
+    <div id="loading-detail">Initializing runtime &amp; browser storage</div>
+    <div id="loading-bar"><div id="loading-bar-fill"></div></div>
+  </div>
+
+  <div id="drop-overlay">Drop CM 01/02 folder or *.cmsv save file here</div>
+
+  <script src="odin.js"></script>
+  <script src="storage.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById("canvas");
+      const dropOverlay = document.getElementById("drop-overlay");
+      const odinMemoryInterface = new odin.WasmMemoryInterface();
+      const odinImports = odin.setupDefaultImports(odinMemoryInterface);
+
+      // Unlock Web Audio on first user interaction (required by modern browsers)
+      function unlockAudio() {
+        try {
+          if (window.Module && window.Module.SDL2 && window.Module.SDL2.audioContext) {
+            window.Module.SDL2.audioContext.resume();
+          }
+          if (window.AudioContext || window.webkitAudioContext) {
+            const miniaudio = window.miniaudio;
+            if (miniaudio && miniaudio.devices) {
+              for (const dev of Object.values(miniaudio.devices)) {
+                if (dev && dev.webaudio && dev.webaudio.state === "suspended") {
+                  dev.webaudio.resume();
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }
+      window.addEventListener("pointerdown", unlockAudio, { passive: true });
+      window.addEventListener("keydown", unlockAudio, { passive: true });
+
+      // Drag & drop support for CM 01/02 folder or .cmsv saves
+      let dragDepth = 0;
+      window.addEventListener("dragenter", (e) => {
+        e.preventDefault();
+        dragDepth++;
+        dropOverlay.style.display = "flex";
+      });
+      window.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      window.addEventListener("dragleave", (e) => {
+        e.preventDefault();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) dropOverlay.style.display = "none";
+      });
+      window.addEventListener("drop", (e) => {
+        dragDepth = 0;
+        dropOverlay.style.display = "none";
+        if (window.OpenCMStorage) {
+          window.OpenCMStorage.handleDrop(e);
+        }
+      });
+
+      window.Module = {
+        canvas: canvas,
+        print: function (text) {
+          console.log("[OpenCM0102]", text);
+        },
+        printErr: function (text) {
+          console.error("[OpenCM0102]", text);
+        },
+        instantiateWasm: function (imports, successCallback) {
+          const merged = Object.assign({}, odinImports, imports);
+          if (odinImports.env && imports.env) {
+            merged.env = Object.assign({}, odinImports.env, imports.env);
+          }
+          const wasmUrl = "index.wasm";
+          const load = WebAssembly.instantiateStreaming
+            ? WebAssembly.instantiateStreaming(fetch(wasmUrl), merged).catch(() =>
+                fetch(wasmUrl)
+                  .then((r) => r.arrayBuffer())
+                  .then((buf) => WebAssembly.instantiate(buf, merged))
+              )
+            : fetch(wasmUrl)
+                .then((r) => r.arrayBuffer())
+                .then((buf) => WebAssembly.instantiate(buf, merged));
+
+          load
+            .then((result) => {
+              odinMemoryInterface.setExports(result.instance.exports);
+              const mem = result.instance.exports.memory || (imports.env && imports.env.memory);
+              if (mem) odinMemoryInterface.setMemory(mem);
+              successCallback(result.instance, result.module);
+            })
+            .catch((err) => {
+              console.error("WASM instantiation failed:", err);
+              OpenCMStorage.setOverlay(true, "Failed to load WebAssembly", String(err), 100);
+            });
+          return {};
+        },
+        preRun: [
+          function () {
+            Module.addRunDependency("opencm-idb-hydrate");
+            OpenCMStorage.hydrateAll(Module.FS)
+              .catch((err) => console.error(err))
+              .finally(() => {
+                Module.removeRunDependency("opencm-idb-hydrate");
+              });
+          },
+        ],
+        onRuntimeInitialized: function () {
+          OpenCMStorage.setOverlay(false);
+          canvas.focus();
+        },
+      };
+    })();
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

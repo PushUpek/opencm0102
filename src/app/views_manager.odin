@@ -1,12 +1,12 @@
 package main
 
 import "core:fmt"
-import "core:os"
 import "core:slice"
 import "core:strings"
 import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
+import vfs "../platform/vfs"
 import season "../sim/season"
 
 // Authentic CM 01/02 Manager Menu subviews (1:1 against CrossOver screenshots):
@@ -1408,7 +1408,7 @@ export_current_view_to_txt :: proc(app: ^App_State) {
 				r.position, r.name, r.played, r.won, r.drawn, r.lost, r.goals_for - r.goals_against, r.points)
 		}
 	}
-	if os.write_entire_file("opencm0102-export.txt", transmute([]u8)strings.to_string(b)) == nil {
+	if vfs.write_entire_string("opencm0102-export.txt", strings.to_string(b)) {
 		set_status(app, "Exported report to opencm0102-export.txt!")
 	} else {
 		set_status(app, "Failed to write opencm0102-export.txt.")

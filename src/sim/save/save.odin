@@ -1,6 +1,6 @@
 package sim_save
 
-import "core:os"
+import vfs "../../platform/vfs"
 import date "../../legacy/date"
 import day "../day"
 import n "../numeric"
@@ -566,12 +566,12 @@ destroy_loaded_world :: proc(w: ^season.Season_World, allocator := context.alloc
 save_to_file :: proc(path: string, w: ^season.Season_World) -> Save_Error {
 	bytes := serialize(w)
 	defer delete(bytes)
-	if os.write_entire_file(path, bytes) != nil {return .IO_Error}
+	if !vfs.write_entire_file(path, bytes) {return .IO_Error}
 	return .None
 }
 
 load_from_file :: proc(path: string, allocator := context.allocator) -> (season.Season_World, Save_Error) {
-	data, err := os.read_entire_file(path, context.temp_allocator)
-	if err != nil {return {}, .IO_Error}
+	data, ok := vfs.read_entire_file(path, context.temp_allocator)
+	if !ok {return {}, .IO_Error}
 	return deserialize(data, allocator)
 }

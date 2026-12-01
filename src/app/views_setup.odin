@@ -82,16 +82,18 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		}
 		_ = draw_cm_arrow_box(&app.media, {bx + bw * 0.5 + 1, 62, bw * 0.5 - 1, 44}, true, false)
 	}
-	if draw_cm_sidebar_box(&app.media, {bx, 210, bw, 46}, "Exit", "Game", th.text_yellow) && !app.confirm_quit {
-		if app.data_setup_first_run {
-			app.should_quit = true
-		} else {
-			app.confirm_quit = true
+	if !IS_WASM {
+		if draw_cm_sidebar_box(&app.media, {bx, 210, bw, 46}, "Exit", "Game", th.text_yellow) && !app.confirm_quit {
+			if app.data_setup_first_run {
+				app.should_quit = true
+			} else {
+				app.confirm_quit = true
+			}
 		}
 	}
 
-	// Handle Drag & Drop of a folder onto the window
-	if !app.confirm_quit && rl.IsFileDropped() {
+	// Handle Drag & Drop of a folder onto the window (Native desktop; Web uses HTML5 drag & drop)
+	if !IS_WASM && !app.confirm_quit && rl.IsFileDropped() {
 		dropped := rl.LoadDroppedFiles()
 		defer rl.UnloadDroppedFiles(dropped)
 		if dropped.count > 0 && dropped.paths != nil {
@@ -117,27 +119,34 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	ui_text(&app.media, "What files are needed:", x + 14, y + 8, 15, th.text_yellow, .Narrow_Bold, true)
 	ui_text(&app.media, "Select your original Championship Manager 01/02 installation folder (containing Data/).", x + 14, y + 29, 13, rl.WHITE, .Narrow, true)
 	ui_text(&app.media, "Required:  Data/index.dat  and all  Data/*.dat  database tables (club.dat, staff.dat, nation.dat, etc.).", x + 14, y + 48, 13, rl.Color{185, 232, 255, 255}, .Narrow, true)
-	ui_text(&app.media, "Optional:  Pictures/ (backgrounds), Sounds/ (match audio), qstart/ (Quick Start), Data/*.fnt, *.pct, colour.dat.", x + 14, y + 66, 13, rl.Color{210, 218, 230, 255}, .Narrow, true)
-	ui_text(&app.media, "Tip: Click Browse..., paste a path (Cmd+V / Ctrl+V), or drag & drop the folder onto this window.", x + 14, y + 84, 12, rl.Color{165, 190, 220, 255}, .Narrow, true)
+	opt_line := "Optional:  Pictures/ (backgrounds), Sounds/ (match audio), qstart/ (Quick Start), Data/*.fnt, *.pct, colour.dat."
+	tip_line := "Tip: Click Browse..., paste a path (Cmd+V / Ctrl+V), or drag & drop the folder onto this window."
+	if IS_WASM {
+		opt_line = "Optional:  Pictures/ (backgrounds), Sounds/ (match audio), Data/*.fnt, *.pct, colour.dat. (~75 MB cached in browser)."
+		tip_line = "Tip: Click Select Folder... or drag & drop your CM 01/02 folder onto this page. Files stay cached locally in IndexedDB."
+	}
+	ui_text(&app.media, opt_line, x + 14, y + 66, 13, rl.Color{210, 218, 230, 255}, .Narrow, true)
+	ui_text(&app.media, tip_line, x + 14, y + 84, 12, rl.Color{165, 190, 220, 255}, .Narrow, true)
 	y += info_h + 10
 
-	// 2. Path Input Bar + Browse / Verify buttons
+	// 2. Path Input Bar + Browse / Verify (or Clear Cache on Web) buttons
 	bar_h: f32 = 64
 	draw_bevel_rect({x, y, w, bar_h}, rl.Color{18, 28, 52, 232}, rl.Color{110, 145, 200, 220}, rl.Color{6, 10, 20, 240})
-	ui_text(&app.media, "CM 01/02 Folder Path:", x + 14, y + 7, 13, th.text_yellow, .Narrow_Bold, true)
+	path_hdr := IS_WASM ? "Cached CM 01/02 Folder (Browser IndexedDB):" : "CM 01/02 Folder Path:"
+	ui_text(&app.media, path_hdr, x + 14, y + 7, 13, th.text_yellow, .Narrow_Bold, true)
 
-	btn_verify_w: f32 = 88
-	btn_browse_w: f32 = 104
+	btn_verify_w: f32 = IS_WASM ? 110 : 88
+	btn_browse_w: f32 = IS_WASM ? 132 : 104
 	field_r := rl.Rectangle{x + 14, y + 26, w - 28 - btn_browse_w - btn_verify_w - 14, 30}
 	browse_r := rl.Rectangle{field_r.x + field_r.width + 7, y + 26, btn_browse_w, 30}
 	verify_r := rl.Rectangle{browse_r.x + browse_r.width + 7, y + 26, btn_verify_w, 30}
 
 	mouse := rl.GetMousePosition()
-	if !app.confirm_quit && rl.IsMouseButtonPressed(.LEFT) {
+	if !IS_WASM && !app.confirm_quit && rl.IsMouseButtonPressed(.LEFT) {
 		app.data_path_typing = rl.CheckCollisionPointRec(mouse, field_r)
 	}
 
-	if !app.confirm_quit && app.data_path_typing {
+	if !IS_WASM && !app.confirm_quit && app.data_path_typing {
 		if poll_path_text_input(app) {
 			// Live re-verify on edit
 			destroy_game_files_report(&app.data_report)
@@ -154,8 +163,15 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	draw_bevel_rect(field_r, field_bg, field_hi, rl.Color{6, 10, 20, 255})
 
 	path_str := string(app.data_path_buf[:app.data_path_len])
+	if IS_WASM {
+		if lbl := platform_get_web_folder_label(context.temp_allocator); len(lbl) > 0 && app.data_report.valid {
+			path_str = fmt.tprintf("%s  (cached in IndexedDB)", lbl)
+		} else if len(path_str) > 0 && !app.data_report.valid {
+			path_str = ""
+		}
+	}
 	if len(path_str) == 0 {
-		placeholder := app.data_path_typing ? "|" : "e.g. /Users/you/Games/CM0102"
+		placeholder := IS_WASM ? "No folder imported yet — click Select Folder... or drop folder here" : (app.data_path_typing ? "|" : "e.g. /Users/you/Games/CM0102")
 		pcol := app.data_path_typing ? rl.WHITE : rl.Color{130, 145, 170, 255}
 		ui_text(&app.media, placeholder, field_r.x + 8, field_r.y + 7, 14, pcol, .Narrow, false)
 	} else {
@@ -175,15 +191,26 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		ui_text(&app.media, shown, field_r.x + 8, field_r.y + 7, 14, rl.WHITE, .Narrow, false)
 	}
 
-	if draw_cm_grey_btn(&app.media, browse_r, "Browse...", !app.confirm_quit, 14) {
+	browse_lbl := IS_WASM ? "Select Folder..." : "Browse..."
+	if draw_cm_grey_btn(&app.media, browse_r, browse_lbl, !app.confirm_quit, 14) {
 		app.data_path_typing = false
-		if chosen, ok := pick_folder_native(context.temp_allocator); ok {
-			set_data_setup_path(app, chosen)
+		when IS_WASM {
+			platform_pick_game_folder()
+		} else {
+			if chosen, ok := pick_folder_native(context.temp_allocator); ok {
+				set_data_setup_path(app, chosen)
+			}
 		}
 	}
-	if draw_cm_grey_btn(&app.media, verify_r, "Verify", !app.confirm_quit, 14) {
-		app.data_path_typing = false
-		set_data_setup_path(app, string(app.data_path_buf[:app.data_path_len]))
+	when IS_WASM {
+		if draw_cm_grey_btn(&app.media, verify_r, "Clear Cache", !app.confirm_quit && app.data_report.valid, 14) && app.data_report.valid {
+			platform_clear_game_files()
+		}
+	} else {
+		if draw_cm_grey_btn(&app.media, verify_r, "Verify", !app.confirm_quit, 14) {
+			app.data_path_typing = false
+			set_data_setup_path(app, string(app.data_path_buf[:app.data_path_len]))
+		}
 	}
 	y += bar_h + 10
 
@@ -296,16 +323,21 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	}
 
 	// Config path footer
-	cfg_path := app_config_path(context.temp_allocator)
-	ui_text(&app.media, fmt.tprintf("Config file: %s", cfg_path), x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
+	if IS_WASM {
+		ui_text(&app.media, "Storage: Browser IndexedDB (OpenCM0102_DB — stays on your device, never uploaded)", x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
+	} else {
+		cfg_path := app_config_path(context.temp_allocator)
+		ui_text(&app.media, fmt.tprintf("Config file: %s", cfg_path), x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
+	}
 	if max_scroll > 0 {
 		ui_text_right(&app.media, fmt.tprintf("Scroll %d/%d", app.data_setup_scroll + 1, max_scroll + 1), x + w - 12, y + panel_h - footer_h + 4, 11, th.text_yellow, .Narrow, false)
 	}
 
 	// 4. Bottom Action Bar
-	left_label := (app.data_setup_first_run || !app.assets_loaded) ? "Exit Game" : "Back"
+	left_enabled := !app.confirm_quit && (!IS_WASM || (!app.data_setup_first_run && app.assets_loaded))
+	left_label := (app.data_setup_first_run || !app.assets_loaded) ? (IS_WASM ? "Back" : "Exit Game") : "Back"
 	right_label := (app.data_setup_first_run || !app.assets_loaded) ? "Save & Continue" : "Save & Apply"
-	if draw_cm_grey_btn(&app.media, {banner_r.x, bot_bar_y, banner_r.width * 0.45 - 4, bot_bar_h}, left_label, !app.confirm_quit) {
+	if draw_cm_grey_btn(&app.media, {banner_r.x, bot_bar_y, banner_r.width * 0.45 - 4, bot_bar_h}, left_label, left_enabled) && left_enabled {
 		if app.data_setup_first_run || !app.assets_loaded {
 			app.should_quit = true
 		} else {

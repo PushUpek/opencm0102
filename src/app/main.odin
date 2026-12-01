@@ -1,12 +1,11 @@
 package main
 
 import "core:fmt"
-import "core:os"
-import "core:path/filepath"
 import "core:strings"
 import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
+import vfs "../platform/vfs"
 import r "../sim/random"
 import save "../sim/save"
 import season "../sim/season"
@@ -764,31 +763,24 @@ format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: str
 	return "", col, false
 }
 
-ensure_game_working_dir :: proc() {
-	if os.exists("game/Data/index.dat") {return}
-	if len(os.args) == 0 {return}
-	dir := filepath.dir(os.args[0])
-	for _ in 0..<6 {
-		if len(dir) == 0 {break}
-		probe := fmt.tprintf("%s/game/Data/index.dat", dir)
-		if os.exists(probe) {
-			_ = os.change_directory(dir)
-			return
-		}
-		parent := filepath.dir(dir)
-		if parent == dir {break}
-		dir = parent
+save_career_to_slot :: proc(app: ^App_State, slot_name: string) -> save.Save_Error {
+	full := resolve_save_path(slot_name, context.temp_allocator)
+	err := save.save_multi_league_to_file(full, &app.mw)
+	if err == .None {
+		platform_persist_save(full)
 	}
+	return err
 }
 
 try_load_saved_career :: proc(app: ^App_State) -> bool {
-	if !os.exists(app.save_path) {
-		set_status(app, fmt.tprintf("No saved game found (%s) — start a career and Save Game (S) first.", app.save_path))
+	full := resolve_save_path(app.save_path, context.temp_allocator)
+	if !vfs.exists(full) {
+		set_status(app, fmt.tprintf("No saved game found (%s) — start a career and Save Game (S) first.", vfs.path_base(full)))
 		return false
 	}
-	loaded, err := save.load_multi_league_from_file(app.save_path)
+	loaded, err := save.load_multi_league_from_file(full)
 	if err != .None {
-		set_status(app, fmt.tprintf("Failed to load %s (%v)", app.save_path, err))
+		set_status(app, fmt.tprintf("Failed to load %s (%v)", vfs.path_base(full), err))
 		return false
 	}
 	if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
@@ -839,7 +831,7 @@ advance_one_day_or_season :: proc(app: ^App_State) {
 				_, m_now, _, _ := date.to_ymd(mw_div.today)
 				if app.opt_autosave_idx == 1 && int(m_now) != app.last_autosave_month {
 					app.last_autosave_month = int(m_now)
-					_ = save.save_multi_league_to_file("opencm0102-autosave.cmsv", &app.mw)
+					_ = save_career_to_slot(app, "opencm0102-autosave.cmsv")
 				}
 				set_status(app, fmt.tprintf("%s — %s (%d/%d matches played)",
 					fmt_cm_date(mw_div.today), mw_div.competition_name, mw_div.matches_played, len(mw_div.fixtures)))
@@ -853,7 +845,7 @@ advance_one_day_or_season :: proc(app: ^App_State) {
 			app.selected_team = app.mw.managed_team
 			init_preseason_friendlies(app)
 			if app.opt_autosave_idx == 1 || app.opt_autosave_idx == 2 {
-				_ = save.save_multi_league_to_file("opencm0102-autosave.cmsv", &app.mw)
+				_ = save_career_to_slot(app, "opencm0102-autosave.cmsv")
 			}
 			set_status(app, fmt.tprintf("Season %d started! Promotion/Relegation & new Champions Cup drawn.", app.mw.season_num))
 		}
@@ -933,7 +925,7 @@ draw_quit_confirm_modal :: proc(app: ^App_State, W, H: f32) {
 	by := my + mh - 42
 	if in_career && !app.has_live_match {
 		if draw_cm_grey_btn(&app.media, {mx + 16, by, 122, 28}, "Save & Quit", true, 14) {
-			_ = save.save_multi_league_to_file(app.save_path, &app.mw)
+			_ = save_career_to_slot(app, app.save_path)
 			app.should_quit = true
 		}
 		if draw_cm_grey_btn(&app.media, {mx + 148, by, 124, 28}, "Quit", true, 14) {
@@ -1135,26 +1127,20 @@ load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: strin
 	return true
 }
 
-main :: proc() {
-	cli_data_dir := ""
-	cli_exe_or_tbl := ""
-	screenshot_dir := ""
-	for i := 1; i < len(os.args); i += 1 {
-		if os.args[i] == "--screenshot-dir" && i + 1 < len(os.args) {
-			screenshot_dir = os.args[i + 1]
-			i += 1
-		} else if len(cli_data_dir) == 0 && !strings.has_prefix(os.args[i], "--") {
-			cli_data_dir = os.args[i]
-		} else if len(cli_exe_or_tbl) == 0 && !strings.has_prefix(os.args[i], "--") {
-			cli_exe_or_tbl = os.args[i]
-		}
-	}
+app: App_State
+screenshot_dir: string
+shot_step: int
+shot_warmup: int
 
-	app := App_State{
+app_init :: proc() {
+	cli_data_dir, cli_exe_or_tbl, shot_dir := platform_cli_args()
+	screenshot_dir = shot_dir
+
+	app = App_State{
 		view                 = .Main_Menu,
 		prev_view            = .Main_Menu,
 		settings_return_view = .Main_Menu,
-		save_path            = "opencm0102-save.cmsv",
+		save_path            = resolve_save_path("opencm0102-save.cmsv"),
 		opt_real_players     = true,
 		opt_attr_masking     = true,
 		opt_flash_goals      = true,
@@ -1186,24 +1172,15 @@ main :: proc() {
 	}
 	nav_init(&app.nav, Nav_Entry{view = .Main_Menu})
 	app.shortlist = make(map[i32]bool, 32)
-	defer delete(app.shortlist)
-	defer delete(app.friendlies)
-	defer destroy_game_files_report(&app.data_report)
-	defer delete(app.data_setup_error)
 	set_status(&app, "Championship Manager 01/02 — 176 Original Leagues • 3,564 Clubs • 1:1 Match Engine")
 
 	// Classic 4:3 CM 01/02 proportions (1024x768 = 1.28x of original 800x600), resizable!
 	rl.SetConfigFlags({.WINDOW_RESIZABLE})
 	rl.InitWindow(1024, 768, "Championship Manager 01/02")
-	defer rl.CloseWindow()
 	rl.SetExitKey(.KEY_NULL)
 	rl.SetTargetFPS(60)
 
 	app.media = init_media_fallback()
-	defer {
-		unload_game_assets(&app)
-		destroy_media(&app.media)
-	}
 
 	// Startup path resolution:
 	//   1. Explicit CLI override or --screenshot-dir (preserves automated audit workflows)
@@ -1220,7 +1197,8 @@ main :: proc() {
 		}
 		if !load_game_assets(&app, root, cli_exe_or_tbl) {
 			fmt.eprintfln("failed to load CM 01/02 database from %s", root)
-			os.exit(1)
+			platform_exit_error()
+			return
 		}
 		app.view = .Main_Menu
 	} else {
@@ -1247,15 +1225,28 @@ main :: proc() {
 		}
 	}
 
-	shot_step := 0
-	shot_warmup := 0
+	shot_step = 0
+	shot_warmup = 0
+}
 
-	for !app.should_quit {
+app_shutdown :: proc() {
+	unload_game_assets(&app)
+	destroy_media(&app.media)
+	rl.CloseWindow()
+	delete(app.shortlist)
+	delete(app.friendlies)
+	destroy_game_files_report(&app.data_report)
+	delete(app.data_setup_error)
+}
+
+app_update_and_draw :: proc() -> bool {
+	if app.should_quit {return false}
+	for _ in 0..<1 {
 		free_all(context.temp_allocator)
 		g_currency_idx = app.opt_currency_idx
 		g_wages_idx = app.opt_wages_idx
 		app.media.use_futuristic_fonts = (app.opt_font_idx == 0)
-		if rl.WindowShouldClose() {
+		if !IS_WASM && rl.WindowShouldClose() {
 			if app.opt_confirm_exit {app.confirm_quit = true} else {app.should_quit = true}
 		}
 		if app.confirm_quit && rl.IsKeyPressed(.ESCAPE) {app.confirm_quit = false}
@@ -1397,14 +1388,15 @@ main :: proc() {
 			// Translucent grey sub-banner "Setup Game"
 			draw_cm_sub_banner(&app.media, {banner_r.x, 78, banner_r.width, 46}, "Setup Game")
 
-			// Exact 9 original CM 01/02 Setup Game buttons (CrossOver 1:1!)
+			// Exact original CM 01/02 Setup Game buttons (Quick Start is desktop-only; omitted on WASM)
 			gw := (banner_r.width - 28) * 0.5
 			gx1 := banner_r.x + 12
 			gx2 := gx1 + gw + 2
 			gy: f32 = 148
 			gh: f32 = 66
 
-			if draw_cm_glass_btn(&app.media, {gx1, gy, gw, gh}, "Start New Game") && !modal_blocked {
+			new_game_w := IS_WASM ? (banner_r.width - 26) : gw
+			if draw_cm_glass_btn(&app.media, {gx1, gy, new_game_w, gh}, "Start New Game") && !modal_blocked {
 				for _, ni in app.nation_modes {app.nation_modes[ni] = .None}
 				app.new_game_step = 0
 				app.list_scroll = 0
@@ -1417,8 +1409,10 @@ main :: proc() {
 				app.setup_world_done = false
 				switch_view(&app, .New_Game)
 			}
-			if draw_cm_glass_btn(&app.media, {gx2, gy, gw, gh}, "Quick Start Game") && !modal_blocked {
-				switch_view(&app, .Quick_Start)
+			when !IS_WASM {
+				if draw_cm_glass_btn(&app.media, {gx2, gy, gw, gh}, "Quick Start Game") && !modal_blocked {
+					switch_view(&app, .Quick_Start)
+				}
 			}
 			if (draw_cm_glass_btn(&app.media, {gx1, gy + gh + 2, gw, gh}, "Restore Saved Game") && !modal_blocked) || do_load {
 				open_save_dialog(&app.save_dialog, .Load, app.save_path)
@@ -1473,9 +1467,9 @@ main :: proc() {
 		}
 
 		// =========================================================================
-		// 1a. QUICK START GAME SCREEN (26 game/qstart/*.qst countries)
+		// 1a. QUICK START GAME SCREEN (26 game/qstart/*.qst countries — Desktop only)
 		// =========================================================================
-		if app.view == .Quick_Start {
+		if !IS_WASM && app.view == .Quick_Start {
 			draw_quick_start_view(&app, W, H, sb_w, banner_r, bot_bar_y, bot_bar_h)
 			draw_save_dialog_modal(&app, W, H)
 			draw_quit_confirm_modal(&app, W, H)
@@ -1745,9 +1739,9 @@ main :: proc() {
 				else if dd_id == .Hof_File {
 					if dd_i == 0 && app.mw.board.trophies_won > 0 {
 						line := fmt.tprintf("%s|%s|%d\n", manager_full_name(&app), u_club, app.mw.board.trophies_won * 120000)
-						_ = os.write_entire_file("opencm0102-hof.txt", transmute([]u8)line)
+						_ = vfs.write_entire_string(hof_file_path(), line)
 					} else if dd_i == 1 {
-						_ = os.remove("opencm0102-hof.txt")
+						_ = vfs.remove(hof_file_path())
 					} else if dd_i == 2 {
 						switch_view(&app, .Main_Menu)
 					}
@@ -2555,8 +2549,8 @@ main :: proc() {
 				app.mw.season_num, app.mw.euro_cup.winner_name, app.mw.season_num + 1))
 		}
 		if do_save {
-			err := save.save_multi_league_to_file(app.save_path, &app.mw)
-			set_status(&app, err == .None ? fmt.tprintf("Saved %s (CMSV v3)", app.save_path) : fmt.tprintf("Save error: %v", err))
+			err := save_career_to_slot(&app, app.save_path)
+			set_status(&app, err == .None ? fmt.tprintf("Saved %s (CMSV v3)", vfs.path_base(app.save_path)) : fmt.tprintf("Save error: %v", err))
 		}
 		if do_load {
 			_ = try_load_saved_career(&app)
@@ -4245,4 +4239,5 @@ main :: proc() {
 			}
 		}
 	}
+	return !app.should_quit
 }

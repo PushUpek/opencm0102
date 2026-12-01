@@ -696,7 +696,7 @@ continue_game_smart :: proc(app: ^App_State) {
 			app.day_phase = .AM
 			init_preseason_friendlies(app)
 			if app.opt_autosave_idx == 1 || app.opt_autosave_idx == 2 {
-				_ = save.save_multi_league_to_file("opencm0102-autosave.cmsv", &app.mw)
+				_ = save_career_to_slot(app, "opencm0102-autosave.cmsv")
 			}
 			set_status(app, fmt.tprintf("Season %d started! Promotion/Relegation & new Champions Cup drawn.", app.mw.season_num))
 		}
@@ -731,7 +731,7 @@ continue_game_smart :: proc(app: ^App_State) {
 			_, m_now, _, _ := date.to_ymd(mw_div.today)
 			if app.opt_autosave_idx == 1 && int(m_now) != app.last_autosave_month {
 				app.last_autosave_month = int(m_now)
-				_ = save.save_multi_league_to_file("opencm0102-autosave.cmsv", &app.mw)
+				_ = save_career_to_slot(app, "opencm0102-autosave.cmsv")
 			}
 			if detect_user_match_today(app) {return}
 			has_new_news := season.unread_news_count(&app.mw) > unread_before

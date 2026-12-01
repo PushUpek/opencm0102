@@ -3,7 +3,7 @@ package sim_season
 import "core:compress/deflate"
 import "core:encoding/json"
 import "core:mem"
-import "core:os"
+import vfs "../../platform/vfs"
 import g "../geometry"
 import m "../match"
 import r "../random"
@@ -224,8 +224,8 @@ load_full_engine_assets :: proc(
 	mem.dynamic_arena_init(&assets.arena_mem, context.allocator, context.allocator)
 	arena_alloc := mem.dynamic_arena_allocator(&assets.arena_mem)
 
-	corpus, err1 := os.read_entire_file(corpus_path, context.allocator)
-	if err1 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	corpus, ok1 := vfs.read_entire_file(corpus_path, context.allocator)
+	if !ok1 {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(corpus)
 	if len(corpus) < 12 + 36 + m.ARENA_LEN || fe_u32le(corpus[8:]) != m.ARENA_LEN {
 		destroy_full_engine_assets(&assets)
@@ -246,20 +246,20 @@ load_full_engine_assets :: proc(
 	assets.base_arena = make([]u8, m.ARENA_LEN)
 	copy(assets.base_arena, corpus[12+36 : 12+36+m.ARENA_LEN])
 
-	choice_raw, err2 := os.read_entire_file(choice_path, context.allocator)
-	if err2 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	choice_raw, ok2 := vfs.read_entire_file(choice_path, context.allocator)
+	if !ok2 {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(choice_raw)
 	if json.unmarshal(choice_raw, &assets.choice_ctx, allocator = arena_alloc) != nil {
 		destroy_full_engine_assets(&assets)
 		return {}, false
 	}
 
-	refresh_raw, err3 := os.read_entire_file(refresh_path, context.allocator)
-	if err3 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	refresh_raw, ok3 := vfs.read_entire_file(refresh_path, context.allocator)
+	if !ok3 {destroy_full_engine_assets(&assets); return {}, false}
 	assets.refresh_json = refresh_raw
 
-	reg_raw, err4 := os.read_entire_file(registry_path, context.allocator)
-	if err4 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	reg_raw, ok4 := vfs.read_entire_file(registry_path, context.allocator)
+	if !ok4 {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(reg_raw)
 	if len(reg_raw) < 8 || fe_u32le(reg_raw) != 0x31474552 {destroy_full_engine_assets(&assets); return {}, false}
 	split := 8 + int(fe_u32le(reg_raw[4:]))
@@ -267,8 +267,8 @@ load_full_engine_assets :: proc(
 	assets.registry_start = make([]u8, split - 8)
 	copy(assets.registry_start, reg_raw[8:split])
 
-	disp_data, err5 := os.read_entire_file(display_path, context.allocator)
-	if err5 != nil {destroy_full_engine_assets(&assets); return {}, false}
+	disp_data, ok5 := vfs.read_entire_file(display_path, context.allocator)
+	if !ok5 {destroy_full_engine_assets(&assets); return {}, false}
 	defer delete(disp_data)
 	if !parse_display_bytes(&assets, disp_data) {
 		destroy_full_engine_assets(&assets)

@@ -1,6 +1,6 @@
 package sim_save
 
-import "core:os"
+import vfs "../../platform/vfs"
 import date "../../legacy/date"
 import season "../season"
 
@@ -439,12 +439,12 @@ destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, alloca
 save_multi_league_to_file :: proc(path: string, mw: ^season.Multi_League_World) -> Save_Error {
 	bytes := serialize_multi_league(mw)
 	defer delete(bytes)
-	if os.write_entire_file(path, bytes) != nil {return .IO_Error}
+	if !vfs.write_entire_file(path, bytes) {return .IO_Error}
 	return .None
 }
 
 load_multi_league_from_file :: proc(path: string, allocator := context.allocator) -> (season.Multi_League_World, Save_Error) {
-	data, err := os.read_entire_file(path, context.temp_allocator)
-	if err != nil {return {}, .IO_Error}
+	data, ok := vfs.read_entire_file(path, context.temp_allocator)
+	if !ok {return {}, .IO_Error}
 	return deserialize_multi_league(data, allocator)
 }

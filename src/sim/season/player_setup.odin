@@ -1,6 +1,6 @@
 package sim_season
 
-import "core:os"
+import vfs "../../platform/vfs"
 import "core:strconv"
 import "core:strings"
 import date "../../legacy/date"
@@ -144,8 +144,8 @@ apply_player_setup_cfg :: proc(
 	ps.loans_out    = make(map[i32]Loan_Status, 128)
 	ps.intl_retired = make(map[i32]bool, 64)
 
-	raw, err := os.read_entire_file(cfg_path, context.temp_allocator)
-	if err != nil || len(raw) == 0 {return 0, 0}
+	raw, read_ok := vfs.read_entire_file(cfg_path, context.temp_allocator)
+	if !read_ok || len(raw) == 0 {return 0, 0}
 
 	// Build staff_id -> (first_lower, second_lower, common_lower) from database
 	Staff_Names :: struct {f, s, c: string}

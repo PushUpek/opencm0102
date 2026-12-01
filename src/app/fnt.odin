@@ -1,13 +1,12 @@
 package main
 
 import "core:fmt"
-import "core:os"
-import "core:path/filepath"
 import "core:slice"
 import "core:strings"
 import rl "vendor:raylib"
 import db "../legacy/db"
 import tac "../legacy/tactics"
+import vfs "../platform/vfs"
 
 // Native CM 01/02 original asset loaders:
 //   - .fnt bitmap fonts (game/Data/*.fnt: 20-byte header + 223 glyphs ASCII 33..255, 4-bit alpha nibbles)
@@ -45,8 +44,8 @@ fnt_i32le :: proc "contextless" (b: []u8) -> i32 {
 }
 
 load_cm_fnt :: proc(path: string) -> (fnt: CM_Bitmap_Font, ok: bool) {
-	raw, err := os.read_entire_file(path, context.allocator)
-	if err != nil {return {}, false}
+	raw, read_ok := vfs.read_entire_file(path, context.allocator)
+	if !read_ok {return {}, false}
 	defer delete(raw)
 	if len(raw) < 20 {return {}, false}
 
@@ -251,8 +250,8 @@ Web_Site_Entry :: struct {
 load_fanclub_urls :: proc(data_dir: string) -> [dynamic]Web_Site_Entry {
 	out := make([dynamic]Web_Site_Entry, 0, 40)
 	path := fmt.tprintf("%s/fancluburls.txt", data_dir)
-	raw, err := os.read_entire_file(path, context.allocator)
-	if err != nil {return out}
+	raw, read_ok := vfs.read_entire_file(path, context.allocator)
+	if !read_ok {return out}
 	defer delete(raw)
 	text := string(raw)
 	for line in strings.split_lines_iterator(&text) {
@@ -310,16 +309,13 @@ pretty_pct_name :: proc(base: string) -> string {
 
 load_pct_tactics :: proc(data_dir: string) -> [dynamic]Pct_Tactic_Entry {
 	out := make([dynamic]Pct_Tactic_Entry, 0, 48)
-	pattern := fmt.tprintf("%s/*.pct", data_dir)
-	matches, err := filepath.glob(pattern, context.temp_allocator)
-	if err != nil {return out}
-	slice.sort(matches)
+	matches := vfs.list_files_with_ext(data_dir, ".pct", context.temp_allocator)
 	for path in matches {
-		raw, rerr := os.read_entire_file(path, context.temp_allocator)
-		if rerr != nil {continue}
+		raw, rok := vfs.read_entire_file(path, context.temp_allocator)
+		if !rok {continue}
 		pt, ok := tac.decode_pct(raw)
 		if !ok {continue}
-		base := filepath.base(path)
+		base := vfs.path_base(path)
 		entry := Pct_Tactic_Entry{
 			name     = pretty_pct_name(base),
 			filename = strings.clone(base),
@@ -672,7 +668,7 @@ load_hof_entries :: proc(user_name, user_club: string, user_trophies: int) -> [d
 	for d in defaults {append(&out, d)}
 
 	// Also merge persisted user entries from opencm0102-hof.txt if present
-	if raw, err := os.read_entire_file("opencm0102-hof.txt", context.temp_allocator); err == nil {
+	if raw, ok := vfs.read_entire_file(hof_file_path(), context.temp_allocator); ok {
 		txt := string(raw)
 		for line in strings.split_lines_iterator(&txt) {
 			parts := strings.split(strings.trim_space(line), "|", context.temp_allocator)
@@ -745,30 +741,33 @@ qstart_code_to_nation :: proc(code: string) -> string {
 
 load_qstart_entries :: proc(game_root: string, playable_nations: []Playable_Nation_Entry) -> [dynamic]Qstart_Entry {
 	out := make([dynamic]Qstart_Entry, 0, 28)
-	qs_dir := game_subpath(game_root, "qstart", context.temp_allocator)
-	pattern, _ := filepath.join({qs_dir, "*.qst"}, context.temp_allocator)
-	matches, err := filepath.glob(pattern, context.temp_allocator)
-	if err != nil {return out}
-	slice.sort(matches)
-	for m in matches {
-		base := filepath.base(m)
-		code := strings.trim_suffix(base, ".qst")
-		nname := qstart_code_to_nation(code)
-		nidx := -1
-		for pn, ni in playable_nations {
-			if strings.equal_fold(pn.name, nname) || strings.has_prefix(pn.name, nname) {
-				nidx = ni
-				nname = pn.name
-				break
+	when ODIN_ARCH == .wasm32 {
+		_ = game_root
+		_ = playable_nations
+		return out
+	} else {
+		qs_dir := game_subpath(game_root, "qstart", context.temp_allocator)
+		matches := vfs.list_files_with_ext(qs_dir, ".qst", context.temp_allocator)
+		for m in matches {
+			base := vfs.path_base(m)
+			code := strings.trim_suffix(base, ".qst")
+			nname := qstart_code_to_nation(code)
+			nidx := -1
+			for pn, ni in playable_nations {
+				if strings.equal_fold(pn.name, nname) || strings.has_prefix(pn.name, nname) {
+					nidx = ni
+					nname = pn.name
+					break
+				}
+			}
+			if nidx >= 0 {
+				append(&out, Qstart_Entry{
+					code        = strings.clone(code),
+					nation_name = nname,
+					nation_idx  = nidx,
+				})
 			}
 		}
-		if nidx >= 0 {
-			append(&out, Qstart_Entry{
-				code        = strings.clone(code),
-				nation_name = nname,
-				nation_idx  = nidx,
-			})
-		}
+		return out
 	}
-	return out
 }
