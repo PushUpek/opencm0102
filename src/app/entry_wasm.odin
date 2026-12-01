@@ -123,14 +123,6 @@ web_shutdown :: proc "c" () {
 	app_shutdown()
 }
 
-@(export)
-web_on_resize :: proc "c" (w, h: c.int) {
-	context = web_ctx
-	if w > 0 && h > 0 {
-		rl.SetWindowSize(i32(w), i32(h))
-	}
-}
-
 // Called by JS (web/storage.js) after game files have been imported/cleared in IndexedDB + MEMFS /game.
 @(export)
 web_on_game_files_ready :: proc "c" (cleared: c.int) {

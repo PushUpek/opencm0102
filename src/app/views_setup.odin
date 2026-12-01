@@ -106,7 +106,7 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 
 	// Top banners
 	draw_cm_floating_banner(&app.media, banner_r, rl.Color{236, 0, 0, 255}, rl.WHITE, "Championship Manager 2001/02")
-	sub_title := app.data_setup_first_run ? "First-Time Setup — Original Game Files" : "Original Game Files Location"
+	sub_title := app.data_setup_first_run ? "First-Time Setup - Original Game Files" : "Original Game Files Location"
 	draw_cm_sub_banner(&app.media, {banner_r.x, 78, banner_r.width, 44}, sub_title)
 
 	x := banner_r.x
@@ -171,7 +171,7 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		}
 	}
 	if len(path_str) == 0 {
-		placeholder := IS_WASM ? "No folder imported yet — click Select Folder... or drop folder here" : (app.data_path_typing ? "|" : "e.g. /Users/you/Games/CM0102")
+		placeholder := IS_WASM ? "No folder imported yet - click Select Folder... or drop folder here" : (app.data_path_typing ? "|" : "e.g. /Users/you/Games/CM0102")
 		pcol := app.data_path_typing ? rl.WHITE : rl.Color{130, 145, 170, 255}
 		ui_text(&app.media, placeholder, field_r.x + 8, field_r.y + 7, 14, pcol, .Narrow, false)
 	} else {
@@ -313,18 +313,18 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		case .Header_Req:
 			ui_text(&app.media, row.text1, x + 14, ry + 5, 13, rl.Color{255, 105, 105, 255}, .Narrow_Bold, true)
 		case .Missing_Req:
-			ui_text(&app.media, fmt.tprintf("  • %s", row.text1), x + 22, ry + 4, 13, rl.Color{255, 175, 175, 255}, .Narrow, false)
+			ui_text(&app.media, fmt.tprintf("  * %s", row.text1), x + 22, ry + 4, 13, rl.Color{255, 175, 175, 255}, .Narrow, false)
 		case .Header_Opt:
 			ui_text(&app.media, row.text1, x + 14, ry + 5, 13, rl.Color{245, 200, 80, 255}, .Narrow_Bold, true)
 		case .Missing_Opt:
-			ui_text(&app.media, fmt.tprintf("  • %s", row.text1), x + 22, ry + 4, 12, rl.Color{235, 215, 150, 255}, .Narrow, false)
+			ui_text(&app.media, fmt.tprintf("  * %s", row.text1), x + 22, ry + 4, 12, rl.Color{235, 215, 150, 255}, .Narrow, false)
 		}
 		ry += row_h
 	}
 
 	// Config path footer
 	if IS_WASM {
-		ui_text(&app.media, "Storage: Browser IndexedDB (OpenCM0102_DB — stays on your device, never uploaded)", x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
+		ui_text(&app.media, "Storage: Browser IndexedDB (OpenCM0102_DB - stays on your device, never uploaded)", x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
 	} else {
 		cfg_path := app_config_path(context.temp_allocator)
 		ui_text(&app.media, fmt.tprintf("Config file: %s", cfg_path), x + 12, y + panel_h - footer_h + 4, 11, rl.Color{150, 170, 200, 255}, .Narrow, false)
