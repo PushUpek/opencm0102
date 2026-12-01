@@ -8,6 +8,36 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+void *em_aligned_alloc(size_t size, size_t alignment, int zero) {
+    if (alignment < sizeof(void *)) alignment = sizeof(void *);
+    size_t total = size + alignment - 1 + sizeof(void *);
+    void *raw = zero ? calloc(1, total) : malloc(total);
+    if (!raw) return NULL;
+    uintptr_t addr = (uintptr_t)raw + sizeof(void *);
+    uintptr_t aligned = (addr + (alignment - 1)) & ~(uintptr_t)(alignment - 1);
+    ((void **)aligned)[-1] = raw;
+    return (void *)aligned;
+}
+
+void em_aligned_free(void *ptr) {
+    if (!ptr) return;
+    free(((void **)ptr)[-1]);
+}
+
+void *em_aligned_realloc(void *ptr, size_t old_size, size_t new_size, size_t alignment, int zero) {
+    if (!ptr) return em_aligned_alloc(new_size, alignment, zero);
+    if (new_size == 0) {
+        em_aligned_free(ptr);
+        return NULL;
+    }
+    void *fresh = em_aligned_alloc(new_size, alignment, zero);
+    if (!fresh) return NULL;
+    size_t copy_n = old_size < new_size ? old_size : new_size;
+    if (copy_n > 0) memcpy(fresh, ptr, copy_n);
+    em_aligned_free(ptr);
+    return fresh;
+}
+
 int vfs_web_exists(const char *path) {
     if (!path || !path[0]) return 0;
     struct stat st;
