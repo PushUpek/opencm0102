@@ -138,6 +138,7 @@ apply_player_setup_cfg :: proc(
 	database: ^db.Database,
 	ps: ^Player_Setup_State,
 	cfg_path: string = "game/Data/player_setup.cfg",
+	apply_injuries: bool = true,
 ) -> (inj_cnt, loan_cnt: int) {
 	destroy_player_setup_state(ps)
 	ps.injury_desc  = make(map[i32]Fixed_Str_64, 256)
@@ -216,8 +217,10 @@ apply_player_setup_cfg :: proc(
 			ref, ok := find_ref(&by_club, fields[4], fields[1], fields[2], fields[3])
 			if !ok {continue}
 			dw := &mw.divisions[ref.div_i]
-			if dw.players[ref.g].injury_idx >= 0 {continue}
 			days, lbl := injury_code_info(code)
+			ps.injury_desc[ref.staff_id] = set_fstr64(lbl)
+			if !apply_injuries {continue}
+			if dw.players[ref.g].injury_idx >= 0 {continue}
 			new_idx := i32(len(dw.injuries))
 			append(&dw.injuries, day.Injury_Entry{
 				staff_id        = ref.staff_id,
@@ -230,7 +233,6 @@ apply_player_setup_cfg :: proc(
 			})
 			dw.players[ref.g].injury_idx = new_idx
 			dw.players[ref.g].condition = min(dw.players[ref.g].condition, i16(4800))
-			ps.injury_desc[ref.staff_id] = set_fstr64(lbl)
 			inj_cnt += 1
 		} else if kind == "LOAN" && nf >= 6 {
 			ref, ok := find_ref(&by_club, fields[4], fields[1], fields[2], fields[3])

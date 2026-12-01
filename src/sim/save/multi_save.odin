@@ -182,6 +182,53 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 	w_i32(&body, i32(mw.board.reserves.points))
 	w_i32(&body, i32(mw.board.stadium_capacity_bonus))
 
+	// Extended Career Extras & Reserves block ("CEX4", backwards-compatible tail in CMSV v3)
+	w_u32(&body, 0x34584543) // "CEX4"
+	for d in 0..<n_div {
+		profs := mw.divisions[d].profiles
+		w_u32(&body, u32(len(profs)))
+		for pr in profs {
+			w_bool(&body, pr.in_reserves)
+		}
+	}
+	ex := &mw.career_extras
+	w_bool(&body, ex.has_extras)
+	if ex.has_extras {
+		w_str(&body, season.fstr64(&ex.mgr_first))
+		w_str(&body, season.fstr64(&ex.mgr_second))
+		w_i32(&body, i32(ex.mgr_nat_idx))
+		w_u8(&body, u8(ex.user_tactic.formation))
+		w_u8(&body, u8(ex.user_tactic.mentality))
+		w_u8(&body, u8(ex.user_tactic.tackling))
+		w_i32(&body, i32(ex.selected_pct_idx))
+		w_i32(&body, i32(ex.tactic_passing))
+		w_bool(&body, ex.tactic_pressing)
+		w_bool(&body, ex.tactic_offside)
+		w_bool(&body, ex.tactic_counter)
+		w_i32(&body, i32(ex.captain_slot))
+		w_i32(&body, i32(ex.training_sched))
+		w_i32(&body, i32(ex.training_intensity))
+		w_u8(&body, u8(ex.day_phase))
+		w_i32(&body, i32(ex.last_autosave_month))
+		w_bool(&body, ex.custom_xi_ready)
+		w_i32(&body, i32(ex.custom_xi_starter_n))
+		for s in 0..<11 {w_i32(&body, i32(ex.custom_xi_starters[s]))}
+		w_i32(&body, i32(ex.custom_xi_bench_n))
+		for b in 0..<9 {w_i32(&body, i32(ex.custom_xi_bench[b]))}
+		w_u32(&body, u32(len(ex.shortlist)))
+		for sid in ex.shortlist {w_i32(&body, sid)}
+		w_u32(&body, u32(len(ex.friendlies)))
+		for &fr in ex.friendlies {
+			w_date(&body, fr.match_date)
+			w_str(&body, season.fstr64(&fr.opponent))
+			w_str(&body, season.fstr64(&fr.nation_tag))
+			w_bool(&body, fr.is_home)
+			w_bool(&body, fr.played)
+			w_i16(&body, fr.home_goals)
+			w_i16(&body, fr.away_goals)
+		}
+	}
+
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
 	for b in SAVE_MAGIC {w_u8(&out, b)}
@@ -406,6 +453,85 @@ deserialize_multi_league :: proc(
 			if mw.board.reserves.points, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
 			if rd.pos < len(rd.data) {
 				if mw.board.stadium_capacity_bonus, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+				if rd.pos < len(rd.data) {
+					tag: u32
+					if tag, ok = r_u32(&rd); !ok || tag != 0x34584543 {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+					for d in 0..<mw.active_divisions {
+						n_res: u32
+						if n_res, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						for pi in 0..<int(n_res) {
+							in_r: bool
+							if in_r, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							if pi < len(mw.divisions[d].profiles) {
+								mw.divisions[d].profiles[pi].in_reserves = in_r
+							}
+						}
+					}
+					ex := &mw.career_extras
+					if ex.has_extras, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+					if ex.has_extras {
+						s_first, s_second: string
+						if s_first, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if s_second, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						ex.mgr_first = season.set_fstr64(s_first)
+						ex.mgr_second = season.set_fstr64(s_second)
+						if ex.mgr_nat_idx, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						f_u8, m_u8, t_u8, dp_u8: u8
+						if f_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if m_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if t_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						ex.user_tactic = season.Team_Tactic{
+							formation = season.Formation_Kind(f_u8),
+							mentality = season.Mentality_Kind(m_u8),
+							tackling  = season.Tackling_Kind(t_u8),
+						}
+						if ex.selected_pct_idx, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.tactic_passing, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.tactic_pressing, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.tactic_offside, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.tactic_counter, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.captain_slot, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.training_sched, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.training_intensity, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if dp_u8, ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						ex.day_phase = season.Day_Phase(dp_u8)
+						if ex.last_autosave_month, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.custom_xi_ready, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						if ex.custom_xi_starter_n, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						for s in 0..<11 {
+							if ex.custom_xi_starters[s], ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						}
+						if ex.custom_xi_bench_n, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						for b in 0..<9 {
+							if ex.custom_xi_bench[b], ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						}
+						n_sl: u32
+						if n_sl, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						ex.shortlist = make([dynamic]i32, 0, int(n_sl), allocator)
+						for _ in 0..<int(n_sl) {
+							sid: i32
+							if sid, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							append(&ex.shortlist, sid)
+						}
+						n_fr: u32
+						if n_fr, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+						ex.friendlies = make([dynamic]season.Saved_Friendly, 0, int(n_fr), allocator)
+						for _ in 0..<int(n_fr) {
+							fr: season.Saved_Friendly
+							if fr.match_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							opp_s, tag_s: string
+							if opp_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							if tag_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							fr.opponent = season.set_fstr64(opp_s)
+							fr.nation_tag = season.set_fstr64(tag_s)
+							if fr.is_home, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							if fr.played, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							if fr.home_goals, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							if fr.away_goals, ok = r_i16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							append(&ex.friendlies, fr)
+						}
+					}
+				}
 			}
 		} else {
 			mw.board.intl_nation_id = -1
@@ -424,6 +550,8 @@ deserialize_multi_league :: proc(
 // Safely free all strings and dynamic buffers owned by a CMSV v3 loaded Multi_League_World.
 destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, allocator := context.allocator) {
 	season.destroy_career_depth(mw)
+	delete(mw.career_extras.shortlist)
+	delete(mw.career_extras.friendlies)
 	for s in mw.owned_save_strings {delete(s, allocator)}
 	delete(mw.owned_save_strings)
 	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
