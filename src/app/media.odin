@@ -275,12 +275,33 @@ try_load_wav :: proc(path: string) -> (snd: rl.Sound, ok: bool) {
 	return snd, snd.frameCount > 0
 }
 
+EMBEDDED_UI_REGULAR_TTF :: #load("assets/ui-regular.ttf")
+EMBEDDED_UI_BOLD_TTF    :: #load("assets/ui-bold.ttf")
+
 @(private)
-try_load_ttf :: proc(candidates: []string, base_size: i32) -> (font: rl.Font, ok: bool) {
-	cps := make([dynamic]rune, 0, 340, context.temp_allocator)
+ui_font_codepoints :: proc(allocator := context.temp_allocator) -> [dynamic]rune {
+	cps := make([dynamic]rune, 0, 340, allocator)
 	for r in rune(32)..=rune(126) {append(&cps, r)}
 	for r in rune(0x00A0)..=rune(0x017F) {append(&cps, r)}
 	append(&cps, rune(0x2013), rune(0x2014), rune(0x2022), rune(0x2190), rune(0x2192))
+	return cps
+}
+
+@(private)
+try_load_ttf_memory :: proc(data: []u8, base_size: i32) -> (font: rl.Font, ok: bool) {
+	if len(data) == 0 {return rl.GetFontDefault(), false}
+	cps := ui_font_codepoints(context.temp_allocator)
+	f := rl.LoadFontFromMemory(".ttf", raw_data(data), i32(len(data)), base_size, raw_data(cps), i32(len(cps)))
+	if f.texture.id != 0 && f.glyphCount > 0 {
+		rl.SetTextureFilter(f.texture, .BILINEAR)
+		return f, true
+	}
+	return rl.GetFontDefault(), false
+}
+
+@(private)
+try_load_ttf :: proc(candidates: []string, base_size: i32, embedded_fallback: []u8) -> (font: rl.Font, ok: bool) {
+	cps := ui_font_codepoints(context.temp_allocator)
 
 	for path in candidates {
 		if !vfs.exists(path) {continue}
@@ -291,7 +312,7 @@ try_load_ttf :: proc(candidates: []string, base_size: i32) -> (font: rl.Font, ok
 			return f, true
 		}
 	}
-	return rl.GetFontDefault(), false
+	return try_load_ttf_memory(embedded_fallback, base_size)
 }
 
 init_media_fallback :: proc() -> (ms: Media_State) {
@@ -303,16 +324,16 @@ init_media_fallback :: proc() -> (ms: Media_State) {
 		"/System/Library/Fonts/Supplemental/Arial.ttf",
 		"/System/Library/Fonts/Supplemental/Tahoma.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Narrow.ttf",
-	}, 28)
+	}, 28, EMBEDDED_UI_REGULAR_TTF)
 	ms.font_narrow_bold, ms.has_font_nb = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Arial Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Tahoma Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf",
-	}, 32)
+	}, 32, EMBEDDED_UI_BOLD_TTF)
 	ms.font_bold, ms.has_font_b = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Verdana Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-	}, 34)
+	}, 36, EMBEDDED_UI_BOLD_TTF)
 	return ms
 }
 
