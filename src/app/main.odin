@@ -60,6 +60,17 @@ View_Mode :: enum {
 	Matchday_Results,
 	Nations_Clubs,
 	Match_Day,
+	Penalty_Takers,
+	Club_Transfers,
+	Past_Meetings,
+	No_Recent_Matches,
+	Club_History,
+	Friendly_Arrange,
+	Division_History,
+	Division_Awards,
+	FIFA_Rankings,
+	Find_Browser,
+	Global_History,
 }
 
 League_Pick_Mode :: enum {
@@ -155,13 +166,109 @@ App_State :: struct {
 	squad_sort_mode:    int, // 0=Pos+CA, 1=Name, 2=CA, 3=Value
 	squad_filter_mode:  int, // 0=All, 1=GK, 2=DEF, 3=MID, 4=FWD, 5=Injured
 	squad_reserves_mode: bool, // false=First Team (default), true=Reserves
-	tactics_tab:        int, // 0=Overview, 1=With Ball, 2=Without Ball
-	tactics_view_mode:  int, // 0=Ratings, 1=Condition, 2=Ability, 3=Position
-	tactic_passing:     int, // 0=Mixed, 1=Short, 2=Direct, 3=Long Ball
-	tactic_pressing:    bool,
-	tactic_offside:     bool,
-	tactic_counter:     bool,
-	captain_slot:       int,
+	tactics_tab:           int, // 0=Overview, 1=With Ball, 2=Without Ball
+	tactics_view_mode:     int, // 0..4=Stats (Pos, Cond, Goals, Form, AvR), 5..18=Individual instructions
+	tactic_passing:        int, // 0=Mixed, 1=Short, 2=Direct, 3=Long Ball
+	tactic_pressing:       bool,
+	tactic_offside:        bool,
+	tactic_counter:        bool,
+	tactic_men_behind:     bool,
+	tactic_roles:          [5]int,     // Free Kicks L/R, Corners L/R, Playmaker (-1=Auto, 0..10=slot)
+	tactic_player_inst:    [11][14]u8, // Individual instruction per starter slot (0=Team)
+	tactic_ball_zone:      int,        // 0..11 active ball zone in With/Without Ball
+	tactic_team_inst_open: bool,
+	tactic_session_active: bool,
+	tactic_return_view:    View_Mode,
+	tactic_bk_xi:          season.Live_Squad,
+	tactic_bk_tactic:      season.Team_Tactic,
+	tactic_bk_captain:     int,
+	tactic_bk_pct_idx:     int,
+	tactic_bk_passing:     int,
+	tactic_bk_pressing:    bool,
+	tactic_bk_offside:     bool,
+	tactic_bk_counter:     bool,
+	tactic_bk_men_behind:  bool,
+	tactic_bk_roles:       [5]int,
+	tactic_bk_player_inst: [11][14]u8,
+	// Team Instructions modal local backup (for modal Cancel)
+	tinst_bk_tactic:       season.Team_Tactic,
+	tinst_bk_passing:      int,
+	tinst_bk_pressing:     bool,
+	tinst_bk_offside:      bool,
+	tinst_bk_counter:      bool,
+	tinst_bk_men_behind:   bool,
+	tinst_bk_roles:        [5]int,
+	// Penalty takers ordered list (staff_ids, up to 50)
+	penalty_takers:        [50]i32,
+	penalty_takers_n:      int,
+	// Squad side filter & extra flags (Stage 2)
+	squad_side_filter:     int,  // 0=All Sides, 1=Left, 2=Central, 3=Right
+	squad_avail_filter:    int,  // 0=All, 1=Available Only, 2=Unavailable
+	squad_inc_reserves:    bool,
+	// Printout modal (Stage 2)
+	printout_modal_open:   bool,
+	printout_name_buf:     [48]u8,
+	printout_name_len:     int,
+	// Club Transfers / Next Match / Finances & Info (Stages 2-3)
+	club_transfers_view:   int, // 0=Players In, 1=Players Out, 2=Loans In, 3=Loans Out
+	next_match_offset:     int, // 0=next match, +1/+2... future matches
+	finances_info_view:    int, // 0=General Info, 1=Stats, 2=Finances, 3=Income, 4=Expenditure
+	// Training 1:1 (Stage 4)
+	training_tab:          int, // 0=Overview, 1=No Training, 2=General, 3=Fitness, 4=Shooting, 5=Skill, 6=Tactics, 7=Gk
+	training_filter_pos:   int, // 0=All, 1=GK, 2=DEF, 3=MID, 4=ATK
+	training_filter_side:  int, // 0=All, 1=Left, 2=Central, 3=Right
+	training_coaches_open: bool,
+	training_coach_mask:   [12]u8, // bit 0..4: Fitness, Tactics, Shooting, Skills, Goalkeeping
+	training_return_view:  View_Mode,
+	training_player_sched: map[i32]u8, // staff_id -> schedule index (1=No Training, 2=General, ..., 7=Gk)
+	// Fixtures Cancel & Friendly Arranger (Stage 5)
+	fixtures_sel_friendly: int,
+	arrange_kind:          int, // 0=Home Friendly, 1=Away Friendly, 2=Tour, 3=Tournament
+	arrange_step:          int, // 0=Select Date(s)/Nation, 1=Choose Team / Dates, 2=Confirm
+	arrange_page:          int,
+	arrange_dates:         [4]date.CM_Date,
+	arrange_date_n:        int,
+	arrange_nation_name:   string,
+	arrange_nation_tag:    string,
+	arrange_team_tab:      int, // 0=Major Clubs, 1=League, 2=Non-League, 3=Other
+	arrange_pick_club:     string,
+	arrange_pick_div:      int,
+	arrange_pick_team:     int,
+	arrange_tour_modal:    bool,
+	arrange_tour_name_buf: [32]u8,
+	arrange_tour_name_len: int,
+	arrange_tour_type:     int, // 0=League, 1=Cup
+	arrange_tour_pts:      int, // 0=Three, 1=Two
+	arrange_tour_sep:      int, // 0=Goal Diff, 1=Goals For, 2=Games Won
+	arrange_tour_et:       int, // 0=None, 1=30 Mins, 2=Golden Goal
+	arrange_tour_dec:      int, // 0=None, 1=Pens
+	arrange_tour_teams:    int, // 0=Four, 1=Three
+	// Division & Club History (Stage 6)
+	league_subtab:         int, // 0=Table, 1=Results, 2=Fixtures, 3=Schedule, 4=Team Stats, 5=Player Stats, 6=Referee Stats
+	league_team_stat_mode: int, // 0..15
+	div_hist_tab:          int, // 0=Winners, 1=Records, 2=Attendances, 3=Results, 4=Sequences, 5=Teams, 6=Players
+	div_hist_view:         int,
+	club_hist_tab:         int, // 0=Competitions, 1=Landmarks, 2=Records, 3=Positions, 4=Attendances, 5=Results, 6=Sequences, 7=Players, 8=Transfers
+	// Recording 2: World / Search / Competitions / Find / Global History
+	search_return_view:    View_Mode,
+	search_page:           int,
+	search_scout_tab:      int, // 0=Short List, 1=Player Search, 2=Staff Search, 3..9=Scout #1..#7
+	search_scout_region:   [7]int,
+	fifa_rank_page:        int,
+	intl_subtab:           int,
+	intl_hist_tab:         int,
+	euro_subtab:           int,
+	euro_hist_tab:         int,
+	nc_tab:                int, // 0=Nations, 1=Under-21s, 2=Major Clubs, 3=League, 4=Non-League, 5=Other
+	nc_continent:          int, // 0=Africa, 1=Asia, 2=Europe, 3=North America, 4=Oceania, 5=South America
+	nc_submenu_idx:        int,
+	find_tab:              int, // 0=Nation, 1=Club, 2=Non-Player, 3=Player
+	find_page:             int,
+	find_query_buf:        [32]u8,
+	find_query_len:        int,
+	find_typing:           bool,
+	global_hist_tab:       int, // 0=Nations, 1=Competitions, 2=Leagues, 3=Clubs, 4=Players
+	captain_slot:          int,
 	tactic_swap_slot:   int,
 	custom_xi_ready:    bool,
 	custom_xi:          season.Live_Squad,
@@ -245,9 +352,10 @@ App_State :: struct {
 	match_playing:      bool,
 	match_speed_idx:    int,
 	match_accum:        f32,
-	sub_out_slot:       int,
-	tactic_drag_slot:   int, // -1=none, 0..10=starter, 11..=bench
-	tactic_drag_start:  rl.Vector2,
+	sub_out_slot:         int,
+	tactic_drag_slot:     int, // -1=none, 0..10=starter, 11..19=bench, 20=unselected squad player
+	tactic_drag_player_g: int, // global player index when tactic_drag_slot == 20
+	tactic_drag_start:    rl.Vector2,
 	status_buf:         [256]u8,
 	status_len:         int,
 	save_path:          string,
@@ -314,6 +422,32 @@ switch_view :: proc(app: ^App_State, next: View_Mode, record_nav := true) {
 		app.options_popup = false
 		app.dropdown.open_id = .None
 		app.search_typing = false
+		app.tactic_drag_slot = -1
+		app.tactic_drag_player_g = -1
+		app.tactic_team_inst_open = false
+		app.training_coaches_open = false
+		if next == .Tactics && app.prev_view != .Penalty_Takers {
+			app.tactic_return_view = app.prev_view
+			app.tactic_session_active = true
+			app.tactic_bk_xi = app.custom_xi
+			app.tactic_bk_tactic = app.user_tactic
+			app.tactic_bk_captain = app.captain_slot
+			app.tactic_bk_pct_idx = app.selected_pct_idx
+			app.tactic_bk_passing = app.tactic_passing
+			app.tactic_bk_pressing = app.tactic_pressing
+			app.tactic_bk_offside = app.tactic_offside
+			app.tactic_bk_counter = app.tactic_counter
+			app.tactic_bk_men_behind = app.tactic_men_behind
+			app.tactic_bk_roles = app.tactic_roles
+			app.tactic_bk_player_inst = app.tactic_player_inst
+		}
+		if next == .Training {
+			app.training_return_view = app.prev_view
+		}
+		if next == .Transfers {
+			app.search_return_view = app.prev_view
+		}
+		app.find_typing = false
 		if record_nav {
 			nav_push(&app.nav, Nav_Entry{
 				view              = app.view,
@@ -551,7 +685,7 @@ init_preseason_friendlies :: proc(app: ^App_State) {
 
 // Exact 1:1 CM 01/02 multi-position formatter from 70-byte player.dat records (e.g. "SW/D LC", "D/M RL", "AM/F C", "S C").
 format_db_player_pos :: proc(pl: db.Player_Info) -> string {
-	if pl.gk >= 15 {return "GK"}
+	if pl.gk >= 15 {return strings.clone("GK")}
 	roles: [6]string
 	rn := 0
 	if pl.sweeper >= 15 {roles[rn] = "SW"; rn += 1}
@@ -674,12 +808,12 @@ fmt_ordinal :: proc(n: int) -> string {
 bg_for_view :: proc(v: View_Mode) -> Bg_Kind {
 	switch v {
 	case .Game_Data_Setup, .Main_Menu, .Quick_Start, .Game_Settings, .Hall_Of_Fame, .Credits, .Websites, .New_Game: return .Default_Pic
-	case .Table, .Fixtures, .League_Stats, .Matchday_Fixtures, .Matchday_Results, .Nations_Clubs, .Manager_History, .Manager_Stats, .Job_Information, .Compare_Players, .Selected_Leagues, .Staff_Profile: return .Default2
+	case .Table, .Fixtures, .League_Stats, .Matchday_Fixtures, .Matchday_Results, .Nations_Clubs, .Manager_History, .Manager_Stats, .Job_Information, .Compare_Players, .Selected_Leagues, .Staff_Profile, .Friendly_Arrange, .Division_Awards, .FIFA_Rankings, .Find_Browser: return .Default2
 	case .Inbox, .Finances, .Manager_Profile, .Board_Confidence, .Board_Request, .FA_Request, .Confirm_Action, .Go_On_Holiday: return .Board
-	case .Squad, .Player_Profile, .Club_Info, .Pre_Match, .Next_Match, .Pre_Match_Confirm, .National_Squad: return .Team
+	case .Squad, .Player_Profile, .Club_Info, .Pre_Match, .Next_Match, .Pre_Match_Confirm, .National_Squad, .Penalty_Takers, .Club_Transfers, .Past_Meetings, .No_Recent_Matches, .Club_History: return .Team
 	case .Tactics, .Training:                   return .Training
 	case .Transfers, .Transfers_History:        return .Transfer
-	case .Cup, .Europe, .Intl_Tournament:       return .Trophy
+	case .Cup, .Europe, .Intl_Tournament, .Division_History, .Global_History: return .Trophy
 	case .Match_Day, .Match_Report:             return .Referee
 	}
 	return .Default_Pic
@@ -1267,12 +1401,26 @@ app_init :: proc() {
 		match_speed_idx      = 2, // 0=Very Slow, 1=Slow, 2=Normal, 3=Fast, 4=Very Fast
 		sub_out_slot         = -1,
 		tactic_drag_slot     = -1,
+		tactic_drag_player_g = -1,
 		match_show_pitch     = false, // Authentic CM 01/02 commentary bar default (Key P toggles 2D Pitch)
 		in_match_tactics_side = -1,
 		squad_pick_slot      = -1,
-		squad_view_mode      = 2, // Position(s) default
-		captain_slot         = -1, // Triggers authentic Please Confirm captain warning if unset!
-		tactic_swap_slot     = -1,
+		squad_view_mode       = 2, // Position(s) default
+		squad_sort_mode       = 1, // Position(s) default
+		captain_slot          = -1, // Triggers authentic Please Confirm captain warning if unset!
+		tactic_swap_slot      = -1,
+		tactic_roles          = {-1, -1, -1, -1, -1},
+		tactic_ball_zone      = 5,
+		tactic_return_view    = .Squad,
+		training_return_view  = .Squad,
+		search_return_view    = .Squad,
+		search_scout_tab      = 1, // Player Search default
+		nc_continent          = 2, // Europe default
+		nc_submenu_idx        = -1,
+		fixtures_sel_friendly = -1,
+		arrange_pick_div      = -1,
+		arrange_pick_team     = -1,
+		training_coach_mask   = {0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F},
 		bid_mult_pct          = 100,
 		board_req_sel         = -1,
 		fa_req_sel            = -1,
@@ -1351,6 +1499,7 @@ app_shutdown :: proc() {
 	rl.CloseWindow()
 	delete(app.shortlist)
 	delete(app.friendlies)
+	delete(app.training_player_sched)
 	destroy_game_files_report(&app.data_report)
 	delete(app.data_setup_error)
 }
@@ -2795,115 +2944,121 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "Records", app.inbox_tab == 7) && !app.confirm_quit {app.inbox_tab = 7; app.list_scroll = 0}
 
 		case .Table:
-			// CrossOver screen_17_table.png: WHITE banner with ROYAL BLUE bold league name + grey column headers + blue 1st/2nd badges + purple Pts badges + yellow/orange dashed cutoff lines!
+			// Authentic CrossOver Division screen: Top 4 tabs (Table | Results | Fixtures | Schedule) + Bottom 5 tabs (Team Stats | Player Stats | Referee Stats | Awards > | History >)!
 			dw := &app.mw.divisions[app.view_div]
 			draw_cm_floating_banner(&app.media, banner_r, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, dw.competition_name)
 
-			// Purple-blue division switcher tabs (or Prev / Active / Next when >4 divisions loaded!)
-			dn := max(1, app.mw.active_divisions)
-			if dn <= 4 {
-				tw := (cw - f32((dn - 1) * 3)) / f32(dn)
-				for d in 0..<app.mw.active_divisions {
-					if draw_cm_purple_tab(&app.media, {cx + f32(d)*(tw + 3), tab_y, tw, tab_h}, app.mw.divisions[d].competition_name, app.view_div == d) && !app.confirm_quit {
-						app.view_div = d
+			t4_div := (cw - 9) / 4
+			if draw_cm_purple_tab(&app.media, {cx, tab_y, t4_div, tab_h}, "Table", app.league_subtab == 0) && !app.confirm_quit {app.league_subtab = 0; app.list_scroll = 0}
+			if draw_cm_purple_tab(&app.media, {cx + t4_div + 3, tab_y, t4_div, tab_h}, "Results", app.league_subtab == 1) && !app.confirm_quit {app.league_subtab = 1; app.list_scroll = 0}
+			if draw_cm_purple_tab(&app.media, {cx + (t4_div + 3)*2, tab_y, t4_div, tab_h}, "Fixtures", app.league_subtab == 2) && !app.confirm_quit {
+				app.fixtures_my_only = false
+				switch_view(&app, .Fixtures)
+			}
+			if draw_cm_purple_tab(&app.media, {cx + (t4_div + 3)*3, tab_y, t4_div, tab_h}, "Schedule", app.league_subtab == 3) && !app.confirm_quit {app.league_subtab = 3; app.list_scroll = 0}
+
+			tp_y := tab_y + tab_h + 6
+			tp_h := bot_tab_y - tp_y - 6
+
+			if app.league_subtab == 3 || app.league_subtab == 4 || app.league_subtab == 6 {
+				draw_division_extra_subtab(&app, dw, cx, cw, tp_y, tp_h)
+			} else if app.league_subtab == 1 {
+				// Results subtab
+				rl.DrawRectangle(i32(cx), i32(tp_y), i32(cw), i32(tp_h), th.panel_bg)
+				played_f := make([dynamic]int, 0, 64, context.temp_allocator)
+				for f, fi in dw.fixtures {if f.played {append(&played_f, fi)}}
+				if len(played_f) == 0 {
+					ui_text_center(&app.media, "No matches have been played.", cx + cw * 0.5, tp_y + tp_h * 0.45, 16, rl.WHITE, .Bold, true)
+				} else {
+					vis_r := max(10, int((tp_h - 14) / 24))
+					draw_cm_scrollbar(&app.media, cx + cw - 22, tp_y + 6, tp_h - 12, &app.list_scroll, len(played_f), vis_r, app.confirm_quit)
+					off_r := clamp(app.list_scroll, 0, max(0, len(played_f) - vis_r))
+					for i in 0..<min(vis_r, len(played_f) - off_r) {
+						f := dw.fixtures[played_f[len(played_f) - 1 - (off_r + i)]]
+						ry := tp_y + 8 + f32(i * 24)
+						draw_cm_blue_badge(&app.media, {cx + 8, ry, 114, 21}, fmt_cm_short_date(f.match_date))
+						ui_text_right(&app.media, dw.teams[f.home_idx].name, cx + 410, ry + 3, 14, rl.WHITE, .Narrow_Bold, true)
+						draw_cm_pts_badge(&app.media, {cx + 420, ry, 72, 21}, fmt.tprintf("%d - %d", f.home_goals, f.away_goals))
+						ui_text(&app.media, dw.teams[f.away_idx].name, cx + 504, ry + 3, 14, rl.WHITE, .Narrow_Bold, true)
 					}
 				}
 			} else {
-				if draw_cm_purple_tab(&app.media, {cx, tab_y, 170, tab_h}, "<< Prev League") && !app.confirm_quit {
-					app.view_div = (app.view_div + dn - 1) % dn
-				}
-				_ = draw_cm_purple_tab(&app.media, {cx + 173, tab_y, cw - 346, tab_h}, fmt.tprintf("%s (%d/%d)", dw.competition_name, app.view_div + 1, dn), true)
-				if draw_cm_purple_tab(&app.media, {cx + cw - 170, tab_y, 170, tab_h}, "Next League >>") && !app.confirm_quit {
-					app.view_div = (app.view_div + 1) % dn
-				}
-			}
+				// League Table (default)
+				rl.DrawRectangle(i32(cx), i32(tp_y), i32(cw), i32(tp_h), th.panel_bg)
+				ui_text_center(&app.media, "League Table", cx + cw * 0.5, tp_y + 4, 18, th.text_yellow, .Bold, true)
 
-			// Translucent table panel + yellow "League Table" header
-			tp_y := tab_y + tab_h + 6
-			tp_h := bot_tab_y - tp_y - 6
-			rl.DrawRectangle(i32(cx), i32(tp_y), i32(cw), i32(tp_h), th.panel_bg)
-			ui_text_center(&app.media, "League Table", cx + cw * 0.5, tp_y + 4, 18, th.text_yellow, .Bold, true)
+				hy := tp_y + 28
+				hdr_h: f32 = 22
+				col_w: f32 = 52
+				pts_w: f32 = 62
+				x_pts := cx + cw - pts_w - 6
+				x_gd  := x_pts - col_w - 2
+				x_ag  := x_gd - col_w - 2
+				x_for := x_ag - col_w - 2
+				x_lst := x_for - col_w - 2
+				x_drn := x_lst - col_w - 2
+				x_won := x_drn - col_w - 2
+				x_pld := x_won - col_w - 2
 
-			// Authentic grey beveled column headers (Pld | Won | Drn | Lst | For | Ag | GD | Pts)
-			hy := tp_y + 28
-			hdr_h: f32 = 22
-			col_w: f32 = 52
-			pts_w: f32 = 62
-			x_pts := cx + cw - pts_w - 6
-			x_gd  := x_pts - col_w - 2
-			x_ag  := x_gd - col_w - 2
-			x_for := x_ag - col_w - 2
-			x_lst := x_for - col_w - 2
-			x_drn := x_lst - col_w - 2
-			x_won := x_drn - col_w - 2
-			x_pld := x_won - col_w - 2
+				draw_cm_col_hdr(&app.media, {x_pld, hy, col_w, hdr_h}, "Pld")
+				draw_cm_col_hdr(&app.media, {x_won, hy, col_w, hdr_h}, "Won")
+				draw_cm_col_hdr(&app.media, {x_drn, hy, col_w, hdr_h}, "Drn")
+				draw_cm_col_hdr(&app.media, {x_lst, hy, col_w, hdr_h}, "Lst")
+				draw_cm_col_hdr(&app.media, {x_for, hy, col_w, hdr_h}, "For")
+				draw_cm_col_hdr(&app.media, {x_ag,  hy, col_w, hdr_h}, "Ag")
+				draw_cm_col_hdr(&app.media, {x_gd,  hy, col_w, hdr_h}, "GD")
+				draw_cm_col_hdr(&app.media, {x_pts, hy, pts_w, hdr_h}, "Pts")
 
-			draw_cm_col_hdr(&app.media, {x_pld, hy, col_w, hdr_h}, "Pld")
-			draw_cm_col_hdr(&app.media, {x_won, hy, col_w, hdr_h}, "Won")
-			draw_cm_col_hdr(&app.media, {x_drn, hy, col_w, hdr_h}, "Drn")
-			draw_cm_col_hdr(&app.media, {x_lst, hy, col_w, hdr_h}, "Lst")
-			draw_cm_col_hdr(&app.media, {x_for, hy, col_w, hdr_h}, "For")
-			draw_cm_col_hdr(&app.media, {x_ag,  hy, col_w, hdr_h}, "Ag")
-			draw_cm_col_hdr(&app.media, {x_gd,  hy, col_w, hdr_h}, "GD")
-			draw_cm_col_hdr(&app.media, {x_pts, hy, pts_w, hdr_h}, "Pts")
+				rows := season.standings(dw, context.temp_allocator)
+				avail_h := tp_h - 56
+				row_h := min(f32(25), avail_h / f32(max(1, len(rows))))
+				fsz: f32 = row_h >= 22 ? 14 : 13
+				for row, i in rows {
+					ry := hy + hdr_h + 3 + f32(i) * row_h
+					rr := rl.Rectangle{cx + 6, ry, cw - 12, row_h - 2}
+					is_managed := app.view_div == app.mw.managed_div && row.team_idx == app.mw.managed_team
+					hover := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
+					if hover {rl.DrawRectangleRec(rr, th.row_hover)}
+					if hover && rl.IsMouseButtonPressed(.LEFT) {
+						app.selected_div = app.view_div
+						app.selected_team = row.team_idx
+						switch_view(&app, .Squad)
+					}
 
-			rows := season.standings(dw, context.temp_allocator)
-			avail_h := tp_h - 56
-			row_h := min(f32(25), avail_h / f32(max(1, len(rows))))
-			fsz: f32 = row_h >= 22 ? 14 : 13
-			for row, i in rows {
-				ry := hy + hdr_h + 3 + f32(i) * row_h
-				rr := rl.Rectangle{cx + 6, ry, cw - 12, row_h - 2}
-				is_managed := app.view_div == app.mw.managed_div && row.team_idx == app.mw.managed_team
-				hover := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
-				if hover {rl.DrawRectangleRec(rr, th.row_hover)}
-				if hover && rl.IsMouseButtonPressed(.LEFT) {
-					app.selected_div = app.view_div
-					app.selected_team = row.team_idx
-					switch_view(&app, .Squad)
-				}
+					draw_cm_blue_badge(&app.media, {cx + 8, ry, 54, row_h - 2}, fmt_ordinal(int(row.position)))
+					ty := ry + (row_h - fsz) * 0.5 - 1
+					ui_text(&app.media, row.name, cx + 74, ty, fsz, is_managed ? th.text_yellow : th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.played), x_pld + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.won), x_won + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.drawn), x_drn + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.lost), x_lst + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.goals_for), x_for + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					ui_text_center(&app.media, fmt.tprintf("%d", row.goals_against), x_ag + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					gd := season.goal_difference(row)
+					ui_text_center(&app.media, gd == 0 ? "0" : fmt.tprintf("%+d", gd), x_gd + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
+					draw_cm_pts_badge(&app.media, {x_pts, ry, pts_w, row_h - 2}, fmt.tprintf("%d", row.points))
 
-				// Authentic royal-blue 1st/2nd/3rd position badge on left!
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 54, row_h - 2}, fmt_ordinal(int(row.position)))
-
-				// Club name (YELLOW BOLD for managed club, crisp white bold for others!)
-				ty := ry + (row_h - fsz) * 0.5 - 1
-				ui_text(&app.media, row.name, cx + 74, ty, fsz, is_managed ? th.text_yellow : th.text_white, .Narrow_Bold, true)
-
-				// Centered stats under grey headers
-				ui_text_center(&app.media, fmt.tprintf("%d", row.played), x_pld + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("%d", row.won), x_won + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("%d", row.drawn), x_drn + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("%d", row.lost), x_lst + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("%d", row.goals_for), x_for + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				ui_text_center(&app.media, fmt.tprintf("%d", row.goals_against), x_ag + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-				gd := season.goal_difference(row)
-				ui_text_center(&app.media, gd == 0 ? "0" : fmt.tprintf("%+d", gd), x_gd + col_w * 0.5, ty, fsz, th.text_white, .Narrow_Bold, true)
-
-				// Authentic purple-magenta points badge on right!
-				draw_cm_pts_badge(&app.media, {x_pts, ry, pts_w, row_h - 2}, fmt.tprintf("%d", row.points))
-
-				// Iconic CM 01/02 yellow/orange dashed horizontal cutoff lines!
-				draw_dash := false
-				dash_col := th.text_yellow
-				if app.view_div == 0 && i == 3 {draw_dash = true; dash_col = th.text_yellow}
-				if app.view_div > 0 && i == 2  {draw_dash = true; dash_col = th.text_yellow}
-				if app.view_div < app.mw.active_divisions - 1 && i == len(rows) - 4 {draw_dash = true; dash_col = rl.Color{255, 130, 0, 235}}
-				if draw_dash {
-					ly := i32(ry + row_h - 1)
-					for dx := i32(cx + 8); dx < i32(cx + cw - 8); dx += 10 {
-						rl.DrawLine(dx, ly, min(dx + 5, i32(cx + cw - 8)), ly, dash_col)
+					draw_dash := false
+					dash_col := th.text_yellow
+					if app.view_div == 0 && i == 3 {draw_dash = true; dash_col = th.text_yellow}
+					if app.view_div > 0 && i == 2  {draw_dash = true; dash_col = th.text_yellow}
+					if app.view_div < app.mw.active_divisions - 1 && i == len(rows) - 4 {draw_dash = true; dash_col = rl.Color{255, 130, 0, 235}}
+					if draw_dash {
+						ly := i32(ry + row_h - 1)
+						for dx := i32(cx + 8); dx < i32(cx + cw - 8); dx += 10 {
+							rl.DrawLine(dx, ly, min(dx + 5, i32(cx + cw - 8)), ly, dash_col)
+						}
 					}
 				}
 			}
 
-			// Bottom purple tabs (with League Player Stats!)
+			// Authentic Bottom 5 purple tabs: Team Stats | Player Stats | Referee Stats | Awards > | History >
 			t5 := (cw - 12) / 5
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
+			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Team Stats", app.league_subtab == 4) && !app.confirm_quit {app.league_subtab = 4; app.list_scroll = 0}
 			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Player Stats") && !app.confirm_quit {switch_view(&app, .League_Stats)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "Domestic Cup") && !app.confirm_quit {switch_view(&app, .Cup)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, "Champions Cup") && !app.confirm_quit {switch_view(&app, .Europe)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "Squad") && !app.confirm_quit {switch_view(&app, .Squad)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "Referee Stats", app.league_subtab == 6) && !app.confirm_quit {app.league_subtab = 6; app.list_scroll = 0}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, "Awards >") && !app.confirm_quit {switch_view(&app, .Division_Awards)}
+			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "History >") && !app.confirm_quit {switch_view(&app, .Division_History)}
 
 		case .Squad:
 			// CrossOver screen_15_squad.png: Club-colored banner + purple tabs + green position slot strip + blue pick squares!
@@ -2931,34 +3086,30 @@ app_update_and_draw :: proc() -> bool {
 				open_dropdown(&app.dropdown, .Banner_Print, pr_r, pr_items[:])
 			}
 
-			t5 := (cw - 12) / 5
-			_ = draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad", true)
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "Transfers") && !app.confirm_quit {switch_view(&app, .Transfers)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match") && !app.confirm_quit {switch_view(&app, .Next_Match)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, is_my_club ? "Finances & Info" : "Take Control") && !app.confirm_quit {
-				if is_my_club {
-					switch_view(&app, .Finances)
-				} else if !app.has_live_match {
-					app.mw.managed_club_id = t.club_id
-					season.locate_managed_club(&app.mw)
-					set_status(&app, fmt.tprintf("Now managing %s!", t.name))
-				}
-			}
+			draw_club_top_tabs(&app, cx, cw, tab_y, tab_h, 0)
 
-			// Authentic CrossOver grey beveled toolbar row with Clear Squad + Auto Pick + dropdowns!
+			// Authentic CrossOver grey beveled toolbar row with View ▼ | Sort By ▼ | Clear Squad | Filter ▼ (+ Reserves & Auto Pick)!
 			tb_y := tab_y + tab_h + 4
-			view_names := [4]string{"Selection", "Contract", "Position(s)", "Stats"}
-			sort_names := [4]string{"Position", "Name", "Ability", "Value"}
-			filt_names := [6]string{"All", "GK", "DEF", "MID", "FWD", "Injured"}
+			sq_view_dd := [9]string{"Traditional", "Contract", "Selection", "Stats", "More Stats", "Attributes", "Other", "---", "Penalty Takers"}
+			sq_sort_dd := [18]string{
+				"Name", "Position(s)", "Squad Number", "Form", "Morale", "Condition",
+				"Nationality", "Age", "Int. Caps", "Int. Goals", "Basic Wage",
+				"Contract Expiry", "Value", "---", "Goals", "Conceded", "Assists", "Av. Rating",
+			}
+			sq_filt_dd := [15]string{
+				"All Positions", "Goalkeepers", "Defenders", "Midfielders", "Attackers", "---",
+				"All Sides", "Left Sided", "Central", "Right Sided", "---",
+				"Available Only", "Unavailable", "---", "Include Reserves",
+			}
 			sv_r := rl.Rectangle{cx, tb_y, 128, 22}
 			ss_r := rl.Rectangle{cx + 132, tb_y, 120, 22}
 			sf_r := rl.Rectangle{cx + cw - 118, tb_y, 118, 22}
-			if draw_cm_dropdown_btn(&app.media, sv_r, fmt.tprintf("View: %s", view_names[app.squad_view_mode % 4])) && !app.confirm_quit {
-				open_dropdown(&app.dropdown, .Squad_View, sv_r, view_names[:])
+			if draw_cm_dropdown_btn(&app.media, sv_r, "View") && !app.confirm_quit {
+				chk_v := app.squad_view_mode == 2 ? 0 : (app.squad_view_mode == 1 ? 1 : (app.squad_view_mode == 0 ? 2 : 3))
+				open_dropdown(&app.dropdown, .Squad_View, sv_r, sq_view_dd[:], chk_v)
 			}
-			if draw_cm_dropdown_btn(&app.media, ss_r, fmt.tprintf("Sort: %s", sort_names[app.squad_sort_mode % 4])) && !app.confirm_quit {
-				open_dropdown(&app.dropdown, .Squad_Sort, ss_r, sort_names[:])
+			if draw_cm_dropdown_btn(&app.media, ss_r, "Sort By") && !app.confirm_quit {
+				open_dropdown(&app.dropdown, .Squad_Sort, ss_r, sq_sort_dd[:], app.squad_sort_mode)
 			}
 			if draw_cm_grey_btn(&app.media, {cx + 256, tb_y, 102, 22}, app.squad_reserves_mode ? "Reserves" : "First Team", true, 12) && !app.confirm_quit {
 				app.squad_reserves_mode = !app.squad_reserves_mode
@@ -2978,8 +3129,8 @@ app_update_and_draw :: proc() -> bool {
 				app.custom_xi_ready = true
 				set_status(&app, "Assistant picked strongest XI for current formation.")
 			}
-			if draw_cm_dropdown_btn(&app.media, sf_r, fmt.tprintf("Filter: %s", filt_names[app.squad_filter_mode % 6])) && !app.confirm_quit {
-				open_dropdown(&app.dropdown, .Squad_Filter, sf_r, filt_names[:])
+			if draw_cm_dropdown_btn(&app.media, sf_r, "Filter") && !app.confirm_quit {
+				open_dropdown(&app.dropdown, .Squad_Filter, sf_r, sq_filt_dd[:], app.squad_filter_mode)
 			}
 
 			// Classic green position slot strip (yellow = filled, white = empty; synced to active formation!)
@@ -3042,13 +3193,15 @@ app_update_and_draw :: proc() -> bool {
 				for b in 0..<app.custom_xi.bench_n   {selected_in_xi[app.custom_xi.bench[b]] = true}
 			}
 
-			// Filter & Sort squad by First Team/Reserves + active toolbar modes (Position / Name / Ability / Value)
+			// Filter & Sort squad by First Team/Reserves + full CrossOver Filter/Sort modes
 			squad_idxs := make([dynamic]int, 0, 48, context.temp_allocator)
 			for pr, g in sw.profiles {
 				if pr.retired || pr.team_idx != app.selected_team {continue}
 				in_first := !pr.in_reserves || selected_in_xi[g]
-				if !app.squad_reserves_mode && !in_first {continue}
-				if app.squad_reserves_mode && in_first {continue}
+				if !app.squad_inc_reserves {
+					if !app.squad_reserves_mode && !in_first {continue}
+					if app.squad_reserves_mode && in_first {continue}
+				}
 				ps := sw.players[g]
 				keep := true
 				switch app.squad_filter_mode {
@@ -3056,7 +3209,21 @@ app_update_and_draw :: proc() -> bool {
 				case 2: keep = pr.gk < 15 && pr.defender >= 15
 				case 3: keep = pr.gk < 15 && pr.defender < 15 && pr.midfielder >= 15
 				case 4: keep = pr.gk < 15 && pr.defender < 15 && pr.midfielder < 15
-				case 5: keep = ps.injury_idx >= 0
+				}
+				if keep && app.squad_side_filter > 0 {
+					pos_s := player_pos_str(&app, pr)
+					switch app.squad_side_filter {
+					case 1: keep = strings.contains(pos_s, "L")
+					case 2: keep = strings.contains(pos_s, "C") || pr.gk >= 15
+					case 3: keep = strings.contains(pos_s, "R")
+					}
+				}
+				if keep && app.squad_avail_filter > 0 {
+					_, on_ln := season.is_player_on_loan_out(&app.player_setup, pr.staff_id)
+					_, on_in := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id)
+					unavail := ps.injury_idx >= 0 || on_ln || on_in
+					if app.squad_avail_filter == 1 && unavail {keep = false}
+					if app.squad_avail_filter == 2 && !unavail {keep = false}
 				}
 				if keep {append(&squad_idxs, g)}
 			}
@@ -3069,23 +3236,51 @@ app_update_and_draw :: proc() -> bool {
 			for i := 1; i < len(squad_idxs); i += 1 {
 				key := squad_idxs[i]
 				kpr := sw.profiles[key]
+				kps := sw.players[key]
 				kr := pos_rank(kpr)
 				kname := player_name(&app, kpr.staff_id)
 				kval := season.estimate_player_value(kpr, sw.today)
+				kage := season.player_age(kpr, sw.today)
+				knum := player_shirt_num(&app, kpr.staff_id, 99)
 				j := i - 1
 				for j >= 0 {
-					jpr := sw.profiles[squad_idxs[j]]
+					jg := squad_idxs[j]
+					jpr := sw.profiles[jg]
+					jps := sw.players[jg]
 					swap_needed := false
 					switch app.squad_sort_mode {
-					case 0:
+					case 0: // Name
+						swap_needed = player_name(&app, jpr.staff_id) > kname
+					case 1: // Position(s)
 						jr := pos_rank(jpr)
 						swap_needed = jr > kr || (jr == kr && jpr.current_ability < kpr.current_ability)
-					case 1:
-						swap_needed = player_name(&app, jpr.staff_id) > kname
-					case 2:
+					case 2: // Squad Number
+						swap_needed = player_shirt_num(&app, jpr.staff_id, 99) > knum
+					case 3, 17: // Form / Av. Rating
 						swap_needed = jpr.current_ability < kpr.current_ability
-					case 3:
+					case 4: // Morale
+						swap_needed = jps.morale < kps.morale
+					case 5: // Condition
+						swap_needed = jps.condition < kps.condition
+					case 6: // Nationality
+						swap_needed = player_name(&app, jpr.staff_id) > kname
+					case 7: // Age
+						swap_needed = season.player_age(jpr, sw.today) < kage
+					case 8, 9: // Int. Caps / Goals
+						swap_needed = jpr.appearances < kpr.appearances
+					case 10: // Basic Wage
+						swap_needed = jpr.weekly_wage < kpr.weekly_wage
+					case 11: // Contract Expiry
+						swap_needed = jpr.contract_years_left > kpr.contract_years_left
+					case 12: // Value
 						swap_needed = season.estimate_player_value(jpr, sw.today) < kval
+					case 14: // Goals
+						swap_needed = jpr.goals < kpr.goals
+					case 15, 16: // Conceded / Assists
+						swap_needed = jpr.current_ability < kpr.current_ability
+					case:
+						jr := pos_rank(jpr)
+						swap_needed = jr > kr || (jr == kr && jpr.current_ability < kpr.current_ability)
 					}
 					if swap_needed {
 						squad_idxs[j + 1] = squad_idxs[j]
@@ -3261,13 +3456,7 @@ app_update_and_draw :: proc() -> bool {
 			}
 
 			// Authentic 5 bottom purple tabs (Tactics > | Training > | Last Match > | <Division> > | History >)
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Tactics >") && !app.confirm_quit {switch_view(&app, .Tactics)}
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Training >") && !app.confirm_quit {switch_view(&app, .Training)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "Last Match >") && !app.confirm_quit {
-				if app.last_match_report.valid {switch_view(&app, .Match_Report)} else {switch_view(&app, .Fixtures)}
-			}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, sw.competition_name) && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "History >") && !app.confirm_quit {switch_view(&app, .Club_Info)}
+			draw_club_bottom_tabs(&app, cx, cw, bot_tab_y, bot_tab_h, sw.competition_name)
 
 		case .Player_Profile:
 			// Authentic CM 01/02 Player Profile (club-colored banner + blue info badges + 3-col attributes 1..20 + contract/transfer action!)
@@ -3428,381 +3617,13 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(&app, .Inbox)}
 
 		case .Tactics:
-			// Exact CrossOver CM 01/02 Tactics: Club banner + 4-button grey toolbar (Tactics ▼ | View ▼ | Last Match | Edit ▼)
-			// + aligned grey formation header & Overview/With Ball/Without Ball purple tabs + real shirt numbers & yellow surnames!
-			tw := managed_world(&app)
-			kit := club_kit_colors(&app.media, mt.club_id)
-			draw_cm_floating_banner(&app.media, banner_r, kit.bg, kit.fg, fmt.tprintf("%s Tactics", mt.name))
+			draw_tactics_view(&app, cx, cw, tab_y, bot_bar_y)
 
-			opt_y := tab_y
-			tac_r := rl.Rectangle{cx, opt_y, 146, 24}
-			view_r := rl.Rectangle{cx + 150, opt_y, 146, 24}
-			lm_r := rl.Rectangle{cx + cw - 296, opt_y, 144, 24}
-			ed_r := rl.Rectangle{cx + cw - 148, opt_y, 148, 24}
-			if draw_cm_dropdown_btn(&app.media, tac_r, "Tactics") && !app.confirm_quit {
-				names_pct := make([]string, min(24, len(app.pct_tactics)), context.temp_allocator)
-				for i in 0..<len(names_pct) {names_pct[i] = app.pct_tactics[i].name}
-				open_dropdown(&app.dropdown, .Tactics_Pct, tac_r, names_pct)
-			}
-			tv_names := [4]string{"Ratings", "Condition", "Ability", "Position"}
-			if draw_cm_dropdown_btn(&app.media, view_r, fmt.tprintf("View: %s", tv_names[app.tactics_view_mode % 4])) && !app.confirm_quit {
-				open_dropdown(&app.dropdown, .Tactics_View, view_r, tv_names[:])
-			}
-			if draw_cm_grey_btn(&app.media, lm_r, "Last Match", app.last_match_report.valid, 13) && !app.confirm_quit && app.last_match_report.valid {
-				switch_view(&app, .Match_Report)
-			}
-			if draw_cm_dropdown_btn(&app.media, ed_r, "Edit") && !app.confirm_quit {
-				pass_arr := [4]string{"Mixed", "Short", "Direct", "Long Ball"}
-				inst_items := [7]string{
-					fmt.tprintf("Mentality: %s", season.mentality_name(app.user_tactic.mentality)),
-					app.user_tactic.tackling == .Hard ? "Tackling: Hard" : "Tackling: Normal",
-					fmt.tprintf("Passing: %s", pass_arr[app.tactic_passing % 4]),
-					app.tactic_pressing ? "Pressing: ON" : "Pressing: OFF",
-					app.tactic_offside ? "Offside Trap: ON" : "Offside Trap: OFF",
-					app.tactic_counter ? "Counter Attack: ON" : "Counter Attack: OFF",
-					"Auto Pick Best XI",
-				}
-				open_dropdown(&app.dropdown, .Tactics_Edit, ed_r, inst_items[:])
-			}
-
-			// Left half: aligned grey formation header + click-to-swap list with REAL shirt numbers!
-			app.custom_xi_ready = true
-			sq := &app.custom_xi
-			body_y := opt_y + 30
-			body_h := bot_tab_y - body_y - 6
-			left_w := cw * 0.50 - 6
-			hdr_h: f32 = 30
-			rl.DrawRectangle(i32(cx), i32(body_y), i32(left_w), i32(hdr_h), rl.Color{74, 78, 84, 185})
-			ui_text_center(&app.media, season.formation_name(app.user_tactic.formation), cx + left_w * 0.5, body_y + 5, 18, th.text_yellow, .Bold, true)
-			rl.DrawRectangle(i32(cx), i32(body_y + hdr_h + 2), i32(left_w), i32(body_h - hdr_h - 2), th.panel_bg)
-
-			row_t := min(f32(25), (body_h - hdr_h - 10) / 16)
-			list_y0 := body_y + hdr_h + 6
-			for s in 0..<sq.starter_n {
-				g := sq.starters[s]
-				if g < 0 || g >= len(tw.profiles) {continue}
-				pr := tw.profiles[g]
-				ps := tw.players[g]
-				ry := list_y0 + f32(s) * row_t
-				rr := rl.Rectangle{cx + 6, ry, left_w - 12, row_t - 1}
-				sel := app.tactic_swap_slot == s
-				hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
-				if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
-				else if hov {rl.DrawRectangleRec(rr, th.row_hover)}
-				if hov && rl.IsMouseButtonPressed(.LEFT) {
-					if app.tactic_swap_slot < 0 {app.tactic_swap_slot = s}
-					else if app.tactic_swap_slot == s {app.tactic_swap_slot = -1}
-					else if app.tactic_swap_slot < 11 {sq.starters[s], sq.starters[app.tactic_swap_slot] = sq.starters[app.tactic_swap_slot], sq.starters[s]; app.tactic_swap_slot = -1}
-					else {bi := app.tactic_swap_slot - 11; sq.starters[s], sq.bench[bi] = sq.bench[bi], sq.starters[s]; app.tactic_swap_slot = -1}
-				}
-				sh_num := player_shirt_num(&app, pr.staff_id, s + 1)
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", sh_num))
-				ui_text(&app.media, player_name(&app, pr.staff_id), cx + 50, ry + 3, 14, sel ? th.text_yellow : th.text_white, .Narrow_Bold, true)
-				cap_r := rl.Rectangle{cx + left_w - 112, ry + 2, 34, row_t - 4}
-				if s == app.captain_slot {
-					ui_text(&app.media, "capt", cap_r.x, ry + 4, 12, th.text_yellow, .Narrow_Bold)
-				} else if hov {
-					ui_text(&app.media, "set C", cap_r.x, ry + 4, 11, th.text_muted, .Narrow)
-				}
-				if !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), cap_r) && rl.IsMouseButtonPressed(.RIGHT) {
-					app.captain_slot = s
-				}
-				switch app.tactics_view_mode % 4 {
-				case 0, 2:
-					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 10, ry + 3, 13, th.text_cyan, .Bold)
-				case 1:
-					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 10, ry + 3, 13, rl.Color{136, 240, 168, 255})
-				case 3:
-					ui_text_right(&app.media, player_pos_str(&app, pr), cx + left_w - 10, ry + 3, 12, th.text_yellow, .Narrow_Bold)
-				}
-			}
-			for b in 0..<sq.bench_n {
-				g := sq.bench[b]
-				if g < 0 || g >= len(tw.profiles) {continue}
-				pr := tw.profiles[g]
-				ps := tw.players[g]
-				ry := list_y0 + f32(11 + b) * row_t
-				slot_id := 11 + b
-				rr := rl.Rectangle{cx + 6, ry, left_w - 12, row_t - 1}
-				sel := app.tactic_swap_slot == slot_id
-				hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
-				if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
-				else if hov {rl.DrawRectangleRec(rr, th.row_hover)}
-				if hov && rl.IsMouseButtonPressed(.LEFT) {
-					if app.tactic_swap_slot < 0 {app.tactic_swap_slot = slot_id}
-					else if app.tactic_swap_slot == slot_id {app.tactic_swap_slot = -1}
-					else if app.tactic_swap_slot < 11 {sq.bench[b], sq.starters[app.tactic_swap_slot] = sq.starters[app.tactic_swap_slot], sq.bench[b]; app.tactic_swap_slot = -1}
-					else {bi := app.tactic_swap_slot - 11; sq.bench[b], sq.bench[bi] = sq.bench[bi], sq.bench[b]; app.tactic_swap_slot = -1}
-				}
-				sh_num := player_shirt_num(&app, pr.staff_id, 12 + b)
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 34, row_t - 2}, fmt.tprintf("%d", sh_num), th.text_white)
-				ui_text(&app.media, player_name(&app, pr.staff_id), cx + 50, ry + 3, 13, sel ? th.text_yellow : th.text_muted, .Narrow_Bold, true)
-				switch app.tactics_view_mode % 4 {
-				case 0, 2:
-					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 10, ry + 3, 13, th.text_cyan, .Bold)
-				case 1:
-					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 10, ry + 3, 13, rl.Color{136, 240, 168, 255})
-				case 3:
-					ui_text_right(&app.media, player_pos_str(&app, pr), cx + left_w - 10, ry + 3, 12, th.text_yellow, .Narrow_Bold)
-				}
-			}
-
-			// Right half: 3 purple-blue tabs (Overview | With Ball | Without Ball) aligned with left header!
-			rx_p := cx + left_w + 12
-			rw_p := cw - left_w - 12
-			pt3 := (rw_p - 4) / 3
-			t_tab_names := [3]string{"Overview", "With Ball", "Without Ball"}
-			for tn, ti in t_tab_names {
-				if draw_cm_purple_tab(&app.media, {rx_p + f32(ti)*(pt3 + 2), body_y, pt3, hdr_h}, tn, app.tactics_tab == ti) && !app.confirm_quit {
-					app.tactics_tab = ti
-				}
-			}
-
-			px := i32(rx_p)
-			py := i32(body_y + hdr_h + 2)
-			pw := i32(rw_p)
-			ph := i32(body_h - hdr_h - 2)
-			rl.DrawRectangle(px, py, pw, ph, rl.Color{0, 68, 0, 245})
-			stripe := pw / 6
-			for st in 0..<6 {if st % 2 == 1 {rl.DrawRectangle(px + i32(st)*stripe, py, stripe, ph, rl.Color{0, 82, 0, 245})}}
-			pitch_ln := rl.Color{0, 178, 0, 240}
-			rl.DrawRectangleLines(px + 8, py + 8, pw - 16, ph - 16, pitch_ln)
-			rl.DrawLine(px + 8, py + ph/2, px + pw - 8, py + ph/2, pitch_ln)
-			rl.DrawCircleLines(px + pw/2, py + ph/2, 42, pitch_ln)
-			rl.DrawRectangleLines(px + pw/4, py + 8, pw/2, 68, pitch_ln)
-			rl.DrawRectangleLines(px + pw/4, py + ph - 76, pw/2, 68, pitch_ln)
-			rl.DrawRectangleLines(px + pw*3/8, py + 8, pw/4, 24, pitch_ln)
-			rl.DrawRectangleLines(px + pw*3/8, py + ph - 32, pw/4, 24, pitch_ln)
-
-			coords := formation_coords(app.user_tactic.formation)
-			if app.tactics_tab > 0 && app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics) {
-				pt := app.pct_tactics[app.selected_pct_idx]
-				if app.tactics_tab == 1 {coords = pt.with_ball}
-				else if app.tactics_tab == 2 {coords = pt.without_ball}
-			}
-			for s in 0..<11 {
-				sx := f32(px + 12) + coords[s][0] * f32(pw - 24)
-				sy := f32(py + 12) + coords[s][1] * f32(ph - 34)
-				c_fill := s == 0 ? rl.Color{0, 148, 0, 255} : kit.bg
-				c_ring := s == 0 ? rl.BLACK : kit.fg
-				sh_num := s + 1
-				if s < sq.starter_n && sq.starters[s] >= 0 && sq.starters[s] < len(tw.profiles) {
-					sh_num = player_shirt_num(&app, tw.profiles[sq.starters[s]].staff_id, s + 1)
-				}
-				rl.DrawCircle(i32(sx), i32(sy), 13, c_fill)
-				rl.DrawCircleLines(i32(sx), i32(sy), 13, c_ring)
-				ui_text_center(&app.media, fmt.tprintf("%d", sh_num), sx, sy - 6, 12, c_ring, .Narrow_Bold, false)
-				if s < sq.starter_n {
-					g_pl := sq.starters[s]
-					if g_pl >= 0 && g_pl < len(tw.profiles) {
-						ui_text_center(&app.media, player_surname(&app, tw.profiles[g_pl].staff_id), sx, sy + 14, 11, th.text_yellow, .Narrow_Bold, true)
-					}
-				}
-			}
-
-			// Bottom purple tabs
-			t4 := (cw - 9) / 4
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t4, bot_tab_h}, "Squad") && !app.confirm_quit {switch_view(&app, .Squad)}
-			if draw_cm_purple_tab(&app.media, {cx + t4 + 3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(&app, .Inbox)}
-			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*2, bot_tab_y, t4, bot_tab_h}, "League Table") && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
+		case .Penalty_Takers:
+			draw_penalty_takers_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Transfers:
-			tw := managed_world(&app)
-			mt_info := tw.teams[app.mw.managed_team]
-			draw_cm_floating_banner(&app.media, banner_r, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, "Player & Staff Search",
-				fmt.tprintf("Budget %s", fmt_money(mt_info.transfer_budget)))
-
-			if draw_cm_purple_tab(&app.media, {cx, tab_y, 72, tab_h}, app.search_staff_mode ? "Staff" : "Players", true) && !app.confirm_quit {
-				app.search_staff_mode = !app.search_staff_mode; app.list_scroll = 0
-			}
-			for fl, fidx in ([5]string{"ALL", "GK", "DEF", "MID", "FWD"}) {
-				if draw_cm_purple_tab(&app.media, {cx + 76 + f32(fidx * 46), tab_y, 44, tab_h}, fl, !app.search_staff_mode && app.transfer_pos_filt == fidx) && !app.confirm_quit {
-					app.search_staff_mode = false; app.transfer_pos_filt = fidx; app.list_scroll = 0
-				}
-			}
-			if draw_cm_purple_tab(&app.media, {cx + 310, tab_y, 108, tab_h}, "Wonderkids", !app.search_staff_mode && app.scout_wonderkids) && !app.confirm_quit {
-				app.search_staff_mode = false; app.scout_wonderkids = !app.scout_wonderkids; app.list_scroll = 0
-			}
-			if draw_cm_purple_tab(&app.media, {cx + 422, tab_y, 92, tab_h}, "Bosman", !app.search_staff_mode && app.scout_bosman) && !app.confirm_quit {
-				app.search_staff_mode = false; app.scout_bosman = !app.scout_bosman; app.list_scroll = 0
-			}
-			if draw_cm_purple_tab(&app.media, {cx + 518, tab_y, 96, tab_h}, "Shortlist", !app.search_staff_mode && app.search_tab == 1) && !app.confirm_quit {
-				app.search_staff_mode = false; app.search_tab = app.search_tab == 1 ? 0 : 1; app.list_scroll = 0
-			}
-			// Live Text Search box (click to type player/staff/club name!)
-			srch_r := rl.Rectangle{cx + 620, tab_y + 3, cw - 620, tab_h - 6}
-			rl.DrawRectangleRec(srch_r, rl.Color{14, 18, 26, 235})
-			rl.DrawRectangleLinesEx(srch_r, 1.5, app.search_typing ? th.text_yellow : rl.Color{72, 92, 138, 220})
-			if !app.confirm_quit && rl.IsMouseButtonPressed(.LEFT) {
-				app.search_typing = rl.CheckCollisionPointRec(rl.GetMousePosition(), srch_r)
-			}
-			if app.search_typing && !app.confirm_quit {
-				poll_text_input(app.search_query_buf[:], &app.search_query_len)
-			}
-			q_str := string(app.search_query_buf[:app.search_query_len])
-			if app.search_query_len == 0 && !app.search_typing {
-				ui_text(&app.media, "Search name...", srch_r.x + 8, srch_r.y + 6, 13, th.text_muted, .Narrow)
-			} else {
-				ui_text(&app.media, app.search_typing ? fmt.tprintf("%s|", q_str) : q_str, srch_r.x + 8, srch_r.y + 6, 13, th.text_yellow, .Narrow_Bold, true)
-			}
-
-			// Grey beveled column headers + authentic scrollbar + clickable Player Profile!
-			tp_y := tab_y + tab_h + 6
-			tp_h := bot_tab_y - tp_y - 6
-			rl.DrawRectangle(i32(cx), i32(tp_y), i32(cw), i32(tp_h), th.panel_bg)
-
-			split_x := cx + cw - 236
-			hy := tp_y + 4
-			if app.search_staff_mode {
-				// Staff Search mode (Managers, Asst. Managers, Coaches, Scouts, Physios from staff.dat!)
-				draw_cm_col_hdr(&app.media, {cx + 4, hy, 220, 21}, "Staff Name")
-				draw_cm_col_hdr(&app.media, {cx + 226, hy, 200, 21}, "Club")
-				draw_cm_col_hdr(&app.media, {cx + 428, hy, 120, 21}, "Role")
-				draw_cm_col_hdr(&app.media, {split_x + 4, hy, cw - (split_x - cx) - 8, 21}, "Tip")
-				staff_hits := make([dynamic]Staff_Search_Row, 0, 256, context.temp_allocator)
-				q_low := strings.to_lower(q_str, context.temp_allocator)
-				for si in 0..<db.staff_count(&app.database) {
-					off := si * db.STAFF_DISK_RECORD_SIZE
-					if off + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-					job := app.database.staff_raw[off + 61]
-					if job < 1 || job > 9 {continue}
-					st, ok := db.staff_at(&app.database, si)
-					if !ok {continue}
-					fn, _ := db.first_name(&app.database, st.first_name_id)
-					sn, _ := db.second_name(&app.database, st.second_name_id)
-					nm := fmt.tprintf("%s %s", latin1_to_utf8(fn, context.temp_allocator), latin1_to_utf8(sn, context.temp_allocator))
-					det := st.club_id >= 0 ? lookup_club_detail(&app.database, st.club_id) : Club_Detail_Info{}
-					cname := len(det.short_name) > 0 ? det.short_name : "Unemployed"
-					if len(q_low) > 0 {
-						if !strings.contains(strings.to_lower(nm, context.temp_allocator), q_low) &&
-						   !strings.contains(strings.to_lower(cname, context.temp_allocator), q_low) {continue}
-					}
-					role_s := "Staff"
-					switch job {
-					case 1: role_s = "Chairman"
-					case 2: role_s = "Managing Dir."
-					case 3: role_s = "General Mgr"
-					case 4: role_s = "Dir. Football"
-					case 5: role_s = "Manager"
-					case 6: role_s = "Asst. Manager"
-					case 7: role_s = "Coach"
-					case 8: role_s = "Scout"
-					case 9: role_s = "Physio"
-					}
-					append(&staff_hits, Staff_Search_Row{staff_idx = si, staff_id = st.id, name = nm, club_name = cname, role = role_s})
-					if len(staff_hits) >= 240 {break}
-				}
-				vis_s := max(10, int((tp_h - 32) / 24))
-				draw_cm_scrollbar(&app.media, split_x - 24, hy + 24, tp_h - 30, &app.list_scroll, len(staff_hits), vis_s, app.confirm_quit)
-				sc_off := clamp(app.list_scroll, 0, max(0, len(staff_hits) - vis_s))
-				for idx in 0..<min(vis_s, len(staff_hits) - sc_off) {
-					sh := staff_hits[sc_off + idx]
-					ry := hy + 25 + f32(idx * 24)
-					sr := rl.Rectangle{cx + 4, ry, split_x - cx - 32, 22}
-					hov_s := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), sr)
-					if hov_s {rl.DrawRectangleRec(sr, th.row_hover)}
-					if hov_s && rl.IsMouseButtonPressed(.LEFT) {
-						app.selected_staff_idx = sh.staff_idx
-						switch_view(&app, .Staff_Profile)
-						break
-					}
-					ui_text(&app.media, sh.name, cx + 8, ry + 3, 13, hov_s ? th.text_yellow : th.text_white, .Narrow_Bold, true)
-					ui_text(&app.media, sh.club_name, cx + 228, ry + 3, 13, th.text_yellow)
-					ui_text(&app.media, sh.role, cx + 432, ry + 3, 13, th.text_cyan, .Narrow_Bold)
-				}
-				_ = ui_text_wrapped(&app.media, "Click any Staff member to view their profile and hire them to your club (£50K).", split_x + 8, hy + 30, cw - (split_x - cx) - 16, 18, 12, th.text_muted)
-			} else {
-			draw_cm_col_hdr(&app.media, {cx + 4, hy, 180, 21}, "Player")
-			draw_cm_col_hdr(&app.media, {cx + 186, hy, 156, 21}, "Club")
-			draw_cm_col_hdr(&app.media, {cx + 344, hy, 42, 21}, "Pos")
-			draw_cm_col_hdr(&app.media, {cx + 388, hy, 38, 21}, "Age")
-			draw_cm_col_hdr(&app.media, {cx + 428, hy, 42, 21}, "CA")
-			draw_cm_col_hdr(&app.media, {cx + 472, hy, 78, 21}, "Fee")
-			draw_cm_col_hdr(&app.media, {split_x + 4, hy, cw - (split_x - cx) - 8, 21}, "Recent Transfers")
-
-			// Advanced Filter quick-toggles inside right panel (Max Age & Max Fee)
-			age_lbl := app.search_max_age == 0 ? "Max Age: Any" : fmt.tprintf("Max Age: <=%d", app.search_max_age)
-			fee_lbl := app.search_max_fee_m == 0 ? "Max Fee: Any" : fmt.tprintf("Max Fee: <=£%dM", app.search_max_fee_m)
-			if draw_cm_small_btn(&app.media, {split_x + 6, tp_y + tp_h - 62, cw - (split_x - cx) - 12, 24}, age_lbl, app.search_max_age > 0) && !app.confirm_quit {
-				if app.search_max_age == 0 {app.search_max_age = 21}
-				else if app.search_max_age == 21 {app.search_max_age = 25}
-				else if app.search_max_age == 25 {app.search_max_age = 30}
-				else {app.search_max_age = 0}
-				app.list_scroll = 0
-			}
-			if draw_cm_small_btn(&app.media, {split_x + 6, tp_y + tp_h - 32, cw - (split_x - cx) - 12, 24}, fee_lbl, app.search_max_fee_m > 0) && !app.confirm_quit {
-				if app.search_max_fee_m == 0 {app.search_max_fee_m = 1}
-				else if app.search_max_fee_m == 1 {app.search_max_fee_m = 5}
-				else if app.search_max_fee_m == 5 {app.search_max_fee_m = 15}
-				else {app.search_max_fee_m = 0}
-				app.list_scroll = 0
-			}
-
-			eff_max_age := app.scout_wonderkids ? 21 : app.search_max_age
-			raw_hits := season.search_players(&app.mw, season.Scout_Query{
-				pos_filter = app.transfer_pos_filt, max_age = eff_max_age,
-				min_ca = (app.search_query_len > 0 || app.search_tab == 1) ? i16(1) : (app.scout_bosman ? i16(90) : (app.scout_wonderkids ? i16(100) : i16(125))),
-				bosman_only = app.scout_bosman, exclude_div = app.mw.managed_div, exclude_team = app.mw.managed_team, limit = 400,
-			}, context.temp_allocator)
-			hits := make([dynamic]season.Scout_Hit, 0, len(raw_hits), context.temp_allocator)
-			q_low := strings.to_lower(q_str, context.temp_allocator)
-			for rh in raw_hits {
-				if app.search_tab == 1 && !app.shortlist[rh.staff_id] {continue}
-				if app.search_max_fee_m > 0 && rh.asking_fee > i64(app.search_max_fee_m) * 1_000_000 {continue}
-				if len(q_low) > 0 {
-					pn_low := strings.to_lower(player_name(&app, rh.staff_id), context.temp_allocator)
-					cn_low := strings.to_lower(rh.club_name, context.temp_allocator)
-					if !strings.contains(pn_low, q_low) && !strings.contains(cn_low, q_low) {continue}
-				}
-				append(&hits, rh)
-			}
-			vis_t := max(10, int((tp_h - 32) / 24))
-			draw_cm_scrollbar(&app.media, split_x - 24, hy + 24, tp_h - 30, &app.list_scroll, len(hits), vis_t, app.confirm_quit)
-			max_sc := max(0, len(hits) - vis_t)
-			sc_off := clamp(app.list_scroll, 0, max_sc)
-			for idx in 0..<min(vis_t, len(hits) - sc_off) {
-				h := hits[sc_off + idx]
-				pos := h.pos_id == 1 ? "GK" : (h.pos_id == 2 ? "DEF" : (h.pos_id == 3 ? "MID" : "FWD"))
-				fee_s := h.asking_fee == 0 ? "FREE" : fmt_money(h.asking_fee)
-				ry := hy + 25 + f32(idx * 24)
-				click_r := rl.Rectangle{cx + 4, ry, split_x - cx - 102, 22}
-				hov := !app.confirm_quit && rl.CheckCollisionPointRec(rl.GetMousePosition(), click_r)
-				if hov {rl.DrawRectangleRec(click_r, th.row_hover)}
-				if hov && rl.IsMouseButtonPressed(.LEFT) {
-					app.selected_div = h.div_idx
-					app.selected_team = app.mw.divisions[h.div_idx].profiles[h.player_g].team_idx
-					app.selected_player_g = h.player_g
-					switch_view(&app, .Player_Profile)
-				}
-				col := h.asking_fee == 0 ? rl.Color{136, 240, 170, 255} : th.text_white
-				ui_text(&app.media, player_name(&app, h.staff_id), cx + 8, ry + 3, 13, hov ? th.text_yellow : col, .Narrow_Bold, true)
-				ui_text(&app.media, h.club_name, cx + 188, ry + 3, 13, th.text_muted)
-				ui_text_center(&app.media, pos, cx + 365, ry + 3, 12, th.text_yellow, .Narrow_Bold)
-				ui_text_center(&app.media, fmt.tprintf("%d", h.age), cx + 407, ry + 3, 13, th.text_white)
-				ui_text_center(&app.media, fmt.tprintf("%d", h.ca), cx + 449, ry + 3, 13, th.text_yellow, .Narrow_Bold)
-				ui_text_right(&app.media, fee_s, cx + 546, ry + 3, 13, rl.Color{136, 240, 168, 255})
-				can_afford := h.asking_fee <= mt_info.transfer_budget && !app.has_live_match
-				if draw_cm_small_btn(&app.media, {split_x - 94, ry + 1, 66, 21}, h.asking_fee == 0 ? "Sign" : "Buy", false, can_afford) && !app.confirm_quit {
-					res := season.attempt_multi_league_transfer(&app.mw, app.mw.managed_div, app.mw.managed_team, h.div_idx, h.player_g, h.asking_fee)
-					set_status(&app, res == .Accepted ? fmt.tprintf("Signed %s (%s)!", player_name(&app, h.staff_id), fee_s) : fmt.tprintf("Transfer failed: %v", res))
-				}
-			}
-
-			tr_start := max(0, len(tw.transfers) - vis_t)
-			for i in tr_start..<len(tw.transfers) {
-				tr := tw.transfers[i]
-				ry := hy + 25 + f32((i - tr_start) * 24)
-				ui_text(&app.media, fmt.tprintf("%s -> %s (%s)", player_name(&app, tr.staff_id), tw.teams[tr.to_team_idx].name, fmt_money(tr.fee)),
-					split_x + 6, ry + 3, 12, th.text_muted)
-			}
-			} // end else Players search
-
-			t4 := (cw - 9) / 4
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t4, bot_tab_h}, "Squad") && !app.confirm_quit {switch_view(&app, .Squad)}
-			if draw_cm_purple_tab(&app.media, {cx + t4 + 3, bot_tab_y, t4, bot_tab_h}, "Tactics") && !app.confirm_quit {switch_view(&app, .Tactics)}
-			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*2, bot_tab_y, t4, bot_tab_h}, "League Table") && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(&app, .Inbox)}
+			draw_player_staff_search_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Cup:
 			prem := &app.mw.divisions[0]
@@ -3841,53 +3662,7 @@ app_update_and_draw :: proc() -> bool {
 			}
 
 		case .Europe:
-			ec := &app.mw.euro_cup
-			ewin := len(ec.winner_name) > 0 ? ec.winner_name : "In Progress"
-			draw_cm_floating_banner(&app.media, banner_r, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, "European Champions Cup",
-				fmt.tprintf("Season %d  •  %s", app.mw.season_num, ewin))
-			t4 := (cw - 9) / 4
-			if draw_cm_purple_tab(&app.media, {cx, tab_y, t4, tab_h}, "League Table") && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + t4 + 3, tab_y, t4, tab_h}, "Fixtures") && !app.confirm_quit {switch_view(&app, .Fixtures)}
-			if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*2, tab_y, t4, tab_h}, "FA Cup") && !app.confirm_quit {switch_view(&app, .Cup)}
-			_ = draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, tab_y, t4, tab_h}, "Champions Cup", true)
-
-			tp_y := tab_y + tab_h + 6
-			tp_h := bot_bar_y - tp_y - 10
-			rl.DrawRectangle(i32(cx), i32(tp_y), i32(cw), i32(tp_h), th.panel_bg)
-			for tie, i in ec.ties {
-				if i >= 15 {break}
-				ry := tp_y + 8 + f32(i * 24)
-				hc := ec.clubs[tie.home_idx]; ac := ec.clubs[tie.away_idx]
-				res_str := "v"
-				if tie.played {
-					if tie.penalties {res_str = fmt.tprintf("%d-%d (p)", tie.home_goals, tie.away_goals)}
-					else if tie.extra_time {res_str = fmt.tprintf("%d-%d (aet)", tie.home_goals, tie.away_goals)}
-					else {res_str = fmt.tprintf("%d - %d", tie.home_goals, tie.away_goals)}
-				}
-				draw_cm_blue_badge(&app.media, {cx + 8, ry, 112, 20}, season.euro_round_name(tie.round))
-				ui_text(&app.media, fmt_cm_date(tie.match_date), cx + 130, ry + 3, 13, th.text_muted)
-				col := tie.round == 4 ? th.text_yellow : ((hc.is_english || ac.is_english) ? rl.Color{136, 240, 175, 255} : th.text_white)
-				ui_text_right(&app.media, hc.name, cx + 470, ry + 3, 14, col, .Narrow_Bold, true)
-				draw_cm_pts_badge(&app.media, {cx + 482, ry, 80, 20}, res_str)
-				ui_text(&app.media, ac.name, cx + 574, ry + 3, 14, col, .Narrow_Bold, true)
-			}
-			hist_y := tp_y + tp_h - 140
-			ui_text(&app.media, "Past Seasons Honours", cx + 12, hist_y, 15, th.text_yellow, .Narrow_Bold, true)
-			rl.DrawLine(i32(cx + 8), i32(hist_y + 20), i32(cx + cw - 8), i32(hist_y + 20), th.line_col)
-			if len(app.mw.history) == 0 {
-				ui_text(&app.media, "Complete Season 1 to record league champions, European winners, and promotion/relegation.", cx + 12, hist_y + 28, 13, th.text_muted)
-			} else {
-				h_start := max(0, len(app.mw.history) - 3)
-				for i in h_start..<len(app.mw.history) {
-					hon := app.mw.history[i]
-					ry := hist_y + 26 + f32((i - h_start) * 34)
-					ui_text(&app.media, fmt.tprintf("S%d  Prem: %s  •  Div1: %s  •  FA: %s  •  Euro: %s",
-						hon.season_num, hon.premier_champion, hon.first_div_champion, hon.fa_cup_winner, hon.euro_cup_winner), cx + 12, ry, 13, th.text_white, .Narrow_Bold)
-					ui_text(&app.media, fmt.tprintf("Up: %s, %s, %s  |  Down: %s, %s, %s",
-						hon.promoted_names[0], hon.promoted_names[1], hon.promoted_names[2],
-						hon.relegated_names[0], hon.relegated_names[1], hon.relegated_names[2]), cx + 22, ry + 15, 12, th.text_muted)
-				}
-			}
+			draw_europe_champions_cup_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Fixtures:
 			// Exact User Screen 3: Club-colored banner + 5 purple tabs + grey season/filter toolbar + yellow "Season 2001/2" bar + blue date pills + white opponent + cyan H/A + yellow comp + purple score pill!
@@ -3899,25 +3674,22 @@ app_update_and_draw :: proc() -> bool {
 				draw_cm_floating_banner(&app.media, banner_r, rl.Color{242, 244, 248, 255}, rl.Color{0, 56, 172, 255}, fmt.tprintf("%s Fixtures", fw.competition_name))
 			}
 
-			t5 := (cw - 12) / 5
-			if draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad") && !app.confirm_quit {switch_view(&app, .Squad)}
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "Transfers") && !app.confirm_quit {switch_view(&app, .Transfers)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match") && !app.confirm_quit {switch_view(&app, .Next_Match)}
-			_ = draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Fixtures", true)
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, "Finances & Info") && !app.confirm_quit {switch_view(&app, .Finances)}
+			draw_club_top_tabs(&app, cx, cw, tab_y, tab_h, 3)
 
-			// Grey beveled toolbar matching Screen 3 (<< Season | Season >> | My Club / All | Division ▼)
+			// Authentic CrossOver toolbar: << Season | Season >> | Cancel | Arrange ▼
 			tb_y := tab_y + tab_h + 4
 			_ = draw_cm_grey_btn(&app.media, {cx, tb_y, 134, 22}, "<< Season", false, 12)
 			_ = draw_cm_grey_btn(&app.media, {cx + 138, tb_y, 134, 22}, "Season >>", false, 12)
-			if draw_cm_grey_btn(&app.media, {cx + cw - 332, tb_y, 152, 22}, app.fixtures_my_only ? "Show All League" : "Show My Club", true, 12) && !app.confirm_quit {
-				app.fixtures_my_only = !app.fixtures_my_only
-				app.list_scroll = 0
+			can_cancel_fr := app.fixtures_my_only && app.fixtures_sel_friendly >= 0 && app.fixtures_sel_friendly < len(app.friendlies) && !app.friendlies[app.fixtures_sel_friendly].played
+			if draw_cm_grey_btn(&app.media, {cx + cw - 280, tb_y, 136, 22}, "Cancel", can_cancel_fr, 12) && !app.confirm_quit && can_cancel_fr {
+				ordered_remove(&app.friendlies, app.fixtures_sel_friendly)
+				app.fixtures_sel_friendly = -1
+				set_status(&app, "Cancelled scheduled friendly match.")
 			}
-			if draw_cm_dropdown_btn(&app.media, {cx + cw - 176, tb_y, 176, 22}, fw.competition_name) && !app.confirm_quit {
-				app.fixtures_my_only = false
-				app.view_div = (app.view_div + 1) % max(1, app.mw.active_divisions)
-				app.list_scroll = 0
+			arr_r := rl.Rectangle{cx + cw - 140, tb_y, 140, 22}
+			if draw_cm_dropdown_btn(&app.media, arr_r, "Arrange") && !app.confirm_quit && app.fixtures_my_only {
+				arr_items := [4]string{"Home Friendly", "Away Friendly", "Tour", "Tournament"}
+				open_dropdown(&app.dropdown, .Fixtures_Arrange, arr_r, arr_items[:])
 			}
 
 			// Build unified fixtures list: Pre-Season Friendlies first (in July), then League Fixtures (from Aug 18!)
@@ -3947,8 +3719,16 @@ app_update_and_draw :: proc() -> bool {
 				ry := tp_y + 36 + f32(i * 26)
 				if row_i < n_fr {
 					fr := app.friendlies[row_i]
+					fr_rr := rl.Rectangle{cx + 6, ry, cw - 36, 23}
+					sel_fr := app.fixtures_sel_friendly == row_i
+					hov_fr := !app.confirm_quit && !fr.played && rl.CheckCollisionPointRec(rl.GetMousePosition(), fr_rr)
+					if sel_fr {rl.DrawRectangleRec(fr_rr, th.cm_crimson)}
+					else if hov_fr {rl.DrawRectangleRec(fr_rr, th.row_hover)}
+					if hov_fr && rl.IsMouseButtonPressed(.LEFT) {
+						app.fixtures_sel_friendly = sel_fr ? -1 : row_i
+					}
 					draw_cm_blue_badge(&app.media, {cx + 6, ry, 128, 22}, fmt_cm_short_date(fr.match_date))
-					ui_text(&app.media, fr.opponent, cx + 148, ry + 3, 16, rl.WHITE, .Narrow_Bold, true)
+					ui_text(&app.media, fr.opponent, cx + 148, ry + 3, 16, sel_fr ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
 					ui_text_center(&app.media, fr.nation_tag, cx + cw * 0.49, ry + 4, 14, th.text_yellow, .Narrow_Bold, true)
 					ui_text_center(&app.media, fr.is_home ? "H" : "A", cx + cw * 0.56, ry + 4, 15, th.text_cyan, .Narrow_Bold, true)
 					ui_text(&app.media, "Friendly", cx + cw * 0.59, ry + 4, 14, rl.Color{72, 188, 255, 255}, .Narrow_Bold, true)
@@ -3988,18 +3768,15 @@ app_update_and_draw :: proc() -> bool {
 				}
 			}
 
-			// Bottom 5 purple tabs wired to real screens!
-			if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Tactics") && !app.confirm_quit {switch_view(&app, .Tactics)}
-			if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Training") && !app.confirm_quit {switch_view(&app, .Training)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "General Info") && !app.confirm_quit {switch_view(&app, .Club_Info)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, fw.competition_name) && !app.confirm_quit {switch_view(&app, .Table)}
-			if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "Finances") && !app.confirm_quit {switch_view(&app, .Finances)}
+			// Bottom 5 authentic CM 01/02 club tabs!
+			draw_club_bottom_tabs(&app, cx, cw, bot_tab_y, bot_tab_h, fw.competition_name)
 
 		case .Finances:
-			draw_finances_board_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+			draw_unified_finances_info_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Club_Info:
-			draw_club_info_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+			app.finances_info_view = 0
+			draw_unified_finances_info_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Manager_Profile:
 			draw_manager_profile_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
@@ -4041,7 +3818,7 @@ app_update_and_draw :: proc() -> bool {
 			draw_staff_profile_view(&app, cx, cw, bot_bar_y)
 
 		case .Intl_Tournament:
-			draw_intl_tournament_view(&app, cx, cw, bot_bar_y)
+			draw_intl_tournament_v2_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Selected_Leagues:
 			draw_selected_leagues_view(&app, cx, cw, bot_bar_y)
@@ -4205,18 +3982,49 @@ app_update_and_draw :: proc() -> bool {
 			draw_matchday_results_view(&app, cx, cw, bot_bar_y)
 
 		case .Nations_Clubs:
-			draw_nations_clubs_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+			draw_nations_clubs_v2_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
 
 		case .Match_Day:
 			draw_match_day_view(&app, cx, cw, tab_y, bot_bar_y)
+
+		case .Club_Transfers:
+			draw_club_transfers_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
+		case .Past_Meetings:
+			draw_past_meetings_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
+		case .No_Recent_Matches:
+			draw_no_recent_matches_view(&app, cx, cw, tab_y, bot_bar_y)
+
+		case .Club_History:
+			draw_club_history_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
+		case .Friendly_Arrange:
+			draw_friendly_arrange_view(&app, cx, cw, tab_y, bot_bar_y)
+
+		case .Division_History:
+			draw_division_history_view(&app, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h)
+
+		case .Division_Awards:
+			draw_division_awards_view(&app, cx, cw, tab_y, bot_bar_y)
+
+		case .FIFA_Rankings:
+			draw_fifa_rankings_view(&app, cx, cw, tab_y, bot_bar_y)
+
+		case .Find_Browser:
+			draw_find_browser_view(&app, cx, cw, tab_y, tab_h, bot_bar_y)
+
+		case .Global_History:
+			draw_global_history_view(&app, cx, cw, tab_y, tab_h, bot_bar_y)
 		}
 
 		// Authentic CM 01/02 contextual bottom grey beveled bar:
 		//   - Match Day (main): Stadium / Live Commentary ticker bar (drawn inside draw_match_day_view!)
 		//   - In-Match Tactics: Cancel | Ok (returns to Match Day in Paused state, exact CrossOver!)
+		//   - Tactics:          Cancel | Ok (Cancel restores snapshot, Ok commits and returns!)
 		//   - Please Confirm:   No | Yes (Yes launches Match Day!)
 		//   - All other views:  Back | Next (Next disabled unless contextual, Continue Game is on sidebar!)
-		modal_ok := !app.confirm_quit && app.save_dialog.mode == .None
+		modal_ok := !app.confirm_quit && app.save_dialog.mode == .None && !app.tactic_team_inst_open && !app.training_coaches_open && !app.printout_modal_open && !app.arrange_tour_modal
 		if app.view == .Match_Day && app.in_match_tactics_side >= 0 {
 			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
 				app.in_match_tactics_side = -1
@@ -4230,6 +4038,113 @@ app_update_and_draw :: proc() -> bool {
 				app.live_match.auto_pause_reason = ""
 				// Exact CM 01/02 behavior: match remains PAUSED until user clicks Resume Match!
 				app.match_playing = false
+			}
+		} else if app.view == .Tactics {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
+				if app.tactic_session_active {
+					app.custom_xi = app.tactic_bk_xi
+					app.user_tactic = app.tactic_bk_tactic
+					app.captain_slot = app.tactic_bk_captain
+					app.selected_pct_idx = app.tactic_bk_pct_idx
+					app.tactic_passing = app.tactic_bk_passing
+					app.tactic_pressing = app.tactic_bk_pressing
+					app.tactic_offside = app.tactic_bk_offside
+					app.tactic_counter = app.tactic_bk_counter
+					app.tactic_men_behind = app.tactic_bk_men_behind
+					app.tactic_roles = app.tactic_bk_roles
+					app.tactic_player_inst = app.tactic_bk_player_inst
+					app.tactic_session_active = false
+				}
+				ret := app.tactic_return_view
+				if ret == .Tactics || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
+				app.tactic_session_active = false
+				ret := app.tactic_return_view
+				if ret == .Tactics || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+		} else if app.view == .Transfers {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
+				ret := app.search_return_view
+				if ret == .Transfers || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
+				ret := app.search_return_view
+				if ret == .Transfers || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+		} else if app.view == .Training {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
+				ret := app.training_return_view
+				if ret == .Training || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
+				ret := app.training_return_view
+				if ret == .Training || ret == .Main_Menu {ret = .Squad}
+				switch_view(&app, ret, false)
+			}
+		} else if app.view == .Friendly_Arrange {
+			if app.arrange_kind <= 1 && app.arrange_step == 2 {
+				if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "No", true) && modal_ok {
+					app.arrange_step = 1
+				}
+				if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Yes", true) && modal_ok {
+					if app.arrange_date_n > 0 {
+						insert_friendly_sorted(&app, Preseason_Friendly{
+							match_date = app.arrange_dates[0],
+							opponent   = fmt.aprintf("%s ?", app.arrange_pick_club),
+							nation_tag = "",
+							is_home    = app.arrange_kind == 0,
+						})
+						set_status(&app, fmt.tprintf("Invited %s for a friendly match!", app.arrange_pick_club))
+					}
+					switch_view(&app, .Fixtures)
+				}
+			} else {
+				left_lbl := app.arrange_step > 0 ? "Back" : "Cancel"
+				if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, left_lbl, true) && modal_ok {
+					if app.arrange_step > 0 {app.arrange_step -= 1} else {switch_view(&app, .Fixtures)}
+				}
+				can_next := (app.arrange_kind <= 1 && app.arrange_step == 0 && app.arrange_date_n > 0) ||
+				            (app.arrange_kind == 2 && app.arrange_step == 1 && app.arrange_date_n > 0) ||
+				            (app.arrange_kind == 3 && app.arrange_date_n > 0)
+				if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Next", can_next) && modal_ok && can_next {
+					if app.arrange_kind <= 1 {
+						app.arrange_step = 1
+						app.list_scroll = 0
+					} else if app.arrange_kind == 2 {
+						for di in 0..<app.arrange_date_n {
+							insert_friendly_sorted(&app, Preseason_Friendly{
+								match_date = app.arrange_dates[di],
+								opponent   = "Tba",
+								nation_tag = app.arrange_nation_tag,
+								is_home    = false,
+							})
+						}
+						set_status(&app, fmt.tprintf("Arranged %d-match Tour of %s!", app.arrange_date_n, app.arrange_nation_name))
+						switch_view(&app, .Fixtures)
+					} else if app.arrange_kind == 3 {
+						t_nm := string(app.arrange_tour_name_buf[:app.arrange_tour_name_len])
+						for di in 0..<app.arrange_date_n {
+							insert_friendly_sorted(&app, Preseason_Friendly{
+								match_date = app.arrange_dates[di],
+								opponent   = len(t_nm) > 0 ? strings.clone(t_nm) : "CM Cup",
+								nation_tag = "",
+								is_home    = true,
+							})
+						}
+						set_status(&app, fmt.tprintf("Arranged friendly tournament '%s'!", t_nm))
+						switch_view(&app, .Fixtures)
+					}
+				}
+			}
+		} else if app.view == .No_Recent_Matches {
+			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw, bot_bar_h}, "Ok", true) && modal_ok {
+				if e, ok := nav_go_back(&app.nav); ok {apply_nav_entry(&app, e)} else {switch_view(&app, .Squad)}
 			}
 		} else if app.view == .Pre_Match_Confirm {
 			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "No", true) && modal_ok {
@@ -4259,42 +4174,27 @@ app_update_and_draw :: proc() -> bool {
 			case .Inbox_Filter:
 				app.inbox_tab = dd_i; app.list_scroll = 0
 			case .Squad_View:
-				app.squad_view_mode = dd_i
-			case .Squad_Sort:
-				app.squad_sort_mode = dd_i; app.list_scroll = 0
-			case .Squad_Filter:
-				app.squad_filter_mode = dd_i; app.list_scroll = 0
-			case .Tactics_Pct:
-				if dd_i >= 0 && dd_i < len(app.pct_tactics) {
-					app.selected_pct_idx = dd_i
-					fn := app.pct_tactics[dd_i].filename
-					if strings.has_prefix(fn, "433") || strings.has_prefix(fn, "343") {app.user_tactic.formation = .F_433}
-					else if strings.has_prefix(fn, "352") {app.user_tactic.formation = .F_352}
-					else if strings.has_prefix(fn, "451") {app.user_tactic.formation = .F_451}
-					else if strings.has_prefix(fn, "532") || strings.has_prefix(fn, "sweeper") {app.user_tactic.formation = .F_532}
-					else {app.user_tactic.formation = .F_442}
-					set_status(&app, fmt.tprintf("Loaded original CM 01/02 tactic: %s", app.pct_tactics[dd_i].name))
-				}
-			case .Tactics_View:
-				app.tactics_view_mode = dd_i
-			case .Tactics_Edit:
 				switch dd_i {
-				case 0:
-					mns := [3]season.Mentality_Kind{.Defensive, .Normal, .Attacking}
-					next_m := 0
-					for mn, mi in mns {if mn == app.user_tactic.mentality {next_m = (mi + 1) % 3; break}}
-					app.user_tactic.mentality = mns[next_m]
-				case 1:
-					app.user_tactic.tackling = app.user_tactic.tackling == .Hard ? .Normal : .Hard
-				case 2: app.tactic_passing = (app.tactic_passing + 1) % 4
-				case 3: app.tactic_pressing = !app.tactic_pressing
-				case 4: app.tactic_offside = !app.tactic_offside
-				case 5: app.tactic_counter = !app.tactic_counter
-				case 6:
-					app.custom_xi = season.select_matchday_squad(managed_world(&app), app.mw.managed_team, app.user_tactic)
-					prune_and_fill_available_xi(&app, &app.custom_xi, 5)
-					app.custom_xi_ready = true
+				case 0: app.squad_view_mode = 2 // Traditional / Position(s)
+				case 1: app.squad_view_mode = 1 // Contract
+				case 2: app.squad_view_mode = 0 // Selection
+				case 3, 4, 5, 6: app.squad_view_mode = 3 // Stats / More Stats / Attributes / Other
+				case 8: switch_view(&app, .Penalty_Takers)
 				}
+			case .Squad_Sort:
+				if dd_i != 13 {app.squad_sort_mode = dd_i; app.list_scroll = 0}
+			case .Squad_Filter:
+				if dd_i >= 0 && dd_i <= 4 {app.squad_filter_mode = dd_i; app.list_scroll = 0}
+				else if dd_i >= 6 && dd_i <= 9 {app.squad_side_filter = dd_i - 6; app.list_scroll = 0}
+				else if dd_i == 11 {app.squad_avail_filter = app.squad_avail_filter == 1 ? 0 : 1; app.list_scroll = 0}
+				else if dd_i == 12 {app.squad_avail_filter = app.squad_avail_filter == 2 ? 0 : 2; app.list_scroll = 0}
+				else if dd_i == 14 {app.squad_inc_reserves = !app.squad_inc_reserves; app.list_scroll = 0}
+			case .Club_Transfers_View:
+				app.club_transfers_view = dd_i; app.list_scroll = 0
+			case .Finances_Info_View:
+				app.finances_info_view = dd_i; app.list_scroll = 0
+			case .Tactics_Pct, .Tactics_View, .Tactics_Edit:
+				handle_tactics_dropdown(&app, dd_id, dd_i)
 			case .Mgr_Stats_Nation:
 				app.mgr_stats_nation_mode = dd_i; app.mgr_stats_page = 0
 			case .Job_Info_View:
@@ -4350,9 +4250,18 @@ app_update_and_draw :: proc() -> bool {
 				case 2: switch_view(&app, .Tactics)
 				case 3: switch_view(&app, .Training)
 				}
+			case .Fixtures_Arrange:
+				start_friendly_arrange(&app, dd_i)
+			case .League_Team_Stats_View:
+				app.league_team_stat_mode = dd_i; app.list_scroll = 0
+			case .League_Hist_View:
+				app.div_hist_view = dd_i; app.list_scroll = 0
+			case .Training_Filter:
+				if dd_i >= 0 && dd_i <= 4 {app.training_filter_pos = dd_i; app.list_scroll = 0}
+				else if dd_i >= 6 && dd_i <= 9 {app.training_filter_side = dd_i - 6; app.list_scroll = 0}
 			case .Banner_Print:
-				export_current_view_to_txt(&app)
-			case .Hof_View, .Hof_File, .Fixtures_Div, .None:
+				open_printout_modal(&app, "squad_report.txt")
+			case .Hof_View, .Hof_File, .Fixtures_Div, .Training_Schedule, .Training_View, .Past_Meetings_View, .Past_Meetings_Filter, .None:
 			}
 		}
 
@@ -4361,6 +4270,10 @@ app_update_and_draw :: proc() -> bool {
 			draw_sidebar_popups(&app, sb_w)
 		}
 
+		draw_team_instructions_modal(&app, W, H)
+		draw_training_coaches_modal(&app, W, H)
+		draw_configure_tournament_modal(&app, W, H)
+		draw_printout_modal(&app, W, H)
 		draw_save_dialog_modal(&app, W, H)
 		draw_quit_confirm_modal(&app, W, H)
 		rl.EndDrawing()

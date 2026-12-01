@@ -21,6 +21,7 @@ Sidebar_Popup :: enum {
 	None,
 	Manager,
 	Competitions,
+	Nations_Clubs,
 	Find,
 	Options,
 }
@@ -844,19 +845,43 @@ draw_next_match_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, b
 	kit := club_kit_colors(&app.media, t.club_id)
 	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, kit.bg, kit.fg, t.name)
 
-	t5 := (cw - 12) / 5
-	if draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad") && !app.confirm_quit {switch_view(app, .Squad)}
-	if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "Transfers") && !app.confirm_quit {switch_view(app, .Transfers)}
-	_ = draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Next Match", true)
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Fixtures") && !app.confirm_quit {switch_view(app, .Fixtures)}
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, "Finances & Info") && !app.confirm_quit {switch_view(app, .Finances)}
+	draw_club_top_tabs(app, cx, cw, tab_y, tab_h, 2)
 
 	tb_y := tab_y + tab_h + 4
-	_ = draw_cm_grey_btn(&app.media, {cx, tb_y, 130, 22}, "<< Date", false, 12)
-	_ = draw_cm_grey_btn(&app.media, {cx + 134, tb_y, 130, 22}, "Date >>", false, 12)
-	_ = draw_cm_grey_btn(&app.media, {cx + cw - 144, tb_y, 144, 22}, "Past Meetings", false, 12)
+	ui_blocked := app.confirm_quit || app.dropdown.open_id != .None || app.printout_modal_open
+	if draw_cm_grey_btn(&app.media, {cx, tb_y, 130, 22}, "<< Date", app.next_match_offset > 0, 12) && !ui_blocked && app.next_match_offset > 0 {
+		app.next_match_offset -= 1
+	}
+	if draw_cm_grey_btn(&app.media, {cx + 134, tb_y, 130, 22}, "Date >>", true, 12) && !ui_blocked {
+		app.next_match_offset += 1
+	}
+	if draw_cm_grey_btn(&app.media, {cx + cw - 144, tb_y, 144, 22}, "Past Meetings", true, 12) && !ui_blocked {
+		switch_view(app, .Past_Meetings)
+	}
 
 	found, mdate, _, ctx, is_home, opp_name := find_next_user_match_info(app)
+	// If offset > 0, browse subsequent unplayed league fixtures
+	if app.next_match_offset > 0 {
+		skipped := 0
+		for f in sw.fixtures {
+			if f.played {continue}
+			if f.home_idx != app.selected_team && f.away_idx != app.selected_team {continue}
+			if skipped == app.next_match_offset - 1 {
+				found = true
+				mdate = f.match_date
+				is_home = f.home_idx == app.selected_team
+				opp_i := is_home ? f.away_idx : f.home_idx
+				opp_name = sw.teams[opp_i].name
+				ht := sw.teams[f.home_idx]
+				at := sw.teams[f.away_idx]
+				det_h := lookup_club_detail(&app.database, ht.club_id)
+				ref := pick_official_referee(app, mdate, ht.club_id, at.club_id)
+				ctx = season.build_match_context(.League, sw.competition_name, ht.name, at.name, ht.club_id, at.club_id, det_h.stadium_name, int(det_h.capacity), mdate, ref)
+				break
+			}
+			skipped += 1
+		}
+	}
 	sub_y := tb_y + 26
 	rl.DrawRectangle(i32(cx), i32(sub_y), i32(cw), 32, rl.Color{72, 76, 82, 185})
 	if found {
@@ -921,14 +946,7 @@ draw_next_match_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, b
 		}
 	}
 
-	// Bottom 5 authentic CM 01/02 club tabs (with right-pointing triangle!)
-	if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t5, bot_tab_h}, "Tactics >") && !app.confirm_quit {switch_view(app, .Tactics)}
-	if draw_cm_purple_tab(&app.media, {cx + t5 + 3, bot_tab_y, t5, bot_tab_h}, "Training >") && !app.confirm_quit {switch_view(app, .Training)}
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, bot_tab_y, t5, bot_tab_h}, "Last Match >") && !app.confirm_quit {
-		if app.last_match_report.valid {switch_view(app, .Match_Report)} else {switch_view(app, .Fixtures)}
-	}
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, bot_tab_y, t5, bot_tab_h}, sw.competition_name) && !app.confirm_quit {switch_view(app, .Table)}
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, bot_tab_y, t5, bot_tab_h}, "History >") && !app.confirm_quit {switch_view(app, .Club_Info)}
+	draw_club_bottom_tabs(app, cx, cw, bot_tab_y, bot_tab_h, sw.competition_name)
 }
 
 draw_pre_match_confirm_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32) {
@@ -1078,10 +1096,10 @@ draw_authentic_game_sidebar :: proc(app: ^App_State, sb_w, H: f32, advance_one: 
 		app.sidebar_popup = app.sidebar_popup == .Competitions ? .None : .Competitions
 	}
 
-	// Box 6: Nations & Clubs
-	if draw_cm_sidebar_box(&app.media, {bx, 256, bw, 46}, "Nations", "& Clubs", th.text_white, app.view == .Nations_Clubs) && !modal_blk {
-		app.sidebar_popup = .None
-		switch_view(app, .Nations_Clubs)
+	// Box 6: Nations & Clubs -> Cascading continent flyout!
+	if draw_cm_sidebar_box(&app.media, {bx, 256, bw, 46}, "Nations", "& Clubs", th.text_white, app.sidebar_popup == .Nations_Clubs || app.view == .Nations_Clubs) && !modal_blk {
+		app.sidebar_popup = app.sidebar_popup == .Nations_Clubs ? .None : .Nations_Clubs
+		app.nc_submenu_idx = -1
 	}
 
 	// Box 7: Find -> Green flyout menu!
@@ -1227,6 +1245,15 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 		append(&items, Popup_Item{label = "Worldwide Club", action_id = 2, has_submenu = true})
 		append(&items, Popup_Item{label = "European",       action_id = 3, has_submenu = true})
 		append(&items, Popup_Item{label = home_nat,         action_id = 4, has_submenu = true})
+	case .Nations_Clubs:
+		pop_y = 252
+		pop_w = 156
+		append(&items, Popup_Item{label = "Nations",     action_id = 0, has_submenu = true})
+		append(&items, Popup_Item{label = "Under-21s",   action_id = 1, has_submenu = true})
+		append(&items, Popup_Item{label = "Major Clubs", action_id = 2, has_submenu = true})
+		append(&items, Popup_Item{label = "League",      action_id = 3, has_submenu = true})
+		append(&items, Popup_Item{label = "Non-League",  action_id = 4, has_submenu = true})
+		append(&items, Popup_Item{label = "Other",       action_id = 5, has_submenu = true})
 	case .Find:
 		pop_y = 286
 		// Authentic CrossOver Find menu (2 sections, 1 divider)
@@ -1298,7 +1325,10 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 			ax := ir.x + ir.width - 12
 			ay := ir.y + 7
 			rl.DrawTriangle({ax, ay}, {ax, ay + 8}, {ax + 5, ay + 4}, rl.BLACK)
-			if hov {app.comp_submenu_idx = it.action_id}
+			if hov {
+				if app.sidebar_popup == .Competitions {app.comp_submenu_idx = it.action_id}
+				else if app.sidebar_popup == .Nations_Clubs {app.nc_submenu_idx = it.action_id}
+			}
 		}
 		if hov && rl.IsMouseButtonPressed(.LEFT) && !it.has_submenu {
 			clicked_action = it.action_id
@@ -1307,32 +1337,55 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 		row_band += 1
 	}
 
-	// Cascading submenu for Competitions (hover opens sub-flyout to the right!)
+	// Cascading submenu for Competitions & Nations & Clubs (hover opens sub-flyout to the right!)
 	sub_r := rl.Rectangle{}
 	if app.sidebar_popup == .Competitions && app.comp_submenu_idx >= 0 {
-		sub_items := make([dynamic]Popup_Item, 0, 12, context.temp_allocator)
+		sub_items := make([dynamic]Popup_Item, 0, 14, context.temp_allocator)
 		switch app.comp_submenu_idx {
 		case 0: // World Cup
-			append(&sub_items, Popup_Item{label = "FIFA World Cup",        action_id = 110})
-			append(&sub_items, Popup_Item{label = "World Cup Qualifiers",  action_id = 110})
+			append(&sub_items, Popup_Item{label = "World Cup",               action_id = 110})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (AFR)",   action_id = 117})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (ASI)",   action_id = 117})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (CON)",   action_id = 117})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (EUR)",   action_id = 117})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (OCE)",   action_id = 117})
+			append(&sub_items, Popup_Item{label = "World Cup Quals (SAM)",   action_id = 117})
+			append(&sub_items, Popup_Item{is_divider = true})
+			append(&sub_items, Popup_Item{label = "Awards",                  action_id = 118})
+			append(&sub_items, Popup_Item{label = "FIFA Rankings",           action_id = 119})
 		case 1: // International
-			append(&sub_items, Popup_Item{label = "European Championship", action_id = 111})
-			append(&sub_items, Popup_Item{label = "Copa America",          action_id = 112})
-			append(&sub_items, Popup_Item{label = "International Jobs",    action_id = 101})
+			append(&sub_items, Popup_Item{label = "Olympics",                action_id = 115})
+			append(&sub_items, Popup_Item{label = "European Championship",   action_id = 111})
+			append(&sub_items, Popup_Item{label = "Euro Ch'ship Quals",      action_id = 111})
+			append(&sub_items, Popup_Item{label = "African Nations",         action_id = 116})
+			append(&sub_items, Popup_Item{label = "Copa America",            action_id = 112})
+			append(&sub_items, Popup_Item{label = "OFC Nations Cup",         action_id = 116})
+			append(&sub_items, Popup_Item{label = "Asian Cup",               action_id = 116})
+			append(&sub_items, Popup_Item{label = "Confederations Cup",      action_id = 114})
+			append(&sub_items, Popup_Item{is_divider = true})
+			append(&sub_items, Popup_Item{label = "Awards",                  action_id = 118})
+			append(&sub_items, Popup_Item{label = "FIFA Rankings",           action_id = 119})
 		case 2: // Worldwide Club
-			append(&sub_items, Popup_Item{label = "Intercontinental Cup",  action_id = 114})
-			append(&sub_items, Popup_Item{label = "Club World Cup",        action_id = 114})
+			append(&sub_items, Popup_Item{label = "Intercontinental Cup",    action_id = 114})
+			append(&sub_items, Popup_Item{label = "Club World Championship", action_id = 114})
 		case 3: // European
-			append(&sub_items, Popup_Item{label = "European Champions Cup",action_id = 102})
-			append(&sub_items, Popup_Item{label = "UEFA Cup",              action_id = 113})
-			append(&sub_items, Popup_Item{label = "European Super Cup",    action_id = 102})
+			append(&sub_items, Popup_Item{label = "Champions Cup",           action_id = 102})
+			append(&sub_items, Popup_Item{label = "UEFA Cup",                action_id = 113})
+			append(&sub_items, Popup_Item{label = "Inter-Toto Cup",          action_id = 113})
+			append(&sub_items, Popup_Item{label = "Super Cup",               action_id = 102})
+			append(&sub_items, Popup_Item{is_divider = true})
+			append(&sub_items, Popup_Item{label = "Awards",                  action_id = 105})
+			append(&sub_items, Popup_Item{label = "UEFA Coefficients",       action_id = 119})
 		case 4: // Home Nation (e.g. England)
 			for d in 0..<min(8, app.mw.active_divisions) {
 				append(&sub_items, Popup_Item{label = app.mw.divisions[d].competition_name, action_id = 200 + d})
 			}
+			append(&sub_items, Popup_Item{label = "FA Cup",                  action_id = 103})
+			append(&sub_items, Popup_Item{label = "League Cup",              action_id = 103})
+			append(&sub_items, Popup_Item{label = "Vans Trophy",             action_id = 103})
+			append(&sub_items, Popup_Item{label = "Charity Shield",          action_id = 103})
 			append(&sub_items, Popup_Item{is_divider = true})
-			append(&sub_items, Popup_Item{label = "Domestic Cup (FA Cup)", action_id = 103})
-			append(&sub_items, Popup_Item{label = "League Player Stats",   action_id = 104})
+			append(&sub_items, Popup_Item{label = "Awards",                  action_id = 105})
 		}
 		sub_h: f32 = 6
 		for si in sub_items {sub_h += si.is_divider ? div_h : row_h}
@@ -1361,6 +1414,24 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 			}
 			sy += row_h
 			sb += 1
+		}
+	} else if app.sidebar_popup == .Nations_Clubs && app.nc_submenu_idx >= 0 {
+		conts := [6]string{"Africa", "Asia", "Europe", "North America", "Oceania", "South America"}
+		sub_h := f32(6) * row_h + 6
+		sub_w: f32 = 156
+		sub_x := pop_x + pop_w - 2
+		sub_y := pop_y + f32(app.nc_submenu_idx) * row_h
+		sub_r = rl.Rectangle{sub_x, sub_y, sub_w, sub_h}
+		draw_bevel_rect(sub_r, rl.Color{0, 146, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+		for cn, ci in conts {
+			sir := rl.Rectangle{sub_x + 2, sub_y + 3 + f32(ci)*row_h, sub_w - 4, row_h}
+			shov := rl.CheckCollisionPointRec(rl.GetMousePosition(), sir)
+			if shov {rl.DrawRectangleRec(sir, rl.Color{255, 255, 0, 255})}
+			else if ci % 2 == 1 {rl.DrawRectangleRec(sir, rl.Color{0, 130, 0, 255})}
+			ui_text(&app.media, cn, sir.x + 12, sir.y + 3, 13, rl.BLACK, .Narrow_Bold)
+			if shov && rl.IsMouseButtonPressed(.LEFT) {
+				clicked_action = app.nc_submenu_idx * 10 + ci
+			}
 		}
 	}
 
@@ -1432,25 +1503,43 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 			switch clicked_action {
 			case 100: switch_view(app, .Nations_Clubs)
 			case 101: app.job_info_view_mode = 0; switch_view(app, .Job_Information)
-			case 102: switch_view(app, .Europe)
+			case 102: app.euro_subtab = 0; switch_view(app, .Europe)
 			case 103: switch_view(app, .Cup)
 			case 104: switch_view(app, .League_Stats)
-			case 110..=114:
+			case 105: switch_view(app, .Division_Awards)
+			case 110..=117:
 				app.intl_tourn_kind = clicked_action - 110
+				app.intl_subtab = 0
 				switch_view(app, .Intl_Tournament)
+			case 118:
+				app.intl_tourn_kind = 0
+				app.intl_subtab = 7
+				switch_view(app, .Intl_Tournament)
+			case 119:
+				app.fifa_rank_page = 0
+				switch_view(app, .FIFA_Rankings)
 			case:
 				d_i := clicked_action - 200
 				if d_i >= 0 && d_i < app.mw.active_divisions {
 					app.view_div = d_i
+					app.league_subtab = 0
 					switch_view(app, .Table)
 				}
 			}
+		case .Nations_Clubs:
+			app.nc_submenu_idx = -1
+			app.nc_tab = clamp(clicked_action / 10, 0, 5)
+			app.nc_continent = clamp(clicked_action % 10, 0, 5)
+			switch_view(app, .Nations_Clubs)
 		case .Find:
 			switch clicked_action {
-			case 0, 1: switch_view(app, .Nations_Clubs)
-			case 2: app.search_staff_mode = true; app.search_tab = 0; switch_view(app, .Transfers)
-			case 3: app.search_staff_mode = false; app.search_tab = 0; app.scout_wonderkids = false; app.scout_bosman = false; switch_view(app, .Transfers)
-			case 4: switch_view(app, .Manager_History)
+			case 0..=3:
+				app.find_tab = clicked_action
+				app.find_page = 0
+				switch_view(app, .Find_Browser)
+			case 4:
+				app.global_hist_tab = 0
+				switch_view(app, .Global_History)
 			}
 		case .Options:
 			switch clicked_action {

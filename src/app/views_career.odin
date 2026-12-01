@@ -1,7 +1,9 @@
 package main
 
 import "core:fmt"
+import "core:strings"
 import rl "vendor:raylib"
+import db "../legacy/db"
 import season "../sim/season"
 
 // Dedicated CM 01/02 Career & Setup screens:
@@ -370,6 +372,96 @@ draw_manager_profile_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab
 	if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(app, .Inbox)}
 }
 
+@(private)
+player_training_sched_idx :: proc(app: ^App_State, pr: season.Player_Profile, injured: bool) -> int {
+	// 1=No Training, 2=General, 3=Fitness, 4=Shooting, 5=Skill, 6=Tactics, 7=Gk
+	if injured {return 1}
+	if v, ok := app.training_player_sched[pr.staff_id]; ok && v >= 1 && v <= 7 {
+		return int(v)
+	}
+	if pr.gk >= 15 {return 7}
+	return 2 // General
+}
+
+@(private)
+training_sched_short :: proc(idx: int) -> string {
+	names := [8]string{"Overview", "None", "General", "Fitness", "Shooting", "Skill", "Tactics", "Gk"}
+	if idx >= 0 && idx < 8 {return names[idx]}
+	return "General"
+}
+
+draw_training_coaches_modal :: proc(app: ^App_State, W, H: f32) {
+	if !app.training_coaches_open {return}
+	th := current_theme(&app.media)
+	mw_div := managed_world(app)
+	mt := mw_div.teams[app.mw.managed_team]
+
+	rl.DrawRectangle(0, 0, i32(W), i32(H), rl.Color{0, 0, 0, 155})
+	mw: f32 = 620
+	mh: f32 = 340
+	mx := (W - mw) * 0.5
+	my := (H - mh) * 0.5
+	draw_bevel_rect({mx, my, mw, mh}, rl.Color{0, 62, 0, 252}, rl.Color{48, 184, 48, 255}, rl.Color{0, 24, 0, 255})
+	rl.DrawRectangle(i32(mx + 2), i32(my + 2), i32(mw - 4), 34, rl.Color{0, 0, 0, 215})
+	ui_text_center(&app.media, "Coaches", mx + mw * 0.5, my + 8, 18, rl.WHITE, .Bold, true)
+
+	// Gather club coaches & assistant managers from staff.dat
+	coaches := make([dynamic]string, 0, 12, context.temp_allocator)
+	for i in 0..<db.staff_count(&app.database) {
+		off_s := i * db.STAFF_DISK_RECORD_SIZE
+		if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
+		job := app.database.staff_raw[off_s + 61]
+		if job != 6 && job != 7 {continue}
+		st, ok := db.staff_at(&app.database, i)
+		if !ok || st.club_id != mt.club_id {continue}
+		fn, _ := db.first_name(&app.database, st.first_name_id)
+		sn, _ := db.second_name(&app.database, st.second_name_id)
+		append(&coaches, fmt.tprintf("%s %s", latin1_to_utf8(fn, context.temp_allocator), latin1_to_utf8(sn, context.temp_allocator)))
+		if len(coaches) >= 10 {break}
+	}
+	if len(coaches) == 0 {
+		append(&coaches, "Assistant Manager", "First Team Coach", "Goalkeeping Coach")
+	}
+
+	cats := [5]string{"Fitness", "Tactics", "Shooting", "Skills", "Goalkeeping"}
+	col_x0 := mx + 172
+	col_w: f32 = 86
+	mp := rl.GetMousePosition()
+	for c_nm, ci in coaches {
+		ry := my + 50 + f32(ci * 24)
+		ui_text(&app.media, c_nm, mx + 16, ry + 4, 13, rl.WHITE, .Narrow_Bold, true)
+		for cat, k in cats {
+			cr := rl.Rectangle{col_x0 + f32(k)*col_w, ry, col_w - 2, 22}
+			bit := u8(1) << uint(k)
+			on := (app.training_coach_mask[ci] & bit) != 0
+			hov := rl.CheckCollisionPointRec(mp, cr)
+			if on {
+				rl.DrawRectangleRec(cr, rl.Color{0, 92, 0, 235})
+				rl.DrawRectangleLinesEx(cr, 1, th.text_yellow)
+			} else if hov {
+				rl.DrawRectangleRec(cr, rl.Color{0, 74, 0, 210})
+				rl.DrawRectangleLinesEx(cr, 1, rl.Color{120, 200, 120, 220})
+			} else {
+				rl.DrawRectangleLinesEx(cr, 1, rl.Color{0, 110, 0, 200})
+			}
+			ui_text_center(&app.media, cat, cr.x + cr.width * 0.5, cr.y + 4, 11, on ? th.text_yellow : rl.Color{120, 175, 120, 210}, .Narrow_Bold)
+			if hov && rl.IsMouseButtonPressed(.LEFT) {
+				app.training_coach_mask[ci] ~= bit
+			}
+		}
+	}
+
+	bw := (mw - 24) * 0.5
+	by := my + mh - 36
+	if draw_cm_grey_btn(&app.media, {mx + 8, by, bw, 28}, "Cancel", true, 14) || rl.IsKeyPressed(.ESCAPE) {
+		app.training_coaches_open = false
+	}
+	if draw_cm_grey_btn(&app.media, {mx + 16 + bw, by, bw, 28}, "Ok", true, 14) {
+		app.training_coaches_open = false
+		set_status(app, "Updated coaching assignments.")
+	}
+}
+
 draw_training_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h: f32) {
 	th := current_theme(&app.media)
 	mw_div := managed_world(app)
@@ -377,80 +469,162 @@ draw_training_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot
 	kit := club_kit_colors(&app.media, mt.club_id)
 	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, kit.bg, kit.fg, fmt.tprintf("%s Training", mt.name))
 
-	t5 := (cw - 12) / 5
-	if draw_cm_purple_tab(&app.media, {cx, tab_y, t5, tab_h}, "Squad") && !app.confirm_quit {switch_view(app, .Squad)}
-	if draw_cm_purple_tab(&app.media, {cx + t5 + 3, tab_y, t5, tab_h}, "General Info") && !app.confirm_quit {switch_view(app, .Club_Info)}
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*2, tab_y, t5, tab_h}, "Finances") && !app.confirm_quit {switch_view(app, .Finances)}
-	_ = draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*3, tab_y, t5, tab_h}, "Training", true)
-	if draw_cm_purple_tab(&app.media, {cx + (t5 + 3)*4, tab_y, t5, tab_h}, "Tactics") && !app.confirm_quit {switch_view(app, .Tactics)}
+	ui_blocked := app.confirm_quit || app.dropdown.open_id != .None || app.training_coaches_open
 
-	py := tab_y + tab_h + 8
-	ph := bot_tab_y - py - 8
-	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), th.panel_bg)
-
-	scheds := [5]string{"General", "Goalkeepers", "Fitness", "Tactics", "Shooting & Skills"}
-	ui_text(&app.media, "Training Schedule:", cx + 14, py + 12, 15, th.text_yellow, .Bold, true)
-	for sc, si in scheds {
-		if draw_cm_small_btn(&app.media, {cx + 178 + f32(si * 124), py + 8, 118, 26}, sc, app.training_sched == si) && !app.confirm_quit {
-			app.training_sched = si
-		}
-	}
-	intens := [3]string{"Light", "Medium", "Intensive"}
-	ui_text(&app.media, "Workload Intensity:", cx + 14, py + 48, 15, th.text_yellow, .Bold, true)
-	for it, ii in intens {
-		if draw_cm_small_btn(&app.media, {cx + 178 + f32(ii * 116), py + 44, 110, 26}, it, app.training_intensity == ii) && !app.confirm_quit {
-			app.training_intensity = ii
-		}
-	}
-	if draw_cm_grey_btn(&app.media, {cx + cw - 196, py + 44, 182, 26}, "Rest Tired Players", true, 13) && !app.confirm_quit {
-		rested := 0
-		for pr, g in mw_div.profiles {
-			if !pr.retired && pr.team_idx == app.mw.managed_team && mw_div.players[g].injury_idx < 0 && mw_div.players[g].condition < 8800 {
-				mw_div.players[g].condition = min(i16(9800), mw_div.players[g].condition + 600)
-				rested += 1
-			}
-		}
-		set_status(app, fmt.tprintf("Rested %d tired squad player(s) (+6%% condition).", rested))
-	}
-
-	hy := py + 84
-	draw_cm_col_hdr(&app.media, {cx + 10, hy, 220, 22}, "Player")
-	draw_cm_col_hdr(&app.media, {cx + 234, hy, 70, 22}, "Pos")
-	draw_cm_col_hdr(&app.media, {cx + 308, hy, 120, 22}, "Schedule")
-	draw_cm_col_hdr(&app.media, {cx + 432, hy, 90, 22}, "Cond")
-	draw_cm_col_hdr(&app.media, {cx + 526, hy, 90, 22}, "Morale")
-	draw_cm_col_hdr(&app.media, {cx + 620, hy, cw - 654, 22}, "Status")
-
-	sq := make([dynamic]int, 0, 48, context.temp_allocator)
+	// Count players per schedule (1=No Training, 2=General, 3=Fitness, 4=Shooting, 5=Skill, 6=Tactics, 7=Gk)
+	counts: [8]int
+	all_sq := make([dynamic]int, 0, 64, context.temp_allocator)
 	for pr, g in mw_div.profiles {
-		if !pr.retired && pr.team_idx == app.mw.managed_team {append(&sq, g)}
+		if pr.retired || pr.team_idx != app.mw.managed_team {continue}
+		append(&all_sq, g)
+		sc := player_training_sched_idx(app, pr, mw_div.players[g].injury_idx >= 0)
+		counts[sc] += 1
 	}
-	vis := max(8, int((ph - 120) / 24))
-	draw_cm_scrollbar(&app.media, cx + cw - 24, hy + 24, ph - 116, &app.list_scroll, len(sq), vis, app.confirm_quit)
-	off := clamp(app.list_scroll, 0, max(0, len(sq) - vis))
-	for i in 0..<min(vis, len(sq) - off) {
-		g := sq[off + i]
+
+	// Authentic Top 5 purple tabs: Overview | No Training (n) | General (n) | Fitness (n) | Shooting (n)
+	t5 := (cw - 12) / 5
+	top_tabs := [5]struct{idx: int, lbl: string}{
+		{0, "Overview"},
+		{1, fmt.tprintf("No Training (%d)", counts[1])},
+		{2, fmt.tprintf("General (%d)", counts[2])},
+		{3, fmt.tprintf("Fitness (%d)", counts[3])},
+		{4, fmt.tprintf("Shooting (%d)", counts[4])},
+	}
+	for tt, ti in top_tabs {
+		if draw_cm_purple_tab(&app.media, {cx + f32(ti)*(t5 + 3), tab_y, t5, tab_h}, tt.lbl, app.training_tab == tt.idx) && !ui_blocked {
+			app.training_tab = tt.idx
+			app.list_scroll = 0
+		}
+	}
+
+	// Authentic Toolbar: Schedule ▼ | View ▼ | Coaches (or Edit) | Filter ▼
+	tb_y := tab_y + tab_h + 4
+	_ = draw_cm_dropdown_btn(&app.media, {cx, tb_y, 136, 22}, "Schedule")
+	_ = draw_cm_dropdown_btn(&app.media, {cx + 140, tb_y, 136, 22}, "View")
+	if app.training_tab == 0 {
+		if draw_cm_grey_btn(&app.media, {cx + cw - 280, tb_y, 136, 22}, "Coaches", true, 12) && !ui_blocked {
+			app.training_coaches_open = true
+		}
+	} else {
+		if draw_cm_grey_btn(&app.media, {cx + cw - 280, tb_y, 136, 22}, "Edit", true, 12) && !ui_blocked {
+			app.training_intensity = (app.training_intensity + 1) % 3
+			intens := [3]string{"Light", "Medium", "Intensive"}
+			set_status(app, fmt.tprintf("Schedule '%s' workload set to %s.", training_sched_short(app.training_tab), intens[app.training_intensity]))
+		}
+	}
+	fr := rl.Rectangle{cx + cw - 140, tb_y, 140, 22}
+	if draw_cm_dropdown_btn(&app.media, fr, "Filter") && !ui_blocked {
+		tf_items := [10]string{
+			"All Positions", "Goalkeepers", "Defenders", "Midfielders", "Attackers",
+			"---", "All Sides", "Left Sided", "Central", "Right Sided",
+		}
+		open_dropdown(&app.dropdown, .Training_Filter, fr, tf_items[:], app.training_filter_pos)
+	}
+
+	// Filter players by active tab + position/side filter
+	shown_sq := make([dynamic]int, 0, len(all_sq), context.temp_allocator)
+	for g in all_sq {
 		pr := mw_div.profiles[g]
 		ps := mw_div.players[g]
-		ry := hy + 26 + f32(i * 24)
-		ui_text(&app.media, player_name(app, pr.staff_id), cx + 16, ry + 3, 14, rl.WHITE, .Narrow_Bold, true)
-		ui_text_center(&app.media, player_pos_str(app, pr), cx + 269, ry + 3, 13, th.text_yellow, .Narrow_Bold)
-		p_sched := pr.gk >= 15 ? "Goalkeepers" : scheds[app.training_sched % 5]
-		ui_text_center(&app.media, p_sched, cx + 368, ry + 3, 13, th.text_cyan, .Narrow_Bold)
-		cond_pct := int(ps.condition) / 100
-		cond_col := cond_pct >= 85 ? rl.Color{136, 240, 168, 255} : (cond_pct >= 70 ? th.text_yellow : rl.Color{255, 96, 96, 255})
-		ui_text_center(&app.media, fmt.tprintf("%d%%", cond_pct), cx + 477, ry + 3, 13, cond_col, .Narrow_Bold)
-		mor_lbl := ps.morale >= 16 ? "Superb" : (ps.morale >= 13 ? "Good" : (ps.morale >= 9 ? "Okay" : "Poor"))
-		ui_text_center(&app.media, mor_lbl, cx + 571, ry + 3, 13, rl.WHITE, .Narrow_Bold)
-		st_s := ps.injury_idx >= 0 ? "Injured (Physio)" : fmt.tprintf("Training (%s)", intens[app.training_intensity % 3])
-		ui_text(&app.media, st_s, cx + 628, ry + 3, 13, ps.injury_idx >= 0 ? rl.Color{255, 96, 96, 255} : th.text_muted, .Narrow_Bold)
+		sc := player_training_sched_idx(app, pr, ps.injury_idx >= 0)
+		if app.training_tab > 0 && sc != app.training_tab {continue}
+		keep := true
+		switch app.training_filter_pos {
+		case 1: keep = pr.gk >= 15
+		case 2: keep = pr.gk < 15 && pr.defender >= 15
+		case 3: keep = pr.gk < 15 && pr.defender < 15 && pr.midfielder >= 15
+		case 4: keep = pr.gk < 15 && pr.defender < 15 && pr.midfielder < 15
+		}
+		if keep && app.training_filter_side > 0 {
+			pos_s := player_pos_str(app, pr)
+			switch app.training_filter_side {
+			case 1: keep = strings.contains(pos_s, "L")
+			case 2: keep = strings.contains(pos_s, "C") || pr.gk >= 15
+			case 3: keep = strings.contains(pos_s, "R")
+			}
+		}
+		if keep {append(&shown_sq, g)}
+	}
+	// Sort alphabetically by name (exact CrossOver Training table!)
+	for i := 1; i < len(shown_sq); i += 1 {
+		key := shown_sq[i]
+		knm := player_name(app, mw_div.profiles[key].staff_id)
+		j := i - 1
+		for j >= 0 && player_name(app, mw_div.profiles[shown_sq[j]].staff_id) > knm {
+			shown_sq[j + 1] = shown_sq[j]
+			j -= 1
+		}
+		shown_sq[j + 1] = key
 	}
 
-	t4 := (cw - 9) / 4
-	if draw_cm_purple_tab(&app.media, {cx, bot_tab_y, t4, bot_tab_h}, "Squad") && !app.confirm_quit {switch_view(app, .Squad)}
-	if draw_cm_purple_tab(&app.media, {cx + t4 + 3, bot_tab_y, t4, bot_tab_h}, "Tactics") && !app.confirm_quit {switch_view(app, .Tactics)}
-	if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*2, bot_tab_y, t4, bot_tab_h}, "Fixtures") && !app.confirm_quit {switch_view(app, .Fixtures)}
-	if draw_cm_purple_tab(&app.media, {cx + (t4 + 3)*3, bot_tab_y, t4, bot_tab_h}, "News") && !app.confirm_quit {switch_view(app, .Inbox)}
+	py := tb_y + 26
+	ph := bot_tab_y - py - 6
+	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), th.panel_bg)
+
+	// Column headers matching CrossOver: [Sched] | Inf | Name | Position | Age | Form | Morale | Cond. | Value
+	hy := py + 4
+	draw_cm_col_hdr(&app.media, {cx + 76,  hy, 30, 20}, "Inf")
+	draw_cm_col_hdr(&app.media, {cx + 108, hy, 224, 20}, "Name")
+	draw_cm_col_hdr(&app.media, {cx + 334, hy, 82, 20}, "Position")
+	draw_cm_col_hdr(&app.media, {cx + 418, hy, 44, 20}, "Age")
+	draw_cm_col_hdr(&app.media, {cx + 464, hy, 56, 20}, "Form")
+	draw_cm_col_hdr(&app.media, {cx + 522, hy, 68, 20}, "Morale")
+	draw_cm_col_hdr(&app.media, {cx + 592, hy, 56, 20}, "Cond.")
+	draw_cm_col_hdr(&app.media, {cx + 650, hy, cw - 676, 20}, "Value")
+
+	vis := max(8, int((ph - 30) / 22))
+	draw_cm_scrollbar(&app.media, cx + cw - 22, hy + 22, ph - 28, &app.list_scroll, len(shown_sq), vis, ui_blocked)
+	off := clamp(app.list_scroll, 0, max(0, len(shown_sq) - vis))
+	mp := rl.GetMousePosition()
+	for i in 0..<min(vis, len(shown_sq) - off) {
+		g := shown_sq[off + i]
+		pr := mw_div.profiles[g]
+		ps := mw_div.players[g]
+		ry := hy + 23 + f32(i * 22)
+		sc := player_training_sched_idx(app, pr, ps.injury_idx >= 0)
+
+		// Clickable blue schedule badge on left (click to assign to next schedule!)
+		sb_r := rl.Rectangle{cx + 4, ry, 70, 20}
+		draw_cm_blue_badge(&app.media, sb_r, training_sched_short(sc), th.text_white)
+		if !ui_blocked && ps.injury_idx < 0 && rl.CheckCollisionPointRec(mp, sb_r) && rl.IsMouseButtonPressed(.LEFT) {
+			next_sc := sc >= 7 ? 2 : (sc + 1)
+			app.training_player_sched[pr.staff_id] = u8(next_sc)
+		}
+
+		if ps.injury_idx >= 0 {
+			draw_bevel_rect({cx + 78, ry + 1, 26, 18}, rl.Color{198, 24, 24, 255}, rl.Color{255, 110, 110, 255}, rl.Color{90, 0, 0, 255})
+			ui_text_center(&app.media, "Inj", cx + 91, ry + 3, 10, rl.WHITE, .Narrow_Bold)
+		}
+		nm_col := ps.injury_idx >= 0 ? rl.Color{140, 145, 155, 255} : rl.WHITE
+		ui_text(&app.media, player_name(app, pr.staff_id), cx + 112, ry + 2, 13, nm_col, .Narrow_Bold, true)
+		ui_text(&app.media, player_pos_str(app, pr), cx + 338, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+		ui_text_center(&app.media, fmt.tprintf("%d", season.player_age(pr, mw_div.today)), cx + 440, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+		ui_text_center(&app.media, "-", cx + 492, ry + 2, 12, th.text_muted, .Narrow_Bold)
+		mor_lbl := ps.morale >= 16 ? "Superb" : (ps.morale >= 13 ? "Good" : (ps.morale >= 9 ? "Ok" : "Poor"))
+		ui_text_center(&app.media, mor_lbl, cx + 556, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+		if ps.injury_idx >= 0 {
+			ui_text_center(&app.media, "Inj", cx + 620, ry + 2, 12, rl.Color{255, 96, 96, 255}, .Narrow_Bold)
+		} else {
+			cond_pct := int(ps.condition) / 100
+			ui_text_center(&app.media, fmt.tprintf("%d%%", cond_pct), cx + 620, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+		}
+		ui_text_right(&app.media, fmt_money(season.estimate_player_value(pr, mw_div.today)), cx + cw - 28, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+	}
+
+	// Authentic Bottom 5 purple tabs: Skill (n) | Tactics (n) | Gk (n) | Unused | Unused
+	bot_tabs := [5]struct{idx: int, lbl: string, enabled: bool}{
+		{5, fmt.tprintf("Skill (%d)", counts[5]), true},
+		{6, fmt.tprintf("Tactics (%d)", counts[6]), true},
+		{7, fmt.tprintf("Gk (%d)", counts[7]), true},
+		{-1, "Unused", false},
+		{-2, "Unused", false},
+	}
+	for bt, bi in bot_tabs {
+		if draw_cm_purple_tab(&app.media, {cx + f32(bi)*(t5 + 3), bot_tab_y, t5, bot_tab_h}, bt.lbl, app.training_tab == bt.idx) && !ui_blocked && bt.enabled {
+			app.training_tab = bt.idx
+			app.list_scroll = 0
+		}
+	}
 }
 
 draw_league_stats_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h: f32) {

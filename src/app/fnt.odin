@@ -279,11 +279,13 @@ load_fanclub_urls :: proc(data_dir: string) -> [dynamic]Web_Site_Entry {
 // =========================================================================
 
 Pct_Tactic_Entry :: struct {
-	name:         string,
-	filename:     string,
-	with_ball:    [11][2]f32, // normalized 0..1 (x: left->right, y: top->bottom)
-	without_ball: [11][2]f32,
-	overview:     [11][2]f32,
+	name:               string,
+	filename:           string,
+	with_ball:          [11][2]f32,     // normalized 0..1 (x: left->right, y: top->bottom)
+	without_ball:       [11][2]f32,
+	overview:           [11][2]f32,
+	with_ball_zones:    [12][11][2]f32, // per ball-zone cell 0..11
+	without_ball_zones: [12][11][2]f32,
 }
 
 pretty_pct_name :: proc(base: string) -> string {
@@ -327,7 +329,19 @@ load_pct_tactics :: proc(data_dir: string) -> [dynamic]Pct_Tactic_Entry {
 				entry.without_ball[0] = {0.50, 0.92}
 				entry.with_ball[0]    = {0.50, 0.92}
 				entry.overview[0]     = {0.50, 0.92}
+				for z in 0..<12 {
+					entry.without_ball_zones[z][0] = {0.50, 0.92}
+					entry.with_ball_zones[z][0]    = {0.50, 0.92}
+				}
 				continue
+			}
+			for z in 0..<12 {
+				zx0 := clamp(0.10 + (f32(pt.grid[slot][0][z].x) / 26.0) * 0.80, 0.10, 0.90)
+				zy0 := clamp(0.86 - (f32(pt.grid[slot][0][z].y) / 35.0) * 0.72, 0.14, 0.86)
+				zx1 := clamp(0.10 + (f32(pt.grid[slot][1][z].x) / 26.0) * 0.80, 0.10, 0.90)
+				zy1 := clamp(0.86 - (f32(pt.grid[slot][1][z].y) / 35.0) * 0.72, 0.14, 0.86)
+				entry.without_ball_zones[z][slot] = {zx0, zy0}
+				entry.with_ball_zones[z][slot]    = {zx1, zy1}
 			}
 			// Sample midfield ball zone (cell 5 & 6) for representative tactical shape
 			wx0 := f32(pt.grid[slot][0][5].x + pt.grid[slot][0][6].x) * 0.5

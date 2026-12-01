@@ -193,6 +193,20 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	left_w := cw * 0.50 - 6
 	hdr_h: f32 = 30
 
+	rx_p := cx + left_w + 12
+	rw_p := cw - left_w - 12
+	px := i32(rx_p); py := i32(body_y + hdr_h + 2); pw := i32(rw_p); ph := i32(body_h - hdr_h - 2)
+	coords := formation_coords(sq.tactic.formation)
+	if is_user && app.tactics_tab > 0 && app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics) {
+		pt := app.pct_tactics[app.selected_pct_idx]
+		if app.tactics_tab == 1 {coords = pt.with_ball}
+		else if app.tactics_tab == 2 {coords = pt.without_ball}
+	}
+	circle_pts: [11]rl.Vector2
+	for s in 0..<11 {
+		circle_pts[s] = {f32(px + 14) + coords[s][0] * f32(pw - 28), f32(py + 14) + coords[s][1] * f32(ph - 36)}
+	}
+
 	// Left half: aligned grey formation header ("4-4-2") + player list with REAL shirt numbers!
 	rl.DrawRectangle(i32(cx), i32(body_y), i32(left_w), i32(hdr_h), rl.Color{74, 78, 84, 185})
 	ui_text_center(&app.media, season.formation_name(sq.tactic.formation), cx + left_w * 0.5, body_y + 5, 18, th.text_yellow, .Bold, true)
@@ -204,13 +218,14 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	row_h := min(f32(22), (body_h - hdr_h - 10) / f32(max(16, total_slots)))
 	list_y0 := body_y + hdr_h + 6
 
+	ui_blocked := app.confirm_quit || app.dropdown.open_id != .None
 	mp := rl.GetMousePosition()
-	is_dragging := app.tactic_drag_slot >= 0 && rl.IsMouseButtonDown(.LEFT) &&
+	is_dragging := !ui_blocked && app.tactic_drag_slot >= 0 && rl.IsMouseButtonDown(.LEFT) &&
 		(abs(mp.x - app.tactic_drag_start.x) > 4 || abs(mp.y - app.tactic_drag_start.y) > 4)
 	drop_target := -1
 	if app.tactic_drag_slot >= 0 && rl.IsMouseButtonReleased(.LEFT) {
 		dragged_dist := abs(mp.x - app.tactic_drag_start.x) > 4 || abs(mp.y - app.tactic_drag_start.y) > 4
-		if dragged_dist {
+		if dragged_dist && !ui_blocked {
 			// Find which row (starter 0..10 or bench 11..) the cursor was released over
 			for s in 0..<sq.starter_n {
 				ry := list_y0 + f32(s) * row_h
@@ -228,8 +243,22 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 					}
 				}
 			}
+			// Also allow dropping directly onto a pitch circle!
+			if drop_target < 0 {
+				best_d2: f32 = 24 * 24
+				for s in 0..<sq.starter_n {
+					if sq.sent_off[s] {continue}
+					dx := mp.x - circle_pts[s].x
+					dy := mp.y - circle_pts[s].y
+					d2 := dx*dx + dy*dy
+					if d2 <= best_d2 {
+						best_d2 = d2
+						drop_target = s
+					}
+				}
+			}
 			src := app.tactic_drag_slot
-			if drop_target >= 0 && drop_target != src && is_user && lm.phase != .Full_Time && !app.confirm_quit {
+			if drop_target >= 0 && drop_target != src && is_user && lm.phase != .Full_Time {
 				if src < 11 && drop_target < 11 {
 					// Starter <-> Starter positional swap!
 					if !sq.sent_off[src] && !sq.sent_off[drop_target] {
@@ -257,6 +286,7 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 			}
 		}
 		app.tactic_drag_slot = -1
+		app.sub_out_slot = -1
 		is_dragging = false
 	}
 
@@ -266,17 +296,18 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		ps := lw.players[g]
 		ry := list_y0 + f32(s) * row_h
 		rr := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
-		hov_s := rl.CheckCollisionPointRec(mp, rr)
-		sel := is_user && (app.sub_out_slot == s || (is_dragging && app.tactic_drag_slot == s))
+		hov_s := !ui_blocked && rl.CheckCollisionPointRec(mp, rr)
+		sel := is_user && is_dragging && app.tactic_drag_slot == s
 		if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
-		else if is_dragging && hov_s && !sq.sent_off[s] {
+		else if is_dragging && hov_s && !sq.sent_off[s] && app.tactic_drag_slot != s {
 			rl.DrawRectangleRec(rr, rl.Color{0, 128, 48, 200})
 			rl.DrawRectangleLinesEx(rr, 1, th.text_yellow)
+		} else if hov_s && is_user && !sq.sent_off[s] && lm.phase != .Full_Time {
+			rl.DrawRectangleRec(rr, th.row_hover)
 		}
-		if is_user && !sq.sent_off[s] && !app.confirm_quit && hov_s && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
+		if is_user && !sq.sent_off[s] && hov_s && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
 			app.tactic_drag_slot = s
 			app.tactic_drag_start = mp
-			app.sub_out_slot = app.sub_out_slot == s ? -1 : s
 		}
 		sh_num := player_shirt_num(app, pr.staff_id, s + 1)
 		draw_cm_blue_badge(&app.media, {cx + 6, ry, 34, row_h - 2}, fmt.tprintf("%d", sh_num))
@@ -312,27 +343,19 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 			pr := lw.profiles[g]
 			ps := lw.players[g]
 			br := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
-			hov_b := rl.CheckCollisionPointRec(mp, br)
-			can_sub_click := is_user && !sq.bench_used[b] && sq.subs_made < max_u && app.sub_out_slot >= 0 && lm.phase != .Full_Time && !app.confirm_quit
-			can_drag_b := is_user && !sq.bench_used[b] && sq.subs_made < max_u && lm.phase != .Full_Time && !app.confirm_quit
+			hov_b := !ui_blocked && rl.CheckCollisionPointRec(mp, br)
+			can_drag_b := is_user && !sq.bench_used[b] && sq.subs_made < max_u && lm.phase != .Full_Time
 			if is_dragging && app.tactic_drag_slot == 11 + b {
 				rl.DrawRectangleRec(br, th.cm_crimson)
 			} else if is_dragging && app.tactic_drag_slot < 11 && can_drag_b && hov_b {
 				rl.DrawRectangleRec(br, rl.Color{0, 148, 56, 220})
 				rl.DrawRectangleLinesEx(br, 1, th.text_yellow)
-			} else if can_sub_click {
-				rl.DrawRectangleRec(br, rl.Color{0, 108, 36, 190})
+			} else if hov_b && can_drag_b {
+				rl.DrawRectangleRec(br, th.row_hover)
 			}
-			if hov_b && rl.IsMouseButtonPressed(.LEFT) {
-				if can_sub_click {
-					if season.make_substitution(lw, lm, side, app.sub_out_slot, b) {
-						app.sub_out_slot = -1
-						lm.auto_pause_reason = ""
-					}
-				} else if can_drag_b {
-					app.tactic_drag_slot = 11 + b
-					app.tactic_drag_start = mp
-				}
+			if hov_b && can_drag_b && rl.IsMouseButtonPressed(.LEFT) {
+				app.tactic_drag_slot = 11 + b
+				app.tactic_drag_start = mp
 			}
 			sh_num := player_shirt_num(app, pr.staff_id, 12 + b)
 			draw_cm_blue_badge(&app.media, {cx + 6, ry, 34, row_h - 2}, fmt.tprintf("%d", sh_num), th.text_white)
@@ -358,31 +381,15 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		}
 	}
 
-	// Floating drag ghost pill under cursor when dragging a player to substitute/swap!
-	if is_dragging {
-		drag_g := app.tactic_drag_slot < 11 ? sq.starters[app.tactic_drag_slot] : sq.bench[app.tactic_drag_slot - 11]
-		if drag_g >= 0 && drag_g < len(lw.profiles) {
-			dp := lw.profiles[drag_g]
-			lbl := fmt.tprintf("%s (%s)", player_name(app, dp.staff_id), player_pos_str(app, dp))
-			gw := max(f32(150), ui_measure(&app.media, lbl, 13, .Narrow_Bold) + 20)
-			gr := rl.Rectangle{mp.x + 12, mp.y - 12, gw, 24}
-			draw_bevel_rect(gr, rl.Color{0, 0, 148, 240}, th.text_yellow, rl.BLACK)
-			ui_text(&app.media, lbl, gr.x + 10, gr.y + 4, 13, th.text_yellow, .Narrow_Bold, true)
-		}
-	}
-
 	// Right half: 3 purple tabs (Overview | With Ball | Without Ball) aligned with left header!
-	rx_p := cx + left_w + 12
-	rw_p := cw - left_w - 12
 	pt3 := (rw_p - 4) / 3
 	t_tab_names := [3]string{"Overview", "With Ball", "Without Ball"}
 	for tn, ti in t_tab_names {
-		if draw_cm_purple_tab(&app.media, {rx_p + f32(ti)*(pt3 + 2), body_y, pt3, hdr_h}, tn, app.tactics_tab == ti) && !app.confirm_quit {
+		if draw_cm_purple_tab(&app.media, {rx_p + f32(ti)*(pt3 + 2), body_y, pt3, hdr_h}, tn, app.tactics_tab == ti) && !ui_blocked {
 			app.tactics_tab = ti
 		}
 	}
 
-	px := i32(rx_p); py := i32(body_y + hdr_h + 2); pw := i32(rw_p); ph := i32(body_h - hdr_h - 2)
 	rl.DrawRectangle(px, py, pw, ph, rl.Color{0, 68, 0, 245})
 	stripe := pw / 6
 	for st in 0..<6 {if st % 2 == 1 {rl.DrawRectangle(px + i32(st)*stripe, py, stripe, ph, rl.Color{0, 82, 0, 245})}}
@@ -395,16 +402,26 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	rl.DrawRectangleLines(px + pw*3/8, py + 8, pw/4, 22, pln)
 	rl.DrawRectangleLines(px + pw*3/8, py + ph - 30, pw/4, 22, pln)
 
-	coords := formation_coords(sq.tactic.formation)
-	if is_user && app.tactics_tab > 0 && app.selected_pct_idx >= 0 && app.selected_pct_idx < len(app.pct_tactics) {
-		pt := app.pct_tactics[app.selected_pct_idx]
-		if app.tactics_tab == 1 {coords = pt.with_ball}
-		else if app.tactics_tab == 2 {coords = pt.without_ball}
-	}
 	for s in 0..<sq.starter_n {
 		if sq.sent_off[s] {continue} // Sent-off player removed from pitch!
-		sx := f32(px + 14) + coords[s][0] * f32(pw - 28)
-		sy := f32(py + 14) + coords[s][1] * f32(ph - 36)
+		sx := circle_pts[s].x
+		sy := circle_pts[s].y
+		dx := mp.x - sx
+		dy := mp.y - sy
+		hov_c := !ui_blocked && (dx*dx + dy*dy) <= 22*22
+		is_src_c := is_user && is_dragging && app.tactic_drag_slot == s
+		can_drop_c := is_user && is_dragging && !is_src_c && hov_c && lm.phase != .Full_Time
+		if is_user && hov_c && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
+			app.tactic_drag_slot = s
+			app.tactic_drag_start = mp
+		}
+		if can_drop_c {
+			rl.DrawCircle(i32(sx), i32(sy), 18, rl.Color{0, 180, 64, 170})
+			rl.DrawCircleLines(i32(sx), i32(sy), 18, th.text_yellow)
+		} else if is_src_c {
+			rl.DrawCircle(i32(sx), i32(sy), 17, rl.Color{198, 24, 24, 170})
+			rl.DrawCircleLines(i32(sx), i32(sy), 17, th.text_yellow)
+		}
 		c_fill := s == 0 ? rl.Color{0, 148, 0, 255} : (side == 1 ? rl.WHITE : kit.bg)
 		c_ring := s == 0 ? rl.BLACK : (side == 1 ? rl.BLACK : kit.fg)
 		sh_num := player_shirt_num(app, lw.profiles[sq.starters[s]].staff_id, s + 1)
@@ -414,6 +431,24 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		// Crisp yellow SURNAME only underneath circle (exact CrossOver!)
 		snm := player_surname(app, lw.profiles[sq.starters[s]].staff_id)
 		ui_text_center(&app.media, snm, sx, sy + 14, 11, th.text_yellow, .Narrow_Bold, true)
+	}
+
+	// Floating drag ghost pill rendered LAST so it floats cleanly above both list and pitch!
+	if is_dragging {
+		drag_g := -1
+		if app.tactic_drag_slot >= 0 && app.tactic_drag_slot < sq.starter_n {
+			drag_g = sq.starters[app.tactic_drag_slot]
+		} else if app.tactic_drag_slot >= 11 && app.tactic_drag_slot - 11 < sq.bench_n {
+			drag_g = sq.bench[app.tactic_drag_slot - 11]
+		}
+		if drag_g >= 0 && drag_g < len(lw.profiles) {
+			dp := lw.profiles[drag_g]
+			lbl := fmt.tprintf("%s (%s)", player_name(app, dp.staff_id), player_pos_str(app, dp))
+			gw := max(f32(150), ui_measure(&app.media, lbl, 13, .Narrow_Bold) + 20)
+			gr := rl.Rectangle{mp.x + 12, mp.y - 12, gw, 24}
+			draw_bevel_rect(gr, rl.Color{0, 0, 148, 240}, th.text_yellow, rl.BLACK)
+			ui_text(&app.media, lbl, gr.x + 10, gr.y + 4, 13, th.text_yellow, .Narrow_Bold, true)
+		}
 	}
 }
 
