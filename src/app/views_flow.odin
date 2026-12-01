@@ -400,12 +400,12 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 			sample_names := [8]string{"Smith", "Jones", "Taylor", "Davies", "Wright", "Phillips", "Cole", "Owen"}
 			for k in 0..<min(6, gh) {
 				cm.goal_mins_h[k] = 10 + int((seed_v + u32(k*29)) % 76)
-				cm.scorer_h[k] = sample_names[(int(seed_v) + k*3) % 8]
+				cm.scorer_h[k] = sample_names[int((seed_v + u32(k*3)) % 8)]
 				cm.scorer_h_n += 1
 			}
 			for k in 0..<min(6, ga) {
 				cm.goal_mins_a[k] = 12 + int((seed_v + u32(k*37 + 11)) % 75)
-				cm.scorer_a[k] = sample_names[(int(seed_v) + k*5 + 2) % 8]
+				cm.scorer_a[k] = sample_names[int((seed_v + u32(k*5 + 2)) % 8)]
 				cm.scorer_a_n += 1
 			}
 		}
