@@ -48,11 +48,14 @@ if [ ! -f "$RAYLIB_WASM_LIB" ]; then
 fi
 
 # 2. Compile Odin application to js_wasm32 object file
+# Note: -define:RAYLIB_WASM_LIB=env puts raylib foreign imports in module "env"
+# so wasm-ld resolves them statically against libraylib.web.a.
 echo "==> Compiling OpenCM0102 (Odin -> js_wasm32 object)..."
 "$ODIN" build src/app \
   -target:js_wasm32 \
   -build-mode:obj \
   -no-entry-point \
+  -define:RAYLIB_WASM_LIB=env \
   -o:speed \
   -out:"$OUT_DIR/game.wasm.o"
 
@@ -82,6 +85,45 @@ emcc \
   -sEXPORTED_RUNTIME_METHODS='["FS","ccall","cwrap","UTF8ToString","stringToUTF8","HEAPU8"]' \
   -sERROR_ON_UNDEFINED_SYMBOLS=0 \
   -sWARN_ON_UNDEFINED_SYMBOLS=1
+
+# Verify raylib was statically linked (no stray wasm/libraylib.web.a import module)
+python3 - "$OUT_DIR/index.wasm" <<'PY'
+import sys
+data = open(sys.argv[1], "rb").read()
+i = 8
+def uleb():
+    global i
+    r = s = 0
+    while True:
+        b = data[i]; i += 1
+        r |= (b & 0x7f) << s
+        if not (b & 0x80): return r
+        s += 7
+bad = []
+while i < len(data):
+    sec = data[i]; i += 1
+    sz = uleb()
+    end = i + sz
+    if sec == 2:
+        cnt = uleb()
+        for _ in range(cnt):
+            ml = uleb(); m = data[i:i+ml].decode(); i += ml
+            nl = uleb(); n = data[i:i+nl].decode(); i += nl
+            kind = data[i]; i += 1
+            if kind == 0: uleb()
+            elif kind == 1: i += 1; f = data[i]; i += 1; uleb(); (uleb() if f & 1 else None)
+            elif kind == 2: f = data[i]; i += 1; uleb(); (uleb() if f & 1 else None)
+            elif kind == 3: i += 2
+            if m not in ("env", "odin_env", "odin_dom", "wasi_snapshot_preview1"):
+                bad.append((m, n))
+            if n in ("InitWindow", "ClearBackground", "DrawRectangle"):
+                bad.append((m, n))
+    i = end
+if bad:
+    print("ERROR: Unlinked raylib or unexpected WASM imports:", bad[:10], file=sys.stderr)
+    sys.exit(1)
+print("==> Verified index.wasm imports: raylib statically linked cleanly.")
+PY
 
 # Keep deployable directory clean (only web runtime assets)
 rm -f "$OUT_DIR/game.wasm.o"
