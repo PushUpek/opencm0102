@@ -8,6 +8,11 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+void *em_malloc(size_t size) { return malloc(size); }
+void *em_calloc(size_t num, size_t size) { return calloc(num, size); }
+void *em_realloc(void *ptr, size_t size) { return realloc(ptr, size); }
+void em_free(void *ptr) { free(ptr); }
+
 int vfs_web_exists(const char *path) {
     if (!path || !path[0]) return 0;
     struct stat st;
