@@ -88,7 +88,6 @@ month_name_full :: proc(m: int) -> string {
 	return names[m - 1]
 }
 
-@(private="file")
 staff_job_role_name :: proc(job_code: u8) -> string {
 	switch job_code {
 	case 1: return "Chairman"
@@ -108,7 +107,6 @@ staff_job_role_name :: proc(job_code: u8) -> string {
 }
 
 // Helper: draw CM 01/02 pagination widget  [<<][<] Pg X/Y [>][>>]
-@(private="file")
 draw_cm_pager :: proc(ms: ^Media_State, rx_right, y: f32, page: ^int, total_pages: int, blocked: bool) {
 	tp := max(1, total_pages)
 	page^ = clamp(page^, 0, tp - 1)

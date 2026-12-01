@@ -25,6 +25,7 @@ Mentality_Kind :: enum {
 Tackling_Kind :: enum {
 	Normal,
 	Hard,
+	Easy,
 }
 
 Team_Tactic :: struct {

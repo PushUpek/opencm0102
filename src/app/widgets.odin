@@ -129,6 +129,16 @@ Dropdown_Id :: enum {
 	Tactics_View,
 	Tactics_Edit,
 	Fixtures_Div,
+	Fixtures_Arrange,
+	Club_Transfers_View,
+	Finances_Info_View,
+	Training_Schedule,
+	Training_View,
+	Training_Filter,
+	League_Team_Stats_View,
+	League_Hist_View,
+	Past_Meetings_View,
+	Past_Meetings_Filter,
 	Mgr_Stats_Nation,
 	Job_Info_View,
 	Transfers_View,
@@ -143,7 +153,7 @@ Dropdown_Id :: enum {
 Dropdown_State :: struct {
 	open_id:     Dropdown_Id,
 	anchor:      rl.Rectangle,
-	items:       [24]string,
+	items:       [48]string,
 	count:       int,
 	scroll:      int,
 	checked_idx: int,
@@ -167,9 +177,14 @@ open_dropdown :: proc(dd: ^Dropdown_State, id: Dropdown_Id, anchor: rl.Rectangle
 // Draw active dropdown on top of all UI (authentic CM 01/02 green flyout with yellow hover & checkmark)
 draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, screen_h: f32) -> (Dropdown_Id, int) {
 	if dd.open_id == .None || dd.count <= 0 {return .None, -1}
-	item_h: f32 = 22
-	vis := min(dd.count, 12)
+	item_h: f32 = 20
+	vis := min(dd.count, 22)
 	pop_w := max(dd.anchor.width, f32(168))
+	for i in 0..<dd.count {
+		if dd.items[i] == "---" {continue}
+		iw := ui_measure(ms, dd.items[i], 13, .Narrow_Bold) + 32
+		if iw > pop_w {pop_w = min(f32(280), iw)}
+	}
 	pop_h := f32(vis) * item_h + 6
 	pop_x := clamp(dd.anchor.x, 4, screen_w - pop_w - 4)
 	pop_y := dd.anchor.y + dd.anchor.height + 1
@@ -190,6 +205,10 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 	for i in 0..<vis {
 		idx := dd.scroll + i
 		ir := rl.Rectangle{pop_x + 2, pop_y + 3 + f32(i) * item_h, pop_w - 4, item_h}
+		if dd.items[idx] == "---" {
+			rl.DrawLine(i32(ir.x + 6), i32(ir.y + item_h * 0.5), i32(ir.x + ir.width - 6), i32(ir.y + item_h * 0.5), rl.Color{0, 80, 0, 255})
+			continue
+		}
 		hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
 		if hov {
 			rl.DrawRectangleRec(ir, rl.Color{255, 255, 0, 255})
@@ -199,12 +218,12 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 		if dd.checked_idx == idx {
 			// Crisp CM checkmark
 			cx := ir.x + 6
-			cy := ir.y + 11
+			cy := ir.y + 10
 			rl.DrawLineEx({cx, cy}, {cx + 3, cy + 4}, 2.0, rl.BLACK)
 			rl.DrawLineEx({cx + 3, cy + 4}, {cx + 9, cy - 4}, 2.0, rl.BLACK)
 		}
 		txt_x := dd.checked_idx >= 0 ? ir.x + 20 : ir.x + 10
-		ui_text(ms, dd.items[idx], txt_x, ir.y + 3, 13, rl.BLACK, .Narrow_Bold)
+		ui_text(ms, dd.items[idx], txt_x, ir.y + 2, 13, rl.BLACK, .Narrow_Bold)
 		if hov && rl.IsMouseButtonPressed(.LEFT) {
 			chosen_id = dd.open_id
 			chosen_idx = idx
