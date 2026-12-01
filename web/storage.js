@@ -181,7 +181,8 @@
     if (parts.length === 1) {
       const f = parts[0];
       const fl = f.toLowerCase();
-      if (USED_DATA_EXACT.has(fl) || fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
+      if (USED_DATA_EXACT.has(fl)) return "Data/" + fl;
+      if (fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
         return "Data/" + f;
       }
       return null;
@@ -202,7 +203,8 @@
 
     if (sub === "data") {
       if (fl === "language.ldb" || fl.endsWith(".lng") || fl.endsWith(".exe")) return null;
-      if (USED_DATA_EXACT.has(fl) || fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
+      if (USED_DATA_EXACT.has(fl)) return "Data/" + fl;
+      if (fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
         return "Data/" + fname;
       }
       return null;
@@ -565,7 +567,8 @@
       return null;
     }
     if (subdir === "Data" || subdir === "") {
-      if (USED_DATA_EXACT.has(fl) || fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
+      if (USED_DATA_EXACT.has(fl)) return "Data/" + fl;
+      if (fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
         return "Data/" + fname;
       }
     }
