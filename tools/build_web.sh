@@ -48,14 +48,15 @@ if [ ! -f "$RAYLIB_WASM_LIB" ]; then
 fi
 
 # 2. Compile Odin application to js_wasm32 object file
-# Note: -define:RAYLIB_WASM_LIB=env puts raylib foreign imports in module "env"
-# so wasm-ld resolves them statically against libraylib.web.a.
+# Note: -define:RAYLIB_WASM_LIB=env.o tells Odin's WASM backend to emit plain
+# unmangled C symbol names (e.g. InitWindow instead of env..InitWindow) so
+# wasm-ld resolves them statically against libraylib.web.a.
 echo "==> Compiling OpenCM0102 (Odin -> js_wasm32 object)..."
 "$ODIN" build src/app \
   -target:js_wasm32 \
   -build-mode:obj \
   -no-entry-point \
-  -define:RAYLIB_WASM_LIB=env \
+  -define:RAYLIB_WASM_LIB=env.o \
   -o:speed \
   -out:"$OUT_DIR/game.wasm.o"
 
