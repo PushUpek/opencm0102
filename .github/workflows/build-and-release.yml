@@ -51,13 +51,20 @@ jobs:
         include:
           - label: Linux AppImage
             os: ubuntu-latest
-            artifact_name: opencm0102-linux-x86_64
-          - label: macOS
+            arch: x86_64
+            artifact_name: release-linux-x86_64
+          - label: macOS arm64
             os: macos-latest
-            artifact_name: opencm0102-macos-arm64
+            arch: arm64
+            artifact_name: release-macos-arm64
+          - label: macOS x86_64
+            os: macos-15-intel
+            arch: x86_64
+            artifact_name: ""
           - label: Windows
             os: windows-latest
-            artifact_name: opencm0102-windows-x86_64
+            arch: x86_64
+            artifact_name: release-windows-x86_64
 
     steps:
       - name: Checkout repository
@@ -138,8 +145,8 @@ jobs:
             dist/OpenCM0102-linux-x86_64.AppImage
           chmod +x dist/OpenCM0102-linux-x86_64.AppImage
 
-      - name: Build macOS bundle
-        if: runner.os == 'macOS'
+      - name: Build macOS arm64 bundle
+        if: runner.os == 'macOS' && matrix.arch == 'arm64'
         shell: bash
         run: |
           set -euo pipefail
@@ -148,6 +155,13 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent \
             build/OpenCM0102.app \
             dist/OpenCM0102-macos-arm64.zip
+
+      - name: Build macOS x86_64 binary
+        if: runner.os == 'macOS' && matrix.arch == 'x86_64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          make app ODIN=odin
 
       - name: Build Windows executable
         if: runner.os == 'Windows'
@@ -158,7 +172,17 @@ jobs:
           odin build src/app -o:speed -subsystem:windows -out:build/OpenCM0102.exe
           Compress-Archive -Path build/OpenCM0102.exe -DestinationPath dist/OpenCM0102-windows-x86_64.zip -Force
 
-      - name: Upload build artifact
+      - name: Upload macOS raw binary for universal packaging
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-bin-${{ matrix.arch }}
+          path: build/opencm0102
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Upload release artifact
+        if: matrix.artifact_name != ''
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact_name }}
@@ -166,15 +190,77 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  build-macos-universal:
+    name: Build (macOS Universal)
+    needs: [build]
+    runs-on: macos-latest
+    if: github.event_name != 'release' || github.event.release.target_commitish == 'main'
+    steps:
+      - name: Download macOS arm64 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-bin-arm64
+          path: build/arm64
+
+      - name: Download macOS x86_64 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-bin-x86_64
+          path: build/x86_64
+
+      - name: Create Universal macOS app bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/OpenCM0102.app/Contents/MacOS \
+                   build/OpenCM0102.app/Contents/Resources \
+                   dist
+
+          lipo -create \
+            build/arm64/opencm0102 \
+            build/x86_64/opencm0102 \
+            -output build/OpenCM0102.app/Contents/MacOS/opencm0102
+          chmod +x build/OpenCM0102.app/Contents/MacOS/opencm0102
+          lipo -info build/OpenCM0102.app/Contents/MacOS/opencm0102
+
+          cat <<'EOF' > build/OpenCM0102.app/Contents/Info.plist
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>OpenCM0102</string>
+            <key>CFBundleDisplayName</key><string>OpenCM 01/02</string>
+            <key>CFBundleIdentifier</key><string>org.opencm0102.app</string>
+            <key>CFBundleVersion</key><string>1.0.0</string>
+            <key>CFBundleExecutable</key><string>opencm0102</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/OpenCM0102.app \
+            dist/OpenCM0102-macos-universal.zip
+
+      - name: Upload macOS Universal artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-universal
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
+
   publish-release:
     name: Upload Release Assets
-    needs: [build]
+    needs: [build, build-macos-universal]
     runs-on: ubuntu-latest
     if: github.event_name == 'release' && github.event.release.target_commitish == 'main'
     steps:
-      - name: Download all build artifacts
+      - name: Download all release artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: release-*
           path: dist
           merge-multiple: true
 
