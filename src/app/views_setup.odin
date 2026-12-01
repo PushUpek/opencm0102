@@ -3,8 +3,84 @@ package main
 import "core:fmt"
 import "core:strings"
 import rl "vendor:raylib"
+import vfs "../platform/vfs"
 
-// First-run & Main-Menu screen for selecting and verifying the original CM 01/02 game files folder.
+// First-run & Main-Menu screen for selecting and verifying the original CM 01/02 game files folder
+// or importing directly from the original CM0102.iso CD image.
+
+@(private)
+ISO_Progress_State :: struct {
+	app:         ^App_State,
+	W, H:        f32,
+	last_draw_t: f64,
+}
+
+@(private)
+draw_iso_progress_cb :: proc(done, total: int, current_file: string, user_data: rawptr) {
+	st := cast(^ISO_Progress_State)user_data
+	if st == nil || st.app == nil {return}
+	now := rl.GetTime()
+	if done > 0 && done < total && (now - st.last_draw_t) < 0.04 {
+		return
+	}
+	st.last_draw_t = now
+
+	rl.BeginDrawing()
+	rl.ClearBackground(rl.Color{8, 12, 22, 255})
+
+	box_w := min(f32(520), st.W - 40)
+	box_h: f32 = 148
+	bx := (st.W - box_w) * 0.5
+	by := (st.H - box_h) * 0.5
+	draw_bevel_rect({bx, by, box_w, box_h}, rl.Color{14, 24, 46, 245}, rl.Color{110, 145, 200, 235}, rl.Color{6, 10, 20, 255})
+	ui_text_center(&st.app.media, "Extracting Championship Manager 01/02 from ISO...", bx + box_w * 0.5, by + 18, 16, rl.Color{255, 242, 0, 255}, .Narrow_Bold, true)
+
+	detail := len(current_file) > 0 ? fmt.tprintf("%d / %d — %s", done + 1, total, current_file) : fmt.tprintf("%d / %d — Finishing...", done, total)
+	ui_text_center(&st.app.media, detail, bx + box_w * 0.5, by + 50, 13, rl.Color{205, 220, 240, 255}, .Narrow, false)
+
+	bar_x := bx + 26
+	bar_y := by + 84
+	bar_w := box_w - 52
+	bar_h: f32 = 16
+	rl.DrawRectangle(i32(bar_x), i32(bar_y), i32(bar_w), i32(bar_h), rl.Color{18, 28, 48, 255})
+	pct := total > 0 ? clamp(f32(done) / f32(total), 0, 1) : 0
+	rl.DrawRectangle(i32(bar_x + 1), i32(bar_y + 1), i32((bar_w - 2) * pct), i32(bar_h - 2), rl.Color{0, 168, 240, 255})
+	rl.DrawRectangleLines(i32(bar_x), i32(bar_y), i32(bar_w), i32(bar_h), rl.Color{90, 128, 190, 255})
+
+	ui_text_center(&st.app.media, "Extracting Data/, Pictures/, Sounds/, and qstart/...", bx + box_w * 0.5, by + 114, 12, rl.Color{150, 175, 205, 255}, .Narrow, false)
+	rl.EndDrawing()
+}
+
+default_iso_extract_dir :: proc(allocator := context.allocator) -> string {
+	cfg_dir := app_config_dir(context.temp_allocator)
+	return vfs.path_join({cfg_dir, "game_data"}, allocator)
+}
+
+import_from_iso_native :: proc(app: ^App_State, raw_iso_path: string, W, H: f32) {
+	iso_path := normalize_game_root(raw_iso_path, context.temp_allocator)
+	if len(iso_path) == 0 {return}
+	out_dir := default_iso_extract_dir(context.temp_allocator)
+
+	// Balance outer BeginDrawing() while drawing live extraction progress frames.
+	rl.EndDrawing()
+	prog := ISO_Progress_State{app = app, W = W, H = H}
+	files, bytes, err_msg, ok := platform_extract_iso(iso_path, out_dir, draw_iso_progress_cb, &prog)
+	rl.BeginDrawing()
+
+	if !ok {
+		delete(app.data_setup_error)
+		if len(err_msg) > 0 {
+			app.data_setup_error = err_msg
+		} else {
+			app.data_setup_error = strings.clone("Failed to extract CM 01/02 files from the selected .iso image.")
+		}
+		return
+	}
+	delete(err_msg)
+	set_data_setup_path(app, out_dir)
+	mb := f64(bytes) / (1024.0 * 1024.0)
+	set_status(app, fmt.tprintf("Extracted %d files (%.1f MB) from ISO into %s", files, mb, out_dir))
+}
 
 set_data_setup_path :: proc(app: ^App_State, path: string) {
 	n := min(len(path), len(app.data_path_buf))
@@ -92,14 +168,18 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		}
 	}
 
-	// Handle Drag & Drop of a folder onto the window (Native desktop; Web uses HTML5 drag & drop)
+	// Handle Drag & Drop of a folder or .iso onto the window (Native desktop; Web uses HTML5 drag & drop)
 	if !IS_WASM && !app.confirm_quit && rl.IsFileDropped() {
 		dropped := rl.LoadDroppedFiles()
 		defer rl.UnloadDroppedFiles(dropped)
 		if dropped.count > 0 && dropped.paths != nil {
 			first := string(dropped.paths[0])
 			if len(first) > 0 {
-				set_data_setup_path(app, first)
+				if platform_is_iso_path(first) {
+					import_from_iso_native(app, first, W, H)
+				} else {
+					set_data_setup_path(app, first)
+				}
 			}
 		}
 	}
@@ -117,13 +197,13 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	info_h: f32 = 104
 	draw_bevel_rect({x, y, w, info_h}, rl.Color{14, 24, 46, 228}, rl.Color{110, 145, 200, 220}, rl.Color{6, 10, 20, 240})
 	ui_text(&app.media, "What files are needed:", x + 14, y + 8, 15, th.text_yellow, .Narrow_Bold, true)
-	ui_text(&app.media, "Select your original Championship Manager 01/02 installation folder (containing Data/).", x + 14, y + 29, 13, rl.WHITE, .Narrow, true)
+	ui_text(&app.media, "Select your original Championship Manager 01/02 folder (containing Data/) OR import directly from CM0102.iso.", x + 14, y + 29, 13, rl.WHITE, .Narrow, true)
 	ui_text(&app.media, "Required:  Data/index.dat  and all  Data/*.dat  database tables (club.dat, staff.dat, nation.dat, etc.).", x + 14, y + 48, 13, rl.Color{185, 232, 255, 255}, .Narrow, true)
 	opt_line := "Optional:  Pictures/ (backgrounds), Sounds/ (match audio), qstart/ (Quick Start), Data/*.fnt, *.pct, colour.dat."
-	tip_line := "Tip: Click Browse..., paste a path (Cmd+V / Ctrl+V), or drag & drop the folder onto this window."
+	tip_line := "Tip: Click Browse... / Import .ISO..., paste a path (Cmd+V / Ctrl+V), or drag & drop a folder or CM0102.iso here."
 	if IS_WASM {
 		opt_line = "Optional:  Pictures/ (backgrounds), Sounds/ (match audio), Data/*.fnt, *.pct, colour.dat. (~75 MB cached in browser)."
-		tip_line = "Tip: Click Select Folder... or drag & drop your CM 01/02 folder onto this page. Files stay cached locally in IndexedDB."
+		tip_line = "Tip: Click Select Folder... / Import .ISO... or drag & drop a folder or CM0102.iso onto this page (cached in IndexedDB)."
 	}
 	ui_text(&app.media, opt_line, x + 14, y + 66, 13, rl.Color{210, 218, 230, 255}, .Narrow, true)
 	ui_text(&app.media, tip_line, x + 14, y + 84, 12, rl.Color{165, 190, 220, 255}, .Narrow, true)
@@ -135,11 +215,13 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	path_hdr := IS_WASM ? "Cached CM 01/02 Folder (Browser IndexedDB):" : "CM 01/02 Folder Path:"
 	ui_text(&app.media, path_hdr, x + 14, y + 7, 13, th.text_yellow, .Narrow_Bold, true)
 
-	btn_verify_w: f32 = IS_WASM ? 110 : 88
-	btn_browse_w: f32 = IS_WASM ? 132 : 104
-	field_r := rl.Rectangle{x + 14, y + 26, w - 28 - btn_browse_w - btn_verify_w - 14, 30}
+	btn_verify_w: f32 = IS_WASM ? 104 : 78
+	btn_iso_w: f32 = 112
+	btn_browse_w: f32 = IS_WASM ? 124 : 94
+	field_r := rl.Rectangle{x + 14, y + 26, w - 28 - btn_browse_w - btn_iso_w - btn_verify_w - 21, 30}
 	browse_r := rl.Rectangle{field_r.x + field_r.width + 7, y + 26, btn_browse_w, 30}
-	verify_r := rl.Rectangle{browse_r.x + browse_r.width + 7, y + 26, btn_verify_w, 30}
+	iso_r := rl.Rectangle{browse_r.x + browse_r.width + 7, y + 26, btn_iso_w, 30}
+	verify_r := rl.Rectangle{iso_r.x + iso_r.width + 7, y + 26, btn_verify_w, 30}
 
 	mouse := rl.GetMousePosition()
 	if !IS_WASM && !app.confirm_quit && rl.IsMouseButtonPressed(.LEFT) {
@@ -148,13 +230,21 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 
 	if !IS_WASM && !app.confirm_quit && app.data_path_typing {
 		if poll_path_text_input(app) {
-			// Live re-verify on edit
-			destroy_game_files_report(&app.data_report)
-			app.data_report = validate_game_root(string(app.data_path_buf[:app.data_path_len]))
+			typed := string(app.data_path_buf[:app.data_path_len])
+			if !platform_is_iso_path(typed) {
+				// Live re-verify on edit for folder paths
+				destroy_game_files_report(&app.data_report)
+				app.data_report = validate_game_root(typed)
+			}
 		}
 		if rl.IsKeyPressed(.ENTER) {
-			set_data_setup_path(app, string(app.data_path_buf[:app.data_path_len]))
+			typed := string(app.data_path_buf[:app.data_path_len])
 			app.data_path_typing = false
+			if platform_is_iso_path(typed) {
+				import_from_iso_native(app, typed, W, H)
+			} else {
+				set_data_setup_path(app, typed)
+			}
 		}
 	}
 
@@ -202,6 +292,16 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 			}
 		}
 	}
+	if draw_cm_grey_btn(&app.media, iso_r, "Import .ISO...", !app.confirm_quit, 14) {
+		app.data_path_typing = false
+		when IS_WASM {
+			platform_pick_game_iso()
+		} else {
+			if chosen, ok := pick_iso_native(context.temp_allocator); ok {
+				import_from_iso_native(app, chosen, W, H)
+			}
+		}
+	}
 	when IS_WASM {
 		if draw_cm_grey_btn(&app.media, verify_r, "Clear Cache", !app.confirm_quit && app.data_report.valid, 14) && app.data_report.valid {
 			platform_clear_game_files()
@@ -209,7 +309,12 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	} else {
 		if draw_cm_grey_btn(&app.media, verify_r, "Verify", !app.confirm_quit, 14) {
 			app.data_path_typing = false
-			set_data_setup_path(app, string(app.data_path_buf[:app.data_path_len]))
+			typed := string(app.data_path_buf[:app.data_path_len])
+			if platform_is_iso_path(typed) {
+				import_from_iso_native(app, typed, W, H)
+			} else {
+				set_data_setup_path(app, typed)
+			}
 		}
 	}
 	y += bar_h + 10

@@ -4,6 +4,7 @@ package main
 import "core:os"
 import "core:path/filepath"
 import "core:strings"
+import iso "../legacy/iso"
 import vfs "../platform/vfs"
 
 IS_WASM :: false
@@ -98,7 +99,76 @@ pick_folder_native :: proc(allocator := context.allocator) -> (path: string, ok:
 	}
 }
 
+// Open native OS .iso file chooser dialog and return selected path.
+pick_iso_native :: proc(allocator := context.allocator) -> (path: string, ok: bool) {
+	when ODIN_OS == .Darwin {
+		desc := os.Process_Desc{
+			command = {
+				"/usr/bin/osascript",
+				"-e",
+				`POSIX path of (choose file of type {"iso", "public.iso-image"} with prompt "Select Championship Manager 01/02 .ISO image")`,
+			},
+		}
+		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
+		_ = stderr
+		if err != nil || !state.exited || state.exit_code != 0 {
+			return "", false
+		}
+		chosen := strings.trim_space(string(stdout))
+		if len(chosen) == 0 {return "", false}
+		return strings.clone(chosen, allocator), true
+	} else when ODIN_OS == .Linux {
+		desc := os.Process_Desc{
+			command = {"zenity", "--file-selection", "--file-filter=ISO Images | *.iso *.ISO", "--title=Select Championship Manager 01/02 ISO"},
+		}
+		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
+		_ = stderr
+		if err != nil || !state.exited || state.exit_code != 0 {
+			return "", false
+		}
+		chosen := strings.trim_space(string(stdout))
+		if len(chosen) == 0 {return "", false}
+		return strings.clone(chosen, allocator), true
+	} else when ODIN_OS == .Windows {
+		desc := os.Process_Desc{
+			command = {
+				"powershell", "-NoProfile", "-Command",
+				"Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.OpenFileDialog; $f.Title = 'Select Championship Manager 01/02 ISO'; $f.Filter = 'ISO Images (*.iso)|*.iso|All Files (*.*)|*.*'; if ($f.ShowDialog() -eq 'OK') { Write-Output $f.FileName }",
+			},
+		}
+		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
+		_ = stderr
+		if err != nil || !state.exited || state.exit_code != 0 {
+			return "", false
+		}
+		chosen := strings.trim_space(string(stdout))
+		if len(chosen) == 0 {return "", false}
+		return strings.clone(chosen, allocator), true
+	} else {
+		return "", false
+	}
+}
+
+platform_is_iso_path :: proc(path: string) -> bool {
+	return iso.is_iso_path(path)
+}
+
+platform_extract_iso :: proc(
+	iso_path, out_dir: string,
+	progress_cb: proc(done, total: int, current_file: string, user_data: rawptr),
+	user_data: rawptr,
+	allocator := context.allocator,
+) -> (files: int, bytes: u64, err_msg: string, ok: bool) {
+	res := iso.extract_cm0102_iso(iso_path, out_dir, iso.Extract_Options{
+		include_qstart = true,
+		progress_cb    = progress_cb,
+		user_data      = user_data,
+	}, allocator)
+	return res.files_extracted, res.bytes_extracted, res.error_msg, res.ok
+}
+
 platform_pick_game_folder :: proc() {}
+platform_pick_game_iso    :: proc() {}
 platform_clear_game_files :: proc() {}
 platform_persist_config   :: proc() {}
 platform_persist_save     :: proc(path: string) {_ = path}

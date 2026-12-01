@@ -10,6 +10,7 @@ IS_WASM :: true
 // JS bridge functions implemented in web/bridge.js (linked via emcc --js-library)
 foreign {
 	js_pick_game_folder     :: proc "c" () ---
+	js_pick_game_iso        :: proc "c" () ---
 	js_clear_game_files     :: proc "c" () ---
 	js_persist_config       :: proc "c" () ---
 	js_persist_save         :: proc "c" (filename: cstring) ---
@@ -51,8 +52,33 @@ pick_folder_native :: proc(allocator := context.allocator) -> (path: string, ok:
 	return "", false
 }
 
+pick_iso_native :: proc(allocator := context.allocator) -> (path: string, ok: bool) {
+	_ = allocator
+	js_pick_game_iso()
+	return "", false
+}
+
+platform_is_iso_path :: proc(path: string) -> bool {
+	_ = path
+	return false
+}
+
+platform_extract_iso :: proc(
+	iso_path, out_dir: string,
+	progress_cb: proc(done, total: int, current_file: string, user_data: rawptr),
+	user_data: rawptr,
+	allocator := context.allocator,
+) -> (files: int, bytes: u64, err_msg: string, ok: bool) {
+	_ = iso_path; _ = out_dir; _ = progress_cb; _ = user_data; _ = allocator
+	return 0, 0, "", false
+}
+
 platform_pick_game_folder :: proc() {
 	js_pick_game_folder()
+}
+
+platform_pick_game_iso :: proc() {
+	js_pick_game_iso()
 }
 
 platform_clear_game_files :: proc() {

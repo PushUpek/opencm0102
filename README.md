@@ -3,9 +3,9 @@
 Native & WebAssembly (**WASM**) standalone **Championship Manager 01/02** reimplementation in **Odin** with **raylib**, built from binary-level reverse engineering and bit-exact verification against original `cm0102.exe` (v3.9.60, SHA-256 `0c78e7da...9bff86`).
 
 > **Play in your browser (WebAssembly):** [**https://pushupek.github.io/opencm0102/**](https://pushupek.github.io/opencm0102/)
-> Select your local CM 01/02 folder once (~75 MB of required & used assets are cached locally in browser **IndexedDB** — never uploaded). Career saves (`CMSV v3`) are persisted in IndexedDB and can be exported/imported as `.cmsv` files compatible with desktop builds.
+> Select your local CM 01/02 folder **or drop `CM0102.iso` directly onto the page** once (~75 MB of required & used assets are extracted on-device and cached locally in browser **IndexedDB** — never uploaded). Career saves (`CMSV v3`) are persisted in IndexedDB and can be exported/imported as `.cmsv` files compatible with desktop builds.
 
-> **Note:** Original game files (`game/Data/`) are supplied locally by the user and are excluded from version control. This repository contains no original copyrighted game binaries or data.
+> **Getting the original game files:** Championship Manager 01/02 was officially released as freeware by Eidos/SI and the original CD image (`CM0102.iso`) can be downloaded from [**FM Scout — Championship Manager 01/02 Free Download**](https://www.fmscout.com/a-championship-manager-0102-free-download.html). Both the **Web** and **Desktop** builds include a built-in ISO 9660 / InstallShield 5.x extractor (`Import .ISO...` or drag & drop `CM0102.iso`) so you do not need Windows, Wine, or any external tools. This repository contains no original copyrighted game binaries or data.
 
 ## Features
 
@@ -34,7 +34,7 @@ Native & WebAssembly (**WASM**) standalone **Championship Manager 01/02** reimpl
 Strict separation between headless simulation and presentation (**0 `raylib` imports** in `src/sim/` and `src/legacy/`):
 
 - `src/sim/` — Headless simulation packages (`geometry`, `numeric`, `penalty`, `random`, `records`, `match`, `day`, `season`, `save`).
-- `src/legacy/` — Original CM 01/02 binary formats & calendar (`date`, `db`, `match`, `tactics`).
+- `src/legacy/` — Original CM 01/02 binary formats, ISO/CAB extractor & calendar (`date`, `db`, `iso`, `match`, `tactics`).
 - `src/app/` — Native `raylib` desktop frontend (`New Game`, `Table`, `Inbox`, `Squad`, `Tactics`, `Scout`, `FA Cup`, `Europe`, `Fixtures`, `Match Day`).
 - `tools/audit/` — Parallel regression harness (`592 PASS / 7 KNOWN-RED / 0 FAIL`).
 
@@ -48,6 +48,10 @@ make check
 
 # Build native desktop binary -> build/opencm0102
 make app
+
+# Build standalone CLI ISO extractor -> build/cm0102-extract
+make extract-iso
+./build/cm0102-extract path/to/CM0102.iso ./game
 
 # Build macOS application bundle -> build/OpenCM0102.app
 make bundle
