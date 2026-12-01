@@ -1,0 +1,189 @@
+name: Build and Release
+
+on:
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Type-Check & Tests
+    runs-on: ubuntu-latest
+    if: github.event_name != 'release' || github.event.release.target_commitish == 'main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Odin
+        uses: laytan/setup-odin@v2
+        with:
+          release: latest
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify Odin version
+        run: odin version
+
+      - name: Type-check all Odin packages
+        run: make check ODIN=odin
+
+      - name: Run trace comparator selftest
+        run: python3 tools/trace/compare_trace.py --selftest
+
+      - name: Run standalone regression tests
+        run: python3 tools/audit/run_checks.py --standalone --out build/ci-regression.json
+
+  build:
+    name: Build (${{ matrix.label }})
+    needs: [test]
+    if: github.event_name != 'release' || github.event.release.target_commitish == 'main'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Linux AppImage
+            os: ubuntu-latest
+            artifact_name: opencm0102-linux-x86_64
+          - label: macOS
+            os: macos-latest
+            artifact_name: opencm0102-macos-arm64
+          - label: Windows
+            os: windows-latest
+            artifact_name: opencm0102-windows-x86_64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Odin
+        uses: laytan/setup-odin@v2
+        with:
+          release: latest
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify Odin version
+        run: odin version
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libx11-dev \
+            libgl1-mesa-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev
+
+      - name: Build Linux AppImage
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build dist
+          odin build src/app -o:speed -out:build/opencm0102
+
+          rm -rf build/AppDir
+          mkdir -p build/AppDir/usr/bin \
+                   build/AppDir/usr/share/icons/hicolor/scalable/apps
+
+          cp build/opencm0102 build/AppDir/usr/bin/opencm0102
+          chmod +x build/AppDir/usr/bin/opencm0102
+
+          cat <<'EOF' > build/AppDir/AppRun
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/opencm0102" "$@"
+          EOF
+          chmod +x build/AppDir/AppRun
+
+          cat <<'EOF' > build/AppDir/opencm0102.desktop
+          [Desktop Entry]
+          Name=OpenCM0102
+          Comment=Championship Manager 01/02 Native Reimplementation
+          Exec=opencm0102
+          Icon=opencm0102
+          Terminal=false
+          Type=Application
+          Categories=Game;SportsGame;
+          EOF
+
+          cat <<'EOF' > build/AppDir/opencm0102.svg
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+            <rect width="128" height="128" rx="20" fill="#1a3b2a"/>
+            <rect x="10" y="10" width="108" height="108" rx="12" fill="none" stroke="#e8f5e9" stroke-width="4"/>
+            <line x1="64" y1="10" x2="64" y2="118" stroke="#e8f5e9" stroke-width="3"/>
+            <circle cx="64" cy="64" r="18" fill="none" stroke="#e8f5e9" stroke-width="3"/>
+            <text x="64" y="72" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#ffeb3b">CM</text>
+          </svg>
+          EOF
+          cp build/AppDir/opencm0102.svg build/AppDir/usr/share/icons/hicolor/scalable/apps/opencm0102.svg
+
+          curl -fSL -o build/appimagetool-x86_64.AppImage \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x build/appimagetool-x86_64.AppImage
+
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 \
+            ./build/appimagetool-x86_64.AppImage \
+            build/AppDir \
+            dist/OpenCM0102-linux-x86_64.AppImage
+          chmod +x dist/OpenCM0102-linux-x86_64.AppImage
+
+      - name: Build macOS bundle
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          make bundle ODIN=odin
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/OpenCM0102.app \
+            dist/OpenCM0102-macos-arm64.zip
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path build, dist | Out-Null
+          odin build src/app -o:speed -subsystem:windows -out:build/OpenCM0102.exe
+          Compress-Archive -Path build/OpenCM0102.exe -DestinationPath dist/OpenCM0102-windows-x86_64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
+
+  publish-release:
+    name: Upload Release Assets
+    needs: [build]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release' && github.event.release.target_commitish == 'main'
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber --repo "${{ github.repository }}"

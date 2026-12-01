@@ -22,9 +22,14 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/audit/checks.json"
-ODIN = "/opt/homebrew/bin/odin"
+ODIN = os.environ.get("ODIN") or shutil.which("odin") or "/opt/homebrew/bin/odin"
 BIN_DIR = ROOT / "build/audit-bin"
-STACK_FLAGS = ["-extra-linker-flags:-Wl,-stack_size,0x4000000"]
+if sys.platform == "darwin":
+    STACK_FLAGS = ["-extra-linker-flags:-Wl,-stack_size,0x4000000"]
+elif sys.platform == "win32":
+    STACK_FLAGS = ["-extra-linker-flags:/STACK:0x4000000"]
+else:
+    STACK_FLAGS = ["-extra-linker-flags:-Wl,-z,stack-size=0x4000000"]
 LOAD_RE = re.compile(rb'#load\s*\(\s*"([^"]+)"')
 
 
@@ -90,18 +95,41 @@ def run(cmd: list[str], timeout: int) -> tuple[int, str, str, float]:
         return 124, out, err + f"\nTIMEOUT after {timeout}s", time.monotonic() - started
 
 
-def select(checks: list[dict], profile: str, only: set[str]) -> list[dict]:
+def is_standalone(c: dict) -> bool:
+    """Return True if a check has no dependency on local game/ or build/ files."""
+    all_paths = ([c["corpus"]] if c.get("corpus") else []) + list(c.get("args", [])) + list(c.get("inputs", []))
+    if any(str(p).startswith(("build/", "game/")) for p in all_paths):
+        return False
+    checker = ROOT / c["checker"]
+    if checker.is_dir():
+        for f in checker.rglob("*.odin"):
+            text = f.read_text(errors="ignore")
+            if "game/" in text or "build/" in text:
+                return False
+    elif checker.is_file():
+        text = checker.read_text(errors="ignore")
+        if "game/" in text or "build/" in text:
+            return False
+    return True
+
+
+def select(checks: list[dict], profile: str, only: set[str], standalone: bool = False) -> list[dict]:
     if only:
-        return [c for c in checks if c["id"] in only]
-    if profile == "all":
-        return checks
-    return [c for c in checks if c.get("profile", "core") == profile]
+        selected = [c for c in checks if c["id"] in only]
+    elif profile == "all":
+        selected = checks
+    else:
+        selected = [c for c in checks if c.get("profile", "core") == profile]
+    if standalone:
+        selected = [c for c in selected if is_standalone(c)]
+    return selected
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--profile", choices=("core", "all", "known-red"), default="core")
     ap.add_argument("--only", action="append", default=[], metavar="ID")
+    ap.add_argument("--standalone", action="store_true", help="run only self-contained checks that do not require game/ or build/ artifacts")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--rebuild", action="store_true", help="ignore content-addressed binary cache")
@@ -112,7 +140,7 @@ def main() -> int:
     args = ap.parse_args()
 
     manifest = json.loads(MANIFEST.read_text())
-    checks = select(manifest["checks"], args.profile, set(args.only))
+    checks = select(manifest["checks"], args.profile, set(args.only), standalone=args.standalone)
     if args.list:
         for c in checks:
             print(f'{c["id"]:40s} {c.get("profile", "core"):10s} {c["checker"]}')
@@ -124,7 +152,7 @@ def main() -> int:
     exe = ROOT / "game/cm0102.exe"
     exe_sha = sha256(exe) if exe.exists() else ""
     target = manifest.get("target_sha256", "")
-    if target and exe_sha != target:
+    if not args.standalone and target and exe_sha != target:
         print(f"FATAL: game EXE hash {exe_sha} != manifest {target}", file=sys.stderr)
         return 2
 
@@ -175,7 +203,8 @@ def main() -> int:
             fp = build_fingerprint(checker, opt, src_digest)
             key = fp if fp is not None else f"uncached:{idx}"
             if key not in unique_builds:
-                out_bin = BIN_DIR / (f"fp-{fp[:16]}" if fp is not None else cid)
+                suffix = ".exe" if sys.platform == "win32" else ""
+                out_bin = BIN_DIR / ((f"fp-{fp[:16]}" if fp is not None else cid) + suffix)
                 unique_builds[key] = (checker, opt, out_bin)
         prepared.append((idx, c, row, checker, corpus, fp))
 
@@ -206,7 +235,7 @@ def main() -> int:
         known_red = row["known_red"]
 
         if c.get("binary"):
-            run_bin = str(checker)
+            run_cmd = [sys.executable, str(checker)] if checker.suffix == ".py" else [str(checker)]
         else:
             key = fp if fp is not None else f"uncached:{idx}"
             code, out, err, secs, out_bin, bcmd, bsha = build_results[key]
@@ -222,9 +251,9 @@ def main() -> int:
                 "source_fingerprint": fp,
                 "binary_sha256": bsha,
             }
-            run_bin = str(out_bin)
+            run_cmd = [str(out_bin)]
 
-        cmd = [run_bin, *([str(corpus)] if corpus is not None else []), *[str(a) for a in c.get("args", [])]]
+        cmd = [*run_cmd, *([str(corpus)] if corpus is not None else []), *[str(a) for a in c.get("args", [])]]
         code, out, err, secs = run(cmd, args.timeout)
         matched = code == 0 and re.search(expected, out, re.MULTILINE | re.DOTALL) is not None
         if matched:
