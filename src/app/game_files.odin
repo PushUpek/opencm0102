@@ -55,7 +55,8 @@ destroy_game_files_report :: proc(rep: ^Game_Files_Report) {
 	rep^ = {}
 }
 
-// Case-tolerant child path lookup (supports Data vs data, Pictures vs pictures, *.RGN vs *.rgn).
+// Case-insensitive child path lookup (supports Data vs data, Player_Setup.cfg vs player_setup.cfg, *.RGN vs *.rgn)
+// across both case-insensitive (macOS/Windows) and case-sensitive (Linux/WASM MEMFS) filesystems.
 find_child_path :: proc(parent, name: string, allocator := context.temp_allocator) -> (path: string, found: bool) {
 	p1 := vfs.path_join({parent, name}, allocator)
 	if vfs.exists(p1) {return p1, true}
@@ -65,6 +66,15 @@ find_child_path :: proc(parent, name: string, allocator := context.temp_allocato
 	up := strings.to_upper(name, context.temp_allocator)
 	p3 := vfs.path_join({parent, up}, allocator)
 	if vfs.exists(p3) {return p3, true}
+	// Fallback: case-insensitive directory scan for mixed-case filenames on case-sensitive filesystems (e.g. WASM MEMFS)
+	if len(parent) > 0 && vfs.is_dir(parent) {
+		entries := vfs.list_files_with_ext(parent, "", context.temp_allocator)
+		for ent in entries {
+			if strings.equal_fold(vfs.path_base(ent), name) {
+				return strings.clone(ent, allocator), true
+			}
+		}
+	}
 	return p1, false
 }
 

@@ -29,7 +29,7 @@ Intl_Window_Spec :: struct {
 }
 
 INTL_WINDOWS :: [7]Intl_Window_Spec{
-	{1,  7, 14,  7, 30,  5, 140, "Copa America / CONMEBOL"},
+	{1,  7, 14,  7, 30,  5, 125, "Copa America / CONMEBOL"},
 	{2,  9,  1,  9,  7, -1, 148, "World Cup Qualifiers"},
 	{3, 10,  5, 10, 11, -1, 148, "World Cup Qualifiers"},
 	{4, 11,  9, 11, 15, -1, 150, "International Friendly"},

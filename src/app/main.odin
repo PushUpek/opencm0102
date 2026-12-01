@@ -2264,6 +2264,14 @@ app_update_and_draw :: proc() -> bool {
 						for _, v in app.name_map {delete(v)}
 						delete(app.name_map)
 						app.name_map = build_name_map(&app.database, &app.mw)
+						// Apply Day-1 injuries, loans, squad assessment, and international duty immediately
+						// so Club Squad Preview (Step 6) reflects authentic starting availability!
+						psetup_path, _ := find_child_path(app.data_dir, "player_setup.cfg", context.temp_allocator)
+						_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup, psetup_path)
+						season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
+						app.intl_state.active_window_key = -1
+						clear(&app.intl_state.duty)
+						_, _ = season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, chosen_pre, app_player_name_cb, &app, post_news = false)
 						app.team_pick_nation_i = app.start_date_nation_i
 						init_div := 0
 						for d in 0..<app.mw.active_divisions {
@@ -2537,13 +2545,33 @@ app_update_and_draw :: proc() -> bool {
 					rx := cx_ng + 10 + f32(col) * (col_w + 10)
 					ry := sp_y + 36 + f32(row * 27)
 					draw_cm_blue_badge(&app.media, {rx, ry + 1, 34, 21}, "")
+					_, on_loan := season.is_player_on_loan_out(&app.player_setup, pr.staff_id)
+					_, on_intl := season.is_player_on_intl_duty(&app.intl_state, pr.staff_id)
 					nx := rx + 42
 					if ps.injury_idx >= 0 {
-						rl.DrawRectangle(i32(nx), i32(ry + 2), 26, 19, rl.Color{196, 0, 0, 255})
-						ui_text_center(&app.media, "Inj", nx + 13, ry + 4, 12, rl.WHITE, .Narrow_Bold, true)
-						nx += 30
+						draw_bevel_rect({rx + 40, ry + 2, 28, 20}, rl.Color{198, 24, 24, 255}, rl.Color{255, 110, 110, 255}, rl.Color{90, 0, 0, 255})
+						ui_text_center(&app.media, "Inj", rx + 54, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nx = rx + 72
+					} else if on_loan {
+						draw_bevel_rect({rx + 40, ry + 2, 28, 20}, rl.Color{0, 128, 176, 255}, rl.Color{110, 224, 255, 255}, rl.Color{0, 56, 86, 255})
+						ui_text_center(&app.media, "Loa", rx + 54, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nx = rx + 72
+					} else if on_intl {
+						draw_bevel_rect({rx + 40, ry + 2, 28, 20}, rl.Color{20, 74, 198, 255}, rl.Color{110, 170, 255, 255}, rl.Color{10, 32, 96, 255})
+						ui_text_center(&app.media, "Int", rx + 54, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nx = rx + 72
+					} else if ps.condition < 8200 {
+						draw_bevel_rect({rx + 40, ry + 2, 28, 20}, rl.Color{196, 86, 0, 255}, rl.Color{255, 170, 64, 255}, rl.Color{96, 40, 0, 255})
+						ui_text_center(&app.media, "Tir", rx + 54, ry + 5, 11, rl.WHITE, .Narrow_Bold)
+						nx = rx + 72
 					}
-					ui_text(&app.media, player_name(&app, pr.staff_id), nx, ry + 3, 15, rl.WHITE, .Narrow_Bold, true)
+					nm_col := rl.WHITE
+					if on_loan {
+						nm_col = rl.Color{48, 176, 255, 255}
+					} else if ps.injury_idx >= 0 || on_intl {
+						nm_col = rl.Color{146, 152, 162, 235}
+					}
+					ui_text(&app.media, player_name(&app, pr.staff_id), nx, ry + 3, 15, nm_col, .Narrow_Bold, true)
 					ui_text(&app.media, pos, rx + col_w - 64, ry + 4, 13, th.text_yellow, .Narrow_Bold, true)
 				}
 
