@@ -81,6 +81,64 @@
       color: #fff200;
       text-shadow: 0 2px 8px #000;
     }
+    #picker-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 150;
+    }
+    #picker-box {
+      background: #0e182e;
+      border: 2px solid #6e91c8;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+      padding: 20px 24px;
+      max-width: 440px;
+      width: 90vw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #picker-title {
+      color: #fff200;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    #picker-desc {
+      color: #cddaf0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    #picker-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .cm-btn {
+      background: #848484;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 18px;
+      border-top: 2px solid #e8e8e8;
+      border-left: 2px solid #e8e8e8;
+      border-right: 2px solid #202020;
+      border-bottom: 2px solid #202020;
+      cursor: pointer;
+    }
+    .cm-btn:hover { background: #9a9a9a; color: #fff200; }
+    .cm-btn-primary {
+      background: #000086;
+      border-top-color: #3a64e8;
+      border-left-color: #3a64e8;
+      border-right-color: #00001c;
+      border-bottom-color: #00001c;
+    }
+    .cm-btn-primary:hover { background: #1838b8; color: #fff200; }
   </style>
 </head>
 <body>
@@ -94,6 +152,17 @@
   </div>
 
   <div id="drop-overlay">Drop CM 01/02 folder or *.cmsv save file here</div>
+
+  <div id="picker-modal">
+    <div id="picker-box">
+      <div id="picker-title">Select Championship Manager 01/02 Folder</div>
+      <div id="picker-desc">Click below to open your browser's folder picker (files stay cached locally in IndexedDB).</div>
+      <div id="picker-actions">
+        <button id="picker-confirm" class="cm-btn cm-btn-primary" type="button">Choose Folder...</button>
+        <button id="picker-cancel" class="cm-btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script src="odin.js"></script>
   <script src="storage.js"></script>

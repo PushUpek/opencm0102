@@ -385,12 +385,19 @@
     const input = document.createElement("input");
     input.type = "file";
     input.webkitdirectory = true;
+    input.setAttribute("webkitdirectory", "");
+    input.setAttribute("directory", "");
     input.multiple = true;
-    input.style.display = "none";
+    input.style.position = "fixed";
+    input.style.left = "-9999px";
+    input.style.top = "-9999px";
     document.body.appendChild(input);
+    const cleanup = () => {
+      if (input.parentNode) input.parentNode.removeChild(input);
+    };
     input.addEventListener("change", async () => {
       const files = Array.from(input.files || []);
-      document.body.removeChild(input);
+      cleanup();
       if (files.length === 0) return;
 
       const firstRel = files[0].webkitRelativePath || "";
@@ -410,10 +417,11 @@
       }
       await importFilePairs(rootName, pairs);
     });
+    input.addEventListener("cancel", cleanup);
     input.click();
   }
 
-  async function pickGameFolder() {
+  async function openFolderPickerNow() {
     if (typeof window.showDirectoryPicker === "function") {
       try {
         const dirHandle = await window.showDirectoryPicker({ mode: "read" });
@@ -421,14 +429,100 @@
         const pairs = [];
         await collectFromDirectoryHandle(dirHandle, "", pairs);
         await importFilePairs(dirHandle.name, pairs);
-        return;
+        return true;
       } catch (err) {
         setOverlay(false);
-        if (err && err.name === "AbortError") return;
+        if (err && err.name === "AbortError") return true;
+        if (err && (err.name === "SecurityError" || err.name === "NotAllowedError")) {
+          return false;
+        }
         console.warn("[OpenCMStorage] showDirectoryPicker failed, using fallback:", err);
       }
     }
     pickGameFolderFallbackInput();
+    return true;
+  }
+
+  // Browsers (especially Safari & Firefox) block file/folder pickers called from
+  // requestAnimationFrame (WASM main loop) because rAF is not a direct user gesture.
+  // Strategy:
+  //   1. Arm a synchronous DOM click/pointerup listener on #canvas (triggers immediately
+  //      when the user releases the mouse button from clicking the raylib button!).
+  //   2. If the tap already completed before rAF ran (150ms timeout), show a native HTML
+  //      button modal whose click event is always a valid browser user gesture.
+  let pendingAction = null;
+  let pendingTimer = null;
+
+  function hidePickerModal() {
+    const modal = document.getElementById("picker-modal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function showPickerModal(kind) {
+    const modal = document.getElementById("picker-modal");
+    const title = document.getElementById("picker-title");
+    const desc = document.getElementById("picker-desc");
+    const confirmBtn = document.getElementById("picker-confirm");
+    const cancelBtn = document.getElementById("picker-cancel");
+    if (!modal || !confirmBtn || !cancelBtn) return;
+
+    if (kind === "save") {
+      title.textContent = "Import Saved Game (*.cmsv)";
+      desc.textContent = "Click below to choose a .cmsv save file from your computer.";
+      confirmBtn.textContent = "Choose .cmsv File...";
+    } else {
+      title.textContent = "Select Championship Manager 01/02 Folder";
+      desc.textContent = "Click below to choose your CM 01/02 folder (containing Data/). Required files (~75 MB) will be cached locally in IndexedDB.";
+      confirmBtn.textContent = "Choose Folder...";
+    }
+
+    confirmBtn.onclick = () => {
+      hidePickerModal();
+      if (kind === "save") openSavePickerNow();
+      else openFolderPickerNow();
+    };
+    cancelBtn.onclick = () => {
+      hidePickerModal();
+    };
+    modal.style.display = "flex";
+  }
+
+  function consumePendingGesture() {
+    if (!pendingAction) return;
+    const action = pendingAction;
+    pendingAction = null;
+    if (pendingTimer) {
+      clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+    hidePickerModal();
+    if (action === "folder") {
+      openFolderPickerNow().then((ok) => {
+        if (!ok) showPickerModal("folder");
+      });
+    } else if (action === "save") {
+      openSavePickerNow();
+    }
+  }
+
+  window.addEventListener("click", consumePendingGesture, true);
+
+  function armPickerGesture(kind) {
+    pendingAction = kind;
+    if (pendingTimer) clearTimeout(pendingTimer);
+    // Fallback: if the click event already fired before rAF ran (fast trackpad tap),
+    // present the native HTML button modal so the user can trigger the picker cleanly.
+    pendingTimer = setTimeout(() => {
+      if (pendingAction === kind) {
+        pendingAction = null;
+        pendingTimer = null;
+        showPickerModal(kind);
+      }
+    }, 180);
+  }
+
+  function pickGameFolder() {
+    armPickerGesture("folder");
   }
 
   async function clearGameFiles() {
@@ -531,20 +625,30 @@
     }
   }
 
-  function importSaveFile() {
+  function openSavePickerNow() {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = ".cmsv";
-    input.style.display = "none";
+    input.style.position = "fixed";
+    input.style.left = "-9999px";
+    input.style.top = "-9999px";
     document.body.appendChild(input);
+    const cleanup = () => {
+      if (input.parentNode) input.parentNode.removeChild(input);
+    };
     input.addEventListener("change", async () => {
       const file = input.files && input.files[0];
-      document.body.removeChild(input);
+      cleanup();
       if (!file) return;
       const ab = await file.arrayBuffer();
       await importSaveBytes(file.name, ab);
     });
+    input.addEventListener("cancel", cleanup);
     input.click();
+  }
+
+  function importSaveFile() {
+    armPickerGesture("save");
   }
 
   // Recursive WebKit Entry traversal for Drag & Drop folders
