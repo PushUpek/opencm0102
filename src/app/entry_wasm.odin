@@ -15,10 +15,9 @@ import vfs "../platform/vfs"
 // Routing all Odin allocations through Emscripten's malloc/calloc/realloc/free keeps
 // a single unified heap and ensures Emscripten updates its memory views on growth.
 foreign {
-	em_malloc  :: proc "c" (size: c.size_t) -> rawptr              ---
-	em_calloc  :: proc "c" (num, size: c.size_t) -> rawptr         ---
-	em_realloc :: proc "c" (ptr: rawptr, size: c.size_t) -> rawptr ---
-	em_free    :: proc "c" (ptr: rawptr)                           ---
+	em_aligned_alloc   :: proc "c" (size, alignment: c.size_t, zero: c.int) -> rawptr ---
+	em_aligned_realloc :: proc "c" (ptr: rawptr, old_size, new_size, alignment: c.size_t, zero: c.int) -> rawptr ---
+	em_aligned_free    :: proc "c" (ptr: rawptr) ---
 }
 
 @(private="file")
@@ -31,25 +30,25 @@ emscripten_allocator_proc :: proc(
 	location := #caller_location,
 ) -> ([]byte, mem.Allocator_Error) {
 	_ = allocator_data
-	_ = alignment
 	_ = location
+	align := max(alignment, align_of(rawptr))
 
 	switch mode {
 	case .Alloc:
 		if size == 0 {return nil, nil}
-		ptr := em_calloc(1, c.size_t(size))
+		ptr := em_aligned_alloc(c.size_t(size), c.size_t(align), 1)
 		if ptr == nil {return nil, .Out_Of_Memory}
 		return ([^]byte)(ptr)[:size], nil
 
 	case .Alloc_Non_Zeroed:
 		if size == 0 {return nil, nil}
-		ptr := em_malloc(c.size_t(size))
+		ptr := em_aligned_alloc(c.size_t(size), c.size_t(align), 0)
 		if ptr == nil {return nil, .Out_Of_Memory}
 		return ([^]byte)(ptr)[:size], nil
 
 	case .Free:
 		if old_memory != nil {
-			em_free(old_memory)
+			em_aligned_free(old_memory)
 		}
 		return nil, nil
 
@@ -58,27 +57,19 @@ emscripten_allocator_proc :: proc(
 
 	case .Resize:
 		if size == 0 {
-			if old_memory != nil {em_free(old_memory)}
+			if old_memory != nil {em_aligned_free(old_memory)}
 			return nil, nil
 		}
-		if old_memory == nil {
-			ptr := em_calloc(1, c.size_t(size))
-			if ptr == nil {return nil, .Out_Of_Memory}
-			return ([^]byte)(ptr)[:size], nil
-		}
-		ptr := em_realloc(old_memory, c.size_t(size))
+		ptr := em_aligned_realloc(old_memory, c.size_t(old_size), c.size_t(size), c.size_t(align), 1)
 		if ptr == nil {return nil, .Out_Of_Memory}
-		if size > old_size {
-			mem.zero(rawptr(uintptr(ptr) + uintptr(old_size)), size - old_size)
-		}
 		return ([^]byte)(ptr)[:size], nil
 
 	case .Resize_Non_Zeroed:
 		if size == 0 {
-			if old_memory != nil {em_free(old_memory)}
+			if old_memory != nil {em_aligned_free(old_memory)}
 			return nil, nil
 		}
-		ptr := em_realloc(old_memory, c.size_t(size))
+		ptr := em_aligned_realloc(old_memory, c.size_t(old_size), c.size_t(size), c.size_t(align), 0)
 		if ptr == nil {return nil, .Out_Of_Memory}
 		return ([^]byte)(ptr)[:size], nil
 
