@@ -70,7 +70,7 @@ emcc \
   web/main_web.c \
   web/vfs_web.c \
   "$OUT_DIR/game.wasm.o" \
-  "$RAYLIB_WASM_LIB" \
+  -Wl,--whole-archive "$RAYLIB_WASM_LIB" -Wl,--no-whole-archive \
   -o "$OUT_DIR/index.html" \
   --shell-file web/shell.html \
   --js-library web/bridge.js \
