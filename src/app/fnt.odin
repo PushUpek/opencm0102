@@ -743,9 +743,11 @@ qstart_code_to_nation :: proc(code: string) -> string {
 	return code
 }
 
-load_qstart_entries :: proc(playable_nations: []Playable_Nation_Entry) -> [dynamic]Qstart_Entry {
+load_qstart_entries :: proc(game_root: string, playable_nations: []Playable_Nation_Entry) -> [dynamic]Qstart_Entry {
 	out := make([dynamic]Qstart_Entry, 0, 28)
-	matches, err := filepath.glob("game/qstart/*.qst", context.temp_allocator)
+	qs_dir := game_subpath(game_root, "qstart", context.temp_allocator)
+	pattern, _ := filepath.join({qs_dir, "*.qst"}, context.temp_allocator)
+	matches, err := filepath.glob(pattern, context.temp_allocator)
 	if err != nil {return out}
 	slice.sort(matches)
 	for m in matches {

@@ -294,19 +294,10 @@ try_load_ttf :: proc(candidates: []string, base_size: i32) -> (font: rl.Font, ok
 	return rl.GetFontDefault(), false
 }
 
-init_media :: proc(data_dir: string, database: ^db.Database) -> (ms: Media_State) {
+init_media_fallback :: proc() -> (ms: Media_State) {
 	ms.sfx_enabled = true
 	ms.bg_override = -1
-	ms.use_futuristic_fonts = true
-
-	// Load original CM 01/02 bitmap .fnt fonts (4-bit antialiased alpha)
-	ms.cm_fnt_title_28,  _ = load_cm_fnt(strings.concatenate({data_dir, "/trade_cond_28_bold.fnt"}, context.temp_allocator))
-	ms.cm_fnt_title_24,  _ = load_cm_fnt(strings.concatenate({data_dir, "/trade_cond_24_bold.fnt"}, context.temp_allocator))
-	ms.cm_fnt_arial_18,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_18.fnt"}, context.temp_allocator))
-	ms.cm_fnt_arial_16,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_16.fnt"}, context.temp_allocator))
-	ms.cm_fnt_arial_14,  _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_14.fnt"}, context.temp_allocator))
-	ms.cm_fnt_narrow_11, _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_narrow_11.fnt"}, context.temp_allocator))
-	ms.cm_fnt_narrow_10, _ = load_cm_fnt(strings.concatenate({data_dir, "/arial_narrow_10.fnt"}, context.temp_allocator))
+	ms.use_futuristic_fonts = false
 
 	ms.font_narrow, ms.has_font_n = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Arial.ttf",
@@ -322,34 +313,60 @@ init_media :: proc(data_dir: string, database: ^db.Database) -> (ms: Media_State
 		"/System/Library/Fonts/Supplemental/Verdana Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Bold.ttf",
 	}, 34)
+	return ms
+}
 
-	ms.tex_game_mbr,  ms.has_game_mbr  = load_rgn_texture(strings.concatenate({data_dir, "/game.mbr"}, context.temp_allocator))
-	ms.tex_match_mbr, ms.has_match_mbr = load_rgn_texture(strings.concatenate({data_dir, "/match.mbr"}, context.temp_allocator))
-	ms.tex_si_logo,   ms.has_si_logo   = load_rgn_texture(strings.concatenate({data_dir, "/logo.rgn"}, context.temp_allocator), true)
+init_media :: proc(game_root: string, data_dir: string, database: ^db.Database) -> (ms: Media_State) {
+	ms = init_media_fallback()
+	ms.use_futuristic_fonts = true
+
+	// Load original CM 01/02 bitmap .fnt fonts (4-bit antialiased alpha)
+	p_t28, _ := find_child_path(data_dir, "trade_cond_28_bold.fnt", context.temp_allocator)
+	p_t24, _ := find_child_path(data_dir, "trade_cond_24_bold.fnt", context.temp_allocator)
+	p_a18, _ := find_child_path(data_dir, "arial_18.fnt", context.temp_allocator)
+	p_a16, _ := find_child_path(data_dir, "arial_16.fnt", context.temp_allocator)
+	p_a14, _ := find_child_path(data_dir, "arial_14.fnt", context.temp_allocator)
+	p_n11, _ := find_child_path(data_dir, "arial_narrow_11.fnt", context.temp_allocator)
+	p_n10, _ := find_child_path(data_dir, "arial_narrow_10.fnt", context.temp_allocator)
+	ms.cm_fnt_title_28,  _ = load_cm_fnt(p_t28)
+	ms.cm_fnt_title_24,  _ = load_cm_fnt(p_t24)
+	ms.cm_fnt_arial_18,  _ = load_cm_fnt(p_a18)
+	ms.cm_fnt_arial_16,  _ = load_cm_fnt(p_a16)
+	ms.cm_fnt_arial_14,  _ = load_cm_fnt(p_a14)
+	ms.cm_fnt_narrow_11, _ = load_cm_fnt(p_n11)
+	ms.cm_fnt_narrow_10, _ = load_cm_fnt(p_n10)
+
+	p_gmbr, _ := find_child_path(data_dir, "game.mbr", context.temp_allocator)
+	p_mmbr, _ := find_child_path(data_dir, "match.mbr", context.temp_allocator)
+	p_logo, _ := find_child_path(data_dir, "logo.rgn", context.temp_allocator)
+	ms.tex_game_mbr,  ms.has_game_mbr  = load_rgn_texture(p_gmbr)
+	ms.tex_match_mbr, ms.has_match_mbr = load_rgn_texture(p_mmbr)
+	ms.tex_si_logo,   ms.has_si_logo   = load_rgn_texture(p_logo, true)
 	ms.club_colors = load_club_kit_colors(data_dir, database)
 
-	rl.InitAudioDevice()
+	if !rl.IsAudioDeviceReady() {rl.InitAudioDevice()}
 	ms.audio_ready = rl.IsAudioDeviceReady()
 	if ms.audio_ready {
-		ms.snd_kickoff, ms.has_kickoff = try_load_wav("game/Sounds/Kickoff.wav")
-		ms.snd_goal,    ms.has_goal    = try_load_wav("game/Sounds/Goalmono.wav")
-		if !ms.has_goal {ms.snd_goal, ms.has_goal = try_load_wav("game/Sounds/goal10.wav")}
-		ms.snd_whistle, ms.has_whistle = try_load_wav("game/Sounds/Whist3.wav")
-		ms.snd_card,    ms.has_card    = try_load_wav("game/Sounds/card.wav")
-		ms.snd_foul,    ms.has_foul    = try_load_wav("game/Sounds/badfoul.wav")
-		ms.snd_crowd,   ms.has_crowd   = try_load_wav("game/Sounds/chant50.wav")
+		ms.snd_kickoff, ms.has_kickoff = try_load_wav(game_asset_path(game_root, "Sounds", "Kickoff.wav"))
+		ms.snd_goal,    ms.has_goal    = try_load_wav(game_asset_path(game_root, "Sounds", "Goalmono.wav"))
+		if !ms.has_goal {ms.snd_goal, ms.has_goal = try_load_wav(game_asset_path(game_root, "Sounds", "goal10.wav"))}
+		ms.snd_whistle, ms.has_whistle = try_load_wav(game_asset_path(game_root, "Sounds", "Whist3.wav"))
+		ms.snd_card,    ms.has_card    = try_load_wav(game_asset_path(game_root, "Sounds", "card.wav"))
+		ms.snd_foul,    ms.has_foul    = try_load_wav(game_asset_path(game_root, "Sounds", "badfoul.wav"))
+		ms.snd_crowd,   ms.has_crowd   = try_load_wav(game_asset_path(game_root, "Sounds", "chant50.wav"))
 	}
 
+	p_def, _ := find_child_path(data_dir, "default_pic.rgn", context.temp_allocator)
 	rgn_paths := [Bg_Kind]string{
-		.Setup_Pitch = "game/Pictures/Boro3.RGN",
-		.Default_Pic = strings.concatenate({data_dir, "/default_pic.rgn"}, context.temp_allocator),
-		.Default2    = "game/Pictures/Emp_397043.RGN",
-		.Board       = "game/Pictures/board1.rgn",
-		.Team        = "game/Pictures/team.RGN",
-		.Training    = "game/Pictures/training.rgn",
-		.Transfer    = "game/Pictures/transfer.rgn",
-		.Trophy      = "game/Pictures/trophy.rgn",
-		.Referee     = "game/Pictures/referee.rgn",
+		.Setup_Pitch = game_asset_path(game_root, "Pictures", "Boro3.RGN"),
+		.Default_Pic = p_def,
+		.Default2    = game_asset_path(game_root, "Pictures", "Emp_397043.RGN"),
+		.Board       = game_asset_path(game_root, "Pictures", "board1.rgn"),
+		.Team        = game_asset_path(game_root, "Pictures", "team.RGN"),
+		.Training    = game_asset_path(game_root, "Pictures", "training.rgn"),
+		.Transfer    = game_asset_path(game_root, "Pictures", "transfer.rgn"),
+		.Trophy      = game_asset_path(game_root, "Pictures", "trophy.rgn"),
+		.Referee     = game_asset_path(game_root, "Pictures", "referee.rgn"),
 	}
 	for kind in Bg_Kind {
 		if tex, ok := load_rgn_texture(rgn_paths[kind]); ok {

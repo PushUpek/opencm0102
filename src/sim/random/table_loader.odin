@@ -55,12 +55,12 @@ load_cm0102_table :: proc(
 		}
 	}
 
-	// 3. Deterministic self-contained fallback table (zero external files needed)
+	// 3. Deterministic self-contained full-range (0..65534) table (zero external files needed)
 	t := make([]i32, RANDOM_TABLE_COUNT, allocator)
 	seed: u32 = 0x5A17_C012
 	for i in 0..<RANDOM_TABLE_COUNT {
-		seed = seed*214013 + 2531011
-		t[i] = i32((seed >> 16) & 0x7FFF)
+		seed = seed*1664525 + 1013904223
+		t[i] = i32((seed >> 8) % 65535)
 	}
 	return t, "builtin-lcg", true
 }

@@ -17,6 +17,7 @@ import season "../sim/season"
 // commands; frame rate / rendering never drives simulation RNG or outcomes.
 
 View_Mode :: enum {
+	Game_Data_Setup,
 	Main_Menu,
 	Quick_Start,
 	Game_Settings,
@@ -256,6 +257,17 @@ App_State :: struct {
 	shirt_num_map:      map[i32]u8,
 	pos_map:            map[i32]string,
 	friendlies:         [dynamic]Preseason_Friendly,
+	// Game files location & first-run setup state
+	game_root:            string,
+	data_dir:             string,
+	assets_loaded:        bool,
+	data_setup_first_run: bool,
+	data_path_buf:        [512]u8,
+	data_path_len:        int,
+	data_path_typing:     bool,
+	data_report:          Game_Files_Report,
+	data_setup_scroll:    int,
+	data_setup_error:     string,
 }
 
 set_status :: proc(app: ^App_State, msg: string) {
@@ -662,7 +674,7 @@ fmt_ordinal :: proc(n: int) -> string {
 
 bg_for_view :: proc(v: View_Mode) -> Bg_Kind {
 	switch v {
-	case .Main_Menu, .Quick_Start, .Game_Settings, .Hall_Of_Fame, .Credits, .Websites, .New_Game: return .Default_Pic
+	case .Game_Data_Setup, .Main_Menu, .Quick_Start, .Game_Settings, .Hall_Of_Fame, .Credits, .Websites, .New_Game: return .Default_Pic
 	case .Table, .Fixtures, .League_Stats, .Matchday_Fixtures, .Matchday_Results, .Nations_Clubs, .Manager_History, .Manager_Stats, .Job_Information, .Compare_Players, .Selected_Leagues, .Staff_Profile: return .Default2
 	case .Inbox, .Finances, .Manager_Profile, .Board_Confidence, .Board_Request, .FA_Request, .Confirm_Action, .Go_On_Holiday: return .Board
 	case .Squad, .Player_Profile, .Club_Info, .Pre_Match, .Next_Match, .Pre_Match_Confirm, .National_Squad: return .Team
@@ -887,7 +899,8 @@ start_career_with_selected :: proc(app: ^App_State) {
 	app.fixtures_my_only = true
 	app.custom_xi = {}
 	app.custom_xi_ready = true
-	_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup)
+	psetup_path, _ := find_child_path(app.data_dir, "player_setup.cfg", context.temp_allocator)
+	_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup, psetup_path)
 	season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
 	app.intl_state.active_window_key = -1
 	clear(&app.intl_state.duty)
@@ -912,7 +925,7 @@ draw_quit_confirm_modal :: proc(app: ^App_State, W, H: f32) {
 	rl.DrawRectangle(i32(mx + 3), i32(my + 3), i32(mw - 6), 26, rl.Color{0, 0, 144, 255})
 	ui_text(&app.media, "Exit Championship Manager 01/02", mx + 12, my + 8, 15, rl.WHITE, .Narrow_Bold, true)
 
-	in_career := app.view != .Main_Menu && app.view != .New_Game
+	in_career := app.assets_loaded && app.view != .Game_Data_Setup && app.view != .Main_Menu && app.view != .New_Game
 	ui_text_center(&app.media, "Are you sure you want to quit the game?", mx + mw * 0.5, my + 52, 16, rl.WHITE, .Narrow_Bold, true)
 	sub := in_career ? (app.has_live_match ? "Live match in progress — unsaved progress will be lost." : "Any unsaved career progress will be lost.") : "Press Cancel or ESC to return."
 	ui_text_center(&app.media, sub, mx + mw * 0.5, my + 78, 13, rl.Color{232, 236, 242, 255}, .Narrow, true)
@@ -978,20 +991,162 @@ formation_coords :: proc(f: season.Formation_Kind) -> [11][2]f32 {
 	return {}
 }
 
-main :: proc() {
-	ensure_game_working_dir()
+unload_game_assets :: proc(app: ^App_State) {
+	if !app.assets_loaded {return}
+	if app.has_live_match {
+		season.destroy_live_match(&app.live_match)
+		app.has_live_match = false
+	}
+	if app.mw_loaded {
+		save.destroy_loaded_multi_league_world(&app.mw)
+		app.mw_loaded = false
+	} else {
+		season.destroy_multi_league_world(&app.mw)
+	}
+	app.mw = {}
 
-	data_dir := "game/Data"
-	exe_or_tbl := "game/cm0102.exe"
+	for _, v in app.name_map {delete(v)}
+	delete(app.name_map)
+	app.name_map = nil
+	for _, v in app.pos_map {delete(v)}
+	delete(app.pos_map)
+	app.pos_map = nil
+	for _, v in app.surname_map {delete(v)}
+	delete(app.surname_map)
+	app.surname_map = nil
+	delete(app.shirt_num_map)
+	app.shirt_num_map = nil
+
+	season.destroy_player_setup_state(&app.player_setup)
+	season.destroy_international_state(&app.intl_state)
+	delete(app.random_table)
+	app.random_table = nil
+	season.destroy_full_engine_assets(&app.engine_assets)
+	delete(app.playable_leagues)
+	app.playable_leagues = nil
+	for pn in app.playable_nations {delete(pn.comp_ids)}
+	delete(app.playable_nations)
+	app.playable_nations = nil
+	for ws in app.websites {delete(ws.url); delete(ws.author)}
+	delete(app.websites)
+	app.websites = nil
+	for pt in app.pct_tactics {delete(pt.name); delete(pt.filename)}
+	delete(app.pct_tactics)
+	app.pct_tactics = nil
+	delete(app.all_nations)
+	app.all_nations = nil
+	for qs in app.qstart_entries {delete(qs.code)}
+	delete(app.qstart_entries)
+	app.qstart_entries = nil
+	delete(app.nation_modes)
+	app.nation_modes = nil
+	clear(&app.friendlies)
+
+	db.destroy(&app.database)
+	destroy_media(&app.media)
+	app.media = init_media_fallback()
+
+	delete(app.game_root)
+	app.game_root = ""
+	delete(app.data_dir)
+	app.data_dir = ""
+	app.assets_loaded = false
+}
+
+load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: string = "") -> bool {
+	norm_root := normalize_game_root(game_root, context.temp_allocator)
+	data_dir, has_data := find_child_path(norm_root, "Data", context.temp_allocator)
+	if !has_data {return false}
+
+	// Probe database before tearing down existing assets so a bad folder never breaks a live session.
+	new_db, db_ok := db.load(data_dir)
+	if !db_ok {return false}
+
+	// Safe to unload previous assets now.
+	unload_game_assets(app)
+
+	app.game_root = strings.clone(norm_root)
+	app.data_dir = strings.clone(data_dir)
+	app.database = new_db
+
+	app.pos_map, app.surname_map, app.shirt_num_map = build_pos_map(&app.database)
+	season.init_international_state(&app.intl_state, &app.database)
+
+	// No dependency on cm0102.exe: uses self-contained deterministic PRNG table unless CLI passed an explicit table.
+	tbl_ok: bool
+	app.random_table, _, tbl_ok = r.load_cm0102_table(explicit_tbl, explicit_tbl)
+	if !tbl_ok {
+		app.assets_loaded = true
+		unload_game_assets(app)
+		return false
+	}
+
+	app.engine_assets, _ = season.load_standalone_engine_assets()
+	app.playable_leagues = season.list_playable_leagues(&app.database)
+	app.playable_nations = build_playable_nations(&app.database, app.playable_leagues)
+	app.websites = load_fanclub_urls(app.data_dir)
+	app.pct_tactics = load_pct_tactics(app.data_dir)
+	app.selected_pct_idx = 0
+	for pt, pi in app.pct_tactics {
+		if pt.filename == "442_default.pct" {app.selected_pct_idx = pi; break}
+	}
+	app.all_nations = load_all_nations(&app.database)
+	app.qstart_entries = load_qstart_entries(app.game_root, app.playable_nations[:])
+	app.qstart_sel_idx = 0
+	for qs, qi in app.qstart_entries {
+		if qs.code == "ENG" {app.qstart_sel_idx = qi; break}
+	}
+	app.nation_modes = make([]League_Pick_Mode, len(app.playable_nations))
+	for pn, ni in app.playable_nations {
+		if pn.name == "England" {
+			app.selected_nation_i = ni
+			app.start_date_nation_i = ni
+		}
+	}
+	app.mgr_first_len = 0
+	app.mgr_second_len = 0
+	app.mgr_active_field = 0
+	app.mgr_nat_idx = 0
+	for an, ai in app.all_nations {
+		if an.name == "England" {app.mgr_nat_idx = ai; break}
+	}
+	app.fixtures_my_only = true
+
+	pre_start, league_start, _ := nation_start_date("England")
+	mw_ok: bool
+	app.mw, mw_ok = season.init_english_pyramid_world(&app.database, league_start, 20010818, 7023)
+	if !mw_ok {
+		app.assets_loaded = true
+		unload_game_assets(app)
+		return false
+	}
+	for d in 0..<app.mw.active_divisions {
+		app.mw.divisions[d].today = pre_start
+	}
+	app.view_div = app.mw.managed_div
+	app.selected_div = app.mw.managed_div
+	app.selected_team = app.mw.managed_team
+	app.selected_news_idx = max(0, len(app.mw.inbox) - 1)
+	app.name_map = build_name_map(&app.database, &app.mw)
+
+	destroy_media(&app.media)
+	app.media = init_media(app.game_root, app.data_dir, &app.database)
+	app.assets_loaded = true
+	return true
+}
+
+main :: proc() {
+	cli_data_dir := ""
+	cli_exe_or_tbl := ""
 	screenshot_dir := ""
 	for i := 1; i < len(os.args); i += 1 {
 		if os.args[i] == "--screenshot-dir" && i + 1 < len(os.args) {
 			screenshot_dir = os.args[i + 1]
 			i += 1
-		} else if i == 1 && !strings.has_prefix(os.args[i], "--") {
-			data_dir = os.args[i]
-		} else if i == 2 && !strings.has_prefix(os.args[i], "--") {
-			exe_or_tbl = os.args[i]
+		} else if len(cli_data_dir) == 0 && !strings.has_prefix(os.args[i], "--") {
+			cli_data_dir = os.args[i]
+		} else if len(cli_exe_or_tbl) == 0 && !strings.has_prefix(os.args[i], "--") {
+			cli_exe_or_tbl = os.args[i]
 		}
 	}
 
@@ -1032,113 +1187,10 @@ main :: proc() {
 	nav_init(&app.nav, Nav_Entry{view = .Main_Menu})
 	app.shortlist = make(map[i32]bool, 32)
 	defer delete(app.shortlist)
-	set_status(&app, "Championship Manager 01/02 — 176 Original Leagues • 3,564 Clubs • 1:1 Match Engine")
-
-	ok: bool
-	app.database, ok = db.load(data_dir)
-	if !ok {
-		fmt.eprintfln("failed to load CM 01/02 database from %s", data_dir)
-		os.exit(1)
-	}
-	defer db.destroy(&app.database)
-	app.pos_map, app.surname_map, app.shirt_num_map = build_pos_map(&app.database)
-	season.init_international_state(&app.intl_state, &app.database)
-	defer {
-		for _, v in app.pos_map {delete(v)}
-		delete(app.pos_map)
-		for _, v in app.surname_map {delete(v)}
-		delete(app.surname_map)
-		delete(app.shirt_num_map)
-		season.destroy_player_setup_state(&app.player_setup)
-		season.destroy_international_state(&app.intl_state)
-	}
-
-	app.random_table, _, ok = r.load_cm0102_table(exe_or_tbl, exe_or_tbl)
-	if !ok {
-		fmt.eprintfln("failed to initialize CM 01/02 random table")
-		os.exit(1)
-	}
-	defer delete(app.random_table)
-
-	app.engine_assets, _ = season.load_standalone_engine_assets()
-	defer season.destroy_full_engine_assets(&app.engine_assets)
-
-	app.playable_leagues = season.list_playable_leagues(&app.database)
-	defer delete(app.playable_leagues)
-
-	app.playable_nations = build_playable_nations(&app.database, app.playable_leagues)
-	defer {
-		for pn in app.playable_nations {delete(pn.comp_ids)}
-		delete(app.playable_nations)
-	}
-	app.websites = load_fanclub_urls(data_dir)
-	defer {
-		for ws in app.websites {delete(ws.url); delete(ws.author)}
-		delete(app.websites)
-	}
-	app.pct_tactics = load_pct_tactics(data_dir)
-	defer {
-		for pt in app.pct_tactics {delete(pt.name); delete(pt.filename)}
-		delete(app.pct_tactics)
-	}
-	app.selected_pct_idx = 0
-	for pt, pi in app.pct_tactics {
-		if pt.filename == "442_default.pct" {app.selected_pct_idx = pi; break}
-	}
-	app.all_nations = load_all_nations(&app.database)
-	defer delete(app.all_nations)
-	app.qstart_entries = load_qstart_entries(app.playable_nations[:])
-	defer {
-		for qs in app.qstart_entries {delete(qs.code)}
-		delete(app.qstart_entries)
-	}
-	for qs, qi in app.qstart_entries {
-		if qs.code == "ENG" {app.qstart_sel_idx = qi; break}
-	}
-	app.nation_modes = make([]League_Pick_Mode, len(app.playable_nations))
-	defer delete(app.nation_modes)
 	defer delete(app.friendlies)
-	// No countries pre-selected by default on Start New Game (exact original CM 01/02!)
-	for pn, ni in app.playable_nations {
-		if pn.name == "England" {
-			app.selected_nation_i = ni
-			app.start_date_nation_i = ni
-		}
-	}
-	// Manager First Name & Second Name start EMPTY (matching original CM 01/02!)
-	app.mgr_first_len = 0
-	app.mgr_second_len = 0
-	app.mgr_active_field = 0
-	app.mgr_nat_idx = 0
-	for an, ai in app.all_nations {
-		if an.name == "England" {app.mgr_nat_idx = ai; break}
-	}
-	app.fixtures_my_only = true
-
-	pre_start, league_start, _ := nation_start_date("England")
-	app.mw, ok = season.init_english_pyramid_world(&app.database, league_start, 20010818, 7023)
-	if !ok {
-		fmt.eprintfln("failed to initialize 4-tier English Pyramid world")
-		os.exit(1)
-	}
-	for d in 0..<app.mw.active_divisions {
-		app.mw.divisions[d].today = pre_start
-	}
-	defer {
-		if app.has_live_match {season.destroy_live_match(&app.live_match)}
-		if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
-	}
-
-	app.view_div = app.mw.managed_div
-	app.selected_div = app.mw.managed_div
-	app.selected_team = app.mw.managed_team
-	app.selected_news_idx = max(0, len(app.mw.inbox) - 1)
-
-	app.name_map = build_name_map(&app.database, &app.mw)
-	defer {
-		for _, v in app.name_map {delete(v)}
-		delete(app.name_map)
-	}
+	defer destroy_game_files_report(&app.data_report)
+	defer delete(app.data_setup_error)
+	set_status(&app, "Championship Manager 01/02 — 176 Original Leagues • 3,564 Clubs • 1:1 Match Engine")
 
 	// Classic 4:3 CM 01/02 proportions (1024x768 = 1.28x of original 800x600), resizable!
 	rl.SetConfigFlags({.WINDOW_RESIZABLE})
@@ -1147,8 +1199,53 @@ main :: proc() {
 	rl.SetExitKey(.KEY_NULL)
 	rl.SetTargetFPS(60)
 
-	app.media = init_media(data_dir, &app.database)
-	defer destroy_media(&app.media)
+	app.media = init_media_fallback()
+	defer {
+		unload_game_assets(&app)
+		destroy_media(&app.media)
+	}
+
+	// Startup path resolution:
+	//   1. Explicit CLI override or --screenshot-dir (preserves automated audit workflows)
+	//   2. Saved config.ini -> validate & auto-load into Main Menu
+	//   3. First run (no config.ini) or invalid/incomplete saved path -> open Game Data Setup screen
+	if len(cli_data_dir) > 0 || len(screenshot_dir) > 0 {
+		root := cli_data_dir
+		if len(root) == 0 {
+			if local_g, ok := detect_local_game_dir(context.temp_allocator); ok {
+				root = local_g
+			} else {
+				root = "game"
+			}
+		}
+		if !load_game_assets(&app, root, cli_exe_or_tbl) {
+			fmt.eprintfln("failed to load CM 01/02 database from %s", root)
+			os.exit(1)
+		}
+		app.view = .Main_Menu
+	} else {
+		cfg, cfg_exists := load_app_config(context.temp_allocator)
+		loaded := false
+		if cfg_exists && len(cfg.game_root) > 0 {
+			rep := validate_game_root(cfg.game_root, context.temp_allocator)
+			if rep.valid && load_game_assets(&app, rep.normalized_root, "") {
+				loaded = true
+				app.view = .Main_Menu
+			}
+		}
+		if !loaded {
+			// Always show setup on first run (even if ./game exists locally), pre-filling suggestion if found.
+			initial := ""
+			if cfg_exists && len(cfg.game_root) > 0 {
+				initial = cfg.game_root
+			} else if local_g, ok := detect_local_game_dir(context.temp_allocator); ok {
+				initial = local_g
+			}
+			open_game_data_setup(&app, initial, true)
+			app.view = .Game_Data_Setup
+			nav_init(&app.nav, Nav_Entry{view = .Game_Data_Setup})
+		}
+	}
 
 	shot_step := 0
 	shot_warmup := 0
@@ -1247,13 +1344,13 @@ main :: proc() {
 		}
 
 		// Keyboard shortcuts (disable hotkeys while typing in any text field!)
-		typing_name := (app.view == .New_Game && app.new_game_step == 3) || app.save_dialog.mode != .None || app.search_typing
-		in_career := app.view != .Main_Menu && app.view != .Quick_Start && app.view != .Game_Settings && app.view != .Hall_Of_Fame && app.view != .Credits && app.view != .Websites && app.view != .New_Game && !app.has_live_match
+		typing_name := (app.view == .New_Game && app.new_game_step == 3) || app.save_dialog.mode != .None || app.search_typing || app.data_path_typing
+		in_career := app.assets_loaded && app.view != .Game_Data_Setup && app.view != .Main_Menu && app.view != .Quick_Start && app.view != .Game_Settings && app.view != .Hall_Of_Fame && app.view != .Credits && app.view != .Websites && app.view != .New_Game && !app.has_live_match
 		advance_one := !app.confirm_quit && !typing_name && in_career && app.view != .Pre_Match && rl.IsKeyPressed(.SPACE)
 		advance_matchday := !app.confirm_quit && !typing_name && in_career && !app.has_pre_match && rl.IsKeyPressed(.M)
 		sim_season := !app.confirm_quit && !typing_name && in_career && !app.has_pre_match && rl.IsKeyPressed(.F)
 		do_save := !app.confirm_quit && !typing_name && in_career && rl.IsKeyPressed(.S)
-		do_load := !app.confirm_quit && !typing_name && !app.has_live_match && rl.IsKeyPressed(.L)
+		do_load := app.assets_loaded && app.view != .Game_Data_Setup && !app.confirm_quit && !typing_name && !app.has_live_match && rl.IsKeyPressed(.L)
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.K) {cycle_skin(&app.media)}
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.B) {cycle_bg_override(&app.media)}
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.V) {app.media.sfx_enabled = !app.media.sfx_enabled}
@@ -1273,6 +1370,16 @@ main :: proc() {
 		bot_bar_y := H - bot_bar_h - 8
 
 		rl.BeginDrawing()
+
+		// =========================================================================
+		// 0. ORIGINAL GAME FILES SETUP / LOCATION SCREEN
+		// =========================================================================
+		if app.view == .Game_Data_Setup {
+			draw_game_data_setup_view(&app, W, H, sb_w, banner_r, bot_bar_y, bot_bar_h)
+			draw_quit_confirm_modal(&app, W, H)
+			rl.EndDrawing()
+			continue
+		}
 
 		// =========================================================================
 		// 1. AUTHENTIC CM 01/02 SETUP GAME / MAIN MENU (CrossOver screen_01.png 1:1!)
@@ -1333,8 +1440,11 @@ main :: proc() {
 			if draw_cm_glass_btn(&app.media, {gx2, gy + (gh + 2)*3, gw, gh}, "Game Credits") && !modal_blocked {
 				switch_view(&app, .Credits)
 			}
-			if draw_cm_glass_btn(&app.media, {banner_r.x + (banner_r.width - gw) * 0.5, gy + (gh + 2)*4 + 2, gw, gh}, "Web Sites") && !modal_blocked {
+			if draw_cm_glass_btn(&app.media, {gx1, gy + (gh + 2)*4, gw, gh}, "Web Sites") && !modal_blocked {
 				switch_view(&app, .Websites)
+			}
+			if draw_cm_glass_btn(&app.media, {gx2, gy + (gh + 2)*4, gw, gh}, "Game Data Files") && !modal_blocked {
+				open_game_data_setup(&app, app.game_root, false)
 			}
 
 			// Show temporary feedback toast ONLY if user triggered an action

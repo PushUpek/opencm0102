@@ -22,25 +22,37 @@ main :: proc() {
 	context.allocator = mem.tracking_allocator(&track)
 
 	data_dir := len(os.args) >= 2 ? os.args[1] : "game/Data"
-	exe_path := len(os.args) >= 3 ? os.args[2] : "game/cm0102.exe"
+	tbl_path := len(os.args) >= 3 ? os.args[2] : "tests/fixtures/random-table-v1.bin"
 
 	{
 		database, ok_db := db.load(data_dir)
 		if !ok_db {fmt.eprintfln("FAIL: db.load(%s)", data_dir); os.exit(1)}
 		defer db.destroy(&database)
 
-		// 1. Load official PRNG table directly from game/cm0102.exe (zero build/ dependency)
-		table, src, ok_t := r.load_cm0102_table(exe_path)
-		if !ok_t || len(table) != r.RANDOM_TABLE_COUNT || src != "game/cm0102.exe" {
-			fmt.eprintfln("FAIL: load_cm0102_table(%s) ok=%v len=%d src=%s", exe_path, ok_t, len(table), src)
+		// 1. Load canonical regression PRNG table from tests/fixtures/random-table-v1.bin (zero cm0102.exe dependency)
+		table, src, ok_t := r.load_cm0102_table(tbl_path, tbl_path)
+		if !ok_t || len(table) != r.RANDOM_TABLE_COUNT || src != tbl_path {
+			fmt.eprintfln("FAIL: load_cm0102_table(%s) ok=%v len=%d src=%s", tbl_path, ok_t, len(table), src)
 			os.exit(1)
 		}
 		defer delete(table)
 
-		// Also verify builtin fallback works with no files at all
+		// Also verify builtin full-range (0..65534) generator works with no files at all
 		fb_tbl, fb_src, ok_fb := r.load_cm0102_table("", "")
 		if !ok_fb || len(fb_tbl) != r.RANDOM_TABLE_COUNT || fb_src != "builtin-lcg" {
-			fmt.eprintln("FAIL: builtin-lcg fallback failed")
+			fmt.eprintln("FAIL: builtin-lcg generator failed")
+			os.exit(1)
+		}
+		fb_max: i32 = 0
+		for v in fb_tbl {
+			if v < 0 || v >= 65535 {
+				fmt.eprintfln("FAIL: builtin-lcg value out of range: %d", v)
+				os.exit(1)
+			}
+			if v > fb_max {fb_max = v}
+		}
+		if fb_max <= 32767 {
+			fmt.eprintfln("FAIL: builtin-lcg max=%d expected full 0..65534 range", fb_max)
 			os.exit(1)
 		}
 		delete(fb_tbl)
