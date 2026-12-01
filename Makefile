@@ -2,9 +2,9 @@ ODIN ?= /opt/homebrew/bin/odin
 PYTHON ?= python3
 
 PACKAGES = src/platform/vfs src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
-           src/sim/records src/sim/match src/sim/day src/sim/season src/sim/save src/legacy/date src/legacy/db src/legacy/match src/legacy/tactics
+           src/sim/records src/sim/match src/sim/day src/sim/season src/sim/save src/legacy/date src/legacy/db src/legacy/iso src/legacy/match src/legacy/tactics
 
-.PHONY: audit audit-all audit-known-red check check-wasm web web-serve annotations install-hooks \
+.PHONY: audit audit-all audit-known-red check check-wasm web web-serve extract-iso annotations install-hooks \
         fixture state slice clock clock-advance loop-control period period-step period-scores candidate dispatch-first dispatch-second dispatch-third dispatch-tail dispatch-state dispatch-case2 dispatch-case3 dispatch-case4 dispatch-case5 dispatch-case6 dispatch-case7 dispatch-case8 dispatch-default cleanup-entry pass-target pass-validity path-distance choice-angle match-tables table-distance player-side ball-cell tactic-cell tactic-side tactic-lookup boundary-reaction selection-trigger boundary-event boundary-effect player-lookup team-stats period-reset role tactic-resolve default-predicates last-event default-prologue action-result action-follow action-chain candidate-gate loop-helpers extreme-players player-list ball-adjust off-ball difficulty energy selection-helpers grid-move attempt-roll best-player find-role-player selection-entry set-carrier selection-helpers2 accumulate selection-entry2 nearest-player arena-state neighbor-arena selection-tail selection-target selection-effort selection-y position-chain selection-payload live-clock-jsonl accept-ball active-queue queue-walk group-pressure group-pressure-arena ball-out ball-out-apply ball-place apply-ball-place ball-place-rng ball-after-action ball-jitter ball-jitter-rng ball-jitter-place ball-player-loop ball-player-loop-rng ball-full ball-full-rng ball-fixture ball-full-fixture player-busy apply-player-loop penalty-prefix penalty-fixture carrier-release commentary-gate trace-selftest trace-compare
 
 audit:
@@ -24,6 +24,10 @@ check:
 app:
 	mkdir -p build
 	$(ODIN) build src/app -o:speed -out:build/opencm0102
+
+extract-iso:
+	mkdir -p build
+	$(ODIN) build tools/extract_iso -o:speed -out:build/cm0102-extract
 
 check-wasm:
 	@echo "odin check src/platform/vfs (js_wasm32)"

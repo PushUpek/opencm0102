@@ -4,6 +4,11 @@ mergeInto(LibraryManager.library, {
       window.OpenCMStorage.pickGameFolder();
     }
   },
+  js_pick_game_iso: function () {
+    if (window.OpenCMStorage) {
+      window.OpenCMStorage.pickGameIso();
+    }
+  },
   js_clear_game_files: function () {
     if (window.OpenCMStorage) {
       window.OpenCMStorage.clearGameFiles();

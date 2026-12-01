@@ -470,6 +470,10 @@
       title.textContent = "Import Saved Game (*.cmsv)";
       desc.textContent = "Click below to choose a .cmsv save file from your computer.";
       confirmBtn.textContent = "Choose .cmsv File...";
+    } else if (kind === "iso") {
+      title.textContent = "Import Championship Manager 01/02 ISO";
+      desc.textContent = "Click below to choose your CM0102.iso CD image. Only the ~75 MB of required game files will be extracted and cached locally in IndexedDB.";
+      confirmBtn.textContent = "Choose .ISO File...";
     } else {
       title.textContent = "Select Championship Manager 01/02 Folder";
       desc.textContent = "Click below to choose your CM 01/02 folder (containing Data/). Required files (~75 MB) will be cached locally in IndexedDB.";
@@ -479,6 +483,7 @@
     confirmBtn.onclick = () => {
       hidePickerModal();
       if (kind === "save") openSavePickerNow();
+      else if (kind === "iso") openIsoPickerNow();
       else openFolderPickerNow();
     };
     cancelBtn.onclick = () => {
@@ -500,6 +505,8 @@
       openFolderPickerNow().then((ok) => {
         if (!ok) showPickerModal("folder");
       });
+    } else if (action === "iso") {
+      openIsoPickerNow();
     } else if (action === "save") {
       openSavePickerNow();
     }
@@ -523,6 +530,252 @@
 
   function pickGameFolder() {
     armPickerGesture("folder");
+  }
+
+  function pickGameIso() {
+    armPickerGesture("iso");
+  }
+
+  // =========================================================================
+  // Streaming ISO 9660 + InstallShield 5.x CAB Extractor (CM0102.iso)
+  // Uses File.slice() random-access reads + native DecompressionStream("deflate-raw")
+  // so the 290 MB ISO is never loaded into RAM.
+  // =========================================================================
+
+  function readCString(u8, off) {
+    let end = off;
+    while (end < u8.length && u8[end] !== 0) end++;
+    let s = "";
+    for (let i = off; i < end; i++) s += String.fromCharCode(u8[i]);
+    return s;
+  }
+
+  function isoGroupToSubdir(groupName) {
+    const low = groupName.toLowerCase();
+    if (low === "cm3 data" || low === "si data" || low === "tactics") return "Data";
+    if (low.startsWith("pictures")) return "Pictures";
+    if (low === "sounds") return "Sounds";
+    return "";
+  }
+
+  function classifyIsoCabFile(subdir, fname) {
+    if (!fname) return null;
+    const fl = fname.toLowerCase();
+    if (fl === "language.ldb" || fl.endsWith(".lng") || fl.endsWith(".exe") || fl.endsWith(".dll")) {
+      return null;
+    }
+    if (subdir === "Data" || subdir === "") {
+      if (USED_DATA_EXACT.has(fl) || fl.endsWith(".dat") || fl.endsWith(".fnt") || fl.endsWith(".pct")) {
+        return "Data/" + fname;
+      }
+    }
+    if (subdir === "Pictures" || subdir === "") {
+      if (USED_PICTURES.has(fl)) return "Pictures/" + fname;
+    }
+    if (subdir === "Sounds" || subdir === "") {
+      if (USED_SOUNDS.has(fl)) return "Sounds/" + fname;
+    }
+    return null;
+  }
+
+  async function inflateRawChunk(chunkU8) {
+    const ds = new DecompressionStream("deflate-raw");
+    const writer = ds.writable.getWriter();
+    writer.write(chunkU8);
+    writer.close();
+    const ab = await new Response(ds.readable).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+
+  async function decompressIS5Chunks(compU8, expectedSize) {
+    const dv = new DataView(compU8.buffer, compU8.byteOffset, compU8.byteLength);
+    const out = new Uint8Array(expectedSize);
+    let pos = 0;
+    let outPos = 0;
+    while (pos + 2 <= compU8.byteLength) {
+      const clen = dv.getUint16(pos, true);
+      pos += 2;
+      if (clen === 0) continue;
+      if (pos + clen > compU8.byteLength) {
+        throw new Error("Truncated InstallShield compressed chunk.");
+      }
+      const inflated = await inflateRawChunk(compU8.subarray(pos, pos + clen));
+      pos += clen;
+      if (outPos + inflated.byteLength > expectedSize) {
+        throw new Error("Decompressed data exceeds expected file size.");
+      }
+      out.set(inflated, outPos);
+      outPos += inflated.byteLength;
+    }
+    if (outPos !== expectedSize) {
+      throw new Error(`Decompressed size mismatch (${outPos} != ${expectedSize}).`);
+    }
+    return out.buffer;
+  }
+
+  async function importFromIsoFile(isoFile) {
+    if (typeof DecompressionStream !== "function") {
+      alert(
+        "Your browser does not support native DecompressionStream('deflate-raw').\n" +
+          "Please update your browser or select an already-extracted CM 01/02 folder instead."
+      );
+      return;
+    }
+
+    const SECTOR = 2048;
+    setOverlay(true, "Inspecting CM 01/02 ISO Image...", isoFile.name, 2);
+    try {
+      // 1. Read ISO 9660 Primary Volume Descriptor at sector 16
+      const pvdBuf = await isoFile.slice(16 * SECTOR, 17 * SECTOR).arrayBuffer();
+      const pvd = new Uint8Array(pvdBuf);
+      const pvdDv = new DataView(pvdBuf);
+      if (
+        pvd.length < SECTOR ||
+        pvd[0] !== 1 ||
+        pvd[1] !== 0x43 ||
+        pvd[2] !== 0x44 ||
+        pvd[3] !== 0x30 ||
+        pvd[4] !== 0x30 ||
+        pvd[5] !== 0x31
+      ) {
+        throw new Error("Not a valid ISO 9660 CD-ROM image (missing CD001 signature).");
+      }
+
+      const rootLba = pvdDv.getUint32(156 + 2, true);
+      const rootLen = pvdDv.getUint32(156 + 10, true);
+      const dirBuf = await isoFile.slice(rootLba * SECTOR, rootLba * SECTOR + rootLen).arrayBuffer();
+      const dirU8 = new Uint8Array(dirBuf);
+      const dirDv = new DataView(dirBuf);
+
+      let hdrEnt = null;
+      let cabEnt = null;
+      let pos = 0;
+      while (pos < dirU8.length) {
+        const recLen = dirU8[pos];
+        if (recLen === 0) {
+          pos = (Math.floor(pos / SECTOR) + 1) * SECTOR;
+          continue;
+        }
+        if (pos + 33 > dirU8.length || pos + recLen > dirU8.length) break;
+        const lba = dirDv.getUint32(pos + 2, true);
+        const size = dirDv.getUint32(pos + 10, true);
+        const nameLen = dirU8[pos + 32];
+        let rawName = "";
+        for (let i = 0; i < nameLen; i++) rawName += String.fromCharCode(dirU8[pos + 33 + i]);
+        const semi = rawName.indexOf(";");
+        if (semi >= 0) rawName = rawName.slice(0, semi);
+        const low = rawName.toLowerCase();
+        if (low === "data1.hdr") hdrEnt = { offset: lba * SECTOR, size };
+        else if (low === "data1.cab") cabEnt = { offset: lba * SECTOR, size };
+        pos += recLen;
+      }
+
+      if (!hdrEnt || !cabEnt) {
+        throw new Error("ISO does not contain InstallShield data1.hdr / data1.cab.");
+      }
+
+      // 2. Read & parse InstallShield 5.x data1.hdr (~85 KB)
+      const hdrBuf = await isoFile.slice(hdrEnt.offset, hdrEnt.offset + hdrEnt.size).arrayBuffer();
+      const hdrU8 = new Uint8Array(hdrBuf);
+      const hdrDv = new DataView(hdrBuf);
+
+      const sig = hdrDv.getUint32(0, true);
+      const ver = hdrDv.getUint32(4, true);
+      const cabOfs = hdrDv.getUint32(12, true);
+      if (sig !== 0x28635349) {
+        throw new Error("Invalid InstallShield cabinet signature in data1.hdr.");
+      }
+      if (((ver >>> 12) & 0xf) !== 5) {
+        throw new Error(`Unsupported InstallShield version (0x${ver.toString(16)}).`);
+      }
+
+      const ftOfs = hdrDv.getUint32(cabOfs + 0x0c, true);
+      const dirCount = hdrDv.getUint32(cabOfs + 0x1c, true);
+      const fileCount = hdrDv.getUint32(cabOfs + 0x28, true);
+      const ftBase = cabOfs + ftOfs;
+
+      const fileSubdirs = new Array(fileCount).fill("");
+      for (let b = 0; b < 71; b++) {
+        let cur = hdrDv.getUint32(cabOfs + 0x3e + b * 4, true);
+        let guard = 0;
+        while (cur > 0 && cabOfs + cur + 12 <= hdrU8.length && guard < 256) {
+          guard++;
+          const nameOfs = hdrDv.getUint32(cabOfs + cur, true);
+          const descOfs = hdrDv.getUint32(cabOfs + cur + 4, true);
+          const nextOfs = hdrDv.getUint32(cabOfs + cur + 8, true);
+          const gname = readCString(hdrU8, cabOfs + nameOfs);
+          const sub = isoGroupToSubdir(gname);
+          if (sub && cabOfs + descOfs + 0x54 <= hdrU8.length) {
+            const firstF = hdrDv.getUint32(cabOfs + descOfs + 0x4c, true);
+            const lastF = hdrDv.getUint32(cabOfs + descOfs + 0x50, true);
+            for (let fi = firstF; fi <= lastF && fi < fileCount; fi++) {
+              fileSubdirs[fi] = sub;
+            }
+          }
+          cur = nextOfs;
+        }
+      }
+
+      // 3. Build lazy extraction pairs for only the ~75 MB needed by OpenCM0102
+      const pairs = [];
+      for (let i = 0; i < fileCount; i++) {
+        const fdRel = hdrDv.getUint32(ftBase + (dirCount + i) * 4, true);
+        const fdOff = ftBase + fdRel;
+        if (fdOff + 0x2a > hdrU8.length) continue;
+        const flags = hdrDv.getUint16(fdOff + 8, true);
+        if (flags & 0x08) continue; // FILE_INVALID
+        const expSize = hdrDv.getUint32(fdOff + 10, true);
+        const compSize = hdrDv.getUint32(fdOff + 14, true);
+        const dataOff = hdrDv.getUint32(fdOff + 0x26, true);
+        if (expSize === 0 && compSize === 0) continue;
+
+        const nameOfs = hdrDv.getUint32(fdOff, true);
+        const fname = readCString(hdrU8, ftBase + nameOfs);
+        const dest = classifyIsoCabFile(fileSubdirs[i], fname);
+        if (!dest) continue;
+
+        const compressed = (flags & 0x04) !== 0;
+        const readSize = compressed ? compSize : expSize;
+        const absStart = cabEnt.offset + dataOff;
+
+        pairs.push({
+          destPath: dest,
+          size: expSize,
+          getBuffer: async () => {
+            const rawAb = await isoFile.slice(absStart, absStart + readSize).arrayBuffer();
+            if (!compressed) return rawAb;
+            return decompressIS5Chunks(new Uint8Array(rawAb), expSize);
+          },
+        });
+      }
+
+      await importFilePairs(isoFile.name, pairs);
+    } catch (err) {
+      setOverlay(false);
+      console.error("[OpenCMStorage] ISO import failed:", err);
+      alert("Failed to extract CM 01/02 from ISO: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  function openIsoPickerNow() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".iso,.ISO";
+    input.style.position = "fixed";
+    input.style.left = "-9999px";
+    input.style.top = "-9999px";
+    document.body.appendChild(input);
+    const cleanup = () => {
+      if (input.parentNode) input.parentNode.removeChild(input);
+    };
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      cleanup();
+      if (!file) return;
+      await importFromIsoFile(file);
+    });
+    input.addEventListener("cancel", cleanup);
+    input.click();
   }
 
   async function clearGameFiles() {
@@ -709,7 +962,14 @@
       return;
     }
 
-    // 2. Otherwise treat as dropped CM 01/02 folder
+    // 2. Check for dropped .iso CD image (CM0102.iso)
+    const isoFile = files.find((f) => f.name.toLowerCase().endsWith(".iso"));
+    if (isoFile) {
+      await importFromIsoFile(isoFile);
+      return;
+    }
+
+    // 3. Otherwise treat as dropped CM 01/02 folder
     const items = Array.from(dt.items || []);
     const entries = items
       .map((it) => (it.webkitGetAsEntry ? it.webkitGetAsEntry() : null))
@@ -734,6 +994,7 @@
   window.OpenCMStorage = {
     hydrateAll,
     pickGameFolder,
+    pickGameIso,
     clearGameFiles,
     persistConfigFromFS,
     persistSaveFromFS,
