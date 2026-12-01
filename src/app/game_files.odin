@@ -1,11 +1,10 @@
 package main
 
 import "core:fmt"
-import "core:os"
-import "core:path/filepath"
 import "core:slice"
 import "core:strings"
 import db "../legacy/db"
+import vfs "../platform/vfs"
 
 // Validation, path resolution, and native folder picker for original CM 01/02 game files.
 // OpenCM0102 has NO dependency on cm0102.exe; it only requires the original Data/ database
@@ -58,14 +57,14 @@ destroy_game_files_report :: proc(rep: ^Game_Files_Report) {
 
 // Case-tolerant child path lookup (supports Data vs data, Pictures vs pictures, *.RGN vs *.rgn).
 find_child_path :: proc(parent, name: string, allocator := context.temp_allocator) -> (path: string, found: bool) {
-	p1, _ := filepath.join({parent, name}, allocator)
-	if os.exists(p1) {return p1, true}
+	p1 := vfs.path_join({parent, name}, allocator)
+	if vfs.exists(p1) {return p1, true}
 	low := strings.to_lower(name, context.temp_allocator)
-	p2, _ := filepath.join({parent, low}, allocator)
-	if os.exists(p2) {return p2, true}
+	p2 := vfs.path_join({parent, low}, allocator)
+	if vfs.exists(p2) {return p2, true}
 	up := strings.to_upper(name, context.temp_allocator)
-	p3, _ := filepath.join({parent, up}, allocator)
-	if os.exists(p3) {return p3, true}
+	p3 := vfs.path_join({parent, up}, allocator)
+	if vfs.exists(p3) {return p3, true}
 	return p1, false
 }
 
@@ -93,10 +92,10 @@ normalize_game_root :: proc(raw_path: string, allocator := context.allocator) ->
 
 	// Expand leading ~ or ~/
 	if s == "~" || strings.has_prefix(s, "~/") {
-		if home, ok := os.lookup_env("HOME", context.temp_allocator); ok && len(home) > 0 {
+		if home, ok := vfs.lookup_env("HOME", context.temp_allocator); ok && len(home) > 0 {
 			rest := len(s) > 1 ? s[2:] : ""
 			if len(rest) > 0 {
-				s, _ = filepath.join({home, rest}, context.temp_allocator)
+				s = vfs.path_join({home, rest}, context.temp_allocator)
 			} else {
 				s = home
 			}
@@ -113,7 +112,7 @@ normalize_game_root :: proc(raw_path: string, allocator := context.allocator) ->
 	_, has_data_dir := find_child_path(s, "Data", context.temp_allocator)
 	_, has_direct_idx := find_child_path(s, "index.dat", context.temp_allocator)
 	if !has_data_dir && has_direct_idx {
-		parent := filepath.dir(s)
+		parent := vfs.path_dir(s)
 		if len(parent) > 0 && parent != s {
 			s = parent
 		}
@@ -141,7 +140,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 		return rep
 	}
 
-	if !os.is_dir(root) {
+	if !vfs.is_dir(root) {
 		append(&rep.missing_required, fmt.aprintf("Folder does not exist: %s", root, allocator = allocator))
 		append(&rep.items, File_Check_Item{
 			label    = strings.clone("Game Folder", allocator),
@@ -155,7 +154,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 
 	// 1. Check Data/ directory
 	data_dir, has_data := find_child_path(root, "Data", context.temp_allocator)
-	if !has_data || !os.is_dir(data_dir) {
+	if !has_data || !vfs.is_dir(data_dir) {
 		append(&rep.missing_required, strings.clone("Data/ folder", allocator))
 		append(&rep.items, File_Check_Item{
 			label    = strings.clone("Data/ directory", allocator),
@@ -179,8 +178,8 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 			status   = .Missing,
 		})
 	} else {
-		idx_bytes, idx_err := os.read_entire_file(idx_path, context.temp_allocator)
-		if idx_err != nil || len(idx_bytes) != db.INDEX_TOTAL_SIZE {
+		idx_bytes, idx_ok := vfs.read_entire_file(idx_path, context.temp_allocator)
+		if !idx_ok || len(idx_bytes) != db.INDEX_TOTAL_SIZE {
 			append(&rep.missing_required, strings.clone("Data/index.dat (invalid or corrupted)", allocator))
 			append(&rep.items, File_Check_Item{
 				label    = strings.clone("Database Index (Data/index.dat)", allocator),
@@ -211,7 +210,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 			found_dat := 0
 			for fname in unique_files {
 				fp, ok := find_child_path(data_dir, fname, context.temp_allocator)
-				if ok && !os.is_dir(fp) {
+				if ok && !vfs.is_dir(fp) {
 					found_dat += 1
 				} else {
 					append(&rep.missing_required, fmt.aprintf("Data/%s", fname, allocator = allocator))
@@ -280,8 +279,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 	}
 
 	// 5. Optional / Recommended: Original tactics (Data/*.pct) & player_setup.cfg
-	pct_pattern, _ := filepath.join({data_dir, "*.pct"}, context.temp_allocator)
-	pct_matches, _ := filepath.glob(pct_pattern, context.temp_allocator)
+	pct_matches := vfs.list_files_with_ext(data_dir, ".pct", context.temp_allocator)
 	_, has_psetup := find_child_path(data_dir, "player_setup.cfg", context.temp_allocator)
 	if len(pct_matches) > 0 && has_psetup {
 		append(&rep.items, File_Check_Item{
@@ -305,7 +303,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 	pic_dir, has_pic_dir := find_child_path(root, "Pictures", context.temp_allocator)
 	pic_names := [?]string{"Boro3.RGN", "Emp_397043.RGN", "board1.rgn", "team.RGN", "training.rgn", "transfer.rgn", "trophy.rgn", "referee.rgn"}
 	pic_found := 0
-	if has_pic_dir && os.is_dir(pic_dir) {
+	if has_pic_dir && vfs.is_dir(pic_dir) {
 		for pn in pic_names {
 			if _, ok := find_child_path(pic_dir, pn, context.temp_allocator); ok {
 				pic_found += 1
@@ -333,7 +331,7 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 	snd_dir, has_snd_dir := find_child_path(root, "Sounds", context.temp_allocator)
 	snd_names := [?]string{"Kickoff.wav", "Goalmono.wav", "Whist3.wav", "card.wav", "badfoul.wav", "chant50.wav"}
 	snd_found := 0
-	if has_snd_dir && os.is_dir(snd_dir) {
+	if has_snd_dir && vfs.is_dir(snd_dir) {
 		for sn in snd_names {
 			if _, ok := find_child_path(snd_dir, sn, context.temp_allocator); ok {
 				snd_found += 1
@@ -357,29 +355,30 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 		})
 	}
 
-	// 8. Optional / Recommended: qstart/ Quick Start countries
-	qs_dir, has_qs_dir := find_child_path(root, "qstart", context.temp_allocator)
-	qs_count := 0
-	if has_qs_dir && os.is_dir(qs_dir) {
-		qs_pattern, _ := filepath.join({qs_dir, "*.qst"}, context.temp_allocator)
-		qs_matches, _ := filepath.glob(qs_pattern, context.temp_allocator)
-		qs_count = len(qs_matches)
-	}
-	if qs_count > 0 {
-		append(&rep.items, File_Check_Item{
-			label    = strings.clone("Quick Start Presets (qstart/*.qst)", allocator),
-			detail   = fmt.aprintf("%d countries available", qs_count, allocator = allocator),
-			severity = .Optional,
-			status   = .Ok,
-		})
-	} else {
-		append(&rep.missing_optional, strings.clone("qstart/*.qst (Quick Start Game countries)", allocator))
-		append(&rep.items, File_Check_Item{
-			label    = strings.clone("Quick Start Presets (qstart/*.qst)", allocator),
-			detail   = strings.clone("Optional — Quick Start list will be empty", allocator),
-			severity = .Optional,
-			status   = .Missing,
-		})
+	// 8. Optional / Recommended: qstart/ Quick Start countries (Desktop only; omitted in WASM)
+	when ODIN_ARCH != .wasm32 {
+		qs_dir, has_qs_dir := find_child_path(root, "qstart", context.temp_allocator)
+		qs_count := 0
+		if has_qs_dir && vfs.is_dir(qs_dir) {
+			qs_matches := vfs.list_files_with_ext(qs_dir, ".qst", context.temp_allocator)
+			qs_count = len(qs_matches)
+		}
+		if qs_count > 0 {
+			append(&rep.items, File_Check_Item{
+				label    = strings.clone("Quick Start Presets (qstart/*.qst)", allocator),
+				detail   = fmt.aprintf("%d countries available", qs_count, allocator = allocator),
+				severity = .Optional,
+				status   = .Ok,
+			})
+		} else {
+			append(&rep.missing_optional, strings.clone("qstart/*.qst (Quick Start Game countries)", allocator))
+			append(&rep.items, File_Check_Item{
+				label    = strings.clone("Quick Start Presets (qstart/*.qst)", allocator),
+				detail   = strings.clone("Optional — Quick Start list will be empty", allocator),
+				severity = .Optional,
+				status   = .Missing,
+			})
+		}
 	}
 
 	rep.valid = len(rep.missing_required) == 0
@@ -393,82 +392,4 @@ validate_game_root :: proc(raw_path: string, allocator := context.allocator) -> 
 		rep.summary = fmt.aprintf("Missing %d required file(s). Please select a complete CM 01/02 folder.", len(rep.missing_required), allocator = allocator)
 	}
 	return rep
-}
-
-// Detect a local ./game directory (useful as an initial suggestion on first run, never skipping setup).
-detect_local_game_dir :: proc(allocator := context.allocator) -> (path: string, found: bool) {
-	if os.exists("game/Data/index.dat") {
-		if cwd, err := os.get_working_directory(context.temp_allocator); err == nil && len(cwd) > 0 {
-			joined, _ := filepath.join({cwd, "game"}, allocator)
-			return joined, true
-		}
-		return strings.clone("game", allocator), true
-	}
-	if len(os.args) == 0 {return "", false}
-	dir := filepath.dir(os.args[0])
-	for _ in 0..<6 {
-		if len(dir) == 0 {break}
-		candidate, _ := filepath.join({dir, "game"}, context.temp_allocator)
-		probe, _ := filepath.join({candidate, "Data", "index.dat"}, context.temp_allocator)
-		if os.exists(probe) {
-			return strings.clone(candidate, allocator), true
-		}
-		parent := filepath.dir(dir)
-		if parent == dir {break}
-		dir = parent
-	}
-	return "", false
-}
-
-// Open native OS folder chooser dialog and return selected path.
-pick_folder_native :: proc(allocator := context.allocator) -> (path: string, ok: bool) {
-	when ODIN_OS == .Darwin {
-		desc := os.Process_Desc{
-			command = {
-				"/usr/bin/osascript",
-				"-e",
-				`POSIX path of (choose folder with prompt "Select Championship Manager 01/02 installation folder")`,
-			},
-		}
-		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
-		_ = stderr
-		if err != nil || !state.exited || state.exit_code != 0 {
-			return "", false
-		}
-		chosen := strings.trim_space(string(stdout))
-		for len(chosen) > 1 && chosen[len(chosen)-1] == '/' {
-			chosen = chosen[:len(chosen)-1]
-		}
-		if len(chosen) == 0 {return "", false}
-		return strings.clone(chosen, allocator), true
-	} else when ODIN_OS == .Linux {
-		desc := os.Process_Desc{
-			command = {"zenity", "--file-selection", "--directory", "--title=Select Championship Manager 01/02 Folder"},
-		}
-		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
-		_ = stderr
-		if err != nil || !state.exited || state.exit_code != 0 {
-			return "", false
-		}
-		chosen := strings.trim_space(string(stdout))
-		if len(chosen) == 0 {return "", false}
-		return strings.clone(chosen, allocator), true
-	} else when ODIN_OS == .Windows {
-		desc := os.Process_Desc{
-			command = {
-				"powershell", "-NoProfile", "-Command",
-				"Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.FolderBrowserDialog; $f.Description = 'Select Championship Manager 01/02 folder'; if ($f.ShowDialog() -eq 'OK') { Write-Output $f.SelectedPath }",
-			},
-		}
-		state, stdout, stderr, err := os.process_exec(desc, context.temp_allocator)
-		_ = stderr
-		if err != nil || !state.exited || state.exit_code != 0 {
-			return "", false
-		}
-		chosen := strings.trim_space(string(stdout))
-		if len(chosen) == 0 {return "", false}
-		return strings.clone(chosen, allocator), true
-	} else {
-		return "", false
-	}
 }

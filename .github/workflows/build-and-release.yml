@@ -34,6 +34,9 @@ jobs:
       - name: Type-check all Odin packages
         run: make check ODIN=odin
 
+      - name: Type-check WASM target
+        run: make check-wasm ODIN=odin
+
       - name: Run trace comparator selftest
         run: python3 tools/trace/compare_trace.py --selftest
 

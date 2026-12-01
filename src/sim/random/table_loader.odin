@@ -1,6 +1,6 @@
 package random
 
-import "core:os"
+import vfs "../../platform/vfs"
 
 // Official CM 01/02 51,000-entry PRNG lookup table (204,000 bytes).
 // Stored verbatim in cm0102.exe at file offset 0x6A2454 (SHA-256 e5e9bb21...7a9e7c0).
@@ -25,8 +25,8 @@ load_cm0102_table :: proc(
 ) -> (table: []i32, source: string, ok: bool) {
 	// 1. Try reading directly from original cm0102.exe
 	if len(exe_path) > 0 {
-		exe, err := os.read_entire_file(exe_path, context.allocator)
-		if err == nil {
+		exe, exe_ok := vfs.read_entire_file(exe_path, context.allocator)
+		if exe_ok {
 			defer delete(exe)
 			if len(exe) >= CM0102_EXE_TABLE_OFFSET + RANDOM_TABLE_BYTES {
 				raw := exe[CM0102_EXE_TABLE_OFFSET : CM0102_EXE_TABLE_OFFSET + RANDOM_TABLE_BYTES]
@@ -42,8 +42,8 @@ load_cm0102_table :: proc(
 
 	// 2. Try explicit fallback binary file if provided
 	if len(fallback_bin) > 0 {
-		raw, err := os.read_entire_file(fallback_bin, context.allocator)
-		if err == nil {
+		raw, raw_ok := vfs.read_entire_file(fallback_bin, context.allocator)
+		if raw_ok {
 			defer delete(raw)
 			if len(raw) == RANDOM_TABLE_BYTES {
 				t := make([]i32, RANDOM_TABLE_COUNT, allocator)

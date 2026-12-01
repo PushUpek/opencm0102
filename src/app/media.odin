@@ -1,9 +1,9 @@
 package main
 
-import "core:os"
 import "core:strings"
 import rl "vendor:raylib"
 import db "../legacy/db"
+import vfs "../platform/vfs"
 import season "../sim/season"
 
 // Native CM 01/02 media, original asset loader & 1:1 CrossOver-verified UI chrome (src/app/ only).
@@ -187,8 +187,8 @@ rgn_i32le :: proc "contextless" (b: []u8) -> i32 {
 }
 
 load_rgn_texture :: proc(path: string, black_colorkey := false) -> (tex: rl.Texture2D, ok: bool) {
-	raw, err := os.read_entire_file(path, context.allocator)
-	if err != nil {return {}, false}
+	raw, read_ok := vfs.read_entire_file(path, context.allocator)
+	if !read_ok {return {}, false}
 	defer delete(raw)
 	if len(raw) < 48 {return {}, false}
 	w := int(rgn_u32le(raw[0:4]))
@@ -236,7 +236,7 @@ load_club_kit_colors :: proc(data_dir: string, database: ^db.Database) -> map[i3
 	palette := make(map[i32]rl.Color, 64, context.temp_allocator)
 
 	col_path := strings.concatenate({data_dir, "/colour.dat"}, context.temp_allocator)
-	if cb, err := os.read_entire_file(col_path, context.temp_allocator); err == nil {
+	if cb, ok := vfs.read_entire_file(col_path, context.temp_allocator); ok {
 		for off := 0; off + 58 <= len(cb); off += 58 {
 			cid := rgn_i32le(cb[off : off+4])
 			palette[cid] = rl.Color{cb[off+55], cb[off+56], cb[off+57], 255}
@@ -269,7 +269,7 @@ club_kit_colors :: proc(ms: ^Media_State, club_id: i32) -> Club_Kit_Colors {
 
 @(private)
 try_load_wav :: proc(path: string) -> (snd: rl.Sound, ok: bool) {
-	if !os.exists(path) {return {}, false}
+	if !vfs.exists(path) {return {}, false}
 	cs := strings.clone_to_cstring(path, context.temp_allocator)
 	snd = rl.LoadSound(cs)
 	return snd, snd.frameCount > 0
@@ -283,7 +283,7 @@ try_load_ttf :: proc(candidates: []string, base_size: i32) -> (font: rl.Font, ok
 	append(&cps, rune(0x2013), rune(0x2014), rune(0x2022), rune(0x2190), rune(0x2192))
 
 	for path in candidates {
-		if !os.exists(path) {continue}
+		if !vfs.exists(path) {continue}
 		cs := strings.clone_to_cstring(path, context.temp_allocator)
 		f := rl.LoadFontEx(cs, base_size, raw_data(cps), i32(len(cps)))
 		if f.texture.id != 0 && f.glyphCount > 0 {

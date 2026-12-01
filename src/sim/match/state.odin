@@ -2,7 +2,7 @@ package match
 
 import "core:crypto/sha2"
 import "core:fmt"
-import "core:os"
+import vfs "../../platform/vfs"
 
 import g "../geometry"
 import n "../numeric"
@@ -229,9 +229,9 @@ match_digest :: proc(s: ^Match_State) -> u64 {
 match_load :: proc(path: string, table: []i32) -> (state: ^Match_State, ok: bool) {
 	state = new(Match_State)
 	if state == nil {return nil, false}
-	raw, err := os.read_entire_file(path, context.allocator)
-	if err != nil {
-		state.init.error = fmt.aprintf("read fixture: %v", err)
+	raw, read_ok := vfs.read_entire_file(path, context.allocator)
+	if !read_ok {
+		state.init.error = fmt.aprintf("read fixture: %s", path)
 		return state, false
 	}
 	defer delete(raw)

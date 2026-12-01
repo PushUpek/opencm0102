@@ -1,8 +1,8 @@
 package legacy_db
 
 import "core:fmt"
-import "core:os"
 import "core:strings"
+import vfs "../../platform/vfs"
 import "../date"
 
 // Binary database loader for CM 01/02 Data/ directory.
@@ -120,8 +120,8 @@ cstr_slice :: proc "contextless" (b: []u8) -> string {
 
 load :: proc(data_dir: string, allocator := context.allocator) -> (db: Database, ok: bool) {
 	index_path := fmt.aprintf("%s/index.dat", data_dir, allocator = context.temp_allocator)
-	index_bytes, err := os.read_entire_file(index_path, allocator)
-	if err != nil {return {}, false}
+	index_bytes, idx_ok := vfs.read_entire_file(index_path, allocator)
+	if !idx_ok {return {}, false}
 	append(&db.owned_buffers, index_bytes)
 	if len(index_bytes) != INDEX_TOTAL_SIZE {
 		destroy(&db, allocator)
@@ -153,8 +153,8 @@ load :: proc(data_dir: string, allocator := context.allocator) -> (db: Database,
 		buf, cached := file_cache[e.name]
 		if !cached {
 			p := fmt.aprintf("%s/%s", data_dir, e.name, allocator = context.temp_allocator)
-			read_buf, read_err := os.read_entire_file(p, allocator)
-			if read_err != nil {
+			read_buf, read_ok := vfs.read_entire_file(p, allocator)
+			if !read_ok {
 				destroy(&db, allocator)
 				return {}, false
 			}
