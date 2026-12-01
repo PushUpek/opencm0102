@@ -245,10 +245,13 @@ open_save_dialog :: proc(sd: ^Save_Dialog_State, mode: Save_Dialog_Mode, default
 	sd.mode = mode
 	sd.selected_idx = 0
 	sd.confirm_delete = false
-	base := strings.trim_suffix(vfs.path_base(default_name), ".cmsv")
-	n := min(len(base), len(sd.name_buf))
-	copy(sd.name_buf[:n], base[:n])
-	sd.name_len = n
+	sd.name_len = 0
+	if mode != .Save && len(default_name) > 0 {
+		base := strings.trim_suffix(vfs.path_base(default_name), ".cmsv")
+		n := min(len(base), len(sd.name_buf))
+		copy(sd.name_buf[:n], base[:n])
+		sd.name_len = n
+	}
 }
 
 list_save_files :: proc() -> [dynamic]string {
@@ -280,7 +283,7 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 	rl.DrawRectangleLinesEx(list_r, 1, rl.Color{48, 56, 72, 255})
 
 	if len(files) == 0 {
-		empty_msg := IS_WASM ? "No saved games (*.cmsv) in browser storage. Click Import or Save." : "No saved games (*.cmsv) found in workspace."
+		empty_msg := IS_WASM ? "No saved games in browser storage. Click Import or Save." : "No saved games found in workspace."
 		ui_text_center(&app.media, empty_msg, mx + mw * 0.5, list_r.y + 92, 14, th.text_muted, .Narrow_Bold, true)
 	} else {
 		sd.selected_idx = clamp(sd.selected_idx, 0, len(files) - 1)
@@ -292,13 +295,12 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 			hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
 			if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
 			else if hov {rl.DrawRectangleRec(rr, th.row_hover)}
-			disp_name := vfs.path_base(f)
+			disp_name := strings.trim_suffix(vfs.path_base(f), ".cmsv")
 			if hov && rl.IsMouseButtonPressed(.LEFT) {
 				sd.selected_idx = fi
 				sd.confirm_delete = false
-				base := strings.trim_suffix(disp_name, ".cmsv")
-				n := min(len(base), len(sd.name_buf))
-				copy(sd.name_buf[:n], base[:n])
+				n := min(len(disp_name), len(sd.name_buf))
+				copy(sd.name_buf[:n], disp_name[:n])
 				sd.name_len = n
 			}
 			ui_text(&app.media, disp_name, rr.x + 10, ry + 4, 14, sel ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
@@ -317,9 +319,15 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 		rl.DrawRectangleRec(in_r, rl.Color{14, 18, 26, 240})
 		rl.DrawRectangleLinesEx(in_r, 1.5, th.text_yellow)
 		cur_name := string(sd.name_buf[:sd.name_len])
-		ui_text(&app.media, fmt.tprintf("%s|.cmsv", cur_name), in_r.x + 8, in_r.y + 6, 14, th.text_yellow, .Narrow_Bold, true)
+		if len(cur_name) == 0 {
+			ui_text(&app.media, "|", in_r.x + 8, in_r.y + 6, 14, th.text_yellow, .Narrow_Bold, true)
+			ui_text(&app.media, "Enter save name...", in_r.x + 16, in_r.y + 6, 14, th.text_muted, .Narrow, true)
+		} else {
+			ui_text(&app.media, fmt.tprintf("%s|", cur_name), in_r.x + 8, in_r.y + 6, 14, th.text_yellow, .Narrow_Bold, true)
+		}
 	} else if sd.mode == .Delete && sd.confirm_delete && len(files) > 0 {
-		ui_text_center(&app.media, fmt.tprintf("Confirm delete '%s'? Click Delete again.", vfs.path_base(files[sd.selected_idx])),
+		del_name := strings.trim_suffix(vfs.path_base(files[sd.selected_idx]), ".cmsv")
+		ui_text_center(&app.media, fmt.tprintf("Confirm delete '%s'? Click Delete again.", del_name),
 			mx + mw * 0.5, list_r.y + list_r.height + 20, 14, th.text_yellow, .Narrow_Bold, true)
 	} else {
 		fmt_msg := IS_WASM ? "Format: CMSV v3 (stored in browser IndexedDB — export/import compatible with desktop)" : "Format: CMSV v3 (checksummed binary career save)"
@@ -358,16 +366,15 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 			sd.mode = .None
 		}
 	case .Save:
-		can_s := sd.name_len > 0 && !app.has_live_match
+		raw_trimmed := strings.trim_space(string(sd.name_buf[:sd.name_len]))
+		can_s := len(raw_trimmed) > 0 && !app.has_live_match
 		if (draw_cm_grey_btn(&app.media, {mx + mw - 166, by, 152, 28}, "Save Game", can_s, 14) || (can_s && rl.IsKeyPressed(.ENTER))) && can_s {
-			base_name := fmt.tprintf("%s.cmsv", string(sd.name_buf[:sd.name_len]))
+			clean_name := strings.trim_suffix(raw_trimmed, ".cmsv")
+			base_name := fmt.tprintf("%s.cmsv", clean_name)
 			fname := resolve_save_path(base_name)
 			app.save_path = fname
-			err := save.save_multi_league_to_file(fname, &app.mw)
-			if err == .None {
-				platform_persist_save(fname)
-			}
-			set_status(app, err == .None ? fmt.tprintf("Saved %s (CMSV v3)", base_name) : fmt.tprintf("Save error: %v", err))
+			err := save_career_to_slot(app, base_name)
+			set_status(app, err == .None ? fmt.tprintf("Saved %s", clean_name) : fmt.tprintf("Save error: %v", err))
 			sd.mode = .None
 		}
 	case .Delete:
@@ -379,7 +386,7 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 				target := files[sd.selected_idx]
 				_ = vfs.remove(target)
 				platform_delete_save(target)
-				set_status(app, fmt.tprintf("Deleted saved game: %s", vfs.path_base(target)))
+				set_status(app, fmt.tprintf("Deleted saved game: %s", strings.trim_suffix(vfs.path_base(target), ".cmsv")))
 				sd.confirm_delete = false
 			}
 		}

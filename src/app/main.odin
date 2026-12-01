@@ -763,7 +763,48 @@ format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: str
 	return "", col, false
 }
 
+sync_app_to_save_extras :: proc(app: ^App_State) {
+	ex := &app.mw.career_extras
+	ex.has_extras = true
+	ex.mgr_first = season.set_fstr64(string(app.mgr_first_buf[:app.mgr_first_len]))
+	ex.mgr_second = season.set_fstr64(string(app.mgr_second_buf[:app.mgr_second_len]))
+	ex.mgr_nat_idx = app.mgr_nat_idx
+	ex.user_tactic = app.user_tactic
+	ex.selected_pct_idx = app.selected_pct_idx
+	ex.tactic_passing = app.tactic_passing
+	ex.tactic_pressing = app.tactic_pressing
+	ex.tactic_offside = app.tactic_offside
+	ex.tactic_counter = app.tactic_counter
+	ex.captain_slot = app.captain_slot
+	ex.training_sched = app.training_sched
+	ex.training_intensity = app.training_intensity
+	ex.day_phase = app.day_phase
+	ex.last_autosave_month = app.last_autosave_month
+	ex.custom_xi_ready = app.custom_xi_ready
+	ex.custom_xi_starter_n = app.custom_xi.starter_n
+	ex.custom_xi_starters = app.custom_xi.starters
+	ex.custom_xi_bench_n = app.custom_xi.bench_n
+	ex.custom_xi_bench = app.custom_xi.bench
+	clear(&ex.shortlist)
+	for sid, listed in app.shortlist {
+		if listed {append(&ex.shortlist, sid)}
+	}
+	clear(&ex.friendlies)
+	for fr in app.friendlies {
+		append(&ex.friendlies, season.Saved_Friendly{
+			match_date = fr.match_date,
+			opponent   = season.set_fstr64(fr.opponent),
+			nation_tag = season.set_fstr64(fr.nation_tag),
+			is_home    = fr.is_home,
+			played     = fr.played,
+			home_goals = fr.home_goals,
+			away_goals = fr.away_goals,
+		})
+	}
+}
+
 save_career_to_slot :: proc(app: ^App_State, slot_name: string) -> save.Save_Error {
+	sync_app_to_save_extras(app)
 	full := resolve_save_path(slot_name, context.temp_allocator)
 	err := save.save_multi_league_to_file(full, &app.mw)
 	if err == .None {
@@ -775,20 +816,95 @@ save_career_to_slot :: proc(app: ^App_State, slot_name: string) -> save.Save_Err
 try_load_saved_career :: proc(app: ^App_State) -> bool {
 	full := resolve_save_path(app.save_path, context.temp_allocator)
 	if !vfs.exists(full) {
-		set_status(app, fmt.tprintf("No saved game found (%s) — start a career and Save Game (S) first.", vfs.path_base(full)))
+		set_status(app, fmt.tprintf("No saved game found (%s) — start a career and Save Game (S) first.", strings.trim_suffix(vfs.path_base(full), ".cmsv")))
 		return false
 	}
 	loaded, err := save.load_multi_league_from_file(full)
 	if err != .None {
-		set_status(app, fmt.tprintf("Failed to load %s (%v)", vfs.path_base(full), err))
+		set_status(app, fmt.tprintf("Failed to load %s (%v)", strings.trim_suffix(vfs.path_base(full), ".cmsv"), err))
 		return false
 	}
 	if app.mw_loaded {save.destroy_loaded_multi_league_world(&app.mw)} else {season.destroy_multi_league_world(&app.mw)}
 	app.mw = loaded
 	app.mw_loaded = true
-	season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
+
+	today := managed_world(app).today
+	// Restore player_setup.cfg metadata (injury labels, loans, intl_retired) without overwriting saved injuries
+	psetup_path, _ := find_child_path(app.data_dir, "player_setup.cfg", context.temp_allocator)
+	_, _ = season.apply_player_setup_cfg(&app.mw, &app.database, &app.player_setup, psetup_path, apply_injuries = false)
+	season.step_player_setup_loans(&app.player_setup, today)
+
+	// Older CMSV v3 saves did not persist in_reserves; fall back to AI squad assessment only then.
+	if !app.mw.career_extras.has_extras {
+		season.assess_all_club_squads(&app.mw, &app.database, &app.player_setup)
+	}
+
+	// Rebuild international duty state for the loaded calendar date without duplicating Inbox news
+	app.intl_state.active_window_key = -1
+	clear(&app.intl_state.duty)
+	_, _ = season.step_international_duty(&app.mw, &app.intl_state, &app.player_setup, today, app_player_name_cb, app, post_news = false)
+
+	// Restore extended career state (manager identity, tactics, custom XI, shortlist, training, friendlies)
+	clear(&app.friendlies)
+	clear(&app.shortlist)
+	app.custom_xi = {}
+	app.custom_xi_ready = true
+	if app.mw.career_extras.has_extras {
+		ex := &app.mw.career_extras
+		fn_s := season.fstr64(&ex.mgr_first)
+		sn_s := season.fstr64(&ex.mgr_second)
+		app.mgr_first_len = min(len(fn_s), len(app.mgr_first_buf))
+		copy(app.mgr_first_buf[:app.mgr_first_len], fn_s[:app.mgr_first_len])
+		app.mgr_second_len = min(len(sn_s), len(app.mgr_second_buf))
+		copy(app.mgr_second_buf[:app.mgr_second_len], sn_s[:app.mgr_second_len])
+		app.mgr_nat_idx = ex.mgr_nat_idx
+		app.user_tactic = ex.user_tactic
+		app.selected_pct_idx = ex.selected_pct_idx
+		app.tactic_passing = ex.tactic_passing
+		app.tactic_pressing = ex.tactic_pressing
+		app.tactic_offside = ex.tactic_offside
+		app.tactic_counter = ex.tactic_counter
+		app.captain_slot = ex.captain_slot
+		app.training_sched = ex.training_sched
+		app.training_intensity = ex.training_intensity
+		app.day_phase = ex.day_phase
+		app.last_autosave_month = ex.last_autosave_month
+		app.custom_xi_ready = ex.custom_xi_ready
+		app.custom_xi.starter_n = clamp(ex.custom_xi_starter_n, 0, 11)
+		app.custom_xi.starters = ex.custom_xi_starters
+		app.custom_xi.bench_n = clamp(ex.custom_xi_bench_n, 0, 9)
+		app.custom_xi.bench = ex.custom_xi_bench
+		app.custom_xi.tactic = app.user_tactic
+		app.custom_xi.captain_slot = app.captain_slot
+		for sid in ex.shortlist {
+			app.shortlist[sid] = true
+		}
+		for &fr in ex.friendlies {
+			append(&app.friendlies, Preseason_Friendly{
+				match_date = fr.match_date,
+				opponent   = strings.clone(season.fstr64(&fr.opponent)),
+				nation_tag = strings.clone(season.fstr64(&fr.nation_tag)),
+				is_home    = fr.is_home,
+				played     = fr.played,
+				home_goals = fr.home_goals,
+				away_goals = fr.away_goals,
+			})
+		}
+	} else {
+		// Fallback for older saves created before friendlies were saved: rebuild pre-season friendlies if still in pre-season
+		mw_div := managed_world(app)
+		if mw_div.matches_played == 0 {
+			init_preseason_friendlies(app)
+		}
+	}
+
 	app.has_pre_match = false
 	app.pre_match_pick = -1
+	app.has_live_match = false
+	app.pending = {}
+	app.last_match_report = {}
+	app.in_match_tactics_side = -1
+	app.match_speed_popup = false
 	for _, v in app.name_map {delete(v)}
 	delete(app.name_map)
 	app.name_map = build_name_map(&app.database, &app.mw)
@@ -797,7 +913,7 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 	app.selected_team = app.mw.managed_team
 	app.selected_news_idx = max(0, len(app.mw.inbox) - 1)
 	switch_view(app, .Inbox)
-	set_status(app, fmt.tprintf("Loaded %s — Season %d", app.save_path, app.mw.season_num))
+	set_status(app, fmt.tprintf("Loaded %s — Season %d", strings.trim_suffix(vfs.path_base(app.save_path), ".cmsv"), app.mw.season_num))
 	return true
 }
 

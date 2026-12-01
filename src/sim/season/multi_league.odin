@@ -115,6 +115,41 @@ Season_Honours :: struct {
 	promoted_names:        [PROMO_RELEG_COUNT]string,
 }
 
+Saved_Friendly :: struct {
+	match_date: date.CM_Date,
+	opponent:   Fixed_Str_64,
+	nation_tag: Fixed_Str_64,
+	is_home:    bool,
+	played:     bool,
+	home_goals: i16,
+	away_goals: i16,
+}
+
+Career_Save_Extras :: struct {
+	has_extras:          bool,
+	mgr_first:           Fixed_Str_64,
+	mgr_second:          Fixed_Str_64,
+	mgr_nat_idx:         int,
+	user_tactic:         Team_Tactic,
+	selected_pct_idx:    int,
+	tactic_passing:      int,
+	tactic_pressing:     bool,
+	tactic_offside:      bool,
+	tactic_counter:      bool,
+	captain_slot:        int,
+	training_sched:      int,
+	training_intensity:  int,
+	day_phase:           Day_Phase,
+	last_autosave_month: int,
+	custom_xi_ready:     bool,
+	custom_xi_starters:  [11]int,
+	custom_xi_starter_n: int,
+	custom_xi_bench:     [9]int,
+	custom_xi_bench_n:   int,
+	shortlist:           [dynamic]i32,
+	friendlies:          [dynamic]Saved_Friendly,
+}
+
 Multi_League_World :: struct {
 	divisions:          [MAX_DIVISIONS]Season_World, // [0]=Premier(20), [1]=Div1(24), [2]=Div2(24), [3]=Div3(24)
 	active_divisions:   int, // 2 (Prem+Div1) or 4 (full 92-club English pyramid)
@@ -128,6 +163,7 @@ Multi_League_World :: struct {
 	managed_team:       int, // index within divisions[managed_div]
 	board:              Board_State,
 	inbox:              [dynamic]News_Item,
+	career_extras:      Career_Save_Extras,
 	owned_save_strings: [dynamic]string, // populated only by CMSV v3 loader for safe zero-leak free
 }
 
@@ -564,6 +600,8 @@ init_english_pyramid_world :: proc(
 
 destroy_multi_league_world :: proc(mw: ^Multi_League_World) {
 	destroy_career_depth(mw)
+	delete(mw.career_extras.shortlist)
+	delete(mw.career_extras.friendlies)
 	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
 	for d in 0..<n_div {
 		destroy_world(&mw.divisions[d])

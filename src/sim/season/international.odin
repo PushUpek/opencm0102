@@ -92,6 +92,7 @@ step_international_duty :: proc(
 	today: date.CM_Date,
 	player_name_fn: proc(user_data: rawptr, staff_id: i32) -> string,
 	user_data: rawptr,
+	post_news: bool = true,
 ) -> (called_up_managed: int, returned_managed: int) {
 	// 1. Process returning players
 	ret_names: strings.Builder
@@ -120,7 +121,7 @@ step_international_duty :: proc(
 			}
 		}
 	}
-	if returned_managed > 0 {
+	if returned_managed > 0 && post_news {
 		append(&mw.inbox, News_Item{
 			item_date = today,
 			kind      = .Welcome,
@@ -174,7 +175,7 @@ step_international_duty :: proc(
 				}
 			}
 		}
-		if called_up_managed > 0 {
+		if called_up_managed > 0 && post_news {
 			append(&mw.inbox, News_Item{
 				item_date = today,
 				kind      = .Cup_Update,
