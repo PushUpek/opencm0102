@@ -1,8 +1,11 @@
 # OpenCM0102
 
-Native, standalone **Championship Manager 01/02** reimplementation in **Odin** with **raylib**, built from binary-level reverse engineering and bit-exact verification against original `cm0102.exe` (v3.9.60, SHA-256 `0c78e7da...9bff86`).
+Native & WebAssembly (**WASM**) standalone **Championship Manager 01/02** reimplementation in **Odin** with **raylib**, built from binary-level reverse engineering and bit-exact verification against original `cm0102.exe` (v3.9.60, SHA-256 `0c78e7da...9bff86`).
 
-> **Note:** Original game files (`game/Data/` and `game/cm0102.exe`) are supplied locally by the user and are excluded from version control. This repository contains no original copyrighted game binaries or data.
+> **Play in your browser (WebAssembly):** [**https://pushupek.github.io/opencm0102/**](https://pushupek.github.io/opencm0102/)
+> Select your local CM 01/02 folder once (~75 MB of required & used assets are cached locally in browser **IndexedDB** — never uploaded). Career saves (`CMSV v3`) are persisted in IndexedDB and can be exported/imported as `.cmsv` files compatible with desktop builds.
+
+> **Note:** Original game files (`game/Data/`) are supplied locally by the user and are excluded from version control. This repository contains no original copyrighted game binaries or data.
 
 ## Features
 
@@ -49,7 +52,12 @@ make app
 # Build macOS application bundle -> build/OpenCM0102.app
 make bundle
 
-# Launch the game
+# Type-check & build WebAssembly bundle (requires Emscripten `emcc`) -> build/web/
+make check-wasm
+make web
+make web-serve
+
+# Launch the desktop game
 ./build/opencm0102
 
 # Run full parallel regression audit (599 checks)
