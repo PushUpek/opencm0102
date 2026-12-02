@@ -448,7 +448,27 @@ draw_intl_tournament_v2_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_
 		return
 	}
 
-	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, bg_col, fg_col, tname)
+	banner_r := rl.Rectangle{cx, 10, cw, 60}
+	draw_cm_floating_banner(&app.media, banner_r, bg_col, fg_col, tname)
+	// Authentic CrossOver [▸] competition quick-switcher (top-left) & Print ▼ (top-right)
+	sw_r := rl.Rectangle{banner_r.x + 6, banner_r.y + 6, 18, 20}
+	draw_bevel_rect(sw_r, rl.Color{240, 240, 240, 235}, rl.WHITE, rl.Color{80, 80, 80, 255})
+	rl.DrawTriangle({sw_r.x + 6, sw_r.y + 5}, {sw_r.x + 6, sw_r.y + 15}, {sw_r.x + 13, sw_r.y + 10}, rl.BLACK)
+	if !ui_blocked && rl.CheckCollisionPointRec(rl.GetMousePosition(), sw_r) && rl.IsMouseButtonPressed(.LEFT) {
+		c_items := [8]string{
+			"FIFA World Cup", "European Championship", "Copa America", "UEFA Cup",
+			"FIFA Club World Championship", "Olympic Games", "African Cup of Nations", "World Cup Qualifiers",
+		}
+		open_dropdown(&app.dropdown, .Comp_Switcher, sw_r, c_items[:], app.intl_tourn_kind)
+	}
+	pr_r := rl.Rectangle{banner_r.x + banner_r.width - 82, banner_r.y + 6, 76, 20}
+	draw_bevel_rect(pr_r, rl.Color{240, 240, 240, 235}, rl.WHITE, rl.Color{80, 80, 80, 255})
+	ui_text_center(&app.media, "Print", pr_r.x + pr_r.width * 0.42, pr_r.y + 3, 12, rl.BLACK, .Narrow_Bold)
+	rl.DrawTriangle({pr_r.x + pr_r.width - 14, pr_r.y + 7}, {pr_r.x + pr_r.width - 10, pr_r.y + 13}, {pr_r.x + pr_r.width - 6, pr_r.y + 7}, rl.BLACK)
+	if !ui_blocked && rl.CheckCollisionPointRec(rl.GetMousePosition(), pr_r) && rl.IsMouseButtonPressed(.LEFT) {
+		pr_items := [5]string{"Squad", "Stats", "Transfers", "Fixtures", "All"}
+		open_dropdown(&app.dropdown, .Banner_Print, pr_r, pr_items[:])
+	}
 	t4 := (cw - 9) / 4
 	top_l := [4]string{"Table", "Results", "Fixtures", "Schedule"}
 	for tn, ti in top_l {
@@ -624,9 +644,10 @@ draw_nations_clubs_v2_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_ta
 
 	tb_y := tab_y + tab_h + 4
 	cont_lbl := continent_name_by_id(i32(app.nc_continent))
-	if draw_cm_dropdown_btn(&app.media, {cx, tb_y, 160, 22}, fmt.tprintf("Continent: %s", cont_lbl)) && !ui_blocked {
-		app.nc_continent = (app.nc_continent + 1) % 6
-		app.list_scroll = 0
+	cont_r := rl.Rectangle{cx, tb_y, 160, 22}
+	if draw_cm_dropdown_btn(&app.media, cont_r, "Continent") && !ui_blocked {
+		conts := [6]string{"Africa", "Asia", "Europe", "North America", "Oceania", "South America"}
+		open_dropdown(&app.dropdown, .NC_Continent, cont_r, conts[:], app.nc_continent)
 	}
 
 	py := tb_y + 26
@@ -704,6 +725,9 @@ draw_nations_clubs_v2_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_ta
 					}
 				}
 			} else if r.nation_id >= 0 {
+				app.selected_nation_id = r.nation_id
+				app.nat_squad_tab = 0
+				app.list_scroll = 0
 				switch_view(app, .National_Squad)
 			}
 		}
@@ -847,6 +871,9 @@ draw_find_browser_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_bar_y:
 				app.selected_staff_idx = r.st_idx
 				switch_view(app, .Staff_Profile)
 			} else if r.nat_id >= 0 {
+				app.selected_nation_id = r.nat_id
+				app.nat_squad_tab = 0
+				app.list_scroll = 0
 				switch_view(app, .National_Squad)
 			}
 		}

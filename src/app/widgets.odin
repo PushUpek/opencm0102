@@ -146,8 +146,16 @@ Dropdown_Id :: enum {
 	History_Filter,
 	History_Action,
 	Player_Action,
+	Player_Switcher,
+	Player_History_View,
 	Club_Quick_Action,
 	Banner_Print,
+	NC_Continent,
+	Nation_Switcher,
+	Comp_Switcher,
+	Nat_Squad_View,
+	Nat_Squad_Sort,
+	Nat_Squad_Filter,
 }
 
 Dropdown_State :: struct {

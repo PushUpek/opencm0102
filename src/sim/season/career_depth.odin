@@ -233,7 +233,7 @@ init_career_depth :: proc(mw: ^Multi_League_World) {
 	club := div.teams[mw.managed_team]
 	push_news(
 		mw,
-		div.season_start,
+		div.today,
 		.Welcome,
 		fmt.tprintf("Welcome to %s!", club.name),
 		fmt.tprintf("The board expects you to %s in %s. Transfer budget: £%.2fM.",
@@ -241,7 +241,7 @@ init_career_depth :: proc(mw: ^Multi_League_World) {
 	)
 	record_manager_achievement(
 		mw,
-		div.season_start,
+		div.today,
 		club.name,
 		.Job,
 		fmt.tprintf("Hired as %s manager", club.name),

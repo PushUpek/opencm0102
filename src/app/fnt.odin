@@ -390,6 +390,7 @@ Player_Full_Attrs :: struct {
 	bravery:        int,
 	creativity:     int, // Vision
 	decisions:      int,
+	determination:  int,
 	flair:          int,
 	leadership:     int,
 	off_the_ball:   int, // Movement
@@ -407,7 +408,16 @@ Player_Full_Attrs :: struct {
 	pace:           int,
 	stamina:        int,
 	strength:       int,
-	// Sides & feet
+	// Positions & sides & feet
+	squad_number:   int,
+	pos_gk:         int,
+	pos_sw:         int,
+	pos_d:          int,
+	pos_dm:         int,
+	pos_m:          int,
+	pos_am:         int,
+	pos_f:          int,
+	pos_wb:         int,
 	right_side:     int,
 	left_side:      int,
 	central:        int,
@@ -432,6 +442,7 @@ lookup_player_full_attrs :: proc(database: ^db.Database, staff_id: i32, ca: i16)
 	// Find staff record by staff_id
 	player_data_id := i32(-1)
 	nation_id := i32(-1)
+	staff_idx := -1
 	n_staff := db.staff_count(database)
 	// Fast path: staff_id often equals index
 	if staff_id >= 0 && int(staff_id) < n_staff {
@@ -439,6 +450,7 @@ lookup_player_full_attrs :: proc(database: ^db.Database, staff_id: i32, ca: i16)
 		if ok && st.id == staff_id {
 			player_data_id = st.player_data_id
 			nation_id = st.nation_id
+			staff_idx = int(staff_id)
 		}
 	}
 	if player_data_id < 0 {
@@ -447,9 +459,19 @@ lookup_player_full_attrs :: proc(database: ^db.Database, staff_id: i32, ca: i16)
 			if ok && st.id == staff_id {
 				player_data_id = st.player_data_id
 				nation_id = st.nation_id
+				staff_idx = i
 				break
 			}
 		}
+	}
+	s := abs(int(staff_id))
+	if staff_idx >= 0 && (staff_idx + 1) * db.STAFF_DISK_RECORD_SIZE <= len(database.staff_raw) {
+		sr := database.staff_raw[staff_idx * db.STAFF_DISK_RECORD_SIZE : (staff_idx + 1) * db.STAFF_DISK_RECORD_SIZE]
+		out.intl_caps = int(sr[37])
+		out.intl_goals = int(sr[38])
+		out.determination = attr_clamp_1_20(sr[50], ca, s, 38)
+	} else {
+		out.determination = attr_clamp_1_20(0, ca, s, 38)
 	}
 	// Resolve nation name
 	out.nation_name = "Unknown"
@@ -466,10 +488,18 @@ lookup_player_full_attrs :: proc(database: ^db.Database, staff_id: i32, ca: i16)
 		}
 	}
 
-	s := abs(int(staff_id))
 	if player_data_id >= 0 && int(player_data_id + 1) * db.PLAYER_RECORD_SIZE <= len(database.players_raw) {
 		r := database.players_raw[int(player_data_id) * db.PLAYER_RECORD_SIZE : int(player_data_id + 1) * db.PLAYER_RECORD_SIZE]
 		out.found        = true
+		out.squad_number = int(r[0x04])
+		out.pos_gk       = int(r[0x0f])
+		out.pos_sw       = int(r[0x10])
+		out.pos_d        = int(r[0x11])
+		out.pos_dm       = int(r[0x12])
+		out.pos_m        = int(r[0x13])
+		out.pos_am       = int(r[0x14])
+		out.pos_f        = int(r[0x15])
+		out.pos_wb       = int(r[0x16])
 		out.right_side   = int(r[0x17])
 		out.left_side    = int(r[0x18])
 		out.central      = int(r[0x19])
