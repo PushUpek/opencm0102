@@ -1245,6 +1245,9 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 		append(&items, Popup_Item{label = "Worldwide Club", action_id = 2, has_submenu = true})
 		append(&items, Popup_Item{label = "European",       action_id = 3, has_submenu = true})
 		append(&items, Popup_Item{label = home_nat,         action_id = 4, has_submenu = true})
+		append(&items, Popup_Item{is_divider = true})
+		append(&items, Popup_Item{label = "Awards",         action_id = 5, has_submenu = true})
+		append(&items, Popup_Item{label = "FIFA Rankings",  action_id = 119})
 	case .Nations_Clubs:
 		pop_y = 252
 		pop_w = 156
@@ -1386,6 +1389,9 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 			append(&sub_items, Popup_Item{label = "Charity Shield",          action_id = 103})
 			append(&sub_items, Popup_Item{is_divider = true})
 			append(&sub_items, Popup_Item{label = "Awards",                  action_id = 105})
+		case 5: // Awards
+			append(&sub_items, Popup_Item{label = "World Cup Awards",        action_id = 118})
+			append(&sub_items, Popup_Item{label = "League Awards",           action_id = 105})
 		}
 		sub_h: f32 = 6
 		for si in sub_items {sub_h += si.is_divider ? div_h : row_h}
@@ -1492,6 +1498,8 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 				app.confirm_return_view = app.view
 				switch_view(app, .Confirm_Action, false)
 			case 14: // <Nation> Squad
+				app.selected_nation_id = app.mw.board.intl_nation_id
+				app.nat_squad_tab = 0
 				switch_view(app, .National_Squad)
 			case 15: // Resign from <Nation> -> Please Confirm
 				app.confirm_kind = .Resign_Nation

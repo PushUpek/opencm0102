@@ -1005,7 +1005,7 @@ draw_compare_players_view :: proc(app: ^App_State, cx, cw, bot_bar_y, bot_bar_h:
 		return
 	}
 
-	// Both players chosen -> 1v1 side-by-side comparison!
+	// Both players chosen -> authentic CrossOver delta comparison ("Laurent Blanc ~ Wes Brown")!
 	s0 := app.compare_slots[0]
 	s1 := app.compare_slots[1]
 	d0 := &app.mw.divisions[clamp(s0.div_idx, 0, max(0, app.mw.active_divisions - 1))]
@@ -1015,72 +1015,149 @@ draw_compare_players_view :: proc(app: ^App_State, cx, cw, bot_bar_y, bot_bar_h:
 		app.compare_slots[1].valid = false
 		return
 	}
-	p0 := d0.profiles[s0.player_g]; t0 := d0.teams[p0.team_idx]
-	p1 := d1.profiles[s1.player_g]; t1 := d1.teams[p1.team_idx]
+	p0 := d0.profiles[s0.player_g]; ps0 := d0.players[s0.player_g]; t0 := d0.teams[p0.team_idx]
+	p1 := d1.profiles[s1.player_g]; ps1 := d1.players[s1.player_g]
 	a0 := lookup_player_full_attrs(&app.database, p0.staff_id, p0.current_ability)
 	a1 := lookup_player_full_attrs(&app.database, p1.staff_id, p1.current_ability)
+	n0 := player_display_name(app, p0.staff_id)
+	n1 := player_display_name(app, p1.staff_id)
+	kit := club_kit_colors(&app.media, t0.club_id)
 
-	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{0, 0, 148, 255}, rl.WHITE, "Player Comparison")
+	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, kit.bg, kit.fg, fmt.tprintf("%s ~ %s", n0, n1))
 
-	tb_y: f32 = 78
-	if draw_cm_grey_btn(&app.media, {cx + cw - 154, tb_y, 150, 24}, "Clear Comparison", true, 12) && modal_ok {
-		app.compare_slots[0].valid = false
-		app.compare_slots[1].valid = false
-		return
+	py: f32 = 78
+	ph := bot_bar_y - py - 8
+	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), rl.Color{10, 14, 20, 195})
+
+	// Yellow subtitle: "Age 35. French ~ Age 21. English"
+	ui_text_center(&app.media, fmt.tprintf("Age %d. %s ~ Age %d. %s",
+		season.player_age(p0, d0.today), a0.nation_name, season.player_age(p1, d1.today), a1.nation_name),
+		cx + cw * 0.5, py + 6, 15, th.text_yellow, .Bold, true)
+
+	col_p1 := rl.Color{86, 224, 96, 255}
+	col_eq := th.text_yellow
+	col_p2 := rl.Color{236, 56, 56, 255}
+
+	Cmp_Row :: struct {lbl: string, v0, v1: int, custom_val: string, custom_col: rl.Color}
+	foot_c :: proc(fa: Player_Full_Attrs) -> string {
+		if fa.right_foot >= 15 && fa.left_foot >= 15 {return "E"}
+		return fa.left_foot > fa.right_foot ? "L" : "R"
 	}
-	ui_text(&app.media, fmt.tprintf("%s (%s)", player_name(app, p0.staff_id), t0.name), cx + 10, tb_y + 3, 16, th.text_yellow, .Bold, true)
-	ui_text_right(&app.media, fmt.tprintf("%s (%s)", player_name(app, p1.staff_id), t1.name), cx + cw - 166, tb_y + 3, 16, th.text_cyan, .Bold, true)
+	mor_s := ps0.morale == ps1.morale ? "Same" : (ps0.morale > ps1.morale ? player_morale_label(ps0.morale) : player_morale_label(ps1.morale))
+	mor_c := ps0.morale == ps1.morale ? col_eq : (ps0.morale > ps1.morale ? col_p1 : col_p2)
 
-	py: f32 = 110
-	ph := bot_bar_y - py - 10
-	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), rl.Color{10, 14, 20, 190})
-
-	// Summary bar
-	v0 := season.estimate_player_value(p0, d0.today)
-	v1 := season.estimate_player_value(p1, d1.today)
-	ui_text(&app.media, fmt.tprintf("Pos: %s  |  Age: %d  |  Val: %s  |  Apps: %d  |  Gls: %d",
-		player_pos_str(app, p0), season.player_age(p0, d0.today), fmt_money(v0), p0.appearances, p0.goals),
-		cx + 12, py + 10, 13, rl.WHITE, .Narrow_Bold, true)
-	ui_text_right(&app.media, fmt.tprintf("Pos: %s  |  Age: %d  |  Val: %s  |  Apps: %d  |  Gls: %d",
-		player_pos_str(app, p1), season.player_age(p1, d1.today), fmt_money(v1), p1.appearances, p1.goals),
-		cx + cw - 12, py + 10, 13, rl.WHITE, .Narrow_Bold, true)
-	rl.DrawLine(i32(cx + 8), i32(py + 32), i32(cx + cw - 8), i32(py + 32), th.line_col)
-
-	// 2-column attribute comparison (18 key attributes)
-	Cmp_Attr :: struct {lbl: string, v0, v1: int}
-	attrs := [18]Cmp_Attr{
-		{"Crossing",     a0.crossing,     a1.crossing},
-		{"Dribbling",    a0.dribbling,    a1.dribbling},
-		{"Finishing",    a0.finishing,    a1.finishing},
-		{"Heading",      a0.heading,      a1.heading},
-		{"Long Shots",   a0.long_shots,   a1.long_shots},
-		{"Marking",      a0.marking,      a1.marking},
-		{"Passing",      a0.passing,      a1.passing},
-		{"Tackling",     a0.tackling,     a1.tackling},
-		{"Creativity",   a0.creativity,   a1.creativity},
-		{"Decisions",    a0.decisions,    a1.decisions},
-		{"Flair",        a0.flair,        a1.flair},
-		{"Positioning",  a0.positioning,  a1.positioning},
-		{"Work Rate",    a0.work_rate,    a1.work_rate},
-		{"Acceleration", a0.acceleration, a1.acceleration},
-		{"Pace",         a0.pace,         a1.pace},
-		{"Stamina",      a0.stamina,      a1.stamina},
-		{"Strength",     a0.strength,     a1.strength},
-		{"Handling",     a0.handling,     a1.handling},
+	col1 := [13]Cmp_Row{
+		{lbl = "Acceleration",  v0 = a0.acceleration,  v1 = a1.acceleration},
+		{lbl = "Aggression",    v0 = a0.aggression,    v1 = a1.aggression},
+		{lbl = "Agility",       v0 = a0.agility,       v1 = a1.agility},
+		{lbl = "Anticipation",  v0 = a0.anticipation,  v1 = a1.anticipation},
+		{lbl = "Balance",       v0 = a0.balance,       v1 = a1.balance},
+		{lbl = "Bravery",       v0 = a0.bravery,       v1 = a1.bravery},
+		{lbl = "Creativity",    v0 = a0.creativity,    v1 = a1.creativity},
+		{lbl = "Crossing",      v0 = a0.crossing,      v1 = a1.crossing},
+		{lbl = "Decisions",     v0 = a0.decisions,     v1 = a1.decisions},
+		{lbl = "Determination", v0 = a0.determination, v1 = a1.determination},
+		{lbl = "Dribbling",     v0 = a0.dribbling,     v1 = a1.dribbling},
+		{lbl = "Finishing",     v0 = a0.finishing,     v1 = a1.finishing},
+		{lbl = "Flair",         v0 = a0.flair,         v1 = a1.flair},
+	}
+	col2 := [13]Cmp_Row{
+		{lbl = "Handling",     v0 = a0.handling,     v1 = a1.handling},
+		{lbl = "Heading",      v0 = a0.heading,      v1 = a1.heading},
+		{lbl = "Influence",    v0 = a0.leadership,   v1 = a1.leadership},
+		{lbl = "Jumping",      v0 = a0.jumping,      v1 = a1.jumping},
+		{lbl = "Long Shots",   v0 = a0.long_shots,   v1 = a1.long_shots},
+		{lbl = "Marking",      v0 = a0.marking,      v1 = a1.marking},
+		{lbl = "Off The Ball", v0 = a0.off_the_ball, v1 = a1.off_the_ball},
+		{lbl = "Pace",         v0 = a0.pace,         v1 = a1.pace},
+		{lbl = "Passing",      v0 = a0.passing,      v1 = a1.passing},
+		{lbl = "Positioning",  v0 = a0.positioning,  v1 = a1.positioning},
+		{lbl = "Reflexes",     v0 = a0.reflexes,     v1 = a1.reflexes},
+		{lbl = "Set Pieces",   v0 = a0.free_kicks,   v1 = a1.free_kicks},
+		{lbl = "Stamina",      v0 = a0.stamina,      v1 = a1.stamina},
+	}
+	col3 := [13]Cmp_Row{
+		{lbl = "Strength",       v0 = a0.strength,   v1 = a1.strength},
+		{lbl = "Tackling",       v0 = a0.tackling,   v1 = a1.tackling},
+		{lbl = "Teamwork",       v0 = a0.teamwork,   v1 = a1.teamwork},
+		{lbl = "Technique",      v0 = a0.technique,  v1 = a1.technique},
+		{lbl = "Work Rate",      v0 = a0.work_rate,  v1 = a1.work_rate},
+		{lbl = "Preferred Foot", custom_val = fmt.tprintf("%s ~ %s", foot_c(a0), foot_c(a1)), custom_col = col_eq},
+		{lbl = "Avg. Rating",    custom_val = "-", custom_col = col_eq},
+		{lbl = "Morale",         custom_val = mor_s, custom_col = mor_c},
+		{lbl = "",               custom_val = ""},
+		{lbl = "Goals",          custom_val = fmt.tprintf("%d - %d", p0.goals, p1.goals), custom_col = p0.goals == p1.goals ? col_eq : (p0.goals > p1.goals ? col_p1 : col_p2)},
+		{lbl = "Appearances",    custom_val = fmt.tprintf("%d - %d", p0.appearances, p1.appearances), custom_col = p0.appearances == p1.appearances ? col_eq : (p0.appearances > p1.appearances ? col_p1 : col_p2)},
+		{lbl = "Assists",        custom_val = "0 - 0", custom_col = col_eq},
+		{lbl = "Man of Match",   custom_val = "0 - 0", custom_col = col_eq},
 	}
 
-	col_w := (cw - 24) * 0.5
-	for at, idx in attrs {
-		col := idx / 9
-		row := idx % 9
-		bx := cx + 10 + f32(col) * (col_w + 8)
-		ry := py + 42 + f32(row * 28)
-		c0 := at.v0 > at.v1 ? rl.Color{110, 245, 145, 255} : rl.WHITE
-		c1 := at.v1 > at.v0 ? rl.Color{110, 245, 145, 255} : rl.WHITE
-		draw_cm_blue_badge(&app.media, {bx, ry, 42, 22}, fmt.tprintf("%d", at.v0), c0)
-		ui_text_center(&app.media, at.lbl, bx + col_w * 0.5, ry + 4, 14, th.text_yellow, .Narrow_Bold, true)
-		draw_cm_blue_badge(&app.media, {bx + col_w - 42, ry, 42, 22}, fmt.tprintf("%d", at.v1), c1)
+	c3_w := (cw - 36) / 3.0
+	row_h: f32 = 19
+	draw_cmp_cell :: proc(app: ^App_State, x, y, w: f32, r: Cmp_Row, c1, ce, c2: rl.Color) {
+		if len(r.lbl) == 0 {return}
+		ui_text(&app.media, r.lbl, x, y, 12, rl.WHITE, .Narrow_Bold, true)
+		if len(r.custom_val) > 0 {
+			ui_text_right(&app.media, r.custom_val, x + w - 14, y, 12, r.custom_col, .Narrow_Bold, true)
+		} else {
+			diff := r.v0 - r.v1
+			col := diff > 0 ? c1 : (diff < 0 ? c2 : ce)
+			ui_text_right(&app.media, fmt.tprintf("%d", abs(diff)), x + w - 14, y, 12, col, .Narrow_Bold, true)
+		}
 	}
+	for i in 0..<13 {
+		ry := py + 28 + f32(i) * row_h
+		draw_cmp_cell(app, cx + 14, ry, c3_w, col1[i], col_p1, col_eq, col_p2)
+		draw_cmp_cell(app, cx + 18 + c3_w, ry, c3_w, col2[i], col_p1, col_eq, col_p2)
+		draw_cmp_cell(app, cx + 22 + c3_w * 2, ry, c3_w, col3[i], col_p1, col_eq, col_p2)
+	}
+
+	// Position suitability comparison grid (2 cols x 5 rows)
+	pos_grid_y := py + 28 + 13 * row_h + 6
+	Pos_Cmp :: struct {lbl: string, r0, r1: int}
+	pos_l := [5]Pos_Cmp{
+		{"Goalkeeper",  a0.pos_gk, a1.pos_gk},
+		{"Full Back",   min(a0.pos_d, max(a0.left_side, a0.right_side)), min(a1.pos_d, max(a1.left_side, a1.right_side))},
+		{"Centre Back", min(a0.pos_d, a0.central), min(a1.pos_d, a1.central)},
+		{"Sweeper",     a0.pos_sw, a1.pos_sw},
+		{"Wing Back",   a0.pos_wb, a1.pos_wb},
+	}
+	pos_r := [5]Pos_Cmp{
+		{"Def. Mid.",   a0.pos_dm, a1.pos_dm},
+		{"Midfielder",  a0.pos_m,  a1.pos_m},
+		{"Att. Mid.",   a0.pos_am, a1.pos_am},
+		{"Winger",      min(max(a0.pos_m, a0.pos_am), max(a0.left_side, a0.right_side)), min(max(a1.pos_m, a1.pos_am), max(a1.left_side, a1.right_side))},
+		{"Striker",     a0.pos_f,  a1.pos_f},
+	}
+	draw_pos_cmp :: proc(app: ^App_State, x, y, w: f32, pc: Pos_Cmp, c1, ce, c2: rl.Color) {
+		ui_text(&app.media, pc.lbl, x, y, 12, rl.WHITE, .Narrow_Bold, true)
+		if pc.r0 < 10 && pc.r1 < 10 {
+			ui_text_right(&app.media, "n/a", x + w - 18, y, 12, rl.Color{190, 198, 206, 255}, .Narrow_Bold)
+		} else {
+			diff := pc.r0 - pc.r1
+			col := diff > 0 ? c1 : (diff < 0 ? c2 : ce)
+			dots := clamp(abs(diff) / 4 + 1, 1, 4)
+			all_dots := "...."
+			dstr := all_dots[:dots]
+			ui_text_right(&app.media, dstr, x + w - 18, y - 2, 16, col, .Bold)
+		}
+	}
+	pw2 := (cw - 80) * 0.5
+	for i in 0..<5 {
+		ry := pos_grid_y + f32(i * 17)
+		draw_pos_cmp(app, cx + 36, ry, pw2, pos_l[i], col_p1, col_eq, col_p2)
+		draw_pos_cmp(app, cx + 44 + pw2, ry, pw2, pos_r[i], col_p1, col_eq, col_p2)
+	}
+
+	// Legend & bottom position summary
+	leg_y := py + ph - 58
+	ui_text_center(&app.media, "Legend:", cx + cw * 0.5, leg_y, 12, rl.WHITE, .Narrow_Bold, true)
+	ui_text(&app.media, fmt.tprintf("%s's better", n0), cx + 32, leg_y + 18, 12, col_p1, .Narrow_Bold, true)
+	ui_text_center(&app.media, "Both the same", cx + cw * 0.5, leg_y + 18, 12, col_eq, .Narrow_Bold, true)
+	ui_text_right(&app.media, fmt.tprintf("%s's better", n1), cx + cw - 32, leg_y + 18, 12, col_p2, .Narrow_Bold, true)
+
+	ui_text_center(&app.media, fmt.tprintf("%s ~ %s", player_short_pos(p0), player_short_pos(p1)),
+		cx + cw * 0.5, py + ph - 22, 15, th.text_cyan, .Bold, true)
 }
 
 // =========================================================================
@@ -1163,65 +1240,304 @@ draw_go_on_holiday_view :: proc(app: ^App_State, cx, cw, bot_bar_y, bot_bar_h: f
 // 9. National Team Squad View (when managing a national team!)
 // =========================================================================
 
-draw_national_squad_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32) {
+nation_kit_colors :: proc(nname: string) -> (bg, fg: rl.Color) {
+	switch nname {
+	case "Poland", "England", "Germany", "Austria", "Denmark", "Switzerland", "Turkey", "Peru", "Japan", "U.S.A.":
+		if nname == "England" || nname == "U.S.A." {return rl.Color{244, 244, 248, 255}, rl.Color{0, 42, 138, 255}}
+		if nname == "Germany" {return rl.Color{244, 244, 248, 255}, rl.Color{16, 16, 16, 255}}
+		if nname == "Japan" {return rl.Color{0, 46, 152, 255}, rl.WHITE}
+		if nname == "Denmark" || nname == "Switzerland" || nname == "Turkey" {return rl.Color{206, 0, 0, 255}, rl.WHITE}
+		return rl.Color{244, 244, 248, 255}, rl.Color{206, 0, 0, 255}
+	case "Brazil", "Sweden", "Australia", "Colombia", "Ukraine", "Romania":
+		if nname == "Sweden" || nname == "Ukraine" {return rl.Color{236, 200, 0, 255}, rl.Color{0, 56, 168, 255}}
+		return rl.Color{238, 204, 0, 255}, rl.Color{0, 128, 36, 255}
+	case "France", "Italy", "Scotland", "Greece", "Finland", "Israel", "Iceland":
+		return rl.Color{0, 56, 168, 255}, rl.WHITE
+	case "Spain", "Portugal", "Belgium", "Norway", "Russia", "Wales", "Czech Republic", "Croatia", "Hungary", "Chile", "South Korea":
+		if nname == "Spain" {return rl.Color{206, 0, 0, 255}, rl.Color{245, 212, 0, 255}}
+		return rl.Color{196, 0, 0, 255}, rl.WHITE
+	case "Argentina", "Uruguay", "San Marino":
+		return rl.Color{120, 186, 242, 255}, rl.Color{16, 16, 16, 255}
+	case "Holland", "Ivory Coast":
+		return rl.Color{238, 118, 0, 255}, rl.Color{16, 16, 16, 255}
+	case "Republic of Ireland", "Northern Ireland", "Nigeria", "Cameroon", "Mexico", "Saudi Arabia", "South Africa", "Bulgaria":
+		return rl.Color{0, 134, 48, 255}, rl.WHITE
+	}
+	return rl.Color{0, 56, 156, 255}, rl.WHITE
+}
+
+db_player_short_pos :: proc(pi: db.Player_Info) -> string {
+	if pi.gk >= 15 {return "GK"}
+	has_sw := pi.sweeper >= 15
+	has_d := pi.defender >= 15 || pi.wing_back >= 15
+	has_dm := pi.defensive_midfielder >= 15
+	has_m := pi.midfielder >= 15
+	has_am := pi.attacking_midfielder >= 15
+	has_f := pi.attacker >= 15
+	role := "M"
+	if has_sw && has_d {role = "SW/D"}
+	else if has_sw {role = "SW"}
+	else if has_d && has_dm {role = "D/DM"}
+	else if has_d && has_m {role = "D/M"}
+	else if has_d {role = "D"}
+	else if has_dm {role = "DM"}
+	else if has_am && has_f {role = "AM/F"}
+	else if has_am {role = "AM"}
+	else if has_f && (pi.left_side >= 15 || pi.right_side >= 15) {role = "F"}
+	else if has_f {role = "S"}
+	else if has_m {role = "M"}
+
+	side_buf: [4]u8
+	sn := 0
+	if pi.right_side >= 15 {side_buf[sn] = 'R'; sn += 1}
+	if pi.left_side >= 15 {side_buf[sn] = 'L'; sn += 1}
+	if pi.central >= 15 || sn == 0 {side_buf[sn] = 'C'; sn += 1}
+	return fmt.tprintf("%s %s", role, string(side_buf[:sn]))
+}
+
+db_player_pos_rank :: proc(pi: db.Player_Info) -> int {
+	if pi.gk >= 15 {return 0}
+	if pi.sweeper >= 15 || pi.defender >= 15 || pi.wing_back >= 15 {return 1}
+	if pi.defensive_midfielder >= 15 || pi.midfielder >= 15 || pi.attacking_midfielder >= 15 {return 2}
+	return 3
+}
+
+draw_national_squad_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_y, bot_tab_h: f32) {
 	th := current_theme(&app.media)
-	b := &app.mw.board
-	nname := len(b.intl_nation_name) > 0 ? b.intl_nation_name : "National Team"
-	draw_cm_floating_banner(&app.media, {cx, 10, cw, 60}, rl.Color{0, 48, 148, 255}, rl.WHITE, fmt.tprintf("%s National Squad", nname))
-	draw_cm_sub_banner(&app.media, {cx, 78, cw, 40}, fmt.tprintf("Manager: %s", manager_full_name(app)))
+	modal_ok := !app.confirm_quit && app.save_dialog.mode == .None && app.dropdown.open_id == .None
 
-	py: f32 = 126
-	ph := bot_bar_y - py - 10
-	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), rl.Color{10, 14, 20, 185})
-
-	Nat_Hit :: struct {div_idx, player_g: int, staff_id: i32, club_name: string, ca: i16}
-	hits := make([dynamic]Nat_Hit, 0, 64, context.temp_allocator)
-	for d in 0..<app.mw.active_divisions {
-		dw := &app.mw.divisions[d]
-		for pr, g in dw.profiles {
-			if pr.retired {continue}
-			nid, ok_n := app.intl_state.staff_nation_id[pr.staff_id]
-			if !ok_n || nid != b.intl_nation_id {continue}
-			cname := (pr.team_idx >= 0 && pr.team_idx < len(dw.teams)) ? dw.teams[pr.team_idx].name : "Club"
-			append(&hits, Nat_Hit{div_idx = d, player_g = g, staff_id = pr.staff_id, club_name = cname, ca = pr.current_ability})
+	nid := app.selected_nation_id >= 0 ? app.selected_nation_id : app.mw.board.intl_nation_id
+	nname := "England"
+	cont_id: i32 = 2
+	found_n := false
+	for i in 0..<db.nation_count(&app.database) {
+		if n, ok := db.nation_at(&app.database, i); ok && n.id == nid {
+			nname = latin1_to_utf8(n.name, context.temp_allocator)
+			cont_id = n.continent_id
+			found_n = true
+			break
 		}
 	}
-	slice.sort_by(hits[:], proc(a, b: Nat_Hit) -> bool {return a.ca > b.ca})
-
-	if len(hits) == 0 {
-		ui_text_center(&app.media, fmt.tprintf("No eligible %s players found in active divisions.", nname), cx + cw * 0.5, py + 60, 16, th.text_muted, .Narrow_Bold, true)
-		return
+	if !found_n && len(app.mw.board.intl_nation_name) > 0 {
+		nname = app.mw.board.intl_nation_name
 	}
-	modal_ok := !app.confirm_quit && app.save_dialog.mode == .None
-	vis := max(10, int((ph - 34) / 24))
-	draw_cm_scrollbar(&app.media, cx + cw - 22, py + 28, ph - 34, &app.list_scroll, len(hits), vis, !modal_ok)
-	off := clamp(app.list_scroll, 0, max(0, len(hits) - vis))
 
-	ui_text(&app.media, "Player", cx + 14, py + 6, 13, th.text_yellow, .Narrow_Bold, true)
-	ui_text(&app.media, "Club", cx + 240, py + 6, 13, th.text_yellow, .Narrow_Bold, true)
-	ui_text(&app.media, "Pos", cx + 470, py + 6, 13, th.text_yellow, .Narrow_Bold, true)
-	ui_text_right(&app.media, "CA", cx + cw - 40, py + 6, 13, th.text_yellow, .Narrow_Bold, true)
-	rl.DrawLine(i32(cx + 8), i32(py + 24), i32(cx + cw - 28), i32(py + 24), th.line_col)
+	bg_col, fg_col := nation_kit_colors(nname)
+	banner_r := rl.Rectangle{cx, 10, cw, 60}
+	draw_cm_floating_banner(&app.media, banner_r, bg_col, fg_col, nname)
 
-	for i in 0..<min(vis, len(hits) - off) {
-		h := hits[off + i]
-		dw := &app.mw.divisions[h.div_idx]
-		pr := dw.profiles[h.player_g]
-		ry := py + 28 + f32(i * 24)
-		rr := rl.Rectangle{cx + 8, ry, cw - 36, 22}
-		hov := modal_ok && rl.CheckCollisionPointRec(rl.GetMousePosition(), rr)
-		if hov {rl.DrawRectangleRec(rr, th.row_hover)}
-		if hov && rl.IsMouseButtonPressed(.LEFT) {
-			app.selected_div = h.div_idx
-			app.selected_team = pr.team_idx
-			app.selected_player_g = h.player_g
-			switch_view(app, .Player_Profile)
-			return
+	// Left [▸] nation quick-switcher (same continent!) & Right Print ▼ (exact CrossOver Poland screen!)
+	sw_r := rl.Rectangle{banner_r.x + 6, banner_r.y + 6, 18, 20}
+	draw_bevel_rect(sw_r, rl.Color{240, 240, 240, 235}, rl.WHITE, rl.Color{80, 80, 80, 255})
+	rl.DrawTriangle({sw_r.x + 6, sw_r.y + 5}, {sw_r.x + 6, sw_r.y + 15}, {sw_r.x + 13, sw_r.y + 10}, rl.BLACK)
+	if modal_ok && rl.CheckCollisionPointRec(rl.GetMousePosition(), sw_r) && rl.IsMouseButtonPressed(.LEFT) {
+		n_labels := make([dynamic]string, 0, 48, context.temp_allocator)
+		checked_i := -1
+		for i in 0..<db.nation_count(&app.database) {
+			if n, ok := db.nation_at(&app.database, i); ok && n.continent_id == cont_id && len(n.name) > 0 {
+				if len(n_labels) >= len(app.nat_switcher_ids) {break}
+				app.nat_switcher_ids[len(n_labels)] = n.id
+				if n.id == nid {checked_i = len(n_labels)}
+				append(&n_labels, latin1_to_utf8(n.name, context.temp_allocator))
+			}
 		}
-		ui_text(&app.media, player_name(app, h.staff_id), cx + 14, ry + 3, 14, hov ? th.text_yellow : rl.WHITE, .Narrow_Bold, true)
-		ui_text(&app.media, h.club_name, cx + 240, ry + 3, 13, th.text_muted, .Narrow_Bold, true)
-		ui_text(&app.media, player_pos_str(app, pr), cx + 470, ry + 3, 13, th.text_yellow, .Narrow_Bold, true)
-		ui_text_right(&app.media, fmt.tprintf("%d", h.ca), cx + cw - 40, ry + 3, 13, th.text_cyan, .Narrow_Bold, true)
+		open_dropdown(&app.dropdown, .Nation_Switcher, sw_r, n_labels[:], checked_i)
+	}
+	pr_r := rl.Rectangle{banner_r.x + banner_r.width - 82, banner_r.y + 6, 76, 20}
+	draw_bevel_rect(pr_r, rl.Color{240, 240, 240, 235}, rl.WHITE, rl.Color{80, 80, 80, 255})
+	ui_text_center(&app.media, "Print", pr_r.x + pr_r.width * 0.42, pr_r.y + 3, 12, rl.BLACK, .Narrow_Bold)
+	rl.DrawTriangle({pr_r.x + pr_r.width - 14, pr_r.y + 7}, {pr_r.x + pr_r.width - 10, pr_r.y + 13}, {pr_r.x + pr_r.width - 6, pr_r.y + 7}, rl.BLACK)
+	if modal_ok && rl.CheckCollisionPointRec(rl.GetMousePosition(), pr_r) && rl.IsMouseButtonPressed(.LEFT) {
+		pr_items := [5]string{"Squad", "Stats", "Transfers", "Fixtures", "All"}
+		open_dropdown(&app.dropdown, .Banner_Print, pr_r, pr_items[:])
+	}
+
+	// 5 Top Purple Tabs: Squad | Transfers | Next Match | Fixtures | General Info
+	t5 := (cw - 12) / 5
+	top_tabs := [5]string{"Squad", "Transfers", "Next Match", "Fixtures", "General Info"}
+	for tn, ti in top_tabs {
+		if draw_cm_purple_tab(&app.media, {cx + f32(ti)*(t5 + 3), tab_y, t5, tab_h}, tn, app.nat_squad_tab == ti) && modal_ok {
+			app.nat_squad_tab = ti
+			app.list_scroll = 0
+		}
+	}
+
+	// Grey Toolbar: View ▼ | Sort By ▼ | Filter ▼
+	tb_y := tab_y + tab_h + 4
+	vw_r := rl.Rectangle{cx, tb_y, 128, 22}
+	sb_r := rl.Rectangle{cx + 132, tb_y, 128, 22}
+	fl_r := rl.Rectangle{cx + cw - 128, tb_y, 128, 22}
+	if draw_cm_dropdown_btn(&app.media, vw_r, "View") && modal_ok {
+		v_items := [4]string{"Position(s)", "Stats", "Attributes", "Contract"}
+		open_dropdown(&app.dropdown, .Nat_Squad_View, vw_r, v_items[:], 0)
+	}
+	if draw_cm_dropdown_btn(&app.media, sb_r, "Sort By") && modal_ok {
+		s_items := [3]string{"Position(s)", "Name", "Ability"}
+		open_dropdown(&app.dropdown, .Nat_Squad_Sort, sb_r, s_items[:], app.nat_squad_sort)
+	}
+	if draw_cm_dropdown_btn(&app.media, fl_r, "Filter") && modal_ok {
+		f_items := [5]string{"All Players", "Goalkeepers", "Defenders", "Midfielders", "Attackers"}
+		open_dropdown(&app.dropdown, .Nat_Squad_Filter, fl_r, f_items[:], app.nat_squad_filter)
+	}
+
+	py := tb_y + 26
+	ph := bot_tab_y - py - 6
+	rl.DrawRectangle(i32(cx), i32(py), i32(cw), i32(ph), th.panel_bg)
+
+	if app.nat_squad_tab == 0 {
+		// Gather national squad: active-division players first, then full staff.dat players of this nation!
+		Nat_Row :: struct {
+			name:     string,
+			pos_str:  string,
+			pos_rank: int,
+			ca:       i16,
+			active:   bool,
+			div_idx:  int,
+			team_idx: int,
+			player_g: int,
+			staff_id: i32,
+		}
+		seen := make(map[i32]bool, 64, context.temp_allocator)
+		rows := make([dynamic]Nat_Row, 0, 64, context.temp_allocator)
+
+		// 1. Active divisions
+		for d in 0..<app.mw.active_divisions {
+			dw := &app.mw.divisions[d]
+			for pr, g in dw.profiles {
+				if pr.retired {continue}
+				snid, ok_n := app.intl_state.staff_nation_id[pr.staff_id]
+				if !ok_n || snid != nid {continue}
+				seen[pr.staff_id] = true
+				pi_rank := 2
+				if pr.gk >= 15 {pi_rank = 0}
+				else if pr.defender >= 15 {pi_rank = 1}
+				else if pr.attacker >= 15 && pr.midfielder < 15 {pi_rank = 3}
+				// Format as "Surname, Initial*"
+				full := player_name(app, pr.staff_id)
+				disp := full
+				if sp := strings.last_index(full, " "); sp > 0 && sp + 1 < len(full) {
+					disp = fmt.tprintf("%s, %c*", full[sp+1:], full[0])
+				}
+				append(&rows, Nat_Row{
+					name = disp, pos_str = player_short_pos(pr), pos_rank = pi_rank,
+					ca = pr.current_ability, active = true, div_idx = d, team_idx = pr.team_idx,
+					player_g = g, staff_id = pr.staff_id,
+				})
+			}
+		}
+
+		// 2. Full database staff.dat players for this nation (so Poland, Brazil, etc. always have full 26-man squads!)
+		if len(rows) < 26 {
+			db_cands := make([dynamic]Nat_Row, 0, 128, context.temp_allocator)
+			for si in 0..<db.staff_count(&app.database) {
+				st, ok := db.staff_at(&app.database, si)
+				if !ok || st.nation_id != nid || st.player_data_id < 0 {continue}
+				if seen[st.id] {continue}
+				pi, pok := db.player_at(&app.database, st.player_data_id)
+				if !pok || pi.current_ability < 60 {continue}
+				fn, _ := db.first_name(&app.database, st.first_name_id)
+				sn, _ := db.second_name(&app.database, st.second_name_id)
+				sn_u := latin1_to_utf8(sn, context.temp_allocator)
+				fn_u := latin1_to_utf8(fn, context.temp_allocator)
+				disp := len(fn_u) > 0 ? fmt.tprintf("%s, %c", sn_u, fn_u[0]) : sn_u
+				if pi.world_reputation >= 5000 || pi.current_ability >= 135 {
+					disp = fmt.tprintf("%s*", disp)
+				}
+				append(&db_cands, Nat_Row{
+					name = disp, pos_str = db_player_short_pos(pi), pos_rank = db_player_pos_rank(pi),
+					ca = pi.current_ability, active = false, div_idx = -1, team_idx = -1,
+					player_g = -1, staff_id = st.id,
+				})
+			}
+			slice.sort_by(db_cands[:], proc(a, b: Nat_Row) -> bool {return a.ca > b.ca})
+			for c in db_cands {
+				if len(rows) >= 26 {break}
+				append(&rows, c)
+			}
+		}
+
+		// Filter by position
+		filt_rows := make([dynamic]Nat_Row, 0, len(rows), context.temp_allocator)
+		for r in rows {
+			if app.nat_squad_filter > 0 && r.pos_rank != app.nat_squad_filter - 1 {continue}
+			append(&filt_rows, r)
+		}
+
+		// Sort
+		switch app.nat_squad_sort {
+		case 0: // Position(s)
+			slice.sort_by(filt_rows[:], proc(a, b: Nat_Row) -> bool {
+				if a.pos_rank != b.pos_rank {return a.pos_rank < b.pos_rank}
+				return a.ca > b.ca
+			})
+		case 1: // Name
+			slice.sort_by(filt_rows[:], proc(a, b: Nat_Row) -> bool {return a.name < b.name})
+		case 2: // Ability
+			slice.sort_by(filt_rows[:], proc(a, b: Nat_Row) -> bool {return a.ca > b.ca})
+		}
+
+		ui_text_center(&app.media, "Position(s)", cx + cw * 0.5, py + 4, 15, th.text_yellow, .Bold, true)
+		if len(filt_rows) == 0 {
+			ui_text_center(&app.media, fmt.tprintf("No %s players found.", nname), cx + cw * 0.5, py + 60, 15, th.text_muted, .Narrow_Bold, true)
+		} else {
+			col_w := (cw - 24) * 0.5
+			per_col := max(1, (len(filt_rows) + 1) / 2)
+			max_vis_r := max(8, int((ph - 30) / 22))
+			per_col = min(per_col, max_vis_r)
+			mp := rl.GetMousePosition()
+			for r, idx in filt_rows {
+				ci := idx / per_col
+				ri := idx % per_col
+				if ci >= 2 {break}
+				rx := cx + 8 + f32(ci) * (col_w + 8)
+				ry := py + 26 + f32(ri * 22)
+				rr := rl.Rectangle{rx, ry, col_w - 4, 20}
+				hov := modal_ok && rl.CheckCollisionPointRec(mp, rr)
+				if hov {rl.DrawRectangleRec(rr, th.row_hover)}
+				draw_cm_blue_badge(&app.media, {rx + 2, ry, 28, 19}, "")
+				nm_col := r.active ? (hov ? th.text_yellow : rl.WHITE) : rl.Color{160, 168, 178, 255}
+				ui_text(&app.media, r.name, rx + 36, ry + 2, 13, nm_col, .Bold, true)
+				ui_text(&app.media, r.pos_str, rx + col_w - 76, ry + 2, 12, th.text_yellow, .Narrow_Bold, true)
+				if hov && rl.IsMouseButtonPressed(.LEFT) && r.active && r.player_g >= 0 {
+					app.selected_div = r.div_idx
+					app.selected_team = r.team_idx
+					app.selected_player_g = r.player_g
+					switch_view(app, .Player_Profile)
+					return
+				}
+			}
+		}
+	} else if app.nat_squad_tab == 4 {
+		// General Info
+		ui_text_center(&app.media, fmt.tprintf("%s — General Info", nname), cx + cw * 0.5, py + 12, 17, th.text_yellow, .Bold, true)
+		mgr_txt := (app.mw.board.intl_nation_id == nid) ? manager_full_name(app) : "National Team Manager"
+		info := [4][2]string{
+			{"Nation",        nname},
+			{"Continent",     continent_name_by_id(cont_id)},
+			{"Confederation", confed_by_continent(cont_id)},
+			{"Manager",       mgr_txt},
+		}
+		for row, ri in info {
+			ry := py + 48 + f32(ri * 28)
+			draw_cm_blue_badge(&app.media, {cx + 24, ry, 140, 22}, row[0], th.text_yellow)
+			ui_text(&app.media, row[1], cx + 176, ry + 3, 14, rl.WHITE, .Bold, true)
+		}
+	} else {
+		sub_titles := [5]string{"Squad", "International Transfers", "Next International Match", "International Fixtures", "General Info"}
+		ui_text_center(&app.media, fmt.tprintf("%s — %s", nname, sub_titles[app.nat_squad_tab % 5]), cx + cw * 0.5, py + 14, 17, th.text_yellow, .Bold, true)
+		ui_text_center(&app.media, "No upcoming international fixtures scheduled yet.", cx + cw * 0.5, py + ph * 0.45, 15, rl.WHITE, .Narrow_Bold, true)
+	}
+
+	// 5 Bottom Purple Tabs: Tactics ▸ | Training | Last Match | Division | History ▸
+	bot_tabs := [5]string{"Tactics", "Training", "Last Match", "Division", "History"}
+	for bn, bi in bot_tabs {
+		if draw_cm_purple_tab(&app.media, {cx + f32(bi)*(t5 + 3), bot_tab_y, t5, bot_tab_h}, bn, false) && modal_ok {
+			switch bi {
+			case 0: switch_view(app, .Tactics)
+			case 3: switch_view(app, .Intl_Tournament)
+			case 4: app.global_hist_tab = 0; switch_view(app, .Global_History)
+			}
+		}
 	}
 }
 
