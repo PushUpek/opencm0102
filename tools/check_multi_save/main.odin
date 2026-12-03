@@ -101,6 +101,28 @@ main :: proc() {
 			if !season.step_multi_league_day(&cur, table) {season.destroy_multi_league_world(&cur); os.exit(1)}
 		}
 
+		// Populate CEX5 fields to verify full roundtrip & zero leaks
+		cur.career_extras.has_extras = true
+		cur.career_extras.has_cex5 = true
+		append(&cur.career_extras.player_meta, season.Saved_Player_Meta{
+			staff_id = 42, nickname = season.set_fstr64("El Mago"), asking_price = 5_500_000,
+			squad_status = 1, transfer_listed = true, loan_listed = false, listed_by_req = true,
+		})
+		cur.career_extras.tactic_men_behind = true
+		cur.career_extras.tactic_roles = {2, 5, 7, 8, 9}
+		cur.career_extras.tactic_player_inst[3][4] = 2
+		cur.career_extras.bg_div_flags[1] = true
+		cur.career_extras.div_nation_idx[0] = 12
+		cur.career_extras.div_tier_idx[1] = 2
+		cur.career_extras.intl_window_key = 200107
+		append(&cur.career_extras.loans_out, season.Saved_Loan_Entry{
+			staff_id = 77, to_club = season.set_fstr64("Celtic"), end_date = s2_start, active = true,
+		})
+		append(&cur.career_extras.intl_duty, season.Saved_Intl_Duty_Entry{
+			staff_id = 88, nation_name = season.set_fstr64("Argentina"),
+			event_name = season.set_fstr64("Copa America"), return_date = s2_start, active = true,
+		})
+
 		blob := save.serialize_multi_league(&cur)
 		defer delete(blob)
 		season.destroy_multi_league_world(&cur)
@@ -132,6 +154,18 @@ main :: proc() {
 			fmt.eprintfln("FAIL: deserialize_multi_league error: %v", lerr); os.exit(1)
 		}
 		defer save.destroy_loaded_multi_league_world(&loaded)
+
+		// Verify CEX5 roundtrip fidelity
+		lex := &loaded.career_extras
+		if !lex.has_cex5 || len(lex.player_meta) != 1 || season.fstr64(&lex.player_meta[0].nickname) != "El Mago" ||
+		   lex.player_meta[0].asking_price != 5_500_000 || !lex.player_meta[0].transfer_listed || !lex.player_meta[0].listed_by_req ||
+		   !lex.tactic_men_behind || lex.tactic_roles != ({2, 5, 7, 8, 9}) || lex.tactic_player_inst[3][4] != 2 ||
+		   !lex.bg_div_flags[1] || lex.div_nation_idx[0] != 12 || lex.div_tier_idx[1] != 2 ||
+		   lex.intl_window_key != 200107 || len(lex.loans_out) != 1 || season.fstr64(&lex.loans_out[0].to_club) != "Celtic" ||
+		   len(lex.intl_duty) != 1 || season.fstr64(&lex.intl_duty[0].nation_name) != "Argentina" {
+			fmt.eprintfln("FAIL: CEX5 roundtrip mismatch")
+			os.exit(1)
+		}
 
 		if !finish_season(&loaded, table) {os.exit(1)}
 		lp2 := season.standings(&loaded.divisions[0], context.temp_allocator)

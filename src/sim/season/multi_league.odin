@@ -125,6 +125,31 @@ Saved_Friendly :: struct {
 	away_goals: i16,
 }
 
+Saved_Player_Meta :: struct {
+	staff_id:        i32,
+	nickname:        Fixed_Str_64,
+	asking_price:    i64,
+	squad_status:    i32,
+	transfer_listed: bool,
+	loan_listed:     bool,
+	listed_by_req:   bool,
+}
+
+Saved_Loan_Entry :: struct {
+	staff_id: i32,
+	to_club:  Fixed_Str_64,
+	end_date: date.CM_Date,
+	active:   bool,
+}
+
+Saved_Intl_Duty_Entry :: struct {
+	staff_id:    i32,
+	nation_name: Fixed_Str_64,
+	event_name:  Fixed_Str_64,
+	return_date: date.CM_Date,
+	active:      bool,
+}
+
 Career_Save_Extras :: struct {
 	has_extras:          bool,
 	mgr_first:           Fixed_Str_64,
@@ -148,6 +173,18 @@ Career_Save_Extras :: struct {
 	custom_xi_bench_n:   int,
 	shortlist:           [dynamic]i32,
 	friendlies:          [dynamic]Saved_Friendly,
+	// CEX5: complete player metadata, detailed tactics, multi-nation flags, loans & intl duty
+	has_cex5:            bool,
+	player_meta:         [dynamic]Saved_Player_Meta,
+	tactic_men_behind:   bool,
+	tactic_roles:        [5]int,
+	tactic_player_inst:  [11][14]u8,
+	bg_div_flags:        [MAX_DIVISIONS]bool,
+	div_nation_idx:      [MAX_DIVISIONS]int,
+	div_tier_idx:        [MAX_DIVISIONS]int,
+	intl_window_key:     int,
+	loans_out:           [dynamic]Saved_Loan_Entry,
+	intl_duty:           [dynamic]Saved_Intl_Duty_Entry,
 }
 
 Multi_League_World :: struct {
@@ -602,6 +639,9 @@ destroy_multi_league_world :: proc(mw: ^Multi_League_World) {
 	destroy_career_depth(mw)
 	delete(mw.career_extras.shortlist)
 	delete(mw.career_extras.friendlies)
+	delete(mw.career_extras.player_meta)
+	delete(mw.career_extras.loans_out)
+	delete(mw.career_extras.intl_duty)
 	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
 	for d in 0..<n_div {
 		destroy_world(&mw.divisions[d])
