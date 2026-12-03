@@ -218,6 +218,16 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	row_h := min(f32(22), (body_h - hdr_h - 10) / f32(max(16, total_slots)))
 	list_y0 := body_y + hdr_h + 6
 
+	// Helper: find active pitch slot 0..10 currently occupied by original starter i (or -1 if subbed off)
+	orig_active_slot :: proc(sq: ^season.Live_Squad, oi: int) -> int {
+		if sq.orig_sub_off_min[oi] > 0 {return -1}
+		g := sq.orig_starters[oi]
+		for k in 0..<sq.starter_n {
+			if sq.starters[k] == g {return k}
+		}
+		return -1
+	}
+
 	ui_blocked := app.confirm_quit || app.dropdown.open_id != .None
 	mp := rl.GetMousePosition()
 	is_dragging := !ui_blocked && app.tactic_drag_slot >= 0 && rl.IsMouseButtonDown(.LEFT) &&
@@ -226,11 +236,12 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 	if app.tactic_drag_slot >= 0 && rl.IsMouseButtonReleased(.LEFT) {
 		dragged_dist := abs(mp.x - app.tactic_drag_start.x) > 4 || abs(mp.y - app.tactic_drag_start.y) > 4
 		if dragged_dist && !ui_blocked {
-			// Find which row (starter 0..10 or bench 11..) the cursor was released over
-			for s in 0..<sq.starter_n {
-				ry := list_y0 + f32(s) * row_h
+			// Find which active slot (0..10) or unused bench slot (11+b) the cursor was released over
+			for oi in 0..<sq.starter_n {
+				ry := list_y0 + f32(oi) * row_h
 				if rl.CheckCollisionPointRec(mp, {cx + 4, ry, left_w - 8, row_h}) {
-					drop_target = s
+					aslot := orig_active_slot(sq, oi)
+					if aslot >= 0 {drop_target = aslot}
 					break
 				}
 			}
@@ -238,7 +249,11 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 				for b in 0..<sq.bench_n {
 					ry := list_y0 + f32(11 + b) * row_h
 					if rl.CheckCollisionPointRec(mp, {cx + 4, ry, left_w - 8, row_h}) {
-						drop_target = 11 + b
+						if sq.bench_on_slot[b] >= 0 {
+							drop_target = sq.bench_on_slot[b] // active sub on pitch
+						} else if !sq.bench_used[b] {
+							drop_target = 11 + b // unused substitute
+						}
 						break
 					}
 				}
@@ -260,12 +275,18 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 			src := app.tactic_drag_slot
 			if drop_target >= 0 && drop_target != src && is_user && lm.phase != .Full_Time {
 				if src < 11 && drop_target < 11 {
-					// Starter <-> Starter positional swap!
+					// Active pitch slot <-> Active pitch slot positional swap!
 					if !sq.sent_off[src] && !sq.sent_off[drop_target] {
 						sq.starters[src], sq.starters[drop_target] = sq.starters[drop_target], sq.starters[src]
+						if sq.captain_slot == src {sq.captain_slot = drop_target}
+						else if sq.captain_slot == drop_target {sq.captain_slot = src}
+						for b in 0..<sq.bench_n {
+							if sq.bench_on_slot[b] == src {sq.bench_on_slot[b] = drop_target}
+							else if sq.bench_on_slot[b] == drop_target {sq.bench_on_slot[b] = src}
+						}
 					}
 				} else if src < 11 && drop_target >= 11 {
-					// Drag Starter -> Bench (substitution!)
+					// Drag active player -> unused bench (substitution!)
 					bi := drop_target - 11
 					if !sq.sent_off[src] && bi < sq.bench_n && !sq.bench_used[bi] && sq.subs_made < max_u {
 						if season.make_substitution(lw, lm, side, src, bi) {
@@ -274,7 +295,7 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 						}
 					}
 				} else if src >= 11 && drop_target < 11 {
-					// Drag Bench -> Starter (substitution!)
+					// Drag unused bench -> active player (substitution!)
 					bi := src - 11
 					if !sq.sent_off[drop_target] && bi < sq.bench_n && !sq.bench_used[bi] && sq.subs_made < max_u {
 						if season.make_substitution(lw, lm, side, drop_target, bi) {
@@ -290,42 +311,61 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		is_dragging = false
 	}
 
-	for s in 0..<sq.starter_n {
-		g := sq.starters[s]
+	sub_amber := rl.Color{235, 160, 48, 255}
+	sub_grey  := rl.Color{135, 140, 148, 255}
+
+	// Rows 0..10: Original starting XI in kickoff order (subbed-off players stay greyed out with "sub <min>"!)
+	for oi in 0..<sq.starter_n {
+		g := sq.orig_starters[oi]
 		pr := lw.profiles[g]
 		ps := lw.players[g]
-		ry := list_y0 + f32(s) * row_h
+		ry := list_y0 + f32(oi) * row_h
 		rr := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
 		hov_s := !ui_blocked && rl.CheckCollisionPointRec(mp, rr)
-		sel := is_user && is_dragging && app.tactic_drag_slot == s
+		is_sub_off := sq.orig_sub_off_min[oi] > 0
+		cur_slot := orig_active_slot(sq, oi)
+		is_sent_off := cur_slot >= 0 && sq.sent_off[cur_slot]
+		can_interact := is_user && !is_sub_off && cur_slot >= 0 && !is_sent_off && lm.phase != .Full_Time
+
+		sel := can_interact && is_dragging && app.tactic_drag_slot == cur_slot
 		if sel {rl.DrawRectangleRec(rr, th.cm_crimson)}
-		else if is_dragging && hov_s && !sq.sent_off[s] && app.tactic_drag_slot != s {
+		else if is_dragging && hov_s && can_interact && app.tactic_drag_slot != cur_slot {
 			rl.DrawRectangleRec(rr, rl.Color{0, 128, 48, 200})
 			rl.DrawRectangleLinesEx(rr, 1, th.text_yellow)
-		} else if hov_s && is_user && !sq.sent_off[s] && lm.phase != .Full_Time {
+		} else if hov_s && can_interact {
 			rl.DrawRectangleRec(rr, th.row_hover)
 		}
-		if is_user && !sq.sent_off[s] && hov_s && rl.IsMouseButtonPressed(.LEFT) && lm.phase != .Full_Time {
-			app.tactic_drag_slot = s
+		if can_interact && hov_s && rl.IsMouseButtonPressed(.LEFT) {
+			app.tactic_drag_slot = cur_slot
 			app.tactic_drag_start = mp
 		}
-		sh_num := player_shirt_num(app, pr.staff_id, s + 1)
+		if can_interact && hov_s && rl.IsMouseButtonPressed(.RIGHT) {
+			sq.captain_slot = cur_slot
+		}
+
+		sh_num := player_shirt_num(app, pr.staff_id, oi + 1)
 		draw_cm_blue_badge(&app.media, {cx + 6, ry, 34, row_h - 2}, fmt.tprintf("%d", sh_num))
-		if sq.sent_off[s] {
+		if is_sent_off {
 			rl.DrawRectangle(i32(cx + 43), i32(ry + 2), 10, i32(row_h - 5), rl.Color{225, 24, 24, 255})
 		}
-		nm_col := sq.sent_off[s] ? rl.GRAY : (ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : rl.WHITE)
+		nm_col := (is_sub_off || is_sent_off) ? sub_grey : (ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : rl.WHITE)
 		ui_text(&app.media, player_name(app, pr.staff_id), cx + 56, ry + 2, 13, nm_col, .Narrow_Bold, true)
-		if s == sq.captain_slot {
-			ui_text(&app.media, "capt", cx + left_w - 86, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+
+		if is_sub_off {
+			ui_text(&app.media, fmt.tprintf("sub %d", sq.orig_sub_off_min[oi]), cx + left_w - 78, ry + 2, 12, sub_amber, .Narrow_Bold)
+		} else if cur_slot >= 0 {
+			if cur_slot == sq.captain_slot {
+				ui_text(&app.media, "capt", cx + left_w - 86, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+			}
+			if is_sent_off {
+				ui_text(&app.media, fmt.tprintf("off %d", sq.sent_off_min[cur_slot]), cx + left_w - 64, ry + 2, 11, rl.WHITE, .Narrow_Bold)
+			}
 		}
-		if sq.sent_off[s] {
-			ui_text(&app.media, fmt.tprintf("off %d", sq.sent_off_min[s]), cx + left_w - 64, ry + 2, 11, rl.WHITE, .Narrow_Bold)
-		}
+
 		// Single clean right-hand stat column driven by View ▼ (default = Ratings in cyan, exact CrossOver!)
 		switch app.tactics_view_mode % 4 {
 		case 0:
-			rat := compute_live_rating(lm, side, pr.staff_id, s)
+			rat := is_sub_off ? (sq.orig_sub_off_rat[oi] > 0 ? sq.orig_sub_off_rat[oi] : 6) : compute_live_rating(lm, side, pr.staff_id, max(0, cur_slot))
 			ui_text_right(&app.media, fmt.tprintf("%d", rat), cx + left_w - 8, ry + 2, 14, th.text_cyan, .Bold)
 		case 1:
 			ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 2, 13, rl.Color{136, 240, 168, 255}, .Narrow_Bold)
@@ -336,6 +376,7 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 		}
 	}
 
+	// Rows 11..: Bench substitutes (on-pitch subs turn bright white with "on <min>" + live cyan rating!)
 	for b in 0..<max(max_named, sq.bench_n) {
 		ry := list_y0 + f32(11 + b) * row_h
 		if b < sq.bench_n {
@@ -344,36 +385,62 @@ draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f3
 			ps := lw.players[g]
 			br := rl.Rectangle{cx + 4, ry, left_w - 8, row_h - 1}
 			hov_b := !ui_blocked && rl.CheckCollisionPointRec(mp, br)
-			can_drag_b := is_user && !sq.bench_used[b] && sq.subs_made < max_u && lm.phase != .Full_Time
-			if is_dragging && app.tactic_drag_slot == 11 + b {
+			is_on_pitch := sq.bench_on_slot[b] >= 0
+			is_sub_back_off := sq.bench_sub_off_min[b] > 0
+			cur_slot := sq.bench_on_slot[b]
+			is_sent_off := is_on_pitch && sq.sent_off[cur_slot]
+			can_drag_unused := is_user && !sq.bench_used[b] && sq.subs_made < max_u && lm.phase != .Full_Time
+			can_drag_active := is_user && is_on_pitch && !is_sent_off && lm.phase != .Full_Time
+			row_drag_id := is_on_pitch ? cur_slot : (11 + b)
+
+			if is_dragging && ((can_drag_active && app.tactic_drag_slot == cur_slot) || (can_drag_unused && app.tactic_drag_slot == 11 + b)) {
 				rl.DrawRectangleRec(br, th.cm_crimson)
-			} else if is_dragging && app.tactic_drag_slot < 11 && can_drag_b && hov_b {
+			} else if is_dragging && hov_b && ((can_drag_unused && app.tactic_drag_slot < 11) || (can_drag_active && app.tactic_drag_slot != cur_slot)) {
 				rl.DrawRectangleRec(br, rl.Color{0, 148, 56, 220})
 				rl.DrawRectangleLinesEx(br, 1, th.text_yellow)
-			} else if hov_b && can_drag_b {
+			} else if hov_b && (can_drag_unused || can_drag_active) {
 				rl.DrawRectangleRec(br, th.row_hover)
 			}
-			if hov_b && can_drag_b && rl.IsMouseButtonPressed(.LEFT) {
-				app.tactic_drag_slot = 11 + b
+			if hov_b && (can_drag_unused || can_drag_active) && rl.IsMouseButtonPressed(.LEFT) {
+				app.tactic_drag_slot = row_drag_id
 				app.tactic_drag_start = mp
 			}
+			if can_drag_active && hov_b && rl.IsMouseButtonPressed(.RIGHT) {
+				sq.captain_slot = cur_slot
+			}
+
 			sh_num := player_shirt_num(app, pr.staff_id, 12 + b)
 			draw_cm_blue_badge(&app.media, {cx + 6, ry, 34, row_h - 2}, fmt.tprintf("%d", sh_num), th.text_white)
-			col := sq.bench_used[b] ? rl.Color{95, 100, 110, 255} : th.text_muted
+			if is_sent_off {
+				rl.DrawRectangle(i32(cx + 43), i32(ry + 2), 10, i32(row_h - 5), rl.Color{225, 24, 24, 255})
+			}
+			col := is_on_pitch ? (is_sent_off ? sub_grey : (ps.injury_idx >= 0 ? rl.Color{255, 100, 100, 255} : rl.WHITE)) : (is_sub_back_off ? sub_grey : th.text_muted)
 			ui_text(&app.media, player_name(app, pr.staff_id), cx + 56, ry + 2, 13, col, .Narrow_Bold, true)
-			if sq.bench_used[b] {
-				ui_text_right(&app.media, "USED", cx + left_w - 8, ry + 2, 11, col)
-			} else {
-				switch app.tactics_view_mode % 4 {
-				case 0:
-					// Unused substitute has no live match rating yet
-				case 1:
-					ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 2, 13, rl.Color{136, 240, 168, 255}, .Narrow_Bold)
-				case 2:
-					ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 8, ry + 2, 13, th.text_yellow, .Narrow_Bold)
-				case 3:
-					ui_text_right(&app.media, player_pos_str(app, pr), cx + left_w - 8, ry + 2, 12, th.text_yellow, .Narrow_Bold)
+
+			if is_sub_back_off {
+				ui_text(&app.media, fmt.tprintf("sub %d", sq.bench_sub_off_min[b]), cx + left_w - 78, ry + 2, 12, sub_amber, .Narrow_Bold)
+			} else if is_on_pitch {
+				if cur_slot == sq.captain_slot {
+					ui_text(&app.media, "capt", cx + left_w - 112, ry + 2, 12, th.text_yellow, .Narrow_Bold)
 				}
+				ui_text(&app.media, fmt.tprintf("on %d", sq.bench_on_min[b]), cx + left_w - 78, ry + 2, 12, sub_amber, .Narrow_Bold)
+			}
+
+			switch app.tactics_view_mode % 4 {
+			case 0:
+				if is_on_pitch {
+					rat := compute_live_rating(lm, side, pr.staff_id, cur_slot)
+					ui_text_right(&app.media, fmt.tprintf("%d", rat), cx + left_w - 8, ry + 2, 14, th.text_cyan, .Bold)
+				} else if is_sub_back_off {
+					rat := sq.bench_sub_off_rat[b] > 0 ? sq.bench_sub_off_rat[b] : 6
+					ui_text_right(&app.media, fmt.tprintf("%d", rat), cx + left_w - 8, ry + 2, 14, th.text_cyan, .Bold)
+				}
+			case 1:
+				ui_text_right(&app.media, fmt.tprintf("%d%%", int(ps.condition)/100), cx + left_w - 8, ry + 2, 13, rl.Color{136, 240, 168, 255}, .Narrow_Bold)
+			case 2:
+				ui_text_right(&app.media, fmt.tprintf("%d", pr.current_ability), cx + left_w - 8, ry + 2, 13, th.text_yellow, .Narrow_Bold)
+			case 3:
+				ui_text_right(&app.media, player_pos_str(app, pr), cx + left_w - 8, ry + 2, 12, th.text_yellow, .Narrow_Bold)
 			}
 		} else {
 			// Empty dark-blue sub slots (exact CrossOver!)
