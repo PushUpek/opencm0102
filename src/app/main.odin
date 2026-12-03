@@ -967,6 +967,46 @@ sync_app_to_save_extras :: proc(app: ^App_State) {
 			away_goals = fr.away_goals,
 		})
 	}
+	// CEX5: player_meta, detailed tactics, multi-nation division flags, exact loans & intl duty
+	ex.has_cex5 = true
+	clear(&ex.player_meta)
+	for sid, pm in app.player_meta {
+		append(&ex.player_meta, season.Saved_Player_Meta{
+			staff_id        = sid,
+			nickname        = season.set_fstr64(pm.nickname),
+			asking_price    = pm.asking_price,
+			squad_status    = i32(pm.squad_status),
+			transfer_listed = pm.transfer_listed,
+			loan_listed     = pm.loan_listed,
+			listed_by_req   = pm.listed_by_req,
+		})
+	}
+	ex.tactic_men_behind = app.tactic_men_behind
+	ex.tactic_roles = app.tactic_roles
+	ex.tactic_player_inst = app.tactic_player_inst
+	ex.bg_div_flags = app.bg_div_flags
+	ex.div_nation_idx = app.div_nation_idx
+	ex.div_tier_idx = app.div_tier_idx
+	ex.intl_window_key = app.intl_state.active_window_key
+	clear(&ex.loans_out)
+	for sid, ln in app.player_setup.loans_out {
+		append(&ex.loans_out, season.Saved_Loan_Entry{
+			staff_id = sid,
+			to_club  = ln.to_club,
+			end_date = ln.end_date,
+			active   = ln.active,
+		})
+	}
+	clear(&ex.intl_duty)
+	for sid, id in app.intl_state.duty {
+		append(&ex.intl_duty, season.Saved_Intl_Duty_Entry{
+			staff_id    = sid,
+			nation_name = id.nation_name,
+			event_name  = id.event_name,
+			return_date = id.return_date,
+			active      = id.active,
+		})
+	}
 }
 
 save_career_to_slot :: proc(app: ^App_State, slot_name: string) -> save.Save_Error {
@@ -1013,6 +1053,10 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 	// Restore extended career state (manager identity, tactics, custom XI, shortlist, training, friendlies)
 	clear(&app.friendlies)
 	clear(&app.shortlist)
+	for _, pm in app.player_meta {
+		if len(pm.nickname) > 0 {delete(pm.nickname)}
+	}
+	clear(&app.player_meta)
 	app.custom_xi = {}
 	app.custom_xi_ready = true
 	if app.mw.career_extras.has_extras {
@@ -1055,6 +1099,51 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 				home_goals = fr.home_goals,
 				away_goals = fr.away_goals,
 			})
+		}
+		// CEX5: restore player_meta, detailed tactics, multi-nation division flags, exact loans & intl duty
+		if ex.has_cex5 {
+			for &pm in ex.player_meta {
+				nk := season.fstr64(&pm.nickname)
+				app.player_meta[pm.staff_id] = Player_Custom_Meta{
+					nickname        = len(nk) > 0 ? strings.clone(nk) : "",
+					asking_price    = pm.asking_price,
+					squad_status    = int(pm.squad_status),
+					transfer_listed = pm.transfer_listed,
+					loan_listed     = pm.loan_listed,
+					listed_by_req   = pm.listed_by_req,
+				}
+			}
+			app.tactic_men_behind = ex.tactic_men_behind
+			app.tactic_roles = ex.tactic_roles
+			app.tactic_player_inst = ex.tactic_player_inst
+			app.bg_div_flags = ex.bg_div_flags
+			app.div_nation_idx = ex.div_nation_idx
+			app.div_tier_idx = ex.div_tier_idx
+			clear(&app.player_setup.loans_out)
+			for &ln in ex.loans_out {
+				app.player_setup.loans_out[ln.staff_id] = season.Loan_Status{
+					to_club  = ln.to_club,
+					end_date = ln.end_date,
+					active   = ln.active,
+				}
+			}
+			app.intl_state.active_window_key = ex.intl_window_key
+			clear(&app.intl_state.duty)
+			for &id in ex.intl_duty {
+				app.intl_state.duty[id.staff_id] = season.Intl_Duty_Status{
+					nation_name = id.nation_name,
+					event_name  = id.event_name,
+					return_date = id.return_date,
+					active      = id.active,
+				}
+			}
+		} else {
+			app.tactic_men_behind = false
+			app.tactic_roles = {-1, -1, -1, -1, -1}
+			app.tactic_player_inst = {}
+			app.bg_div_flags = {}
+			for i in 0..<season.MAX_DIVISIONS {app.div_nation_idx[i] = -1}
+			app.div_tier_idx = {}
 		}
 	} else {
 		// Fallback for older saves created before friendlies were saved: rebuild pre-season friendlies if still in pre-season
@@ -1141,6 +1230,10 @@ start_career_with_selected :: proc(app: ^App_State) {
 	season.locate_managed_club(&app.mw)
 	season.destroy_career_depth(&app.mw)
 	season.init_career_depth(&app.mw)
+	for _, pm in app.player_meta {
+		if len(pm.nickname) > 0 {delete(pm.nickname)}
+	}
+	clear(&app.player_meta)
 
 	// Add authentic CM 01/02 Day-1 news items (matching CrossOver Screen 2!)
 	today := app.mw.divisions[app.mw.managed_div].today

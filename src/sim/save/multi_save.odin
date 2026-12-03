@@ -229,6 +229,53 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 		}
 	}
 
+	// Extended Career Extras v5 ("CEX5", backwards-compatible tail in CMSV v3):
+	// player custom metadata, detailed tactics, multi-nation division flags, exact loans & intl duty.
+	if ex.has_cex5 {
+		w_u32(&body, 0x35584543) // "CEX5"
+		// 1. Player custom metadata
+		w_u32(&body, u32(len(ex.player_meta)))
+		for &pm in ex.player_meta {
+			w_i32(&body, pm.staff_id)
+			w_str(&body, season.fstr64(&pm.nickname))
+			w_u64(&body, u64(pm.asking_price))
+			w_i32(&body, pm.squad_status)
+			w_bool(&body, pm.transfer_listed)
+			w_bool(&body, pm.loan_listed)
+			w_bool(&body, pm.listed_by_req)
+		}
+		// 2. Detailed tactical instructions
+		w_bool(&body, ex.tactic_men_behind)
+		for ri in 0..<5 {w_i32(&body, i32(ex.tactic_roles[ri]))}
+		for s in 0..<11 {
+			for k in 0..<14 {w_u8(&body, ex.tactic_player_inst[s][k])}
+		}
+		// 3. Multi-nation division metadata
+		w_u32(&body, u32(n_div))
+		for d in 0..<n_div {
+			w_bool(&body, ex.bg_div_flags[d])
+			w_i32(&body, i32(ex.div_nation_idx[d]))
+			w_i32(&body, i32(ex.div_tier_idx[d]))
+		}
+		// 4. Exact loans_out & international duty state
+		w_i32(&body, i32(ex.intl_window_key))
+		w_u32(&body, u32(len(ex.loans_out)))
+		for &ln in ex.loans_out {
+			w_i32(&body, ln.staff_id)
+			w_str(&body, season.fstr64(&ln.to_club))
+			w_date(&body, ln.end_date)
+			w_bool(&body, ln.active)
+		}
+		w_u32(&body, u32(len(ex.intl_duty)))
+		for &id in ex.intl_duty {
+			w_i32(&body, id.staff_id)
+			w_str(&body, season.fstr64(&id.nation_name))
+			w_str(&body, season.fstr64(&id.event_name))
+			w_date(&body, id.return_date)
+			w_bool(&body, id.active)
+		}
+	}
+
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
 	for b in SAVE_MAGIC {w_u8(&out, b)}
@@ -531,6 +578,81 @@ deserialize_multi_league :: proc(
 							append(&ex.friendlies, fr)
 						}
 					}
+
+					// Optional CEX5 tail block (player_meta, detailed tactics, bg_div_flags, loans & intl duty)
+					if rd.pos + 4 <= len(rd.data) {
+						tag5: u32
+						if tag5, ok = r_u32(&rd); ok && tag5 == 0x35584543 {
+							ex.has_cex5 = true
+							// 1. Player custom metadata
+							n_pm: u32
+							if n_pm, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							ex.player_meta = make([dynamic]season.Saved_Player_Meta, 0, int(n_pm), allocator)
+							for _ in 0..<int(n_pm) {
+								pm: season.Saved_Player_Meta
+								if pm.staff_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								nk_s: string
+								if nk_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								pm.nickname = season.set_fstr64(nk_s)
+								ap_u64: u64
+								if ap_u64, ok = r_u64(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								pm.asking_price = i64(ap_u64)
+								if pm.squad_status, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if pm.transfer_listed, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if pm.loan_listed, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if pm.listed_by_req, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								append(&ex.player_meta, pm)
+							}
+							// 2. Detailed tactical instructions
+							if ex.tactic_men_behind, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							for ri in 0..<5 {
+								if ex.tactic_roles[ri], ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							}
+							for s in 0..<11 {
+								for k in 0..<14 {
+									if ex.tactic_player_inst[s][k], ok = r_u8(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								}
+							}
+							// 3. Multi-nation division metadata
+							n_dm: u32
+							if n_dm, ok = r_u32(&rd); !ok || int(n_dm) > season.MAX_DIVISIONS {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							for d in 0..<int(n_dm) {
+								if ex.bg_div_flags[d], ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if ex.div_nation_idx[d], ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if ex.div_tier_idx[d], ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							}
+							// 4. Exact loans_out & international duty state
+							if ex.intl_window_key, ok = read_int(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							n_ln: u32
+							if n_ln, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							ex.loans_out = make([dynamic]season.Saved_Loan_Entry, 0, int(n_ln), allocator)
+							for _ in 0..<int(n_ln) {
+								ln: season.Saved_Loan_Entry
+								if ln.staff_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								tc_s: string
+								if tc_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								ln.to_club = season.set_fstr64(tc_s)
+								if ln.end_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if ln.active, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								append(&ex.loans_out, ln)
+							}
+							n_id: u32
+							if n_id, ok = r_u32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+							ex.intl_duty = make([dynamic]season.Saved_Intl_Duty_Entry, 0, int(n_id), allocator)
+							for _ in 0..<int(n_id) {
+								id: season.Saved_Intl_Duty_Entry
+								if id.staff_id, ok = r_i32(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								nn_s, ev_s: string
+								if nn_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if ev_s, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								id.nation_name = season.set_fstr64(nn_s)
+								id.event_name = season.set_fstr64(ev_s)
+								if id.return_date, ok = r_date(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								if id.active, ok = r_bool(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+								append(&ex.intl_duty, id)
+							}
+						}
+					}
 				}
 			}
 		} else {
@@ -552,6 +674,9 @@ destroy_loaded_multi_league_world :: proc(mw: ^season.Multi_League_World, alloca
 	season.destroy_career_depth(mw)
 	delete(mw.career_extras.shortlist)
 	delete(mw.career_extras.friendlies)
+	delete(mw.career_extras.player_meta)
+	delete(mw.career_extras.loans_out)
+	delete(mw.career_extras.intl_duty)
 	for s in mw.owned_save_strings {delete(s, allocator)}
 	delete(mw.owned_save_strings)
 	n_div := mw.active_divisions > 0 ? mw.active_divisions : 2
