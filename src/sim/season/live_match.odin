@@ -84,6 +84,27 @@ Live_Squad :: struct {
 	sent_off_min:      [11]int,
 	yellow_cards_slot: [11]int,
 	tactic:            Team_Tactic,
+	// Authentic CM 01/02 in-match tactics tracking (sub <min> / on <min> + original lineup order)
+	orig_starters:     [11]int,
+	orig_sub_off_min:  [11]int,
+	orig_sub_off_rat:  [11]int,
+	bench_on_min:      [9]int,
+	bench_on_slot:     [9]int, // active pitch slot 0..10 occupied by bench[b], or -1
+	bench_sub_off_min: [9]int,
+	bench_sub_off_rat: [9]int,
+}
+
+init_live_squad_tracking :: proc(sq: ^Live_Squad) {
+	sq.orig_starters = sq.starters
+	sq.orig_sub_off_min = {}
+	sq.orig_sub_off_rat = {}
+	sq.bench_on_min = {}
+	sq.bench_sub_off_min = {}
+	sq.bench_sub_off_rat = {}
+	sq.bench_on_slot = {-1, -1, -1, -1, -1, -1, -1, -1, -1}
+	if sq.starter_n > 0 && (sq.captain_slot < 0 || sq.captain_slot >= sq.starter_n) {
+		sq.captain_slot = min(5, sq.starter_n - 1)
+	}
 }
 
 Live_Match_State :: struct {
@@ -228,6 +249,7 @@ select_matchday_squad :: proc(w: ^Season_World, team_idx: int, tactic: Team_Tact
 	if sq.max_subs_named <= 0 {sq.max_subs_named = 5}
 	if sq.max_subs_used <= 0 {sq.max_subs_used = 3}
 	sq.captain_slot = min(5, max(0, sq.starter_n - 1))
+	init_live_squad_tracking(&sq)
 	return sq
 }
 
@@ -280,6 +302,7 @@ select_matchday_squad_subs :: proc(w: ^Season_World, team_idx: int, tactic: Team
 		sq.bench_n += 1
 	}
 	sq.captain_slot = min(5, max(0, sq.starter_n - 1))
+	init_live_squad_tracking(&sq)
 	return sq
 }
 
@@ -363,9 +386,46 @@ make_substitution :: proc(w: ^Season_World, lm: ^Live_Match_State, side, starter
 	in_g := sq.bench[bench_slot]
 	if w.players[in_g].injury_idx >= 0 {return false}
 
+	// Record sub-off minute & final rating for outgoing player, and on-minute & active slot for incoming sub
+	sub_min := max(1, lm.minute)
+	out_rat := lm.pstats[side][starter_slot].rating
+	if out_rat <= 0 {out_rat = 6}
+	recorded_out := false
+	for oi in 0..<sq.starter_n {
+		if sq.orig_starters[oi] == out_g && sq.orig_sub_off_min[oi] == 0 {
+			sq.orig_sub_off_min[oi] = sub_min
+			sq.orig_sub_off_rat[oi] = out_rat
+			recorded_out = true
+			break
+		}
+	}
+	if !recorded_out {
+		for ob in 0..<sq.bench_n {
+			if sq.bench[ob] == out_g && sq.bench_on_slot[ob] == starter_slot {
+				sq.bench_sub_off_min[ob] = sub_min
+				sq.bench_sub_off_rat[ob] = out_rat
+				sq.bench_on_slot[ob] = -1
+				break
+			}
+		}
+	}
+
 	sq.starters[starter_slot] = in_g
 	sq.bench_used[bench_slot] = true
+	sq.bench_on_min[bench_slot] = sub_min
+	sq.bench_on_slot[bench_slot] = starter_slot
 	sq.subs_made += 1
+
+	// If the captain was subbed off, pass the armband to another on-pitch player
+	if starter_slot == sq.captain_slot {
+		for k in 0..<sq.starter_n {
+			if k != starter_slot && !sq.sent_off[k] {
+				sq.captain_slot = k
+				break
+			}
+		}
+	}
+
 	lm.pstats[side][starter_slot] = Player_Match_Stats{rating = 6}
 	if lm.kind == .League {
 		w.profiles[in_g].appearances += 1

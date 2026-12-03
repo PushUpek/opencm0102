@@ -380,6 +380,7 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 	app.custom_xi.max_subs_named = p.ctx.max_subs_named
 	app.custom_xi.max_subs_used = p.ctx.max_subs_used
 	lm.squads[user_side] = app.custom_xi
+	season.init_live_squad_tracking(&lm.squads[user_side])
 
 	// Populate concurrent live matches for authentic Latest Scores tab!
 	for row, ri in app.matchday_rows {
