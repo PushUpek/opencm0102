@@ -265,7 +265,7 @@ decompress_is5_chunks :: proc(comp: []u8, expected_size: int, out_buf: ^[dynamic
 		pos += clen
 
 		clear(chunk_buf)
-		if err := deflate.inflate_raw(chunk_buf, chunk); err != nil {
+		if err := deflate.decompress_raw_from_bytes(chunk_buf, chunk); err != nil {
 			return false
 		}
 		append(out_buf, ..chunk_buf[:])

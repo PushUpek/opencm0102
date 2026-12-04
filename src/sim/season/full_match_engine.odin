@@ -148,7 +148,7 @@ load_standalone_engine_assets :: proc() -> (assets: Full_Engine_Assets, ok: bool
 
 	buf := make([dynamic]u8, 0, raw_len)
 	defer delete(buf)
-	if deflate.inflate_zlib(&buf, seed[16:], raw_len) != nil {
+	if deflate.decompress_zlib_from_bytes(&buf, seed[16:], raw_len) != nil {
 		return {}, false
 	}
 	payload := buf[:]

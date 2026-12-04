@@ -74,25 +74,47 @@ draw_match_day_sidebar :: proc(app: ^App_State, sb_w, H: f32) {
 		}
 	}
 
-	// Box 4: <Home> Tactics
+	// Box 4: <Home> Tactics (queued until next stoppage in play when match is running — authentic CM 01/02!)
 	dis_col := rl.Color{92, 108, 168, 255}
 	h_nm := season.ctx_home(&lm.ctx)
 	h_short := len(h_nm) > 12 ? h_nm[:12] : h_nm
-	if draw_cm_sidebar_box(&app.media, {bx, 156, bw, 46}, h_short, "Tactics", !in_tac ? th.text_white : dis_col, false, !in_tac) && !app.confirm_quit && !in_tac {
+	h_pend := app.pending_tactics_side == 0
+	if draw_cm_sidebar_box(&app.media, {bx, 156, bw, 46}, h_pend ? "Tactics" : h_short, h_pend ? "Pending..." : "Tactics", !in_tac ? (h_pend ? th.text_yellow : th.text_white) : dis_col, h_pend, !in_tac) && !app.confirm_quit && !in_tac {
 		app.match_speed_popup = false
-		app.match_playing = false
-		app.in_match_tactics_side = 0
-		app.sub_out_slot = -1
+		if app.match_playing && (lm.phase == .First_Half || lm.phase == .Second_Half) {
+			if app.pending_tactics_side == 0 {
+				app.pending_tactics_side = -1
+			} else {
+				app.pending_tactics_side = 0
+				app.pending_tactics_since_min = lm.minute
+			}
+		} else {
+			app.match_playing = false
+			app.in_match_tactics_side = 0
+			app.pending_tactics_side = -1
+			app.sub_out_slot = -1
+		}
 	}
 
 	// Box 5: <Away> Tactics
 	a_nm := season.ctx_away(&lm.ctx)
 	a_short := len(a_nm) > 12 ? a_nm[:12] : a_nm
-	if draw_cm_sidebar_box(&app.media, {bx, 206, bw, 46}, a_short, "Tactics", !in_tac ? th.text_white : dis_col, false, !in_tac) && !app.confirm_quit && !in_tac {
+	a_pend := app.pending_tactics_side == 1
+	if draw_cm_sidebar_box(&app.media, {bx, 206, bw, 46}, a_pend ? "Tactics" : a_short, a_pend ? "Pending..." : "Tactics", !in_tac ? (a_pend ? th.text_yellow : th.text_white) : dis_col, a_pend, !in_tac) && !app.confirm_quit && !in_tac {
 		app.match_speed_popup = false
-		app.match_playing = false
-		app.in_match_tactics_side = 1
-		app.sub_out_slot = -1
+		if app.match_playing && (lm.phase == .First_Half || lm.phase == .Second_Half) {
+			if app.pending_tactics_side == 1 {
+				app.pending_tactics_side = -1
+			} else {
+				app.pending_tactics_side = 1
+				app.pending_tactics_since_min = lm.minute
+			}
+		} else {
+			app.match_playing = false
+			app.in_match_tactics_side = 1
+			app.pending_tactics_side = -1
+			app.sub_out_slot = -1
+		}
 	}
 
 	// Box 6: Commentary Speed (opens authentic green 5-speed flyout + optional 2D Pitch toggle!)
@@ -647,24 +669,65 @@ draw_match_day_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f32) {
 			}
 		}
 
-		// Optional 2D Pitch view (toggleable with Key P!) OR Iconic Central Club-Colored Commentary Banner!
-		if app.match_show_pitch && lm.pitch.active {
-			px := i32(cx + 42); py := i32(panel_y + 12); pw := i32(cw - 84); ph := i32(panel_h - 102)
-			rl.DrawRectangle(px, py, pw, ph, rl.Color{0, 74, 0, 240})
+		// Optional 2D Pitch view (toggleable with Key P — auto-switches to 2D Pitch ONLY during key actions/highlights!)
+		is_key_action := false
+		if len(lm.events) > 0 && (lm.phase == .First_Half || lm.phase == .Second_Half) {
+			last_ev := lm.events[len(lm.events) - 1]
+			if lm.minute - last_ev.minute <= 1 {
+				switch last_ev.kind {
+				case .Goal, .Shot_Saved, .Shot_Wide, .Corner, .Free_Kick, .Red_Card, .Yellow_Card, .Injury, .Offside:
+					is_key_action = true
+				case .Kick_Off, .Half_Time, .Full_Time, .Foul, .Throw_In, .Substitution, .Commentary:
+				}
+			}
+		}
+
+		if app.match_show_pitch && lm.pitch.active && is_key_action {
+			px := i32(cx + 42); py := i32(panel_y + 10); pw := i32(cw - 84); ph := i32(panel_h - 118)
+			rl.DrawRectangle(px, py, pw, ph, rl.Color{0, 74, 0, 242})
 			stripe_w := pw / 10
-			for st in 0..<10 {if st % 2 == 1 {rl.DrawRectangle(px + i32(st)*stripe_w, py, stripe_w, ph, rl.Color{0, 88, 0, 240})}}
-			pln := rl.Color{0, 186, 0, 235}
-			rl.DrawRectangleLinesEx({f32(px), f32(py), f32(pw), f32(ph)}, 1, pln)
+			for st in 0..<10 {if st % 2 == 1 {rl.DrawRectangle(px + i32(st)*stripe_w, py, stripe_w, ph, rl.Color{0, 88, 0, 242})}}
+			pln := rl.Color{168, 232, 168, 225}
+			// Outer touchlines, halfway line & center circle
+			rl.DrawRectangleLinesEx({f32(px), f32(py), f32(pw), f32(ph)}, 1.5, pln)
 			rl.DrawLine(px + pw/2, py, px + pw/2, py + ph, pln)
-			rl.DrawCircleLines(px + pw/2, py + ph/2, 26, pln)
+			rl.DrawCircleLines(px + pw/2, py + ph/2, min(f32(ph) * 0.17, 32), pln)
+			rl.DrawCircle(px + pw/2, py + ph/2, 2.5, pln)
+
+			// Left & Right Penalty Areas (Pola Karne)
+			pen_w := i32(f32(pw) * 0.16)
+			pen_h := i32(f32(ph) * 0.56)
+			pen_y := py + (ph - pen_h) / 2
+			rl.DrawRectangleLinesEx({f32(px), f32(pen_y), f32(pen_w), f32(pen_h)}, 1.5, pln)
+			rl.DrawRectangleLinesEx({f32(px + pw - pen_w), f32(pen_y), f32(pen_w), f32(pen_h)}, 1.5, pln)
+
+			// Left & Right 6-Yard Goal Areas (Pola Bramkowe)
+			ga_w := i32(f32(pw) * 0.06)
+			ga_h := i32(f32(ph) * 0.26)
+			ga_y := py + (ph - ga_h) / 2
+			rl.DrawRectangleLinesEx({f32(px), f32(ga_y), f32(ga_w), f32(ga_h)}, 1.5, pln)
+			rl.DrawRectangleLinesEx({f32(px + pw - ga_w), f32(ga_y), f32(ga_w), f32(ga_h)}, 1.5, pln)
+
+			// Penalty Spots & Goal Frames
+			spot_dx := i32(f32(pw) * 0.11)
+			rl.DrawCircle(px + spot_dx, py + ph/2, 2.5, pln)
+			rl.DrawCircle(px + pw - spot_dx, py + ph/2, 2.5, pln)
+			goal_h := i32(f32(ph) * 0.14)
+			goal_y := py + (ph - goal_h) / 2
+			rl.DrawRectangleLinesEx({f32(px - 6), f32(goal_y), 6, f32(goal_h)}, 1.5, rl.Color{235, 245, 235, 235})
+			rl.DrawRectangleLinesEx({f32(px + pw), f32(goal_y), 6, f32(goal_h)}, 1.5, rl.Color{235, 245, 235, 235})
+
 			for side in 0..<2 {
 				pcol := side == 0 ? h_kit.bg : a_kit.bg
 				pring := side == 0 ? h_kit.fg : a_kit.fg
 				for slot in 0..<11 {
 					pp := lm.pitch.players[side][slot]
 					if !pp.active || lm.squads[side].sent_off[slot] {continue}
-					sx := px + 20 + i32(clamp(int(pp.y), 0, 11)) * (pw - 40) / 11
-					sy := py + 16 + i32(clamp(int(pp.x), 0, 8)) * (ph - 32) / 8
+					// Small deterministic spread so players sharing a 9x12 engine cell remain individually visible
+					jx := i32(((slot * 7 + side * 3) % 5) - 2) * 3
+					jy := i32(((slot * 5 + side * 2) % 5) - 2) * 3
+					sx := clamp(px + 20 + i32(clamp(int(pp.y), 0, 11)) * (pw - 40) / 11 + jx, px + 10, px + pw - 10)
+					sy := clamp(py + 16 + i32(clamp(int(pp.x), 0, 8)) * (ph - 32) / 8 + jy, py + 10, py + ph - 10)
 					if pp.has_ball {rl.DrawCircle(sx, sy, 9, th.text_yellow)}
 					rl.DrawCircle(sx, sy, 6, pcol)
 					rl.DrawCircleLines(sx, sy, 6, pring)
@@ -673,6 +736,19 @@ draw_match_day_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f32) {
 			bx_p := px + 20 + i32(clamp(int(lm.pitch.ball_y), 0, 11)) * (pw - 40) / 11
 			by_p := py + 16 + i32(clamp(int(lm.pitch.ball_x), 0, 8)) * (ph - 32) / 8
 			rl.DrawCircle(bx_p, by_p, 4, rl.RAYWHITE)
+
+			// Compact live commentary strip directly under 2D pitch during key action
+			if len(comm_txt) > 0 && comm_side >= 0 {
+				strip_r := rl.Rectangle{f32(px), f32(py + ph + 4), f32(pw), 28}
+				bg_c := comm_side == 0 ? h_kit.bg : a_kit.bg
+				fg_c := comm_side == 0 ? h_kit.fg : a_kit.fg
+				if comm_goal && (!app.opt_flash_goals || (int(rl.GetTime() * 6.0) % 2 == 0)) {
+					bg_c = th.cm_crimson
+					fg_c = th.text_yellow
+				}
+				draw_bevel_rect(strip_r, bg_c, rl.WHITE, rl.Color{32, 32, 32, 255})
+				ui_text_center(&app.media, comm_txt, strip_r.x + strip_r.width * 0.5, strip_r.y + 6, 14, fg_c, .Bold, comm_side == 0 || comm_goal)
+			}
 		} else if (lm.phase == .First_Half || lm.phase == .Second_Half) && len(comm_txt) > 0 && comm_side >= 0 {
 			// AUTHENTIC CM 01/02 CENTRAL CLUB-COLORED COMMENTARY BANNER!
 			bar_r := rl.Rectangle{cx + 32, panel_y + panel_h * 0.34, cw - 64, 62}
