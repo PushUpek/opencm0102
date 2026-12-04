@@ -10,6 +10,35 @@ import r "../../src/sim/random"
 import rec "../../src/sim/records"
 
 u32le :: proc(b: []u8) -> u32 {return u32(b[0])|u32(b[1])<<8|u32(b[2])<<16|u32(b[3])<<24}
+
+is_allowed_local_boundary :: proc(boundary: u32) -> bool {
+	if boundary >= 0x007109F0 && boundary <= 0x00713CE0 {
+		return true
+	}
+	switch boundary {
+	case 0x006FAD40, 0x006FADD2, 0x006FAF21, 0x006FB4D2, 0x006FB4BC, 0x006BA3B9, 0x006BA3E2, 0x006F329C: return true
+	case 0x006F9CC9, 0x006F979B, 0x006F9AED, 0x006F9934, 0x006F7AC7, 0x006F7ACC, 0x006F7A8F, 0x006F7AAD: return true
+	case 0x006F79CF, 0x006F7A25, 0x006C8DE5, 0x006C8DD2, 0x006C8F0A, 0x006C8964, 0x006C8924, 0x006C8B3C: return true
+	case 0x006C913A, 0x006FB4F9, 0x006CFFBE, 0x006FB517, 0x006FCB11, 0x006FCC27, 0x006FCE73, 0x006FD2A1: return true
+	case 0x006FD2A6, 0x006FCF2C, 0x006FD647, 0x006FFAB7, 0x006FFABC, 0x006FFD85, 0x006F5C30, 0x006FFDBD: return true
+	case 0x006F5C4E, 0x006FFFD4, 0x006FA482, 0x006FA3CF, 0x006FA3FB, 0x006FA28C, 0x007137DF, 0x00713BDE: return true
+	case 0x006BA431, 0x006F6C00, 0x006F6E96, 0x006F71E8, 0x006F7109, 0x006F7237, 0x006F724E, 0x006C8CCC: return true
+	case 0x006F72E6, 0x006F7303, 0x006F7974, 0x006E996E, 0x006E9B8A, 0x006F8DD1, 0x006F9152, 0x006F9D13: return true
+	case 0x006F9DAD, 0x006F6DAC, 0x007130A9, 0x006F5E02, 0x006F6028, 0x006F6040, 0x006D6F70, 0x006F0E2D: return true
+	case 0x006F1AF2, 0x006F1B43, 0x00713B87, 0x006F17C2, 0x006F1462, 0x006F161E, 0x006F124F, 0x006F0EA9: return true
+	case 0x00713BB5, 0x006F1EA6, 0x006F235A, 0x006F23CD, 0x006F2685, 0x006F131F, 0x006F0E7A, 0x006F1296: return true
+	case 0x006F0E5D, 0x006F39A5, 0x006F39AF, 0x0070030D, 0x006F605B, 0x006F6ACC, 0x006CDA13, 0x006CD5DF: return true
+	case 0x006B9BEC, 0x006E86D0, 0x006DF59D, 0x006DF5C4, 0x006DF7E4, 0x006DFE06, 0x006DFEA4, 0x006C5985: return true
+	case 0x006C598A, 0x006C6297, 0x006C626A, 0x006C68D6, 0x006C49E4, 0x006C49DF, 0x006C486B, 0x006C4820: return true
+	case 0x006C4290, 0x006C6420, 0x006C66A3, 0x00540AF6, 0x006C68D1, 0x006C4316, 0x006C68F3, 0x00710AAF: return true
+	case 0x00710BD1, 0x00710C54, 0x00712828, 0x00713989, 0x006F0CCF, 0x00713AC8, 0x00713B82, 0x00713BB0: return true
+	case 0x006C668E, 0x0084B8B0, 0x006E019D, 0x006C56C6, 0x006DF460, 0x006C55DB, 0x006C56F1, 0x006C54A0: return true
+	case 0x006D1210, 0x007166D5, 0x0071677C, 0x0071691F, 0x006F402E, 0x006F40D9, 0x0070FFE7, 0x0070FF38: return true
+	case 0x0070FC7B, 0x0070FC80, 0x0070FC0A, 0x0070FBCC, 0x0070EE33, 0x0070EE2E, 0x0070EC80, 0x0070EDA6: return true
+	case 0x0070ED8C, 0x0071024E, 0x0070ED5F, 0x006FAB59, 0x006CFD70, 0x006FAB89, 0x006C9CD0: return true
+	}
+	return false
+}
 live_root_returns := -1
 live_queue_samples, live_queue_matches: int
 live_physical_diagnostics: bool
@@ -431,7 +460,7 @@ main :: proc() {
             locals, error := os.read_entire_file(os.args[4],context.allocator)
             if error != nil || count != 1 {os.exit(2)}
             if len(locals)>=8 && u32le(locals)==0x31474C44 {
-                n:=int(u32le(locals[4:]));if len(locals)!=8+n*12||(n>0&&((got.boundary<0x007109F0||got.boundary>0x00713CE0)&&got.boundary!=0x006FAD40&&got.boundary!=0x006FADD2&&got.boundary!=0x006FAF21&&got.boundary!=0x006FB4D2&&got.boundary!=0x006FB4BC&&got.boundary!=0x006BA3B9&&got.boundary!=0x006BA3E2&&got.boundary!=0x006F329C&&got.boundary!=0x006F9CC9&&got.boundary!=0x006F979B&&got.boundary!=0x006F9AED&&got.boundary!=0x006F9934&&got.boundary!=0x006F7AC7&&got.boundary!=0x006F7ACC&&got.boundary!=0x006F7A8F&&got.boundary!=0x006F7AAD&&got.boundary!=0x006F79CF&&got.boundary!=0x006F7A25&&got.boundary!=0x006C8DE5&&got.boundary!=0x006C8DD2&&got.boundary!=0x006C8F0A&&got.boundary!=0x006C8964&&got.boundary!=0x006C8924&&got.boundary!=0x006C8B3C&&got.boundary!=0x006C913A&&got.boundary!=0x006FB4F9&&got.boundary!=0x006CFFBE&&got.boundary!=0x006FB517&&got.boundary!=0x006FCB11&&got.boundary!=0x006FCC27&&got.boundary!=0x006FCE73&&got.boundary!=0x006FD2A1&&got.boundary!=0x006FD2A6&&got.boundary!=0x006FCF2C&&got.boundary!=0x006FD647&&got.boundary!=0x006FFAB7&&got.boundary!=0x006FFABC&&got.boundary!=0x006FFD85&&got.boundary!=0x006F5C30&&got.boundary!=0x006FFDBD&&got.boundary!=0x006F5C4E&&got.boundary!=0x006FFFD4&&got.boundary!=0x006FA482&&got.boundary!=0x006FA3CF&&got.boundary!=0x006FA3FB&&got.boundary!=0x006FA28C&&got.boundary!=0x007137DF&&got.boundary!=0x00713BDE&&got.boundary!=0x006BA431&&got.boundary!=0x006F6C00&&got.boundary!=0x006F6E96&&got.boundary!=0x006F71E8&&got.boundary!=0x006F7109&&got.boundary!=0x006F7237&&got.boundary!=0x006F724E&&got.boundary!=0x006C8CCC&&got.boundary!=0x006F72E6&&got.boundary!=0x006F7303&&got.boundary!=0x006F7974&&got.boundary!=0x006E996E&&got.boundary!=0x006E9B8A&&got.boundary!=0x006F8DD1&&got.boundary!=0x006F9152&&got.boundary!=0x006F9D13&&got.boundary!=0x006F9DAD&&got.boundary!=0x006F6DAC&&got.boundary!=0x007130A9&&got.boundary!=0x006F6DAC&&got.boundary!=0x006F5E02&&got.boundary!=0x006F6028&&got.boundary!=0x006F6040&&got.boundary!=0x006D6F70&&got.boundary!=0x006F0E2D&&got.boundary!=0x006F1AF2&&got.boundary!=0x006F1B43&&got.boundary!=0x00713B87&&got.boundary!=0x006F17C2&&got.boundary!=0x006F1462&&got.boundary!=0x006F161E&&got.boundary!=0x006F124F&&got.boundary!=0x006F0EA9&&got.boundary!=0x00713BB5&&got.boundary!=0x006F1EA6&&got.boundary!=0x006F235A&&got.boundary!=0x006F23CD&&got.boundary!=0x006F2685&&got.boundary!=0x006F131F&&got.boundary!=0x006F0E7A&&got.boundary!=0x006F1296&&got.boundary!=0x006F0E5D&&got.boundary!=0x006F39A5&&got.boundary!=0x006F39AF&&got.boundary!=0x0070030D&&got.boundary!=0x006FD2A1&&got.boundary!=0x006F605B&&got.boundary!=0x006F6ACC&&got.boundary!=0x006CDA13&&got.boundary!=0x006CD5DF&&got.boundary!=0x006B9BEC&&got.boundary!=0x006E86D0&&got.boundary!=0x006DF59D&&got.boundary!=0x006DF5C4&&got.boundary!=0x006DF7E4&&got.boundary!=0x006DFE06&&got.boundary!=0x006DFEA4&&got.boundary!=0x006C5985&&got.boundary!=0x006C598A&&got.boundary!=0x006C6297&&got.boundary!=0x006C626A&&got.boundary!=0x006C68D6&&got.boundary!=0x006C49E4&&got.boundary!=0x006C49DF&&got.boundary!=0x006C486B&&got.boundary!=0x006C4820&&got.boundary!=0x006C4290&&got.boundary!=0x006C6420&&got.boundary!=0x006C66A3&&got.boundary!=0x00540AF6&&got.boundary!=0x006C68D1&&got.boundary!=0x006C4316&&got.boundary!=0x006C68F3&&got.boundary!=0x00710AAF&&got.boundary!=0x00710BD1&&got.boundary!=0x00710C54&&got.boundary!=0x00712828&&got.boundary!=0x00713989&&got.boundary!=0x006F0CCF&&got.boundary!=0x00713AC8&&got.boundary!=0x00713B82&&got.boundary!=0x00713BB0&&got.boundary!=0x006C668E&&got.boundary!=0x0084B8B0&&got.boundary!=0x006E019D&&got.boundary!=0x006C56C6&&got.boundary!=0x006DF460&&got.boundary!=0x006C55DB&&got.boundary!=0x006C56F1&&got.boundary!=0x006C54A0&&got.boundary!=0x006D1210&&got.boundary!=0x007166D5&&got.boundary!=0x0071677C&&got.boundary!=0x0071691F&&got.boundary!=0x006F402E&&got.boundary!=0x006F40D9&&got.boundary!=0x0070FFE7&&got.boundary!=0x0070FF38&&got.boundary!=0x0070FC7B&&got.boundary!=0x0070FC80&&got.boundary!=0x0070FC0A&&got.boundary!=0x0070FBCC&&got.boundary!=0x0070EE33&&got.boundary!=0x0070EE2E&&got.boundary!=0x0070EC80&&got.boundary!=0x0070EDA6&&got.boundary!=0x0070ED8C&&got.boundary!=0x0071024E&&got.boundary!=0x0070ED5F&&got.boundary!=0x006FAB59&&got.boundary!=0x006CFD70&&got.boundary!=0x006FAB89&&got.boundary!=0x006C9CD0)) {os.exit(2)}
+                n:=int(u32le(locals[4:]));if len(locals)!=8+n*12||(n>0&&!is_allowed_local_boundary(got.boundary)) {os.exit(2)}
                 for j in 0..<n {at:=int(u32le(locals[8+j*12:]));size:=int(u32le(locals[12+j*12:]));value:=u32le(locals[16+j*12:]);actual:u32
                     if at>=0xD00{
                         valid:bool;actual,valid=neighbor_word(s,at,size);if !valid{fail(k,"neighbor event layout")}

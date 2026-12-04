@@ -40,7 +40,7 @@ Strict separation between headless simulation and presentation (**0 `raylib` imp
 
 ## Build & Run
 
-Requirements: [Odin](https://odin-lang.org/) (with bundled `vendor:raylib`) and local `game/Data/` (plus `game/cm0102.exe` for the original PRNG table).
+Requirements: [Odin](https://odin-lang.org/) (`dev-2026-12` or newer, with bundled `vendor:raylib`) and local `game/Data/` (plus `game/cm0102.exe` for the original PRNG table).
 
 ```bash
 # Type-check all 14 Odin packages
