@@ -426,6 +426,7 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 	app.sub_out_slot = -1
 	app.match_sub_view = .Overview
 	app.in_match_tactics_side = -1
+	app.pending_tactics_side = -1
 	app.match_speed_popup = false
 	switch_view(app, .Match_Day)
 	set_status(app, fmt.tprintf("%s v %s — Click Kick Off Match (or SPACE)!", season.ctx_home(&p.ctx), season.ctx_away(&p.ctx)))
@@ -569,6 +570,7 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 	season.destroy_live_match(lm)
 	app.has_live_match = false
 	app.in_match_tactics_side = -1
+	app.pending_tactics_side = -1
 	app.post_match_results_active = true
 	switch_view(app, .Matchday_Results)
 	set_status(app, fmt.tprintf("Full Time: %s %d - %d %s — Click Continue Game to return to Squad.",
@@ -1154,25 +1156,12 @@ open_next_unread_news :: proc(app: ^App_State) {
 		app.mw.inbox[app.selected_news_idx].read = true
 	}
 
-	// Scan top-to-bottom (newest -> oldest, matching Inbox display order), starting after current selection.
+	// Scan chronologically from oldest unread to newest unread (0 -> total - 1).
 	picked := -1
-	start_i := total - 1
-	if was_in_inbox && app.selected_news_idx >= 0 && app.selected_news_idx < total {
-		start_i = app.selected_news_idx - 1
-	}
-	for i := start_i; i >= 0; i -= 1 {
+	for i := 0; i < total; i += 1 {
 		if !app.mw.inbox[i].read {
 			picked = i
 			break
-		}
-	}
-	if picked < 0 {
-		// Wrap around from newest down to start_i
-		for i := total - 1; i > start_i; i -= 1 {
-			if !app.mw.inbox[i].read {
-				picked = i
-				break
-			}
 		}
 	}
 	if picked >= 0 {
@@ -1296,7 +1285,11 @@ draw_sidebar_popups :: proc(app: ^App_State, sb_w: f32) {
 		pop_h += it.is_divider ? div_h : row_h
 	}
 	pop_r := rl.Rectangle{pop_x, pop_y, pop_w, pop_h}
-	draw_bevel_rect(pop_r, rl.Color{0, 146, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+	if is_classic_hd_ui(&app.media) {
+		draw_modern_rect(pop_r, rl.Color{16, 132, 62, 248}, rl.Color{134, 239, 172, 165}, 0.06)
+	} else {
+		draw_bevel_rect(pop_r, rl.Color{0, 146, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+	}
 
 	clicked_action := -1
 	cur_y := pop_y + 3

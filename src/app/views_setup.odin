@@ -453,7 +453,10 @@ draw_game_data_setup_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 	if draw_cm_grey_btn(&app.media, {banner_r.x + banner_r.width * 0.45, bot_bar_y, banner_r.width * 0.55, bot_bar_h}, right_label, can_save) {
 		chosen_root := app.data_report.normalized_root
 		if load_game_assets(app, chosen_root, "") {
-			_ = save_app_config(App_Config{game_root = chosen_root})
+			_ = save_app_config(App_Config{
+				game_root = chosen_root,
+				ui_style  = ui_style_config_str(app.media.ui_style),
+			})
 			app.data_setup_first_run = false
 			nav_init(&app.nav, Nav_Entry{view = .Main_Menu})
 			switch_view(app, .Main_Menu, false)

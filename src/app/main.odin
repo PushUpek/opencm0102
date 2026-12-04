@@ -2,6 +2,7 @@ package main
 
 import "core:fmt"
 import "core:strings"
+import "core:unicode/utf8"
 import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
@@ -365,6 +366,8 @@ App_State :: struct {
 	player_setup:              season.Player_Setup_State,
 	intl_state:                season.International_State,
 	in_match_tactics_side:     int, // -1=none, 0=home, 1=away
+	pending_tactics_side:      int, // -1=none, 0=home, 1=away (queued until next stoppage in play!)
+	pending_tactics_since_min: int,
 	match_speed_popup:         bool,
 	match_highlight_pause:     f32,
 	squad_pick_slot:           int,
@@ -429,13 +432,20 @@ poll_text_input :: proc(buf: []u8, cur_len: ^int) {
 	for {
 		ch := rl.GetCharPressed()
 		if ch == 0 {break}
-		if ch >= 32 && ch <= 126 && cur_len^ < len(buf) {
-			buf[cur_len^] = u8(ch)
-			cur_len^ += 1
+		if ch >= 32 && ch != 127 && (ch <= 0x017F || ch == 0x2013 || ch == 0x2014) {
+			enc, n := utf8.encode_rune(ch)
+			if n > 0 && cur_len^ + n <= len(buf) {
+				copy(buf[cur_len^:cur_len^ + n], enc[:n])
+				cur_len^ += n
+			}
 		}
 	}
-	if rl.IsKeyPressed(.BACKSPACE) && cur_len^ > 0 {
+	if (rl.IsKeyPressed(.BACKSPACE) || rl.IsKeyPressedRepeat(.BACKSPACE)) && cur_len^ > 0 {
+		// Delete one full UTF-8 codepoint
 		cur_len^ -= 1
+		for cur_len^ > 0 && (buf[cur_len^] & 0xC0) == 0x80 {
+			cur_len^ -= 1
+		}
 	}
 }
 
@@ -1159,6 +1169,7 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 	app.pending = {}
 	app.last_match_report = {}
 	app.in_match_tactics_side = -1
+	app.pending_tactics_side = -1
 	app.match_speed_popup = false
 	for _, v in app.name_map {delete(v)}
 	delete(app.name_map)
@@ -1415,6 +1426,7 @@ unload_game_assets :: proc(app: ^App_State) {
 	db.destroy(&app.database)
 	destroy_media(&app.media)
 	app.media = init_media_fallback()
+	app.media.ui_style = len(screenshot_dir) > 0 ? .Classic : .Modern
 
 	delete(app.game_root)
 	app.game_root = ""
@@ -1476,10 +1488,7 @@ load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: strin
 	app.mgr_first_len = 0
 	app.mgr_second_len = 0
 	app.mgr_active_field = 0
-	app.mgr_nat_idx = 0
-	for an, ai in app.all_nations {
-		if an.name == "England" {app.mgr_nat_idx = ai; break}
-	}
+	app.mgr_nat_idx = -1
 	app.fixtures_my_only = true
 
 	pre_start, league_start, _ := nation_start_date("England")
@@ -1522,6 +1531,7 @@ app_init :: proc() {
 		opt_real_players     = true,
 		opt_attr_masking     = true,
 		selected_nation_id   = -1,
+		mgr_nat_idx          = -1,
 		opt_flash_goals      = true,
 		opt_confirm_exit     = true,
 		opt_save_comp        = true,
@@ -1531,8 +1541,9 @@ app_init :: proc() {
 		sub_out_slot         = -1,
 		tactic_drag_slot     = -1,
 		tactic_drag_player_g = -1,
-		match_show_pitch     = false, // Authentic CM 01/02 commentary bar default (Key P toggles 2D Pitch)
+		match_show_pitch     = false, // Authentic CM 01/02 commentary bar default (Key P toggles 2D Pitch on key highlights)
 		in_match_tactics_side = -1,
+		pending_tactics_side  = -1,
 		squad_pick_slot      = -1,
 		squad_view_mode       = 2, // Position(s) default
 		squad_sort_mode       = 1, // Position(s) default
@@ -1574,6 +1585,7 @@ app_init :: proc() {
 	rl.SetTargetFPS(60)
 
 	app.media = init_media_fallback()
+	app.media.ui_style = len(screenshot_dir) > 0 ? .Classic : .Modern
 
 	// Startup path resolution:
 	//   1. Explicit CLI override or --screenshot-dir (preserves automated audit workflows)
@@ -1596,6 +1608,11 @@ app_init :: proc() {
 		app.view = .Main_Menu
 	} else {
 		cfg, cfg_exists := load_app_config(context.temp_allocator)
+		if cfg_exists {
+			if st, ok := parse_ui_style(cfg.ui_style); ok {
+				app.media.ui_style = st
+			}
+		}
 		loaded := false
 		if cfg_exists && len(cfg.game_root) > 0 {
 			rep := validate_game_root(cfg.game_root, context.temp_allocator)
@@ -1704,6 +1721,7 @@ app_update_and_draw :: proc() -> bool {
 						app.match_playing = false
 					} else {
 						// Brief highlight pause on Goals, Red Cards, and Saves so commentary is readable!
+						stoppage_in_play := false
 						for ei in ev_before..<len(app.live_match.events) {
 							ek := app.live_match.events[ei].kind
 							if ek == .Goal || ek == .Red_Card {
@@ -1711,9 +1729,23 @@ app_update_and_draw :: proc() -> bool {
 							} else if ek == .Shot_Saved || ek == .Yellow_Card || ek == .Injury {
 								app.match_highlight_pause = max(app.match_highlight_pause, 0.65)
 							}
+							if ek == .Goal || ek == .Shot_Wide || ek == .Shot_Saved || ek == .Corner ||
+							   ek == .Free_Kick || ek == .Throw_In || ek == .Foul || ek == .Offside ||
+							   ek == .Yellow_Card || ek == .Red_Card || ek == .Injury ||
+							   ek == .Half_Time || ek == .Full_Time {
+								stoppage_in_play = true
+							}
 						}
 						if app.live_match.phase == .Half_Time || app.live_match.phase == .Full_Time {
 							app.match_playing = false
+							stoppage_in_play = true
+						}
+						// Authentic CM 01/02 delayed in-match tactics: open on next break in play (or after 2 mins)
+						if app.pending_tactics_side >= 0 && (stoppage_in_play || app.live_match.minute - app.pending_tactics_since_min >= 2) {
+							app.match_playing = false
+							app.in_match_tactics_side = app.pending_tactics_side
+							app.pending_tactics_side = -1
+							app.sub_out_slot = -1
 						}
 					}
 				}
@@ -1739,18 +1771,20 @@ app_update_and_draw :: proc() -> bool {
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.K) {cycle_skin(&app.media)}
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.B) {cycle_bg_override(&app.media)}
 		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.V) {app.media.sfx_enabled = !app.media.sfx_enabled}
+		if !app.confirm_quit && !typing_name && rl.IsKeyPressed(.U) {toggle_ui_style(&app)}
 
 		wheel := rl.GetMouseWheelMove()
 		if wheel != 0 && !app.confirm_quit {
 			app.list_scroll = max(0, app.list_scroll - int(wheel * 2))
 		}
 
-		// Exact original CM 01/02 proportions: 90px at 800x600 -> 114px at 1024x768
-		sb_w: f32 = 114
+		// Classic CM 01/02 (114px) vs Classic HD Remastered (148px) vs Modern Carbon Gold (216px + 48px top bar)
+		modern_career := is_modern_ui(&app.media) && in_career && app.view != .Match_Day
+		sb_w: f32 = modern_career ? 216 : (is_classic_hd_ui(&app.media) ? 148 : 114)
 		pad: f32 = 12
-		banner_r := rl.Rectangle{sb_w + pad, 10, W - sb_w - pad * 2, 60}
-		tab_y: f32 = 78
-		tab_h: f32 = 34
+		banner_r := modern_career ? rl.Rectangle{sb_w + pad, 56, W - sb_w - pad * 2, 46} : rl.Rectangle{sb_w + pad, 10, W - sb_w - pad * 2, 60}
+		tab_y: f32 = modern_career ? 110 : 78
+		tab_h: f32 = modern_career ? 30 : 34
 		bot_bar_h: f32 = 34
 		bot_bar_y := H - bot_bar_h - 8
 
@@ -1770,6 +1804,13 @@ app_update_and_draw :: proc() -> bool {
 		// 1. AUTHENTIC CM 01/02 SETUP GAME / MAIN MENU (CrossOver screen_01.png 1:1!)
 		// =========================================================================
 		if app.view == .Main_Menu {
+			if is_modern_ui(&app.media) {
+				draw_modern_main_menu(&app, W, H, do_load)
+				draw_save_dialog_modal(&app, W, H)
+				draw_quit_confirm_modal(&app, W, H)
+				rl.EndDrawing()
+				continue
+			}
 			// Authentic Boro3.RGN stadium background (exact CrossOver Main Menu 1:1!)
 			draw_cm_background(&app.media, .Setup_Pitch, sb_w, 16)
 			draw_cm_left_bar(&app.media, sb_w, H, false)
@@ -1799,6 +1840,7 @@ app_update_and_draw :: proc() -> bool {
 				app.mgr_pass_len = 0
 				app.mgr_repass_len = 0
 				app.mgr_active_field = 0
+				app.mgr_nat_idx = -1
 				app.setup_progress = 0
 				app.setup_world_done = false
 				switch_view(&app, .New_Game)
@@ -1883,6 +1925,12 @@ app_update_and_draw :: proc() -> bool {
 		// 1b. AUTHENTIC CM 01/02 GAME SETTINGS MODAL (1:1 User Screen 2 — dark-green pitch overlay!)
 		// =========================================================================
 		if app.view == .Game_Settings {
+			if is_modern_ui(&app.media) {
+				draw_modern_game_settings(&app, W, H)
+				draw_quit_confirm_modal(&app, W, H)
+				rl.EndDrawing()
+				continue
+			}
 			draw_cm_background(&app.media, .Default2, sb_w, 55)
 			draw_cm_left_bar(&app.media, sb_w, H, false)
 			bx: f32 = 5
@@ -2052,10 +2100,12 @@ app_update_and_draw :: proc() -> bool {
 				}
 			}
 
-			// Bottom Cancel | Ok inside the green modal!
+			// Bottom Cancel | UI Style | Ok inside the settings modal!
 			mb_y := my + mh - 46
-			if draw_cm_grey_btn(&app.media, {mx + 14, mb_y, (mw - 32) * 0.74, 34}, "Cancel") && !app.confirm_quit {switch_view(&app, app.settings_return_view)}
-			if draw_cm_grey_btn(&app.media, {mx + 18 + (mw - 32) * 0.74, mb_y, (mw - 32) * 0.26, 34}, "Ok") && !app.confirm_quit {switch_view(&app, app.settings_return_view)}
+			ui_lbl := fmt.tprintf("UI: %s (U)", ui_style_name(app.media.ui_style))
+			if draw_cm_grey_btn(&app.media, {mx + 14, mb_y, (mw - 36) * 0.40, 34}, "Cancel") && !app.confirm_quit {switch_view(&app, app.settings_return_view)}
+			if draw_cm_grey_btn(&app.media, {mx + 18 + (mw - 36) * 0.40, mb_y, (mw - 36) * 0.34, 34}, ui_lbl) && !app.confirm_quit {toggle_ui_style(&app)}
+			if draw_cm_grey_btn(&app.media, {mx + 22 + (mw - 36) * 0.74, mb_y, (mw - 36) * 0.26, 34}, "Ok") && !app.confirm_quit {switch_view(&app, app.settings_return_view)}
 
 			draw_quit_confirm_modal(&app, W, H)
 			rl.EndDrawing()
@@ -2566,6 +2616,7 @@ app_update_and_draw :: proc() -> bool {
 					app.mgr_first_len = 0
 					app.mgr_second_len = 0
 					app.mgr_active_field = 0
+					app.mgr_nat_idx = -1
 					app.new_game_step = 3
 					app.list_scroll = 0
 				}
@@ -2669,10 +2720,11 @@ app_update_and_draw :: proc() -> bool {
 					ui_text_right(&app.media, nt.short_tag, rx + col_w - 10, ry + 6, 13, th.text_yellow, .Narrow_Bold, true)
 				}
 
+				can_next_nat := app.mgr_nat_idx >= 0 && app.mgr_nat_idx < len(app.all_nations)
 				if draw_cm_grey_btn(&app.media, {cx_ng, bot_bar_y, cw_ng * 0.72 - 4, bot_bar_h}, "Back") && !app.confirm_quit {
 					app.new_game_step = 3
 				}
-				if draw_cm_grey_btn(&app.media, {cx_ng + cw_ng * 0.72, bot_bar_y, cw_ng * 0.28, bot_bar_h}, "Next") && !app.confirm_quit {
+				if draw_cm_grey_btn(&app.media, {cx_ng + cw_ng * 0.72, bot_bar_y, cw_ng * 0.28, bot_bar_h}, "Next", can_next_nat) && !app.confirm_quit {
 					app.new_game_step = 5
 					app.list_scroll = 0
 				}
@@ -2950,6 +3002,9 @@ app_update_and_draw :: proc() -> bool {
 
 		if is_match_screen {
 			draw_match_day_sidebar(&app, sb_w, H)
+		} else if is_modern_ui(&app.media) {
+			draw_modern_career_sidebar(&app, sb_w, H)
+			draw_modern_topbar(&app, sb_w, W, advance_one)
 		} else {
 			draw_authentic_game_sidebar(&app, sb_w, H, advance_one)
 		}
@@ -4002,11 +4057,13 @@ app_update_and_draw :: proc() -> bool {
 		if app.view == .Match_Day && app.in_match_tactics_side >= 0 {
 			if draw_cm_grey_btn(&app.media, {cx, bot_bar_y, cw * 0.72 - 4, bot_bar_h}, "Cancel", true) && modal_ok {
 				app.in_match_tactics_side = -1
+	app.pending_tactics_side = -1
 				app.sub_out_slot = -1
 				app.tactic_drag_slot = -1
 			}
 			if draw_cm_grey_btn(&app.media, {cx + cw * 0.72, bot_bar_y, cw * 0.28, bot_bar_h}, "Ok", true) && modal_ok {
 				app.in_match_tactics_side = -1
+	app.pending_tactics_side = -1
 				app.sub_out_slot = -1
 				app.tactic_drag_slot = -1
 				app.live_match.auto_pause_reason = ""

@@ -13,6 +13,7 @@ import vfs "../platform/vfs"
 
 App_Config :: struct {
 	game_root: string,
+	ui_style:  string, // "classic" or "modern"
 }
 
 app_config_dir :: proc(allocator := context.allocator) -> string {
@@ -34,6 +35,7 @@ app_config_path :: proc(allocator := context.allocator) -> string {
 
 destroy_app_config :: proc(cfg: ^App_Config) {
 	delete(cfg.game_root)
+	delete(cfg.ui_style)
 	cfg^ = {}
 }
 
@@ -58,6 +60,9 @@ load_app_config :: proc(allocator := context.allocator) -> (cfg: App_Config, exi
 		if key == "game_root" && len(val) > 0 {
 			delete(cfg.game_root)
 			cfg.game_root = strings.clone(val, allocator)
+		} else if key == "ui_style" && len(val) > 0 {
+			delete(cfg.ui_style)
+			cfg.ui_style = strings.clone(val, allocator)
 		}
 	}
 	return cfg, true
@@ -67,7 +72,8 @@ save_app_config :: proc(cfg: App_Config) -> bool {
 	dir := app_config_dir(context.temp_allocator)
 	_ = vfs.make_directory_all(dir)
 	path := app_config_path(context.temp_allocator)
-	content := fmt.tprintf("# OpenCM0102 configuration\ngame_root=%s\n", cfg.game_root)
+	style_val := len(cfg.ui_style) > 0 ? cfg.ui_style : "modern"
+	content := fmt.tprintf("# OpenCM0102 configuration\ngame_root=%s\nui_style=%s\n", cfg.game_root, style_val)
 	ok := vfs.write_entire_string(path, content)
 	if ok {
 		platform_persist_config()

@@ -201,7 +201,16 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 	}
 
 	pop_r := rl.Rectangle{pop_x, pop_y, pop_w, pop_h}
-	draw_bevel_rect(pop_r, rl.Color{0, 140, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+	modern := is_modern_ui(ms)
+	hd := is_classic_hd_ui(ms)
+	p := MODERN_CARBON_GOLD
+	if modern {
+		draw_modern_rect(pop_r, p.surface, p.border_strong, 0.08)
+	} else if hd {
+		draw_modern_rect(pop_r, rl.Color{16, 132, 62, 248}, rl.Color{134, 239, 172, 165}, 0.08)
+	} else {
+		draw_bevel_rect(pop_r, rl.Color{0, 140, 0, 252}, rl.Color{96, 232, 96, 255}, rl.Color{0, 56, 0, 255})
+	}
 
 	wheel := rl.GetMouseWheelMove()
 	if wheel != 0 && dd.count > vis && rl.CheckCollisionPointRec(rl.GetMousePosition(), pop_r) {
@@ -214,24 +223,42 @@ draw_active_dropdown :: proc(ms: ^Media_State, dd: ^Dropdown_State, screen_w, sc
 		idx := dd.scroll + i
 		ir := rl.Rectangle{pop_x + 2, pop_y + 3 + f32(i) * item_h, pop_w - 4, item_h}
 		if dd.items[idx] == "---" {
-			rl.DrawLine(i32(ir.x + 6), i32(ir.y + item_h * 0.5), i32(ir.x + ir.width - 6), i32(ir.y + item_h * 0.5), rl.Color{0, 80, 0, 255})
+			sep_col := modern ? p.border : rl.Color{0, 80, 0, 255}
+			rl.DrawLine(i32(ir.x + 6), i32(ir.y + item_h * 0.5), i32(ir.x + ir.width - 6), i32(ir.y + item_h * 0.5), sep_col)
 			continue
 		}
 		hov := rl.CheckCollisionPointRec(rl.GetMousePosition(), ir)
-		if hov {
-			rl.DrawRectangleRec(ir, rl.Color{255, 255, 0, 255})
-		} else if idx % 2 == 1 {
-			rl.DrawRectangleRec(ir, rl.Color{0, 126, 0, 255})
+		if modern {
+			if hov {
+				rl.DrawRectangleRounded(ir, 0.25, 4, p.hover)
+			} else if dd.checked_idx == idx {
+				rl.DrawRectangleRounded(ir, 0.25, 4, p.accent_soft)
+			}
+			if dd.checked_idx == idx {
+				cx := ir.x + 6
+				cy := ir.y + 10
+				rl.DrawLineEx({cx, cy}, {cx + 3, cy + 4}, 2.0, p.accent)
+				rl.DrawLineEx({cx + 3, cy + 4}, {cx + 9, cy - 4}, 2.0, p.accent)
+			}
+			txt_x := dd.checked_idx >= 0 ? ir.x + 20 : ir.x + 10
+			tc := (hov || dd.checked_idx == idx) ? p.accent : p.text_primary
+			ui_text(ms, dd.items[idx], txt_x, ir.y + 2, 13, tc, .Narrow_Bold, false)
+		} else {
+			if hov {
+				rl.DrawRectangleRec(ir, rl.Color{255, 255, 0, 255})
+			} else if idx % 2 == 1 {
+				rl.DrawRectangleRec(ir, rl.Color{0, 126, 0, 255})
+			}
+			if dd.checked_idx == idx {
+				// Crisp CM checkmark
+				cx := ir.x + 6
+				cy := ir.y + 10
+				rl.DrawLineEx({cx, cy}, {cx + 3, cy + 4}, 2.0, rl.BLACK)
+				rl.DrawLineEx({cx + 3, cy + 4}, {cx + 9, cy - 4}, 2.0, rl.BLACK)
+			}
+			txt_x := dd.checked_idx >= 0 ? ir.x + 20 : ir.x + 10
+			ui_text(ms, dd.items[idx], txt_x, ir.y + 2, 13, rl.BLACK, .Narrow_Bold)
 		}
-		if dd.checked_idx == idx {
-			// Crisp CM checkmark
-			cx := ir.x + 6
-			cy := ir.y + 10
-			rl.DrawLineEx({cx, cy}, {cx + 3, cy + 4}, 2.0, rl.BLACK)
-			rl.DrawLineEx({cx + 3, cy + 4}, {cx + 9, cy - 4}, 2.0, rl.BLACK)
-		}
-		txt_x := dd.checked_idx >= 0 ? ir.x + 20 : ir.x + 10
-		ui_text(ms, dd.items[idx], txt_x, ir.y + 2, 13, rl.BLACK, .Narrow_Bold)
 		if hov && rl.IsMouseButtonPressed(.LEFT) {
 			chosen_id = dd.open_id
 			chosen_idx = idx
@@ -290,24 +317,47 @@ draw_save_dialog_modal :: proc(app: ^App_State, W, H: f32) {
 	if sd.mode == .None {return}
 	th := current_theme(&app.media)
 
-	rl.DrawRectangle(0, 0, i32(W), i32(H), rl.Color{0, 0, 0, 155})
+	rl.DrawRectangle(0, 0, i32(W), i32(H), rl.Color{0, 0, 0, 175})
 	mw: f32 = 560
 	mh: f32 = 380
 	mx := (W - mw) * 0.5
 	my := (H - mh) * 0.5
-	draw_bevel_rect({mx, my, mw, mh}, rl.Color{132, 132, 132, 252}, rl.Color{238, 238, 238, 255}, rl.Color{28, 28, 28, 255})
+	modern := is_modern_ui(&app.media)
+	hd := is_classic_hd_ui(&app.media)
+	p := MODERN_CARBON_GOLD
+	if modern {
+		draw_modern_rect({mx, my, mw, mh}, p.surface, p.border_strong, 0.06)
+	} else if hd {
+		draw_modern_rect({mx, my, mw, mh}, rl.Color{12, 20, 38, 252}, rl.Color{148, 178, 235, 135}, 0.06)
+	} else {
+		draw_bevel_rect({mx, my, mw, mh}, rl.Color{132, 132, 132, 252}, rl.Color{238, 238, 238, 255}, rl.Color{28, 28, 28, 255})
+	}
 
 	title := "Restore Saved Game"
 	if sd.mode == .Save {title = "Save Game"}
 	else if sd.mode == .Delete {title = "Delete Saved Game"}
 
-	rl.DrawRectangle(i32(mx + 3), i32(my + 3), i32(mw - 6), 28, rl.Color{0, 0, 144, 255})
-	ui_text(&app.media, title, mx + 12, my + 8, 15, rl.WHITE, .Narrow_Bold, true)
+	if modern {
+		rl.DrawRectangle(i32(mx + 1), i32(my + 1), i32(mw - 2), 36, p.sidebar)
+		rl.DrawLine(i32(mx), i32(my + 37), i32(mx + mw), i32(my + 37), p.border)
+		ui_text(&app.media, title, mx + 16, my + 10, 15, p.accent, .Bold, false)
+	} else if hd {
+		rl.DrawRectangleGradientV(i32(mx + 2), i32(my + 2), i32(mw - 4), 34, rl.Color{24, 64, 176, 255}, rl.Color{12, 34, 102, 255})
+		rl.DrawLine(i32(mx), i32(my + 36), i32(mx + mw), i32(my + 36), rl.Color{148, 178, 235, 110})
+		ui_text(&app.media, title, mx + 16, my + 10, 15, rl.Color{255, 230, 0, 255}, .Bold, true)
+	} else {
+		rl.DrawRectangle(i32(mx + 3), i32(my + 3), i32(mw - 6), 28, rl.Color{0, 0, 144, 255})
+		ui_text(&app.media, title, mx + 12, my + 8, 15, rl.WHITE, .Narrow_Bold, true)
+	}
 
 	files := list_save_files()
-	list_r := rl.Rectangle{mx + 14, my + 42, mw - 28, 210}
-	rl.DrawRectangleRec(list_r, rl.Color{14, 18, 26, 235})
-	rl.DrawRectangleLinesEx(list_r, 1, rl.Color{48, 56, 72, 255})
+	list_r := rl.Rectangle{mx + 14, my + 46, mw - 28, 206}
+	if modern {
+		draw_modern_rect(list_r, p.canvas, p.border, 0.05)
+	} else {
+		rl.DrawRectangleRec(list_r, rl.Color{14, 18, 26, 235})
+		rl.DrawRectangleLinesEx(list_r, 1, rl.Color{48, 56, 72, 255})
+	}
 
 	if len(files) == 0 {
 		empty_msg := IS_WASM ? "No saved games in browser storage. Click Import or Save." : "No saved games found in workspace."

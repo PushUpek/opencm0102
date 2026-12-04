@@ -30,7 +30,7 @@ jobs:
       - name: Setup Odin
         uses: laytan/setup-odin@v2
         with:
-          release: dev-2026-11a
+          release: dev-2026-12
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify Odin version
@@ -81,7 +81,7 @@ jobs:
       - name: Setup Odin
         uses: laytan/setup-odin@v2
         with:
-          release: dev-2026-11a
+          release: dev-2026-12
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify Odin version
