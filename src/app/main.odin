@@ -377,9 +377,11 @@ App_State :: struct {
 	pre_match_squad:    season.Live_Squad,
 	pre_match_pick:     int, // -1=none, 0..10=starter, 11..15=bench
 	// Live match UI state
-	has_live_match:     bool,
-	live_match_div:     int,
-	live_match:         season.Live_Match_State,
+	has_live_match:        bool,
+	live_match_div:        int,
+	has_guest_match_world: bool,
+	guest_match_world:     season.Season_World,
+	live_match:            season.Live_Match_State,
 	last_sfx_ev_count:  int,
 	match_playing:      bool,
 	match_speed_idx:    int,
@@ -702,6 +704,7 @@ nation_start_date :: proc(name: string) -> (pre_start: date.CM_Date, league_star
 
 init_preseason_friendlies :: proc(app: ^App_State) {
 	clear(&app.friendlies)
+	destroy_guest_match_world(app)
 	mw_div := managed_world(app)
 	mt := mw_div.teams[app.mw.managed_team]
 	pre := mw_div.today
@@ -912,10 +915,35 @@ launch_submitted_match :: proc(app: ^App_State) -> bool {
 	return true
 }
 
+live_match_world :: proc(app: ^App_State) -> ^season.Season_World {
+	if app.has_guest_match_world {
+		return &app.guest_match_world
+	}
+	return &app.mw.divisions[app.live_match_div]
+}
+
+destroy_guest_match_world :: proc(app: ^App_State) {
+	if app.has_guest_match_world {
+		season.destroy_world(&app.guest_match_world)
+		app.has_guest_match_world = false
+	}
+}
+
 format_event_line :: proc(app: ^App_State, ev: season.Match_Event) -> (text: string, col: rl.Color, is_goal: bool) {
 	col = rl.Color{240, 242, 248, 255}
-	w := &app.mw.divisions[app.live_match_div]
-	club := ev.side == 0 ? w.teams[app.live_match.home_idx].name : (ev.side == 1 ? w.teams[app.live_match.away_idx].name : "")
+	w := live_match_world(app)
+	club := ""
+	if ev.side == 0 {
+		club = season.ctx_home(&app.live_match.ctx)
+		if len(club) == 0 && app.live_match.home_idx >= 0 && app.live_match.home_idx < len(w.teams) {
+			club = w.teams[app.live_match.home_idx].name
+		}
+	} else if ev.side == 1 {
+		club = season.ctx_away(&app.live_match.ctx)
+		if len(club) == 0 && app.live_match.away_idx >= 0 && app.live_match.away_idx < len(w.teams) {
+			club = w.teams[app.live_match.away_idx].name
+		}
+	}
 	p1 := player_name(app, ev.player_staff_id)
 	p2 := player_name(app, ev.other_staff_id)
 	switch ev.kind {
@@ -1062,6 +1090,7 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 
 	// Restore extended career state (manager identity, tactics, custom XI, shortlist, training, friendlies)
 	clear(&app.friendlies)
+	destroy_guest_match_world(app)
 	clear(&app.shortlist)
 	for _, pm in app.player_meta {
 		if len(pm.nickname) > 0 {delete(pm.nickname)}
@@ -1422,6 +1451,7 @@ unload_game_assets :: proc(app: ^App_State) {
 	delete(app.nation_modes)
 	app.nation_modes = nil
 	clear(&app.friendlies)
+	destroy_guest_match_world(app)
 
 	db.destroy(&app.database)
 	destroy_media(&app.media)
@@ -1578,8 +1608,12 @@ app_init :: proc() {
 	app.shortlist = make(map[i32]bool, 32)
 	set_status(&app, "Championship Manager 01/02 — 176 Original Leagues • 3,564 Clubs • 1:1 Match Engine")
 
-	// Classic 4:3 CM 01/02 proportions (1024x768 = 1.28x of original 800x600), resizable!
-	rl.SetConfigFlags({.WINDOW_RESIZABLE})
+	// Classic 4:3 CM 01/02 proportions (1024x768 = 1.28x of original 800x600), resizable + crisp HiDPI!
+	when IS_WASM {
+		rl.SetConfigFlags({.WINDOW_RESIZABLE})
+	} else {
+		rl.SetConfigFlags({.WINDOW_RESIZABLE, .WINDOW_HIGHDPI})
+	}
 	rl.InitWindow(1024, 768, "Championship Manager 01/02")
 	rl.SetExitKey(.KEY_NULL)
 	rl.SetTargetFPS(60)
@@ -1650,6 +1684,13 @@ app_shutdown :: proc() {
 	delete(app.data_setup_error)
 }
 
+end_app_drawing :: proc(web_hidpi: bool) {
+	when IS_WASM {
+		if web_hidpi {rl.EndMode2D()}
+	}
+	rl.EndDrawing()
+}
+
 app_update_and_draw :: proc() -> bool {
 	if app.should_quit {return false}
 	for _ in 0..<1 {
@@ -1662,8 +1703,8 @@ app_update_and_draw :: proc() -> bool {
 		}
 		if app.confirm_quit && rl.IsKeyPressed(.ESCAPE) {app.confirm_quit = false}
 		dt := rl.GetFrameTime()
-		W := f32(rl.GetScreenWidth())
-		H := f32(rl.GetScreenHeight())
+		W, H := ui_screen_size()
+		web_dpr := ui_web_dpr()
 		th := current_theme(&app.media)
 
 		// Automated visual-audit screenshot sequence (--screenshot-dir)
@@ -1713,7 +1754,7 @@ app_update_and_draw :: proc() -> bool {
 				speeds := [5]f32{2.00, 1.45, 1.00, 0.60, 0.35}
 				app.match_accum += dt
 				step_dt := speeds[clamp(app.match_speed_idx, 0, 4)]
-				lw := &app.mw.divisions[app.live_match_div]
+				lw := live_match_world(&app)
 				if app.match_accum >= step_dt {
 					app.match_accum -= step_dt
 					ev_before := len(app.live_match.events)
@@ -1789,6 +1830,13 @@ app_update_and_draw :: proc() -> bool {
 		bot_bar_y := H - bot_bar_h - 8
 
 		rl.BeginDrawing()
+		web_hidpi_active := false
+		when IS_WASM {
+			if web_dpr > 1.001 {
+				rl.BeginMode2D(rl.Camera2D{zoom = web_dpr})
+				web_hidpi_active = true
+			}
+		}
 
 		// =========================================================================
 		// 0. ORIGINAL GAME FILES SETUP / LOCATION SCREEN
@@ -1796,7 +1844,7 @@ app_update_and_draw :: proc() -> bool {
 		if app.view == .Game_Data_Setup {
 			draw_game_data_setup_view(&app, W, H, sb_w, banner_r, bot_bar_y, bot_bar_h)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			continue
 		}
 
@@ -1808,7 +1856,7 @@ app_update_and_draw :: proc() -> bool {
 				draw_modern_main_menu(&app, W, H, do_load)
 				draw_save_dialog_modal(&app, W, H)
 				draw_quit_confirm_modal(&app, W, H)
-				rl.EndDrawing()
+				end_app_drawing(web_hidpi_active)
 				continue
 			}
 			// Authentic Boro3.RGN stadium background (exact CrossOver Main Menu 1:1!)
@@ -1890,7 +1938,7 @@ app_update_and_draw :: proc() -> bool {
 
 			draw_save_dialog_modal(&app, W, H)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			if len(screenshot_dir) > 0 {
 				shot_warmup += 1
 				if shot_warmup >= 2 {
@@ -1909,7 +1957,7 @@ app_update_and_draw :: proc() -> bool {
 			draw_quick_start_view(&app, W, H, sb_w, banner_r, bot_bar_y, bot_bar_h)
 			draw_save_dialog_modal(&app, W, H)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			if len(screenshot_dir) > 0 {
 				shot_warmup += 1
 				if shot_warmup >= 2 {
@@ -1928,7 +1976,7 @@ app_update_and_draw :: proc() -> bool {
 			if is_modern_ui(&app.media) {
 				draw_modern_game_settings(&app, W, H)
 				draw_quit_confirm_modal(&app, W, H)
-				rl.EndDrawing()
+				end_app_drawing(web_hidpi_active)
 				continue
 			}
 			draw_cm_background(&app.media, .Default2, sb_w, 55)
@@ -2108,7 +2156,7 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_grey_btn(&app.media, {mx + 22 + (mw - 36) * 0.74, mb_y, (mw - 36) * 0.26, 34}, "Ok") && !app.confirm_quit {switch_view(&app, app.settings_return_view)}
 
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			if len(screenshot_dir) > 0 {
 				shot_warmup += 1
 				if shot_warmup >= 2 {
@@ -2195,7 +2243,7 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_grey_btn(&app.media, {banner_r.x, bot_bar_y, banner_r.width * 0.72 - 4, bot_bar_h}, "Back") && !app.confirm_quit {switch_view(&app, .Main_Menu)}
 			_ = draw_cm_grey_btn(&app.media, {banner_r.x + banner_r.width * 0.72, bot_bar_y, banner_r.width * 0.28, bot_bar_h}, "Next", false)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			if len(screenshot_dir) > 0 {
 				shot_warmup += 1
 				if shot_warmup >= 2 {
@@ -2251,7 +2299,7 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_grey_btn(&app.media, {banner_r.x, bot_bar_y, banner_r.width * 0.72 - 4, bot_bar_h}, "Back") && !app.confirm_quit {switch_view(&app, .Main_Menu)}
 			_ = draw_cm_grey_btn(&app.media, {banner_r.x + banner_r.width * 0.72, bot_bar_y, banner_r.width * 0.28, bot_bar_h}, "Next", false)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			continue
 		}
 
@@ -2296,7 +2344,7 @@ app_update_and_draw :: proc() -> bool {
 			if draw_cm_grey_btn(&app.media, {banner_r.x, bot_bar_y, banner_r.width * 0.72 - 4, bot_bar_h}, "Back") && !app.confirm_quit {switch_view(&app, .Main_Menu)}
 			_ = draw_cm_grey_btn(&app.media, {banner_r.x + banner_r.width * 0.72, bot_bar_y, banner_r.width * 0.28, bot_bar_h}, "Next", false)
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			continue
 		}
 
@@ -2972,7 +3020,7 @@ app_update_and_draw :: proc() -> bool {
 			}
 
 			draw_quit_confirm_modal(&app, W, H)
-			rl.EndDrawing()
+			end_app_drawing(web_hidpi_active)
 			if len(screenshot_dir) > 0 {
 				names := [2]string{"01_select_leagues_none_selected.png", "02_fixtures_with_friendlies.png"}
 				shot_warmup += 1
@@ -4331,7 +4379,7 @@ app_update_and_draw :: proc() -> bool {
 		draw_printout_modal(&app, W, H)
 		draw_save_dialog_modal(&app, W, H)
 		draw_quit_confirm_modal(&app, W, H)
-		rl.EndDrawing()
+		end_app_drawing(web_hidpi_active)
 
 		// Save automated screenshots when --screenshot-dir is active
 		if len(screenshot_dir) > 0 {
