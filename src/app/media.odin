@@ -459,16 +459,16 @@ init_media_fallback :: proc() -> (ms: Media_State) {
 		"/System/Library/Fonts/Supplemental/Arial.ttf",
 		"/System/Library/Fonts/Supplemental/Tahoma.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Narrow.ttf",
-	}, 28, EMBEDDED_UI_REGULAR_TTF)
+	}, 36, EMBEDDED_UI_REGULAR_TTF)
 	ms.font_narrow_bold, ms.has_font_nb = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Arial Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Tahoma Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf",
-	}, 32, EMBEDDED_UI_BOLD_TTF)
+	}, 40, EMBEDDED_UI_BOLD_TTF)
 	ms.font_bold, ms.has_font_b = try_load_ttf([]string{
 		"/System/Library/Fonts/Supplemental/Verdana Bold.ttf",
 		"/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-	}, 36, EMBEDDED_UI_BOLD_TTF)
+	}, 48, EMBEDDED_UI_BOLD_TTF)
 	return ms
 }
 
@@ -572,6 +572,19 @@ cycle_bg_override :: proc(ms: ^Media_State) {
 	if ms.bg_override > int(Bg_Kind.Referee) + 1 {ms.bg_override = -1}
 }
 
+ui_web_dpr :: proc() -> f32 {
+	when IS_WASM {
+		return clamp(rl.GetWindowScaleDPI().x, f32(1.0), f32(3.0))
+	} else {
+		return 1.0
+	}
+}
+
+ui_screen_size :: proc() -> (f32, f32) {
+	dpr := ui_web_dpr()
+	return f32(rl.GetScreenWidth()) / dpr, f32(rl.GetScreenHeight()) / dpr
+}
+
 draw_cm_background :: proc(ms: ^Media_State, preferred: Bg_Kind, x_start: f32 = 0, dim_alpha_override: int = -1) {
 	th := current_theme(ms)
 	rl.ClearBackground(th.bg_tint)
@@ -584,8 +597,9 @@ draw_cm_background :: proc(ms: ^Media_State, preferred: Bg_Kind, x_start: f32 = 
 	if show_tex && !ms.bg_loaded[chosen] {chosen = .Default_Pic}
 	if show_tex && ms.bg_loaded[chosen] {
 		tex := ms.bg_textures[chosen]
-		sw := f32(rl.GetScreenWidth()) - x_start
-		sh := f32(rl.GetScreenHeight())
+		full_w, full_h := ui_screen_size()
+		sw := full_w - x_start
+		sh := full_h
 		scale := max(sw / f32(tex.width), sh / f32(tex.height))
 		dw := f32(tex.width) * scale
 		dh := f32(tex.height) * scale
@@ -602,7 +616,7 @@ draw_cm_background :: proc(ms: ^Media_State, preferred: Bg_Kind, x_start: f32 = 
 		} else {
 			alpha = dim_alpha_override >= 0 ? u8(dim_alpha_override) : th.overlay_a
 		}
-		rl.DrawRectangle(i32(x_start), 0, i32(sw) + 2, rl.GetScreenHeight(), rl.Color{th.bg_tint.r, th.bg_tint.g, th.bg_tint.b, alpha})
+		rl.DrawRectangle(i32(x_start), 0, i32(sw) + 2, i32(full_h) + 2, rl.Color{th.bg_tint.r, th.bg_tint.g, th.bg_tint.b, alpha})
 	}
 }
 
@@ -739,10 +753,12 @@ ui_text :: proc(ms: ^Media_State, text: string, x, y, size: f32, col: rl.Color, 
 	cs := strings.clone_to_cstring(ensure_utf8(text), context.temp_allocator)
 	f := pick_font(ms, fs)
 	spacing: f32 = 0.4
+	px := f32(int(x + 0.5))
+	py := f32(int(y + 0.5))
 	if shadow {
-		rl.DrawTextEx(f, cs, {x + 1.5, y + 1.5}, size, spacing, rl.Color{0, 0, 0, 225})
+		rl.DrawTextEx(f, cs, {px + 1.0, py + 1.0}, size, spacing, rl.Color{0, 0, 0, 225})
 	}
-	rl.DrawTextEx(f, cs, {x, y}, size, spacing, col)
+	rl.DrawTextEx(f, cs, {px, py}, size, spacing, col)
 }
 
 ui_measure :: proc(ms: ^Media_State, text: string, size: f32, fs: Font_Style = .Narrow) -> f32 {

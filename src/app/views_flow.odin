@@ -5,6 +5,7 @@ import "core:strings"
 import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
+import day "../sim/day"
 import save "../sim/save"
 import season "../sim/season"
 
@@ -97,6 +98,220 @@ div_short_tag :: proc(comp_name: string, div_idx: int) -> string {
 }
 
 // Find the next upcoming match for the managed club (today or future) for the Next Match screen.
+// Resolve a club record in CM 01/02 club.dat by name (exact case-insensitive match, then best-reputation substring match).
+@(private)
+find_db_club_by_name :: proc(database: ^db.Database, target_name: string) -> (club: db.Club_Info, found: bool) {
+	if len(target_name) == 0 {return {}, false}
+	target_lo := strings.to_lower(target_name, context.temp_allocator)
+	best_sub: db.Club_Info
+	best_sub_ok := false
+	for i in 0..<db.club_count(database) {
+		c, ok := db.club_at(database, i)
+		if !ok {continue}
+		cname := latin1_to_utf8(c.name, context.temp_allocator)
+		if strings.equal_fold(c.name, target_name) || strings.equal_fold(cname, target_name) {
+			return c, true
+		}
+		clo := strings.to_lower(cname, context.temp_allocator)
+		if strings.contains(clo, target_lo) {
+			if !best_sub_ok || c.reputation > best_sub.reputation {
+				best_sub = c
+				best_sub_ok = true
+			}
+		}
+	}
+	return best_sub, best_sub_ok
+}
+
+@(private)
+find_team_idx_by_name :: proc(w: ^season.Season_World, target_name: string) -> (idx: int, found: bool) {
+	for t, i in w.teams {
+		if strings.equal_fold(t.name, target_name) {
+			return i, true
+		}
+	}
+	return -1, false
+}
+
+// Build a self-contained 2-team Season_World for a Friendly against a club outside the managed division
+// (e.g. Valencia, FC Bayern, AC Milan) using its real CM 01/02 players from club.dat / staff.dat.
+@(private)
+build_guest_friendly_world :: proc(
+	app: ^App_State,
+	mw_div: ^season.Season_World,
+	user_team_idx: int,
+	user_side: int,
+	opp_name: string,
+	opp_club_id: i32,
+) -> (ok: bool, remapped_xi: season.Live_Squad) {
+	destroy_guest_match_world(app)
+
+	gw := season.Season_World{
+		today          = mw_div.today,
+		rng            = mw_div.rng,
+		precision      = mw_div.precision,
+		days_simulated = mw_div.days_simulated,
+		teams          = make([dynamic]season.Team_Info, 2),
+		players        = make([dynamic]day.Player_Daily_State, 0, 80),
+		profiles       = make([dynamic]season.Player_Profile, 0, 80),
+		table          = make([dynamic]season.Table_Row, 0),
+	}
+
+	mt := mw_div.teams[user_team_idx]
+	opp_club, has_opp_club := find_db_club_by_name(&app.database, opp_name)
+	resolved_opp_id := opp_club_id
+	opp_rep: i16 = 6000
+	if has_opp_club {
+		if resolved_opp_id < 0 {resolved_opp_id = opp_club.id}
+		opp_rep = opp_club.reputation
+	}
+
+	old_to_new := make(map[int]int, 64, context.temp_allocator)
+	for side in 0..<2 {
+		if side == user_side {
+			gw.teams[side] = season.Team_Info{
+				team_idx     = side,
+				club_id      = mt.club_id,
+				name         = mt.name,
+				reputation   = mt.reputation,
+				player_start = len(gw.players),
+			}
+			for pr, g in mw_div.profiles {
+				if pr.retired || pr.team_idx != user_team_idx {continue}
+				new_g := len(gw.players)
+				old_to_new[g] = new_g
+				append(&gw.players, mw_div.players[g])
+				pr_copy := pr
+				pr_copy.team_idx = side
+				append(&gw.profiles, pr_copy)
+			}
+			gw.teams[side].player_count = len(gw.players) - gw.teams[side].player_start
+		} else {
+			gw.teams[side] = season.Team_Info{
+				team_idx     = side,
+				club_id      = resolved_opp_id,
+				name         = opp_name,
+				reputation   = opp_rep,
+				player_start = len(gw.players),
+			}
+			if resolved_opp_id >= 0 {
+				for i in 0..<db.staff_count(&app.database) {
+					st, st_ok := db.staff_at(&app.database, i)
+					if !st_ok || st.player_data_id < 0 || st.club_id != resolved_opp_id {continue}
+					pl, pl_ok := db.player_at(&app.database, st.player_data_id)
+					if !pl_ok {continue}
+					ca := pl.current_ability
+					if ca <= 0 {ca = 100}
+					append(&gw.players, day.Player_Daily_State{
+						staff_id         = st.id,
+						club_id          = st.club_id,
+						condition        = 9600,
+						jadedness        = 0,
+						morale           = 14,
+						natural_fitness  = i8(clamp(int(ca)/10, 8, 19)),
+						stamina          = i8(clamp(int(ca)/10, 8, 19)),
+						injury_proneness = 8,
+						injury_idx       = -1,
+						last_update      = mw_div.today,
+					})
+					append(&gw.profiles, season.Player_Profile{
+						staff_id        = st.id,
+						team_idx        = side,
+						dob             = st.dob,
+						current_ability = ca,
+						potential       = pl.potential_ability,
+						gk              = pl.gk,
+						defender        = pl.defender,
+						midfielder      = pl.midfielder,
+						attacker        = pl.attacker,
+					})
+					// Ensure guest player's name/surname/position are available in lookup maps
+					if _, exists := app.name_map[st.id]; !exists {
+						fn, _ := db.first_name(&app.database, st.first_name_id)
+						sn, _ := db.second_name(&app.database, st.second_name_id)
+						fn_u := latin1_to_utf8(fn, context.temp_allocator)
+						sn_u := latin1_to_utf8(sn, context.temp_allocator)
+						app.name_map[st.id] = fmt.aprintf("%s %s", fn_u, sn_u)
+						app.surname_map[st.id] = strings.clone(sn_u)
+					}
+					if _, exists := app.pos_map[st.id]; !exists {
+						app.pos_map[st.id] = format_db_player_pos(pl)
+					}
+				}
+			}
+			// Safety pad if the database club has fewer than 16 players
+			for len(gw.players) - gw.teams[side].player_start < 16 {
+				k := len(gw.players) - gw.teams[side].player_start
+				syn_id := i32(950_000 + abs(int(resolved_opp_id % 1000))*32 + k)
+				is_gk := k == 0 || k == 11
+				is_def := !is_gk && (k >= 1 && k <= 4 || k == 12)
+				is_mid := !is_gk && !is_def && (k >= 5 && k <= 8 || k == 13 || k == 14)
+				append(&gw.players, day.Player_Daily_State{
+					staff_id = syn_id, club_id = resolved_opp_id, condition = 9500, morale = 14,
+					natural_fitness = 13, stamina = 13, injury_proneness = 8, injury_idx = -1, last_update = mw_div.today,
+				})
+				append(&gw.profiles, season.Player_Profile{
+					staff_id = syn_id, team_idx = side, current_ability = 110, potential = 120,
+					gk = is_gk ? 18 : 1, defender = is_def ? 18 : 4, midfielder = is_mid ? 18 : 6, attacker = (!is_gk && !is_def && !is_mid) ? 18 : 5,
+				})
+				if _, exists := app.name_map[syn_id]; !exists {
+					app.name_map[syn_id] = fmt.aprintf("%s #%d", opp_name, k + 1)
+					app.surname_map[syn_id] = fmt.aprintf("%s #%d", opp_name, k + 1)
+				}
+			}
+			gw.teams[side].player_count = len(gw.players) - gw.teams[side].player_start
+		}
+	}
+
+	if gw.teams[user_side].player_count < 11 {
+		season.destroy_world(&gw)
+		return false, {}
+	}
+
+	remapped_xi = app.custom_xi
+	remapped_xi.starter_n = 0
+	for s in 0..<app.custom_xi.starter_n {
+		if ng, found := old_to_new[app.custom_xi.starters[s]]; found {
+			remapped_xi.starters[remapped_xi.starter_n] = ng
+			remapped_xi.starter_n += 1
+		}
+	}
+	remapped_xi.bench_n = 0
+	for b in 0..<app.custom_xi.bench_n {
+		if ng, found := old_to_new[app.custom_xi.bench[b]]; found {
+			remapped_xi.bench[remapped_xi.bench_n] = ng
+			remapped_xi.bench_n += 1
+		}
+	}
+
+	app.guest_match_world = gw
+	app.has_guest_match_world = true
+	return true, remapped_xi
+}
+
+@(private)
+sync_guest_world_user_players_back :: proc(app: ^App_State) {
+	if !app.has_guest_match_world {return}
+	mw_div := &app.mw.divisions[app.live_match_div]
+	gw := &app.guest_match_world
+	user_side := app.live_match.user_side
+	if user_side < 0 || user_side > 1 {return}
+	by_id := make(map[i32]int, 64, context.temp_allocator)
+	for pr, g in mw_div.profiles {
+		if pr.team_idx == app.mw.managed_team {
+			by_id[pr.staff_id] = g
+		}
+	}
+	for pr, g in gw.profiles {
+		if pr.team_idx != user_side {continue}
+		if dst_g, ok := by_id[pr.staff_id]; ok {
+			mw_div.players[dst_g].condition = gw.players[g].condition
+			mw_div.players[dst_g].jadedness = gw.players[g].jadedness
+			mw_div.players[dst_g].morale = gw.players[g].morale
+		}
+	}
+}
+
 find_next_user_match_info :: proc(app: ^App_State) -> (found: bool, mdate: date.CM_Date, kind: season.Match_Kind, ctx: season.Match_Context, is_home: bool, opp_name: string) {
 	mw_div := managed_world(app)
 	mt := mw_div.teams[app.mw.managed_team]
@@ -117,10 +332,15 @@ find_next_user_match_info :: proc(app: ^App_State) -> (found: bool, mdate: date.
 			opp_name = fr.opponent
 			h_name := fr.is_home ? mt.name : fr.opponent
 			a_name := fr.is_home ? fr.opponent : mt.name
-			det := lookup_club_detail(&app.database, mt.club_id)
-			venue := fr.is_home ? det.stadium_name : fmt.tprintf("%s Stadium", fr.opponent)
-			ref := pick_official_referee(app, fr.match_date, mt.club_id, mt.club_id + 17)
-			ctx = season.build_match_context(.Friendly, "Friendly", h_name, a_name, mt.club_id, mt.club_id + 17, venue, int(det.capacity), fr.match_date, ref)
+			opp_club, has_opp := find_db_club_by_name(&app.database, fr.opponent)
+			opp_cid := has_opp ? opp_club.id : mt.club_id + 17
+			h_cid := fr.is_home ? mt.club_id : opp_cid
+			a_cid := fr.is_home ? opp_cid : mt.club_id
+			det := lookup_club_detail(&app.database, h_cid)
+			venue := len(det.stadium_name) > 0 ? det.stadium_name : fmt.tprintf("%s Stadium", h_name)
+			cap := det.capacity > 0 ? int(det.capacity) : 25000
+			ref := pick_official_referee(app, fr.match_date, h_cid, a_cid)
+			ctx = season.build_match_context(.Friendly, "Friendly", h_name, a_name, h_cid, a_cid, venue, cap, fr.match_date, ref)
 		}
 	}
 
@@ -177,15 +397,20 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 	// 1. Playable Pre-Season Friendly today?
 	for fr, fi in app.friendlies {
 		if !fr.played && date.compare(fr.match_date, today) == 0 {
-			opp_idx := (app.mw.managed_team + 3 + fi*4) % max(2, len(mw_div.teams))
-			if opp_idx == app.mw.managed_team {opp_idx = (opp_idx + 1) % len(mw_div.teams)}
+			opp_idx, opp_in_div := find_team_idx_by_name(mw_div, fr.opponent)
+			if !opp_in_div {opp_idx = -1}
+			opp_club, has_opp_db := find_db_club_by_name(&app.database, fr.opponent)
+			opp_cid := opp_in_div ? mw_div.teams[opp_idx].club_id : (has_opp_db ? opp_club.id : -1)
 			h_idx := fr.is_home ? app.mw.managed_team : opp_idx
 			a_idx := fr.is_home ? opp_idx : app.mw.managed_team
 			h_name := fr.is_home ? mt.name : fr.opponent
 			a_name := fr.is_home ? fr.opponent : mt.name
-			det := lookup_club_detail(&app.database, mt.club_id)
-			venue := fr.is_home ? det.stadium_name : fmt.tprintf("%s Stadium", fr.opponent)
-			ref := pick_official_referee(app, today, mt.club_id, mw_div.teams[opp_idx].club_id)
+			h_cid := fr.is_home ? mt.club_id : opp_cid
+			a_cid := fr.is_home ? opp_cid : mt.club_id
+			det := lookup_club_detail(&app.database, h_cid)
+			venue := len(det.stadium_name) > 0 ? det.stadium_name : fmt.tprintf("%s Stadium", h_name)
+			cap := det.capacity > 0 ? int(det.capacity) : 25000
+			ref := pick_official_referee(app, today, h_cid, a_cid)
 			app.day_phase = .EVE
 			app.pending = Pending_Match_Info{
 				active       = true,
@@ -198,7 +423,7 @@ detect_user_match_today :: proc(app: ^App_State) -> bool {
 				euro_tie_idx = -1,
 				home_idx     = h_idx,
 				away_idx     = a_idx,
-				ctx          = season.build_match_context(.Friendly, "Friendlies", h_name, a_name, mt.club_id, mw_div.teams[opp_idx].club_id, venue, int(det.capacity), today, ref),
+				ctx          = season.build_match_context(.Friendly, "Friendlies", h_name, a_name, h_cid, a_cid, venue, cap, today, ref),
 			}
 			populate_matchday_rows(app)
 			ensure_custom_xi_for_match(app, 9, 9)
@@ -350,20 +575,38 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 	if !app.pending.active {return false}
 	p := app.pending
 	w := &app.mw.divisions[p.div_idx]
+	destroy_guest_match_world(app)
 	ai_tac := season.Team_Tactic{formation = .F_442, mentality = .Normal, tackling = .Normal}
-	h_tac := p.home_idx == app.mw.managed_team ? app.user_tactic : ai_tac
-	a_tac := p.away_idx == app.mw.managed_team ? app.user_tactic : ai_tac
+	user_side := p.home_idx == app.mw.managed_team ? 0 : 1
+	h_tac := user_side == 0 ? app.user_tactic : ai_tac
+	a_tac := user_side == 1 ? app.user_tactic : ai_tac
+
+	match_w := w
+	match_home_idx := p.home_idx
+	match_away_idx := p.away_idx
+	match_user_xi := app.custom_xi
+	if p.kind == .Friendly && (p.home_idx < 0 || p.away_idx < 0) {
+		opp_name := user_side == 0 ? season.ctx_away(&app.pending.ctx) : season.ctx_home(&app.pending.ctx)
+		opp_cid := user_side == 0 ? p.ctx.away_club_id : p.ctx.home_club_id
+		if g_ok, remapped := build_guest_friendly_world(app, w, app.mw.managed_team, user_side, opp_name, opp_cid); g_ok {
+			match_w = &app.guest_match_world
+			match_home_idx = 0
+			match_away_idx = 1
+			match_user_xi = remapped
+		} else {
+			return false
+		}
+	}
 
 	lm: season.Live_Match_State
 	ok: bool
 	if p.kind == .League && p.fixture_idx >= 0 {
-		lm, ok = season.start_live_match_full_engine(w, &app.engine_assets, p.fixture_idx, h_tac, a_tac)
+		lm, ok = season.start_live_match_full_engine(match_w, &app.engine_assets, p.fixture_idx, h_tac, a_tac)
 	} else {
-		lm, ok = season.start_live_match_full_engine_custom(w, &app.engine_assets, p.kind, p.home_idx, p.away_idx, h_tac, a_tac, p.ctx.max_subs_named, p.ctx.max_subs_used)
+		lm, ok = season.start_live_match_full_engine_custom(match_w, &app.engine_assets, p.kind, match_home_idx, match_away_idx, h_tac, a_tac, p.ctx.max_subs_named, p.ctx.max_subs_used)
 	}
 	if !ok {return false}
 
-	user_side := p.home_idx == app.mw.managed_team ? 0 : 1
 	lm.user_side = user_side
 	lm.kind = p.kind
 	lm.ctx = p.ctx
@@ -371,15 +614,15 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 	lm.cup_tie_idx = p.cup_tie_idx
 	lm.euro_tie_idx = p.euro_tie_idx
 	// Enable authentic CM 01/02 stoppage time (1..3 min 1st half, 2..4 min 2nd half) for interactive matches
-	sh := u32(p.home_idx + 3)*37 + u32(p.away_idx + 7)*73 + u32(w.days_simulated)*19
+	sh := u32(max(0, match_home_idx) + 3)*37 + u32(max(0, match_away_idx) + 7)*73 + u32(w.days_simulated)*19
 	lm.stoppage_1st = 1 + int(sh % 3)
 	lm.stoppage_2nd = 2 + int((sh >> 3) % 3)
 
-	app.custom_xi.tactic = app.user_tactic
-	app.custom_xi.captain_slot = app.captain_slot
-	app.custom_xi.max_subs_named = p.ctx.max_subs_named
-	app.custom_xi.max_subs_used = p.ctx.max_subs_used
-	lm.squads[user_side] = app.custom_xi
+	match_user_xi.tactic = app.user_tactic
+	match_user_xi.captain_slot = app.captain_slot
+	match_user_xi.max_subs_named = p.ctx.max_subs_named
+	match_user_xi.max_subs_used = p.ctx.max_subs_used
+	lm.squads[user_side] = match_user_xi
 	season.init_live_squad_tracking(&lm.squads[user_side])
 
 	// Populate concurrent live matches for authentic Latest Scores tab!
@@ -436,7 +679,7 @@ launch_confirmed_match :: proc(app: ^App_State) -> bool {
 // Capture a real Match_Report_Summary at Full Time and transition to Evening/Afternoon Results!
 finish_live_match_to_results :: proc(app: ^App_State) {
 	if !app.has_live_match {return}
-	lw := &app.mw.divisions[app.live_match_div]
+	lw := live_match_world(app)
 	lm := &app.live_match
 
 	// Persist Match_Context inside app.results_ctx so all report strings remain valid across frames!
@@ -505,6 +748,7 @@ finish_live_match_to_results :: proc(app: ^App_State) {
 		_ = season.commit_live_match(lw, lm)
 	case .Friendly:
 		_ = season.commit_live_match_non_league(lw, lm)
+		sync_guest_world_user_players_back(app)
 		if lm.friendly_idx >= 0 && lm.friendly_idx < len(app.friendlies) {
 			app.friendlies[lm.friendly_idx].home_goals = lm.goals[0]
 			app.friendlies[lm.friendly_idx].away_goals = lm.goals[1]

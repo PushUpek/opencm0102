@@ -62,7 +62,7 @@ draw_match_day_sidebar :: proc(app: ^App_State, sb_w, H: f32) {
 	}
 	if draw_cm_sidebar_box(&app.media, {bx, 106, bw, 46}, act_l1, act_l2, th.text_white, false, !in_tac) && !app.confirm_quit && !in_tac {
 		app.match_speed_popup = false
-		lw := &app.mw.divisions[app.live_match_div]
+		lw := live_match_world(app)
 		if lm.phase == .Pre_Match || lm.phase == .Half_Time {
 			_ = season.step_live_match_minute(lw, lm, app.random_table)
 			app.match_playing = true
@@ -157,7 +157,7 @@ latest_commentary_bar :: proc(app: ^App_State) -> (text: string, side: int, is_g
 @(private)
 draw_in_match_tactics_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f32) {
 	th := current_theme(&app.media)
-	lw := &app.mw.divisions[app.live_match_div]
+	lw := live_match_world(app)
 	lm := &app.live_match
 	side := clamp(app.in_match_tactics_side, 0, 1)
 	sq := &lm.squads[side]
@@ -547,7 +547,7 @@ draw_match_day_view :: proc(app: ^App_State, cx, cw, tab_y, bot_bar_y: f32) {
 		return
 	}
 	th := current_theme(&app.media)
-	lw := &app.mw.divisions[app.live_match_div]
+	lw := live_match_world(app)
 	lm := &app.live_match
 
 	// Auto-pause & open user Tactics on Red Card or Injury!
