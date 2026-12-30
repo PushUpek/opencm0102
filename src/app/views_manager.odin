@@ -584,25 +584,8 @@ draw_manager_stats_ranking_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32)
 	sub_title := app.mgr_stats_nation_mode == 0 ? "Reputation — All Nations" : fmt.tprintf("Reputation in %s", nat_filter_name)
 	draw_cm_sub_banner(&app.media, {cx, 78, cw, 42}, sub_title)
 
-	// Build ranking list from active clubs + real managers in staff.dat + human manager
+	// Build ranking list from active clubs + O(1) indexed managers in staff.dat + human manager
 	rows := make([dynamic]Manager_Rank_Row, 0, 160, context.temp_allocator)
-
-	// Map club_id -> manager name from staff.dat (job_for_club == 5 or 11)
-	club_mgr := make(map[i32]string, 512, context.temp_allocator)
-	for i in 0..<db.staff_count(&app.database) {
-		off := i * db.STAFF_DISK_RECORD_SIZE
-		if off + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-		job := app.database.staff_raw[off + 61]
-		if job != 5 && job != 11 {continue}
-		st, ok := db.staff_at(&app.database, i)
-		if !ok || st.club_id < 0 {continue}
-		if _, exists := club_mgr[st.club_id]; exists {continue}
-		fn, _ := db.first_name(&app.database, st.first_name_id)
-		sn, _ := db.second_name(&app.database, st.second_name_id)
-		fn_u := latin1_to_utf8(fn, context.temp_allocator)
-		sn_u := latin1_to_utf8(sn, context.temp_allocator)
-		club_mgr[st.club_id] = fmt.tprintf("%s %s", fn_u, sn_u)
-	}
 
 	user_nat_name := mt_det.nation_name
 	for d in 0..<app.mw.active_divisions {
@@ -623,8 +606,14 @@ draw_manager_stats_ranking_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32)
 					team_idx  = ti,
 				})
 			} else {
-				mn, ok_m := club_mgr[t.club_id]
-				if !ok_m || len(mn) == 0 {continue}
+				st, ok_m := db.club_manager_staff_at(&app.database, t.club_id)
+				if !ok_m {continue}
+				fn, _ := db.first_name(&app.database, st.first_name_id)
+				sn, _ := db.second_name(&app.database, st.second_name_id)
+				fn_u := latin1_to_utf8(fn, context.temp_allocator)
+				sn_u := latin1_to_utf8(sn, context.temp_allocator)
+				mn := fmt.tprintf("%s %s", fn_u, sn_u)
+				if len(mn) <= 1 {continue}
 				rep := int(det.reputation) + int(dw.table[ti].won) * 25
 				append(&rows, Manager_Rank_Row{
 					name      = mn,
@@ -1428,13 +1417,33 @@ draw_national_squad_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_
 
 		// 2. Full database staff.dat players for this nation (so Poland, Brazil, etc. always have full 26-man squads!)
 		if len(rows) < 26 {
-			db_cands := make([dynamic]Nat_Row, 0, 128, context.temp_allocator)
-			for si in 0..<db.staff_count(&app.database) {
-				st, ok := db.staff_at(&app.database, si)
-				if !ok || st.nation_id != nid || st.player_data_id < 0 {continue}
-				if seen[st.id] {continue}
+			// Cache top 48 DB staff indices for the active nation so we don't scan ~80k staff records at 60 FPS
+			@(static) nat_cache_nid: i32 = -99999
+			@(static) nat_cache_db_len: int = -1
+			@(static) nat_cache_staff: [48]int
+			@(static) nat_cache_n: int = 0
+			if nat_cache_nid != nid || nat_cache_db_len != len(app.database.staff_raw) {
+				Cand_Idx :: struct {staff_idx: int, ca: i16}
+				cands := make([dynamic]Cand_Idx, 0, 128, context.temp_allocator)
+				for si in 0..<db.staff_count(&app.database) {
+					st, ok := db.staff_at(&app.database, si)
+					if !ok || st.nation_id != nid || st.player_data_id < 0 {continue}
+					pi, pok := db.player_at(&app.database, st.player_data_id)
+					if !pok || pi.current_ability < 60 {continue}
+					append(&cands, Cand_Idx{staff_idx = si, ca = pi.current_ability})
+				}
+				slice.sort_by(cands[:], proc(a, b: Cand_Idx) -> bool {return a.ca > b.ca})
+				nat_cache_n = min(len(cands), len(nat_cache_staff))
+				for ci in 0..<nat_cache_n {nat_cache_staff[ci] = cands[ci].staff_idx}
+				nat_cache_nid = nid
+				nat_cache_db_len = len(app.database.staff_raw)
+			}
+			for ci in 0..<nat_cache_n {
+				if len(rows) >= 26 {break}
+				st, ok := db.staff_at(&app.database, nat_cache_staff[ci])
+				if !ok || seen[st.id] {continue}
 				pi, pok := db.player_at(&app.database, st.player_data_id)
-				if !pok || pi.current_ability < 60 {continue}
+				if !pok {continue}
 				fn, _ := db.first_name(&app.database, st.first_name_id)
 				sn, _ := db.second_name(&app.database, st.second_name_id)
 				sn_u := latin1_to_utf8(sn, context.temp_allocator)
@@ -1443,16 +1452,11 @@ draw_national_squad_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_
 				if pi.world_reputation >= 5000 || pi.current_ability >= 135 {
 					disp = fmt.tprintf("%s*", disp)
 				}
-				append(&db_cands, Nat_Row{
+				append(&rows, Nat_Row{
 					name = disp, pos_str = db_player_short_pos(pi), pos_rank = db_player_pos_rank(pi),
 					ca = pi.current_ability, active = false, div_idx = -1, team_idx = -1,
 					player_g = -1, staff_id = st.id,
 				})
-			}
-			slice.sort_by(db_cands[:], proc(a, b: Nat_Row) -> bool {return a.ca > b.ca})
-			for c in db_cands {
-				if len(rows) >= 26 {break}
-				append(&rows, c)
 			}
 		}
 

@@ -87,6 +87,21 @@
     });
   }
 
+  async function idbPutBatch(storeName, entries) {
+    if (!entries || entries.length === 0) return;
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const store = tx.objectStore(storeName);
+      for (const [key, value] of entries) {
+        store.put(value, key);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("IndexedDB batch transaction aborted"));
+    });
+  }
+
   async function idbDelete(storeName, key) {
     const db = await openDB();
     return new Promise((resolve, reject) => {
@@ -318,15 +333,29 @@
       removeFSRecursive(FS, "/game");
       ensureFSDir(FS, "/game");
 
+      const IDB_BATCH_FILES = 24;
+      const IDB_BATCH_BYTES = 16 * 1024 * 1024;
+      let pendingBatch = [];
+      let pendingBatchBytes = 0;
       let totalBytes = 0;
+
       for (let i = 0; i < pairs.length; i++) {
         const item = pairs[i];
         const ab = await item.getBuffer();
         const u8 = new Uint8Array(ab);
         totalBytes += u8.byteLength;
-        await idbPut("game_files", item.destPath, ab);
         writeFSFile(FS, "/game/" + item.destPath, u8);
-        if (i % 4 === 0 || i === pairs.length - 1) {
+        pendingBatch.push([item.destPath, ab]);
+        pendingBatchBytes += u8.byteLength;
+
+        const isLast = i === pairs.length - 1;
+        if (pendingBatch.length >= IDB_BATCH_FILES || pendingBatchBytes >= IDB_BATCH_BYTES || isLast) {
+          await idbPutBatch("game_files", pendingBatch);
+          pendingBatch = [];
+          pendingBatchBytes = 0;
+        }
+
+        if (i % 4 === 0 || isLast) {
           const pct = 5 + Math.round(((i + 1) / pairs.length) * 90);
           const mb = (totalBytes / (1024 * 1024)).toFixed(1);
           setOverlay(
@@ -339,8 +368,10 @@
       }
 
       cachedFolderLabel = folderLabel || "CM 01/02";
-      await idbPut("meta", "folder_label", cachedFolderLabel);
-      await idbPut("meta", "imported_at", Date.now());
+      await idbPutBatch("meta", [
+        ["folder_label", cachedFolderLabel],
+        ["imported_at", Date.now()],
+      ]);
 
       setOverlay(false);
       if (window.Module && window.Module._web_on_game_files_ready) {
