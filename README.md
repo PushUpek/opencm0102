@@ -35,7 +35,7 @@ Strict separation between headless simulation and presentation (**0 `raylib` imp
 
 - `src/sim/` — Headless simulation packages (`geometry`, `numeric`, `penalty`, `random`, `records`, `match`, `day`, `season`, `save`).
 - `src/legacy/` — Original CM 01/02 binary formats, ISO/CAB extractor & calendar (`date`, `db`, `iso`, `match`, `tactics`).
-- `src/app/` — Native `raylib` desktop frontend (`New Game`, `Table`, `Inbox`, `Squad`, `Tactics`, `Scout`, `FA Cup`, `Europe`, `Fixtures`, `Match Day`).
+- `src/app/` — Desktop & WebAssembly `raylib` frontend (`New Game`, `Table`, `Inbox`, `Squad`, `Tactics`, `Scout`, `FA Cup`, `Europe`, `Fixtures`, `Match Day`).
 - `tools/audit/` — Parallel regression harness (`592 PASS / 7 KNOWN-RED / 0 FAIL`).
 
 ## Build & Run
@@ -43,7 +43,7 @@ Strict separation between headless simulation and presentation (**0 `raylib` imp
 Requirements: [Odin](https://odin-lang.org/) (`dev-2026-12` or newer, with bundled `vendor:raylib`) and local `game/Data/` (plus `game/cm0102.exe` for the original PRNG table).
 
 ```bash
-# Type-check all 14 Odin packages
+# Type-check all 16 Odin packages
 make check
 
 # Build native desktop binary -> build/opencm0102

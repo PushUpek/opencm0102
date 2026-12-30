@@ -7,16 +7,16 @@ import n "../numeric"
 import r "../random"
 import season "../season"
 
-// Versioned binary save format for Stage 7 (CMSV v1):
+// Versioned binary save format for a single division (CMSV v2):
 //   Header (24 bytes):
 //     +0x00: magic     [4]u8 = "CMSV"
-//     +0x04: version   u32   = 1
+//     +0x04: version   u32   = 2
 //     +0x08: flags     u32   = 0
 //     +0x0C: body_len  u32
 //     +0x10: checksum  u64   = FNV-1a 64-bit over body bytes
 //   Body:
 //     competition_id, competition_name, dates, rng, precision, counters,
-//     teams, table rows, fixtures, players, profiles, injuries.
+//     teams, table rows, fixtures, players, profiles, injuries, cup.
 
 SAVE_MAGIC   :: [4]u8{'C', 'M', 'S', 'V'}
 SAVE_VERSION :: u32(2)

@@ -159,7 +159,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          make bundle ODIN=odin
+          VER="${{ github.event.release.tag_name }}"
+          VER="${VER#v}"
+          make bundle ODIN=odin BUNDLE_VERSION="${VER:-1.0.0}"
           ditto -c -k --sequesterRsrc --keepParent \
             build/OpenCM0102.app \
             dist/OpenCM0102-macos-arm64.zip
@@ -231,7 +233,10 @@ jobs:
           chmod +x build/OpenCM0102.app/Contents/MacOS/opencm0102
           lipo -info build/OpenCM0102.app/Contents/MacOS/opencm0102
 
-          cat <<'EOF' > build/OpenCM0102.app/Contents/Info.plist
+          VER="${{ github.event.release.tag_name }}"
+          VER="${VER#v}"
+          VER="${VER:-1.0.0}"
+          cat <<EOF > build/OpenCM0102.app/Contents/Info.plist
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
@@ -239,7 +244,8 @@ jobs:
             <key>CFBundleName</key><string>OpenCM0102</string>
             <key>CFBundleDisplayName</key><string>OpenCM 01/02</string>
             <key>CFBundleIdentifier</key><string>org.opencm0102.app</string>
-            <key>CFBundleVersion</key><string>1.0.0</string>
+            <key>CFBundleShortVersionString</key><string>${VER}</string>
+            <key>CFBundleVersion</key><string>${VER}</string>
             <key>CFBundleExecutable</key><string>opencm0102</string>
             <key>CFBundlePackageType</key><string>APPL</string>
             <key>NSHighResolutionCapable</key><true/>

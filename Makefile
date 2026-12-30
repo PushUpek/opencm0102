@@ -1,5 +1,6 @@
-ODIN ?= /opt/homebrew/bin/odin
+ODIN ?= $(shell command -v odin 2>/dev/null || echo /opt/homebrew/bin/odin)
 PYTHON ?= python3
+BUNDLE_VERSION ?= 1.0.0
 
 PACKAGES = src/platform/vfs src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/sim/day src/sim/season src/sim/save src/legacy/date src/legacy/db src/legacy/iso src/legacy/match src/legacy/tactics
@@ -468,5 +469,5 @@ bundle: app
 	rm -rf build/OpenCM0102.app
 	mkdir -p build/OpenCM0102.app/Contents/MacOS build/OpenCM0102.app/Contents/Resources
 	cp build/opencm0102 build/OpenCM0102.app/Contents/MacOS/opencm0102
-	printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n  <key>CFBundleName</key><string>OpenCM0102</string>\n  <key>CFBundleDisplayName</key><string>OpenCM 01/02</string>\n  <key>CFBundleIdentifier</key><string>org.opencm0102.app</string>\n  <key>CFBundleVersion</key><string>1.0.0</string>\n  <key>CFBundleExecutable</key><string>opencm0102</string>\n  <key>CFBundlePackageType</key><string>APPL</string>\n  <key>NSHighResolutionCapable</key><true/>\n</dict>\n</plist>\n' > build/OpenCM0102.app/Contents/Info.plist
+	printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n  <key>CFBundleName</key><string>OpenCM0102</string>\n  <key>CFBundleDisplayName</key><string>OpenCM 01/02</string>\n  <key>CFBundleIdentifier</key><string>org.opencm0102.app</string>\n  <key>CFBundleShortVersionString</key><string>$(BUNDLE_VERSION)</string>\n  <key>CFBundleVersion</key><string>$(BUNDLE_VERSION)</string>\n  <key>CFBundleExecutable</key><string>opencm0102</string>\n  <key>CFBundlePackageType</key><string>APPL</string>\n  <key>NSHighResolutionCapable</key><true/>\n</dict>\n</plist>\n' > build/OpenCM0102.app/Contents/Info.plist
 	@echo "Built macOS app bundle: build/OpenCM0102.app"

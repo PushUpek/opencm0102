@@ -47,6 +47,11 @@ Database :: struct {
 	first_names:    []u8,
 	second_names:   []u8,
 	common_names:   []u8,
+	// O(1) lookup indices built once in load() and freed in destroy()
+	club_index_by_id:       map[i32]int,
+	nation_index_by_id:     map[i32]int,
+	staff_index_by_id:      map[i32]int,
+	club_manager_staff_idx: map[i32]int, // club_id -> first manager staff idx (job 5 or 11)
 	// Backing buffers owned by Database for clean destroy()
 	owned_buffers:  [dynamic][]u8,
 }
@@ -218,10 +223,16 @@ load :: proc(data_dir: string, allocator := context.allocator) -> (db: Database,
 		}
 	}
 
+	build_lookup_indices(&db, allocator)
+
 	return db, true
 }
 
 destroy :: proc(db: ^Database, allocator := context.allocator) {
+	delete(db.club_index_by_id)
+	delete(db.nation_index_by_id)
+	delete(db.staff_index_by_id)
+	delete(db.club_manager_staff_idx)
 	for b in db.owned_buffers {
 		delete(b, allocator)
 	}

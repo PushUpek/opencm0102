@@ -24,17 +24,21 @@ fi
 OUT_DIR="${OUT_DIR:-build/web}"
 CACHE_DIR="${CACHE_DIR:-build/wasm-cache}"
 RAYLIB_WASM_LIB="${RAYLIB_WASM_LIB:-$CACHE_DIR/libraylib.web.a}"
-RAYLIB_REF="${RAYLIB_REF:-master}"
+RAYLIB_REF="${RAYLIB_REF:-9180d72d0096aa176b4b0c2b88675cf7386685db}"
 
 mkdir -p "$OUT_DIR" "$CACHE_DIR"
 
 # 1. Build libraylib.web.a for PLATFORM_WEB if not already present (or cached by CI)
 if [ ! -f "$RAYLIB_WASM_LIB" ]; then
-  echo "==> Building raylib for WebAssembly (PLATFORM_WEB)..."
+  echo "==> Building raylib for WebAssembly (PLATFORM_WEB @ $RAYLIB_REF)..."
   RAYLIB_SRC="${RAYLIB_SRC:-$CACHE_DIR/raylib-src}"
   if [ ! -d "$RAYLIB_SRC/.git" ]; then
     rm -rf "$RAYLIB_SRC"
-    git clone --depth 1 --branch "$RAYLIB_REF" https://github.com/raysan5/raylib.git "$RAYLIB_SRC"
+    mkdir -p "$RAYLIB_SRC"
+    git -C "$RAYLIB_SRC" init -q
+    git -C "$RAYLIB_SRC" remote add origin https://github.com/raysan5/raylib.git
+    git -C "$RAYLIB_SRC" fetch --depth 1 origin "$RAYLIB_REF"
+    git -C "$RAYLIB_SRC" checkout -q FETCH_HEAD
   fi
   make -C "$RAYLIB_SRC/src" PLATFORM=PLATFORM_WEB -B -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
   if [ -f "$RAYLIB_SRC/src/libraylib.web.a" ]; then
