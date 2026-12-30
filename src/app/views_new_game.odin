@@ -3,6 +3,7 @@ package main
 import "core:fmt"
 import "core:strings"
 import rl "vendor:raylib"
+import sim_db "../sim/db"
 import save "../sim/save"
 import season "../sim/season"
 
@@ -97,8 +98,40 @@ draw_new_game_wizard_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 			for _, ni in app.nation_modes {app.nation_modes[ni] = .None}
 		}
 
+		// Database & Start Year bar (multi-database abstraction + arbitrary start year!)
+		db_bar_y := opt_y + 30
+		rl.DrawRectangle(i32(cx_ng), i32(db_bar_y), i32(cw_ng), 26, rl.Color{18, 24, 34, 195})
+		cur_db_meta := sim_db.meta(app.db_handle)
+		n_dbs := len(app.db_catalog.entries)
+		ui_text(&app.media, "Database:", cx_ng + 10, db_bar_y + 5, 13, rl.WHITE, .Narrow_Bold, true)
+		if n_dbs > 1 {
+			if draw_cm_grey_btn(&app.media, {cx_ng + 82, db_bar_y + 2, 24, 22}, "<", true, 12) && !app.confirm_quit {
+				next_i := (app.active_db_idx - 1 + n_dbs) % n_dbs
+				_ = switch_active_database(app, next_i)
+			}
+			db_lbl := fmt.tprintf("%s (%d/%d)", cur_db_meta.name, app.active_db_idx + 1, n_dbs)
+			ui_text(&app.media, db_lbl, cx_ng + 112, db_bar_y + 5, 13, th.text_yellow, .Narrow_Bold, true)
+			if draw_cm_grey_btn(&app.media, {cx_ng + 370, db_bar_y + 2, 24, 22}, ">", true, 12) && !app.confirm_quit {
+				next_i := (app.active_db_idx + 1) % n_dbs
+				_ = switch_active_database(app, next_i)
+			}
+		} else {
+			ui_text(&app.media, cur_db_meta.name, cx_ng + 84, db_bar_y + 5, 13, th.text_yellow, .Narrow_Bold, true)
+		}
+
+		// Start Year stepper (allows starting from any year 1980..2050)
+		sy_x := cx_ng + cw_ng - 230
+		ui_text(&app.media, "Start Year:", sy_x, db_bar_y + 5, 13, rl.WHITE, .Narrow_Bold, true)
+		if draw_cm_grey_btn(&app.media, {sy_x + 78, db_bar_y + 2, 24, 22}, "-", app.selected_start_year > 1980, 13) && !app.confirm_quit {
+			if app.selected_start_year > 1980 {app.selected_start_year -= 1}
+		}
+		ui_text_center(&app.media, fmt_season_label(app.selected_start_year), sy_x + 148, db_bar_y + 5, 13, th.text_cyan, .Bold, true)
+		if draw_cm_grey_btn(&app.media, {sy_x + 194, db_bar_y + 2, 24, 22}, "+", app.selected_start_year < 2050, 13) && !app.confirm_quit {
+			if app.selected_start_year < 2050 {app.selected_start_year += 1}
+		}
+
 		// Translucent dark Country list with SELECTED + BACKGROUND columns & authentic scrollbar!
-		lp_y := opt_y + 30
+		lp_y := db_bar_y + 30
 		lp_h := bot_bar_y - lp_y - 10
 		rl.DrawRectangle(i32(cx_ng), i32(lp_y), i32(cw_ng), i32(lp_h), rl.Color{10, 14, 20, 178})
 		vis_l := max(10, int((lp_h - 14) / 28))
@@ -195,7 +228,7 @@ draw_new_game_wizard_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 		for nm, ni in app.nation_modes {
 			if nm != .Selected {continue}
 			nat := app.playable_nations[ni]
-			d_pre, _, d_lbl := nation_start_date(nat.name)
+			d_pre, _, d_lbl := nation_start_date(nat.name, app.selected_start_year)
 			ry := sp_y + 62 + f32(row_i * 46)
 			rr := rl.Rectangle{cx_ng + 80, ry, cw_ng - 160, 38}
 			sel := ni == app.start_date_nation_i
@@ -284,9 +317,11 @@ draw_new_game_wizard_view :: proc(app: ^App_State, W, H, sb_w: f32, banner_r: rl
 				}
 			}
 			sd_name := app.start_date_nation_i >= 0 && app.start_date_nation_i < len(app.playable_nations) ? app.playable_nations[app.start_date_nation_i].name : "England"
-			chosen_pre, chosen_league, _ := nation_start_date(sd_name)
+			chosen_pre, chosen_league, _ := nation_start_date(sd_name, app.selected_start_year)
 			new_mw, ok_new := season.init_custom_leagues_world(&app.database, cids[:], chosen_league, 20010818)
 			if ok_new {
+				cur_db_m := sim_db.meta(app.db_handle)
+				season.set_world_db_meta(&new_mw, app.selected_start_year, cur_db_m.id, cur_db_m.fingerprint)
 				for d in 0..<new_mw.active_divisions {
 					new_mw.divisions[d].today = chosen_pre
 				}

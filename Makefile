@@ -2,7 +2,7 @@ ODIN ?= $(shell command -v odin 2>/dev/null || echo /opt/homebrew/bin/odin)
 PYTHON ?= python3
 BUNDLE_VERSION ?= 1.0.0
 
-PACKAGES = src/platform/vfs src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
+PACKAGES = src/platform/vfs src/sim/db src/sim/geometry src/sim/numeric src/sim/penalty src/sim/random \
            src/sim/records src/sim/match src/sim/day src/sim/season src/sim/save src/legacy/date src/legacy/db src/legacy/iso src/legacy/match src/legacy/tactics
 
 .PHONY: audit audit-all audit-known-red check check-wasm web web-serve extract-iso annotations install-hooks \

@@ -3,6 +3,7 @@ package legacy_db
 import "core:fmt"
 import "core:strings"
 import vfs "../../platform/vfs"
+import sim_db "../../sim/db"
 import "../date"
 
 // Binary database loader for CM 01/02 Data/ directory.
@@ -56,53 +57,10 @@ Database :: struct {
 	owned_buffers:  [dynamic][]u8,
 }
 
-Club_Info :: struct {
-	id:          i32,
-	name:        string,
-	short_name:  string,
-	nation_id:   i32,
-	division_id: i32,
-	reputation:  i16,
-}
-
-Club_Comp_Info :: struct {
-	id:         i32,
-	name:       string,
-	reputation: i16,
-}
-
-Staff_Info :: struct {
-	id:                 i32,
-	first_name_id:      i32,
-	second_name_id:     i32,
-	common_name_id:     i32,
-	dob:                date.Raw_Date,
-	nation_id:          i32,
-	club_id:            i32,
-	player_data_id:     i32,
-	non_player_data_id: i32,
-}
-
-Player_Info :: struct {
-	id:                   i32,
-	squad_number:         u8,
-	current_ability:      i16,
-	potential_ability:    i16,
-	home_reputation:      i16,
-	current_reputation:   i16,
-	world_reputation:     i16,
-	gk:                   u8,
-	sweeper:              u8,
-	defender:             u8,
-	defensive_midfielder: u8,
-	midfielder:           u8,
-	attacking_midfielder: u8,
-	attacker:             u8,
-	wing_back:            u8,
-	right_side:           u8,
-	left_side:            u8,
-	central:              u8,
-}
+Club_Info      :: sim_db.Club_Info
+Club_Comp_Info :: sim_db.Club_Comp_Info
+Staff_Info     :: sim_db.Staff_Info
+Player_Info    :: sim_db.Player_Info
 
 @(private)
 le16 :: proc "contextless" (b: []u8) -> u16 {
@@ -253,6 +211,8 @@ club_at :: proc "contextless" (db: ^Database, idx: int) -> (info: Club_Info, ok:
 	info.nation_id = i32(le32(r[0x53:]))
 	info.division_id = i32(le32(r[0x57:]))
 	info.reputation = i16(le16(r[0x80:]))
+	info.fg_colour_id = i32(le32(r[131:]))
+	info.bg_colour_id = i32(le32(r[135:]))
 	return info, true
 }
 
@@ -265,6 +225,7 @@ club_comp_at :: proc "contextless" (db: ^Database, idx: int) -> (info: Club_Comp
 	r := db.club_comps_raw[idx*CLUB_COMP_RECORD_SIZE : (idx+1)*CLUB_COMP_RECORD_SIZE]
 	info.id = i32(le32(r[0:]))
 	info.name = cstr_slice(r[4:55])
+	info.nation_id = i32(le32(r[93:]))
 	info.reputation = i16(le16(r[0x69:]))
 	return info, true
 }
@@ -283,6 +244,7 @@ staff_at :: proc "contextless" (db: ^Database, idx: int) -> (info: Staff_Info, o
 	info.dob = date.Raw_Date{day = i16(le16(r[16:])), year = le16(r[18:])}
 	info.nation_id = i32(le32(r[26:]))
 	info.club_id = i32(le32(r[57:]))
+	info.job_for_club = r[61]
 	info.player_data_id = i32(le32(r[145:]))
 	info.non_player_data_id = i32(le32(r[153:]))
 	return info, true
@@ -326,12 +288,7 @@ player_at :: proc "contextless" (db: ^Database, id: i32) -> (info: Player_Info, 
 	return info, true
 }
 
-Official_Info :: struct {
-	id:             i32,
-	first_name_id:  i32,
-	second_name_id: i32,
-	nation_id:      i32,
-}
+Official_Info :: sim_db.Official_Info
 
 official_count :: proc "contextless" (db: ^Database) -> int {
 	return len(db.officials_raw) / OFFICIAL_RECORD_SIZE
@@ -352,11 +309,7 @@ common_name :: proc "contextless" (db: ^Database, id: i32) -> (string, bool) {
 	return cstr_slice(db.common_names[int(id)*NAME_RECORD_SIZE : int(id)*NAME_RECORD_SIZE+51]), true
 }
 
-Nation_Info :: struct {
-	id:           i32,
-	name:         string,
-	continent_id: i32, // 0=Africa, 1=Asia, 2=Europe, 3=North America, 4=Oceania, 5=South America
-}
+Nation_Info :: sim_db.Nation_Info
 
 nation_count :: proc "contextless" (db: ^Database) -> int {
 	return len(db.nations_raw) / NATION_RECORD_SIZE

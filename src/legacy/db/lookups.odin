@@ -1,86 +1,15 @@
 package legacy_db
 
 import "core:slice"
+import sim_db "../../sim/db"
 
 // O(1) indexed lookups over raw CM 01/02 database tables (clubs, nations,
 // stadiums, staff, players). Built once during db.load() so callers (including
 // 60 FPS UI views) never linearly scan raw tables per frame.
 
-Player_Full_Attrs :: struct {
-	found:          bool,
-	// Technical
-	corners:        int,
-	crossing:       int,
-	dribbling:      int,
-	finishing:      int,
-	free_kicks:     int,
-	handling:       int,
-	heading:        int,
-	long_shots:     int,
-	marking:        int,
-	passing:        int,
-	penalties:      int,
-	tackling:       int,
-	technique:      int,
-	throw_ins:      int,
-	// Mental
-	aggression:     int,
-	anticipation:   int,
-	bravery:        int,
-	creativity:     int, // Vision
-	decisions:      int,
-	determination:  int,
-	flair:          int,
-	leadership:     int,
-	off_the_ball:   int, // Movement
-	one_on_ones:    int,
-	positioning:    int,
-	reflexes:       int,
-	teamwork:       int,
-	work_rate:      int,
-	// Physical
-	acceleration:   int,
-	agility:        int,
-	balance:        int,
-	jumping:        int,
-	natural_fit:    int,
-	pace:           int,
-	stamina:        int,
-	strength:       int,
-	// Positions & sides & feet
-	squad_number:   int,
-	pos_gk:         int,
-	pos_sw:         int,
-	pos_d:          int,
-	pos_dm:         int,
-	pos_m:          int,
-	pos_am:         int,
-	pos_f:          int,
-	pos_wb:         int,
-	right_side:     int,
-	left_side:      int,
-	central:        int,
-	left_foot:      int,
-	right_foot:     int,
-	nation_name:    string,
-	intl_caps:      int,
-	intl_goals:     int,
-}
-
-Club_Detail_Info :: struct {
-	stadium_name:     string,
-	capacity:         i32,
-	seating_capacity: i32,
-	nation_name:      string,
-	reputation:       i16,
-	short_name:       string,
-}
-
-Nation_List_Entry :: struct {
-	nation_id: i32,
-	name:      string,
-	short_tag: string,
-}
+Player_Full_Attrs :: sim_db.Player_Full_Attrs
+Club_Detail_Info  :: sim_db.Club_Detail_Info
+Nation_List_Entry :: sim_db.Nation_List_Entry
 
 build_lookup_indices :: proc(db: ^Database, allocator := context.allocator) {
 	n_clubs := club_count(db)

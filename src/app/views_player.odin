@@ -900,12 +900,11 @@ draw_player_action_subscreen :: proc(
 		Staff_Pick :: struct {name, role: string}
 		staff_list := make([dynamic]Staff_Pick, 0, 16, context.temp_allocator)
 		for si in 0..<db.staff_count(&app.database) {
-			off_s := si * db.STAFF_DISK_RECORD_SIZE
-			if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-			job := app.database.staff_raw[off_s + 61]
+			st, ok := db.staff_at(&app.database, si)
+			if !ok {continue}
+			job := st.job_for_club
 			match_j := is_physio ? (job == 9) : (job == 5 || job == 7 || job == 6)
 			if !match_j {continue}
-			st, ok := db.staff_at(&app.database, si)
 			if !ok || st.club_id != t.club_id {continue}
 			fn, _ := db.first_name(&app.database, st.first_name_id)
 			sn, _ := db.second_name(&app.database, st.second_name_id)

@@ -239,13 +239,14 @@ apply_player_setup_cfg :: proc(
 			if !ok {continue}
 			to_club := fields[5]
 			// Parse tail: d1 m1 y1 d2 m2 y2
-			end_d, _ := date.from_ymd(2002, 5, 31)
+			base_y := world_start_year(mw)
+			end_d, _ := date.from_ymd(base_y + 1, 5, 31)
 			nums := strings.fields(tail, context.temp_allocator)
 			if len(nums) >= 6 {
 				d2, okd := strconv.parse_int(nums[3])
 				m2, okm := strconv.parse_int(nums[4])
 				y2, oky := strconv.parse_int(nums[5])
-				if okd && okm && oky && y2 >= 2001 && y2 <= 2005 && m2 >= 1 && m2 <= 12 && d2 >= 1 && d2 <= 31 {
+				if okd && okm && oky && y2 >= int(base_y) && y2 <= int(base_y) + 5 && m2 >= 1 && m2 <= 12 && d2 >= 1 && d2 <= 31 {
 					if parsed_d, ok_dt := date.from_ymd(u16(y2), m2, d2); ok_dt {
 						end_d = parsed_d
 					}
