@@ -156,6 +156,24 @@ def main() -> int:
         print(f"FATAL: game EXE hash {exe_sha} != manifest {target}", file=sys.stderr)
         return 2
 
+    # Auto-restore any missing build/* audit corpora from tests/corpora/*.tar.zst
+    if not args.standalone:
+        needed_build_paths: set[str] = set()
+        for c in checks:
+            for key in ("corpus", "checker"):
+                v = c.get(key)
+                if isinstance(v, str) and v.startswith("build/"):
+                    needed_build_paths.add(v)
+            for key in ("args", "inputs"):
+                for v in c.get(key, []):
+                    if isinstance(v, str) and v.startswith("build/"):
+                        needed_build_paths.add(v)
+        missing_paths = [p for p in needed_build_paths if not (ROOT / p).is_file()]
+        if missing_paths:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import corpora as _corpora
+            _corpora.restore_missing(missing_paths)
+
     BIN_DIR.mkdir(parents=True, exist_ok=True)
     workers = max(1, args.jobs)
     src_digest = compute_src_digest()
