@@ -10,8 +10,9 @@ import season "../sim/season"
 
 persist_ui_style_config :: proc(app: ^App_State) {
 	_ = save_app_config(App_Config{
-		game_root = app.game_root,
-		ui_style  = ui_style_config_str(app.media.ui_style),
+		game_root    = app.game_root,
+		ui_style     = ui_style_config_str(app.media.ui_style),
+		active_db_id = app.active_db_id,
 	})
 }
 

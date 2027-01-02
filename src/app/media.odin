@@ -377,22 +377,20 @@ load_club_kit_colors :: proc(data_dir: string, database: ^db.Database) -> map[i3
 			palette[cid] = rl.Color{cb[off+55], cb[off+56], cb[off+57], 255}
 		}
 	}
-	if len(palette) == 0 || len(database.clubs_raw) == 0 {return m}
+	if len(palette) == 0 {return m}
 
-	rec_sz :: db.CLUB_RECORD_SIZE
-	for off := 0; off + rec_sz <= len(database.clubs_raw); off += rec_sz {
-		rec := database.clubs_raw[off : off+rec_sz]
-		club_id := rgn_i32le(rec[0:4])
-		fg_id := rgn_i32le(rec[131:135])
-		bg_id := rgn_i32le(rec[135:139])
-		fg, fg_ok := palette[fg_id]
-		bg, bg_ok := palette[bg_id]
+	n_clubs := db.club_count(database)
+	for ci in 0..<n_clubs {
+		c, ok := db.club_at(database, ci)
+		if !ok {continue}
+		fg, fg_ok := palette[c.fg_colour_id]
+		bg, bg_ok := palette[c.bg_colour_id]
 		if !fg_ok {fg = rl.Color{255, 255, 255, 255}}
 		if !bg_ok {bg = rl.Color{224, 0, 0, 255}}
 		if fg.r == bg.r && fg.g == bg.g && fg.b == bg.b {
 			fg = (int(bg.r) + int(bg.g) + int(bg.b) > 380) ? rl.Color{0, 32, 128, 255} : rl.Color{255, 255, 255, 255}
 		}
-		m[club_id] = Club_Kit_Colors{fg = fg, bg = bg}
+		m[c.id] = Club_Kit_Colors{fg = fg, bg = bg}
 	}
 	return m
 }

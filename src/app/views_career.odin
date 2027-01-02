@@ -408,12 +408,10 @@ draw_training_coaches_modal :: proc(app: ^App_State, W, H: f32) {
 	// Gather club coaches & assistant managers from staff.dat
 	coaches := make([dynamic]string, 0, 12, context.temp_allocator)
 	for i in 0..<db.staff_count(&app.database) {
-		off_s := i * db.STAFF_DISK_RECORD_SIZE
-		if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-		job := app.database.staff_raw[off_s + 61]
-		if job != 6 && job != 7 {continue}
 		st, ok := db.staff_at(&app.database, i)
 		if !ok || st.club_id != mt.club_id {continue}
+		job := st.job_for_club
+		if job != 6 && job != 7 {continue}
 		fn, _ := db.first_name(&app.database, st.first_name_id)
 		sn, _ := db.second_name(&app.database, st.second_name_id)
 		append(&coaches, fmt.tprintf("%s %s", latin1_to_utf8(fn, context.temp_allocator), latin1_to_utf8(sn, context.temp_allocator)))

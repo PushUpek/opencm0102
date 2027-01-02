@@ -195,6 +195,9 @@ Multi_League_World :: struct {
 	euro_rng:        r.State,
 	history:         [dynamic]Season_Honours,
 	season_num:      int,
+	start_year:      u16,        // Opening season year (default 2001 when 0)
+	db_fingerprint:  u64,        // 64-bit FNV-1a fingerprint of source database
+	db_id:           Fixed_Str_64, // Catalog ID of source database (e.g. "default", "update-2025-26")
 	managed_club_id:    i32,
 	managed_div:        int, // 0 or 1
 	managed_team:       int, // index within divisions[managed_div]
@@ -202,6 +205,24 @@ Multi_League_World :: struct {
 	inbox:              [dynamic]News_Item,
 	career_extras:      Career_Save_Extras,
 	owned_save_strings: [dynamic]string, // populated only by CMSV v3 loader for safe zero-leak free
+}
+
+world_start_year :: proc "contextless" (mw: ^Multi_League_World) -> u16 {
+	if mw == nil || mw.start_year == 0 {return 2001}
+	return mw.start_year
+}
+
+world_db_id :: proc(mw: ^Multi_League_World) -> string {
+	if mw == nil {return "default"}
+	s := fstr64(&mw.db_id)
+	return len(s) > 0 ? s : "default"
+}
+
+set_world_db_meta :: proc(mw: ^Multi_League_World, start_year: u16, db_id: string, fingerprint: u64) {
+	if mw == nil {return}
+	mw.start_year = start_year > 0 ? start_year : 2001
+	mw.db_id = set_fstr64(len(db_id) > 0 ? db_id : "default")
+	mw.db_fingerprint = fingerprint
 }
 
 euro_round_name :: proc "contextless" (round: int) -> string {

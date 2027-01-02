@@ -419,12 +419,10 @@ draw_unified_finances_info_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, b
 			append(&staff_rows, Staff_Row{name = manager_full_name(app), role = "Manager", order = 4, staff_id = -1})
 		}
 		for i in 0..<db.staff_count(&app.database) {
-			off_s := i * db.STAFF_DISK_RECORD_SIZE
-			if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-			job := app.database.staff_raw[off_s + 61]
-			if job < 1 || job > 9 {continue}
 			st, ok := db.staff_at(&app.database, i)
 			if !ok || st.club_id != t.club_id || st.player_data_id >= 0 {continue}
+			job := st.job_for_club
+			if job < 1 || job > 9 {continue}
 			if is_my && job == 5 {continue} // User replaced original manager
 			role_s := ""
 			ord := int(job)

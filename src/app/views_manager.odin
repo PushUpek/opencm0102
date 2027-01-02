@@ -1419,10 +1419,10 @@ draw_national_squad_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_
 		if len(rows) < 26 {
 			// Cache top 48 DB staff indices for the active nation so we don't scan ~80k staff records at 60 FPS
 			@(static) nat_cache_nid: i32 = -99999
-			@(static) nat_cache_db_len: int = -1
+			@(static) nat_cache_db_count: int = -1
 			@(static) nat_cache_staff: [48]int
 			@(static) nat_cache_n: int = 0
-			if nat_cache_nid != nid || nat_cache_db_len != len(app.database.staff_raw) {
+			if nat_cache_nid != nid || nat_cache_db_count != db.staff_count(&app.database) {
 				Cand_Idx :: struct {staff_idx: int, ca: i16}
 				cands := make([dynamic]Cand_Idx, 0, 128, context.temp_allocator)
 				for si in 0..<db.staff_count(&app.database) {
@@ -1436,7 +1436,7 @@ draw_national_squad_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_tab_
 				nat_cache_n = min(len(cands), len(nat_cache_staff))
 				for ci in 0..<nat_cache_n {nat_cache_staff[ci] = cands[ci].staff_idx}
 				nat_cache_nid = nid
-				nat_cache_db_len = len(app.database.staff_raw)
+				nat_cache_db_count = db.staff_count(&app.database)
 			}
 			for ci in 0..<nat_cache_n {
 				if len(rows) >= 26 {break}
@@ -1556,8 +1556,7 @@ draw_staff_profile_view :: proc(app: ^App_State, cx, cw, bot_bar_y: f32) {
 		switch_view(app, .Transfers)
 		return
 	}
-	off := app.selected_staff_idx * db.STAFF_DISK_RECORD_SIZE
-	job_code := (off + 61 < len(app.database.staff_raw)) ? app.database.staff_raw[off + 61] : 7
+	job_code := st.job_for_club != 0 ? st.job_for_club : 7
 	role_s := staff_job_role_name(job_code)
 	fn, _ := db.first_name(&app.database, st.first_name_id)
 	sn, _ := db.second_name(&app.database, st.second_name_id)

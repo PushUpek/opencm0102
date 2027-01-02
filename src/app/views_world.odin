@@ -114,11 +114,8 @@ draw_player_staff_search_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot
 	// Gather club scouts from staff.dat (job == 8)
 	scouts := make([dynamic]string, 0, 7, context.temp_allocator)
 	for si in 0..<db.staff_count(&app.database) {
-		off_s := si * db.STAFF_DISK_RECORD_SIZE
-		if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-		if app.database.staff_raw[off_s + 61] != 8 {continue}
 		st, ok := db.staff_at(&app.database, si)
-		if !ok || st.club_id != mt.club_id {continue}
+		if !ok || st.job_for_club != 8 || st.club_id != mt.club_id {continue}
 		fn, _ := db.first_name(&app.database, st.first_name_id)
 		sn, _ := db.second_name(&app.database, st.second_name_id)
 		append(&scouts, fmt.tprintf("%s %s", latin1_to_utf8(fn, context.temp_allocator), latin1_to_utf8(sn, context.temp_allocator)))
@@ -186,12 +183,10 @@ draw_player_staff_search_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot
 		Staff_Hit :: struct {si: int, sid: i32, name, club, role: string}
 		hits := make([dynamic]Staff_Hit, 0, 256, context.temp_allocator)
 		for si in 0..<db.staff_count(&app.database) {
-			off_s := si * db.STAFF_DISK_RECORD_SIZE
-			if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-			job := app.database.staff_raw[off_s + 61]
-			if job < 1 || job > 9 {continue}
 			st, ok := db.staff_at(&app.database, si)
 			if !ok {continue}
+			job := st.job_for_club
+			if job < 1 || job > 9 {continue}
 			fn, _ := db.first_name(&app.database, st.first_name_id)
 			sn, _ := db.second_name(&app.database, st.second_name_id)
 			nm := fmt.tprintf("%s %s", latin1_to_utf8(fn, context.temp_allocator), latin1_to_utf8(sn, context.temp_allocator))
@@ -813,12 +808,10 @@ draw_find_browser_view :: proc(app: ^App_State, cx, cw, tab_y, tab_h, bot_bar_y:
 		hdr = "All Non-Players"
 		mt_id := managed_world(app).teams[app.mw.managed_team].club_id
 		for si in 0..<db.staff_count(&app.database) {
-			off_s := si * db.STAFF_DISK_RECORD_SIZE
-			if off_s + db.STAFF_DISK_RECORD_SIZE > len(app.database.staff_raw) {break}
-			job := app.database.staff_raw[off_s + 61]
-			if job < 1 || job > 9 {continue}
 			st, ok := db.staff_at(&app.database, si)
 			if !ok {continue}
+			job := st.job_for_club
+			if job < 1 || job > 9 {continue}
 			fn, _ := db.first_name(&app.database, st.first_name_id)
 			sn, _ := db.second_name(&app.database, st.second_name_id)
 			nm := fmt.tprintf("%s, %s", latin1_to_utf8(sn, context.temp_allocator), latin1_to_utf8(fn, context.temp_allocator))

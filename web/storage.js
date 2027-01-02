@@ -267,6 +267,7 @@
   async function hydrateAll(FS) {
     ensureFSDir(FS, "/config");
     ensureFSDir(FS, "/saves");
+    ensureFSDir(FS, "/databases");
     await requestPersistentStorage();
 
     try {
@@ -289,7 +290,8 @@
         ensureFSDir(FS, "/game");
         for (let i = 0; i < gameEntries.length; i++) {
           const [relPath, buf] = gameEntries[i];
-          writeFSFile(FS, "/game/" + relPath, buf);
+          const fsTarget = relPath.startsWith("databases/") ? "/" + relPath : "/game/" + relPath;
+          writeFSFile(FS, fsTarget, buf);
           if (i % 15 === 0 || i === gameEntries.length - 1) {
             const pct = 15 + Math.round(((i + 1) / gameEntries.length) * 75);
             setOverlay(true, "Loading CM 01/02 from Browser Storage...", `${i + 1} / ${gameEntries.length} files`, pct);
@@ -1025,10 +1027,64 @@
     await importFilePairs(entries[0].name || "CM 01/02", pairs);
   }
 
+  async function importDatabasePairs(dbId, dbName, startYear, pairs) {
+    const safeId = String(dbId || "custom")
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "custom";
+    const FS = window.Module && window.Module.FS;
+    if (!FS || !pairs || pairs.length === 0) return false;
+
+    const prefix = "databases/" + safeId + "/";
+    setOverlay(true, `Importing Database "${dbName || safeId}"...`, `0 / ${pairs.length} files`, 5);
+    try {
+      await requestPersistentStorage();
+      ensureFSDir(FS, "/" + prefix);
+
+      const manifest =
+        `# OpenCM0102 Database Manifest\nid=${safeId}\nname=${dbName || safeId}\nstart_year=${Number(startYear) || 2001}\n`;
+      const manBytes = new TextEncoder().encode(manifest);
+      const batch = [[prefix + "opencm-db.ini", manBytes.buffer]];
+      writeFSFile(FS, "/" + prefix + "opencm-db.ini", manBytes);
+
+      let batchBytes = manBytes.byteLength;
+      for (let i = 0; i < pairs.length; i++) {
+        const item = pairs[i];
+        const ab = await item.getBuffer();
+        const u8 = new Uint8Array(ab);
+        const rel = item.destPath.replace(/^Data\//i, "");
+        const key = prefix + rel;
+        writeFSFile(FS, "/" + key, u8);
+        batch.push([key, ab]);
+        batchBytes += u8.byteLength;
+        const isLast = i === pairs.length - 1;
+        if (batch.length >= 24 || batchBytes >= 16 * 1024 * 1024 || isLast) {
+          await idbPutBatch("game_files", batch);
+          batch.length = 0;
+          batchBytes = 0;
+        }
+        if (i % 4 === 0 || isLast) {
+          const pct = 5 + Math.round(((i + 1) / pairs.length) * 90);
+          setOverlay(true, `Importing Database "${dbName || safeId}"...`, `${i + 1} / ${pairs.length} files`, pct);
+        }
+      }
+      setOverlay(false);
+      if (window.Module && window.Module._web_on_game_files_ready) {
+        window.Module._web_on_game_files_ready(0);
+      }
+      return true;
+    } catch (err) {
+      setOverlay(false);
+      console.error("[OpenCMStorage] database import failed:", err);
+      return false;
+    }
+  }
+
   window.OpenCMStorage = {
     hydrateAll,
     pickGameFolder,
     pickGameIso,
+    importDatabasePairs,
     clearGameFiles,
     persistConfigFromFS,
     persistSaveFromFS,

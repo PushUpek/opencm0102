@@ -276,6 +276,14 @@ serialize_multi_league :: proc(mw: ^season.Multi_League_World, allocator := cont
 		}
 	}
 
+	// Database & Start Year metadata block ("CDB6", backwards-compatible tail in CMSV v3)
+	if mw.start_year > 0 || mw.db_fingerprint != 0 || mw.db_id.len > 0 {
+		w_u32(&body, 0x36424443) // "CDB6"
+		w_u16(&body, season.world_start_year(mw))
+		w_u64(&body, mw.db_fingerprint)
+		w_str(&body, season.world_db_id(mw))
+	}
+
 	checksum := fnv1a64(body.buf[:])
 	out := Writer{buf = make([dynamic]u8, 0, HEADER_SIZE+len(body.buf), allocator)}
 	for b in SAVE_MAGIC {w_u8(&out, b)}
@@ -660,6 +668,22 @@ deserialize_multi_league :: proc(
 		}
 	} else {
 		mw.board.intl_nation_id = -1
+	}
+
+	// Optional Database & Start Year metadata block ("CDB6")
+	if rd.pos + 4 <= len(rd.data) {
+		peek_tag, _ := r_u32(&rd)
+		if peek_tag == 0x36424443 { // "CDB6"
+			sy: u16
+			fp: u64
+			did: string
+			if sy, ok = r_u16(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if fp, ok = r_u64(&rd); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			if did, ok = r_str(&rd, context.temp_allocator); !ok {destroy_loaded_multi_league_world(&mw, allocator); return {}, .Truncated}
+			season.set_world_db_meta(&mw, sy, did, fp)
+		} else {
+			rd.pos -= 4
+		}
 	}
 
 	if rd.pos != len(rd.data) {

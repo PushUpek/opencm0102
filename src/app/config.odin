@@ -12,8 +12,18 @@ import vfs "../platform/vfs"
 //   Web:     /config/config.ini (persisted in IndexedDB)
 
 App_Config :: struct {
-	game_root: string,
-	ui_style:  string, // "classic" or "modern"
+	game_root:    string,
+	ui_style:     string, // "classic" or "modern"
+	active_db_id: string, // Catalog ID of selected player database (default: "default")
+}
+
+app_databases_dir :: proc(allocator := context.allocator) -> string {
+	when ODIN_ARCH == .wasm32 {
+		return strings.clone("/databases", allocator)
+	} else {
+		dir := app_config_dir(context.temp_allocator)
+		return vfs.path_join({dir, "databases"}, allocator)
+	}
 }
 
 app_config_dir :: proc(allocator := context.allocator) -> string {
@@ -36,6 +46,7 @@ app_config_path :: proc(allocator := context.allocator) -> string {
 destroy_app_config :: proc(cfg: ^App_Config) {
 	delete(cfg.game_root)
 	delete(cfg.ui_style)
+	delete(cfg.active_db_id)
 	cfg^ = {}
 }
 
@@ -63,6 +74,9 @@ load_app_config :: proc(allocator := context.allocator) -> (cfg: App_Config, exi
 		} else if key == "ui_style" && len(val) > 0 {
 			delete(cfg.ui_style)
 			cfg.ui_style = strings.clone(val, allocator)
+		} else if key == "active_db_id" && len(val) > 0 {
+			delete(cfg.active_db_id)
+			cfg.active_db_id = strings.clone(val, allocator)
 		}
 	}
 	return cfg, true
@@ -73,7 +87,8 @@ save_app_config :: proc(cfg: App_Config) -> bool {
 	_ = vfs.make_directory_all(dir)
 	path := app_config_path(context.temp_allocator)
 	style_val := len(cfg.ui_style) > 0 ? cfg.ui_style : "modern"
-	content := fmt.tprintf("# OpenCM0102 configuration\ngame_root=%s\nui_style=%s\n", cfg.game_root, style_val)
+	db_val := len(cfg.active_db_id) > 0 ? cfg.active_db_id : "default"
+	content := fmt.tprintf("# OpenCM0102 configuration\ngame_root=%s\nui_style=%s\nactive_db_id=%s\n", cfg.game_root, style_val, db_val)
 	ok := vfs.write_entire_string(path, content)
 	if ok {
 		platform_persist_config()

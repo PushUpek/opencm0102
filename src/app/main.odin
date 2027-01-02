@@ -7,6 +7,7 @@ import rl "vendor:raylib"
 import date "../legacy/date"
 import db "../legacy/db"
 import vfs "../platform/vfs"
+import sim_db "../sim/db"
 import r "../sim/random"
 import save "../sim/save"
 import season "../sim/season"
@@ -99,8 +100,13 @@ Preseason_Friendly :: struct {
 }
 
 App_State :: struct {
-	database:           db.Database,
-	random_table:       []i32,
+	database:            db.Database,
+	db_handle:           sim_db.Database_Handle,
+	db_catalog:          sim_db.Database_Catalog,
+	active_db_idx:       int,
+	active_db_id:        string,
+	selected_start_year: u16,
+	random_table:        []i32,
 	engine_assets:      season.Full_Engine_Assets,
 	media:              Media_State,
 	playable_leagues:   []season.Playable_League_Entry,
@@ -585,19 +591,16 @@ player_name :: proc(app: ^App_State, staff_id: i32) -> string {
 // Group all 176 playable CM 01/02 leagues by Country (club_comp.dat offset 93 -> nation.dat), sorted A-Z!
 build_playable_nations :: proc(database: ^db.Database, leagues: []season.Playable_League_Entry) -> [dynamic]Playable_Nation_Entry {
 	nat_names := make(map[i32]string, 256, context.temp_allocator)
-	for off := 0; off + db.NATION_RECORD_SIZE <= len(database.nations_raw); off += db.NATION_RECORD_SIZE {
-		rec := database.nations_raw[off : off + db.NATION_RECORD_SIZE]
-		nid := i32(u32(rec[0]) | u32(rec[1])<<8 | u32(rec[2])<<16 | u32(rec[3])<<24)
-		end := 4
-		for end < 55 && rec[end] != 0 {end += 1}
-		nat_names[nid] = string(rec[4:end])
+	for i in 0..<db.nation_count(database) {
+		if n, ok := db.nation_at(database, i); ok {
+			nat_names[n.id] = n.name
+		}
 	}
 	comp_nat := make(map[i32]i32, 512, context.temp_allocator)
-	for off := 0; off + db.CLUB_COMP_RECORD_SIZE <= len(database.club_comps_raw); off += db.CLUB_COMP_RECORD_SIZE {
-		rec := database.club_comps_raw[off : off + db.CLUB_COMP_RECORD_SIZE]
-		cid := i32(u32(rec[0]) | u32(rec[1])<<8 | u32(rec[2])<<16 | u32(rec[3])<<24)
-		nid := i32(u32(rec[93]) | u32(rec[94])<<8 | u32(rec[95])<<16 | u32(rec[96])<<24)
-		comp_nat[cid] = nid
+	for i in 0..<db.club_comp_count(database) {
+		if cc, ok := db.club_comp_at(database, i); ok {
+			comp_nat[cc.id] = cc.nation_id
+		}
 	}
 
 	idx_by_nat := make(map[i32]int, 64, context.temp_allocator)
@@ -681,25 +684,31 @@ fmt_cm_short_date :: proc(d: date.CM_Date) -> string {
 	return fmt.tprintf("%s %s %s", days[dow], fmt_ordinal(int(dom)), months[clamp(int(m)-1, 0, 11)])
 }
 
-nation_start_date :: proc(name: string) -> (pre_start: date.CM_Date, league_start: date.CM_Date, label: string) {
+fmt_season_label :: proc(start_year: u16) -> string {
+	sy := start_year > 0 ? start_year : sim_db.DEFAULT_START_YEAR
+	return fmt.tprintf("%d/%02d", sy, (int(sy) + 1) % 100)
+}
+
+nation_start_date :: proc(name: string, start_year: u16 = sim_db.DEFAULT_START_YEAR) -> (pre_start: date.CM_Date, league_start: date.CM_Date, label: string) {
+	sy := start_year > 0 ? start_year : sim_db.DEFAULT_START_YEAR
 	switch name {
 	case "Brazil", "Argentina", "Australia", "Colombia":
-		pre_start, _ = date.from_ymd(2001, 1, 14)
-		league_start, _ = date.from_ymd(2001, 2, 18)
-		return pre_start, league_start, "January 2001"
+		pre_start, _ = date.from_ymd(sy, 1, 14)
+		league_start, _ = date.from_ymd(sy, 2, 18)
+		return pre_start, league_start, fmt.tprintf("January %d", sy)
 	case "Japan", "South Korea", "China PR":
-		pre_start, _ = date.from_ymd(2001, 2, 10)
-		league_start, _ = date.from_ymd(2001, 3, 17)
-		return pre_start, league_start, "February 2001"
+		pre_start, _ = date.from_ymd(sy, 2, 10)
+		league_start, _ = date.from_ymd(sy, 3, 17)
+		return pre_start, league_start, fmt.tprintf("February %d", sy)
 	case "Norway", "Sweden", "Finland", "Russia", "Ireland", "USA":
-		pre_start, _ = date.from_ymd(2001, 3, 10)
-		league_start, _ = date.from_ymd(2001, 4, 14)
-		return pre_start, league_start, "March 2001"
+		pre_start, _ = date.from_ymd(sy, 3, 10)
+		league_start, _ = date.from_ymd(sy, 4, 14)
+		return pre_start, league_start, fmt.tprintf("March %d", sy)
 	}
-	// Authentic CM 01/02 England / Europe: Game begins Sat 14 Jul 2001 (pre-season), League kicks off Sat 18 Aug 2001!
-	pre_start, _ = date.from_ymd(2001, 7, 14)
-	league_start, _ = date.from_ymd(2001, 8, 18)
-	return pre_start, league_start, "July 2001"
+	// Authentic CM 01/02 England / Europe: Game begins mid-July (pre-season), League kicks off mid-August!
+	pre_start, _ = date.from_ymd(sy, 7, 14)
+	league_start, _ = date.from_ymd(sy, 8, 18)
+	return pre_start, league_start, fmt.tprintf("July %d", sy)
 }
 
 init_preseason_friendlies :: proc(app: ^App_State) {
@@ -1072,6 +1081,16 @@ try_load_saved_career :: proc(app: ^App_State) -> bool {
 	app.mw = loaded
 	app.mw_loaded = true
 
+	// If save recorded a specific database ID/fingerprint, auto-switch if installed or warn.
+	cur_meta := sim_db.meta(app.db_handle)
+	saved_db_id := season.world_db_id(&app.mw)
+	if app.mw.db_fingerprint != 0 && app.mw.db_fingerprint != cur_meta.fingerprint {
+		if idx, found := sim_db.find_catalog_entry(&app.db_catalog, saved_db_id); found && idx != app.active_db_idx {
+			_ = switch_active_database(app, idx, persist = false)
+		}
+	}
+	app.selected_start_year = season.world_start_year(&app.mw)
+
 	today := managed_world(app).today
 	// Restore player_setup.cfg metadata (injury labels, loans, intl_retired) without overwriting saved injuries
 	psetup_path, _ := find_child_path(app.data_dir, "player_setup.cfg", context.temp_allocator)
@@ -1249,7 +1268,8 @@ advance_one_day_or_season :: proc(app: ^App_State) {
 			}
 		}
 	} else {
-		next_start, _ := date.from_ymd(u16(2001 + app.mw.season_num), 8, 17)
+		next_year := u16(int(season.world_start_year(&app.mw)) + app.mw.season_num)
+		next_start, _ := date.from_ymd(next_year, 8, 17)
 		if season.advance_multi_league_season(&app.mw, next_start, app.random_table) {
 			app.view_div = app.mw.managed_div
 			app.selected_div = app.mw.managed_div
@@ -1279,12 +1299,13 @@ start_career_with_selected :: proc(app: ^App_State) {
 	today := app.mw.divisions[app.mw.managed_div].today
 	mgr := manager_full_name(app)
 	exp_txt := season.board_expectation_name(app.mw.board.expectation)
+	season_lbl := fmt_season_label(season.world_start_year(&app.mw))
 	append(&app.mw.inbox, season.News_Item{
 		item_date = today,
 		kind      = .Welcome,
 		read      = false,
 		title     = fmt.aprintf("%s appoint %s as manager", chosen.name, mgr),
-		body      = fmt.aprintf("%s have announced the appointment of %s as their new manager ahead of the 2001/02 season.", chosen.name, mgr),
+		body      = fmt.aprintf("%s have announced the appointment of %s as their new manager ahead of the %s season.", chosen.name, mgr, season_lbl),
 	})
 	append(&app.mw.inbox, season.News_Item{
 		item_date = today,
@@ -1297,8 +1318,8 @@ start_career_with_selected :: proc(app: ^App_State) {
 		item_date = today,
 		kind      = .Cup_Update,
 		read      = false,
-		title     = fmt.aprintf("2001/02 %s fixture list decided", chosen_div.competition_name),
-		body      = fmt.aprintf("The fixtures for the 2001/02 %s season have been announced (%d league matches scheduled).", chosen_div.competition_name, len(chosen_div.fixtures)),
+		title     = fmt.aprintf("%s %s fixture list decided", season_lbl, chosen_div.competition_name),
+		body      = fmt.aprintf("The fixtures for the %s %s season have been announced (%d league matches scheduled).", season_lbl, chosen_div.competition_name, len(chosen_div.fixtures)),
 	})
 
 	app.view_div = app.mw.managed_div
@@ -1453,7 +1474,12 @@ unload_game_assets :: proc(app: ^App_State) {
 	clear(&app.friendlies)
 	destroy_guest_match_world(app)
 
-	db.destroy(&app.database)
+	sim_db.destroy(&app.db_handle)
+	app.database = {}
+	sim_db.destroy_catalog(&app.db_catalog)
+	app.active_db_idx = 0
+	delete(app.active_db_id)
+	app.active_db_id = ""
 	destroy_media(&app.media)
 	app.media = init_media_fallback()
 	app.media.ui_style = len(screenshot_dir) > 0 ? .Classic : .Modern
@@ -1465,21 +1491,122 @@ unload_game_assets :: proc(app: ^App_State) {
 	app.assets_loaded = false
 }
 
+// Hot-swap the active player database from app.db_catalog without reloading shared UI/audio assets.
+switch_active_database :: proc(app: ^App_State, catalog_idx: int, persist := true) -> bool {
+	if catalog_idx < 0 || catalog_idx >= len(app.db_catalog.entries) {return false}
+	entry := app.db_catalog.entries[catalog_idx]
+	new_handle, ok := db.open_cm0102_database(entry.root_path, entry)
+	if !ok {return false}
+	raw_ptr, uok := db.unwrap_cm0102(new_handle)
+	if !uok {
+		sim_db.destroy(&new_handle)
+		return false
+	}
+
+	// Tear down previous DB-derived caches safely
+	for _, v in app.surname_map {delete(v)}
+	delete(app.surname_map)
+	delete(app.pos_map)
+	delete(app.shirt_num_map)
+	season.destroy_international_state(&app.intl_state)
+	delete(app.playable_leagues)
+	for pn in app.playable_nations {delete(pn.comp_ids)}
+	delete(app.playable_nations)
+	delete(app.all_nations)
+	delete(app.nation_modes)
+
+	sim_db.destroy(&app.db_handle)
+	app.db_handle = new_handle
+	app.database = raw_ptr^
+	app.active_db_idx = catalog_idx
+	delete(app.active_db_id)
+	app.active_db_id = strings.clone(entry.id)
+	delete(app.data_dir)
+	app.data_dir = strings.clone(entry.root_path)
+	meta := sim_db.meta(app.db_handle)
+	app.selected_start_year = meta.start_year
+
+	app.pos_map, app.surname_map, app.shirt_num_map = build_pos_map(&app.database)
+	season.init_international_state(&app.intl_state, &app.database)
+	app.playable_leagues = season.list_playable_leagues(&app.database)
+	app.playable_nations = build_playable_nations(&app.database, app.playable_leagues)
+	app.all_nations = load_all_nations(&app.database)
+	app.nation_modes = make([]League_Pick_Mode, len(app.playable_nations))
+	app.selected_nation_i = 0
+	app.start_date_nation_i = 0
+	for pn, ni in app.playable_nations {
+		if pn.name == "England" {
+			app.selected_nation_i = ni
+			app.start_date_nation_i = ni
+			break
+		}
+	}
+	if persist && len(app.game_root) > 0 {
+		_ = save_app_config(App_Config{
+			game_root    = app.game_root,
+			ui_style     = ui_style_config_str(app.media.ui_style),
+			active_db_id = app.active_db_id,
+		})
+	}
+	return true
+}
+
 load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: string = "") -> bool {
 	norm_root := normalize_game_root(game_root, context.temp_allocator)
 	data_dir, has_data := find_child_path(norm_root, "Data", context.temp_allocator)
 	if !has_data {return false}
 
+	// Discover available databases (base game Data/ + user databases/ folder)
+	dbs_dir := app_databases_dir(context.temp_allocator)
+	extra_roots := [1]string{dbs_dir}
+	catalog := sim_db.discover_databases(data_dir, extra_roots[:])
+	if len(catalog.entries) == 0 {
+		sim_db.destroy_catalog(&catalog)
+		return false
+	}
+
+	// Pick configured active_db_id if present, otherwise default (index 0)
+	pick_idx := 0
+	if cfg, cfg_ok := load_app_config(context.temp_allocator); cfg_ok && len(cfg.active_db_id) > 0 {
+		if idx, found := sim_db.find_catalog_entry(&catalog, cfg.active_db_id); found {
+			pick_idx = idx
+		}
+	}
+	picked := catalog.entries[pick_idx]
+
 	// Probe database before tearing down existing assets so a bad folder never breaks a live session.
-	new_db, db_ok := db.load(data_dir)
-	if !db_ok {return false}
+	new_handle, db_ok := db.open_cm0102_database(picked.root_path, picked)
+	if !db_ok {
+		// Fall back to default database if custom DB failed to load
+		if pick_idx != 0 {
+			pick_idx = 0
+			picked = catalog.entries[0]
+			new_handle, db_ok = db.open_cm0102_database(picked.root_path, picked)
+		}
+		if !db_ok {
+			sim_db.destroy_catalog(&catalog)
+			return false
+		}
+	}
+	raw_ptr, uok := db.unwrap_cm0102(new_handle)
+	if !uok {
+		sim_db.destroy(&new_handle)
+		sim_db.destroy_catalog(&catalog)
+		return false
+	}
 
 	// Safe to unload previous assets now.
 	unload_game_assets(app)
 
 	app.game_root = strings.clone(norm_root)
-	app.data_dir = strings.clone(data_dir)
-	app.database = new_db
+	app.data_dir = strings.clone(picked.root_path)
+	app.db_catalog = catalog
+	app.db_handle = new_handle
+	app.database = raw_ptr^
+	app.active_db_idx = pick_idx
+	app.active_db_id = strings.clone(picked.id)
+	cur_meta := sim_db.meta(app.db_handle)
+	app.selected_start_year = cur_meta.start_year
 
 	app.pos_map, app.surname_map, app.shirt_num_map = build_pos_map(&app.database)
 	season.init_international_state(&app.intl_state, &app.database)
@@ -1521,7 +1648,7 @@ load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: strin
 	app.mgr_nat_idx = -1
 	app.fixtures_my_only = true
 
-	pre_start, league_start, _ := nation_start_date("England")
+	pre_start, league_start, _ := nation_start_date("England", app.selected_start_year)
 	mw_ok: bool
 	app.mw, mw_ok = season.init_english_pyramid_world(&app.database, league_start, 20010818, 7023)
 	if !mw_ok {
@@ -1529,6 +1656,7 @@ load_game_assets :: proc(app: ^App_State, game_root: string, explicit_tbl: strin
 		unload_game_assets(app)
 		return false
 	}
+	season.set_world_db_meta(&app.mw, app.selected_start_year, cur_meta.id, cur_meta.fingerprint)
 	for d in 0..<app.mw.active_divisions {
 		app.mw.divisions[d].today = pre_start
 	}
